@@ -84,3 +84,14 @@ def test_goldbach_small():
     res, d = goldbach_comet(20_000)
     assert res["counterexamples"] == 0
     assert d["r"][d["evens"] == 100][0] == 6
+
+
+def test_creative_layouts():
+    import numpy as np
+    from nprime.creative import hilbert_d2xy, ulam_coords
+    x, y = hilbert_d2xy(4, np.arange(256))
+    assert len(set(zip(x.tolist(), y.tolist()))) == 256          # visits every cell once
+    assert np.all(np.abs(np.diff(x)) + np.abs(np.diff(y)) == 1)   # each step moves to a neighbour
+    ux, uy = ulam_coords(25)
+    assert (ux[0], uy[0]) == (0, 0) and (ux[1], uy[1]) == (1, 0)
+    assert len(set(zip(ux.tolist(), uy.tolist()))) == 25

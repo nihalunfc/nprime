@@ -29,6 +29,7 @@ nprime animate explicit --out explicit.gif                 # π(x) rebuilt from 
 nprime score                                    # formula fault table
 nprime atlas --out atlas/                       # rebuild every phase-1 figure and result
 nprime atlas2 --out atlas/ --upto 1e12          # phase 2a: twins, gaps, races, Goldbach (about 10 min)
+nprime creative --out creative/                 # phase 2b: new angles, time, nature, constants (about 4 min)
 ```
 
 ```python
@@ -94,3 +95,7 @@ Prime datasets are regenerated locally and never committed. See [docs/DATA.md](d
 ## Cite
 
 See [CITATION.cff](CITATION.cff). Sulaiman, N. (2026). *N Prime: A Visual Atlas of the Primes*. https://nihalsulaiman.com
+
+## Seeing primes (phase 2b)
+
+`nprime creative --out creative/` draws 16 figures and 5 animations that look at the primes in new ways: an Ulam landscape from four camera angles, a residue cylinder, the wheel of 210, a Hilbert curve, a sunflower spiral, a 360° dial, the prime race over time, last-digit pairs, prime minutes and prime days, cicada cycles, gap distributions against random waiting times, zeta-zero spacings against random-matrix energy levels, the Fourier spectrum of the primes, and six theorems where π, e and γ come out of the primes, next to digit coincidences. `creative/facts.json` holds every number quoted in the explanations. Explained for a general audience at [nihalsulaiman.com/n-prime/seeing/](https://nihalsulaiman.com/n-prime/seeing/). Needs the first 2,000 zeta zeros (computed and cached to `data/` on first run, about 10 minutes).
