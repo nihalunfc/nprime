@@ -1,0 +1,13 @@
+{
+ "n_zeros": 12000,
+ "loglik": {
+  "GUE": -5600.9432090718565,
+  "GOE": -6500.50826459928,
+  "Poisson": -11999.0
+ },
+ "best": "GUE",
+ "lr_GUE_vs_GOE": 899.5650555274233,
+ "lr_GUE_vs_Poisson": 6398.0567909281435,
+ "passes": true,
+ "note": "first 1.2e4 zeros here; 1e5 planned"
+}

@@ -7,6 +7,8 @@ N Prime is a visual fault analysis of prime-number formulas. Every major prime f
 This repository is the open tool behind the study. Anyone can run it locally to regenerate every figure in the paper, and to export their own images, GIFs, videos and wallpapers.
 
 
+<p align="center"><img src="docs/atlas/ulam_euler.jpg" width="32%"> <img src="docs/atlas/polar_200k.jpg" width="32%"> <img src="docs/atlas/sacks_euler.jpg" width="32%"></p>
+
 ## Install
 
 ```bash
@@ -53,11 +55,21 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 
 The full tables are in [`docs/results/SUMMARY.md`](docs/results/SUMMARY.md) and the figures in [`docs/figures/`](docs/figures/). Headlines:
 
-_Results land with the first full atlas build (next pull request)._
+| Question | Result |
+|---|---|
+| Ground truth | π(10^k) for k = 1..12 all match OEIS A006880; π(10^12) = 37,607,912,018 in 5 min on a 4-core VM |
+| H1: does every formula fail? | Yes. Polynomials emit composites (Euler at n = 40, purity 32% by n = 10^5); Mills is pure but covers 10^-251 of primes and needs the primes to build its constant; Willans is exact but exponential; JSWW gave 0 positive values in 200,000 random inputs; Rowland finds only 36 distinct primes in 10^7 steps |
+| Counting at 10^12 | x/ln x off by −3.8%; Legendre +0.16%; li(x) +38,263; Riemann R(x) −1,476 |
+| H2: Ulam diagonals | Bateman–Horn predicts prime counts on 1,005 diagonals with r = 0.99989 |
+| H3: polar-plot rays | Fully explained by residues: residue model χ² p = 1.00, no-residue model p = 10^-273, 0 primes in empty rays |
+| H4: gaps | Near-exponential (KS D falls 0.147 → 0.115 from 10^6 to 10^10); consecutive last digits repeat 17.9% of the time vs 25% if independent |
+| H5: zeta zeros | 12,000 zero spacings fit GUE: ΔlogL(GUE−GOE) = 900, (GUE−Poisson) = 6,398; pair correlation matches Montgomery |
+| Physics | The prime indicator diffracts: Bragg peaks at k = 1/2, 1/3, 1/6, 1/5, … |
+| H6: machine learning | On held-out n ≈ 10^9 (coprime to 210), models on binary digits score AUC 0.50; residues mod 11–37 score 0.72. ML learns divisibility, nothing deeper |
 
 ## Data policy
 
-Prime datasets are regenerated locally and never committed. See [docs/DATA.md](docs/DATA.md).
+Prime datasets are regenerated locally and never committed. See [docs/DATA.md](docs/DATA.md) and, for the smallest hosting formats, [docs/STORAGE.md](docs/STORAGE.md).
 
 ## Cite
 

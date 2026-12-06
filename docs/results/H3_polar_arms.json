@@ -1,0 +1,14 @@
+{
+ "X": 300000,
+ "primes": 25977,
+ "bins": 7100,
+ "residue_bound": 71,
+ "chi2_residue_null": 1987.457825176862,
+ "p_residue_null": 1.0,
+ "chi2_uniform_null": 11074.756952032,
+ "p_uniform_null": 2.1060208695059985e-273,
+ "dof": 6255,
+ "empty_bins": 844,
+ "primes_in_empty_bins": 0,
+ "passes": true
+}

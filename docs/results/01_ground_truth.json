@@ -1,0 +1,136 @@
+{
+ "verification": [
+  {
+   "k": 1,
+   "computed": 4,
+   "published": 4,
+   "ok": true
+  },
+  {
+   "k": 2,
+   "computed": 25,
+   "published": 25,
+   "ok": true
+  },
+  {
+   "k": 3,
+   "computed": 168,
+   "published": 168,
+   "ok": true
+  },
+  {
+   "k": 4,
+   "computed": 1229,
+   "published": 1229,
+   "ok": true
+  },
+  {
+   "k": 5,
+   "computed": 9592,
+   "published": 9592,
+   "ok": true
+  },
+  {
+   "k": 6,
+   "computed": 78498,
+   "published": 78498,
+   "ok": true
+  },
+  {
+   "k": 7,
+   "computed": 664579,
+   "published": 664579,
+   "ok": true
+  },
+  {
+   "k": 8,
+   "computed": 5761455,
+   "published": 5761455,
+   "ok": true
+  },
+  {
+   "k": 9,
+   "computed": 50847534,
+   "published": 50847534,
+   "ok": true
+  },
+  {
+   "k": 10,
+   "computed": 455052511,
+   "published": 455052511,
+   "ok": true
+  },
+  {
+   "k": 11,
+   "computed": 4118054813,
+   "published": 4118054813,
+   "ok": true
+  },
+  {
+   "k": 12,
+   "computed": 37607912018,
+   "published": 37607912018,
+   "ok": true
+  }
+ ],
+ "seconds_total": 318.71807027900013,
+ "all_ok": true,
+ "exact_counting_timings": [
+  {
+   "x": 100000,
+   "lucy": 9592,
+   "sieve": 9592,
+   "lucy_s": 0.0003903120000359195,
+   "sieve_s": 0.00014473399960479583,
+   "agree": true
+  },
+  {
+   "x": 1000000,
+   "lucy": 78498,
+   "sieve": 78498,
+   "lucy_s": 0.0017862509998849418,
+   "sieve_s": 0.0008158700002240948,
+   "agree": true
+  },
+  {
+   "x": 10000000,
+   "lucy": 664579,
+   "sieve": 664579,
+   "lucy_s": 0.009124813999733306,
+   "sieve_s": 0.0034242300002915727,
+   "agree": true
+  },
+  {
+   "x": 100000000,
+   "lucy": 5761455,
+   "sieve": 5761455,
+   "lucy_s": 0.05095082099978754,
+   "sieve_s": 0.024858414999926026,
+   "agree": true
+  },
+  {
+   "x": 1000000000,
+   "lucy": 50847534,
+   "sieve": 50847534,
+   "lucy_s": 0.27691572499998074,
+   "sieve_s": 0.2423662230003174,
+   "agree": true
+  },
+  {
+   "x": 10000000000,
+   "lucy": 455052511,
+   "sieve": 455052511,
+   "lucy_s": 1.436369356999876,
+   "sieve_s": 2.2917118459999983,
+   "agree": true
+  },
+  {
+   "x": 100000000000,
+   "lucy": 4118054813,
+   "sieve": 4118054813,
+   "lucy_s": 9.937064756999916,
+   "sieve_s": 25.16606179900009,
+   "agree": true
+  }
+ ]
+}
