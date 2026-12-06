@@ -11,3 +11,5 @@ atlas/
 !docs/atlas/
 *.mp4
 *.webm
+web/lab3d/dist/
+web/lab3d/node_modules

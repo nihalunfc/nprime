@@ -46,3 +46,23 @@ def test_euler_first_failure():
 
 def test_willans_exact():
     assert G.willans(8).tolist() == [2, 3, 5, 7, 11, 13, 17, 19]
+
+
+def test_manifold_estimators_on_known_shapes():
+    from nprime.manifolds import twonn, corr_dim, embed
+    rng = np.random.default_rng(0)
+    plane = np.c_[rng.random((4000, 2)), np.zeros(4000)]          # a 2D sheet in 3D
+    assert 1.7 < twonn(plane) < 2.3
+    t = rng.random(4000) * 2 * np.pi                                # a circle (1D manifold) in 3D
+    circle = np.c_[np.cos(t), np.sin(t), np.zeros_like(t)]
+    assert 0.8 < twonn(circle) < 1.2
+    d2, _ = corr_dim(rng.random((20000, 3)), np.geomspace(0.05, 0.2, 6))
+    assert 2.6 < d2 < 3.2                                           # filled cube
+    assert embed(np.arange(10.0), 3).shape == (8, 3)
+
+
+def test_residue_torus_and_jacobi():
+    from nprime.manifolds import m5_residue_torus, m6_sanity
+    r = m5_residue_torus(10**6)
+    assert r["unit_cells"] == 48 and r["non_unit_primes_list"] == [2, 3, 5, 7]
+    assert m6_sanity(500)["all_match_8(p+1)"]

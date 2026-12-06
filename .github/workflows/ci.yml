@@ -16,3 +16,13 @@ jobs:
       - run: pytest -q tests
       - run: nprime verify --upto 1e9
       - run: nprime render ulam --size 512 --overlay euler --out /tmp/ulam.png
+  lab3d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node web/lab3d/test.mjs
+      - run: cd web/lab3d && npm install --no-save three@0.187.0 esbuild@0.28.2 && node build.mjs dist && ls -la dist

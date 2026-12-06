@@ -65,6 +65,10 @@ def main(argv=None):
     at.add_argument("--out", default="atlas")
     at.add_argument("--quick", action="store_true")
 
+    mf = sub.add_parser("manifolds", help="test whether prime gaps live on a low-dimensional manifold (M1-M6)")
+    mf.add_argument("--out", default="manifolds")
+    mf.add_argument("--quick", action="store_true")
+
     args = ap.parse_args(argv)
 
     if args.cmd == "count":
@@ -131,6 +135,16 @@ def main(argv=None):
             ff = r_.get("first_failure")
             print(f"{r_['name'][:34]:34} {r_['purity']:9.4f} {r_.get('coverage', float('nan')):10.3g} "
                   f"{'-' if ff is None else ff:>9}  {r_['fails_by']}")
+    elif args.cmd == "manifolds":
+        import json, os
+        from . import manifolds as MF
+        os.makedirs(args.out, exist_ok=True)
+        res = MF.run_all(quick=args.quick)
+        with open(os.path.join(args.out, "M_manifolds.json"), "w") as f:
+            json.dump(res, f, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+        if not args.quick:
+            MF.figure(res, os.path.join(args.out, "fig12_manifold_tests.png"))
+        print(args.out)
     elif args.cmd == "atlas":
         from .atlas import build
         build(args.out, quick=args.quick)

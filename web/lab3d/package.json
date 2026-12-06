@@ -1,0 +1,9 @@
+{
+  "name": "nprime-lab3d",
+  "private": true,
+  "type": "module",
+  "description": "N Prime 3D lab: interactive, level-of-detail 3D views of primes (three.js). Built into nihalsulaiman.com/n-prime/3d/.",
+  "license": "MIT",
+  "scripts": { "test": "node test.mjs", "build": "node build.mjs dist" },
+  "devDependencies": { "three": "0.187.0", "esbuild": "0.28.2" }
+}

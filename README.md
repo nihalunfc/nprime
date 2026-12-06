@@ -67,6 +67,12 @@ The full tables are in [`docs/results/SUMMARY.md`](docs/results/SUMMARY.md) and 
 | Physics | The prime indicator diffracts: Bragg peaks at k = 1/2, 1/3, 1/6, 1/5, … |
 | H6: machine learning | On held-out n ≈ 10^9 (coprime to 210), models on binary digits score AUC 0.50; residues mod 11–37 score 0.72. ML learns divisibility, nothing deeper |
 
+## 3D lab and manifold tests
+
+[`web/lab3d/`](web/lab3d/) is a browser 3D lab (three.js) with nine zoomable scenes: residue helix, Ulam cube, Sacks spiral split into Ω(n) sheets, residue torus, Gaussian and Eisenstein primes, quaternion primes, the zeta landscape, prime-gap phase space and Chebyshev races. Live at [nihalsulaiman.com/n-prime/3d/](https://nihalsulaiman.com/n-prime/3d/).
+
+`nprime manifolds` tests whether prime gaps lie on a low-dimensional manifold (correlation dimension, nonlinear prediction, persistent homology, TwoNN, residue torus). Verdict on 964,787 primes near 10⁹: no low-dimensional manifold; the only folds are arithmetic (the residue torus and the mod-3 rule on consecutive gaps). See [docs/research/MANIFOLDS.md](docs/research/MANIFOLDS.md).
+
 ## Data policy
 
 Prime datasets are regenerated locally and never committed. See [docs/DATA.md](docs/DATA.md) and, for the smallest hosting formats, [docs/STORAGE.md](docs/STORAGE.md).
