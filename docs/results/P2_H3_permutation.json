@@ -1,0 +1,10 @@
+{
+ "observed_chi2": 1987.457825176862,
+ "sim_mean": 2046.2536221642877,
+ "sim_sd": 34.88976394629844,
+ "mean_eligible_prob": 0.6760266486233281,
+ "p_lower": 0.044,
+ "p_upper": 0.956,
+ "draws": 500,
+ "verdict": "consistent with the residue model (two-sided p = 0.088)"
+}

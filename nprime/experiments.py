@@ -284,3 +284,127 @@ def h6_ml(train=(10**6, 3 * 10**6), test=(10**9, 10**9 + 2 * 10**6), bits=34, se
     best_bits = max(res[k]["auc_test"] for k in ("bits_logreg", "bits_gbm", "bits_mlp"))
     res["passes"] = bool(best_bits <= res["residues_logreg"]["auc_test"] + 0.01)
     return res
+
+
+# ============================================================ phase 2a ====
+def goldbach_comet(N=2_000_000):
+    """r(2n) = number of ways to write 2n = p + q with primes p <= q, for all
+    even 2n <= N (FFT convolution), against the Hardy-Littlewood prediction
+    r(2n) ~ C2 * prod_{p | n, p > 2} (p-1)/(p-2) * int_2^{2n-2} dt / (ln t ln(2n - t))."""
+    p = primes_between(0, N + 1)
+    ind = np.zeros(N + 1)
+    ind[p] = 1.0
+    L = 1 << int(np.ceil(np.log2(2 * N + 2)))
+    F = np.fft.rfft(ind, L)
+    conv = np.rint(np.fft.irfft(F * F, L)[: N + 1]).astype(np.int64)
+    sq = np.zeros(N + 1, np.int64)
+    sq[2 * p[2 * p <= N]] = 1
+    r = (conv + sq) // 2  # unordered pairs p <= q
+    evens = np.arange(4, N + 1, 2)
+    rv = r[evens]
+    C2 = 0.6601618158468696
+    # singular series factor via smallest-prime-factor sieve
+    spf = np.zeros(N // 2 + 1, np.int64)
+    for q in simple_sieve(int(np.sqrt(N // 2)) + 1):
+        m = spf[q * q:: q]
+        m[m == 0] = q
+        spf[q * q:: q] = m
+    sample = evens[:: max(1, evens.size // 4000)]
+    pred = np.empty(sample.size)
+    for i, e in enumerate(sample):
+        n = e // 2
+        fac = 1.0
+        m = n
+        while m % 2 == 0:
+            m //= 2
+        while m > 1:
+            q = spf[m] if spf[m] else m
+            fac *= (q - 1) / (q - 2)
+            while m % q == 0:
+                m //= q
+        t = np.linspace(2, e - 2, 400)
+        integ = np.trapezoid(1.0 / (np.log(t) * np.log(e - t)), t)
+        pred[i] = C2 * fac * integ
+    obs = r[sample]
+    ratio = obs[sample > 1000] / pred[sample > 1000]
+    zero = evens[rv == 0]
+    return dict(N=N, min_r_above_4=int(rv[evens > 4].min()), counterexamples=int(zero.size),
+                ratio_mean=float(ratio.mean()), ratio_sd=float(ratio.std()),
+                n_sampled=int(sample.size)), dict(evens=evens, r=rv, sample=sample, pred=pred, obs=obs)
+
+
+def h3_permutation(X=300_000, bins=7100, B=71, draws=500, seed=3):
+    """Monte Carlo calibration of the H3 chi-square. Null model: every integer
+    n in (B, X) coprime to all primes <= B is 'prime' independently with
+    probability c / ln n (c set so the expected total equals the true count).
+    This keeps the residue structure and Bernoulli (not Poisson) variance, so
+    it is the fair reference for the primes' chi-square."""
+    res, d = h3_polar_arms(X, bins, B)
+    rng = np.random.default_rng(seed)
+    n = np.arange(B + 1, X, dtype=np.int64)
+    keep = np.ones(n.size, bool)
+    for q in simple_sieve(B):
+        keep &= (n % q) != 0
+    nn = n[keep]
+    w = 1.0 / np.log(nn.astype(np.float64))
+    prob = w * (d["hp"].sum() / w.sum())
+    binidx = np.minimum((np.mod(nn.astype(np.float64), 2 * np.pi) / (2 * np.pi) * bins).astype(np.int64), bins - 1)
+    e = d["exp_res"]
+    m = e > 0
+    sims = np.empty(draws)
+    for i in range(draws):
+        pick = rng.random(nn.size) < prob
+        h = np.bincount(binidx[pick], minlength=bins).astype(float)
+        sims[i] = (((h[m] - e[m]) ** 2) / e[m]).sum()
+    obs = res["chi2_residue_null"]
+    pl, pu = float((sims <= obs).mean()), float((sims >= obs).mean())
+    return dict(observed_chi2=obs, sim_mean=float(sims.mean()), sim_sd=float(sims.std()),
+                mean_eligible_prob=float(prob.mean()), p_lower=pl, p_upper=pu, draws=draws,
+                verdict="consistent with the residue model (two-sided p = %.3f)" % (2 * min(pl, pu))
+                if min(pl, pu) > 0.005 else "primes deviate from the residue model"), sims
+
+
+def h4_cramer_granville(lo=10**9, W=20_000_000, y=13, seed=5):
+    """Compare the normalised gaps of the real primes near lo with (a) Exp(1),
+    (b) Cramér's model (each n prime with prob 1/ln n) and (c) Granville's
+    refinement (only n coprime to y# eligible, prob (y#/phi(y#)) / ln n)."""
+    rng = np.random.default_rng(seed)
+    p = primes_between(lo, lo + W)
+    n = np.arange(lo, lo + W, dtype=np.int64)
+    ln = np.log(n.astype(np.float64))
+    cram = n[rng.random(n.size) < 1.0 / ln]
+    P = 1
+    phi = 1
+    for q in simple_sieve(y):
+        P *= int(q)
+        phi *= int(q) - 1
+    cop = np.gcd(n, P) == 1
+    gran = n[cop & (rng.random(n.size) < (P / phi) / ln)]
+
+    def norm_gaps(a):
+        return np.diff(a) / np.log(a[:-1].astype(np.float64))
+    gp, gc, gg = norm_gaps(p), norm_gaps(cram), norm_gaps(gran)
+    out = dict(window=[lo, lo + W], y=y, n_primes=int(p.size))
+    out["ks_primes_vs_exp"] = float(stats.kstest(gp, "expon").statistic)
+    out["ks_primes_vs_cramer"] = float(stats.ks_2samp(gp, gc).statistic)
+    out["ks_primes_vs_granville"] = float(stats.ks_2samp(gp, gg).statistic)
+    out["ks_cramer_vs_exp"] = float(stats.kstest(gc, "expon").statistic)
+    # share of gaps that are multiples of 6 (a Granville-type effect Cramér lacks)
+    for name, a in (("primes", p), ("cramer", cram), ("granville", gran)):
+        g = np.diff(a)
+        out[f"share_gap_mult6_{name}"] = float((g % 6 == 0).mean())
+        out[f"share_gap_2_{name}"] = float((g == 2).mean())
+    return out, dict(gp=gp, gc=gc, gg=gg)
+
+
+def gaussian_primes(R=600):
+    """Gaussian integers a+bi with |a|,|b| <= R that are Gaussian primes."""
+    a = np.arange(-R, R + 1)
+    A, B = np.meshgrid(a, a)
+    N = A * A + B * B
+    isp = np.zeros(2 * R * R + 1, bool)
+    isp[primes_between(0, 2 * R * R + 1)] = True
+    axis = ((A == 0) | (B == 0))
+    other = np.abs(A + B)  # on an axis, |a| or |b|
+    g = np.where(axis, isp[other] & (other % 4 == 3), isp[N])
+    return g

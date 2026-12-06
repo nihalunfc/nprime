@@ -66,3 +66,21 @@ def test_residue_torus_and_jacobi():
     r = m5_residue_torus(10**6)
     assert r["unit_cells"] == 48 and r["non_unit_primes_list"] == [2, 3, 5, 7]
     assert m6_sanity(500)["all_match_8(p+1)"]
+
+
+def test_stats_pass_twins_and_records():
+    from nprime import stats_pass as S
+    from nprime.atlas2 import checkpoints_from_segments
+    from nprime.known import TWINS_POW10, MAXIMAL_GAPS
+    r = S.run(10**8)
+    cps = checkpoints_from_segments(r["per_segment"], r["segment"])
+    assert {c["k"]: c["twins"] for c in cps} == {7: TWINS_POW10[7], 8: TWINS_POW10[8]}
+    assert [tuple(g) for g in r["maximal_gaps"]] == [g for g in MAXIMAL_GAPS if g[1] < 10**8]
+    assert [v for v in r["race_mod4_sign_changes"] if v > 0][0] == 26861
+
+
+def test_goldbach_small():
+    from nprime.experiments import goldbach_comet
+    res, d = goldbach_comet(20_000)
+    assert res["counterexamples"] == 0
+    assert d["r"][d["evens"] == 100][0] == 6

@@ -1,0 +1,8 @@
+{
+ "N": 2000000,
+ "min_r_above_4": 1,
+ "counterexamples": 0,
+ "ratio_mean": 0.9647374461148575,
+ "ratio_sd": 0.010703990779964768,
+ "n_sampled": 4017
+}

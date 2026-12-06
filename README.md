@@ -28,6 +28,7 @@ nprime animate polar-zoom --out zoom.mp4                   # or .gif / .webm
 nprime animate explicit --out explicit.gif                 # π(x) rebuilt from zeta zeros
 nprime score                                    # formula fault table
 nprime atlas --out atlas/                       # rebuild every phase-1 figure and result
+nprime atlas2 --out atlas/ --upto 1e12          # phase 2a: twins, gaps, races, Goldbach (about 10 min)
 ```
 
 ```python
@@ -72,6 +73,19 @@ The full tables are in [`docs/results/SUMMARY.md`](docs/results/SUMMARY.md) and 
 [`web/lab3d/`](web/lab3d/) is a browser 3D lab (three.js) with nine zoomable scenes: residue helix, Ulam cube, Sacks spiral split into Ω(n) sheets, residue torus, Gaussian and Eisenstein primes, quaternion primes, the zeta landscape, prime-gap phase space and Chebyshev races. Live at [nihalsulaiman.com/n-prime/3d/](https://nihalsulaiman.com/n-prime/3d/).
 
 `nprime manifolds` tests whether prime gaps lie on a low-dimensional manifold (correlation dimension, nonlinear prediction, persistent homology, TwoNN, residue torus). Verdict on 964,787 primes near 10⁹: no low-dimensional manifold; the only folds are arithmetic (the residue torus and the mod-3 rule on consecutive gaps). See [docs/research/MANIFOLDS.md](docs/research/MANIFOLDS.md).
+
+## Phase 2a results (statistics pass over every prime to 10^12)
+
+`nprime atlas2 --out atlas/` reproduces these; one parallel pass over all 37.6 billion primes below 10^12 takes 9.4 minutes on 4 cores. Figures 13–18 are in [`docs/figures/`](docs/figures/), raw numbers in `docs/results/P2_*.json`.
+
+| Question | Result |
+|---|---|
+| Twin primes | 1,870,585,220 twin pairs below 10^12; matches OEIS A007508 at every power of ten 10^7..10^12. Hardy–Littlewood 2C₂∫dt/ln²t is off by only −0.0014% at 10^12 |
+| Maximal gaps | All 50 record gaps to 10^12 found and matched to OEIS A005250/A002386 (largest: 540 after 738,832,927,927). Cramér ratio g/ln²p peaks at 0.795 (gap 456 at 25,056,082,087), below 1 as Cramér predicts |
+| Chebyshev's bias | 3 mod 4 leads 1 mod 4 by 63,337 at 10^12; the lead first flips at 26,861; 13,306 lead changes counted prime by prime. 2 mod 3 leads 1 mod 3 by 44,976 |
+| Goldbach | Every even number 4..2·10^6 is a sum of two primes; observed/Hardy–Littlewood = 0.965 ± 0.011 |
+| H4, revisited | Window 10^9..1.02·10^9: KS distance of prime gaps vs Granville's model 0.0046, vs Cramér 0.092, vs exponential 0.124. Gaps divisible by 6: primes 44.7%, Granville 44.8%, Cramér 14.7%. Granville's sieved random model wins |
+| H3, calibrated | Bernoulli permutation null (500 draws): χ² 1,987 vs 2,046 ± 35, two-sided p = 0.088. Polar rays are fully explained by residues; no extra order |
 
 ## Data policy
 

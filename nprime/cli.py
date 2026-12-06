@@ -8,6 +8,7 @@
   nprime animate polar-zoom --out polar.mp4   (or .gif / .webm)
   nprime score                           formula fault-analysis table
   nprime atlas --out atlas/              rebuild every phase-1 figure + results
+  nprime atlas2 --out atlas/ --upto 1e12 phase 2a statistics (twins, record gaps, races, Goldbach)
 """
 from __future__ import annotations
 
@@ -60,6 +61,10 @@ def main(argv=None):
     a.add_argument("--fps", type=int, default=30)
 
     sub.add_parser("score", help="print the formula fault-analysis table")
+
+    a2 = sub.add_parser("atlas2", help="phase 2a: twins, maximal gaps, races, Goldbach, Cramér-Granville to --upto")
+    a2.add_argument("--out", default="atlas")
+    a2.add_argument("--upto", type=_num, default=10**12)
 
     at = sub.add_parser("atlas", help="rebuild all phase-1 figures and results")
     at.add_argument("--out", default="atlas")
@@ -145,6 +150,9 @@ def main(argv=None):
         if not args.quick:
             MF.figure(res, os.path.join(args.out, "fig12_manifold_tests.png"))
         print(args.out)
+    elif args.cmd == "atlas2":
+        from .atlas2 import build as build2
+        build2(args.out, upto=args.upto)
     elif args.cmd == "atlas":
         from .atlas import build
         build(args.out, quick=args.quick)
