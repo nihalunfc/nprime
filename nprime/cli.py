@@ -9,6 +9,7 @@
   nprime score                           formula fault-analysis table
   nprime atlas --out atlas/              rebuild every phase-1 figure + results
   nprime atlas2 --out atlas/ --upto 1e12 phase 2a statistics (twins, record gaps, races, Goldbach)
+  nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
 """
 from __future__ import annotations
@@ -81,6 +82,9 @@ def main(argv=None):
     cs = sub.add_parser("constants", help="phase 6: constants and primes (proven links, formula search vs random baseline, maps)")
     cs.add_argument("--out", default="constants")
     cs.add_argument("--quick", action="store_true")
+    cd = sub.add_parser("candidates", help="phase 5: N Prime's own candidate equations N1-N4, scored and visualised")
+    cd.add_argument("--out", default="candidates")
+    cd.add_argument("--quick", action="store_true")
     cr = sub.add_parser("creative", help="phase 2b: new ways of seeing the primes (angles, nature, constants)")
     cr.add_argument("--out", default="creative")
     cr.add_argument("--quick", action="store_true")
@@ -157,6 +161,11 @@ def main(argv=None):
         s = run_constants(args.out, quick=args.quick)
         print(f"{s['tests']} formula-search tests, {len(s['significant'])} significant after Holm, "
               f"{sum(r['kind'] == 'phys' for r in s['significant'])} of them physical; figures and results in {args.out}/  [{s['seconds']} s]")
+    elif args.cmd == "candidates":
+        from .candidates import run as run_candidates
+        r = run_candidates(args.out, quick=args.quick)
+        print(f"N1 best A = {r['N1']['best_A']} (+{r['N1']['gain_vs_euler']:.1%} primes vs Euler); "
+              f"N4 decodes {r['N4']['decoded_ok']}; figures and candidates.json in {args.out}/  [{r['seconds']} s]")
     elif args.cmd == "creative":
         from . import creative as CR
         CR.build(out=args.out, quick=args.quick, only=args.only)
