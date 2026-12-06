@@ -3,10 +3,12 @@
 import { build } from 'esbuild';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { ORDER, SCENES } from './src/scenes.js';
+import { SEEING, SEEING_ORDER } from './src/seeing.js';
+Object.assign(SCENES, SEEING);
 const out = process.argv[2] || 'dist';
 await build({ entryPoints: ['src/main.js'], bundle: true, minify: true, format: 'esm', outfile: `${out}/lab3d.js`, legalComments: 'none', target: 'es2020' });
 const v = Date.now().toString(36);
-for (const id of ORDER) {
+for (const id of [...ORDER, ...SEEING_ORDER]) {
   const d = SCENES[id];
   mkdirSync(`${out}/${id}`, { recursive: true });
   writeFileSync(`${out}/${id}/index.html`, `<!doctype html>
@@ -20,4 +22,4 @@ for (const id of ORDER) {
 </body></html>
 `);
 }
-console.log('built', ORDER.length, 'scenes into', out);
+console.log('built', ORDER.length + SEEING_ORDER.length, 'scenes into', out);
