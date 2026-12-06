@@ -95,3 +95,10 @@ def test_creative_layouts():
     ux, uy = ulam_coords(25)
     assert (ux[0], uy[0]) == (0, 0) and (ux[1], uy[1]) == (1, 0)
     assert len(set(zip(ux.tolist(), uy.tolist()))) == 25
+
+
+def test_explained_gallery_figure(tmp_path):
+    from nprime import explained as E
+    out = E.gaps(str(tmp_path / "gaps.jpg"), N=10**5)
+    from PIL import Image
+    assert Image.open(out).size[0] > 1000
