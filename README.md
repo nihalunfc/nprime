@@ -29,6 +29,7 @@ nprime animate explicit --out explicit.gif                 # π(x) rebuilt from 
 nprime score                                    # formula fault table
 nprime atlas --out atlas/                       # rebuild every phase-1 figure and result
 nprime atlas2 --out atlas/ --upto 1e12          # phase 2a: twins, gaps, races, Goldbach (about 10 min)
+nprime atlas3 --out atlas/ --upto 1e13 --work /tmp/w3   # phase 2b: past 10^12 (about 2.5 h on 4 cores)
 nprime creative --out creative/                 # phase 2b: new angles, time, nature, constants (about 4 min)
 nprime gallery --out gallery/                   # the explained web gallery: labelled, colour-coded figures (about 20 s)
 nprime constants --out constants/               # Phase 6: constants and primes, formula search vs random baseline (about 15 s)
@@ -90,6 +91,19 @@ The full tables are in [`docs/results/SUMMARY.md`](docs/results/SUMMARY.md) and 
 | Goldbach | Every even number 4..2·10^6 is a sum of two primes; observed/Hardy–Littlewood = 0.965 ± 0.011 |
 | H4, revisited | Window 10^9..1.02·10^9: KS distance of prime gaps vs Granville's model 0.0046, vs Cramér 0.092, vs exponential 0.124. Gaps divisible by 6: primes 44.7%, Granville 44.8%, Cramér 14.7%. Granville's sieved random model wins |
 | H3, calibrated | Bernoulli permutation null (500 draws): χ² 1,987 vs 2,046 ± 35, two-sided p = 0.088. Polar rays are fully explained by residues; no extra order |
+
+## Phase 2b results (past 10^12)
+
+`nprime atlas3 --upto 1e13 --work DIR` runs three exact methods, each checked against published values: a full sieve pass over all 346 billion primes below 10^13 (2 h 14 min on 4 cores), exact π(x) by Lucy's recursion (Meissel–Lehmer family, no sieve) to 10^16, and exact window sieves of width 10^10 at 10^9 … 10^18. Expensive passes are cached in `DIR` (never in the repo). Figures 19–24 in [`docs/figures/`](docs/figures/), numbers in [`docs/results/P2b_SUMMARY.md`](docs/results/P2b_SUMMARY.md).
+
+| Question | Result |
+|---|---|
+| π(x) | π(10^13) = 346,065,536,839 by sieve and by Lucy; π(10^14), π(10^15), π(10^16) = 279,238,341,033,925 by Lucy. All equal OEIS A006880 |
+| Twin primes | 15,834,664,872 pairs below 10^13 (A007508 ✓). In windows up to 10^18, twins ÷ Hardy–Littlewood = 1 ± 0.0005 |
+| Record gaps | 55 below 10^13, identical to the published list (largest 674 after 7,177,162,611,713). Window maxima at 10^14–10^18 fall to g/ln²p ≈ 0.43–0.53 |
+| Mod-4 race | 194,367 terms of A007350 (leader changes, ties keep the leader) and 418,933 primes where the race is −1 (A051025): both exact. All 8 known zones below 10^13 found, the 8th from 9,103,362,505,801 to 9,543,313,015,309 |
+| Last-digit bias | Consecutive primes share a last digit 18.27% of the time at 10^9 and 21.14% at 10^18 (25% if independent). The first-order Lemke Oliver–Soundararajan term overshoots by ~0.5–1.2 points; one fitted second-order term c₂ = −0.92 fits all ten heights |
+| Correction | Phase 2a's "13,306 lead changes" to 10^12 counted crossings of the 0/−1 boundary. Under the standard definition (A007350) there are 5,948 leader changes below 10^12 |
 
 ## Data policy
 
