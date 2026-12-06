@@ -2,25 +2,25 @@
 // at full detail when that fits the point budget and as aggregated density cells when it does not.
 import * as M from './math.js';
 
-const BUDGET = 700_000; // points drawn per layer before switching to density cells
-const fmt = (n) => Math.round(n).toLocaleString('en-US');
-const log10fmt = (n) => (n >= 1e4 ? '10^' + Math.log10(n).toFixed(1).replace('.0', '') + ' (' + fmt(n) + ')' : fmt(n));
+export const BUDGET = 700_000; // points drawn per layer before switching to density cells
+export const fmt = (n) => Math.round(n).toLocaleString('en-US');
+export const log10fmt = (n) => (n >= 1e4 ? '10^' + Math.log10(n).toFixed(1).replace('.0', '') + ' (' + fmt(n) + ')' : fmt(n));
 
 // colour helpers
-function hsl(h, s, l) { // h in [0,1)
+export function hsl(h, s, l) { // h in [0,1)
   const a = s * Math.min(l, 1 - l); const f = (n) => { const k = (n + h * 12) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
   return [f(0), f(8), f(4)];
 }
-const hex = (h) => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
-const C = { prime: hex(0xffd27a), blue: hex(0x4f9dff), orange: hex(0xff8c42), green: hex(0x3ddc97), pink: hex(0xff6fae), violet: hex(0xa48bff), grey: hex(0x59606f), red: hex(0xff5a5a), white: hex(0xe8e8ec) };
-function diverging(z) { // z in standard units: blue deficit, red excess
+export const hex = (h) => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
+export const C = { prime: hex(0xffd27a), blue: hex(0x4f9dff), orange: hex(0xff8c42), green: hex(0x3ddc97), pink: hex(0xff6fae), violet: hex(0xa48bff), grey: hex(0x59606f), red: hex(0xff5a5a), white: hex(0xe8e8ec) };
+export function diverging(z) { // z in standard units: blue deficit, red excess
   const t = Math.max(-1, Math.min(1, z / 3));
   return t >= 0 ? [0.85 + 0.15 * t, 0.85 - 0.6 * t, 0.85 - 0.65 * t] : [0.85 + 0.6 * t, 0.85 + 0.35 * t, 0.85 - 0.1 * t];
 }
 
 // cached sieves
 const cache = {};
-function sieveTo(n) { if (!cache.s || cache.s.n < n) cache.s = M.sieve(Math.max(n, 1e6)); return cache.s; }
+export function sieveTo(n) { if (!cache.s || cache.s.n < n) cache.s = M.sieve(Math.max(n, 1e6)); return cache.s; }
 function omegaTo(n) { // Omega(k) (prime factors with multiplicity) for k <= n
   if (cache.om && cache.om.length > n) return cache.om;
   const om = new Uint8Array(n + 1), ps = M.primesUpTo(n);
@@ -46,6 +46,7 @@ const helix = {
     { id: 'm', label: 'Modulus m (turn length)', type: 'select', value: '30', camera: true, options: [['6', '6'], ['10', '10'], ['30', '30'], ['44', '44 (Sacks/polar arms)'], ['210', '210'], ['710', '710 (polar plot arms)'], ['2310', '2310']] },
     { id: 'N', label: 'Integers up to N', min: 3, max: 8, step: 0.1, log: true, value: 1_000_000, fmt: log10fmt },
     { id: 'pitch', label: 'Height of one turn', min: 0.05, max: 3, step: 0.05, value: 0.6, camera: true },
+    { id: 'col', label: 'Colour primes', type: 'select', value: 'gold', options: [['gold', 'All gold'], ['class', 'One colour per line (the cylinder on Seeing primes)']] },
   ],
   layers: [
     { id: 'primes', label: 'Primes (exact) or prime density per line', color: '#ffd27a' },
@@ -73,7 +74,9 @@ const helix = {
     let cnt = 0; for (let n = n0; n <= n1; n++) if (s.isP(n)) cnt++;
     if (cnt <= BUDGET) {
       const pos = new Float32Array(cnt * 3), col = new Float32Array(cnt * 3), ids = new Float64Array(cnt); let i = 0;
-      for (let n = n0; n <= n1; n++) if (s.isP(n)) { const a = ang(n % m); pos.set([R * Math.cos(a), n / m * pitch, R * Math.sin(a)], 3 * i); col.set(C.prime, 3 * i); ids[i++] = n; }
+      const byClass = ctx.params.col === 'class', uix = new Map(units.map((r, j) => [r, j]));
+      const clr = (r) => (byClass && uix.has(r) ? hsl(uix.get(r) / units.length, 0.8, 0.62) : C.prime);
+      for (let n = n0; n <= n1; n++) if (s.isP(n)) { const a = ang(n % m); pos.set([R * Math.cos(a), n / m * pitch, R * Math.sin(a)], 3 * i); col.set(clr(n % m), 3 * i); ids[i++] = n; }
       ctx.points('primes', pos, col, { size: Math.min(0.9, pitch * 0.8, 2 * Math.PI * R / m * 0.8), minPx: 2, label: (k) => `n = ${fmt(ids[k])}, prime\n≡ ${ids[k] % m} (mod ${m})` });
       if (n1 - n0 < 150_000) {
         const nc = n1 - n0 + 1 - cnt, cp = new Float32Array(nc * 3), cc = new Float32Array(nc * 3), ci = new Float64Array(nc); let j = 0;

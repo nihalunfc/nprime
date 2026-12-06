@@ -32,7 +32,9 @@ nprime atlas2 --out atlas/ --upto 1e12          # phase 2a: twins, gaps, races, 
 nprime atlas3 --out atlas/ --upto 1e13 --work /tmp/w3   # phase 2b: past 10^12 (about 2.5 h on 4 cores)
 nprime creative --out creative/                 # phase 2b: new angles, time, nature, constants (about 4 min)
 nprime gallery --out gallery/                   # the explained web gallery: labelled, colour-coded figures (about 20 s)
+nprime candidates --out candidates/             # Phase 5: N Prime's own candidate equations N1-N4 (about 6 min)
 nprime constants --out constants/               # Phase 6: constants and primes, formula search vs random baseline (about 15 s)
+nprime zetaphys --out zetaphys/                 # Phase 6 K5: where zeta values / Euler products over primes enter physics (about 5 s)
 ```
 
 ```python
@@ -55,6 +57,8 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.experiments` | Tests of the proposal's hypotheses H2–H6 and the prime structure factor |
 | `nprime.layouts`, `render`, `scenes` | Ulam, Sacks, polar (p, p), hexagonal, grids, wheels; splat or density rendering that scales to billions of points |
 | `nprime.constants` | Phase 6: constants catalogue (CODATA 2022, PDG 2024), proven prime products, QED series, running couplings, formula search with a random-constant null and Holm correction ([write-up](docs/research/CONSTANTS.md)) |
+| `nprime.candidates` | Phase 5: candidate equations N1–N4 (optimised quadratics, damped explicit formula, nth-prime locator, gap-coded prime constant), each scored against the classics ([write-up](docs/research/CANDIDATES.md)) |
+| `nprime.zeta_physics` | Phase 6 K5: catalogue of 26 places prime-built numbers enter physics (blackbody, Casimir, Bose–Einstein, BCS, QED, dimers…), each labelled theorem / law / theory / model / analogy and checked three ways ([write-up](docs/research/ZETA_PHYSICS.md)) |
 | `nprime.export` | PNG, GIF, MP4, WebM, wallpaper presets, watermark and metadata |
 
 ## Phase 1 results
@@ -72,6 +76,17 @@ The full tables are in [`docs/results/SUMMARY.md`](docs/results/SUMMARY.md) and 
 | H5: zeta zeros | 12,000 zero spacings fit GUE: ΔlogL(GUE−GOE) = 900, (GUE−Poisson) = 6,398; pair correlation matches Montgomery |
 | Physics | The prime indicator diffracts: Bragg peaks at k = 1/2, 1/3, 1/6, 1/5, … |
 | H6: machine learning | On held-out n ≈ 10^9 (coprime to 210), models on binary digits score AUC 0.50; residues mod 11–37 score 0.72. ML learns divisibility, nothing deeper |
+
+## Phase 5: candidate equations (first draft)
+
+Four candidates designed from the faults above, scored on the same harness. Labelled proven / exact / empirical / known; full write-up in [docs/research/CANDIDATES.md](docs/research/CANDIDATES.md).
+
+| Candidate | Result | Honest status |
+|---|---|---|
+| N1: n² + n + A with A maximising the Bateman–Horn constant | A = 247,757: +24.2% primes vs Euler for n < 10⁷, but composite at n = 0 | known polynomial (rediscovered) |
+| N2: explicit formula, 1,000 zeros, sharp vs damped | error +34 at 10¹² vs −1,476 for R(x); damping rejected | Riemann's formula, measured |
+| N3: nearest prime to π_N⁻¹(n) | exact 41% of the time vs 0.3% for Cipolla (n ≤ 6.6×10⁵) | known approach, measured |
+| N4: gap-coded constant, p_{n+1} = p_n + 2⌊M_n x_n⌋ | 2.4–2.8× fewer digits than Fridman et al. (2019) for 10⁶ primes; still circular | N4u proven for all n; not found in the literature we searched |
 
 ## 3D lab and manifold tests
 

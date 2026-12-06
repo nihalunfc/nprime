@@ -145,3 +145,44 @@ def test_race_reproduces_A007350():
     st = SP.run(10**8)
     r = mod4_race(st["per_segment"], st["segment"])
     assert r["leader_change_first_terms"][:33] == RACE_A007350_FIRST
+
+
+def test_candidates_n1_n4():
+    import numpy as np
+    from nprime import candidates as N
+    from nprime.sieve import primes_between
+    # N1: Bateman-Horn constant of Euler's polynomial (literature: C/2 = 3.3197...)
+    assert abs(N.bh_constant(41, 10**5) / 2 - 3.3197) < 0.01
+    r = N.n1_exact(41, 2000, B_list=(0, 50))
+    assert r["first_failure"] == 40 and r["first_failure_value"] == 41 * 41
+    # N4: the gap-coded constant decodes back to the primes it encodes, both radices
+    ps = primes_between(3, 50_000)[:400]
+    for radix in (N.radix_conj, N.radix_dusart):
+        num, den, _ = N.n4_encode(ps, radix)
+        assert N.n4_decode(num, den, len(ps) - 1, radix) == [int(p) for p in ps]
+    m = N.n4_margins(10**6, 10**5)
+    assert m["worst"][0] == 0.5 and all(r["max_ratio"] < 1 for r in m["by_decade"])
+
+
+def test_candidates_n2_counts():
+    import numpy as np
+    from nprime import candidates as N
+    g = np.array([14.134725141734693, 21.022039638771555, 25.010857580145688, 30.424876125859513,
+                  32.935061587739189, 37.586178158825671, 40.918719012147495, 43.327073280914999])
+    xs = np.array([100.5, 1000.5])
+    parts = N._base_and_T(xs, g)
+    err = N.n2_pi(xs, g, 8, "sharp", parts) - np.array([25, 168])
+    assert np.all(np.abs(err) < 1.0)
+
+
+def test_zeta_physics_checks():
+    from nprime.zeta_physics import prime_logs, build, _clean
+    import nprime.zeta_physics as Z
+    Z.XS = [10**k for k in range(1, 6)]
+    logs, _ = prime_logs(10**5)
+    logs[2.0][10**8] = logs[2.0][10**5]
+    E = _clean(build(logs))
+    ids = {e["id"] for e in E}
+    assert {"stefan-boltzmann", "casimir", "bcs-jump", "bec-tc", "qed-ae-2loop", "dimers", "wien-peak"} <= ids
+    bad = [e["id"] for e in E if e["check"] and not e["check"]["pass"] and e["id"] != "primon-gas"]
+    assert bad == []
