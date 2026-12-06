@@ -78,6 +78,11 @@ def main(argv=None):
     mf.add_argument("--out", default="manifolds")
     mf.add_argument("--quick", action="store_true")
 
+    cr = sub.add_parser("creative", help="phase 2b: new ways of seeing the primes (angles, nature, constants)")
+    cr.add_argument("--out", default="creative")
+    cr.add_argument("--quick", action="store_true")
+    cr.add_argument("--only", nargs="*", default=None, help="subset of visuals to rebuild")
+
     args = ap.parse_args(argv)
 
     if args.cmd == "count":
@@ -144,6 +149,10 @@ def main(argv=None):
             ff = r_.get("first_failure")
             print(f"{r_['name'][:34]:34} {r_['purity']:9.4f} {r_.get('coverage', float('nan')):10.3g} "
                   f"{'-' if ff is None else ff:>9}  {r_['fails_by']}")
+    elif args.cmd == "creative":
+        from . import creative as CR
+        CR.build(out=args.out, quick=args.quick, only=args.only)
+
     elif args.cmd == "manifolds":
         import json, os
         from . import manifolds as MF
