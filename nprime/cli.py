@@ -81,6 +81,10 @@ def main(argv=None):
     cs = sub.add_parser("constants", help="phase 6: constants and primes (proven links, formula search vs random baseline, maps)")
     cs.add_argument("--out", default="constants")
     cs.add_argument("--quick", action="store_true")
+    cr = sub.add_parser("creative", help="phase 2b: new ways of seeing the primes (angles, nature, constants)")
+    cr.add_argument("--out", default="creative")
+    cr.add_argument("--quick", action="store_true")
+    cr.add_argument("--only", nargs="*", default=None, help="subset of visuals to rebuild")
 
     args = ap.parse_args(argv)
 
@@ -153,6 +157,10 @@ def main(argv=None):
         s = run_constants(args.out, quick=args.quick)
         print(f"{s['tests']} formula-search tests, {len(s['significant'])} significant after Holm, "
               f"{sum(r['kind'] == 'phys' for r in s['significant'])} of them physical; figures and results in {args.out}/  [{s['seconds']} s]")
+    elif args.cmd == "creative":
+        from . import creative as CR
+        CR.build(out=args.out, quick=args.quick, only=args.only)
+
     elif args.cmd == "manifolds":
         import json, os
         from . import manifolds as MF
