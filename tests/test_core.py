@@ -118,3 +118,30 @@ def test_constants_links_and_null():
     vals, dec = K.formula_space(["π"], 4)
     i, d = K._nearest(vals, __import__("numpy").array([math.log(math.pi**2 / 6)]))
     assert d[0] < 1e-12 and dec(int(i[0])) == "1/6 · π^2"
+
+
+def test_lucy_compiled_matches_published_and_python():
+    from nprime.lucy import prime_pi as lpi
+    assert [lpi(n) for n in range(30)] == [prime_pi(n) for n in range(30)]
+    assert all(lpi(10**k) == PI_POW10[k] for k in range(1, 12))
+    assert lpi(123456789) == lucy_pi(123456789)
+
+
+def test_window_matches_sieve():
+    from nprime.windows import window
+    P = primes_between(10**6, 3 * 10**6)
+    w = window(10**6, 2 * 10**6, seg=2 * 10**5)
+    g = np.diff(P)
+    assert w["count"] == len(P) and w["twin_pairs"] == int((g == 2).sum())
+    assert w["max_gap"] == int(g.max()) and sum(w["gap_hist"].values()) == len(P) - 1
+    assert w["race_mod4"] == int((P % 4 == 3).sum() - (P % 4 == 1).sum())
+    assert sum(map(sum, w["last_digit_transitions"])) == len(P) - 1
+
+
+def test_race_reproduces_A007350():
+    from nprime import stats_pass as SP
+    from nprime.race import mod4_race
+    from nprime.known import RACE_A007350_FIRST
+    st = SP.run(10**8)
+    r = mod4_race(st["per_segment"], st["segment"])
+    assert r["leader_change_first_terms"][:33] == RACE_A007350_FIRST

@@ -9,6 +9,7 @@
   nprime score                           formula fault-analysis table
   nprime atlas --out atlas/              rebuild every phase-1 figure + results
   nprime atlas2 --out atlas/ --upto 1e12 phase 2a statistics (twins, record gaps, races, Goldbach)
+  nprime atlas3 --out atlas/ --upto 1e13 phase 2b: past 10^12 (full pass, exact pi to 10^16, windows to 10^18)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
 """
 from __future__ import annotations
@@ -66,6 +67,11 @@ def main(argv=None):
     a2 = sub.add_parser("atlas2", help="phase 2a: twins, maximal gaps, races, Goldbach, Cramér-Granville to --upto")
     a2.add_argument("--out", default="atlas")
     a2.add_argument("--upto", type=_num, default=10**12)
+
+    a3 = sub.add_parser("atlas3", help="phase 2b: full pass to --upto, Lucy pi(x) to 10^16, exact windows to 10^18")
+    a3.add_argument("--out", default="atlas")
+    a3.add_argument("--upto", type=_num, default=10**13)
+    a3.add_argument("--work", default="work3", help="cache for the expensive passes (not for the repo)")
 
     at = sub.add_parser("atlas", help="rebuild all phase-1 figures and results")
     at.add_argument("--out", default="atlas")
@@ -174,6 +180,9 @@ def main(argv=None):
     elif args.cmd == "atlas2":
         from .atlas2 import build as build2
         build2(args.out, upto=args.upto)
+    elif args.cmd == "atlas3":
+        from .atlas3 import build as build3
+        build3(args.out, upto=args.upto, work=args.work)
     elif args.cmd == "atlas":
         from .atlas import build
         build(args.out, quick=args.quick)
