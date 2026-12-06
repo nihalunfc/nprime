@@ -153,11 +153,12 @@ def build(out="atlas", quick=False, log=print):
         ax.set_xscale("log"); ax.set_xlim(FLOOR / 3, 3); ax.set_xlabel(lab)
     axs[0].set_title("Fig. 4  The fault map: only the sieve is pure and complete")
     from matplotlib.lines import Line2D
-    axs[1].legend(handles=[Line2D([], [], marker="o", ls="", color=c, label=l) for l, c in
-                           (("no fault (algorithm)", S6), ("emits composites", S8), ("misses primes", S1),
-                            ("too costly", S2))], loc="lower left", fontsize=8)
+    fig.legend(handles=[Line2D([], [], marker="o", ls="", color=c, label=l) for l, c in
+                        (("no fault (algorithm)", S6), ("emits composites", S8), ("misses primes", S1),
+                         ("too costly", S2))], loc="upper center", ncol=4, fontsize=8, bbox_to_anchor=(0.55, 0.0))
     _save(fig, os.path.join(F, "fig04_fault_map.png"),
-          "◄ = below 10^-12 (Mills: coverage 10^-82 at n = 6; JSWW: no positive value in random inputs). "
+          "\n◄ = below 10^-12 (Mills: coverage 1e%d at n = %d; JSWW: no positive value in random inputs). " % (
+              math.floor(math.log10([g for g in gens if g["key"] == "mills"][0]["coverage"])), [g for g in gens if g["key"] == "mills"][0]["K"]) +
           "Willans is pure and complete but needs 2^n Wilson tests per prime.")
 
     # Mills + Willans + Rowland
