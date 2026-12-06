@@ -32,6 +32,7 @@ nprime atlas2 --out atlas/ --upto 1e12          # phase 2a: twins, gaps, races, 
 nprime creative --out creative/                 # phase 2b: new angles, time, nature, constants (about 4 min)
 nprime gallery --out gallery/                   # the explained web gallery: labelled, colour-coded figures (about 20 s)
 nprime constants --out constants/               # Phase 6: constants and primes, formula search vs random baseline (about 15 s)
+nprime zetaphys --out zetaphys/                 # Phase 6 K5: where zeta values / Euler products over primes enter physics (about 5 s)
 ```
 
 ```python
@@ -54,6 +55,7 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.experiments` | Tests of the proposal's hypotheses H2–H6 and the prime structure factor |
 | `nprime.layouts`, `render`, `scenes` | Ulam, Sacks, polar (p, p), hexagonal, grids, wheels; splat or density rendering that scales to billions of points |
 | `nprime.constants` | Phase 6: constants catalogue (CODATA 2022, PDG 2024), proven prime products, QED series, running couplings, formula search with a random-constant null and Holm correction ([write-up](docs/research/CONSTANTS.md)) |
+| `nprime.zeta_physics` | Phase 6 K5: catalogue of 26 places prime-built numbers enter physics (blackbody, Casimir, Bose–Einstein, BCS, QED, dimers…), each labelled theorem / law / theory / model / analogy and checked three ways ([write-up](docs/research/ZETA_PHYSICS.md)) |
 | `nprime.export` | PNG, GIF, MP4, WebM, wallpaper presets, watermark and metadata |
 
 ## Phase 1 results
