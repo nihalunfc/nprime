@@ -9,6 +9,7 @@
   nprime score                           formula fault-analysis table
   nprime atlas --out atlas/              rebuild every phase-1 figure + results
   nprime atlas2 --out atlas/ --upto 1e12 phase 2a statistics (twins, record gaps, races, Goldbach)
+  nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
 """
 from __future__ import annotations
 
@@ -69,6 +70,9 @@ def main(argv=None):
     at = sub.add_parser("atlas", help="rebuild all phase-1 figures and results")
     at.add_argument("--out", default="atlas")
     at.add_argument("--quick", action="store_true")
+
+    ga = sub.add_parser("gallery", help="explained gallery: every web visual with labels, legends and region colours")
+    ga.add_argument("--out", default="gallery")
 
     mf = sub.add_parser("manifolds", help="test whether prime gaps live on a low-dimensional manifold (M1-M6)")
     mf.add_argument("--out", default="manifolds")
@@ -156,6 +160,9 @@ def main(argv=None):
     elif args.cmd == "atlas":
         from .atlas import build
         build(args.out, quick=args.quick)
+    elif args.cmd == "gallery":
+        from .explained import build as build_gallery
+        build_gallery(args.out)
 
 
 if __name__ == "__main__":

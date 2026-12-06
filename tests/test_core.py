@@ -84,3 +84,10 @@ def test_goldbach_small():
     res, d = goldbach_comet(20_000)
     assert res["counterexamples"] == 0
     assert d["r"][d["evens"] == 100][0] == 6
+
+
+def test_explained_gallery_figure(tmp_path):
+    from nprime import explained as E
+    out = E.gaps(str(tmp_path / "gaps.jpg"), N=10**5)
+    from PIL import Image
+    assert Image.open(out).size[0] > 1000
