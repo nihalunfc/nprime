@@ -1,8 +1,10 @@
-# Phase 3: constants and primes
+# Phase 6: constants and primes
 
+
+Phase 6 was added to the proposal in v1.1 (6 Dec 2026). It is a separate research line that runs alongside phases 2–5, so its number marks when it was added, not an order of work.
 **Question (nihal, 6 Dec 2026).** The universal constants are universal only under stated conditions. Map how the mathematical and physical constants interact where they meet, try every combination of one or more of them, and see whether the primes take part in any of the connections.
 
-**Command.** `nprime constants --out constants/` (about 15 s; `--quick` for a smaller run). Writes `results.json`, `results.md` and figures `c01`–`c07`. A copy of the outputs is in [`docs/results/P3_constants.md`](../results/P3_constants.md) and [`docs/figures/constants/`](../figures/constants/).
+**Command.** `nprime constants --out constants/` (about 15 s; `--quick` for a smaller run). Writes `results.json`, `results.md` and figures `c01`–`c07`. A copy of the outputs is in [`docs/results/P6_constants.md`](../results/P6_constants.md) and [`docs/figures/constants/`](../figures/constants/).
 
 ## Three kinds of evidence, never mixed
 

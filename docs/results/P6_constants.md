@@ -1,6 +1,6 @@
-# Phase 3: constants and primes, results
+# Phase 6: constants and primes, results
 
-Generated 2026-12-06T19:15:44Z in 13.8 s, primes to 1e+08.
+Generated 2026-12-06T19:18:38Z in 15.0 s, primes to 1e+08.
 
 ## Proven links through the primes (numerical check)
 

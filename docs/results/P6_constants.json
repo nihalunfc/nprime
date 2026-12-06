@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T19:15:44Z",
+ "generated": "2026-12-06T19:18:38Z",
  "primes_upto": 100000000,
  "catalogue": [
   {
@@ -2939,7 +2939,7 @@
   "qed_at_mZ": 128.38217445152677
  },
  "tests": 123,
- "seconds": 13.8,
+ "seconds": 15.0,
  "figures": [
   "c01_network",
   "c02_products",

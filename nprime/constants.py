@@ -1,4 +1,4 @@
-"""Phase 3: constants and primes.
+"""Phase 6: constants and primes.
 
 Do the universal constants (mathematical and physical) connect to each other,
 and do primes take part in those connections? This module answers that with
@@ -712,7 +712,7 @@ def run(out="constants", quick=False):
 
 
 def _markdown(s):
-    L = ["# Phase 3: constants and primes, results", "",
+    L = ["# Phase 6: constants and primes, results", "",
          f"Generated {s['generated']} in {s['seconds']} s, primes to {s['primes_upto']:.0e}.", "",
          "## Proven links through the primes (numerical check)", "",
          "| Product or sum over primes p ≤ x | Converges to | Theorem | rel. error at largest x |", "|---|---|---|---|"]

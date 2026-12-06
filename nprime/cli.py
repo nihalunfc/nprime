@@ -78,7 +78,7 @@ def main(argv=None):
     mf.add_argument("--out", default="manifolds")
     mf.add_argument("--quick", action="store_true")
 
-    cs = sub.add_parser("constants", help="phase 3: constants and primes (proven links, formula search vs random baseline, maps)")
+    cs = sub.add_parser("constants", help="phase 6: constants and primes (proven links, formula search vs random baseline, maps)")
     cs.add_argument("--out", default="constants")
     cs.add_argument("--quick", action="store_true")
 
