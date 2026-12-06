@@ -29,6 +29,7 @@ nprime animate explicit --out explicit.gif                 # π(x) rebuilt from 
 nprime score                                    # formula fault table
 nprime atlas --out atlas/                       # rebuild every phase-1 figure and result
 nprime atlas2 --out atlas/ --upto 1e12          # phase 2a: twins, gaps, races, Goldbach (about 10 min)
+nprime gallery --out gallery/                   # the explained web gallery: labelled, colour-coded figures (about 20 s)
 ```
 
 ```python
