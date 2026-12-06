@@ -34,3 +34,18 @@ console.log('all math tests passed');
 const z3 = M.zeta(-3, 50); close(z3[0], -1116.7403422286238, 1e-6); close(z3[1], -743.11768891862636, 1e-6);
 const z4 = M.zeta(0.2, 5); close(z4[0], 0.66191692251601132, 1e-11); close(z4[1], 0.26608978932655678, 1e-11);
 console.log('extra zeta ok');
+// layouts used by the Seeing-primes scenes
+{
+  let x = 0, y = 0, n = 1, step = 1, d = 0; const dirs = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  assert.equal(M.ulamN(0, 0), 1);
+  while (n < 40000) { for (let r = 0; r < 2; r++) { const [dx, dy] = dirs[d % 4]; for (let s2 = 0; s2 < step && n < 40000; s2++) { x += dx; y += dy; n++; assert.equal(M.ulamN(x, y), n); } d++; } step++; }
+  for (const o of [1, 4, 8]) { const N = 4 ** o, seen = new Set(); for (let k = 0; k < N; k++) { const [a, b] = M.hilbertD2xy(o, k); assert.equal(M.hilbertXy2d(o, a, b), k); seen.add(a * 4096 + b); if (k) { const [c, e] = M.hilbertD2xy(o, k - 1); assert.equal(Math.abs(a - c) + Math.abs(b - e), 1); } } assert.equal(seen.size, N); }
+  // aligned 2^j blocks of the Hilbert curve hold one run of 4^j consecutive indices
+  for (let bx = 0; bx < 16; bx++) for (let by = 0; by < 16; by++) { const ds = []; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) ds.push(M.hilbertXy2d(6, bx * 4 + i, by * 4 + j)); ds.sort((a, b) => a - b); assert.equal(ds[15] - ds[0], 15); assert.equal(ds[0] % 16, 0); }
+  const N = 256, re = new Float64Array(N), im = new Float64Array(N); for (let i = 0; i < N; i++) re[i] = Math.cos(i * 0.7) + (i % 5);
+  const r0 = Float64Array.from(re); M.fft(re, im);
+  for (let k = 0; k < N; k += 7) { let a = 0, b = 0; for (let i = 0; i < N; i++) { a += r0[i] * Math.cos(-2 * Math.PI * k * i / N); b += r0[i] * Math.sin(-2 * Math.PI * k * i / N); } close(a, re[k], 1e-9); close(b, im[k], 1e-9); }
+  assert.deepEqual([1, 2, 6, 10, 12, 30, 210, 360].map(M.totient), [1, 1, 2, 4, 4, 8, 48, 96]);
+  assert.deepEqual([1, 2, 4, 6, 9, 30, 210].map(M.mobius), [1, -1, 0, 1, 0, -1, 1]);
+  console.log('layout tests ok');
+}

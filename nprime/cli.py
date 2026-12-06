@@ -85,6 +85,11 @@ def main(argv=None):
     cd = sub.add_parser("candidates", help="phase 5: N Prime's own candidate equations N1-N4, scored and visualised")
     cd.add_argument("--out", default="candidates")
     cd.add_argument("--quick", action="store_true")
+    zp = sub.add_parser("zetaphys", help="phase 6 K5: every place zeta values / Euler products over primes enter physics, each checked")
+    zp.add_argument("--out", default="zetaphys")
+    cm = sub.add_parser("constmap", help="phase 6 K6: data + viewer for the interactive constants map")
+    cm.add_argument("--results", default="constants/results.json", help="results.json from `nprime constants`")
+    cm.add_argument("--out", default="constmap")
     cr = sub.add_parser("creative", help="phase 2b: new ways of seeing the primes (angles, nature, constants)")
     cr.add_argument("--out", default="creative")
     cr.add_argument("--quick", action="store_true")
@@ -166,6 +171,15 @@ def main(argv=None):
         r = run_candidates(args.out, quick=args.quick)
         print(f"N1 best A = {r['N1']['best_A']} (+{r['N1']['gain_vs_euler']:.1%} primes vs Euler); "
               f"N4 decodes {r['N4']['decoded_ok']}; figures and candidates.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "zetaphys":
+        from .zeta_physics import run as run_zp
+        s = run_zp(args.out)
+        print(f"{len(s['entries'])} entries, {s['checks_passed']}/{s['checks']} checks pass, primes to 1e8; "
+              f"catalogue.json, results.md and figures in {args.out}/  [{s['seconds']} s]")
+    elif args.cmd == "constmap":
+        from .constmap import run as run_constmap
+        d = run_constmap(args.results, args.out)
+        print(f"{len(d['nodes'])} constants, {len(d['edges'])} links -> {args.out}/map-data.json, map.js, map.css")
     elif args.cmd == "creative":
         from . import creative as CR
         CR.build(out=args.out, quick=args.quick, only=args.only)

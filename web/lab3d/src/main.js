@@ -4,6 +4,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { SCENES } from './scenes.js';
+import { SEEING } from './seeing.js';
+Object.assign(SCENES, SEEING);
 
 const CSS = `
 html,body{margin:0;height:100%;background:#07090d;color:#e8e8ec;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
@@ -86,7 +88,7 @@ function start() {
 
   // ---------- panel ----------
   const P = el('div', { id: 'panel' });
-  P.appendChild(el('p', { className: 'eb' }, '<a href="/n-prime/3d/">N Prime 3D lab</a> · <a href="/n-prime/">N Prime</a>'));
+  P.appendChild(el('p', { className: 'eb' }, def.back ? `<a href="${def.back[0]}">${def.back[1]}</a> · <a href="/n-prime/3d/">3D lab</a> · <a href="/n-prime/">N Prime</a>` : '<a href="/n-prime/3d/">N Prime 3D lab</a> · <a href="/n-prime/">N Prime</a>'));
   const head = el('div'); head.style.display = 'flex'; head.style.justifyContent = 'space-between'; head.style.gap = '8px';
   head.appendChild(el('h1', {}, def.title));
   const tog = el('button', {}, 'Hide'); head.appendChild(tog);
@@ -145,14 +147,24 @@ function start() {
   vsec.appendChild(al);
   const row = el('div', { className: 'row' });
   const bR = el('button', {}, 'Recompute now'), bH = el('button', {}, 'Reset view'), bP = el('button', {}, 'Save PNG'), bS = el('button', {}, 'Copy link'), bA = el('button', {}, 'Spin');
-  row.append(bR, bH, bA, bP, bS); vsec.append(row, stat); body.appendChild(vsec);
+  row.append(bR, bH, bA, bP, bS);
+  // camera angle sliders: azimuth = compass direction the camera looks from, elevation = height above the ground plane
+  const angIn = {}, angOut = {};
+  for (const [k, lab, lo, hi] of [['az', 'Camera azimuth', -180, 180], ['el', 'Camera elevation', -89, 89.9]]) {
+    const l = el('label', {}, lab + ' <span class="v"></span>'); angOut[k] = l.querySelector('.v');
+    const i = el('input', { type: 'range', min: lo, max: hi, step: 0.1, value: 0 }); angIn[k] = i;
+    i.oninput = () => setAngles(Number(angIn.az.value), Number(angIn.el.value));
+    i.onchange = () => { if (auto.checked) build('view'); };
+    vsec.append(l, i);
+  }
+  vsec.append(row, stat); body.appendChild(vsec);
   if (def.findings) { const f = el('div', { className: 'sec' }); f.appendChild(el('h2', {}, 'What it shows')); f.appendChild(el('ul', { className: 'findings' }, def.findings.map((x) => `<li>${x}</li>`).join(''))); body.appendChild(f); }
   body.appendChild(el('p', { style: 'font-size:12px;color:#8d93a8;margin-top:10px' }, 'Drag to orbit, right-drag or two fingers to pan, scroll or pinch to zoom toward the cursor. Hover a point to read it. Everything is computed in your browser. Code: <a href="https://github.com/nihalunfc/nprime/tree/main/web/lab3d">MIT on GitHub</a>. Images CC BY 4.0, credit N Prime, nihalsulaiman.com.'));
 
   // ---------- context for scenes ----------
   const ctx = {
     THREE, scene, camera, controls, layers, params, renderer,
-    clear(id) { const g = layers[id]; while (g.children.length) { const o = g.children.pop(); o.geometry?.dispose(); o.material?.dispose?.(); } },
+    clear(id) { const g = layers[id]; while (g.children.length) { const o = g.children.pop(); o.geometry?.dispose(); o.material?.map?.dispose?.(); o.material?.dispose?.(); } },
     points(id, pos, col, opt = {}) {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos instanceof Float32Array ? pos : new Float32Array(pos), 3));
@@ -195,9 +207,23 @@ function start() {
     const h = new URLSearchParams();
     for (const p of def.params) h.set(p.id, p.type === 'check' ? (params[p.id] ? '1' : '0') : params[p.id]);
     for (const L of def.layers) h.set('L' + L.id, layers[L.id].visible ? '1' : '0');
+    h.set('cam', [...camera.position.toArray(), ...controls.target.toArray()].map((x) => +x.toPrecision(6)).join(','));
     history.replaceState(null, '', '#' + h.toString());
   }
   function changed(p) { writeHash(); if (p.camera) resetView(); build('params'); }
+  function setAngles(az, el) {
+    const d = camera.position.distanceTo(controls.target), a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el);
+    camera.position.set(controls.target.x + d * Math.cos(e) * Math.sin(a), controls.target.y + d * Math.sin(e), controls.target.z + d * Math.cos(e) * Math.cos(a));
+    controls.update(); showAngles();
+  }
+  function showAngles() {
+    const o = camera.position.clone().sub(controls.target), d = o.length() || 1;
+    const az = THREE.MathUtils.radToDeg(Math.atan2(o.x, o.z)), elv = THREE.MathUtils.radToDeg(Math.asin(Math.max(-1, Math.min(1, o.y / d))));
+    if (document.activeElement !== angIn.az) angIn.az.value = az.toFixed(1);
+    if (document.activeElement !== angIn.el) angIn.el.value = elv.toFixed(1);
+    angOut.az.textContent = az.toFixed(1) + '°'; angOut.el.textContent = elv.toFixed(1) + '°';
+  }
+  controls.addEventListener('change', showAngles);
   function resetView() { const c = def.camera(params); camera.position.set(...c.pos); controls.target.set(...(c.target || [0, 0, 0])); camera.up.set(...(c.up || [0, 1, 0])); controls.update(); }
   bH.onclick = () => { resetView(); build('reset'); };
   bR.onclick = () => build('manual');
@@ -230,7 +256,16 @@ function start() {
     else tip.style.display = 'none';
   });
 
-  addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+  // keep the scene centred in the space the panel leaves free (wide screens only)
+  function frame() {
+    camera.aspect = innerWidth / innerHeight;
+    const shift = innerWidth > 900 && !P.classList.contains('closed') ? -(P.offsetWidth + 12) / 2 : 0;
+    if (shift) camera.setViewOffset(innerWidth, innerHeight, shift, 0, innerWidth, innerHeight); else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', () => { frame(); renderer.setSize(innerWidth, innerHeight); });
+  tog.addEventListener('click', frame);
+  frame();
   const scaleV = new THREE.Vector2();
   function loop() {
     requestAnimationFrame(loop); controls.update();
@@ -241,6 +276,8 @@ function start() {
   }
   def.init?.(ctx);
   resetView();
+  if (hash.has('cam')) { const c = hash.get('cam').split(',').map(Number); if (c.length === 6 && c.every(Number.isFinite)) { camera.position.set(c[0], c[1], c[2]); controls.target.set(c[3], c[4], c[5]); controls.update(); } }
+  showAngles();
   build('init');
   loop();
 }

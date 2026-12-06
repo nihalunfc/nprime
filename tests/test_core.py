@@ -146,3 +146,16 @@ def test_candidates_n2_counts():
     parts = N._base_and_T(xs, g)
     err = N.n2_pi(xs, g, 8, "sharp", parts) - np.array([25, 168])
     assert np.all(np.abs(err) < 1.0)
+
+
+def test_zeta_physics_checks():
+    from nprime.zeta_physics import prime_logs, build, _clean
+    import nprime.zeta_physics as Z
+    Z.XS = [10**k for k in range(1, 6)]
+    logs, _ = prime_logs(10**5)
+    logs[2.0][10**8] = logs[2.0][10**5]
+    E = _clean(build(logs))
+    ids = {e["id"] for e in E}
+    assert {"stefan-boltzmann", "casimir", "bcs-jump", "bec-tc", "qed-ae-2loop", "dimers", "wien-peak"} <= ids
+    bad = [e["id"] for e in E if e["check"] and not e["check"]["pass"] and e["id"] != "primon-gas"]
+    assert bad == []
