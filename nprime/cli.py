@@ -1,0 +1,140 @@
+"""Command line: ``nprime <command>``.
+
+  nprime count 1e10                      exact pi(x), segmented sieve
+  nprime verify --upto 1e10              check pi(10^k) against published values
+  nprime store build data/primes --upto 1e9    write the gap-byte store
+  nprime render ulam --size 4096 --out ulam.png [--overlay euler]
+  nprime wallpaper polar --preset iphone --out wall.png
+  nprime animate polar-zoom --out polar.mp4   (or .gif / .webm)
+  nprime score                           formula fault-analysis table
+  nprime atlas --out atlas/              rebuild every phase-1 figure + results
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+
+
+def _num(s):
+    return int(float(s))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="nprime", description="N Prime: a visual atlas of the primes")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    c = sub.add_parser("count", help="exact pi(x)")
+    c.add_argument("x", type=_num)
+
+    v = sub.add_parser("verify", help="verify pi(10^k) against published values")
+    v.add_argument("--upto", type=_num, default=10**10)
+
+    s = sub.add_parser("store", help="build or verify the gap-byte prime store")
+    s.add_argument("action", choices=["build", "verify"])
+    s.add_argument("path")
+    s.add_argument("--upto", type=_num, default=10**9)
+
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--out", required=True)
+    common.add_argument("--theme", default="night", choices=["night", "paper", "aurora"])
+    common.add_argument("--academic", action="store_true", help="no visible watermark (metadata credit kept)")
+    common.add_argument("--corner", default="auto", choices=["auto", "br", "bl", "tr", "tl"])
+    common.add_argument("--n", type=_num, default=None, help="how many integers / radius (scene-specific)")
+    common.add_argument("--overlay", default=None, help="formula key to overlay (euler, legendre, fung_ruby, euler79)")
+
+    r = sub.add_parser("render", parents=[common], help="render a still")
+    r.add_argument("scene", choices=["ulam", "sacks", "polar", "hex", "wheel", "density"])
+    r.add_argument("--size", default="2048", help="N or WxH")
+
+    w = sub.add_parser("wallpaper", parents=[common], help="render a still at a wallpaper preset")
+    w.add_argument("scene", choices=["ulam", "sacks", "polar", "hex", "wheel", "density"])
+    w.add_argument("--preset", default="4k")
+
+    a = sub.add_parser("animate", parents=[common], help="render an animation (.gif, .mp4, .webm)")
+    a.add_argument("scene", choices=["polar-zoom", "explicit"])
+    a.add_argument("--size", default="1280")
+    a.add_argument("--frames", type=int, default=240)
+    a.add_argument("--fps", type=int, default=30)
+
+    sub.add_parser("score", help="print the formula fault-analysis table")
+
+    at = sub.add_parser("atlas", help="rebuild all phase-1 figures and results")
+    at.add_argument("--out", default="atlas")
+    at.add_argument("--quick", action="store_true")
+
+    args = ap.parse_args(argv)
+
+    if args.cmd == "count":
+        from .sieve import prime_pi
+        t = time.perf_counter()
+        print(f"pi({args.x:,}) = {prime_pi(args.x):,}   [{time.perf_counter() - t:.2f} s]")
+    elif args.cmd == "verify":
+        from .sieve import pi_checkpoints
+        from .known import PI_POW10
+        ks = [k for k in PI_POW10 if 10**k <= args.upto]
+        t = time.perf_counter()
+        got = pi_checkpoints([10**k for k in ks])
+        ok = True
+        for k in ks:
+            good = got[10**k] == PI_POW10[k]
+            ok &= good
+            print(f"pi(10^{k:<2}) = {got[10**k]:>16,}   published {PI_POW10[k]:>16,}   {'OK' if good else 'FAIL'}")
+        print(f"{'ALL OK' if ok else 'MISMATCH'}   [{time.perf_counter() - t:.1f} s]")
+        sys.exit(0 if ok else 1)
+    elif args.cmd == "store":
+        from .store import write_store, verify_store
+        if args.action == "build":
+            write_store(args.path, args.upto)
+        sys.exit(0 if verify_store(args.path) else 1)
+    elif args.cmd in ("render", "wallpaper"):
+        from .scenes import SCENES
+        from .export import save_png, WALLPAPERS
+        if args.cmd == "wallpaper":
+            W, H = WALLPAPERS[args.preset]
+        else:
+            W, H = (map(int, args.size.lower().split("x")) if "x" in args.size.lower()
+                    else (int(args.size), int(args.size)))
+        kw = dict(width=W, height=H, theme=args.theme)
+        if args.n:
+            kw["n"] = args.n
+        if args.overlay and args.scene in ("ulam", "sacks"):
+            kw["overlay"] = args.overlay
+        img = SCENES[args.scene](**kw)
+        save_png(img, args.out, academic=args.academic, corner=args.corner,
+                 meta={"Description": f"nprime {args.cmd} {args.scene}"})
+        print(args.out)
+    elif args.cmd == "animate":
+        from .scenes import ANIMATIONS
+        from .export import save_gif, save_video
+        W, H = (map(int, args.size.lower().split("x")) if "x" in args.size.lower()
+                else (int(args.size), int(args.size)))
+        kw = dict(width=W, height=H, theme=args.theme)
+        if args.scene == "polar-zoom":
+            kw["frames"] = args.frames
+            if args.n:
+                kw["end"] = args.n
+        frames = ANIMATIONS[args.scene](**kw)
+        if args.out.endswith(".gif"):
+            save_gif(list(frames), args.out, fps=min(args.fps, 25), academic=args.academic, corner=args.corner)
+        else:
+            save_video(frames, args.out, fps=args.fps, academic=args.academic, corner=args.corner)
+        print(args.out)
+    elif args.cmd == "score":
+        from . import harness as Hn
+        rows = [Hn.score_sieve(10**9)] + [Hn.score_polynomial(k) for k in ("euler", "legendre", "fung_ruby", "euler79")] \
+            + [Hn.score_jsww(20_000), Hn.score_mills(6), Hn.score_willans(12), Hn.score_rowland(), Hn.score_mersenne(200), Hn.score_fermat()]
+        print(f"{'formula':34} {'purity':>9} {'coverage':>10} {'1st fail':>9}  fails by")
+        for r_ in rows:
+            ff = r_.get("first_failure")
+            print(f"{r_['name'][:34]:34} {r_['purity']:9.4f} {r_.get('coverage', float('nan')):10.3g} "
+                  f"{'-' if ff is None else ff:>9}  {r_['fails_by']}")
+    elif args.cmd == "atlas":
+        from .atlas import build
+        build(args.out, quick=args.quick)
+
+
+if __name__ == "__main__":
+    main()

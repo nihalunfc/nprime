@@ -1,0 +1,13 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# Prime datasets are regenerated locally, never committed (see docs/DATA.md)
+data/
+store/
+*.npg
+*.npy
+# Full-size renders go to GitHub Releases / the website, not the repo
+atlas/
+!docs/atlas/
+*.mp4
+*.webm
