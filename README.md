@@ -31,6 +31,7 @@ nprime atlas --out atlas/                       # rebuild every phase-1 figure a
 nprime atlas2 --out atlas/ --upto 1e12          # phase 2a: twins, gaps, races, Goldbach (about 10 min)
 nprime creative --out creative/                 # phase 2b: new angles, time, nature, constants (about 4 min)
 nprime gallery --out gallery/                   # the explained web gallery: labelled, colour-coded figures (about 20 s)
+nprime constants --out constants/               # Phase 6: constants and primes, formula search vs random baseline (about 15 s)
 ```
 
 ```python
@@ -52,6 +53,7 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.harness` | One scoring harness: coverage, purity, cost, first failure |
 | `nprime.experiments` | Tests of the proposal's hypotheses H2–H6 and the prime structure factor |
 | `nprime.layouts`, `render`, `scenes` | Ulam, Sacks, polar (p, p), hexagonal, grids, wheels; splat or density rendering that scales to billions of points |
+| `nprime.constants` | Phase 6: constants catalogue (CODATA 2022, PDG 2024), proven prime products, QED series, running couplings, formula search with a random-constant null and Holm correction ([write-up](docs/research/CONSTANTS.md)) |
 | `nprime.export` | PNG, GIF, MP4, WebM, wallpaper presets, watermark and metadata |
 
 ## Phase 1 results

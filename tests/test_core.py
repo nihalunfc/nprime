@@ -102,3 +102,19 @@ def test_explained_gallery_figure(tmp_path):
     out = E.gaps(str(tmp_path / "gaps.jpg"), N=10**5)
     from PIL import Image
     assert Image.open(out).size[0] > 1000
+
+
+def test_constants_links_and_null():
+    import math
+    from nprime import constants as K
+    rows = {r["key"]: r for r in K.prime_products(10**5)}
+    assert rows["zeta2"]["relerr"][-1] < 1e-5          # Euler product -> pi^2/6
+    assert rows["mertens3"]["relerr"][-1] < 1e-2       # Mertens' third theorem
+    assert K.fibonacci_law(3000)["failures"] == []     # p | F(p - (5|p))
+    cat = K.catalogue()
+    q = K.qed_electron_anomaly(K.by_sym(cat)["α⁻¹"]["value"])
+    ae = K.by_sym(cat)["aₑ"]
+    assert abs(q["value"] - ae["value"]) < 5 * ae["unc"]
+    vals, dec = K.formula_space(["π"], 4)
+    i, d = K._nearest(vals, __import__("numpy").array([math.log(math.pi**2 / 6)]))
+    assert d[0] < 1e-12 and dec(int(i[0])) == "1/6 · π^2"
