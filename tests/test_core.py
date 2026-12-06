@@ -118,3 +118,16 @@ def test_constants_links_and_null():
     vals, dec = K.formula_space(["π"], 4)
     i, d = K._nearest(vals, __import__("numpy").array([math.log(math.pi**2 / 6)]))
     assert d[0] < 1e-12 and dec(int(i[0])) == "1/6 · π^2"
+
+
+def test_zeta_physics_checks():
+    from nprime.zeta_physics import prime_logs, build, _clean
+    import nprime.zeta_physics as Z
+    Z.XS = [10**k for k in range(1, 6)]
+    logs, _ = prime_logs(10**5)
+    logs[2.0][10**8] = logs[2.0][10**5]
+    E = _clean(build(logs))
+    ids = {e["id"] for e in E}
+    assert {"stefan-boltzmann", "casimir", "bcs-jump", "bec-tc", "qed-ae-2loop", "dimers", "wien-peak"} <= ids
+    bad = [e["id"] for e in E if e["check"] and not e["check"]["pass"] and e["id"] != "primon-gas"]
+    assert bad == []
