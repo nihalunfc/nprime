@@ -16,6 +16,11 @@ jobs:
       - run: pytest -q tests
       - run: nprime verify --upto 1e9
       - run: nprime render ulam --size 512 --overlay euler --out /tmp/ulam.png
+      - name: constants map (data + physics checks)
+        run: |
+          nprime constants --quick --out /tmp/c
+          nprime constmap --results /tmp/c/results.json --out /tmp/cm
+          node web/constmap/test.cjs /tmp/cm/map-data.json
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10
