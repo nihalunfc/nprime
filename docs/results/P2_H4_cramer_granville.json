@@ -1,0 +1,18 @@
+{
+ "window": [
+  1000000000,
+  1020000000
+ ],
+ "y": 13,
+ "n_primes": 964787,
+ "ks_primes_vs_exp": 0.12373883587405729,
+ "ks_primes_vs_cramer": 0.09181199103915041,
+ "ks_primes_vs_granville": 0.0045813992728259145,
+ "ks_cramer_vs_exp": 0.0470652783337185,
+ "share_gap_mult6_primes": 0.4473126683015715,
+ "share_gap_2_primes": 0.06377372805990136,
+ "share_gap_mult6_cramer": 0.14681583619387759,
+ "share_gap_2_cramer": 0.04620616220269848,
+ "share_gap_mult6_granville": 0.44777306248546656,
+ "share_gap_2_granville": 0.06504438926352855
+}
