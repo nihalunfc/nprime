@@ -31,6 +31,8 @@ jobs:
         run: nprime onset --quick --out /tmp/onset
       - name: zeta zeros vs nuclear spectra (quick Monte Carlo, public data)
         run: nprime zetanuclear --quick --cache /tmp/zn_cache --out /tmp/zn
+      - name: collatz study (quick sizes)
+        run: nprime collatz --quick --out /tmp/cz
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10
