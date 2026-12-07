@@ -697,7 +697,7 @@ def check_primes(out, quick):
     fig.suptitle("Ramanujan and the primes: one open (RH-equivalent) and one proven", color=INK, x=0.01, ha="left", fontsize=16, fontweight="bold")
     fig.tight_layout()
     _finish(fig, os.path.join(out, "r04_robin_rprimes.jpg"))
-    return dict(passed=res, ramanujan_primes_first=R[:10], R_over_p2n=ratio, ineq_violations_at_primes=[int(v) for v in bad], ineq_lim=LIM,
+    return dict(passed=res, ramanujan_primes_first=R[:10], R_over_p2n=ratio, ineq_violations_at_primes=dict(count=int(len(bad)), first=[int(v) for v in bad[:10]], last=[int(v) for v in bad[-10:]]), ineq_lim=LIM,
                 lucy_38358837677=dict(pi_x=h0[1], pi_x_over_e=h0[2]), robin_N=NR, robin_exceptions=[int(v) for v in viol],
                 omega_mean=mean_w, loglogN=math.log(math.log(NR)), landau=counts, R_minus_pi=rx, seconds=round(time.time() - t, 1))
 
