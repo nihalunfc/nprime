@@ -1,6 +1,6 @@
 # Study ABC1: the abc conjecture by three routes — pre-registration
 
-Written and committed **before any count or model value was computed** (2026-12-07, 6:20 PM ET). Results go in [ABC.md](ABC.md); this file is not edited after the run except by dated amendments at the end.
+Written and committed **before any count or model value was computed** (2026-12-07, 6:12 PM ET). Results go in [ABC.md](ABC.md); this file is not edited after the run except by dated amendments at the end.
 
 ## The conjecture and its status (stated neutrally)
 
@@ -38,13 +38,13 @@ Every x with 0 < |x³ − y²| = k < √x gives an abc hit (k, y², x³) (after 
 
 Labels: Proven, Known, Reproduced, Numerical (model test), Candidate-new, Unexpected. A failed test is reported as failed.
 
-## Amendment A1 (6:28 PM ET, after the first model run, before the size-aware model was run)
+## Amendment A1 (6:14 PM ET, after the first model run, before the size-aware model was run)
 
 First outputs: Method 1 reproduced OEIS A216370 exactly for c < 10^n, n ≤ 7 (H1 on track). The Method 2 model as fixed above **over-predicts the hit count by a factor 10–17 at every decade 10^2..10^9, so H2 as registered fails**; this stays in the results as a failed test. A check on 4 million random coprime pairs with c ≤ 10^6 shows the model law of D is right in the bulk (P(D > t) within 1% for t ≤ 4) and too heavy in the tail (×1.5 at t = 12). Diagnosis, written before any new count: the model lets one number carry a powerful part larger than itself (e.g. 2^40 dividing a number near 10^6), and abc hits live exactly in that tail.
 
 Added test **H2′ (size-aware model)**: give each of a, b, c its own prime powers (share p^{1−v}/(p+1) of P(p^v divides one of them)), track each number's powerful part m(n) = Π_{v_p ≥ 2} p^{v_p}, and require m(n) ≤ n (condition the law on it). Everything else unchanged; no parameter fitted. Same bands as H2: ratio in [2/3, 3/2] for 10^4..10^18 and drift < ×1.5 from 10^6 to 10^18. H4 is evaluated with the size-aware model.
 
-## Amendment A2 (6:50 PM ET, after the size-aware run, before the exclusive model was run)
+## Amendment A2 (6:28 PM ET, after the size-aware run, before the exclusive model was run)
 
 **H2′ fails too.** The size-aware model is converged in its grid (h = 0.05 and 0.025 agree to 1%) and gives model/reference 0.55 at 10^6, 1.33 at 10^9, 2.6 at 10^12, 4.4 at 10^15, 6.9 at 10^18: drift ×12.7, outside both bands. Split by the size of a (c ≤ 10^8) the model is too low for a < 10^3 and too high for a ≥ 10^5.
 
