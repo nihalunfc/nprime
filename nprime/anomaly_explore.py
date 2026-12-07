@@ -239,7 +239,10 @@ def _x1_tables(gmax=400):
             g1, g2 = 2 * (i + 1), 2 * (j + 1)
             H = (0, g1, g1 + g2)
             s3 = sing(H)
-            lag[(g1, g2)] = (s3,) + (moments(H) if s3 > 0 else (0.0, 0.0))
+            if s3 > 0:
+                lag[(g1, g2)] = (s3,) + moments(H) + (factorial_moment(H, 3), factorial_moment(H, 4))
+            else:
+                lag[(g1, g2)] = (0.0, 0.0, 0.0, 0.0, 0.0)
     _X1["lag"] = lag
     return _X1
 
@@ -303,14 +306,14 @@ def predictions_x1(obs: dict) -> dict:
                 row = np.zeros(q)
                 np.add.at(row, (a0 + gs) % q, fc)
                 res[s, qi, a0, :q] = obs["res"][s, qi, a0, :q].sum() * row / row.sum()
-        unn = S2 * np.exp(_log_p0(L, A, B)) / L ** 2  # same order as the joint
+        unn = S2 * np.exp(_log_p0(L, A, B, C, D)) / L ** 2  # same order as the joint
         for i in range(NLAG):
             for j in range(NLAG):
                 g1, g2 = 2 * (i + 1), 2 * (j + 1)
-                s3, a3, b3 = T["lag"][(g1, g2)]
+                s3, a3, b3, c3, d3 = T["lag"][(g1, g2)]
                 if s3 == 0:
                     continue
-                joint = s3 * np.exp(_log_p0(L, a3, b3)) / L ** 3
+                joint = s3 * np.exp(_log_p0(L, a3, b3, c3, d3)) / L ** 3
                 R = joint / (L * unn[g1 // 2 - 1] * unn[g2 // 2 - 1])
                 lag[s, i, j] = gaps_obs[s, g1 // 2] * gaps_obs[s, g2 // 2] / n_b[s] * R
     out["gaps"] = gp; out["res"] = res; out["lag"] = lag

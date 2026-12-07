@@ -68,19 +68,19 @@
   },
   "T2-res": {
    "n": 108,
-   "bh": 4,
-   "rep": 1,
+   "bh": 2,
+   "rep": 0,
    "first": 0,
    "median_absZ": 1.1344171882646323,
    "rms_window_z": 0.9966546673467217
   },
   "T2-lag": {
    "n": 112,
-   "bh": 39,
-   "rep": 33,
-   "first": 2,
-   "median_absZ": 1.9979704255484982,
-   "rms_window_z": 1.5980817236584488
+   "bh": 0,
+   "rep": 0,
+   "first": 0,
+   "median_absZ": 0.8137698676450074,
+   "rms_window_z": 0.9830964418338949
   }
  },
  "gap_orders": [
@@ -2941,13 +2941,13 @@
   }
  },
  "summary_higher": {
-  "started": "2026-12-07T21:19:43Z",
-  "finished": "2026-12-07T21:26:02Z",
+  "started": "2026-12-07T22:22:05Z",
+  "finished": "2026-12-07T22:27:27Z",
   "n_tests": 316,
   "bh_q": 0.01,
-  "n_bh": 59,
-  "n_replicated": 50,
-  "n_first_order": 7,
+  "n_bh": 18,
+  "n_replicated": 16,
+  "n_first_order": 5,
   "by_tier": {
    "T1": {
     "n": 56,
@@ -2957,9 +2957,9 @@
    },
    "T2": {
     "n": 260,
-    "bh": 59,
-    "replicated": 50,
-    "first_order": 7
+    "bh": 18,
+    "replicated": 16,
+    "first_order": 5
    }
   }
  }
