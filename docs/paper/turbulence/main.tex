@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\Rel}{\mathrm{Re}_\lambda}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+
+\title{Ranking intermittency models with a dissipation-range bridge test:\\ public and independent DNS, the Sabra shell model to $\mathrm{Re}=10^9$,\\ and an entropy--flatness relation}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 \\ \small Draft v1.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The anomalous scaling exponents $\zeta_p$ of velocity structure functions in turbulence are reproduced by several cascade models that cannot be told apart by fits at moderate order. We measure $\zeta_p$ ($p\le 8$, extended self-similarity) in a public direct numerical simulation (DNS) of forced isotropic turbulence (NREL OEDI ``Multiple Scalar Mixing'', $256^3$, $\Rel\approx 91$) and in an independent pseudo-spectral DNS written for this study ($128^3$, $\Rel\approx 83$). The two agree on every longitudinal exponent to within $0.003$ and on the transverse exponents to within $0.02$. Among six models, only the two-parameter log-Poisson family fits longitudinal and transverse exponents of both data sets and of the Sabra shell model; K41 and the $\beta$-model fail everywhere, and the parameter-free She--L\'ev\^eque formula fails for transverse exponents. Fits with $p\le 8$ cannot determine the log-Poisson codimension $C$, which is degenerate with $\beta$. We then use the multifractal bridge between inertial exponents and the Reynolds-number growth of gradient moments as a model discriminator. In the Sabra shell model over $10^3\le \mathrm{Re}\le 10^9$ the gradient flatness grows as $\mathrm{Re}^{0.230\pm0.011}$; the log-Poisson fit predicts $0.233$, the $p$-model $0.221$, K62 $0.207$ and She--L\'ev\^eque $0.181$. In a DNS series at $4\le\Rel\le 28$ the derivative flatness crosses its Gaussian value at $\Rel\approx 6.6$. Finally, the Kullback--Leibler divergence of increment distributions from a Gaussian scales as $\DKL\propto (F-3)^{0.97}$ in DNS and $(F-3)^{0.96}$ in Sabra, linear rather than the quadratic law of Castaing's log-normal mixture. Horizontal visibility graphs of velocity and dissipation signals differ from phase-randomised surrogates by only 3--7\% in total variation, a negative result. Code and the data-access pipeline are open.
+\end{abstract}
+
+\section{Introduction}
+
+Kolmogorov's 1941 theory (K41) predicts structure functions $S_p(r)=\langle|\delta u(r)|^p\rangle\propto r^{\zeta_p}$ with $\zeta_p=p/3$ in the inertial range~\citep{K41}. Measurements show $\zeta_p<p/3$ for $p>3$: small scales are intermittent~\citep{Frisch1995}. No derivation of $\zeta_p$ from the Navier--Stokes equations exists. Phenomenological models---log-normal (K62)~\citep{K62}, $\beta$-model~\citep{FrischSulemNelkin1978}, $p$-model~\citep{MeneveauSreenivasan1987}, She--L\'ev\^eque (SL)~\citep{SheLeveque1994} and the log-Poisson family~\citep{Dubrulle1994,SheWaymire1995}---fit measured exponents up to $p\approx 8$ comparably well. Exponents at large $p$, where models differ most, need very long records.
+
+This paper does three things with open tools. (i) It measures $\zeta_p$ in a public DNS that, to our knowledge, has not been used for this purpose, and checks it against an independent DNS. (ii) It uses the multifractal relation between inertial exponents and the Reynolds-number growth of gradient moments~\citep{PaladinVulpiani1987,Nelkin1990,Benzi1991} not as a consistency check but as a discriminator between models that fit $p\le 8$ equally well. (iii) It tests two less standard descriptors---the relative entropy of increment distributions and horizontal visibility graphs~\citep{Luque2009}---and reports where they add information and where they do not.
+
+\section{Data and methods}
+
+\paragraph{Public DNS.} The NREL OEDI data set ``Multiple Scalar Mixing''~\citep{NREL2026} contains forced isotropic turbulence on a $256^3$ periodic grid, viscosity $\nu=0.025$, 302 snapshots over $t\in[0,0.3]$ (about 2.7 large-eddy times), stored as HDF5 on Amazon S3. The velocity field is identical in all 27 files (they differ in scalar initial conditions). We read seven snapshots ($t=0,0.05,\dots,0.3$) by HTTP range requests. From the spectra: $\Rel=85$--$95$ (mean $91$), $k_{\max}\eta=1.03$, $L/\eta\approx 95$.
+
+\paragraph{Own DNS.} A pseudo-spectral solver in rotational form with 2/3 dealiasing, integrating-factor Heun stepping (CFL 0.4) and constant-power forcing on $|k|\le 2.5$ (injection $\varepsilon=0.1$ exactly). $128^3$, $\nu=3.2\times10^{-3}$, $\Rel\approx 83$, $k_{\max}\eta=1.06$, eight snapshots one time unit ($\approx 0.5$ large-eddy time) apart after a spin-up of eight units. A low-Reynolds series ($48^3$--$96^3$, $\nu=0.2$ to $0.017$, $k_{\max}\eta\ge 2.3$) was run for 40 time units each.
+
+\paragraph{Shell model.} Sabra~\citep{LvovSabra1998} with $\lambda=2$, $(a,b,c)=(1,-\tfrac12,-\tfrac12)$, constant-power forcing on the first two shells, RK4 with exact viscous integrating factor; 14 viscosities $\nu=0.3$ to $10^{-9}$ (10 to 31 shells), $2\times10^5$ stored samples per run. Structure functions use the energy flux $\Pi_n$~\citep{LvovSabra1998}: $S_p(k_n)=\langle|\Pi_n|^{p/3}\rangle\propto k_n^{p/3-\zeta_p}$, fitted over shells where $\langle|\Pi_n|\rangle$ is within 15\% of its plateau.
+
+\paragraph{Exponents.} Longitudinal and transverse increments along all three axes; ESS~\citep{BenziESS1993}: slope of $\log S_p$ against $\log S_3$ for $10\eta\le r\le 0.8L$, so $\zeta_3\equiv1$. Errors are snapshot-to-snapshot standard errors; snapshots are partly correlated, so these are lower bounds.
+
+\section{Results}
+
+\subsection{Exponents and model scores}
+
+Figure~\ref{fig:exp} and Table~\ref{tab:z} give the exponents. The two DNS, which share no code, forcing or grid, agree within $0.003$ (longitudinal) and $0.02$ (transverse). Transverse exponents are more intermittent ($\zeta_6^T=1.59$ vs $\zeta_6^L=1.79$), as known at moderate $\Rel$~\citep{Chen1997,Iyer2020}.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccccccc}\toprule
+ & $p=1$ & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\midrule
+NREL, L & 0.357 & 0.690 & 1 & 1.287 & 1.551 & 1.795 & 2.020 & 2.226\\
+Own DNS, L & 0.358 & 0.691 & 1 & 1.285 & 1.549 & 1.793 & 2.018 & 2.225\\
+NREL, T & 0.390 & 0.720 & 1 & 1.235 & 1.431 & 1.592 & 1.721 & 1.820\\
+Own DNS, T & 0.391 & 0.721 & 1 & 1.234 & 1.430 & 1.593 & 1.728 & 1.839\\
+Sabra, $\mathrm{Re}=10^9$ & 0.400 & 0.724 & 1.005 & 1.259 & 1.494 & 1.718 & 1.935 & 2.148\\
+SL & 0.364 & 0.696 & 1 & 1.280 & 1.538 & 1.778 & 2.001 & 2.211\\\bottomrule
+\end{tabular}
+\caption{Scaling exponents (ESS). Standard errors $0.005$ for $p\le5$, rising to $0.024$--$0.036$ at $p=8$.}\label{tab:z}
+\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/exponents.pdf}
+\caption{Left: $\zeta_p$ for both DNS (filled: longitudinal, open: transverse) and Sabra at $\mathrm{Re}=10^9$. Right: anomaly $\zeta_p-p/3$.}\label{fig:exp}\end{figure}
+
+RMS errors over $p=1..8$: K41 0.21 (L) and 0.40 (T); $\beta$-model 0.09--0.20; K62 0.005--0.007 (L, $\mu=0.20$--$0.21$) but 0.027--0.032 (T, $\mu=0.41$); $p$-model 0.007--0.008 (L, $p_1=0.70$) and 0.020--0.027 (T, $p_1=0.78$); SL 0.011--0.012 (L) but 0.18--0.19 (T) and 0.045 for Sabra; log-Poisson 0.000--0.007 on all five sets. In log-Poisson, $\zeta_p=(1-\Delta)p/3+\Delta(1-\beta^{p/3})/(1-\beta)$ with $\Delta=C(1-\beta)$, and $C$ is read as the codimension of the most singular structures~\citep{SheLeveque1994,Dubrulle1994}. Profiling $C$ at fixed values shows it is not identified by $p\le 8$: for own-DNS longitudinal exponents $\chi^2=4.3,\,1.1,\,0.4$ (8 points) at $C=1,2,3$; transverse exponents reject $C=1$ ($\chi^2=21$--$29$). Direct inspection of the NREL fields gives the expected geometry: connected regions of enstrophy above 8 or 16 times the mean are tube-like (median $1-\lambda_2/\lambda_1=0.89$--$0.93$ from the inertia tensor), dissipation regions are sheet-like (median $1-\lambda_3/\lambda_2=0.85$--$0.89$)~\citep{She1990}.
+
+\subsection{The bridge test}
+
+In the multifractal formalism a velocity increment with local exponent $h$ occurs with probability $\propto (r/L)^{C(h)}$, $C(h)=\sup_p[\zeta_p-ph]$, and is dissipated at $\eta_h\propto \mathrm{Re}^{-1/(1+h)}$~\citep{PaladinVulpiani1987}. Gradient moments then scale as $\langle|\partial u|^q\rangle\propto \mathrm{Re}^{-m(q)}$ with $m(q)=\min_h[q(h-1)+C(h)]/(1+h)$~\citep{Nelkin1990,Frisch1995}, and the flatness as $F\propto\mathrm{Re}^{\chi}$, $\chi=-[m(4)-2m(2)]$. Given a model for $\zeta_p$ there is no free parameter, but $C(h)$ near the saddle points depends on the continuation of $\zeta_p$ beyond the fitted orders, so models that agree for $p\le8$ can predict different $\chi$.
+
+For Sabra we use the gradient signal $g=\sum_n k_n\,\mathrm{Re}\,u_n$ and fit $\log F_g$ against $\log\mathrm{Re}$ over the ten runs with $\mathrm{Re}\ge 10^3$: $\chi=0.230\pm0.011$ (jackknife). With each model fitted to the Sabra exponents at $\mathrm{Re}=10^9$: log-Poisson $0.233$, $p$-model $0.221$, K62 $0.207$, SL $0.181$ (Fig.~\ref{fig:bridge}, left). The log-Poisson prediction agrees within $0.3\sigma$; SL is excluded at $4.5\sigma$ and K62 at $2.1\sigma$. The bridge relation itself was verified on the GOY shell model by Benzi et al.~\citep{Benzi1991}; the use here is as a ranking test among models that fit the inertial exponents.
+
+In DNS the same calculation with NREL longitudinal exponents predicts $F\propto\Rel^{0.33\text{--}0.36}$ (all four models; the spread is smaller because $\mathrm{Re}\propto\Rel^2$ compresses the range). Our points ($15\le\Rel\le 91$) give $0.19$, below every model; the range is too close to the onset (next subsection) for an asymptotic test, which needs $\Rel\gtrsim 200$.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/bridge_onset.pdf}
+\caption{Left: Sabra gradient flatness against $\mathrm{Re}$ with the bridge predictions of four models (anchored at $\mathrm{Re}=10^9$; legend gives $\chi$). Right: flatness and skewness of $\partial_x u$ in the DNS series and the two $\Rel\approx 90$ fields; dashed line: crossing of $F=3$.}\label{fig:bridge}\end{figure}
+
+\subsection{Onset of intermittency}
+
+In the DNS series (Fig.~\ref{fig:bridge}, right) the derivative flatness is sub-Gaussian at $\Rel=4.1$ ($F=2.58$, a few forced modes), crosses $3$ at $\Rel\approx6.6$ (log-linear interpolation between $\Rel=5.9$ and $8.5$), and rises to $3.60$ at $\Rel=21$ and $4.7$--$4.8$ at $\Rel\approx 85$--$91$. The skewness grows from $-0.01$ to $-0.44$ over $4\le\Rel\le 21$. This is consistent with the transition to anomalous derivative statistics at low Reynolds number reported by Yakhot and Donzis~\citep{YakhotDonzis2017}. In Sabra, $F_g$ passes $3$ between $\mathrm{Re}=10$ and $30$, with two to three active shells, and the anomaly $2-\zeta_6=0.25$ is already present when the inertial range spans three shells.
+
+\subsection{Relative entropy}
+
+Let $\DKL(r)$ be the Kullback--Leibler divergence of the normalised longitudinal increment PDF from $\mathcal{N}(0,1)$. It decreases from $0.03$ nats at $r=2\eta$ to $10^{-3}$ at $r\sim L$ (Fig.~\ref{fig:ent}). Against the excess flatness, power-law fits give $\DKL\propto(F-3)^{0.97}$ (DNS, $F-3>0.3$) and $(F-3)^{0.96}$ (Sabra, $\mathrm{Re}\,u_n$ on inertial shells, $0.07<F-3<26$), with prefactors $0.018$ and $0.029$. Castaing's log-normal scale mixture~\citep{Castaing1990}, a symmetric one-parameter family, gives $\DKL\propto(F-3)^2$ for weak intermittency and lies a factor 2--4 below the data at $F-3\in[0.5,5]$. For DNS a Gram--Charlier estimate attributes $S^2/12\approx0.015$ nats to skewness $S\approx-0.45$, of the order of the gap; Sabra's $\mathrm{Re}\,u_n$ is symmetric, so there the excess must come from the amplitude distribution. We report the linear relation as an empirical observation.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/entropy.pdf}
+\caption{Left: relative entropy of the increment PDF against $r/\eta$. Right: relative entropy against excess flatness for DNS (all $r$) and Sabra (inertial shells, five viscosities), with Castaing's log-normal mixture.}\label{fig:ent}\end{figure}
+
+\subsection{Visibility graphs: a negative result}
+
+Horizontal visibility graphs~\citep{Luque2009} of 192 line cuts per snapshot (velocity, and $\log\varepsilon$) were compared with phase-randomised surrogates with the same power spectrum. Total-variation distances between the degree distributions are $0.03$ (velocity) and $0.05$--$0.07$ ($\log\varepsilon$); mean degrees agree to 1\%. Degrees $k\ge10$ are 2--3 times more frequent in the data but carry only 0.3--0.7\% of nodes (Fig.~\ref{fig:hvg}). At this resolution the HVG degree distribution is dominated by the spectrum and is a weak probe of intermittency.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/hvg.pdf}
+\caption{HVG degree distributions of NREL line cuts against phase-randomised surrogates and the exact i.i.d.\ law $P(k)=\tfrac13(\tfrac23)^{k-2}$.}\label{fig:hvg}\end{figure}
+
+\subsection{Multiplier memory}
+
+In Sabra, successive log-multipliers $w_n=\ln(|u_{n+1}|/|u_n|)$ are anti-correlated ($-0.21$ to $-0.35$) and share $0.14$--$0.26$ bits of mutual information (shuffle baseline $0.002$). Random-cascade models assume independent multipliers~\citep{ChhabraSreenivasan1992}; that they nevertheless fit $\zeta_p$ suggests the memory mainly affects prefactors.
+
+\section{Discussion}
+
+The results are modest and specific. A one-command pipeline reproduces anomalous exponents from a public data set and an independent solver to $0.003$. Inertial fits at $p\le8$ do not separate the leading models and do not identify the codimension of singular structures; the bridge to the dissipation range does separate them in the shell model, favouring the two-parameter log-Poisson continuation over SL and K62. Whether this ranking holds in Navier--Stokes turbulence requires gradient statistics over a wide range of $\Rel\gtrsim 200$, e.g.\ from the Johns Hopkins database or the BLASTNet forced-HIT sets at $\Rel=390$ and $650$. The entropy--flatness relation is a cheap additional constraint on PDF models; testing it on high-Reynolds-number experimental records is the natural next step. Limitations: moderate $\Rel$; snapshot errors are lower bounds; the Sabra gradient is a proxy; our DNS series uses one forcing scheme.
+
+\paragraph{Data and code.} \url{https://github.com/nihalunfc/nprime} (\texttt{nprime turbulence}; write-up \texttt{docs/research/TURBULENCE.md}; all numbers in \texttt{docs/results/turbulence/results.json}). Public DNS: \url{https://data.openei.org/submissions/8763}.
+
+\begin{thebibliography}{99}\small
+\bibitem{K41} A.~N. Kolmogorov, The local structure of turbulence in incompressible viscous fluid for very large Reynolds numbers, Dokl. Akad. Nauk SSSR 30, 301 (1941).
+\bibitem{K62} A.~N. Kolmogorov, A refinement of previous hypotheses concerning the local structure of turbulence, J. Fluid Mech. 13, 82 (1962).
+\bibitem{Frisch1995} U.~Frisch, \emph{Turbulence: The Legacy of A.~N. Kolmogorov} (Cambridge University Press, 1995).
+\bibitem{FrischSulemNelkin1978} U.~Frisch, P.-L. Sulem, M.~Nelkin, A simple dynamical model of intermittent fully developed turbulence, J. Fluid Mech. 87, 719 (1978).
+\bibitem{MeneveauSreenivasan1987} C.~Meneveau, K.~R. Sreenivasan, Simple multifractal cascade model for fully developed turbulence, Phys. Rev. Lett. 59, 1424 (1987).
+\bibitem{SheLeveque1994} Z.-S. She, E.~L\'ev\^eque, Universal scaling laws in fully developed turbulence, Phys. Rev. Lett. 72, 336 (1994).
+\bibitem{Dubrulle1994} B.~Dubrulle, Intermittency in fully developed turbulence: log-Poisson statistics and generalized scale covariance, Phys. Rev. Lett. 73, 959 (1994).
+\bibitem{SheWaymire1995} Z.-S. She, E.~C. Waymire, Quantized energy cascade and log-Poisson statistics in fully developed turbulence, Phys. Rev. Lett. 74, 262 (1995).
+\bibitem{PaladinVulpiani1987} G.~Paladin, A.~Vulpiani, Degrees of freedom of turbulence, Phys. Rev. A 35, 1971 (1987).
+\bibitem{Nelkin1990} M.~Nelkin, Multifractal scaling of velocity derivatives in turbulence, Phys. Rev. A 42, 7226 (1990).
+\bibitem{Benzi1991} R.~Benzi, L.~Biferale, G.~Paladin, A.~Vulpiani, M.~Vergassola, Multifractality in the statistics of the velocity gradients in turbulence, Phys. Rev. Lett. 67, 2299 (1991).
+\bibitem{BenziESS1993} R.~Benzi, S.~Ciliberto, R.~Tripiccione, C.~Baudet, F.~Massaioli, S.~Succi, Extended self-similarity in turbulent flows, Phys. Rev. E 48, R29 (1993).
+\bibitem{LvovSabra1998} V.~S. L'vov, E.~Podivilov, A.~Pomyalov, I.~Procaccia, D.~Vandembroucq, Improved shell model of turbulence, Phys. Rev. E 58, 1811 (1998).
+\bibitem{NREL2026} S.~Yellapantula, B.~Perry, M.~Mueller, Multiple Scalar Mixing [data set], Open Energy Data Initiative (OEDI), National Renewable Energy Laboratory (2026), \url{https://data.openei.org/submissions/8763}.
+\bibitem{Chen1997} S.~Chen, K.~R. Sreenivasan, M.~Nelkin, N.~Cao, Refined similarity hypothesis for transverse structure functions in fluid turbulence, Phys. Rev. Lett. 79, 2253 (1997).
+\bibitem{Iyer2020} K.~P. Iyer, K.~R. Sreenivasan, P.~K. Yeung, Scaling exponents saturate in three-dimensional isotropic turbulence, Phys. Rev. Fluids 5, 054605 (2020).
+\bibitem{She1990} Z.-S. She, E.~Jackson, S.~A. Orszag, Intermittent vortex structures in homogeneous isotropic turbulence, Nature 344, 226 (1990).
+\bibitem{YakhotDonzis2017} V.~Yakhot, D.~A. Donzis, Emergence of multiscaling in a random-force stirred fluid, Phys. Rev. Lett. 119, 044501 (2017).
+\bibitem{Castaing1990} B.~Castaing, Y.~Gagne, E.~J. Hopfinger, Velocity probability density functions of high Reynolds number turbulence, Physica D 46, 177 (1990).
+\bibitem{Luque2009} B.~Luque, L.~Lacasa, F.~Ballesteros, J.~Luque, Horizontal visibility graphs: exact results for random time series, Phys. Rev. E 80, 046103 (2009).
+\bibitem{ChhabraSreenivasan1992} A.~B. Chhabra, K.~R. Sreenivasan, Scale-invariant multiplier distributions in turbulence, Phys. Rev. Lett. 68, 2762 (1992).
+\end{thebibliography}
+\end{document}
