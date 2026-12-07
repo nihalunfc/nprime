@@ -237,3 +237,17 @@ def test_entropic_time_path_entropy_is_n_ln_x():
     assert abs(S[50] - math.log(27)) < 1e-6
     R, _ = E.et4(runs=4000)
     assert R["all_below_bound"]
+
+
+def test_entropic_time_development():
+    import math
+    from nprime import entropic_time as E
+    R, _ = E.d2_direction(drives=(0.0, 0.1), n=100, histories=2000)
+    assert R["rows"][0]["entropy_production"] == 0.0
+    assert abs(R["rows"][1]["history_entropy_rate"] - math.log(8)) < 0.01
+    Q, _ = E.d5_quantum(n_max=3)
+    assert Q["U_squared_is_minus_identity"]
+    for r in Q["rows"]:
+        assert abs(r["record_entropy"] - r["n_ln3"]) < 1e-4
+        assert abs(r["clock_system_entanglement_recorded"] - r["ln_ticks_plus_1"]) < 1e-4
+        assert r["clock_system_entanglement_coherent"] <= math.log(2) + 1e-4

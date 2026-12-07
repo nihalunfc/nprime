@@ -97,7 +97,7 @@ def main(argv=None):
     cd = sub.add_parser("candidates", help="phase 5: N Prime's own candidate equations N1-N4, scored and visualised")
     cd.add_argument("--out", default="candidates")
     cd.add_argument("--quick", action="store_true")
-    et = sub.add_parser("etime", help="study T1b: entropy-based time in a cavity model (path entropy, clocks, arrow, clock cost)")
+    et = sub.add_parser("etime", help="study T1b: entropy-based time in a cavity model (tests ET1-ET4, development D1-D6)")
     et.add_argument("--out", default="etime")
 
     ar = sub.add_parser("arrow", help="study T1: time, entropy, structure, observation; primon gas; entropy of prime gaps")
@@ -220,7 +220,7 @@ def main(argv=None):
     elif args.cmd == "etime":
         from .entropic_time import run as run_etime
         R = run_etime(args.out)
-        print(f"figures et01-et04 and results.json in {args.out}/  [{R['seconds']} s]")
+        print(f"figures et01-et09 and results.json in {args.out}/  [{R['seconds']} s]")
     elif args.cmd == "arrow":
         from .arrow import run as run_arrow
         R = run_arrow(args.out, quick=args.quick)
