@@ -48,3 +48,13 @@ def fit_power(x, y):
     r = y - np.polyval(p, x)
     r2 = 1 - (r ** 2).sum() / max(((y - y.mean()) ** 2).sum(), 1e-30)
     return float(p[0]), float(np.exp(p[1])), float(r2)
+
+
+def delta_from_spectra(t, spec, kmax, tmin=1.0):
+    """Analyticity-strip width from shell spectra: log E(k) = A - 2 delta k fitted on
+    0.5 kmax <= k <= 0.9 kmax (far dissipation range). Returns (delta(t), t) for t > tmin."""
+    spec = np.asarray(spec, float); k = np.arange(spec.shape[1])
+    sel = (k >= 0.5 * kmax) & (k <= 0.9 * kmax)
+    out = np.array([-np.polyfit(k[sel], np.log(np.maximum(r[sel], 1e-300)), 1)[0] / 2 for r in spec])
+    m = np.asarray(t) > tmin
+    return out[m], np.asarray(t)[m]

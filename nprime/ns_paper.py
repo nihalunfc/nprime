@@ -67,6 +67,8 @@ def write(results_dir, paper=PAPER):
         "ArrQneg": _f([e for e in R["gclm_arrest"] if e["a"] == max(x["a"] for x in R["gclm_arrest"])][0]["q_measured"], 2),
         "TGSslope": _f(tg.get("S_slope", float("nan")), 2),
         "TGdexp": _f(tg.get("delta_exponent") or float("nan"), 2),
+        "TGdruns": ", ".join(f"{r:.0f}" for r in sorted(tg.get("delta_runs", []))),
+        "TGepsmax": f"{[2 * e['nu'] * e['Zmax'] for e in R['tg'].values() if e['nu'] and abs(1 / e['nu'] - 1600) < 1][0]:.4f}",
     }
     with open(os.path.join(paper, "numbers.tex"), "w") as f:
         for k, v in m.items():

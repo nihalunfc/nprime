@@ -11,7 +11,7 @@ from multiprocessing import Pool
 import numpy as np
 
 from .ns_models import gclm_run, hl_run, tg_run
-from .ns_analysis import fit_blowup, predicted_arrest_exponent, fit_power
+from .ns_analysis import fit_blowup, predicted_arrest_exponent, fit_power, delta_from_spectra
 
 A_VALUES = [-1.0, -0.5, 0.0, 0.25, 0.5, 0.6, 0.7, 0.8, 1.0]
 
@@ -99,8 +99,12 @@ def analyse(raw, plan):
         R["hl"][_name("hl", nu, N)] = e
     for nu, N, tmax in plan["tg"]:
         d = load(raw, "tg", nu, N, tmax)
-        dl = d["delta"]; ok = np.isfinite(dl) & (dl > 0)
-        R["tg"][_name("tg", nu, N, tmax)] = dict(
+        if "spec" in d:
+            dl, _ = delta_from_spectra(d["t"], d["spec"], N // 3)
+        else:
+            dl = d["delta"][d["t"] > 1.0]
+        ok = np.isfinite(dl) & (dl > 0)
+        R["tg"][_name("tg", nu, N, tmax)] = dict(spectra=bool("spec" in d),
             nu=nu, Re=(1 / nu if nu else None), N=N, Zmax=float(d["Z"].max()), tZmax=float(d["t"][np.argmax(d["Z"])]),
             winfmax=float(d["winf"].max()), Smax=float(np.nanmax(d["S"][1:])),
             delta_min=float(dl[ok].min()) if ok.any() else None, kmax_delta_min=float(dl[ok].min() * (N // 3)) if ok.any() else None)
@@ -149,12 +153,17 @@ def analyse(raw, plan):
             p_, c_, r2_ = fit_power([-a for a in A_], [pts[a]["wpk"] for a in A_])
             on[f"{nu:g}"] = dict(a=A_, wpk=[pts[a]["wpk"] for a in A_], p=-p_, C=c_, r2=r2_)
     R["gclm_onset"] = on
-    tgv = [(e["nu"], e["Smax"], e["delta_min"]) for e in R["tg"].values() if e["nu"]]
-    if len(tgv) >= 3:
-        nus, sm, dm = map(np.array, zip(*sorted(tgv)))
+    sv = sorted((e["nu"], e["Smax"]) for e in R["tg"].values() if e["nu"])
+    dv = sorted((e["nu"], e["delta_min"]) for e in R["tg"].values()
+                if e["nu"] and e["spectra"] and e["delta_min"] and e["kmax_delta_min"] > 1)
+    if len(sv) >= 3:
+        nus, sm = map(np.array, zip(*sv))
         R["tg_scaling"] = dict(S_slope=float(np.polyfit(np.log(1 / nus), sm, 1)[0]),
-                               delta_exponent=fit_power(1 / nus, dm)[0] if np.all(dm) else None,
-                               kolmogorov_delta_exponent=-0.75, kolmogorov_S_slope=0.75)
+                               kolmogorov_delta_exponent=-0.75, kolmogorov_S_slope=0.75, delta_exponent=None)
+        if len(dv) >= 3:
+            n2, dm = map(np.array, zip(*dv))
+            R["tg_scaling"]["delta_exponent"] = fit_power(1 / n2, dm)[0]
+            R["tg_scaling"]["delta_runs"] = [float(1 / n) for n in n2]
     return R
 
 

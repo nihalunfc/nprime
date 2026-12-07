@@ -35,7 +35,7 @@ Fourier pseudo-spectral, 2/3 dealiasing, RK4 with an integrating factor, adaptiv
 1. **Hou–Luo wall model: the scaling argument works, and viscosity wins slowly.**
    Inviscid collapse at T ≈ 2.09 with c_ω ≈ 0.68, c_ℓ ≈ 2.72 in the fitting window
    (γ ≈ 4, pre-asymptotic; Chen–Hou's Boussinesq profile has γ = 2.92). Every viscous run
-   from ν = 10⁻² to 10⁻⁵ stops. Peak vorticity grows like **ν^−0.185** (R² = 0.9999),
+   from ν = 10⁻² to 3×10⁻⁵ stops. Peak vorticity grows like **ν^−0.185** (R² = 0.9999),
    between the predictions 1/(2γ−1) = 0.144 (our γ) and 0.207 (Chen–Hou γ). The smallest
    width shrinks like ν^0.62 (predicted 0.57–0.60). The steepest θ slope grows like ν^−0.45
    (predicted 2q). Each tenfold drop in viscosity buys a factor 1.53 in peak vorticity:
@@ -50,16 +50,19 @@ Fourier pseudo-spectral, 2/3 dealiasing, RK4 with an integrating factor, adaptiv
    terms ignores how they are aligned.
 3. **Onset of viscous survival.** In this family the switch lies between a = −0.05 (γ ≈ 1.12,
    stopped) and a = 0 (γ = 1, survives): empirically, viscous survival here goes with γ ≤ 1,
-   not γ ≤ 1/2. Hypothesis **H-NS1** (speculative, model-specific): in the gCLM family the
-   viscous blow-up threshold is a = 0 exactly. See the finer runs in `results.json` (`chk`).
+   not γ ≤ 1/2. Approaching the switch from below, the stopped peak grows like **|a|^−2**
+   (p = 2.13 at ν = 10⁻³, 1.92 at 3×10⁻³, R² ≥ 0.9998). Where viscosity stops the growth, the
+   peak follows ν^−q with q 1.27–1.43 times the prediction 1/(2γ−1). Hypothesis **H-NS1**
+   (speculative, model-specific): in the gCLM family the viscous blow-up threshold is a = 0
+   exactly, approached as |a|^−2. Finer runs are in `results.json` (`chk`).
 4. **Non-collapsing blow-ups (a ≥ 0.5)** keep a width of order one and blow up with or
    without viscosity, as the argument predicts (a = 1/2 matches the exact solution with T = π).
    At a = 1 the datum −sin x is an exact steady state of the De Gregorio equation; at a = 0.8
    nothing has blown up by t = 6.
 5. **Taylor–Green vortex:** no sign of a singularity at Re = 100–800 (resolved) or 1600
    (under-resolved on 128³, used qualitatively). Peak enstrophy grows with Re as expected;
-   the analyticity strip stays open; peak spectral entropy grows like ~0.7 ln Re
-   (Kolmogorov count 3/4).
+   the analyticity strip stays open and its minimum shrinks like Re^−0.76 over the resolved
+   runs (Kolmogorov −3/4); peak spectral entropy grows like ~0.6 ln Re.
 6. **Entropy view: negative result.** The Shannon entropy of the enstrophy spectrum counts
    active scales well for spread-out turbulence, but under-reports a localised collapse: in the
    Hou–Luo model it grows like 0.20 ln(1/ν) while ln(1/ℓ_min) grows like 0.62 ln(1/ν),

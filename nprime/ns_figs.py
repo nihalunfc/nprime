@@ -127,10 +127,13 @@ def make_all(out):
         c = RED if nu == 0 else SEQ(i / max(len(plan["tg"]) - 1, 1))
         lab = "no viscosity" if nu == 0 else f"Re = {1 / nu:.0f}"
         ax[0].plot(d["t"], d["Z"], color=c, label=lab)
-        dl = d["delta"]; ok = np.isfinite(dl) & (dl > 0)
-        ax[1].semilogy(d["t"][ok], dl[ok], color=c)
+        if "spec" in d:
+            from .ns_analysis import delta_from_spectra
+            dl, td = delta_from_spectra(d["t"], d["spec"], N // 3)
+            ok = np.isfinite(dl) & (dl > 0)
+            ax[1].semilogy(td[ok], dl[ok], color=c)
         ax[2].plot(d["t"], d["S"], color=c)
-    ax[1].axhline(2 / (128 // 3), color=GREY, ls=":", lw=1); ax[1].text(0.2, 2.2 / (128 // 3), "grid limit (128³)", fontsize=8, color=GREY)
+    ax[1].axhline(1 / (128 // 3), color=GREY, ls=":", lw=1); ax[1].text(1.2, 1.1 / (128 // 3), "grid limit, 128³ (δ·k_max = 1)", fontsize=8, color=GREY)
     ax[0].set_xlabel("time"); ax[0].set_ylabel("enstrophy (½⟨|ω|²⟩)"); ax[0].legend(fontsize=8, frameon=False)
     ax[1].set_xlabel("time"); ax[1].set_ylabel("analyticity width δ"); ax[2].set_xlabel("time"); ax[2].set_ylabel("spectral entropy S (nats)")
     _style(ax[0], "3D Navier–Stokes, Taylor–Green vortex"); _style(ax[1], "Distance to a singularity, δ(t)"); _style(ax[2], "How many scales are active")
