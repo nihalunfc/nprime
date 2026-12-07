@@ -37,6 +37,7 @@
   nprime erdos --out erdos/              open Erdős problems #375 #458 #677 #850 by exhaustive computation (--quick for CI)
   nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
   nprime collatz --out collatz/          study C: Collatz (3x+1) as an emergent system: theta family, tree, entropy
+  nprime clay --out clay/ [--part bsd|sat|ym|hodge]   Clay problems with data: BSD (Cremona tables), P vs NP (3-SAT), Yang-Mills (lattice), Hodge
   nprime hodge --out hodge/              study H1: Hodge classes on Fermat varieties, K3s, CM abelian varieties (Clay track)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
@@ -195,6 +196,11 @@ def main(argv=None):
     pr = sub.add_parser("practical", help="phase 7D: N6 benchmarked in real systems (figures p01-p05; needs 5,000 zeta zeros)")
     pr.add_argument("--out", default="practical")
     pr.add_argument("--quick", action="store_true")
+    cl = sub.add_parser("clay", help="Clay problems with data: BSD on Cremona's tables, random 3-SAT, lattice Yang-Mills, Fermat Hodge classes")
+    cl.add_argument("--out", default="clay")
+    cl.add_argument("--part", choices=["all", "bsd", "sat", "ym", "hodge"], default="all")
+    cl.add_argument("--data", default=None, help="cache folder for Cremona's allbsd files (downloaded if missing)")
+    cl.add_argument("--quick", action="store_true")
     op = sub.add_parser("opn", help="odd perfect numbers: near-misses, Descartes-type spoofs, abundancy near 2 (tests OP1-OP7)")
     op.add_argument("--out", default="opn")
     op.add_argument("--quick", action="store_true", help="odd n to 1e7, odd squares to 1e10 (CI)")
@@ -495,6 +501,18 @@ def main(argv=None):
         from .practical import run as run_practical
         r = run_practical(args.out, quick=args.quick)
         print(f"figures p01-p05 and practical.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "clay":
+        import os as _os
+        parts = ["bsd", "sat", "ym", "hodge"] if args.part == "all" else [args.part]
+        for part in parts:
+            sub_out = _os.path.join(args.out, part)
+            if part == "bsd":
+                from .clay_bsd import run as run_part
+                r = run_part(sub_out, quick=args.quick, data=args.data)
+            else:
+                mod = __import__(f"nprime.clay_{part}", fromlist=["run"])
+                r = mod.run(sub_out, quick=args.quick)
+            print(f"clay {part}: {sub_out}/  [{r['seconds']} s]")
     elif args.cmd == "opn":
         from .opn_figs import run as run_opn
         run_opn(args.out, quick=args.quick)
