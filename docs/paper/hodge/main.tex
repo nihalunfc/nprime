@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{observation}{Observation}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\emergencystretch=3em
+
+\title{Hodge classes on Fermat varieties, diagonal K3 surfaces\\ and cyclotomic CM abelian varieties:\\ an exact census and where elementary constructions stop}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compute exactly the rational Hodge classes of three families on which the Hodge conjecture can be made fully explicit, and record where the elementary constructions of algebraic cycles stop. We do not prove or disprove the conjecture. For Fermat varieties $X_d^n$ we enumerate the Hodge characters of surfaces to degree $400$, fourfolds to $160$, sixfolds to $84$ and eightfolds to $36$, and sort each class by the largest indecomposable block (\emph{atom}) needed to build it through the inductive structure of Shioda and Katsura. The census reproduces every published value we checked, including the split $1751=1001+720+30$ of the primitive Hodge classes of the Fermat sextic fourfold, and an independent Hilbert-basis computation (Normaliz) agrees with the enumeration on all $175$ atom counts compared. We compute exactly the longest atom $A(d)$ of the monoid of Hodge characters of degree $d$ for every $d\le47$ and further degrees up to $125$; the Hodge conjecture for $X_d^n$ for every $n$ follows from the cases $n\le A(d)-2$. We find $A(d)=2$ for primes, observe $A(p^k)=p^{k-1}+1$ for odd $p$ and $A(2^k)=2^{k-1}+2$ ($k\ge3$), a rule that correctly predicted five values computed afterwards, and show that $A(d)$ does not single out the degrees $44,51,52$ where the conjecture is still open below $65$: a documented negative result. In every computed case, all Hodge classes come from linear subspaces exactly when $d$ is prime, $d=4$, or $d$ has no prime factor $\le n+1$. Reductions modulo primes reproduce the Shioda--Katsura picture of Tate classes. For the $14$ diagonal K3 surfaces we list $\rho=22-\varphi(\operatorname{lcm} a_i)$. For the $170$ Galois classes of CM types of $\mathbb{Q}(\zeta_m)$ with $\varphi(m)\le16$, exceptional (non-Lefschetz) Hodge classes first occur on simple abelian sixfolds, for $m=21,28,36$, in two-dimensional spaces, and on eightfolds for $m=32,40,48,60$. We relate the Fermat sextic count to $G_4$ flux in F-theory. Code and data are open.
+\end{abstract}
+
+\section{Introduction}
+
+Let $X$ be a smooth complex projective variety. The Hodge conjecture asserts that every class in $H^{2k}(X,\mathbb{Q})\cap H^{k,k}(X)$ is a rational combination of classes of algebraic subvarieties. It is known for $k=1$ (Lefschetz), hence for surfaces and threefolds, for abelian varieties of dimension at most five (by Markman's work on Weil classes~\cite{Markman,FloccariFu}), and for many Fermat varieties: Shioda~\cite{Shioda79} proved it for prime degree, degree $4$ and degree $\le20$, Aoki~\cite{Aoki87} for prime powers and twice prime powers, and Miranda, Movasati, Rufino and Villaflor~\cite{MMRV} for all degrees $d<65$ except $44,51,52$, the smallest open case being the sixfold $X_{44}^6$.
+
+Fermat varieties, diagonal K3 surfaces and CM abelian varieties share one feature: their cohomology splits into one-dimensional eigenspaces indexed by characters, and whether an eigenspace carries a rational Hodge class is a finite arithmetic condition. This makes exact large-scale computation possible. Our aims are modest and explicit: (i) a validated census at a scale larger than tables we found in print; (ii) the exact atom length $A(d)$ of the monoid of Hodge characters, which measures how far the inductive structure alone reduces the conjecture; (iii) a census of exceptional Hodge classes on cyclotomic CM abelian varieties; and (iv) honest reporting of what did not help.
+
+\section{Characters and the inductive structure}
+
+For $X_d^n:\ x_0^d+\dots+x_{n+1}^d=0$ the primitive middle cohomology is $\bigoplus_a V(a)$ over $a=(a_0,\dots,a_{n+1})$ with $1\le a_i\le d-1$ and $\sum a_i\equiv0\pmod d$; $V(a)$ has type $(n-q,q)$ with $q=\sum a_i/d-1$. For $n=2k$, $V(a)$ is spanned by a rational Hodge class if and only if
+\begin{equation}\label{eq:hodge}
+\textstyle\sum_i\langle t a_i\rangle=(k+1)d\qquad\text{for every }t\in(\mathbb{Z}/d)^\times,
+\end{equation}
+where $\langle x\rangle\in\{1,\dots,d-1\}$ is the residue~\cite{Shioda79}. A character whose entries split into pairs $a+b=d$ comes from linear subspaces. If $a=(b,c)$ with $b$, $c$ Hodge characters of lower-dimensional Fermat varieties of the same degree and both are algebraic, then so is $a$ (inductive structure of Shioda and Katsura). Blocks of length $2$ (pairs) and $4$ (surfaces, Lefschetz) are always algebraic.
+
+\paragraph{Atoms, width, $A(d)$.} An \emph{atom} is a Hodge character with no proper even-length Hodge sub-block. The \emph{width} $w(a)$ is the minimum, over all splittings of $a$ into atoms, of the largest atom. Hodge characters of degree $d$ in all dimensions form the monoid
+\[M_d=\Bigl\{n\in\mathbb{N}^{d-1}:\ \textstyle\sum_a n_a\bigl(2\langle ta\rangle-d\bigr)=0\ \forall t,\ \ \sum_a n_a\equiv0\ (2)\Bigr\},\]
+whose atoms form its (finite) Hilbert basis. Let $A(d)$ be the largest length of an atom.
+
+\begin{proposition}
+If the Hodge conjecture holds for $X_d^m$ for all even $m\le A(d)-2$, it holds for $X_d^n$ for every even $n$.
+\end{proposition}
+\begin{proof}
+Every Hodge character of $X_d^n$ is a sum in $M_d$ of atoms, each of length $\le A(d)$, i.e.\ a Hodge character of some $X_d^m$ with $m\le A(d)-2$; apply the inductive structure repeatedly.
+\end{proof}
+
+\paragraph{Computation.} We enumerate nondecreasing tuples with exact sum $(k+1)d$ (the case $t=1$ of~\eqref{eq:hodge}), test all units, weight by the number of orderings, and compute the width by dynamic programming over sub-blocks. $M_d$ is computed with Normaliz~\cite{Normaliz}. Code: \url{https://github.com/nihalunfc/nprime} (\texttt{nprime hodge}).
+
+\section{Validation}
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{lrr}\toprule
+Quantity & computed & published\\\midrule
+$h^{2,1}$ of the quintic threefold & 101 & 101\\
+$h^{3,1}$, $h^{2,2}_{\rm prim}$ of the sextic fourfold & 426, 1751 & 426, 1751\\
+Primitive Hodge classes of $X_6^4$ & 1751 & 1751~\cite{BFLV}\\
+\quad linear (width 2) / Aoki--Shioda (width 4) / indecomposable (width 6) & 1001 / 720 / 30 & 1001 / 720 / 30~\cite{BFLV}\\
+$\rho$ of the Fermat quartic, of the Fermat sextic surface & 20, 86 & 20, 86\\
+$\rho$ of $x^2+y^6+z^6+w^6$ & 20 & 20\\
+Rank of lines on $X_d^2$, $3(d-1)(d-2)+1+\delta_d$, $d\le400$ & all & formula~\cite{Shioda81,Degtyarev}\\
+Atom counts: enumeration vs Normaliz & 175/175 agree & --\\\bottomrule
+\end{tabular}
+\caption{Every check passes.}
+\end{table}
+
+\section{Fermat varieties}
+
+\paragraph{Prime degrees.} For every prime $d$ computed, all Hodge characters are pair-decomposable and $A(d)=2$, as Shioda's and Ran's theorems~\cite{Shioda79,Ran} require.
+
+\begin{observation}\label{obs:linear}
+In every computed case (surfaces $d\le400$, fourfolds $d\le160$, sixfolds $d\le84$, eightfolds $d\le36$), all Hodge classes of $X_d^n$ come from linear subspaces exactly when $d$ is prime, $d=4$, or $d$ has no prime factor $\le n+1$.
+\end{observation}
+For surfaces this is Shioda's criterion $\gcd(d,6)=1$. For fourfolds it gives $\gcd(d,30)=1$: $49,77,91,\dots,143$ need only linear subspaces while $25,35,55$ do not. The mechanism is visible: for each prime $p\mid d$ there are atoms consisting of a full coset $\{x+jd/p\}_{0\le j<p}$ plus one entry, of length $p+1$; for $d=25,49,77$ every longest atom has this shape. We expect Observation~\ref{obs:linear} to be classical but did not locate this statement.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/h02_width_shares.png}
+\caption{Share of Hodge classes of Fermat fourfolds (top) and sixfolds (bottom) by width. Prime degrees (p) are entirely width 2.}\label{fig:width}
+\end{figure}
+
+\paragraph{Width composition.} Figure~\ref{fig:width} shows the share of each width. On fourfolds the share needing a genuine fourfold atom reaches $32\%$ at $d=60$; on sixfolds width-$8$ atoms first appear at $d=12$ and reach $12\%$ at $d=60$. The fraction of $h^{k,k}_{\rm prim}$ that is Hodge at the Fermat point is $1$ for $d=3,4,6$ (where $(\mathbb{Z}/d)^\times=\{\pm1\}$) and decreases with $d$, with prime degrees lowest.
+
+\begin{observation}
+For every $d\le36$, $X_d^6$ has width-$8$ atoms if and only if $X_d^8$ has width-$10$ atoms; both sets equal $\{12,16,18,20,22,24,26,27,28,30,32,33,34,35,36\}$.
+\end{observation}
+
+\paragraph{The atom length.} Table~\ref{tab:A} lists $A(d)$.
+
+\input{atom_table.tex}
+
+\begin{observation}\label{obs:pk}
+$A(p^k)=p^{k-1}+1$ for $p^k\in\{9,25,27,49,81,121,125,169\}$ and $A(2^k)=2^{k-1}+2$ for $2^k\in\{8,16,32,64\}$.
+\end{observation}
+The rule was read off the seven values $8,9,16,25,27,32,49$ and then used to predict, before computing, $A(64)=34$, $A(81)=28$, $A(121)=12$, $A(125)=26$ and $A(169)=14$; all five were confirmed. For $d=p^2$ the longest atoms are the coset atoms of length $p+1$ described above. We have no proof.
+
+\paragraph{A negative result.} For $d<65$ the conjecture is open only for $d=44,51,52$~\cite{MMRV}. These degrees are not distinguished by $A(d)$: $A(44)=A(52)=34=A(40)=A(64)$ and $A(51)=18=A(57)$, while $d=40,57,64$ are settled. The proposition reduces $X_{44}^n$ and $X_{52}^n$ (all $n$) only to $n\le32$, far weaker than the reduction to sixfolds in~\cite{MMRV}, which uses Aoki's standard cycles and lifts to weighted Fermat varieties. Atoms that are not coset-shaped also do not detect exceptional classes: they already occur for $d=6$, where all classes are known to be algebraic. The monoid structure alone does not see where the conjecture is hard.
+
+\section{Reduction modulo primes}
+
+Over $\overline{\mathbb{F}}_p$ ($p\nmid d$), $V(a)$ is a Tate class iff~\eqref{eq:hodge} holds on average over the cyclic group $\langle p\rangle\subset(\mathbb{Z}/d)^\times$ (Stickelberger; Shioda--Katsura). For $n\in\{2,4\}$, $d\in\{5,\dots,24\}$ and all $p<400$ we confirm: Tate $=$ Hodge when $p\equiv1\pmod d$; everything is Tate when $-1\in\langle p\rangle$; Tate $\ge$ Hodge always. The share of primes giving no extra Tate classes can differ between dimensions of the same degree: for $d=7$ it is $3/6$ of the residue classes for surfaces ($p\equiv1,2,4$) but $1/6$ for fourfolds. Reductions give no independent evidence for the Hodge conjecture here, since the Tate conjecture for these varieties rests on the same character theory.
+
+\section{Diagonal K3 surfaces}
+
+For $\sum x_i^{a_i}=0$ with $\sum1/a_i=1$ (the $14$ solutions; the K3 surfaces of Gepner models), the transcendental lattice is spanned by the Galois orbit of the $(2,0)$ character, so $\rho=22-\varphi(L)$, $L=\operatorname{lcm}a_i$: $\rho=20$ for $(4,4,4,4)$, $(2,6,6,6)$, $(3,3,6,6)$; $18$ for six surfaces; $16$ for $(2,3,9,18)$; $14$ for $(2,3,8,24)$, $(2,3,10,15)$, $(2,4,5,20)$; $10$ for $(2,3,7,42)$. For surfaces the conjecture is a theorem; this is statistics only.
+
+\section{Cyclotomic CM abelian varieties}
+
+Let $A$ have CM by $\mathbb{Q}(\zeta_m)$ with CM type $\Phi$. $H^{2k}(A,\mathbb{C})$ has basis $e_S$, $S$ a $2k$-subset of the embeddings; $e_S$ gives a Hodge class iff $|tS\cap\Phi|=k$ for every unit $t$; the Lefschetz (divisor-generated) part is spanned by $S$ that split into Hodge pairs. We enumerate all $170$ Galois classes of CM types with $\varphi(m)\le16$.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{llll}\toprule
+$m$ & $g$ & primitive types with exceptional classes & exceptional dimension in $H^{2k}$\\\midrule
+21, 28, 36 & 6 & 2 Galois classes each & $H^6$: 2\\
+32 & 8 & 6 & four with $H^8$: 2; two with $H^4..H^{12}$: 4, 16, 28, 16, 4\\
+40, 48, 60 & 8 & 4 each & $H^4..H^{12}$: 4, 16, 28, 16, 4\\\bottomrule
+\end{tabular}
+\caption{Exceptional Hodge classes on simple cyclotomic CM abelian varieties, $\varphi(m)\le16$. None occur for $g\le5$.}
+\end{table}
+
+None occur for $g\le5$, consistent with the known cases. The first occur on simple sixfolds, in two-dimensional spaces, the dimension of a space of Weil classes for an imaginary quadratic subfield. $\mathbb{Q}(\zeta_{21})=\mathbb{Q}(\zeta_{42})$ is the CM field in Mostaed's study~\cite{Mostaed} of Weil classes on abelian sixfolds, whose algebraicity is stated there to be open. We did not find a reference settling the specific CM sixfolds listed in our data; we flag them for experts.
+
+\section{Physical meaning}
+
+The Calabi--Yau Fermat hypersurfaces ($d=n+2$) are the classical string compactifications: the quartic K3 ($\rho=20$), the quintic ($h^{2,1}=101$), the sextic fourfold ($h^{3,1}=426$, $h^{2,2}_{\rm prim}=1751$), the septic fivefold ($h^{4,1}=1667$, $h^{3,2}=18327$) and the octic sixfold ($h^{3,3}_{\rm prim}=398{,}567$). In M-theory and F-theory on a Calabi--Yau fourfold the $G_4$ flux must be an integral Hodge class of type $(2,2)$, so Hodge loci are flux vacua. At the Fermat sextic point all $1751$ primitive $(2,2)$ directions are Hodge, with the split $1001/720/30$ by construction; Braun et al.~\cite{BFLV} give evidence that fluxes stabilising all $426$ moduli exceed the tadpole bound $\int G\wedge G\le\chi/12=217.5$. At the Fermat Calabi--Yau point the Hodge share of the middle $(k,k)$ cohomology is $100\%$ in dimensions $2$ and $4$, $55\%$ in dimension $6$ and $48\%$ in dimension $8$. In the Greene--Plesser construction the mirror's untwisted sector consists of the diagonal characters $(k,\dots,k)$.
+
+\section{Conclusion}
+
+Exact character computations reproduce everything we could check, and give three things we did not find in print: the atom length $A(d)$ with its prime-power pattern, the coincidence of maximal-width atom degrees in dimensions $6$ and $8$, and a census of exceptional classes on cyclotomic CM abelian varieties with the first cases in dimension six. They also show clearly what such counting cannot do: it does not separate the open Fermat degrees from settled ones. Progress on those requires constructing cycles, as in~\cite{Aoki87,MMRV,BFLV}, not counting characters.
+
+\begin{thebibliography}{99}\footnotesize
+\bibitem{Shioda79} T.~Shioda, The Hodge conjecture for Fermat varieties, \emph{Math. Ann.} 245 (1979).
+\bibitem{Shioda81} T.~Shioda, On the Picard number of a Fermat surface, \emph{J. Fac. Sci. Univ. Tokyo} 28 (1982).
+\bibitem{Ran} Z.~Ran, Cycles on Fermat hypersurfaces, \emph{Compositio Math.} 42 (1980).
+\bibitem{Aoki87} N.~Aoki, Some new algebraic cycles on Fermat varieties, \emph{J. Math. Soc. Japan} 39 (1987).
+\bibitem{Degtyarev} A.~Degtyarev, Lines generate the Picard groups of certain Fermat surfaces, \emph{J. Number Theory} (2015).
+\bibitem{MMRV} M.~Miranda, H.~Movasati, L.~Rufino, R.~Villaflor, Lengths of Hodge characters in Fermat varieties, arXiv:2609.27301 (2026).
+\bibitem{BFLV} A.~P.~Braun, H.~Fortin, D.~Lopez Garcia, R.~Villaflor Loyola, More on G-flux and general Hodge cycles on the Fermat sextic, arXiv:2401.00470 (2024).
+\bibitem{Markman} E.~Markman, Secant sheaves and Weil classes on abelian varieties, arXiv:2509.23403 (2025).
+\bibitem{FloccariFu} S.~Floccari, L.~Fu, The Hodge conjecture for Weil fourfolds with discriminant 1 via singular OG6-varieties, arXiv:2504.13607 (2025).
+\bibitem{Mostaed} A.~Mostaed, McMullen's curve, the Weil locus, and the Hodge conjecture for abelian sixfolds, arXiv:2603.20268 (2026).
+\bibitem{Normaliz} W.~Bruns, B.~Ichim, C.~S\"oger, U.~von der Ohe, Normaliz: algorithms for rational cones and affine monoids, \url{https://www.normaliz.uni-osnabrueck.de}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Kaprekar's routine and self numbers in every base:\\ where the primes enter, an even-base decomposition,\\ new unique-cycle families, and a rational self-number density}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+D.~R.~Kaprekar's digit routine (sort the digits down, sort them up, subtract) and his self numbers (integers not of the form $m+s(m)$, $s$ the digit sum) are classical recreations whose structure in general bases is only partly understood. We study both by exhaustive computation on a reduced state space (the vector of digit differences), with every test fixed before its confirmatory run, and report the following.
+(i)~For two digits in base $B$ we give the complete cycle structure: with $B+1=2^e u$, $u$ odd, the nonzero cycles are, for each divisor $d>1$ of $u$, exactly $\varphi(d)/(2\lambda(d))$ cycles of length $\lambda(d)$, where $\lambda(d)$ is the least $m$ with $2^m\equiv\pm1 \pmod d$.
+(ii)~Hence the routine in base $p-1$ has a single cycle exactly when $2$ or $-2$ is a primitive root modulo the prime $p$; under GRH the share of such primes is $\tfrac32A=0.560934\ldots$ ($A$ Artin's constant). On all $11{,}078{,}936$ odd primes below $2\cdot10^8$ the measured share is $0.560921$ ($z\approx-0.1$). The same condition governs the longest four-digit cycles in odd bases (Chen--Ono--Schwartz--Thakur 2026), so this is where primes enter Kaprekar's routine.
+(iii)~For four digits in even bases $B=2^e u$ we conjecture an explicit decomposition: the cycles are those of the odd base $u$ plus a short, explicit list of ``2-adic'' cycles. It holds for every even $B\le 3000$ (exploratory range $B\le1500$, confirmatory range $1502\le B\le3000$) and implies the numerical remark of Chen--Ono--Schwartz--Thakur on which even bases have a unique cycle.
+(iv)~We find infinite families of unique Kaprekar cycles: five digits in odd bases $B\equiv3,5\pmod 6$ and seven digits in bases $B\equiv2,3\pmod4$. We prove that the cycles exist in every such base by a symbolic, linear-in-$B$ computation; that every number reaches them is verified for $B\le800$ (five digits) and $B\le130$ (seven digits).
+(v)~The density of self numbers in every even base $b\ge8$ appears to be the rational number $(b-2)(b+1)/(b^2(b-1))$, which is $22/225$ in base ten. The formula was found on four bases and then confirmed to eight digits on six further bases up to $10^9$; bases $2$ (transcendental, Troi--Zannier), $4$ and $6$ do not follow it.
+(vi)~Null results: being a self number is blind to primality beyond congruences ($z=-1.4$ on $5.1\cdot10^7$ primes); Harshad primes, Demlo numbers and the base-ten Kaprekar constants carry no prime structure.
+\end{abstract}
+
+\section{Introduction}
+Kaprekar~\cite{K49,K55} observed that the routine $K(x)=\mathrm{desc}(x)-\mathrm{asc}(x)$ takes every four-digit decimal number with two distinct digits to $6174$ in at most seven steps, and three-digit numbers to $495$. In other bases and digit lengths the routine ends in one of several cycles. Complete descriptions are known for three digits~\cite{ES88,YM18,arx2101}, four-digit constants were determined by Hasse and Prichett~\cite{HP78}, and a structure theorem for four digits in odd bases was recently proved by Chen, Ono, Schwartz and Thakur~\cite{COST}: on a stable region the map is conjugate to doubling on projective residues mod $B$. Kay and Downes-Ward~\cite{KDW22,KDW24} classify fixed points and cycles by ``Kaprekar indices'' in odd and even bases, with complete proofs for small bases. The even-base four-digit case is open; \cite{COST} records a numerical remark on which even bases have a unique cycle.
+
+Kaprekar's self numbers~\cite{K63} are the integers not of the form $m+s_b(m)$. Their density exists (Zannier~\cite{Z82}); in odd bases it is $1/2$; in base 2 it is transcendental (Troi and Zannier~\cite{TZ95,TZ99}; OEIS A242403); in base 10 it is $0.0977778\ldots$~\cite{G78,Finch}.
+
+This note is part of a larger study of where prime numbers enter classical patterns. We ask of each Kaprekar object: what is its full structure in every base, why, and do primes appear?
+
+\paragraph{Method.} For $n$ digits $a_1\ge\dots\ge a_n$ in base $B$, $\mathrm{desc}-\mathrm{asc}=\sum_{i\le k} d_i\,(B^{n-i}-B^{i-1})$ with $d_i=a_i-a_{n+1-i}$, $k=\lfloor n/2\rfloor$. The routine therefore acts on non-increasing vectors $(d_1,\dots,d_k)$: about $B^k/k!$ states, so a four-digit base-3000 sweep has $4.5\cdot10^6$ states instead of $8\cdot10^{13}$ numbers. We find every terminal cycle by walking all states. All tests were written down before the confirmatory runs (Table~\ref{tab:prereg}). Code: \texttt{nprime kaprekar} in \url{https://github.com/nihalunfc/nprime} (MIT).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lp{7.2cm}ll}\toprule
+id & statement & confirmatory range & outcome\\\midrule
+K1 & two-digit cycle formula (Thm.~\ref{thm:two}) & all $B\le3000$ & holds (and proved)\\
+K2 & single-cycle share of prime bases $\to\tfrac32A$ & primes $<2\cdot10^8$ & $z=-0.1$\\
+K3a & COST odd-base cycle counts & odd $B\le1500$ & reproduced\\
+K3b & even-base decomposition (Conj.~\ref{conj:ebd}) & even $1502\le B\le3000$ & holds\\
+K5 & five- and seven-digit families (Thm.~\ref{thm:fam}) & $B\le800$, $B\le130$ & holds\\
+K6 & self-number density formula (Conj.~\ref{conj:self}) & $b=14,\dots,30$ to $10^9$ & 8 digits\\
+K7 & self primes are prime-blind & $x\le10^9$ & $z=-1.4$ (null)\\
+K8 & Kaprekar numbers: $2^{\omega(10^n-1)}$ (Iannucci) & $n\le14$ & reproduced\\\bottomrule
+\end{tabular}
+\caption{Pre-registered tests.}\label{tab:prereg}
+\end{table}
+
+\section{Two digits: the complete answer}
+\begin{theorem}\label{thm:two}
+Let $B\ge2$, write $B+1=2^e u$ with $u$ odd, and for odd $d>1$ let $\lambda(d)$ be the least $m\ge1$ with $2^m\equiv\pm1\pmod d$. The nonzero terminal cycles of the two-digit Kaprekar routine in base $B$ are: for each divisor $d>1$ of $u$, exactly $\varphi(d)/(2\lambda(d))$ cycles of length $\lambda(d)$. Every orbit enters a cycle (or $0$) within $e+2$ steps. In particular there is a fixed point iff $3\mid B+1$, and no nonzero cycle iff $B+1$ is a power of $2$.
+\end{theorem}
+\begin{proof}
+For digits $x>y$, $\mathrm{desc}-\mathrm{asc}=j(B-1)$ with $j=x-y\in[1,B-1]$, and $j(B-1)=(j-1)B+(B-j)$ has digits $j-1$ and $B-j$. So the routine acts on $j$ by $T(j)=|m-2j|$, $m=B+1$, with $T(j)\equiv\pm2j\pmod m$. If $m$ is odd, $T(j)$ is odd, and each class $\{c,m-c\}$ of $X_m=(\Z/m\setminus\{0\})/\{\pm1\}$ has exactly one odd representative in $[1,m-2]$; so after one step $T$ is conjugate to $[c]\mapsto[2c]$ on $X_m$, a permutation. Its orbits split by $g=\gcd(c,m)$: the classes with $m/g=d$ form $(\Z/d)^\times/\{\pm1\}$, of size $\varphi(d)/2$, on which doubling has every orbit of length $\lambda(d)$. If $m$ is even, $T(j)$ is even, and on even values $T(2i)=2\,|m/2-2i|$, i.e.\ $T$ is conjugate to the same map with $m/2$; after at most $e$ halvings we reach $u$. Values whose class is $0$ mod $u$ go to $0$ (a repdigit). The step bound follows (cf.~\cite{arx2101}, Thm.~3.4.1).
+\end{proof}
+\cite{arx2101} proved that a $t$-periodic point exists iff $\gcd(B+1,2^t\pm1)>1$ and noted that an exact formula for the periods was missing; Theorem~\ref{thm:two} supplies it. It is the one-pair case of the projective-doubling picture of~\cite{COST}.
+
+\begin{corollary}\label{cor:artin}
+Let $p\ge5$ be prime. The two-digit routine in base $p-1$ has a single nonzero cycle iff $2$ or $-2$ is a primitive root mod $p$. Assuming GRH,
+\[\#\{p\le x:\ 2\text{ or }-2\text{ is a primitive root mod }p\}\sim \tfrac32 A\,\pi(x),\qquad \tfrac32A=0.5609337204\ldots,\]
+where $A=\prod_q\bigl(1-\frac1{q(q-1)}\bigr)$ is Artin's constant.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:two} with $u=p$, there is one cycle iff $\lambda(p)=(p-1)/2$, i.e.\ $\langle 2,-1\rangle=(\Z/p)^\times$. This fails iff $\langle2,-1\rangle$ lies in the subgroup of $q$-th powers for some prime $q\mid p-1$. For odd $q$, $-1$ is always a $q$-th power, so the condition is that $2$ is a $q$-th power, i.e.\ $p$ splits completely in $\mathbb{Q}(\zeta_q,2^{1/q})$. For $q=2$ both $-1$ and $2$ are squares iff $p\equiv1\pmod8$. Hooley's argument~\cite{Hooley} under GRH gives the density $\sum_n\mu(n)/[L_n:\mathbb{Q}]$; since $\mathbb{Q}(\zeta_8)$ is linearly disjoint from $\mathbb{Q}(\zeta_n,2^{1/n})$ for odd squarefree $n$ (whose maximal abelian subfield is $\mathbb{Q}(\zeta_n)$), the density factors as $\frac34\prod_{q\ \mathrm{odd}}(1-\frac1{q(q-1)})=\frac34\cdot2A$. Equivalently: the union of the Artin sets of $2$ and $-2$ has density $A+A-\frac A2$.
+\end{proof}
+\begin{remark}
+By Corollary~3 of~\cite{COST}, the longest four-digit cycle in an odd base $B\ge7$ has its maximal length $(B-1)/2$ iff $B$ is prime and $\lambda(B)=(B-1)/2$: the same condition. So, under GRH, a share $\frac32A$ of prime bases attain it. Measured: $6{,}214{,}403$ of the $11{,}078{,}936$ odd primes below $2\cdot10^8$, a share $0.5609206$ against $0.5609337$ (binomial $z=-0.09$). The convergence by decade is in Fig.~\ref{fig:artin}.
+\end{remark}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.49\linewidth]{figs/k01_two_digit.jpg}\hfill
+\includegraphics[width=.49\linewidth]{figs/k02_artin.jpg}
+\caption{Left: number of two-digit cycles by base (Theorem~\ref{thm:two}). Right: share of prime bases with a single cycle, against $\frac32A$.}\label{fig:artin}
+\end{figure}
+
+\section{Four digits in even bases}
+For odd $B>3$, \cite{COST} prove that the four-digit routine is conjugate on a stable region to projective doubling and give the number $N_B(L)$ of terminal cycles of each length (their Theorem~4.4). We reproduced $N_B(L)$ for every odd $B\le1500$. For even $B$ the exhaustive data show that the cycle structure separates into the odd part and the power of $2$.
+
+\begin{conjecture}[even-base decomposition]\label{conj:ebd}
+Let $B=2^e u\ge4$ with $e\ge1$ and $u$ odd, and let $\mathcal{C}(u)$ be the multiset of four-digit terminal cycle lengths in base $u$ (empty if $u=1$). Then the multiset of four-digit terminal cycle lengths in base $B$ (constant strings excluded) is:
+\begin{itemize}
+\item $u\ge5$: $\mathcal{C}(u)$, plus one cycle of length $e+1$ if $u\mid2^e-1$, plus one cycle of length $2(e+1)$ if $u=5$ and $e\equiv2\pmod4$;
+\item $u=3$: one cycle of length $3(e+1)$ if $e$ is odd; one each of lengths $e+1$ and $2(e+1)$ if $e$ is even;
+\item $u=1$: if $e$ is odd, $(e-1)/2$ cycles each of lengths $e$ and $e+2$; if $e$ is even, one each of lengths $e/2$ and $e/2+1$ and $(e-2)/2$ each of lengths $e$ and $e+2$.
+\end{itemize}
+\end{conjecture}
+The conjecture was read off the data for even $B\le1500$ and then checked, unchanged, on every even $B$ from $1502$ to $3000$: it holds for all of them. Combined with Corollary~27 of~\cite{COST} (an odd base has a unique four-digit cycle only for $B=3,5,7$) it gives:
+\begin{corollary}[conditional on Conjecture~\ref{conj:ebd}]
+An even base $B$ has a unique four-digit terminal cycle iff $B=2^{2n+1}\cdot3$ (cycle length $6(n+1)$), $B=2^{2n+1}\cdot5$ (a fixed point; $B=10$ gives $6174$), or $B=2^{3n\pm1}\cdot7$ (length $3$).
+\end{corollary}
+\begin{proof}
+For $u\ge9$, $\mathcal{C}(u)$ already has at least two cycles. For $u=5$, $\mathcal{C}(5)$ is one fixed point and the extra cycles vanish iff $5\nmid2^e-1$ and $e\not\equiv2\pmod4$, i.e.\ $e$ odd. For $u=7$, $\mathcal{C}(7)$ is one 3-cycle and $7\mid2^e-1$ iff $3\mid e$. For $u=3$ the list has one cycle iff $e$ is odd, of length $3(e+1)=6(n+1)$ with $e=2n+1$. Powers of $2$ always have at least two cycles.
+\end{proof}
+This is exactly the list in the remark after Corollary~4.5 of~\cite{COST}, which was stated there from numerical evidence; the corollary explains it as the odd-base structure plus a 2-adic correction. Fig.~\ref{fig:even} shows the bases.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.49\linewidth]{figs/k03_even_bases.jpg}\hfill
+\includegraphics[width=.49\linewidth]{figs/k06_atlas.jpg}
+\caption{Left: even bases $B=2^eu$ ($u\le63$); green marks a unique four-digit cycle. Right: number of terminal cycles for every base $B\le40$ and $n\le11$ digits.}\label{fig:even}
+\end{figure}
+
+\section{Five and seven digits: new unique-cycle families}
+\begin{theorem}\label{thm:fam}
+(a) For $n=5$ and $B=6j+3$ the vector $(d_1,d_2)=(4j+2,2j+1)=(2B/3,B/3)$ is a fixed point; for $B=6j+5$ the vector $(4j+3,2j+1)$ lies on a $4$-cycle.
+(b) For $n=7$ and $B=4j+2$ ($j\ge2$) the vector $(3j+1,2j,j-1)$ lies on a $4$-cycle; for $B=4j+3$ ($j\ge3$) the vector $(3j+2,2j+1,j-2)$ lies on an $8$-cycle.
+\end{theorem}
+\begin{proof}
+When all $d_i\ge1$, the digits of $\mathrm{desc}-\mathrm{asc}$ are $d_1,\dots,d_{k-1},d_k-1$, then $B-1$ (if $n$ is odd), then $B-1-d_k,\dots,B-1-d_2,B-d_1$. With $B$ and the $d_i$ linear in $j$, these are linear forms in $j$ whose order is constant beyond their last crossing. Sorting them for large $j$ and iterating, the orbit returns to the starting vector identically in $j$ after $1$, $4$, $4$ and $8$ steps; the order is fixed for $j>0$, $j>\frac12$, $j>4$ and $j>5$ respectively, and the finitely many smaller bases were checked directly. (For example, in (a) with $B=3m$ the digits are $\{3m-1,2m,2m-1,m,m-1\}$, whose outer and inner differences are $2m$ and $m$ again.) The computation is in \texttt{nprime/kaprekar\_symbolic.py}.
+\end{proof}
+\begin{conjecture}\label{conj:fam}
+For odd $B\ge15$ the five-digit routine has a unique terminal cycle iff $B\equiv3,5\pmod6$, namely the cycle of Theorem~\ref{thm:fam}(a). For $B\ge20$ the seven-digit routine has a unique terminal cycle iff $B\equiv2,3\pmod4$, namely the cycle of Theorem~\ref{thm:fam}(b).
+\end{conjecture}
+Verified for every $B\le800$ (five digits) and $B\le130$ (seven digits). Below these thresholds the exceptions are $B=3,4,5,7,11,13$ (five digits, unique) and $B=19$ (seven digits, unique 14-cycle). Kay and Downes-Ward~\cite{KDW22} treat bases 5, 7 and 9 for many digit counts; we did not find these families stated for all bases.
+
+\section{Self numbers}
+\begin{conjecture}\label{conj:self}
+For every even base $b\ge8$ the self numbers have density
+\[\delta_b=\frac{(b-2)(b+1)}{b^2(b-1)}=\frac{1-1/b-2/b^2}{b-1};\qquad \delta_{10}=\frac{22}{225}=0.09\overline{7}.\]
+\end{conjecture}
+The closed form was guessed from the counts to $10^9$ in bases $8,10,12,16$ and then tested in bases $14,18,20,22,24,30$ (and $100$). Table~\ref{tab:self} gives the result. The deviation is of the size allowed by Zannier's error term $O(\log^2x)$~\cite{Z82}. In base 10 the counts in $[10^n+1,10^{n+1}]$ are $8,89,881,8801,88002,\dots$ (Triana, via OEIS A003052), consistent with $88/900$. Base 2 ($0.2526602\ldots$, transcendental~\cite{TZ99}), base 4 ($0.209468\ldots$) and base 6 ($0.155559\ldots$, which differs from the formula value $7/45$ by $3.8\cdot10^{-6}$, four hundred times the deviation in the other bases) do not follow the formula. We could not access Finch's \S2.24~\cite{Finch} or Troi--Zannier~\cite{TZ95}, so we do not know whether the closed form is already recorded there; we found it nowhere else.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rllll}\toprule
+$b$ & role & measured to $10^9$ & formula & difference\\\midrule
+\input{selftable.tex}
+\bottomrule\end{tabular}
+\caption{Density of self numbers below $10^9$ against Conjecture~\ref{conj:self}.}\label{tab:self}
+\end{table}
+
+\paragraph{Self primes (null result).} Whether $n$ is a self number depends on $n\bmod 9$ (since $m+s(m)\equiv2m$) and on its low digits. Conditioning on $n\bmod990$, the number of self primes below $10^9$ should be $5{,}266{,}421$ if primality and selfness are independent; we count $5{,}263{,}827$ ($z=-1.4$; mod $9900$: $z=-1.6$). Self primes are therefore exactly as common as their residue classes predict.
+
+\section{Other Kaprekar objects}
+\emph{Kaprekar numbers} ($k^2=q\cdot10^n+r$, $q+r=k$) correspond to unitary divisors of $10^n-1$ (Iannucci~\cite{I00}); we reproduced the count $2^{\omega(10^n-1)}$ for $n\le14$ (brute force for $n\le5$). Here primes enter only through the factorisation of $10^n-1$. \emph{Harshad numbers} that are prime are only $2,3,5,7$ (a prime $p\ge10$ would need $s(p)\in\{1,p\}$). \emph{Demlo numbers} $1,121,12321,\dots$ are squares of repunits and never prime. A prime $k$ is an $n$-digit Kaprekar number iff $k\,\|\,10^n-1$ and $(10^n-1)/k$ divides $k-1$ (from Iannucci's description: the unitary divisor must be $k$ itself). None has fewer than 19 digits; the smallest is the repunit $R_{19}$ (noted by Rivera in Prime Curios), consistent with the repunit Kaprekar numbers $R_{9m-8}$ (OEIS A382161), so the probable-prime repunits $R_{109297}$ and $R_{270343}$ are further examples. The base-10 Kaprekar constants $495$, $6174$, $549945$, $631764$ have no prime structure beyond their digit form.
+
+\section{Conclusion}
+Primes enter Kaprekar's routine in one place: the projective order of 2 modulo the odd part of the base (or of the base plus one). A single long cycle needs that number to be a prime for which 2 or $-2$ is a primitive root, which is an Artin-type event with density $\frac32A$ under GRH. Everything else we tested is either a 2-adic correction (even bases), an arithmetic family in the base (five and seven digits), or blind to primes (self primes). The rational self-number densities, if confirmed, say that Kaprekar's other construction is governed by the last two digits and the residue mod $b-1$, again with no role for primes.
+
+\paragraph{Data and code.} \texttt{nprime kaprekar --out DIR} reproduces every number and figure (about 10 minutes on 4 cores). Write-up and pre-registration: \texttt{docs/research/KAPREKAR.md}. Page: \url{https://nihalsulaiman.com/n-prime/kaprekar/}.
+
+\begin{thebibliography}{99}\small
+\bibitem{K49} D.~R. Kaprekar, Another solitaire game, \emph{Scripta Math.} 15 (1949) 244--245.
+\bibitem{K55} D.~R. Kaprekar, An interesting property of the number 6174, \emph{Scripta Math.} 21 (1955) 304.
+\bibitem{K63} D.~R. Kaprekar, \emph{The Mathematics of New Self-Numbers}, Devlali, 1963.
+\bibitem{HP78} H.~Hasse and G.~D. Prichett, The determination of all four-digit Kaprekar constants, \emph{J. Reine Angew. Math.} 299/300 (1978) 113--124.
+\bibitem{ES88} K.~E. Eldridge and S.~Sagong, The determination of Kaprekar convergence and loop convergence of all three-digit numbers, \emph{Amer. Math. Monthly} 95 (1988) 105--112.
+\bibitem{YM18} A.~Yamagami and Y.~Matsui, On 3-adic Kaprekar loops, \emph{JP J. Algebra Number Theory Appl.} (2018); On some formulas for Kaprekar constants, \emph{Symmetry} 11 (2019) 885.
+\bibitem{arx2101} On 2-digit and 3-digit Kaprekar's routine, arXiv:2101.09708 (2021).
+\bibitem{KDW22} A.~Kay and K.~Downes-Ward, Fixed points and cycles of the Kaprekar transformation: 1. Odd bases, \emph{J. Integer Seq.} 25 (2022) 22.6.7.
+\bibitem{KDW24} A.~Kay and K.~Downes-Ward, Fixed points and cycles of the Kaprekar transformation: 2. Even bases, arXiv:2408.12257 (2024).
+\bibitem{COST} E.~Chen, K.~Ono, R.~E. Schwartz and D.~S. Thakur, Four-digit Kaprekar dynamics in odd bases, arXiv:2606.20439 (2026); \emph{J. Integer Seq.} 29 (2026).
+\bibitem{Hooley} C.~Hooley, On Artin's conjecture, \emph{J. Reine Angew. Math.} 225 (1967) 209--220.
+\bibitem{G78} S.~Guaraldo, On the density of the image sets of certain arithmetic functions II, \emph{Fibonacci Quart.} 16 (1978).
+\bibitem{Z82} U.~Zannier, On the distribution of self-numbers, \emph{Proc. Amer. Math. Soc.} 85 (1982) 10--14.
+\bibitem{TZ95} G.~Troi and U.~Zannier, Note on the density constant in the distribution of self-numbers, \emph{Boll. Un. Mat. Ital.} (1995).
+\bibitem{TZ99} G.~Troi and U.~Zannier, Note on the density constant in the distribution of self-numbers II, \emph{Boll. Un. Mat. Ital.} 2-B (1999) 397--399.
+\bibitem{Finch} S.~R. Finch, \emph{Mathematical Constants}, Cambridge Univ. Press, 2003, \S2.24.
+\bibitem{I00} D.~E. Iannucci, The Kaprekar numbers, \emph{J. Integer Seq.} 3 (2000) 00.1.2.
+\end{thebibliography}
+\end{document}
