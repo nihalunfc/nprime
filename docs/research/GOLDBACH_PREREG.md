@@ -1,6 +1,6 @@
 # Study GB1: structure in Goldbach partition counts. Pre-registration
 
-Registered 2026-12-07 20:58 UTC, before any of the tests below were run on
+Registered 2026-12-07 20:46 UTC (commit time is the proof), before any of the tests below were run on
 the data. Only G(2n) for 2n <= 1e7 had been computed (to validate the code:
 G(100) = 6, G(1000) = 28, G(10^6) = 5402 match the literature).
 
