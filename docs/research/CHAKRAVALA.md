@@ -18,7 +18,7 @@ Output: `chakravala.json` (all numbers) and figures `k01_ratio.png` … `k04_gro
 | L2 | Σ C / Σ R → log₂φ = 0.6942419… | Conjectured (Matthews–Robertson–White 2010); heuristic = ratio of Lévy constants |
 | B | 1/2 ≤ C/R ≤ 1 for each d, both sharp | Elementary proof in the paper |
 | L3 | Bhaskara's stop values k ∈ {−1, ±2, ±4} sit only at √ε, √(2ε), 2√ε, 2ε^(1/6), 2ε^(1/3) | Proved in the paper |
-| L3p | For primes p ≡ 1, 3, 7 (mod 8), Bhaskara's stop is exactly the middle: B = (C − 2)/2 | Verified for every prime in range. Proved for p ≡ 3 (mod 4) via the mirror α ↦ ε·|conj α| (paper v1.1, section 6), given the mirror condition (checked for all d ≤ 200,000); p ≡ 1 (mod 8) also needs "no tie at the middle" (observed) |
+| L3p | For primes p ≡ 1, 3, 7 (mod 8), Bhaskara's stop is exactly the middle: B = (C − 2)/2 | Verified for every prime in range. Proved for p ≡ 3 (mod 4), p ≥ 7 (p = 3 stops at once, C = 1), via the mirror α ↦ ε·|conj α| (paper v1.1, section 6), given the mirror condition (checked for all d ≤ 200,000); p ≡ 1 (mod 8) also needs "no tie at the middle" (observed). Arithmetic steps machine-checked in Lean ([PROOFS.md](PROOFS.md)) |
 | M | Mirror condition and tie re-merging | Checked for every d ≤ 200,000 (ties: 12,956, all re-merge after one step) |
 | G | Compose at any k with (a + b√d)²/k integral: always correct, stops at the middle | Measured |
 | V | Variants of step rule × start × stop, and the RCF with the same stop rules | Measured (table in the paper) |

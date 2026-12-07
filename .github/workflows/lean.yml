@@ -1,0 +1,27 @@
+name: lean-proofs
+on:
+  push:
+    branches: [main]
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+  pull_request:
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+  workflow_dispatch:
+jobs:
+  check:
+    name: Lean 4 + Mathlib proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: No sorry, admit or new axioms in the sources
+        run: |
+          if grep -rnE '\b(sorry|admit)\b|^\s*axiom\s|native_decide|@\[implemented_by|@\[extern' lean/NPrimeProofs lean/NPrimeProofs.lean; then
+            echo "Forbidden construct found"; exit 1
+          fi
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-github-cache: true
+      - name: Every theorem depends only on the three standard axioms
+        working-directory: lean
+        run: bash scripts/check_axioms.sh

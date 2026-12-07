@@ -1,0 +1,36 @@
+import NPrimeProofs
+
+#print axioms NPrime.OddPerfect.isSquare_of_odd_sigma
+#print axioms NPrime.OddPerfect.parity_lemma
+#print axioms NPrime.OddPerfect.even_of_not_square
+#print axioms NPrime.Erdos458.pow_gap_bound
+#print axioms NPrime.Erdos458.exponents_distinct
+#print axioms NPrime.Erdos458.exponents_coprime
+#print axioms NPrime.Erdos458.five_sixths
+#print axioms NPrime.Erdos458.three_le_card
+#print axioms NPrime.Collatz.noninteger_of_irrational
+#print axioms NPrime.Collatz.noninteger_of_dyadic
+#print axioms NPrime.Collatz.cycle_bound
+#print axioms NPrime.Collatz.no_cycle_above
+#print axioms NPrime.Collatz.two_cycle_iff
+#print axioms NPrime.EntropicTime.card_histories
+#print axioms NPrime.EntropicTime.boltzmann_entropy
+#print axioms NPrime.EntropicTime.shannon_entropy_uniform
+#print axioms NPrime.Chakravala.middle_norm
+#print axioms NPrime.Chakravala.no_tie
+#print axioms NPrime.Chakravala.odd_length_cases
+#print axioms NPrime.Chakravala.chakravala_three
+#print axioms NPrime.Hodge.coprime_conditions
+#print axioms NPrime.Hodge.alpha_sum
+#print axioms NPrime.Hodge.alpha_ne_zero
+#print axioms NPrime.Hodge.alpha_injective
+#print axioms NPrime.Hodge.alpha_no_pair
+#print axioms NPrime.Hodge.alpha_hodge
+#print axioms NPrime.Hodge.card_lower_bound
+#print axioms NPrime.Hodge.count_formula
+#print axioms NPrime.Kaprekar.kaprekar_step
+#print axioms NPrime.Kaprekar.step_mod
+#print axioms NPrime.Kaprekar.iterate_mod
+#print axioms NPrime.Kaprekar.pm_iff
+#print axioms NPrime.Kaprekar.single_cycle_iff
+#print axioms NPrime.Hodge.image_props

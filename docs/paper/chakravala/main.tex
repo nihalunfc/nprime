@@ -171,10 +171,10 @@ The first claim is Lemmas~\ref{lem:mirror} and~\ref{lem:ties}. As the middle ind
 \end{proof}
 
 \begin{corollary}\label{cor:p3}
-Assume the mirror condition. For every prime $p\equiv3\pmod4$, Bh\=askara's rule fires exactly at index $(C-2)/2$.
+Assume the mirror condition. For every prime $p\equiv3\pmod4$ with $p\ge7$, Bh\=askara's rule fires exactly at index $(C-2)/2$.
 \end{corollary}
 \begin{proof}
-A tie needs $m_1^2+m_2^2=2p$ with $m_1,m_2$ odd, so $2p\equiv2\pmod8$ and $p\equiv1\pmod4$: there are no ties. If $C$ were odd, the two middle elements $\beta_l<\beta_r=\beta_l(m+\sqrt p)/|k_l|$ would satisfy $\iota(\beta_l)=\beta_r$, that is $\beta_l^2(m+\sqrt p)=\varepsilon k_l^2$. Taking norms gives $m^2-p=k_l^2$, so $p=(m-|k_l|)(m+|k_l|)$ and $|k_l|=(p-1)/2$, against $|k_l|<\sqrt p$ (Lemma~\ref{lem:bound}) for $p>5$. So $C$ is even and Theorem~\ref{thm:mid} applies; $p\equiv3\pmod4$ also excludes case~(4).
+A tie needs $m_1^2+m_2^2=2p$ with $m_1,m_2$ odd, so $2p\equiv2\pmod8$ and $p\equiv1\pmod4$: there are no ties. If $C$ were odd, the two middle elements $\beta_l<\beta_r=\beta_l(m+\sqrt p)/|k_l|$ would satisfy $\iota(\beta_l)=\beta_r$, that is $\beta_l^2(m+\sqrt p)=\varepsilon k_l^2$. Taking norms gives $m^2-p=k_l^2$, so $p=(m-|k_l|)(m+|k_l|)$ and $|k_l|=(p-1)/2$, against $|k_l|<\sqrt p$ (Lemma~\ref{lem:bound}) for $p>5$. So $C$ is even and Theorem~\ref{thm:mid} applies; $p\equiv3\pmod4$ also excludes case~(4). The bound $p\ge7$ is needed: for $p=3$ the chakravala stops at its first triple ($2^2-3=1$), so $C(3)=1$. The arithmetic steps of this proof and of Theorem~\ref{thm:mid} are machine-checked in Lean~4 (\texttt{lean/NPrimeProofs/Chakravala.lean}).
 \end{proof}
 
 For $p\equiv1\pmod8$ the parity argument works the same way whenever the middle positions are not created at ties. Ties do occur for these primes, and the law then needs one more fact: no tie sits at the middle. That holds for all $\NumPone$ such primes up to $\NumUpto$ (every one stops exactly at the middle), but we have not proved it. In summary, the exact-middle law is proved for $p\equiv3\pmod 4$ assuming only the mirror condition. For $p\equiv1\pmod8$ it also needs the observed absence of a tie at the middle. The mirror condition holds without exception for $d\le200\,000$. Every prime up to $\NumUpto$ satisfies the law.
