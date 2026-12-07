@@ -1,0 +1,17 @@
+\begin{tabular}{p{5.6cm}lcccc}\toprule
+step rule & start & $k=1$ & $+(-1)$ & $+(\pm2)$ & $+(\pm4)$\\\midrule
+nearest square, ties to larger m (Bhaskara) & nearest & 0.6942 & 0.6010 & 0.5252 & 0.4386\\
+nearest square, ties to larger m (Bhaskara) & floor & 0.7031 & 0.6100 & 0.5342 & 0.4475\\
+nearest square, ties to smaller m & nearest & 0.6942 & 0.6010 & 0.5252 & 0.4386\\
+nearest square, ties to smaller m & floor & 0.7031 & 0.6100 & 0.5342 & 0.4475\\
+largest m below $\sqrt d$ (gives the RCF) & nearest & 0.9888 & 0.8548 & 0.7456 & 0.6208\\
+largest m below $\sqrt d$ (gives the RCF) & floor & 1.0000 & 0.8660 & 0.7567 & 0.6319\\
+smallest m above $\sqrt d$ (ceiling rule) (9989 $d$ never stop) & nearest & 2.9115 & 2.9115 & 2.7920 & 2.3736\\
+smallest m above $\sqrt d$ (ceiling rule) & floor & \multicolumn{4}{c}{does not terminate for 19859 of the $d$}\\
+nearest square but never repeat m (anti-backtrack) & nearest & 0.7119 & 0.6165 & 0.5375 & 0.4479\\
+nearest square but never repeat m (anti-backtrack) & floor & 0.7202 & 0.6248 & 0.5460 & 0.4565\\
+random of the two neighbours & nearest & 1.0953 & 0.9468 & 0.8256 & 0.6870\\
+random of the two neighbours & floor & 1.1076 & 0.9595 & 0.8383 & 0.7001\\
+\midrule
+regular continued fraction, same stop rules & floor & 1.0000 & 0.8660 & 0.7567 & 0.6319\\\bottomrule
+\end{tabular}
