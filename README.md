@@ -76,6 +76,11 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.paper_etime` | Figures for the T1b paper, `nprime etime-paper` ([paper](docs/paper/entropic-time/)) |
 | `nprime.export` | PNG, GIF, MP4, WebM, wallpaper presets, watermark and metadata |
 
+## Papers
+
+- [Where formulas for the primes fail](docs/paper/synthesis/) (synthesis of the whole study: fault atlas, taxonomy, N1–N6, natural systems as sieve or resonance, why primes resist a formula). PDF: [main.pdf](docs/paper/synthesis/main.pdf).
+- [Entropy-based time in a minimal cavity universe](docs/paper/entropic-time/) (study T1b).
+
 ## Phase 1 results
 
 The full tables are in [`docs/results/SUMMARY.md`](docs/results/SUMMARY.md) and the figures in [`docs/figures/`](docs/figures/). Headlines:
