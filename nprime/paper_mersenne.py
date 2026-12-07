@@ -206,7 +206,10 @@ def run(results, out):
     N["msixMaxZ"] = f"{max(abs(z) for z in M6['bin_z']):.1f}"; N["msixFrac"] = f"{100*M6['frac_p_with_factor']:.1f}"
     N["foneObs"] = F1["observed"]; N["foneExp"] = f"{F1['expected']:.1f}"; N["foneP"] = f"{F1['p_two_sided']:.2f}"
     N["fonePrimes"] = f"{F1['n_primes']:,}".replace(",", "{,}"); N["foneChi"] = f"{F1['excess']['chi2']:.2f}"; N["foneChiP"] = f"{F1['excess']['p']:.2f}"
-    N["ftwoSieve"] = f"{F2['expected_new_sieve']:.1e}"; N["ftwoBC"] = f"{F2['expected_new_boklan_conway_bound']:.1e}"
+    def sci(v):
+        m, e = f"{v:.1e}".split("e")
+        return f"\\ensuremath{{{m}\\times10^{{{int(e)}}}}}"
+    N["ftwoSieve"] = sci(F2['expected_new_sieve']); N["ftwoBC"] = sci(F2['expected_new_boklan_conway_bound'])
     N["ftwoRatio"] = f"{F2['ratio']:.0f}"; N["ftwoPrior"] = f"{F2['prior_expected_F5_F32']:.2f}"; N["ftwoAllComp"] = f"{F2['prob_all_F5_F32_composite']:.2f}"
     N["wagN"] = W1["n_from_100"]; N["wagE"] = f"{W1['expected_W0']:.1f}"; N["wagP"] = f"{W1['p_two_sided']:.2f}"
     N["wagRate"] = f"{W1['rate']:.2f}"; N["wagLo"] = f"{W1['rate_ci'][0]:.2f}"; N["wagHi"] = f"{W1['rate_ci'][1]:.2f}"
