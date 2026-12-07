@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\avr}{\langle r\rangle}
+
+\title{Riemann zeros and real nuclear spectra:\\ a calibrated test of the Montgomery--Dyson correspondence}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The pair correlation of the nontrivial zeros of the Riemann zeta function coincides with that of the Gaussian Unitary Ensemble (GUE), the random-matrix class of chaotic quantum systems without time-reversal symmetry. Random-matrix theory was first built for compound-nucleus resonances, which are usually described by the Gaussian Orthogonal Ensemble (GOE). The resulting ``zeros--nuclei'' link is widely cited but seldom tested against nuclear data directly. We pass both through one pipeline: Odlyzko's zeros (the first $10^5$, and $10^4$ each near zeros $\#10^{12}$, $\#10^{21}$, $\#10^{22}$), 4{,}224 s-wave neutron resonances on 31 even-even targets from the evaluated libraries ENDF/B-VIII.1, JENDL-5 and JEFF-4.0, and low-lying ENSDF levels of 98 even-even nuclei with $Z\ge50$. Every statistic (spacing likelihood ratio, gap ratio $\avr$, rigidity $\Delta_3$, Porter--Thomas widths) is calibrated on 300 $\beta$-Hermite sequences of the same length that undergo the same unfolding. The zeros are GUE at every height ($\avr=0.6000$, $0.5972$, $0.6019$; low zeros are more rigid, as known). All 31 resonance sequences reject GUE (29 of 31 at the Monte Carlo floor $p\le0.007$), 18 are consistent with GOE, and the pooled width distribution has $\nu=1.10\,(1.00\text{--}1.15)$ degrees of freedom (GOE $1$, GUE $2$). Nuclear sequences lie between GOE and Poisson in the way that about 20\% missed levels predicts; low-lying levels are close to Poisson in every shape class ($\avr=0.41$--$0.45$). Real nuclear spectra therefore support the random-matrix universality behind the zeros but belong to the other symmetry class. We also quantify a measurement trap: if close doublets are not resolved, a GOE spectrum acquires GUE-like short-range statistics ($\beta\to1.9$, $\avr\to0.62$ for merging below $0.4$ mean spacings), so short-range tests on resolution-limited data cannot certify the symmetry class alone. Code and data sources are open.
+\end{abstract}
+
+\section{Introduction}
+
+Montgomery's pair-correlation theorem~\citep{Montgomery1973} states, under the Riemann hypothesis and for test functions of restricted support, that the normalised differences between zeta zeros have density $1-(\sin\pi u/\pi u)^2$, the two-point function of the GUE~\citep{Mehta2004}. Odlyzko's computations near zero $\#10^{20}$ and beyond confirmed GUE statistics to high precision~\citep{Odlyzko1987}. Random-matrix theory itself was created for nuclear physics: Wigner's surmise, Porter and Thomas's width law~\citep{PorterThomas1956}, the Dyson--Mehta statistics~\citep{DysonMehta1963} and the Nuclear Data Ensemble of Haq, Pandey and Bohigas~\citep{HaqPandeyBohigas1982} established that neutron resonances follow the GOE. The Bohigas--Giannoni--Schmit conjecture~\citep{BGS1984} later tied random-matrix statistics to quantum chaos generally.
+
+The resulting statement that ``the zeros behave like nuclear energy levels'' mixes two symmetry classes. Time-reversal invariance makes nuclear Hamiltonians real symmetric (GOE, level repulsion $P(s)\propto s$), whereas the zeros repel like $s^2$ (GUE). Berry and Keating~\citep{BerryKeating1999} accordingly argued that a Hilbert--Pólya operator, if it exists, must break time-reversal symmetry. The purpose of this note is to make the comparison quantitative with current public data, using a single unfolding and testing pipeline, Monte Carlo calibration at the actual sample sizes, and an explicit account of how data imperfections move the statistics. The work is part of the N~Prime study~\citep{NPrime}.
+
+\section{Data}
+
+\paragraph{Zeros.} Odlyzko's tables~\citep{OdlyzkoTables}: zeros 1 to $10^5$ (accuracy $\sim10^{-9}$), and $10^4$ consecutive zeros starting at $\#10^{12}+1$, $\#10^{21}+1$ and $\#10^{22}+1$, given as offsets from a large integer. We use a public mirror pinned to a fixed commit.
+
+\paragraph{Neutron resonances.} Resolved resonance parameters (File~2, MT151; Breit--Wigner, Reich--Moore and R-matrix-limited formats) from ENDF/B-VIII.1~\citep{ENDF81}, JENDL-5~\citep{JENDL5} and JEFF-4.0~\citep{JEFF4}, as distributed with TALYS~\citep{TALYS}. We use 66 even-even targets. For spin-0 targets every s-wave resonance has $J^\pi=1/2^+$, so each nucleus gives one pure sequence. We keep positive-energy $l=0$ resonances inside the resolved range, remove near-duplicates closer than $10^{-3}$ mean spacings (evaluation artefacts), and require at least 60 levels. The primary library is ENDF/B-VIII.1 when it meets this length, otherwise the longest alternative. This leaves 31 nuclei and 4{,}224 levels.
+
+\paragraph{Low-lying levels.} ENSDF level schemes in the RIPL format distributed with TALYS, for all even-even nuclei with $50\le Z\le96$. Only levels up to each scheme's completeness cut-off and with a single firm $J^\pi$ assignment are used, grouped into same-$J^\pi$ sequences of at least five levels. Nuclear shape is classified by $R_{4/2}=E(4^+_1)/E(2^+_1)$: spherical or vibrational ($<2.4$), transitional ($2.4$--$3.0$), deformed ($\ge3.0$).
+
+\section{Method}
+
+\paragraph{Unfolding.} Zeros are unfolded with the smooth Riemann--von Mangoldt count $\bar N(T)=\frac{T}{2\pi}\ln\frac{T}{2\pi e}+\frac78+\frac{1}{48\pi T}$, expanded around the table offsets in 40-digit arithmetic. Resonance sequences are unfolded by a quadratic least-squares fit to the staircase in energy (linear and cubic fits as a check); low-lying sequences by a linear fit.
+
+\paragraph{Statistics.} (i)~Nearest-neighbour spacings $s$ and a fitted repulsion index $\beta$ from the Wigner-type surmise $P_\beta(s)=a_\beta s^\beta e^{-b_\beta s^2}$ with unit mean; (ii)~the spacing log-likelihood ratio per spacing $\Lambda=\overline{\ln P_2(s)-\ln P_1(s)}$, used only as a statistic; (iii)~the gap ratio $\avr$ of Oganesyan and Huse~\citep{OganesyanHuse2007}, which requires no unfolding (Poisson $0.3863$, GOE $0.5307$, GUE $0.5996$~\citep{Atas2013}); (iv)~the number variance $\Sigma^2(L)$ and rigidity $\Delta_3(L)$, the latter from exact staircase integrals; (v)~reduced widths $\Gamma_n^0=\Gamma_n/\sqrt{E}$, fitted to a $\chi^2_\nu$ law above a threshold $c\,\langle\Gamma_n^0\rangle$ ($c=0.05,0.1,0.2$) by truncated maximum likelihood, since weak resonances are the ones experiments miss.
+
+\paragraph{Calibration.} For each sequence of $n$ levels we draw 300 sequences of $n$ consecutive unfolded eigenvalues from the bulk of Dumitriu--Edelman $\beta$-Hermite matrices~\citep{DumitriuEdelman2002} of size $4n$ ($\beta=1,2$; Poisson for $\beta=0$), unfold them with the same polynomial fit, and compute the same statistics. Two-sided percentile $p$ values follow; with 300 draws the smallest attainable value is $0.007$. The generator reproduces the large-$N$ theory: $\avr$ within $0.001$ of~\citep{Atas2013}, and $\Sigma^2(5)$ and $\Delta_3(10)$ within 1\% of Mehta's closed forms~\citep{Mehta2004}.
+
+\paragraph{Completeness screen.} At the neutron separation energy the s-wave level density changes by well under 1\% over a few keV. A sequence whose mean spacing in its top quarter differs by more than 25\% from that in its bottom quarter is flagged as incomplete; 15 of 31 pass. The screen uses only the mean density, not the fluctuations under test.
+
+\section{Results}
+
+\subsection{Zeros}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrccc}\toprule
+Block & zeros & median height & $\beta$ (68\%) & $\avr$ & $\Lambda$\\\midrule
+$\#1$--$10^5$ & 100{,}000 & $4.04\times10^4$ & 2.31 (2.30--2.32) & 0.6109 & $+0.067$\\
+near $\#10^{12}$ & 10{,}000 & $2.68\times10^{11}$ & 2.02 (1.99--2.05) & 0.6000 & $+0.049$\\
+near $\#10^{21}$ & 10{,}000 & $1.44\times10^{20}$ & 1.98 (1.95--2.01) & 0.5972 & $+0.046$\\
+near $\#10^{22}$ & 10{,}000 & $1.37\times10^{21}$ & 2.04 (2.01--2.07) & 0.6019 & $+0.050$\\\bottomrule
+\end{tabular}
+\caption{Zeros. GUE: $\beta=2$, $\avr=0.5996\pm0.0021$ for $10^4$ levels.}\label{tab:zeros}
+\end{table}
+
+The three high blocks are GUE within one standard deviation in $\avr$ (Table~\ref{tab:zeros}, Fig.~\ref{fig:spacing}). The first $10^5$ zeros are more rigid than GUE ($\avr=0.609$--$0.615$ in blocks of $10^4$, decreasing with height; Fig.~\ref{fig:height}), and $\Sigma^2$ and $\Delta_3$ saturate at window lengths of order $5$--$10$ for low zeros and $20$--$30$ near $\#10^{22}$ (Fig.~\ref{fig:long}). Both are known: the saturation is controlled by the shortest prime orbits~\citep{Berry1985}, and the excess rigidity corresponds to an effective random-matrix size growing like $\ln(T/2\pi)$~\citep{Bogomolny2006}. We reproduce them as a check of the pipeline.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/zn01_spacing.pdf}
+\caption{Spacing distributions. Left: $10^4$ zeros near $\#10^{22}$. Right: s-wave resonances of the 15 nuclei that pass the completeness screen. Curves: Poisson, GOE and GUE surmises.}\label{fig:spacing}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/zn02_long_range.pdf}
+\caption{Number variance and spectral rigidity. Zeros follow GUE and then saturate; U-238 (895 levels) follows GOE at short range and rises towards Poisson where weak levels are missed.}\label{fig:long}
+\end{figure}
+
+\subsection{Neutron resonances}
+
+GUE is rejected for every one of the 31 nuclei by the calibrated spacing test ($p\le0.04$; $p\le0.007$ for 29). GOE is not rejected ($p>0.05$) for 18. Fitted $\beta$ ranges from $0.05$ to $1.20$ and never approaches 2 (Fig.~\ref{fig:beta}). Table~\ref{tab:pool} gives pooled results. The complete-looking pool (15 nuclei, 2{,}330 spacings) lies between GOE and Poisson in all three statistics, far from GUE. A GOE sequence of 600 levels with 20\% of levels removed at random gives $\beta=0.55$, $\avr=0.514$, $\Delta_3(10)=0.301$, matching the pool ($0.54$, $0.509$, $0.299$). In the longest sequence, U-238 (6.7~eV to 20~keV), $\beta$ falls from $1.33$ in the lowest-energy quarter to $0.65$, $0.50$ and $0.37$ in the next ones, the usual sign of weak resonances lost as resolution degrades.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lccccc}\toprule
+& $\beta$ & $\avr$ & $\Delta_3(10)$ & distance from GOE (s.d.) & from GUE (s.d.)\\\midrule
+15 complete-looking & 0.54 & 0.509 & 0.299 & $-9.9$ / $-3.4$ / $+11.0$ & $-35.8$ / $-15.6$ / $+33.5$\\
+all 31 & 0.25 & 0.512 & 0.319 & $-30.3$ / $-4.0$ / $+19.7$ & $-71.9$ / $-19.4$ / $+53.2$\\\bottomrule
+\end{tabular}
+\caption{Pooled resonance statistics. Distances are for $\Lambda$ / $\avr$ / $\Delta_3(10)$ against the pooled same-length simulations.}\label{tab:pool}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/zn03_beta.pdf}
+\caption{Fitted $\beta$ (68\% profile interval) for each nucleus and each block of zeros. Colour: calibrated classification; hollow markers fail the completeness screen; ticks: lower-energy half only.}\label{fig:beta}
+\end{figure}
+
+\paragraph{Power.} With perfect data, 100 levels separate GOE from GUE correctly in 97\% of cases with $\Lambda$ or $\Delta_3$, and 200 levels in 96\% with $\avr$ (Fig.~\ref{fig:power}). As a direct check, the zeros near $\#10^{22}$ were cut into blocks of 100, 250 and 900 levels and passed through the nuclear pipeline including quadratic unfolding: 99\%, 100\% and 100\% of blocks are classified as GUE, against 7\%, 1\% and 0\% of GOE simulations. Nuclear sequences of the lengths used here would therefore have shown GUE statistics had they had them.
+
+\paragraph{Widths.} Pooled Porter--Thomas fits give $\nu=1.10\,(1.00$--$1.15)$ from 1{,}793 widths above $0.1\langle\Gamma_n^0\rangle$ for the complete-looking nuclei, and $\nu=1.00\,(0.95$--$1.05)$ from 3{,}301 widths for all 31, stable under the threshold (Fig.~\ref{fig:widths}). This independent test of time-reversal symmetry excludes $\nu=2$ decisively. Individual sets scatter more widely, including low values for Os-188 (0.30), U-234 (0.55), Gd-154 and Pt-196 (0.65); a low $\nu$ for platinum isotopes was found in direct measurements by Koehler et al.~\citep{Koehler2010}. Hf-176 in JEFF-4.0 gives $\nu\approx4$, which no statistical model predicts and most likely reflects how widths were assigned in that evaluation.
+
+\subsection{Low-lying levels}
+
+Same-$J^\pi$ low-lying levels are close to Poisson in every shape class: $\avr=0.437$ (spherical, 44 nuclei, 1{,}619 spacings), $0.451$ (transitional, 18 nuclei, 284) and $0.412$ (deformed, 36 nuclei, 1{,}112), against Poisson $0.386$, GOE $0.531$ and GUE $0.601$ with standard deviations $0.008$--$0.019$ for the same sequence lengths; Brody parameters are $0.00$--$0.14$ (Fig.~\ref{fig:low}). Regular collective structure dominates near the ground state, and in deformed nuclei the projection $K$ splits each $J^\pi$ into nearly independent bands, as found in earlier compilations~\citep{vonEgidy1988,Shriner1991,Weidenmuller2009}. Incomplete schemes and the restriction to firm assignments also push towards Poisson. Either way, GUE statistics are absent.
+
+\section{A measurement trap}
+
+Two imperfections act on real resonance lists in opposite directions. Missed weak levels make a spectrum look more random. Unresolved close doublets, fitted as one resonance, remove small spacings and make it look more rigid. We applied both to perfect GOE sequences (600 levels, 30 repetitions per cell; Fig.~\ref{fig:trap}). Merging pairs closer than $d$ mean spacings raises $\beta$ from $0.93$ to $1.27$, $1.57$ and $1.92$ for $d=0.2$, $0.3$, $0.4$, and $\avr$ from $0.530$ to $0.561$, $0.588$ and $0.617$; the GUE values are $2.01$ and $0.601$. Merged widths add, moving the Porter--Thomas law from $\chi^2_1$ towards $\chi^2_2$ as well. Thus both short-range signatures of broken time-reversal symmetry can be produced by finite resolution, and a moderate fraction of missed levels can cancel them. The long-range rigidity moves much less ($\Delta_3(10)$: $0.239\to0.201$ at $d=0.4$, GUE $0.176$). The ingredients are known in resonance analysis; we are not aware of this quantitative map having been stated as a caution for symmetry-class tests.
+
+One evaluated file shows the pattern. In ENDF/B-VIII.1 for $^{240}$Pu$\,+\,n$, the top quarter of the s-wave list ($4.1$--$5.7$~keV) has $\avr=0.669$ and no spacing below $0.25$ mean spacings, more regular than GUE, while its mean spacing exceeds that of the bottom quarter by 34\%. Combined with $\nu=0.45$ for the whole set, this suggests reconstructed or merged resonances in the evaluation rather than nuclear structure.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/zn06_imperfect.pdf}
+\caption{GOE sequences after missing a fraction of levels (colours) and merging pairs closer than the abscissa. The star marks the top quarter of the $^{240}$Pu list.}\label{fig:trap}
+\end{figure}
+
+\section{Discussion}
+
+Tested with one calibrated pipeline, real nuclear spectra and the zeta zeros differ, and the difference is the one the symmetry argument predicts. The zeros carry GUE statistics at every height examined. Neutron resonances are GOE where the data are complete and drift towards Poisson where they are not, and their widths independently give $\nu\approx1$. Low-lying levels are nearly regular. Nuclei therefore demonstrate the random-matrix universality that makes the Montgomery--Dyson observation natural, but no nuclear spectrum is an analogue of the zeros. Any physical realisation of the zeros must break time-reversal symmetry~\citep{BerryKeating1999}; the GOE fluctuations of exactly these nuclear data were used to bound time-reversal violation in the nuclear Hamiltonian~\citep{French1985}.
+
+\paragraph{Limits.} Evaluated libraries are not raw measurements: evaluators merge, add or re-assign resonances, and some $l$ assignments are uncertain, so p-wave admixtures may remain. The Nuclear Data Ensemble selected complete sequences by expert judgement; we use the current libraries with a stated, fluctuation-blind screen. The surmise-based $\beta$ is a summary statistic that also responds to the tail of $P(s)$; all decisions use calibrated tests.
+
+\paragraph{Reproducibility.} All numbers come from \texttt{nprime zetanuclear} (about 13 minutes on four cores), which downloads the public data from commit-pinned sources into a local cache and writes the results file and figures~\citep{NPrime}.
+
+\begin{figure}[p]\centering
+\includegraphics[width=0.82\linewidth]{figs/zn04_height.pdf}
+\caption{Gap ratio of the zeros against height.}\label{fig:height}
+\vspace{1em}
+\includegraphics[width=0.82\linewidth]{figs/zn05_power.pdf}
+\caption{Fraction of perfect GOE and GUE sequences classified correctly, by sequence length. Vertical lines: lengths of the nuclear sequences.}\label{fig:power}
+\end{figure}
+
+\begin{figure}[p]\centering
+\includegraphics[width=0.85\linewidth]{figs/zn07_widths.pdf}
+\caption{Porter--Thomas degrees of freedom $\nu$ (68\% interval), fitted above $0.1\langle\Gamma_n^0\rangle$.}\label{fig:widths}
+\vspace{1em}
+\includegraphics[width=\linewidth]{figs/zn08_lowlying.pdf}
+\caption{Low-lying same-$J^\pi$ spacings of even-even nuclei with $Z\ge50$ (ENSDF), by shape class.}\label{fig:low}
+\end{figure}
+
+\begin{thebibliography}{99}\small
+\bibitem{Montgomery1973} H.~L. Montgomery, The pair correlation of zeros of the zeta function, \emph{Proc. Symp. Pure Math.} \textbf{24} (1973) 181--193.
+\bibitem{Odlyzko1987} A.~M. Odlyzko, On the distribution of spacings between zeros of the zeta function, \emph{Math. Comp.} \textbf{48} (1987) 273--308.
+\bibitem{OdlyzkoTables} A.~M. Odlyzko, Tables of zeros of the Riemann zeta function, \url{https://www-users.cse.umn.edu/~odlyzko/zeta_tables/}; mirror used: \url{https://github.com/nightbay/odzeros} (commit a49d7d5).
+\bibitem{Mehta2004} M.~L. Mehta, \emph{Random Matrices}, 3rd ed., Elsevier, 2004.
+\bibitem{PorterThomas1956} C.~E. Porter and R.~G. Thomas, Fluctuations of nuclear reaction widths, \emph{Phys. Rev.} \textbf{104} (1956) 483.
+\bibitem{DysonMehta1963} F.~J. Dyson and M.~L. Mehta, Statistical theory of the energy levels of complex systems IV, \emph{J. Math. Phys.} \textbf{4} (1963) 701.
+\bibitem{HaqPandeyBohigas1982} R.~U. Haq, A. Pandey and O. Bohigas, Fluctuation properties of nuclear energy levels: do theory and experiment agree?, \emph{Phys. Rev. Lett.} \textbf{48} (1982) 1086.
+\bibitem{BGS1984} O. Bohigas, M.~J. Giannoni and C. Schmit, Characterization of chaotic quantum spectra and universality of level fluctuation laws, \emph{Phys. Rev. Lett.} \textbf{52} (1984) 1.
+\bibitem{French1985} J.~B. French, V.~K.~B. Kota, A. Pandey and S. Tomsovic, Bound on time-reversal noninvariance in the nuclear Hamiltonian, \emph{Phys. Rev. Lett.} \textbf{54} (1985) 2313.
+\bibitem{Berry1985} M.~V. Berry, Semiclassical theory of spectral rigidity, \emph{Proc. R. Soc. A} \textbf{400} (1985) 229.
+\bibitem{BerryKeating1999} M.~V. Berry and J.~P. Keating, The Riemann zeros and eigenvalue asymptotics, \emph{SIAM Rev.} \textbf{41} (1999) 236.
+\bibitem{DumitriuEdelman2002} I. Dumitriu and A. Edelman, Matrix models for beta ensembles, \emph{J. Math. Phys.} \textbf{43} (2002) 5830.
+\bibitem{Bogomolny2006} E. Bogomolny, O. Bohigas, P. Leboeuf and A.~G. Monastra, On the spacing distribution of the Riemann zeros: corrections to the asymptotic result, \emph{J. Phys. A} \textbf{39} (2006) 10743.
+\bibitem{OganesyanHuse2007} V. Oganesyan and D.~A. Huse, Localization of interacting fermions at high temperature, \emph{Phys. Rev. B} \textbf{75} (2007) 155111.
+\bibitem{Atas2013} Y.~Y. Atas, E. Bogomolny, O. Giraud and G. Roux, Distribution of the ratio of consecutive level spacings in random matrix ensembles, \emph{Phys. Rev. Lett.} \textbf{110} (2013) 084101.
+\bibitem{vonEgidy1988} T. von Egidy, A.~N. Behkami and H.~H. Schmidt, Nuclear level densities and level spacing distributions (Part II), \emph{Nucl. Phys. A} \textbf{481} (1988) 189.
+\bibitem{Shriner1991} J.~F. Shriner, G.~E. Mitchell and T. von Egidy, Fluctuation properties of spacings of low-lying nuclear levels, \emph{Z. Phys. A} \textbf{338} (1991) 309.
+\bibitem{Weidenmuller2009} H.~A. Weidenm\"uller and G.~E. Mitchell, Random matrices and chaos in nuclear physics: nuclear structure, \emph{Rev. Mod. Phys.} \textbf{81} (2009) 539.
+\bibitem{Koehler2010} P.~E. Koehler, F. Be\v{c}v\'a\v{r}, M. Krti\v{c}ka, J.~A. Harvey and K.~H. Guber, Anomalous fluctuations of s-wave reduced neutron widths of $^{192,194}$Pt resonances, \emph{Phys. Rev. Lett.} \textbf{105} (2010) 072502.
+\bibitem{ENDF81} Evaluated Nuclear Data File ENDF/B-VIII.1, Cross Section Evaluation Working Group, 2024.
+\bibitem{JENDL5} O. Iwamoto et al., Japanese evaluated nuclear data library version 5: JENDL-5, \emph{J. Nucl. Sci. Technol.} \textbf{60} (2023) 1.
+\bibitem{JEFF4} Joint Evaluated Fission and Fusion File JEFF-4.0, OECD Nuclear Energy Agency, 2025.
+\bibitem{TALYS} A. Koning, S. Hilaire and S. Goriely, TALYS: modeling of nuclear reactions, \emph{Eur. Phys. J. A} \textbf{59} (2023) 131; files from \url{https://github.com/arjankoning1/talys} (commit 5a8e4f8).
+\bibitem{NPrime} N.~V. Sulaiman, N~Prime: code and data, \url{https://github.com/nihalunfc/nprime}; study page \url{https://nihalsulaiman.com/n-prime/zeta-nuclear/}.
+\end{thebibliography}
+
+\end{document}

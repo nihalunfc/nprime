@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\asinh}{\operatorname{arcsinh}}
+
+\title{M\=adhava's correction terms at every depth:\\ a rate function, the optimal split, and Lagrange's continued fraction}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+M\=adhava of Sa\.ngamagr\=ama (c.\ 1340--1425) accelerated the series $\pi/4=1-\tfrac13+\tfrac15-\cdots$ by adding a correction $f(p)$ after the last term, and three such corrections are recorded in the Kerala texts. They are the first three convergents $f_1,f_2,f_3$ of a continued fraction for the remainder. We study the whole two-parameter family ``$n$ terms plus a depth-$k$ correction'' and report the following. (i)~For every depth $k$, the Kerala series transformation produces a series for $\pi$ whose terms are $(-1)^k4(k!)^2/\bigl(mD_k(m-1)D_k(m+1)\bigr)$, $m$ odd; Nilakantha's series and the fifth-power series of the \emph{Yuktibh\=a\d{s}\=a} are the cases $k=1,2$. The constant numerator was observed before; we give a two-line proof. (ii)~Along the staircase $(n,k)=(j,j)$ and $(j+1,j)$ the corrected sums coincide exactly with the convergents of Lagrange's continued fraction for $\arctan 1$ (verified in exact rational arithmetic for the first 240 convergents). (iii)~We conjecture, with numerical evidence to several thousand digits, that the error at depth $k$ and $p=\lambda k$ decays like $e^{-k\Phi(\lambda)}$ with
+$\Phi(\lambda)=\int_0^\lambda\asinh(2/u)\,du=2\asinh(\lambda/2)+\lambda\asinh(2/\lambda)$, confirmed to $10^{-7}$ at five pre-registered values of $\lambda$. Given $\Phi$, the best use of a fixed amount of work $n+k$ is exactly $n=k$, the Lagrange staircase, with rate $\log(3+2\sqrt2)$ per step. (iv)~On that diagonal the error is $\pi(\sqrt2-1)^{4n+1}\bigl(1-\tfrac{1}{8\sqrt2\,n}+O(n^{-2})\bigr)$, checked to $n=5120$; at fixed $p$ the error is $(-1)^k\Gamma(\tfrac{p+1}{2})^2/\bigl(2^{p+1}(k+\tfrac12)^p\bigr)$ to leading order. (v)~As a prime-number analogue, we propose the Kerala-style correction $c(x)=-\tfrac12E_1(\tfrac12\log x)$ for Euler's product $\prod_{p\le x}p/(p-\chi_4(p))\to\pi/4$, derive its mean and spread from the zeros of $L(s,\chi_4)$, and test it on all primes below $10^{11}$: it cuts the median error by a factor 3.5, and the product exceeds $\pi/4$ at 99.1\% of logarithmically spaced points, as predicted. All tests were pre-registered; one (the fixed-$p$ law at $p=0.37$) failed, and we report it.
+\end{abstract}
+
+\section{Introduction}
+
+The Kerala school of astronomy and mathematics (fourteenth to seventeenth centuries) found the power series for $\arctan$, $\sin$ and $\cos$ and the series $\pi/4=1-\frac13+\frac15-\cdots$ about two and a half centuries before Gregory, Newton and Leibniz~\citep{Whish1834,Rajagopal1978,Rajagopal1986,Roy1990,Plofker2009,Sarma2008,Joseph2009}. Because the series converges slowly, M\=adhava added a correction after the last term. With $p$ the even number following the last odd denominator, the \emph{Yuktid\=ipik\=a} on \emph{Tantrasa\.ngraha} 2.271--296 and the \emph{Yuktibh\=a\d{s}\=a} give
+\begin{equation}\label{eq:madhava}
+f_1(p)=\frac{1}{2p},\qquad f_2(p)=\frac{p/2}{p^2+1},\qquad f_3(p)=\frac{p^2+4}{2p(p^2+5)}.
+\end{equation}
+Rajagopal and Rangachari~\citep{Rajagopal1978} and Hayashi, Kusuba and Yano~\citep{Hayashi1990} identified these as convergents of a continued fraction; Pouvreau~\citep{Pouvreau2015} gave the error orders of the resulting series; Krishnachandran~\citep{Krishnachandran2024} computed the fourth and fifth corrections, observed that the transformed series of each order has a constant numerator, and wrote out the series of order three.
+
+The question this paper asks is what happens if one keeps going: how fast the hierarchy converges at fixed $p$, at fixed depth, and along every ray in between, and how a fixed amount of work is best divided between series terms and correction depth. The answer is a single rate function, and the optimum turns out to be a classical object from Europe, Lagrange's continued fraction for the arctangent~\citep{Lagrange1776,Khovanskii1963}. We also carry M\=adhava's idea, a correction term after a truncated sum, to Euler's product for $\pi/4$ over the primes.
+
+\paragraph{Status of claims.} We label each result \emph{Proven} (proof given or standard), \emph{Verified} (exact computation, no proof), or \emph{Conjecture} (numerical evidence). Tests T1--T9 were written down before the confirmatory runs (Section~\ref{sec:prereg}).
+
+\section{Setup}
+
+Write $S_n=\sum_{j=0}^{n-1}(-1)^j/(2j+1)$. Then $\pi/4=S_n+(-1)^nR(2n)$ with
+\begin{equation}\label{eq:R}
+R(p)=\int_0^1\frac{x^p}{1+x^2}\,dx=\sum_{j\ge0}\frac{(-1)^j}{p+1+2j}=\frac14\Bigl[\psi\bigl(\tfrac{p+3}{4}\bigr)-\psi\bigl(\tfrac{p+1}{4}\bigr)\Bigr],
+\end{equation}
+and $R(p-1)+R(p+1)=1/p$ (add the two integrands). Substituting $x=e^{-t}$ gives $R(p)=\frac12\int_0^\infty e^{-pt}\operatorname{sech}t\,dt=\frac14\int_{\mathbb R}\frac{\operatorname{sech}(\pi y/2)}{p-iy}\,dy$, a Stieltjes-type transform whose moments are the Euler numbers. Its J-fraction is
+\begin{equation}\label{eq:cf}
+R(p)=\cfrac{1/2}{p+\cfrac{1^2}{p+\cfrac{2^2}{p+\cfrac{3^2}{p+\cdots}}}}\,,
+\end{equation}
+and $f_k(p)$ denotes its $k$-th convergent; $f_1,f_2,f_3$ are exactly~\eqref{eq:madhava} (checked symbolically), and $f_4,f_5$ agree with~\citep{Krishnachandran2024} after the shift $q=p-1$. We write $f_k=N_k/D_k$ with $D_k$ of degree $k$ and leading coefficient 2, and
+\[
+E(n,k)=\frac{\pi}{4}-\bigl[S_n+(-1)^nf_k(2n)\bigr]=(-1)^n\bigl[R(2n)-f_k(2n)\bigr].
+\]
+
+\section{What is proven or standard}
+
+\begin{proposition}[large $p$; standard]\label{prop:largep}
+For fixed $k$, $R(p)-f_k(p)=(-1)^k\dfrac{(k!)^2}{2p^{2k+1}}\bigl(1+O(p^{-2})\bigr)$ as $p\to\infty$.
+\end{proposition}
+\begin{proof}
+The $k$-th convergent of a J-fraction with partial numerators $a_j=j^2$ and $\mu_0=\frac12$ matches the expansion of $R$ in powers of $1/p$ through $p^{-2k}$, and the first unmatched coefficient is $(-1)^k\mu_0a_1\cdots a_k$~\citep{Wall1948,JonesThron1980}.
+\end{proof}
+
+\begin{proposition}[transformed series of every order]\label{prop:series}
+For every $k\ge1$ and odd $m\ge3$,
+\[
+\frac1m-f_k(m-1)-f_k(m+1)=\frac{(-1)^k\,4\,(k!)^2}{m\,D_k(m-1)\,D_k(m+1)},
+\]
+and hence $\dfrac\pi4=1-f_k(2)+\displaystyle\sum_{j\ge1}(-1)^j\frac{(-1)^k4(k!)^2}{m_jD_k(m_j-1)D_k(m_j+1)}$, $m_j=2j+1$.
+\end{proposition}
+\begin{proof}
+Put everything over $mD_k(m-1)D_k(m+1)$, a polynomial of degree $2k+1$ with leading coefficient 4; the numerator $P(m)$ has degree at most $2k$. By $R(m-1)+R(m+1)=1/m$, the left side equals $[R(m-1)-f_k(m-1)]+[R(m+1)-f_k(m+1)]$, which by Proposition~\ref{prop:largep} is $(-1)^k(k!)^2m^{-2k-1}(1+O(m^{-2}))$. A rational function with numerator of degree $\le2k$ over a denominator of degree $2k+1$ can decay like $m^{-2k-1}$ only if the numerator is constant, and comparing leading terms gives $P=(-1)^k4(k!)^2$. The series follows by telescoping $S_{n}+(-1)^nf_k(2n)$.
+\end{proof}
+For $k=1$, $D_1(p)=2p$ and the term is $-1/(m^3-m)$: Nilakantha's series $\pi=3+\frac{4}{2\cdot3\cdot4}-\frac{4}{4\cdot5\cdot6}+\cdots$. For $k=2$, $D_2(p)=2(p^2+1)$, and $(m-1)^2+1$, $(m+1)^2+1$ are the two factors of $m^4+4$ (Sophie Germain), giving the \emph{Yuktibh\=a\d{s}\=a} series $\pi/16=\sum_j(-1)^j/(m_j^5+4m_j)$. We checked the identity symbolically for $k\le14$ and summed the series of orders 1--6 to $10^{-40}$.
+
+\section{The Lagrange staircase}
+
+Lagrange's continued fraction for the arctangent is $\arctan x=\cfrac{x}{1+\cfrac{x^2}{3+\cfrac{4x^2}{5+\cfrac{9x^2}{7+\cdots}}}}$~\citep{Lagrange1776,Khovanskii1963}. Let $L_m$ be its $m$-th convergent at $x=1$.
+
+\begin{proposition}[Verified]\label{prop:lagrange}
+For $1\le m\le240$, in exact rational arithmetic,
+\[
+L_{2j-1}=S_j+(-1)^jf_j(2j),\qquad L_{2j}=S_{j+1}+(-1)^{j+1}f_j(2j+2).
+\]
+\end{proposition}
+So the Kerala scheme with as many correction levels as series terms reproduces, convergent by convergent, the continued fraction that Lagrange published in 1776. We have not found this stated in the literature we checked~\citep{Rajagopal1978,Hayashi1990,Roy1990,Pouvreau2015,Krishnachandran2024}; a proof is left open (both sides are Pad\'e-type approximants built from the same moments, which suggests one).
+
+\section{Convergence at every depth}
+
+\begin{conjecture}[fixed $p$]\label{conj:fixedp}
+For fixed $p>0$, as $k\to\infty$,
+$R(p)-f_k(p)=(-1)^k\dfrac{\Gamma(\frac{p+1}{2})^2}{2^{p+1}(k+\frac12)^p}\,(1+o(1))$.
+\end{conjecture}
+For $p=1,2,3$ the constant is $\frac14,\frac{\pi}{32},\frac1{16}$. The pre-registered test (T3) at $k=20000$ passes for $p=3.7,9.1,17.5$ (ratios within $3\times10^{-7}$ of 1) but fails at $p=0.37$, where the ratio is $0.991$ for even $k$ and $1.009$ for odd $k$. The even/odd split shrinks from $2.2\%$ at $k=2000$ to $0.9\%$ at $k=20000$, a factor $10^{-0.39}$, consistent with a second, non-alternating term of relative size $\asymp k^{-p}$; for small $p$ the leading term therefore dominates only slowly. The conjecture is stated as a limit and is not contradicted, but the pre-registered tolerance was too tight for small $p$.
+
+\begin{conjecture}[rate function]\label{conj:rate}
+For fixed $\lambda>0$ and $p=\lambda k$,
+\[
+\lim_{k\to\infty}-\frac1k\log\bigl|R(\lambda k)-f_k(\lambda k)\bigr|=\Phi(\lambda):=\int_0^\lambda\asinh\frac2u\,du=2\asinh\frac\lambda2+\lambda\asinh\frac2\lambda .
+\]
+\end{conjecture}
+$\Phi$ joins both regimes: $\Phi(\lambda)\to0$ as $\lambda\to0$ (algebraic decay at fixed $p$) and $\Phi(\lambda)=2\log\lambda+2+o(1)$ as $\lambda\to\infty$, which is the exponential rate of $(k!)^2/(2p^{2k+1})$ in Proposition~\ref{prop:largep}. Table~\ref{tab:rate} gives the pre-registered check T9.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+$\lambda$ & slope between $k=1000$ and $k=2000$ & $\Phi(\lambda)$ & difference\\
+\midrule
+0.25 & 0.94347122 & 0.94347156 & $-3.5\times10^{-7}$\\
+1.5 & 3.03421272 & 3.03421279 & $-7.4\times10^{-8}$\\
+4 & 4.81211828 & 4.81211825 & $+2.8\times10^{-8}$\\
+7 & 5.90518368 & 5.90518362 & $+6.2\times10^{-8}$\\
+20 & 7.99312756 & 7.99312748 & $+8.0\times10^{-8}$\\
+\bottomrule
+\end{tabular}
+\caption{T9: measured decay rate of $|R(\lambda k)-f_k(\lambda k)|$ against $\Phi(\lambda)$ (values of $\lambda$ chosen after the exploratory runs at $\lambda=0.5,1,2,3,5,10$ and fixed before this run).}\label{tab:rate}
+\end{table}
+
+\begin{corollary}[optimal split; conditional on Conjecture~\ref{conj:rate}]\label{cor:split}
+With total work $N=n+k$ and $n=\theta N$, the error decays like $\exp\bigl(-N(1-\theta)\Phi(\frac{2\theta}{1-\theta})\bigr)$. Since $\Phi'(\lambda)=\asinh(2/\lambda)$, the exponent is stationary when $\Phi(\lambda)=(\lambda+2)\Phi'(\lambda)$, i.e.\ $\asinh(\lambda/2)=\asinh(2/\lambda)$, i.e.\ $\lambda=2$: $n=k$. The optimal rate is $\frac12\Phi(2)=2\asinh1=\log(3+2\sqrt2)$ per unit of work.
+\end{corollary}
+Independently of the conjecture, a direct search (T2) over all splits of $N=1000$ and $N=2001$ finds the optimum at $n=500$ and $n=1001$. By Proposition~\ref{prop:lagrange} the optimal points are Lagrange's convergents.
+
+\begin{conjecture}[diagonal constant]\label{conj:diag}
+$E(n,n)=\pi(\sqrt2-1)^{4n+1}\Bigl(1-\dfrac{1}{8\sqrt2\,n}+O(n^{-2})\Bigr)$. Equivalently $\pi/4-L_m\sim(-1)^{m+1}\pi(\sqrt2-1)^{2m+3}$ for odd $m$.
+\end{conjecture}
+\begin{table}[h]
+\centering
+\begin{tabular}{rcc}
+\toprule
+$n$ & $r(n)=E(n,n)/[\pi(\sqrt2-1)^{4n+1}]$ & $n(1-r(n))$\\
+\midrule
+10 & 0.99141996 & 0.0858004\\
+160 & 0.99944859 & 0.0882259\\
+1280 & 0.99993096 & 0.0883680\\
+2560 & 0.99996548 & 0.0883782\\
+5120 & 0.99998274 & 0.0883833\\
+\midrule
+ & $1$ & $1/(8\sqrt2)=0.0883883$\\
+\bottomrule
+\end{tabular}
+\caption{T1: the diagonal error against Conjecture~\ref{conj:diag}. At $n=5120$ the error is about $10^{-7\,839}$; the computation used about $16\,000$ digits.}\label{tab:diag}
+\end{table}
+
+\paragraph{A heuristic for $\Phi$.} The representation $R(p)=\frac14\int\operatorname{sech}(\pi y/2)/(p-iy)\,dy$ makes $f_k$ a Pad\'e approximant of a Markov function whose orthogonal polynomials are Meixner--Pollaczek polynomials~\citep{KoekoekLeskySwarttouw2010}. Their zeros fill an interval of length proportional to $k$ on the imaginary axis; after scaling by $k$ the point $p=\lambda k$ sits at distance $\lambda$ from a segment $[-2i,2i]$, whose Green function at $\lambda$ is $\asinh(\lambda/2)$. The term $2\asinh(\lambda/2)$ in $\Phi$ has exactly this form, and $\lambda\asinh(2/\lambda)$ is the contribution of the exponentially decaying weight. Turning this into a proof needs strong asymptotics for Meixner--Pollaczek polynomials with a varying argument, which exist for fixed argument~\citep{ChenIsmail1998}; we have not carried it out.
+
+\paragraph{What it means for M\=adhava's numbers.} With the same total work $N=20$, the Leibniz series alone gives 1.9 correct digits of $\pi/4$, seventeen terms with M\=adhava's $f_3$ give 9.5, and ten terms with a ten-level correction give 15.2 (Figure~\ref{fig:digits}). Each extra pair (one term, one level) adds $\log_{10}(3+2\sqrt2)^2=1.53$ digits.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{figs/k01_error_map.png}\hfill
+\includegraphics[width=0.49\textwidth]{figs/k02_digits.png}
+\caption{Left: correct digits of $\pi/4$ from $n$ terms plus a depth-$k$ correction; the orange diagonal is the optimal split (white dotted lines: fixed work $n+k$). Right: digits against total work for four schemes; the dashed line is Conjecture~\ref{conj:diag}.}\label{fig:digits}
+\end{figure}
+
+\section{A Kerala-style correction for Euler's prime product}\label{sec:euler}
+
+Euler's product $P(x)=\prod_{3\le p\le x}\frac{p}{p-\chi_4(p)}$, with $\chi_4$ the non-trivial character mod 4, converges to $L(1,\chi_4)=\pi/4$. M\=adhava's question, what to add after the last term, has a natural answer here. Let $\varepsilon(x)=\log(\pi/4)-\log P(x)=\sum_{p>x}\chi_4(p)/p+O(1/(x\log x))$. Writing $\sum_{p\le t}\chi_4(p)$ through the explicit formula for $L(s,\chi_4)$, the prime squares contribute a mean $-\frac12\pi(\sqrt t)$ (the source of Chebyshev's bias~\citep{RubinsteinSarnak1994}) and each zero $\rho=\frac12+i\gamma$ an oscillating term. Partial summation gives, under GRH,
+\begin{equation}\label{eq:euler}
+\varepsilon(x)=c(x)\bigl(1-X(x)+o(1)\bigr),\qquad c(x)=-\tfrac12E_1\bigl(\tfrac12\log x\bigr)\sim-\frac{1}{\sqrt x\log x},\qquad X(x)=\sum_\gamma\frac{x^{i\gamma}}{\rho-1}.
+\end{equation}
+Since $|\rho-1|=|\rho|$ on the critical line, under the linear independence hypothesis (LI) $X$ has the same limiting distribution as the oscillating term in the race $\pi(x;4,3)-\pi(x;4,1)$: mean 0 and variance $V=\sum_\gamma\frac{1}{1/4+\gamma^2}=\log\frac4\pi-\gamma_E+2\frac{L'(1,\chi_4)}{L(1,\chi_4)}=0.15557$. Two consequences: $c(x)$ is the mean correction (the analogue of M\=adhava's term), and the logarithmic density of $x$ with $P(x)>\pi/4$ equals the Rubinstein--Sarnak density $\delta(4;3,1)=0.9959\ldots$ This is a routine application of the Rubinstein--Sarnak method and may be known in the comparative prime-number-theory literature, which treats Mertens' product~\citep{Lamzouri2016} and Euler products at the centre~\citep{Sheth2024}; we did not find the $L(1,\chi_4)$ case stated.
+
+We computed $\varepsilon(x)$ exactly (compensated summation over all $4.1\times10^9$ odd primes below $10^{11}$) at 400 logarithmically spaced points per decade. Over $[10^4,10^{11}]$: the mean of $Z=\varepsilon/c$ is $0.992$ (predicted 1); its variance is $0.191$ (predicted $0.156$ in the limit; finite-$x$ corrections are $O(1/\log x)$); $P(x)>\pi/4$ at $99.14\%$ of points; the corrected value $P(x)e^{c(x)}$ is closer to $\pi/4$ at $87.7\%$ of points, and the median error falls from $8.1\times10^{-6}$ to $2.3\times10^{-6}$. The sign of $\varepsilon$ changes $59\,038$ times below $10^{11}$, in 33 clusters, the largest between $9.36\times10^{10}$ and $9.70\times10^{10}$. These clusters do not sit at the sign changes of $\pi(x;4,3)-\pi(x;4,1)$ (first at $26\,861$): the two oscillating sums have the same distribution but differ by a phase $\arg\frac{\rho}{\rho-1}$ for each zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{figs/k04_euler_product.png}\hfill
+\includegraphics[width=0.43\textwidth]{figs/k05_euler_hist.png}
+\caption{Euler's product for $\pi/4$: the error divided by the Kerala-style term $c(x)$ (left) and its distribution for $10^4\le x<10^{11}$ (right).}\label{fig:euler}
+\end{figure}
+
+\section{Pre-registered tests}\label{sec:prereg}
+
+The tests and tolerances were committed to the public repository before the confirmatory runs~\citep{NPrimeCode} (\texttt{docs/research/KERALA\_PREREG.md}; T9 in a dated addendum). T1 (diagonal constant at $n=2560,5120$): pass. T2 (optimal split at $N=1000,2001$): pass. T3 (fixed-$p$ law at $k=20000$, tolerance $10^{-3}$): fail at $p=0.37$, pass at the other three values. T4 (Proposition~\ref{prop:largep} at $p=10^4$): pass. T5 (Proposition~\ref{prop:series} for $k\le14$): pass. T6 (mean and variance of $Z$): pass. T7 ($P(x)>\pi/4$ at $\ge97\%$ of points): pass. T8 (correction helps at $\ge80\%$ of points): pass. T9 (rate function): pass. Proposition~\ref{prop:lagrange} was found after the tests were written and is reported as an exact verification, not a test.
+
+\section{Conclusion}
+
+M\=adhava's three corrections are the beginning of a two-parameter family whose convergence is governed by one function, $\Phi(\lambda)=\int_0^\lambda\asinh(2/u)\,du$. The family's best member at every budget is Lagrange's continued fraction of 1776, so the Kerala construction, pushed to its optimum, meets the European one exactly; neither is faster than the other. The new statements here are the exact staircase identity (verified), the rate function, the fixed-$p$ law and the diagonal constant (conjectured, with numerical evidence), and a Kerala-style mean correction for Euler's prime product (heuristic under GRH and LI, tested to $10^{11}$). Open problems: prove Proposition~\ref{prop:lagrange} and Conjectures~\ref{conj:fixedp}--\ref{conj:diag}; find the second term at fixed small $p$; and determine the limiting distribution of the corrected Euler product exactly. Code: \texttt{nprime kerala} in~\citep{NPrimeCode} (about five minutes on four cores).
+
+\begin{thebibliography}{99}\small
+\bibitem{ChenIsmail1998} Y.~Chen and M.~E.~H.~Ismail, Asymptotics of extreme zeros of the Meixner--Pollaczek polynomials, \emph{J. Comput. Appl. Math.} 82 (1997) 59--78.
+\bibitem{Hayashi1990} T.~Hayashi, T.~Kusuba and M.~Yano, The correction of the M\=adhava series for the circumference of a circle, \emph{Centaurus} 33 (1990) 149--174.
+\bibitem{JonesThron1980} W.~B.~Jones and W.~J.~Thron, \emph{Continued Fractions: Analytic Theory and Applications}, Addison-Wesley, 1980.
+\bibitem{Joseph2009} G.~G.~Joseph, \emph{A Passage to Infinity: Medieval Indian Mathematics from Kerala and Its Impact}, SAGE, 2009.
+\bibitem{Khovanskii1963} A.~N.~Khovanskii, \emph{The Application of Continued Fractions and Their Generalizations to Problems in Approximation Theory}, Noordhoff, 1963.
+\bibitem{KoekoekLeskySwarttouw2010} R.~Koekoek, P.~A.~Lesky and R.~F.~Swarttouw, \emph{Hypergeometric Orthogonal Polynomials and Their $q$-Analogues}, Springer, 2010.
+\bibitem{Krishnachandran2024} V.~N.~Krishnachandran, On M\=adhava and his correction terms for the M\=adhava--Leibniz series for $\pi$, arXiv:2405.11134 (2024).
+\bibitem{Lagrange1776} J.-L.~Lagrange, Sur l'usage des fractions continues dans le calcul int\'egral, \emph{Nouv. M\'em. Acad. Berlin} (1776).
+\bibitem{Lamzouri2016} Y.~Lamzouri, A bias in Mertens' product formula, \emph{Int. J. Number Theory} 12 (2016); arXiv:1410.3777.
+\bibitem{NPrimeCode} N.~V.~Sulaiman, N~Prime (code), \url{https://github.com/nihalunfc/nprime}, 2026.
+\bibitem{Plofker2009} K.~Plofker, \emph{Mathematics in India}, Princeton University Press, 2009.
+\bibitem{Pouvreau2015} D.~Pouvreau, Sur l'acc\'el\'eration de la convergence de la s\'erie de M\=adhava--Leibniz, \emph{Quadrature} 97 (2015) 17--25; arXiv:2104.00522.
+\bibitem{Rajagopal1978} C.~T.~Rajagopal and M.~S.~Rangachari, On an untapped source of medieval Keralese mathematics, \emph{Arch. Hist. Exact Sci.} 18 (1978) 89--102.
+\bibitem{Rajagopal1986} C.~T.~Rajagopal and M.~S.~Rangachari, On medieval Kerala mathematics, \emph{Arch. Hist. Exact Sci.} 35 (1986) 91--99.
+\bibitem{Roy1990} R.~Roy, The discovery of the series formula for $\pi$ by Leibniz, Gregory and Nilakantha, \emph{Math. Mag.} 63 (1990) 291--306.
+\bibitem{RubinsteinSarnak1994} M.~Rubinstein and P.~Sarnak, Chebyshev's bias, \emph{Experiment. Math.} 3 (1994) 173--197.
+\bibitem{Sarma2008} K.~V.~Sarma, K.~Ramasubramanian, M.~D.~Srinivas and M.~S.~Sriram, \emph{Ga\d{n}ita-Yukti-Bh\=a\d{s}\=a of Jye\d{s}\d{t}hadeva}, Hindustan Book Agency, 2008.
+\bibitem{Sheth2024} A.~Sheth, Euler products at the centre and applications to Chebyshev's bias, \emph{Math. Proc. Cambridge Philos. Soc.} (2025); arXiv:2405.01512.
+\bibitem{Wall1948} H.~S.~Wall, \emph{Analytic Theory of Continued Fractions}, Van Nostrand, 1948.
+\bibitem{Whish1834} C.~M.~Whish, On the Hind\'u quadrature of the circle, \emph{Trans. Royal Asiatic Soc. G.B. Ireland} 3 (1834) 509--523.
+\end{thebibliography}
+\end{document}
