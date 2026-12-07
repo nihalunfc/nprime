@@ -289,6 +289,11 @@ def main(argv=None):
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
+    tb = sub.add_parser("turbulence", help="study K1: Kolmogorov intermittency on DNS data (NREL OEDI + own DNS), Sabra shell model, models, entropy/network/geometry views")
+    tb.add_argument("--work", default="turb_work", help="data cache (never commit it)")
+    tb.add_argument("--out", default="turbulence")
+    tb.add_argument("--quick", action="store_true", help="32^3 DNS + short Sabra run (CI, ~30 s)")
+    tb.add_argument("--figures-only", action="store_true", help="rebuild figures from --out/results.json")
     pl = sub.add_parser("pillai", help="study P8: Pillai's conjecture with data (census, counting law, gap growth, occupancy)")
     pl.add_argument("--out", default="pillai")
     pl.add_argument("--quick", action="store_true", help="small bounds (CI, ~20 s)")
@@ -781,6 +786,12 @@ def main(argv=None):
     elif args.cmd == "atlas":
         from .atlas import build
         build(args.out, quick=args.quick)
+    elif args.cmd == "turbulence":
+        from .turbulence import run as TR
+        if args.quick:
+            TR.quick(args.out)
+        else:
+            TR.full(args.work, args.out, figures_only=args.figures_only)
     elif args.cmd == "meaning":
         import json
         from . import meaning as MN, meaning_figs as MF

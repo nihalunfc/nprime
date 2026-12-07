@@ -37,6 +37,8 @@ jobs:
         run: nprime chakravala --quick --out /tmp/ck
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: turbulence study K1 (32^3 DNS + short Sabra run)
+        run: nprime turbulence --quick --out /tmp/tq
       - name: Navier-Stokes blow-up probe (quick grids)
         run: nprime navier --quick --out /tmp/ns --procs 2
       - name: Pillai study (quick bounds)
