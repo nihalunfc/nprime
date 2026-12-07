@@ -10,7 +10,7 @@
 - **Theory.** `nprime/rzeros/theory.py`: GUE and CUE(N) spacing densities as second derivatives of Fredholm determinants (Gauss–Legendre m = 40, Chebyshev degree 120). r2 = O(N^-2) correction by Richardson from N = 60, 120.
 - **Estimator.** Binned entropy (bins 0.02 on [0, 4]) with Miller–Madow; theory binned identically; block bootstrap (blocks of 100). On 1.2e6 simulated CUE(60) spacings it returns H_GUE within 1e-4.
 
-## Results (2026-12-07T16:30:00-05:00)
+## Results (2026-12-07T16:40:00-05:00)
 
 | quantity | value |
 |---|---|

@@ -119,6 +119,7 @@ def run(results, out):
     s = ""
     s += m("numHGUE", f"{C['H_GUE']:.8f}") + m("numkappa", f"{C['kappa']:.5f}") + m("numkappaL", f"{C['kappa_in_L']:.3f}")
     s += m("numcuefour", f"{C['cue_c4']:.3f}")
+    s += m("numcthreeL", f"{F['c3_only']['c3'] * (12 * 1.57314) ** 1.5:.1f}")
     s += m("numcthree", f"{F['c3_only']['c3']:.3f}") + m("numcthreese", f"{F['c3_only']['se']:.3f}")
     s += m("numchithree", f"{F['c3_only']['chi2']:.1f}") + m("numdofthree", f"{F['c3_only']['dof']}")
     s += m("numctwothree", f"{F['c3_c4']['c3']:.2f}") + m("numctwothreese", f"{F['c3_c4']['se3']:.2f}")

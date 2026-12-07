@@ -68,7 +68,7 @@ Bogomolny et al.\ also give the $O(\log^{-3})$ term of the two-point function an
 
 \paragraph{Unfolding.} $x_n=\theta(\gamma_n)/\pi+1$ with the Riemann--Siegel theta function, and $s_n=x_{n+1}-x_n$. The height of a window is the geometric mean of its zeros, and $\Neff$ is evaluated there.
 
-\paragraph{Estimator.} We histogram the spacings in bins of width $0.02$ on $[0,4]$ and use the plug-in entropy with the Miller--Madow correction; the theoretical values are binned identically, so no discretisation bias enters the comparison. Standard errors come from a bootstrap over blocks of 100 consecutive spacings (spacings are correlated). Applied to $1.2\times10^6$ simulated CUE spacings at $N=60$ the estimator returns $\HG$ within $10^{-4}$.
+\paragraph{Estimator.} We histogram the spacings in bins of width $0.02$ on $[0,4]$ and use the plug-in entropy with the Miller--Madow correction; the theoretical values are binned identically, so no discretisation bias enters the comparison. Standard errors come from a bootstrap over blocks of 100 consecutive spacings (spacings are correlated). Applied to $1.2\times10^6$ simulated CUE spacings at $N=60$ the estimator returns $\HG$ within $10^{-4}$. With bins of width $0.01$ or $0.05$ instead, every measured deficit changes by at most $3\times10^{-4}$ nats, well inside its error.
 
 \begin{table}[t]
 \centering\scriptsize\setlength{\tabcolsep}{3pt}
@@ -96,7 +96,7 @@ Table~\ref{tab:all} and Figure~\ref{fig:H} give the result.
 \end{enumerate}
 In the variable $L=\log(T/2\pi)$ the fit reads
 \begin{equation}
-H(T)\approx\HG-\frac{\numkappaL}{L^2}+\frac{c_3\,(12\Lambda)^{3/2}}{L^3}.
+H(T)\approx\HG-\frac{\numkappaL}{L^2}+\frac{c_3\,(12\Lambda)^{3/2}}{L^3},\qquad c_3(12\Lambda)^{3/2}\approx\numcthreeL.
 \end{equation}
 Model B moves in the right direction: the rescaling $s\mapsto\alpha s$ shifts the correction to larger $s$ and reduces its entropy cost. It explains less than half of the observed $c_3$ (Figure~\ref{fig:H}, orange squares). Figure~\ref{fig:dens} shows where the remainder sits. At $10^6$ the small-$s$ dip of $\Neff^2(p-p_\infty)$ follows $r_2(\alpha s)$, but the positive lobe around $s\approx1$--$1.5$ is lower and ends earlier, and the negative lobe near $s\approx2$ is shallower: the measured law is closer to Gaudin's in the bulk of typical spacings, where $-\log p_\infty$ weighs most. At $10^{10}$ the same pattern is within the errors.
 
@@ -112,7 +112,7 @@ Model B moves in the right direction: the rescaling $s\mapsto\alpha s$ shifts th
 \caption{Left: rate of close pairs $s<0.2$ relative to GUE, with $1-\Neff^{-2}$. Middle: relative excess of the mean gap ratio with the 2025 fit~\citep{Gap2025}. Right: excess mutual information between neighbouring spacings over its limit, for the zeros and for simulated CUE($N$), log-log, with power-law fits.}\label{fig:other}
 \end{figure}
 
-\paragraph{Close pairs.} For CUE the small-$s$ behaviour is $p_N(s)=\frac{\pi^2}{3}(1-N^{-2})s^2+O(s^4)$ exactly in $N$, so the rate of close (Lehmer-type) pairs should be reduced by the factor $1-\Neff^{-2}$. The data follow this factor in every window (Figure~\ref{fig:other}, left), at the $2$--$3\%$ precision that $10^5$ spacings allow. The excess entropy is therefore not a small-$s$ effect.
+\paragraph{Close pairs.} For CUE the small-$s$ behaviour is $p_N(s)=\frac{\pi^2}{3}(1-N^{-2})s^2+O(s^4)$ exactly in $N$, so the rate of close (Lehmer-type) pairs should be reduced by the factor $1-\Neff^{-2}$. The data follow this factor in every window (Figure~\ref{fig:other}, left), at the 2--5\% precision that our counts allow. The excess entropy is therefore not a small-$s$ effect.
 
 \paragraph{Gap ratio.} The mean of $\tilde r=\min(s_{n+1}/s_n,s_n/s_{n+1})$ exceeds its sine-kernel value $0.59975$ by an amount that follows Nishigaki's fit $0.1896\,\Neff^{-3.081}$~\citep{Gap2025} (Figure~\ref{fig:other}, middle). This independent control confirms the unfolding and the zero lists.
 
