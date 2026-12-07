@@ -1,0 +1,32 @@
+# Collatz as an emergent system: pre-registered tests
+
+Written 7 December 2026, 3:46 PM ET, before any of the runs below. Committed before results.
+This study does not attempt a proof of the Collatz conjecture.
+
+Map used throughout: the shortcut map T(n) = n/2 for even n, (3n+1)/2 for odd n.
+For odd n, (3n+1)/2 = ceil(3n/2), so T is the member theta = 3/2 of the one-parameter family
+
+    T_theta(n) = n/2        if n is even
+               = ceil(theta*n) if n is odd.
+
+theta = 5/2 gives the 5x+1 map, theta = 7/2 the 7x+1 map. Non-integer theta are taken as p/4096
+with p odd, so all arithmetic is exact integer arithmetic.
+
+Random-walk model (heuristic, after Lagarias and Weiss 1992): log T_theta^k(n) is a walk with
+steps +log(theta) or -log(2), each with probability 1/2. Drift mu(theta) = (1/2) log(theta/2),
+step variance s2(theta) = (1/4) log(2 theta)^2. Critical point theta_c = 2.
+
+| Test | Prediction (fixed now) | Pass if |
+|---|---|---|
+| C1 mean total stopping time of 3x+1 for n up to 1e9 | mean sigma(n) / ln n -> 2/ln(4/3) = 6.952 | within 2% on the top decade |
+| C2 spread of sigma(n) | variance / ln n -> s2/|mu|^3 = 101.4 (first-passage) | within 15% on the top decade |
+| C3 parity entropy of 3x+1 orbits | block entropy rate H_k/k >= 0.99 bit for k <= 12 | holds |
+| F1 stopping time across theta in (1,2) | mean steps to fall below start ~ c / |mu(theta)| ; total ~ ln n / |mu| | slope within 5% for theta <= 1.9 |
+| F2 trivial cycles near theta_c | odd n is on the 2-cycle n -> 2n -> n iff n < 1/(2-theta) (exact, elementary) | count matches exactly |
+| F3 escape above theta_c | P(orbit from n ever falls to the small region) ~ n^(-r), r solving (1/2) theta^-r + (1/2) 2^r = 1 (Lundberg root) | fitted r within 15% of the root, for theta in (2, 3.5) incl. 5x+1 |
+| F4 cycles below theta_c | exploratory: count of distinct cycles with minimum <= N, against theta and N | report only; no claim made |
+| G1 inverse tree as a network | visit count S(m) of node m by orbits from n <= N scales as N/m (branching walk Malthusian root alpha = 1) | slope of S vs m within 3% of -1 |
+| G2 shape of W = S(m) m / N | exploratory: distribution by m mod 3 | report only |
+
+Labels used on results: Proven (with reference), Verified (computed exactly to the stated range),
+Model (agrees with the random-walk heuristic), Empirical (a fit, no theory), Failed.
