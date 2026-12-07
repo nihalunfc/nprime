@@ -31,6 +31,8 @@ jobs:
         run: nprime mersenne --quick --out /tmp/mf
       - name: Harish-Chandra / Selberg (quick, T = 3000)
         run: nprime harish --quick --out /tmp/hc
+      - name: chakravala study (quick, d up to 10^5)
+        run: nprime chakravala --quick --out /tmp/ck
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
       - name: meanings for maths with no known use (quick)

@@ -24,6 +24,7 @@
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime rtime --out rtime/              study T1c: record time and Loschmidt's paradox
+  nprime chakravala --out chakravala/    phase 7E: chakravala vs continued fractions, log2(phi) law, Bhaskara midpoint
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
@@ -252,6 +253,10 @@ def main(argv=None):
     zn.add_argument("--out", default="zeta_nuclear")
     zn.add_argument("--quick", action="store_true", help="few Monte Carlo repetitions (CI, ~4 min)")
     zn.add_argument("--raw", default=None, help="reuse a results.json from an earlier run (figures only)")
+    ck = sub.add_parser("chakravala", help="phase 7E: why Bhaskara's chakravala is efficient (exact scan vs continued fractions)")
+    ck.add_argument("--out", default="chakravala")
+    ck.add_argument("--upto", type=float, default=1e7)
+    ck.add_argument("--quick", action="store_true", help="d up to 10^5 (CI)")
     hg = sub.add_parser("hodge", help="study H1: Hodge conjecture computations (Fermat, K3, CM abelian)")
     hg.add_argument("--out", default="hodge")
     hg.add_argument("--quick", action="store_true")
@@ -371,6 +376,10 @@ def main(argv=None):
         from .entropic_time import run as run_etime
         R = run_etime(args.out)
         print(f"figures et01-et12 and results.json in {args.out}/  [{R['seconds']} s]")
+    elif args.cmd == "chakravala":
+        from .chakravala import run as run_ck
+        R = run_ck(out=args.out, upto=int(args.upto), quick=args.quick)
+        print(f"{R['n_d']} d; L1 holds for {R['L1_holds']}; pooled C/R = {R['pooled'][-1]['C_over_R']:.7f}; chakravala.json in {args.out}/")
     elif args.cmd == "erdos":
         import json as _j, os as _os
         from .erdos import grimm, lcmgap, lcmblocks, woods
