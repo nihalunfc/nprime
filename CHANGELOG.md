@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Study P8, Pillai's conjecture with data: `nprime pillai` (pre-registered tests, census, counting law, gap growth, occupancy with hold-outs), paper draft in `docs/paper/pillai/`.
+
 ## 1.0.0 (7 December 2026): Prime Atlas
 - New scenes: `twins` (twin primes on the Ulam spiral) and `gaussian` (Gaussian primes).
 - New animations: `sacks-grow` and `ulam-grow`; `explicit` now holds each step for one second.

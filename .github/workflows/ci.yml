@@ -25,6 +25,8 @@ jobs:
         run: nprime gapentropy --quick --out /tmp/ge
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: Pillai study (quick bounds)
+        run: nprime pillai --quick --out /tmp/pillai
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10
