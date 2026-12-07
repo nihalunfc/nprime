@@ -144,26 +144,42 @@ def make(raw, out, pdf=False):
     plt.close(fig)
 
     # p05: occupancy law (H5 + hold-outs) and the mod-9 signature
-    blocks = [raw.get(k) for k in ("H5", "H5_holdout", "H5_holdout2", "H5_holdout3")]
+    blocks = [raw.get(k) for k in ("H5", "H5_holdout", "H5_holdout2", "H5_holdout3", "H6_window")]
     rows = [r for b in blocks if b for r in b["rows"]]
     if rows:
         fig, ax = plt.subplots(1, 2, figsize=(7.4, 2.9))
         mid = np.array([math.sqrt(r["lo"] * r["hi"]) for r in rows])
-        obs = np.array([r["observed"] for r in rows])
         se = np.array([r["se"] for r in rows])
-        ax[0].plot(mid, [r["predicted"] for r in rows], color=RED, ls="--", lw=1, label="independent placement 1 − e^(−λ)")
-        ax[0].plot(mid, [r["predicted_local"] for r in rows], color=GREY, lw=1, ls=":", label="local densities, primes ≤ 13 fixed")
-        ax[0].plot(mid, [r["predicted_rule"] for r in rows], color=GREEN, lw=1.2, label="local densities, primes ≤ c^(1/6)")
-        ax[0].errorbar(mid, obs, yerr=2 * se, fmt="o", ms=3, color=BLUE, lw=0.8, label="data (±2 s.e.)")
+        obs = np.array([r["observed"] for r in rows])
+
+        def z(key=None, P=None):
+            out = []
+            for r, o, e in zip(rows, obs, se):
+                v = r.get(key) if key else r.get("predicted_by_cutoff", {}).get(str(P))
+                if v is None and P == 13:
+                    v = r.get("predicted_local")
+                out.append((o - v) / e if v is not None else np.nan)
+            return np.array(out)
+
+        ax[0].axhspan(-3, 3, color=GREY, alpha=0.18, lw=0, label="±3 standard errors")
+        ax[0].axhline(0, color=K, lw=0.6)
+        ax[0].plot(mid, z(P=13), "o-", ms=3, color=ORANGE, lw=0.8, label="primes ≤ 13 (fixed)")
+        ax[0].plot(mid, z(P=31), "s-", ms=3, color=BLUE, lw=0.8, label="primes ≤ 31 (fixed)")
+        ax[0].plot(mid, z(key="predicted_rule"), "D-", ms=3.5, color=GREEN, lw=1.2, label="primes ≤ c^(1/6) (rule)")
         h5 = raw["H5"]["C"]
-        ax[0].axvspan(h5, mid.max() * 1.2, color=GREY, alpha=0.15, lw=0)
-        ax[0].text(h5 * 1.1, obs.max() * 0.95, "hold-out\n(fixed before run)", fontsize=6.5)
+        for key in ("H5_holdout3", "H6_window"):
+            if raw.get(key):
+                rr = raw[key]["rows"]
+                ax[0].axvspan(rr[0]["lo"], rr[-1]["hi"] * (1.25 if key == "H6_window" else 1), color=GREEN, alpha=0.12, lw=0)
+        ax[0].text(1.2e8, -7.6, "hold-outs of the rule", fontsize=6.5, color=GREEN)
+        zi = z(key="predicted")
+        ax[0].text(mid[0], -9.3, f"independent placement: down to {np.nanmin(zi):.0f}σ (off scale)", fontsize=6.5, color=RED)
+        ax[0].set_ylim(-10, 9.5)
         ax[0].set_xscale("log")
         ax[0].set_xlabel("c  (c ≡ 2 mod 4)")
-        ax[0].set_ylabel("share of c that are a^x − b^y")
-        ax[0].set_yscale("log")
-        ax[0].set_title("Occupancy law")
-        ax[0].legend(fontsize=6.3, loc="lower left")
+        ax[0].set_ylabel("(data − model) / standard error")
+        ax[0].set_title("Which local densities fit?")
+        ax[0].legend(fontsize=6, loc="upper left", ncol=2)
         top = raw["H5"]["top_lambda_by_residue"]["9"]
         rs = sorted(int(k) for k in top)
         xg = np.arange(9)

@@ -60,3 +60,7 @@ _Times above were corrected on 2026-12-07 to match the commit times of each amen
 H5″ failed as written: the observed share drifts below the fixed-moduli model as c grows (z = −0.5 at 4·10⁶ to −3.8 at 10⁸). A scan over cutoffs (local factor from every prime p ≤ P, moduli 27, 25, 49, 121, 169 for p ≤ 13 and p above) shows the best P rising with c: about 13 below 10⁷ and about 19 near 10⁸, while P = 3 or P = 151 miss by up to 19σ. Post hoc rule that fits every bin so far: **use the primes p ≤ c^{1/6}** (P = midpoint of the bin to the power 1/6).
 
 **Hold-out H5‴ (fixed now):** census of c ≤ 4·10⁸ (values ≤ 10²¹), 4 log-spaced bins over [10⁸, 4·10⁸], data never computed before. Prediction with the rule above (P = 21.5 to 26.6, so primes ≤ 23 in every bin). Pass if every bin is within 3 standard errors. Reported alongside: the fixed P = 13 and P = 31 models, which should miss in opposite directions.
+
+## Amendment A6 (after v1.0 was published, before this count)
+
+H5‴ passed, but a fixed cutoff P = 31 also stayed within 3σ on [10⁸, 4·10⁸]. **H6 (window at 10¹⁰):** every c ≡ 2 (mod 4) in [10¹⁰, 10¹⁰ + 4·10⁸], differences of perfect powers ≤ 10²¹, 2 bins. The rule "primes ≤ c^{1/6}" (c^{1/6} ≈ 46.4, so primes ≤ 43) passes if both bins are within 3σ. Reported alongside: fixed P = 13, 19, 31, 61, 97, 151 and independent placement. If the rule fails and one fixed P fits, the cutoff is not c^{1/6}.

@@ -526,6 +526,7 @@ def study(out, quick=False, workers=4):
         res["H5_holdout"] = occupancy(C=4 * 10 ** 5, workers=workers, nbins=4, lo_edge=10 ** 5, top_from=10 ** 5)
         res["H5_holdout2"] = None
         res["H5_holdout3"] = None
+        res["H6_window"] = occupancy_window(Clo=10 ** 6, L=10 ** 6, workers=workers, scan_P=(13, 31))
     else:
         ext = extend_23(workers=workers)
         res["ext23"] = {k: v for k, v in ext.items() if k != "events"}
@@ -537,6 +538,7 @@ def study(out, quick=False, workers=4):
         res["H5_holdout3"] = occupancy(C=4 * 10 ** 8, workers=workers, nbins=4, lo_edge=10 ** 8, top_from=10 ** 8,
                                        scan_P=(13, 31))
         res["H5_holdout3"]["passed_rule"] = bool(res["H5_holdout3"]["worst_rule_z"] <= 3)
+        res["H6_window"] = occupancy_window(workers=workers)          # A6: c in [1e10, 1e10 + 4e8]
     for key in ("H5_holdout", "H5_holdout2"):
         h = res[key]
         if h:
@@ -547,3 +549,96 @@ def study(out, quick=False, workers=4):
     from .pillai_figs import make
     make(res, out)
     return res
+
+
+def _scan_window(args):
+    """Pairs a^q vs b^p (p < q prime) with Clo <= |difference| <= Chi, difference = 2 mod 4, values <= N."""
+    p, q, a0, a1, N, Clo, Chi = args
+    out = []
+    for a in range(a0, a1):
+        A = mpz(a) ** q
+        if A > N + Chi:
+            break
+        rngs = [(A + Clo, A + Chi)]
+        if A - Clo >= 1:
+            rngs.append((max(A - Chi, mpz(1)), A - Clo))
+        for lo, hi in rngs:
+            b = max(gmpy2.iroot(lo, p)[0], mpz(2))
+            bh = gmpy2.iroot(hi, p)[0] + 1
+            while b <= bh:
+                B = b ** p
+                ad = abs(A - B)
+                if Clo <= ad <= Chi and (ad & 3) == 2 and max(A, B) <= N:
+                    out.append((int(max(A, B)), int(min(A, B)), int(ad), int((p, q) == (2, 3))))
+                b += 1
+    return out
+
+
+def occupancy_window(Clo=10 ** 10, L=4 * 10 ** 8, N=None, workers=4, nbins=2,
+                     scan_P=(13, 19, 31, 61, 97, 151)):
+    """H6: occupancy of c = 2 mod 4 in the window [Clo, Clo + L] (no census below Clo needed)."""
+    import numpy as np
+    N = mpz(10) ** 21 if N is None else mpz(N)
+    Chi = Clo + L
+    jobs = []
+    for p, q in pair_list():
+        amax = int(gmpy2.iroot(N + Chi, q)[0]) + 1
+        step = max(1, (amax - 1) // (workers * 8) + 1) if amax > 200000 else amax
+        for a0 in range(2, amax + 1, step):
+            jobs.append((p, q, a0, min(a0 + step, amax + 1), N, Clo, Chi))
+    pd = {}
+    with ProcessPoolExecutor(workers) as ex:
+        for res in ex.map(_scan_window, jobs, chunksize=1):
+            for t in res:
+                pd[t[:3]] = max(pd.get(t[:3], 0), t[3])
+    for p in PRIMES[1:]:                                    # same odd exponent
+        b = 2
+        while (b + 1) ** p - b ** p <= Chi:
+            a = int(gmpy2.iroot(b ** p + Clo, p)[0])
+            while a ** p - b ** p <= Chi:
+                d = a ** p - b ** p
+                if a > b and d >= Clo and d % 4 == 2:
+                    pd.setdefault((a ** p, b ** p, d), 0)
+                a += 1
+            b += 1
+    n_pairs = len(pd)
+    ds = np.fromiter((k[2] - Clo for k in pd), dtype=np.int64, count=n_pairs)
+    ds23 = np.fromiter((k[2] - Clo for k, v in pd.items() if v), dtype=np.int64)
+    del pd
+    ds.sort()
+    ds23.sort()
+    rep = np.zeros(L + 1, bool)
+    rep[ds] = True
+    edges = np.linspace(0, L + 1, nbins + 1).astype(np.int64)
+    rows = []
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        first = lo + (2 - (Clo + lo)) % 4
+        cs = np.arange(first, hi, 4, dtype=np.int64)
+        npairs = int(np.searchsorted(ds, hi) - np.searchsorted(ds, lo))
+        n23 = int(np.searchsorted(ds23, hi) - np.searchsorted(ds23, lo))
+        lam = npairs / len(cs)
+        obs = float(rep[cs].mean())
+        cabs = cs + Clo
+
+        def share(mods):
+            f = mordell_local_factor(cabs, mods)
+            f /= f.mean()
+            f *= n23 / len(cs)
+            f += (npairs - n23) / len(cs)
+            np.negative(f, out=f)
+            np.exp(f, out=f)
+            return float(1 - f.mean())
+
+        Prule = (float(Clo + lo) * float(Clo + hi)) ** (1 / 12)
+        se = math.sqrt(obs * (1 - obs) / len(cs))
+        row = dict(lo=int(Clo + lo), hi=int(Clo + hi), n_c=len(cs), pairs=npairs, pairs23=n23, lam=lam,
+                   observed=obs, se=se, predicted=1 - math.exp(-lam), P_rule=Prule,
+                   predicted_rule=share(moduli_up_to(Prule)),
+                   predicted_by_cutoff={str(P): share(moduli_up_to(P)) for P in scan_P})
+        row["z_rule"] = (obs - row["predicted_rule"]) / se
+        row["z_by_cutoff"] = {k: (obs - v) / se for k, v in row["predicted_by_cutoff"].items()}
+        row["z_independent"] = (obs - row["predicted"]) / se
+        rows.append(row)
+        del cs, cabs
+    return dict(Clo=Clo, L=L, bound=str(N), n_pairs=n_pairs, rows=rows,
+                passed_rule=bool(all(abs(r["z_rule"]) <= 3 for r in rows)))

@@ -3,6 +3,7 @@
 ## Unreleased
 - Clay track, four problems with data: `nprime clay [--part bsd|sat|ym|hodge]` (BSD on Cremona's tables with own point counts, random 3-SAT and factoring-as-SAT, SU(2)/U(1) lattice gauge, Fermat Hodge counts). Write-ups docs/research/CLAY_*.md, figures docs/figures/clay_*/, results docs/results/clay_*.json, paper draft docs/paper/clay/.
 - Study P8, Pillai's conjecture with data: `nprime pillai` (pre-registered tests, census, counting law, gap growth, occupancy with hold-outs), paper draft in `docs/paper/pillai/`.
+- Study P8 v1.1: hold-out window at c ~ 1e10 (`occupancy_window`), residual figure p05, paper v1.1.
 - `nprime shapes` (phase 7E): physical meaning of unusual shapes. Hat monotile generator with checks (`nprime/hatgen.py`), diffraction / hyperuniformity / electron spectra of hat and Penrose tilings, E8 masses in the Ising chain and E8 as a quantizer, Leech minimal vectors, 600-cell and 24-cell ground states, Lennard-Jones icosahedral order, random-polygon knotting, exotic-sphere counts and their primes. Write-up `docs/research/SHAPES.md`, figures `docs/figures/shapes/`.
 - `nprime kaprekar`: phase 7 study of Kaprekar's routine (every base and digit length, reduced difference-vector engine), self numbers and Kaprekar numbers; 11 pre-registered checks. Paper draft in docs/paper/kaprekar/.
 - Study C, Collatz as an emergent system: `nprime collatz` (`nprime/collatz.py`, `collatz_figs.py`), write-up docs/research/COLLATZ.md, pre-registration docs/research/COLLATZ_PREREG.md, results docs/results/collatz/, figures docs/figures/collatz/.

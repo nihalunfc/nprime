@@ -46,7 +46,22 @@ def fill(results, paper_dir, figs_from=None, minutes=None):
         outc = "\\textbf{pass}" if ok else "\\textbf{fail}"
     else:
         hold, holdz, outc = "(not run in quick mode)", "--", "--"
+    h6 = r.get("H6_window")
+    if h6:
+        z6 = [x["z_rule"] for x in h6["rows"]]
+        zc = {P: [x["z_by_cutoff"][P] for x in h6["rows"]] for P in ("13", "19", "31", "61")}
+        zi6 = [x["z_independent"] for x in h6["rows"]]
+        ok6 = all(abs(z) <= 3 for z in z6)
+        h6text = (f"The rule misses its two bins by {', '.join(f'{z:+.1f}' for z in z6)} standard errors, so H6 "
+                  f"{'passes' if ok6 else 'fails'}. Fixed cutoffs at 13 and 19 miss by "
+                  f"{', '.join(f'{z:+.1f}' for z in zc['13'])} and {', '.join(f'{z:+.1f}' for z in zc['19'])}; at 31 and 61 by "
+                  f"{', '.join(f'{z:+.1f}' for z in zc['31'])} and {', '.join(f'{z:+.1f}' for z in zc['61'])}; independent placement by "
+                  f"{', '.join(f'{z:+.1f}' for z in zi6)}.")
+        h6z, h6out, h6pairs = f"{max(abs(z) for z in z6):.1f}", ("\\textbf{pass}" if ok6 else "\\textbf{fail}"), f"{h6['n_pairs']:,}".replace(",", "{,}")
+    else:
+        h6text, h6z, h6out, h6pairs = "(not run in quick mode)", "--", "--", "--"
     rep = {
+        "H6TEXT": h6text, "H6Z": h6z, "H6OUT": h6out, "H6PAIRS": h6pairs,
         "H2OBS": str(h2["pooled_observed"]), "H2EXP": f"{h2['pooled_expected']:.1f}", "H2RATIO": f"{h2['pooled_ratio']:.3f}",
         "H2CHI": f"{chi:.1f}", "H2CHIP": f"{stats.chi2.sf(chi, len(tested)):.2f}", "H2KS": f"{h2['ks_uniform_p']:.2f}",
         "H3SLOPE": f"{h3['slope']:.4f}", "H3KS": f"{h3['ks_exp_p']:.3f}", "H3MEAN": f"{h3['mean_umin']:.2f}",
