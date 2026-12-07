@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nprime"
-version = "0.1.0"
+version = "1.0.0"
 description = "N Prime: a visual atlas of the primes. Segmented sieve to billions, formula fault analysis, and image/GIF/video/wallpaper export."
 readme = "README.md"
 license = {text = "MIT"}
