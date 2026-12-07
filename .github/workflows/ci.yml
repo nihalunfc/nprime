@@ -47,6 +47,8 @@ jobs:
         run: nprime onset --quick --out /tmp/onset
       - name: zeta zeros vs nuclear spectra (quick Monte Carlo, public data)
         run: nprime zetanuclear --quick --cache /tmp/zn_cache --out /tmp/zn
+      - name: Yang-Mills lattice study (tiny lattices)
+        run: nprime yangmills --quick --cache /tmp/ymc --out /tmp/ym
       - name: collatz study (quick sizes)
         run: nprime collatz --quick --out /tmp/cz
       - name: Hodge census (quick, published-value checks + Normaliz cross-check)

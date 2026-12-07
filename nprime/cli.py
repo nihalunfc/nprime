@@ -63,6 +63,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="nprime", description="N Prime: a visual atlas of the primes")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
+    # study Y1 (registered first to keep merges with other studies conflict-free)
+    ym = sub.add_parser("yangmills", help="study Y1: SU(2) lattice Yang-Mills, mass gap, string tension, deconfinement onset")
+    ym.add_argument("--cache", default="ym_cache", help="where raw Monte Carlo files go (never commit them)")
+    ym.add_argument("--out", default="yangmills")
+    ym.add_argument("--quick", action="store_true", help="tiny lattices, ~30 s (CI check, not physics)")
+    ym.add_argument("--analyse-only", action="store_true", help="skip the Monte Carlo, analyse what is in --cache")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -273,6 +279,10 @@ def main(argv=None):
 
     args = ap.parse_args(argv)
 
+    if args.cmd == "yangmills":
+        from .yangmills_runs import run_all
+        run_all(args.cache, args.out, quick=args.quick, analyse_only=args.analyse_only)
+        return
     if args.cmd == "count":
         from .sieve import prime_pi
         t = time.perf_counter()
