@@ -602,6 +602,8 @@ def run(out, quick=False):
     R["E8"] = e8_goodstein()
     R["E10"] = e10_rotation_sets(L=6 if quick else 40, Lbt=6 if quick else 58)
     print("E10", round(time.time() - t0), flush=True)
+    R["E12"] = e12_hecke(L=6 if quick else 40)
+    print("E12", round(time.time() - t0), flush=True)
     R["E11"] = e11_jacobi_control(sizes=(300,) if quick else (1000, 2000, 4000, 8000))
     print("E11", round(time.time() - t0), flush=True)
     R["E9"] = e9_sato_tate(N=3000 if quick else 60000)
@@ -622,6 +624,7 @@ def checks(R):
     c["E7_first_irregular"] = R["E7"]["first_ok"]
     c["E9_tau"] = R["E9"]["tau_ok"] and R["E9"]["deligne_ok"]
     c["E10_lps_ramanujan"] = R["E10"]["LPS p = 5 (all 6 generators; proven Ramanujan)"]["breaks"] == 0
+    c["E12_bt_in_hecke"] = R["E12"]["contains_bt"] and R["E12"]["rotations"] == 40
     c["E8_goodstein_3"] = R["E8"]["rows"][2]["length"] == 5
     return c
 
@@ -763,3 +766,41 @@ def e11_jacobi_control(sizes=(1000, 2000, 4000, 8000)):
         rows.append(dict(n=n, prime_edge=float(np.abs(e).max()), squarefree_edge=float(np.abs(f).max()),
                          squarefree_density=dens))
     return rows
+
+
+# ----------------------------------------------------------------------------
+# E12  The Hecke operator that contains the Banach-Tarski pair
+# ----------------------------------------------------------------------------
+
+
+def norm3_rotations():
+    """Rotations from the 80 quaternions over Z[sqrt2] with sum of squares 3 (both
+    embeddings): 40 distinct rotations = 10 classes modulo the 4 rotations from the
+    units {+-1, +-i, +-j, +-k}. The Banach-Tarski rotations are sqrt2 + i, sqrt2 + k."""
+    import itertools
+    r2 = math.sqrt(2)
+    out = []
+    for v in itertools.product([0, 1, -1, r2, -r2], repeat=4):
+        if abs(sum(x * x for x in v) - 3) < 1e-9:
+            R = rot_from_quaternion(v)
+            if not any(np.allclose(R, U) for U in out):
+                out.append(R)
+    return out
+
+
+def e12_hecke(L=40):
+    U = norm3_rotations()
+    A, B = bt_rotations()
+    contains = [any(np.allclose(X, U_) for U_ in U) for X in (A, B)]
+    vals = [float(np.abs(_avg_spectrum(U, l)).max()) for l in range(1, L + 1)]
+    bound = 2 * 3 / 10          # (q+1)-regular with q = N(3) = 9
+    return dict(rotations=len(U), contains_bt=all(contains), values=vals, bound=bound, max=max(vals),
+                breaks=int(sum(v > bound + 1e-9 for v in vals)))
+
+
+def _avg_spectrum(Rs, l):
+    """Eigenvalues of (1/|S|) sum_{R in S} rho_l(R) for an inverse-closed set S."""
+    P, W = _quad(2 * l)
+    Y0 = _Y(l, P)
+    T = sum((Y0.conj() * W[:, None]).T @ _Y(l, P @ R) for R in Rs) / len(Rs)
+    return np.linalg.eigvalsh((T + T.conj().T) / 2)

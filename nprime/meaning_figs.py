@@ -216,9 +216,24 @@ def m11(R, out):
     _save(fig, out, "m11_jacobi_control.png")
 
 
+def m12(R, out):
+    E, B = R["E12"], R["E10"]["Banach-Tarski arccos(1/3)"]
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    ax.plot(range(1, len(B["values"]) + 1), np.array(B["values"]) / B["bound"], color=BLUE, marker=".",
+            label="Banach-Tarski pair alone (4-regular, bound sqrt(3)/2)")
+    ax.plot(range(1, len(E["values"]) + 1), np.array(E["values"]) / E["bound"], color=GREEN, marker="o", ms=3,
+            label="all 40 norm-3 rotations over Z[sqrt2] (10-regular Hecke, bound 0.6)")
+    ax.axhline(1, color="k", ls="--", lw=1)
+    ax.set_xlabel("harmonic degree l")
+    ax.set_ylabel("largest |eigenvalue| / Ramanujan bound")
+    ax.set_title("E12  The Hecke operator that contains the Banach-Tarski pair")
+    ax.legend(fontsize=7, loc="lower right")
+    _save(fig, out, "m12_hecke.png")
+
+
 def build(R, out):
     os.makedirs(out, exist_ok=True)
-    for f in (m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11):
+    for f in (m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12):
         f(R, out)
 
 
