@@ -1,0 +1,2 @@
+DESI DR2 BAO (DESI Collaboration 2025, arXiv:2503.14738), ALL tracers, GC combined:
+mean and covariance copied unchanged from https://github.com/CobayaSampler/bao_data (desi_bao_dr2/).
