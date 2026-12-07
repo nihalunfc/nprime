@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- `nprime kaprekar`: phase 7 study of Kaprekar's routine (every base and digit length, reduced difference-vector engine), self numbers and Kaprekar numbers; 11 pre-registered checks. Paper draft in docs/paper/kaprekar/.
+
 ## 1.0.0 (7 December 2026): Prime Atlas
 - New scenes: `twins` (twin primes on the Ulam spiral) and `gaussian` (Gaussian primes).
 - New animations: `sacks-grow` and `ulam-grow`; `explicit` now holds each step for one second.
