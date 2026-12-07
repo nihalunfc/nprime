@@ -29,10 +29,18 @@ jobs:
         run: nprime harish --quick --out /tmp/hc
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: Kerala school (quick)
+        run: nprime kerala --quick --out /tmp/kl
       - name: learning-onset study S1 (quick grids)
         run: nprime onset --quick --out /tmp/onset
       - name: zeta zeros vs nuclear spectra (quick Monte Carlo, public data)
         run: nprime zetanuclear --quick --cache /tmp/zn_cache --out /tmp/zn
+      - name: collatz study (quick sizes)
+        run: nprime collatz --quick --out /tmp/cz
+      - name: Hodge census (quick, published-value checks + Normaliz cross-check)
+        run: |
+          pip install PyNormaliz || true
+          nprime hodge --quick --out /tmp/hodge
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10
