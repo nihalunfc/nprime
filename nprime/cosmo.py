@@ -8,7 +8,7 @@ Background-cosmology fits to public data, kept small and reproducible:
   committed).
 * **DESI DR2 BAO** (DESI Collaboration 2025, arXiv:2503.14738): 13 numbers and
   their covariance, from the public Cobaya ``bao_data`` repository. Small,
-  so a copy ships in ``nprime/data/desi_dr2``.
+  so a copy ships in ``nprime/bao_desi_dr2``.
 * **Planck 2018 distance priors** (R, l_A, omega_b) from Chen, Huang & Wang
   2019 (arXiv:1808.05724, TT,TE,EE+lowE), the n_s row marginalised out.
 
@@ -45,7 +45,7 @@ OMEGA_R_H2 = OMEGA_GAMMA_H2 * (1 + 0.2271 * NEFF)   # photons + relativistic neu
 PPLUS_BASE = ("https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/main/"
               "Pantheon%2B_Data/4_DISTANCES_AND_COVAR/")
 PPLUS_FILES = {"dat": "Pantheon%2BSH0ES.dat", "cov": "Pantheon%2BSH0ES_STAT%2BSYS.cov"}
-DATA_DIR = Path(__file__).parent / "data" / "desi_dr2"
+DATA_DIR = Path(__file__).parent / "bao_desi_dr2"
 
 # Planck 2018 TT,TE,EE+lowE distance priors (Chen, Huang & Wang 2019, table I)
 PLANCK_MEAN = np.array([1.7502, 301.471, 0.02236])

@@ -24,7 +24,7 @@ Labels: **Proven** (a mathematical identity), **Established** (textbook physics 
   covariance (33 MB), downloaded at run time to `~/.cache/nprime/cosmo`. Uncalibrated fits use the 1590 Hubble-flow supernovae with
   z > 0.01 with the absolute magnitude marginalised analytically. SH0ES fits use those plus the 77 Cepheid-host calibrators.
 * **DESI DR2 BAO** (DESI Collaboration 2025, arXiv:2503.14738): 13 numbers (D_V, D_M, D_H over r_d at seven redshifts) and their
-  covariance, from the public Cobaya `bao_data` repository; a 3 kB copy ships in `nprime/data/desi_dr2`.
+  covariance, from the public Cobaya `bao_data` repository; a 3 kB copy ships in `nprime/bao_desi_dr2`.
 * **Planck 2018 distance priors** R, l_A, ω_b (Chen, Huang & Wang 2019, TT,TE,EE+lowE, n_s marginalised).
 * **BBN**: ω_b = 0.02218 ± 0.00055 (the prior DESI uses), for fits without the CMB.
 
