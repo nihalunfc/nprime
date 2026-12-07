@@ -208,6 +208,11 @@ def main(argv=None):
     zn.add_argument("--out", default="zeta_nuclear")
     zn.add_argument("--quick", action="store_true", help="few Monte Carlo repetitions (CI, ~4 min)")
     zn.add_argument("--raw", default=None, help="reuse a results.json from an earlier run (figures only)")
+    ym = sub.add_parser("yangmills", help="study Y1: SU(2) lattice Yang-Mills, mass gap, string tension, deconfinement onset")
+    ym.add_argument("--cache", default="ym_cache", help="where raw Monte Carlo files go (never commit them)")
+    ym.add_argument("--out", default="yangmills")
+    ym.add_argument("--quick", action="store_true", help="tiny lattices, ~30 s (CI check, not physics)")
+    ym.add_argument("--analyse-only", action="store_true", help="skip the Monte Carlo, analyse what is in --cache")
 
     args = ap.parse_args(argv)
 
@@ -442,6 +447,9 @@ def main(argv=None):
         with open(os.path.join(args.out, "results.md"), "w") as f:
             f.write(ZN.markdown(res))
         print(f"wrote {args.out}/results.json, results.md and figures zn01-zn08")
+    elif args.cmd == "yangmills":
+        from .yangmills_runs import run_all
+        run_all(args.cache, args.out, quick=args.quick, analyse_only=args.analyse_only)
     elif args.cmd == "emergence-real":
         import json, os
         from . import emergence_real as ER
