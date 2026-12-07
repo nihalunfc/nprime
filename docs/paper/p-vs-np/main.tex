@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\title{\textbf{Phase transitions in random constraint satisfaction:\\
+solution-space geometry, solver cost, and factoring as SAT}}
+\author{Nihal Vellaramkallingal Sulaiman\\
+\small Independent Researcher\\
+\small ORCID: 0009-0006-6065-5369 \quad\textbar\quad \href{https://nihalsulaiman.com/n-prime/p-vs-np/}{nihalsulaiman.com/n-prime/p-vs-np}}
+\date{7 December 2026 (v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Random constraint satisfaction problems pass sharply from almost-surely satisfiable to
+almost-surely unsatisfiable at a critical clause density. We study this transition
+computationally across four families chosen to span complexity classes---2-SAT and 3-XORSAT
+(both in P), 3-SAT (NP-complete), and integer factoring encoded as SAT (in NP$\,\cap\,$coNP)---
+with every decision procedure validated against exhaustive enumeration. Three results stand
+out. (i) Finite-size scaling of the 2-SAT transition up to $N=4\times10^5$ variables gives a
+window exponent $1/\nu = 0.306$ ($\nu\approx3.3$), reproducing the rigorously known value
+$1/3$ of Bollob\'as et al.\ (2001) from first principles. (ii) Exact enumeration of the full
+solution set (to $N=18$) shows the backbone freezing, the solution set shattering into
+clusters, and the solution entropy draining to zero \emph{below} the satisfiability threshold,
+quantifying where instances become structurally hard. (iii) Integer factoring written as a
+ripple-carry multiplier in CNF and solved by CDCL requires a conflict count growing as
+$N^{0.46}$ in the integer $N$ ($r^2=0.99$, 16--40 bits), statistically indistinguishable in
+both exponent and absolute count from the $\sqrt{N}$ work of trial division; a general-purpose
+solver obtains no asymptotic speedup. We also document two informative negatives: the sharpness
+of the transition is independent of complexity class, and a problem in P (3-XORSAT) defeats its
+natural local-search heuristic above the clustering threshold on instances Gaussian elimination
+solves in milliseconds. All measurements are average-case and, by the relativization, natural-proofs
+and algebrization barriers, bear on neither direction of the worst-case P versus NP question; we
+are explicit about this throughout.
+\end{abstract}
+
+\noindent\textbf{Keywords:} random $k$-SAT, satisfiability threshold, finite-size scaling,
+XORSAT, backbone, integer factorization, computational complexity, P vs NP.\\
+\textbf{MSC/ACM:} 68Q17, 68R07, 82B27.
+
+\section{Introduction}
+The P versus NP problem asks whether every problem with an efficiently verifiable solution is
+efficiently solvable. It is a statement about the worst case and remains open; moreover the
+relativization barrier \cite{bgs1975}, the natural-proofs barrier \cite{rr1997} and the
+algebrization barrier \cite{aw2009} rule out the proof techniques one would most naturally try.
+Nothing in the present paper addresses the worst-case question, and nothing here is evidence for
+either P$\,=\,$NP or P$\,\neq\,$NP: random-instance hardness is an average-case phenomenon, formally
+separated from worst-case complexity \cite{levin1986,bt2006}.
+
+What random instances \emph{do} exhibit is a sharp phase transition in solvability as the ratio
+$\alpha=M/N$ of constraints to variables crosses a critical value \cite{msl1992,mzkst1999}. This
+paper measures that transition and the structure around it for four families chosen to span
+complexity classes, validates every solver against brute force, and reports both positive
+reproductions of known laws and honest negatives. It is a companion to two pages of the author's
+N~Prime project: a baseline survey of four Clay problems, and a study of why the primes resist a
+useful closed-form formula, whose central point---that public-key cryptography rests on the
+hardness of \emph{factoring}---motivates our Section~\ref{sec:factor}.
+
+\section{Families and methods}
+A random $k$-SAT instance has $M=\lfloor\alpha N\rfloor$ clauses, each a disjunction of $k$
+literals on distinct, uniformly chosen variables with independent random signs. We study:
+\textbf{2-SAT} (in P; decided by strongly-connected components of the implication graph),
+\textbf{3-SAT} (NP-complete; decided by the CDCL solver MiniSat 2.2 via PySAT, and for small $N$
+by exhaustive enumeration), \textbf{3-XORSAT} (in P; each clause a GF(2) parity, decided by
+Gaussian elimination / rank), and \textbf{factoring} (Section~\ref{sec:factor}). Each decision
+procedure was checked against exhaustive enumeration on $\geq 10^4$ random small instances and
+agrees in 100\% of cases. All code is seeded and open \cite{code}; numbers in \cite{results}.
+
+\section{The transition and its finite-size scaling}
+Figure~\ref{fig:transition} shows $P(\text{sat})$ versus $\alpha$ for the three $k$-SAT families
+at the largest sizes reached. All three fall sharply at their known thresholds---2-SAT at
+$\alpha=1$ (proven \cite{cr1992}), 3-XORSAT at $\alpha\approx0.918$ (proven \cite{dm2002}),
+3-SAT at $\alpha\approx4.267$ (cavity value \cite{mmz2006}, proven for large $k$ \cite{dss2022}).
+The sharpness is indistinguishable across the P and NP-complete families: the transition is a
+property of the random ensemble, not a detector of complexity class.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.78\linewidth]{figs/s01_transition.png}
+\caption{Satisfiability probability versus clause density for 2-SAT, 3-SAT and 3-XORSAT at the
+largest sizes reached; dotted lines mark the proven/cavity thresholds.}
+\label{fig:transition}
+\end{figure}
+
+For 2-SAT, a continuous (percolation-type) transition, we measure the scaling window
+$W(N)=\alpha_{0.25}-\alpha_{0.75}$ at five sizes $N=2\times10^3$ to $4\times10^5$. A log--log fit
+(Figure~\ref{fig:window}) gives
+\begin{equation}
+W(N)\propto N^{-1/\nu},\qquad 1/\nu = 0.306\ (r^2=0.94),\quad\text{i.e. }\nu\approx 3.3,
+\end{equation}
+consistent with the rigorous value $1/\nu=1/3$ of Bollob\'as, Borgs, Chayes, Kim and Wilson
+\cite{bbckw2001}; the exponent $3$ is shared with the emergence of the giant component in a
+random graph. For 3-XORSAT the same procedure does not fit a single power law
+($1/\nu\approx0.08$, $r^2=0.80$), as expected for its discontinuous (1RSB) transition---a
+negative result that correctly flags the wrong model.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/s02_window.png}
+\caption{Left: 2-SAT $P(\text{sat})$ sharpening with $N$. Right: window width $W(N)$ vs $N$
+(log--log); fitted slope $-0.306$ against the reference $-1/3$.}
+\label{fig:window}
+\end{figure}
+
+\section{Solution-space geometry}
+Exhaustive enumeration (feasible to $N=18$) lets us measure the solution set itself
+(Figures~\ref{fig:geometry},~\ref{fig:entropy}). As $\alpha$ rises toward the threshold, three
+things happen together, each measured exactly: the \emph{backbone}---variables fixed in every
+solution---grows (for 3-SAT from $\approx3\%$ at $\alpha=3.0$ to $>50\%$ by $\alpha=4.2$); the
+solutions \emph{shatter} into clusters under single-variable moves \cite{kmrsz2007}; and the
+solution entropy per variable drains toward zero, tracking the annealed bound
+$\ln 2+\alpha\ln(1-2^{-k})$ for 3-SAT and the exact $(1-\alpha)\ln2$ for 3-XORSAT. Instances are
+structurally hard---few, frozen, scattered solutions---well below the point of unsatisfiability.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/s03_geometry.png}
+\caption{Backbone fraction (left) and mean number of solution clusters (right) vs $\alpha$,
+exact at $N=18$.}
+\label{fig:geometry}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.74\linewidth]{figs/s04_entropy.png}
+\caption{Solution entropy per variable vs $\alpha$ (exact), with annealed/exact reference curves.}
+\label{fig:entropy}
+\end{figure}
+
+\section{Solver cost near the threshold}
+A complete CDCL solver reproduces the easy--hard--easy pattern \cite{msl1992}: the median conflict
+count peaks sharply at the threshold (Figure~\ref{fig:cost}) and, at the peak, grows exponentially
+in $N$ (Figure~\ref{fig:rate}),
+\begin{equation}
+\text{conflicts}\big|_{\text{peak}}\propto 2^{\omega N},\qquad \omega\approx 0.055\ \text{per variable}\ (r^2=0.998,\ N=60\text{--}180),
+\end{equation}
+in the same regime as the analytic DPLL rate of Cocco and Monasson \cite{cm2004}. This is an
+empirical statement about one algorithm on random instances---not a lower bound.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.74\linewidth]{figs/s05_cost.png}
+\caption{Median CDCL conflicts vs $\alpha$ for several $N$: the cost peaks at the threshold.}
+\label{fig:cost}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=0.66\linewidth]{figs/s06_rate.png}
+\caption{Peak conflict count vs $N$ (semilog): exponential growth, rate $\omega\approx0.055$/var.}
+\label{fig:rate}
+\end{figure}
+
+\section{A problem in P that defeats its natural heuristic}
+3-XORSAT is in P, yet the natural focused local search fails where Gaussian elimination does not
+(Figure~\ref{fig:ls}). On planted (satisfiable) instances the walk solves easily below
+$\alpha\approx0.6$ but fails completely ($0/10$ within $1200N$ flips) above it, near the clustering
+threshold $\alpha_d\approx0.818$, on instances elimination solves in $1$--$8$ ms. The
+exponential-looking wall is an artifact of solution-space clustering (the overlap-gap property
+\cite{gamarnik2021}), not of intractability: ``hard for this algorithm'' is not ``hard''. On
+3-SAT the same walk shows the expected steep but successful rise in cost toward the threshold.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/s07_localsearch.png}
+\caption{Left: 3-SAT focused-walk flips/variable diverging toward threshold. Right: 3-XORSAT
+local search stalls above $\alpha_d$ while Gaussian elimination (flat line) solves all in ms.}
+\label{fig:ls}
+\end{figure}
+
+\section{Factoring as SAT: no shortcut past $\sqrt{N}$}
+\label{sec:factor}
+We encode $N=P\cdot Q$ as a ripple-carry array multiplier in CNF (Tseitin clauses, both factors
+forced $>1$) and solve with CDCL for balanced semiprimes of $16$--$40$ bits. The median conflict
+count grows as (Figure~\ref{fig:factor})
+\begin{equation}
+\text{conflicts}\propto 2^{0.46\,b}=N^{0.46}\quad(r^2=0.99),\qquad b=\log_2 N,
+\end{equation}
+statistically indistinguishable from trial division's $N^{0.5}$---at $40$ bits the solver uses
+$\approx 56{,}000$ conflicts against $\approx 58{,}000$ primes tried. A general-purpose solver on
+this encoding obtains \emph{no} asymptotic speedup over schoolbook trial division. This matches
+factoring's believed placement strictly between P and NP-complete: its decision form lies in
+NP$\,\cap\,$coNP (a factor is a witness; a Pratt certificate \cite{pratt1975} witnesses the
+complement), so NP-completeness would force NP$\,=\,$coNP.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.74\linewidth]{figs/s08_factoring.png}
+\caption{Median CDCL conflicts to factor a balanced semiprime vs bit length; fitted $N^{0.46}$
+against the $N^{0.5}$ of trial division.}
+\label{fig:factor}
+\end{figure}
+
+\section{Conclusion}
+Positive, data-backed: the 2-SAT window closes as the proven $N^{-1/3}$; the solution space
+freezes, clusters and empties below the threshold (three agreeing exact measurements); CDCL
+peak cost grows $2^{0.055N}$; factoring-as-SAT tracks trial division to within $\sim15\%$ at
+$40$ bits. Informative negatives: transition sharpness is complexity-class-independent; a
+P problem can defeat its natural heuristic; a single power-law window misfits the 3-XORSAT
+transition. The caveat is structural and we restate it: these are average-case measurements and,
+by the known barriers, cannot settle the worst-case P versus NP question in either direction.
+Future work: a finite-size ``twin'' onset test linking the SAT window to the emergence-onset
+exponents of the companion study, and survey-propagation placement of the algorithmic barrier
+against $\alpha_d$.
+
+\paragraph{Data and code availability.} All code (MIT) and technical write-up are at
+\cite{code}; all numerical results are in the machine-readable record \cite{results}. Figures are
+CC~BY~4.0.
+
+\begin{thebibliography}{99}
+\bibitem{bgs1975} T.~Baker, J.~Gill, R.~Solovay, \emph{Relativizations of the P=?NP question}, SIAM J.\ Comput.\ 4(4):431--442, 1975.
+\bibitem{rr1997} A.~Razborov, S.~Rudich, \emph{Natural proofs}, J.\ Comput.\ Syst.\ Sci.\ 55(1):24--35, 1997.
+\bibitem{aw2009} S.~Aaronson, A.~Wigderson, \emph{Algebrization}, ACM Trans.\ Comput.\ Theory 1(1), 2009.
+\bibitem{levin1986} L.~Levin, \emph{Average case complete problems}, SIAM J.\ Comput.\ 15(1):285--286, 1986.
+\bibitem{bt2006} A.~Bogdanov, L.~Trevisan, \emph{Average-case complexity}, Found.\ Trends Theor.\ Comput.\ Sci.\ 2(1), 2006.
+\bibitem{msl1992} D.~Mitchell, B.~Selman, H.~Levesque, \emph{Hard and easy distributions of SAT problems}, AAAI, 1992.
+\bibitem{mzkst1999} R.~Monasson et al., \emph{Determining computational complexity from characteristic phase transitions}, Nature 400:133--137, 1999.
+\bibitem{cr1992} V.~Chv\'atal, B.~Reed, \emph{Mick gets some (the odds are on his side)}, FOCS, 1992.
+\bibitem{dm2002} O.~Dubois, J.~Mandler, \emph{The 3-XORSAT threshold}, FOCS, 2002.
+\bibitem{mmz2006} S.~Mertens, M.~M\'ezard, R.~Zecchina, \emph{Threshold values of random $K$-SAT from the cavity method}, Random Struct.\ Alg.\ 28:340--373, 2006.
+\bibitem{dss2022} J.~Ding, A.~Sly, N.~Sun, \emph{Proof of the satisfiability conjecture for large $k$}, Ann.\ of Math.\ 196(1):1--388, 2022.
+\bibitem{bbckw2001} B.~Bollob\'as, C.~Borgs, J.~Chayes, J.~H.~Kim, D.~B.~Wilson, \emph{The scaling window of the 2-SAT transition}, Random Struct.\ Alg.\ 18(3):201--256, 2001.
+\bibitem{kmrsz2007} F.~Krzaka\l a et al., \emph{Gibbs states and the set of solutions of random constraint satisfaction problems}, PNAS 104(25):10318--10323, 2007.
+\bibitem{cm2004} S.~Cocco, R.~Monasson, \emph{Analysis of the DPLL algorithm}, Theor.\ Comput.\ Sci.\ 320:345--372, 2004.
+\bibitem{gamarnik2021} D.~Gamarnik, \emph{The overlap gap property}, PNAS 118(41):e2108492118, 2021.
+\bibitem{pratt1975} V.~Pratt, \emph{Every prime has a succinct certificate}, SIAM J.\ Comput.\ 4(3):214--220, 1975.
+\bibitem{code} N.~V.~Sulaiman, \emph{N Prime: SATPHASE study C1}, \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/SATPHASE.md}, 2026.
+\bibitem{results} N.~V.~Sulaiman, \emph{SATPHASE numerical results}, \url{https://nihalsulaiman.com/n-prime/p-vs-np/results.json}, 2026.
+\end{thebibliography}
+\end{document}
