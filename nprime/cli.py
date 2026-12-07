@@ -25,6 +25,7 @@
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
   nprime collatz --out collatz/          study C: Collatz (3x+1) as an emergent system: theta family, tree, entropy
   nprime hodge --out hodge/              study H1: Hodge classes on Fermat varieties, K3s, CM abelian varieties (Clay track)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
@@ -139,6 +140,12 @@ def main(argv=None):
     gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
     gp.add_argument("--out", default="docs/paper/gap-entropy")
 
+    mf_ = sub.add_parser("mersenne", help="study U1: Mersenne and Fermat prime heuristics (Wagstaff, sharper per-exponent model, 1/k factor laws, Fermat primes)")
+    mf_.add_argument("--out", default="mersenne")
+    mf_.add_argument("--quick", action="store_true")
+    mp_ = sub.add_parser("mersenne-paper", help="figures and number macros for the U1 paper")
+    mp_.add_argument("--results", default="docs/results/U1_mersenne_fermat.json")
+    mp_.add_argument("--out", default="docs/paper/mersenne-fermat")
     hc = sub.add_parser("harish", help="phase 7H: Harish-Chandra / Selberg: exact prime-geodesic count of the modular surface, explicit formula, bias")
     hc.add_argument("--out", default="harish")
     hc.add_argument("--T", type=int, default=60000)
@@ -340,6 +347,14 @@ def main(argv=None):
         from .entropic_time import run as run_etime
         R = run_etime(args.out)
         print(f"figures et01-et12 and results.json in {args.out}/  [{R['seconds']} s]")
+    elif args.cmd == "mersenne":
+        from .mersenne import run as run_mf
+        R = run_mf(args.out, quick=args.quick)
+        print(f"U1 done: M6 ratio {R['M6']['ratio']:.4f}, F1 {R['F1']['observed']} vs {R['F1']['expected']:.2f}; mersenne_fermat.json in {args.out}/")
+    elif args.cmd == "mersenne-paper":
+        from .paper_mersenne import run as run_mp
+        run_mp(args.results, args.out)
+        print(f"figures and numbers.tex in {args.out}/")
     elif args.cmd == "gapentropy":
         from .gapentropy import run as run_ge
         R = run_ge(args.out, quick=args.quick)
