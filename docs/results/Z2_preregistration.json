@@ -1,0 +1,67 @@
+{
+ "made_utc": "2026-12-07T20:56:11.778099Z",
+ "note": "Predictions written before the spacings of these windows were analysed. Estimator: binned entropy, bin 0.02 on [0,4], Miller-Madow. Model A: Bogomolny CUE(N_eff) to O(N^-2), N_eff=log(T/2pi)/sqrt(12*1.57314). Lehmer ratio = P(s<eps)/P_GUE(s<eps).",
+ "windows": [
+  {
+   "n0": 100000000.0,
+   "T_approx": 42693491.84686276,
+   "Neff": 3.6207687919603164,
+   "H_modelA": 0.5007216299950634,
+   "H_GUE": 0.5331572133098672,
+   "deficit_modelA": -0.032435583314803784,
+   "lehmer_ratio_0p2": 0.92372215528145,
+   "H_modelB": 0.5061215563489224,
+   "deficit_modelB": -0.027035656960944787,
+   "lehmer_ratio_0p2_modelB": 0.9143716668125418
+  },
+  {
+   "n0": 1000000000.0,
+   "T_approx": 371905313.140442,
+   "Neff": 4.118966698682216,
+   "H_modelA": 0.507978231465254,
+   "H_GUE": 0.5331572133098672,
+   "deficit_modelA": -0.025178981844613202,
+   "lehmer_ratio_0p2": 0.9410581940246233,
+   "H_modelB": 0.5119884051565039,
+   "deficit_modelB": -0.021168808153363305,
+   "lehmer_ratio_0p2_modelB": 0.9350683545475981
+  },
+  {
+   "n0": 10000000000.0,
+   "T_approx": 3293562927.153688,
+   "Neff": 4.620960628454195,
+   "H_modelA": 0.5131735199088608,
+   "H_GUE": 0.5331572133098672,
+   "deficit_modelA": -0.019983693401006364,
+   "lehmer_ratio_0p2": 0.953168780889,
+   "H_modelB": 0.5161495279759899,
+   "deficit_modelB": -0.01700768533387731,
+   "lehmer_ratio_0p2_modelB": 0.9491803148335373
+  },
+  {
+   "n0": 100000000000.0,
+   "T_approx": 29538632537.96179,
+   "Neff": 5.1258644712527515,
+   "H_modelA": 0.5169739990312197,
+   "H_GUE": 0.5331572133098672,
+   "deficit_modelA": -0.01618321427864755,
+   "lehmer_ratio_0p2": 0.9619402648632309,
+   "H_modelB": 0.5192034723944942,
+   "deficit_modelB": -0.013953740915373047,
+   "lehmer_ratio_0p2_modelB": 0.9592027095081298
+  },
+  {
+   "n0": 1000000000000.0,
+   "T_approx": 267653402066.68658,
+   "Neff": 5.633130845784467,
+   "H_modelA": 0.519814604282864,
+   "H_GUE": 0.5331572133098672,
+   "deficit_modelA": -0.013342609027003238,
+   "lehmer_ratio_0p2": 0.9684862328471644,
+   "H_modelB": 0.5215089730188327,
+   "deficit_modelB": -0.011648240291034506,
+   "lehmer_ratio_0p2_modelB": 0.9665620484396464
+  }
+ ],
+ "modelB_note": "Model B (added 2026-12-07T20:57:02.908334+00:00 before analysing windows 1e8-1e12): Bogomolny et al. 2006 eq.17 rescaling, delta p(s)=p1(alpha s)/N^2, alpha=1+C/log(T/2pi), C=1.4720. Parameter-free."
+}

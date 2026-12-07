@@ -72,12 +72,20 @@ def run(results, out):
     ax[1].errorbar(N, r / r0 - 1, yerr=2 * rs / r0, fmt="o", ms=3.5, color=INK)
     ax[1].set_xlabel(r"$N_{\rm eff}$"); ax[1].set_ylabel(r"$\langle\tilde r\rangle/0.59975-1$"); ax[1].legend(fontsize=6.5)
     ax[1].set_ylim(-0.005, 0.03)
-    cue = R["cue_reference"]
-    cn = [c for c in cue if c["N"] <= 12]
-    ax[2].plot([c["N"] for c in cn], [c["MI"] for c in cn], "^-", ms=3.5, color=BLUE, lw=1, label="CUE($N$), simulated")
-    ax[2].axhline(cue[-1]["MI"], color=BLUE, ls=":", lw=1, label=f"CUE($N$={cue[-1]['N']}), near GUE")
-    ax[2].errorbar(N, [w["MI"] for w in W], yerr=[2 * w["se_MI"] for w in W], fmt="o", ms=3.5, color=INK, label="zeros")
-    ax[2].set_xlabel(r"$N$ or $N_{\rm eff}$"); ax[2].set_ylabel(r"$I(s_i;s_{i+1})$ (nats)"); ax[2].legend(fontsize=6.5)
+    cue = R["cue_reference"]; mi = F["MI_excess"]; I0 = mi["MI_inf_cue60"]
+    cn = [c for c in cue if c["N"] <= 20]
+    ax[2].loglog([c["N"] for c in cn], [c["MI"] - I0 for c in cn], "^", ms=4, color=BLUE, label="CUE($N$), simulated")
+    xx = np.linspace(3, 20, 50)
+    ax[2].loglog(xx, mi["cue_amp"] * xx ** -mi["cue_power"], color=BLUE, lw=1, ls="--", label=rf"$\propto N^{{-{mi['cue_power']:.1f}}}$")
+    ee = np.array([w["MI"] for w in Wf]) - I0
+    ax[2].errorbar([w["Neff"] for w in Wf], ee, yerr=[2 * w["se_MI"] for w in Wf], fmt="o", ms=3.5, color=INK, label="zeros")
+    xx = np.linspace(2.5, 20, 50)
+    ax[2].loglog(xx, mi["zeros_amp"] * xx ** -mi["zeros_power"], color=INK, lw=1, label=rf"$\propto N_{{\rm eff}}^{{-{mi['zeros_power']:.2f}}}$")
+    ax[2].set_xlabel(r"$N$ or $N_{\rm eff}$"); ax[2].set_ylabel(r"$I(s_i;s_{i+1})-I_\infty$ (nats)"); ax[2].legend(fontsize=6)
+    ax[2].set_ylim(1e-3, 0.2)
+    from matplotlib.ticker import FixedLocator, NullLocator, ScalarFormatter
+    ax[2].xaxis.set_major_locator(FixedLocator([3, 5, 10, 20])); ax[2].xaxis.set_minor_locator(NullLocator())
+    ax[2].xaxis.set_major_formatter(ScalarFormatter())
     _save(fig, out, "fig2_other")
 
     # Figure 3: density deviation at lowest and highest analysed RS windows
@@ -86,7 +94,8 @@ def run(results, out):
     r2 = lambda x: (4 * 14400 * (p120(x) - pinf(x)) - 3600 * (p60(x) - pinf(x))) / 3
     mid = 0.5 * (BINS[1:] + BINS[:-1]); h = BINS[1] - BINS[0]
     fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.6), sharey=True)
-    for a, w in zip(ax, [Wf[0], Wf[-1]]):
+    hi = max([w for w in Wf if w["n"] >= 150000], key=lambda w: w["Neff"])
+    for a, w in zip(ax, [Wf[0], hi]):
         c = np.array(w["hist"]); n = c.sum(); Nw = w["Neff"]
         dens = c / n / h
         k = 5  # merge to bins of 0.1 for display
@@ -121,6 +130,16 @@ def run(results, out):
     s += m("numzGmin", f"{min(zg):.0f}") + m("numzGmax", f"{max(zg):.0f}")
     ra = [w["dH"] / w["dH_A"] for w in Wf]
     s += m("numratioAmin", f"{min(ra):.2f}") + m("numratioAmax", f"{max(ra):.2f}")
+    mi = F["MI_excess"]
+    s += m("numMIinf", f"{mi['MI_inf_cue60']:.4f}") + m("numMIamp", f"{mi['zeros_amp']:.3f}") + m("numMIpow", f"{mi['zeros_power']:.2f}")
+    s += m("numMIcueamp", f"{mi['cue_amp']:.2f}") + m("numMIcuepow", f"{mi['cue_power']:.2f}")
+    s += m("numMIcross", f"{(mi['cue_amp'] / mi['zeros_amp']) ** (1 / (mi['cue_power'] - mi['zeros_power'])):.0f}")
+    pre = [w for w in W if 1e8 <= w["n0"] <= 1e12]
+    s += m("numpreAlo", f"{min(abs(w['z_A']) for w in pre):.1f}") + m("numpreAhi", f"{max(abs(w['z_A']) for w in pre):.1f}")
+    s += m("numpreBlo", f"{min(abs(w['z_B']) for w in pre):.1f}") + m("numpreBhi", f"{max(abs(w['z_B']) for w in pre):.1f}")
+    N23 = math.log(1.3e22 / (2 * math.pi)) / math.sqrt(12 * 1.57314)
+    s += m("numNtt", f"{N23:.1f}") + m("numpredA", f"{-kap / N23 ** 2:.5f}") + m("numpredfit", f"{-kap / N23 ** 2 + c3 / N23 ** 3:.5f}")
+    s += m("numpreddiff", f"{c3 / N23 ** 3:.5f}")
     open(os.path.join(out, "numbers.tex"), "w").write(s)
     rows = []
     for w in W:

@@ -86,7 +86,9 @@ def analyse(t0, d, M, nboot=100):
                                     A=float(np.trapezoid(pA(x), x)) / g, B=float(np.trapezoid(pB(x), x)) / g)
     row["rmean"] = ratio_mean(s)
     row["se_rmean"] = block_boot(s, ratio_mean, nb=nboot)
-    row["MI"] = MI(s)
+    row["MI_raw"] = MI(s)
+    row["MI_shuffled"] = MI(np.random.default_rng(7).permutation(s))   # estimator bias at this sample size
+    row["MI"] = row["MI_raw"] - row["MI_shuffled"]
     row["se_MI"] = block_boot(s, MI, nb=max(20, nboot // 2))
     c, _ = np.histogram(s, BINS)
     row["hist"] = c.tolist()
@@ -104,6 +106,10 @@ def cue_reference(nmat_scale=1.0, seed=20261207):
         b = np.arange(0, 4.0001, 0.1)
         cc, _, _ = np.histogram2d(s, y, [b, b]); n = cc.sum(); P = cc / n; px = P.sum(1); py = P.sum(0); m = P > 0
         I = np.sum(P[m] * np.log(P[m] / (px[:, None] * py[None, :])[m])) - (np.count_nonzero(cc) - np.count_nonzero(px) - np.count_nonzero(py) + 1) / (2 * n)
+        sh = np.random.default_rng(7).permutation(s)
+        c2, _, _ = np.histogram2d(sh[:-1], sh[1:], [b, b]); n2 = c2.sum(); P2 = c2 / n2; qx = P2.sum(1); qy = P2.sum(0); m2 = P2 > 0
+        I0 = np.sum(P2[m2] * np.log(P2[m2] / (qx[:, None] * qy[None, :])[m2])) - (np.count_nonzero(c2) - np.count_nonzero(qx) - np.count_nonzero(qy) + 1) / (2 * n2)
+        I -= I0
         r = y / s
         out.append(dict(N=N, n=len(s), H=float(H_of(s)), MI=float(I), rmean=float(np.mean(np.minimum(r, 1 / r))), lehmer_0p2=float(np.mean(s < 0.2))))
     return out
@@ -151,6 +157,19 @@ def run(out="rzeros", quick=False, cache=None):
              Neff="log(T/2pi)/sqrt(12*1.57314)", C_bogomolny=C_BOG, windows=rows)
     R["fits"] = fits(rows, K["kappa"]) if len([r for r in rows if r["Neff"] >= 2.5]) >= 3 else None
     R["cue_reference"] = cue_reference(0.05 if quick else 1.0)
+    if R["fits"]:
+        mi_inf = R["cue_reference"][-1]["MI"]
+        Wf = [r for r in rows if r["Neff"] >= 2.5]
+        N = np.array([r["Neff"] for r in Wf]); e = np.array([r["MI"] for r in Wf]) - mi_inf
+        w = 1 / np.array([r["se_MI"] for r in Wf])
+        A = np.vstack([np.ones_like(N), np.log(N)]).T
+        ok = e > 0
+        c, *_ = np.linalg.lstsq(A[ok] * (w[ok] * e[ok])[:, None], np.log(e[ok]) * w[ok] * e[ok], rcond=None)
+        cu = [x for x in R["cue_reference"] if 4 <= x["N"] <= 20]
+        Nc = np.array([x["N"] for x in cu], float); ec = np.array([x["MI"] for x in cu]) - mi_inf
+        cc = np.polyfit(np.log(Nc), np.log(ec), 1)
+        R["fits"]["MI_excess"] = dict(MI_inf_cue60=mi_inf, zeros_amp=float(np.exp(c[0])), zeros_power=float(-c[1]),
+                                      cue_amp=float(np.exp(cc[1])), cue_power=float(-cc[0]))
     with open(os.path.join(out, "rzeros.json"), "w") as f:
         json.dump(R, f, indent=1)
     return R
