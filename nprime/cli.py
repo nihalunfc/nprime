@@ -328,7 +328,7 @@ def main(argv=None):
         q = args.quick
         R = dict(grimm=grimm.verify(1, 10**8 if q else 10**10),
                  lcmgap=lcmgap.run(10**8 if q else 10**12, 10**15 if q else 10**21),
-                 lcmblocks=lcmblocks.search(10**10 if q else 10**15),
+                 lcmblocks=lcmblocks.search(10**12 if q else 10**21),
                  woods_pairs=woods.search(1, 10**7 if q else 10**9, 2),
                  woods_triples=woods.search(1, 10**7 if q else 10**9, 3))
         assert R["grimm"]["failures"] == 0 and not R["lcmgap"]["failures"] and not R["woods_triples"]["hits"]

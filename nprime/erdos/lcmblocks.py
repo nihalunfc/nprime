@@ -20,13 +20,7 @@ import numpy as np
 
 def search(V: int):
     t = time.time()
-    # k = 2: M = (n+1)(n+2), vectorised
-    n2 = int(math.isqrt(V)) + 2
-    nn = np.arange(0, n2, dtype=np.uint64)
-    v2 = (nn + 1) * (nn + 2)
-    keep = v2 <= V
-    v2 = v2[keep]
-    vals2 = set(v2.tolist()) if len(v2) < 5_000_000 else None
+    # k = 2 is handled by a perfect-square test: (m+1)(m+2) = v  <=>  4v+1 = (2m+3)^2
     other = defaultdict(list)          # value -> [(n,k)] for k >= 3
     kmax = 2
     n = 0
@@ -43,16 +37,11 @@ def search(V: int):
         n += 1
     # group: collisions among k>=3, and between k>=3 and k=2
     hits = []
-    v2set = None
-    keys = np.fromiter(other.keys(), dtype=np.uint64, count=len(other))
-    in2 = np.isin(keys, v2)
-    for key, flag in zip(keys.tolist(), in2.tolist()):
-        lst = list(other[key])
-        if flag:
-            # (m+1)(m+2) = key -> m
-            m = (math.isqrt(4 * key + 1) - 3) // 2
-            assert (m + 1) * (m + 2) == key
-            lst.append((m, 2))
+    for key, lst in other.items():
+        lst = list(lst)
+        r = math.isqrt(4 * key + 1)
+        if r * r == 4 * key + 1 and r >= 3:
+            lst.append(((r - 3) // 2, 2))
         if len(lst) >= 2:
             lst.sort()
             # keep pairs with disjoint blocks (m >= n+k)
