@@ -45,6 +45,25 @@ primes (0.31 there) are far below every model tried, and the partial-count
 curve shows why: the cancellation grows with the length of the sum, which the
 models do not do.
 
+## A Hardy–Littlewood derivation (added 6 PM ET, partial)
+
+`nprime/goldbach_theory.py` computes, with no fitted parameter, what the
+Hardy–Littlewood local densities predict for the same estimator: actual
+primes p ≤ y fixed, 2n random over residues, q = 2n − p prime with HL local
+densities, pairs (q, q') with the two-point densities, averaged over 2n mod
+every odd prime (formula in the module docstring and paper §3.4; local factors
+checked by exact enumeration mod 15015).
+
+Result over all 41 measured (y, X) points: F_HL < 1 and falls linearly in
+ln y, so sub-Poissonian counts and the shape of the u-law follow from HL local
+structure. But (1 − F_HL)/(1 − F_measured) = 0.488 ± 0.020 (range 0.43–0.53),
+no systematic trend. F_HL alone misses by rms 0.27; 1 − 2(1 − F_HL) fits to rms
+0.025. **The derivation explains the shape and half the size; the missing
+factor 2 is open** (candidates: the symmetric contribution of the smaller
+primes' own structure relative to 2n, or terms beyond local densities).
+Script: `goldbach_scripts/theory_run.py`; numbers under `HL_theory` in the JSON;
+figure `gb07_theory.png`.
+
 ## What this means
 
 * The comet's spread is not counting noise. After dividing out the
@@ -66,7 +85,7 @@ models do not do.
   10^8 to 10^10); fits of the form a + b/ln x leave the limit open (a ≈ 0.47).
 * The u-law is exploratory (registered after T2 was seen) and fitted on three
   heights only.
-* No theory yet derives 0.57 or 0.855.
+* The Hardy–Littlewood derivation gives half of the measured drop; no theory yet derives the full 0.57 or 0.855.
 
 ## Reproduce
 

@@ -17,13 +17,13 @@
 
 \title{Hearing the Riemann zeros in class numbers:\\ an exact test of the Selberg explicit formula\\ for the modular surface to $x=3.6\times10^{9}$}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (draft v1.0)}
+\date{December 2026 \quad (draft v1.1)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The Selberg trace formula for $\Gm=\mathrm{PSL}(2,\mathbb Z)$ is Harish-Chandra's Plancherel theorem for $\mathrm{SL}(2,\mathbb R)$ transplanted to the modular surface. Its ``primes'' are the primitive closed geodesics, whose lengths are $2\operatorname{arccosh}(t/2)$ for integer traces $t\ge3$ and whose multiplicities are class numbers of indefinite binary quadratic forms. We compute the von~Mangoldt-weighted geodesic count $\psi_\Gm(x)$ \emph{exactly} for $x\le 3.6\times10^9$ (all $1.52\times10^9$ reduced forms of discriminant $t^2-4$, $t\le 60{,}000$, audited against an explicit cycle walk) and test the explicit formula term by term. (i)~Fitting the normalised error $E(u)=(\psi_\Gm(e^u)-e^u)e^{-u/2}$ with the first 50 Maass cusp forms gives coefficients $1.007,1.006,1.009,1.018,1.031,\dots$ against the prediction~$1$; a blind Fourier transform of $E$ recovers $r_1,\dots,r_4$ to within $0.013$. (ii)~After subtracting those 50 waves with coefficient~$1$ (nothing fitted), the residual shows peaks at $r=\gamma_k/2$, half the ordinates of the Riemann zeros, where the trace formula places the scattering resonances $s=\rho/2$. For the first six zeros the measured amplitude is $0.89$--$1.06$ times the prediction and the phase agrees to within $10^\circ$ ($2^\circ$ for five of them), 12--30 times above the level at control frequencies. The Riemann zeros can thus be read off from class numbers of indefinite forms, with their predicted size $x^{1/4}$ and phase. (iii)~$\psi_\Gm(x)-x$ has a persistent mean of $B\sqrt{x}$ with $B=-2.003\pm0.020$, stable from $10^3$ to $3.6\times10^9$: a Chebyshev-type bias for geodesics. (iv)~Negative results: 50 Maass waves explain only $12\%$ of the variance of $E$, and a free least-squares coefficient on the zeta part is undetermined; only the fixed-frequency windowed test sees it. Code and data are open.
+The Selberg trace formula for $\Gm=\mathrm{PSL}(2,\mathbb Z)$ is Harish-Chandra's Plancherel theorem for $\mathrm{SL}(2,\mathbb R)$ transplanted to the modular surface. Its ``primes'' are the primitive closed geodesics, whose lengths are $2\operatorname{arccosh}(t/2)$ for integer traces $t\ge3$ and whose multiplicities are class numbers of indefinite binary quadratic forms. We compute the von~Mangoldt-weighted geodesic count $\psi_\Gm(x)$ \emph{exactly} for $x\le 3.6\times10^9$ (all $1.52\times10^9$ reduced forms of discriminant $t^2-4$, $t\le 60{,}000$, audited against an explicit cycle walk) and test the explicit formula term by term. (i)~Fitting the normalised error $E(u)=(\psi_\Gm(e^u)-e^u)e^{-u/2}$ with the first 50 Maass cusp forms gives coefficients $1.007,1.006,1.009,1.018,1.031,\dots$ against the prediction~$1$; a blind Fourier transform of $E$ recovers $r_1,\dots,r_4$ to within $0.013$. (ii)~After subtracting those 50 waves with coefficient~$1$ (nothing fitted), the residual shows peaks at $r=\gamma_k/2$, half the ordinates of the Riemann zeros, where the trace formula places the scattering resonances $s=\rho/2$. For the first six zeros the measured amplitude is $0.89$--$1.06$ times the prediction and the phase agrees to within $10^\circ$ ($2^\circ$ for five of them), 12--30 times above the level at control frequencies. The Riemann zeros can thus be read off from class numbers of indefinite forms, with their predicted size $x^{1/4}$ and phase. (iii)~$\psi_\Gm(x)-x$ has a persistent mean of $B\sqrt{x}$ with $B=-2.003\pm0.020$, stable from $10^3$ to $3.6\times10^9$: a Chebyshev-type bias for geodesics. We derive $B=-(1-\varphi(\tfrac12))=-2$ from the $h(0)$ term of the trace formula, where $\varphi(\tfrac12)=-1$ is the scattering coefficient at the centre, and confirm it by a second route: the integrated count gives $B=-2.0009$. (iv)~Negative results: 50 Maass waves explain only $12\%$ of the variance of $E$, and a free least-squares coefficient on the zeta part is undetermined; only the fixed-frequency windowed test sees it. Code and data are open.
 \end{abstract}
 
 \section{Introduction}
@@ -62,7 +62,18 @@ We fit $E(u)$ at the $59{,}970$ jump points with $t\ge30$ by least squares with 
 \begin{table}[t]\centering\small
 \begin{tabular}{ccc}\toprule
 $r_j$ (LMFDB) & cosine coef.\ (pred.\ 1) & sine coef.\ (pred.\ 0)\\\midrule
-\input{maass_table.tex}
+9.5337 & 1.007 & -0.001\\
+12.1730 & 1.006 & +0.011\\
+13.7798 & 1.009 & -0.016\\
+14.3585 & 1.018 & +0.003\\
+16.1381 & 1.031 & +0.002\\
+16.6443 & 1.013 & -0.013\\
+17.7386 & 0.959 & -0.018\\
+18.1809 & 0.987 & +0.050\\
+19.4235 & 0.912 & +0.284\\
+19.4847 & 1.297 & -0.095\\
+20.1067 & 1.056 & +0.026\\
+21.3158 & 1.091 & -0.093\\
 \bottomrule\end{tabular}
 \caption{Least-squares coefficients of the first twelve Maass waves in $E(u)$, $x\in[900,3.6\times10^9]$.}\label{tab:maass}
 \end{table}
@@ -82,7 +93,14 @@ of the residual $R$ on a uniform grid, and the same quantity for the predicted z
 \begin{table}[t]\centering\small
 \begin{tabular}{cccccc}\toprule
 $k$ & $\gamma_k$ & $\gamma_k/2$ & $|\hat R|/|\text{pred.}|$ & phase error ($^\circ$) & signal / control\\\midrule
-\input{zeta_table.tex}
+1 & 14.1347 & 7.0674 & 0.978 & +0.0 & 30\\
+2 & 21.0220 & 10.5110 & 0.965 & -0.4 & 20\\
+3 & 25.0109 & 12.5054 & 1.063 & +1.9 & 18\\
+4 & 30.4249 & 15.2124 & 0.893 & -2.2 & 12\\
+5 & 32.9351 & 16.4675 & 1.017 & -0.3 & 12\\
+6 & 37.5862 & 18.7931 & 1.049 & +9.5 & 12\\
+7 & 40.9187 & 20.4594 & 0.938 & +15.7 & 9\\
+8 & 43.3271 & 21.6635 & 1.595 & +19.6 & 13\\
 \bottomrule\end{tabular}
 \caption{Windowed Fourier coefficient of the residual (data minus $B$ minus 50 Maass waves, nothing fitted) at $r=\gamma_k/2$, against the prediction from $\sum_\rho x^{\rho/2}/(\rho/2)$. Zeros 7 and 8 sit among unresolved Maass pairs above $r=20$.}\label{tab:zeta}
 \end{table}
@@ -98,13 +116,47 @@ For the first six zeros the amplitude ratio is $0.89$--$1.06$ and the phase erro
 The same procedure is a route from geodesics to $\zeta$: the first zero is located blind (peak of $|\hat E|$ in $(5.5,8.8)$) at $2\times7.063=14.126$, against $\gamma_1=14.1347$.
 \end{remark}
 
-\section{A bias of $-2\sqrt x$}
-The constant $B$ is $-2.003$ in the 50-wave fit, with block-scatter error $0.020$, and the plain mean of $E$ is stable across seven ranges from $10^3$ to $3.6\times10^9$ (Table~\ref{tab:bias}, Figure~\ref{fig:bias}). So $\psi_\Gm(x)$ runs on average $2\sqrt x$ below $x$. This is what a term $-x^{1/2}/(1/2)$ in \eqref{eq:ef} produces, that is, a logarithmic derivative $Z'/Z$ of the Selberg zeta function with residue $-1$ at $s=\tfrac12$, where $\Gm$ has no eigenvalue $\tfrac14$ but its scattering matrix has $\varphi(\tfrac12)=-1$. For ordinary primes, Chebyshev's $\psi(x)-x$ has no $\sqrt x$ term (the bias of $\theta$ comes from prime squares), so the geodesic count of the modular surface is biased in a way the primes are not. We have not found the constant $B=-2$ stated for $\Gm$ in the sources we checked, and we leave its derivation from the identity, elliptic, parabolic and scattering terms of the trace formula open.
+\section{A bias of $-2\sqrt x$, and where it comes from}
+The constant $B$ is $-2.003$ in the 50-wave fit, with block-scatter error $0.020$, and the plain mean of $E$ is stable across seven ranges from $10^3$ to $3.6\times10^9$ (Table~\ref{tab:bias}, Figure~\ref{fig:bias}). So $\psi_\Gm(x)$ runs on average $2\sqrt x$ below $x$. For ordinary primes, Chebyshev's $\psi(x)-x$ has no $\sqrt x$ term (the bias of $\theta$ comes from prime squares), so this bias belongs to the surface.
+
+\begin{proposition}[the constant]\label{prop:B}
+In the trace formula for $\Gm=\mathrm{PSL}(2,\mathbb Z)$ the term $\tfrac14h(0)\operatorname{Tr}(I-\Phi(\tfrac12))$ produces $B\sqrt x$ in $\psi_\Gm(x)$ with
+\[
+B=-(1-\varphi(\tfrac12))=-2,
+\]
+and no other term contributes at order $\sqrt x$. For a cofinite group with $\mathfrak h$ cusps the same argument gives $B=-(\mathfrak h-\operatorname{Tr}\Phi(\tfrac12))$.
+\end{proposition}
+
+\begin{proof}[Derivation]
+We use the trace formula in the form of~\citep[Thm.~10.2]{Iwaniec2002}: $\sum_j h(t_j)+\frac1{4\pi}\int h(r)\,(-\varphi'/\varphi)(\tfrac12+ir)\,dr$ equals the identity, elliptic and hyperbolic terms plus $\tfrac14h(0)\operatorname{Tr}(I-\Phi(\tfrac12))-\mathfrak h\,g(0)\log2-\frac{\mathfrak h}{2\pi}\int h(r)\psi(1+ir)\,dr$, with $h(r)=\int g(u)e^{iru}\,du$. Take $g(u)=2\sinh(|u|/2)$ for $|u|\le U=\log x$ and $0$ otherwise. Then the hyperbolic term is $\sum_{N(P)\le x}\Lambda(P)=\psi_\Gm(x)$; the eigenvalue $0$ gives $h(i/2)=2(\cosh U-1)\sim x$; each cusp form gives $h(t_j)\sim 2\Re(x^{s_j}/s_j)$, the normalisation confirmed by Table~\ref{tab:maass}; and
+\[
+h(0)=8\bigl(\cosh(U/2)-1\bigr)\sim4\sqrt x .
+\]
+For $\Gm$, $\varphi(s)=\sqrt\pi\,\Gamma(s-\tfrac12)\zeta(2s-1)/(\Gamma(s)\zeta(2s))$; at $s=\tfrac12$ the pole of $\Gamma(s-\tfrac12)$ cancels the pole of $\zeta(2s)$, $\Gamma(s-\tfrac12)/\zeta(2s)\to2$, and $\zeta(0)=-\tfrac12$, so $\varphi(\tfrac12)=-1$. Solving for the hyperbolic term, the $h(0)$ term contributes $-\tfrac14\cdot2\cdot4\sqrt x=-2\sqrt x$. The other terms contribute nothing of order $\sqrt x$. The identity term (Harish-Chandra's Plancherel density $r\tanh\pi r$) and the elliptic terms are $\int g(u)K(u)\,du$ with kernels $O(e^{-u/2})$, hence $O(\log x)$. The digamma term has its kernel's singularities at $r=ik$, $k\ge1$, giving $O(1)$. The scattering integral's integrand is regular on $\Re s=\tfrac12$ (the same cancellation), and its nearest singularities are the poles of $\varphi$ at $s=\rho/2$, which give the $x^{1/4}$ resonances of Section~\ref{sec:zeta}.
+\end{proof}
+
+\begin{remark}[status]
+This is the standard sharp-cutoff argument. A rigorous version smooths $g$ and controls the error in the usual way, and does not change the $h(0)$ term. Our numerics fix the sign convention independently: the same normalisation gives coefficient $1$ for every Maass wave and $+1$ for the Riemann-zero resonances.
+\end{remark}
+
+\paragraph{Second route: the integrated count.} If $\psi_\Gm(x)$ contains $B\sqrt x$, then $\psi_1(x)=\int_0^x\psi_\Gm(y)\,dy$ contains $B\,x^{3/2}/(3/2)$, while each Maass wave shrinks to $2\Re\,x^{s_j+1}/(s_j(s_j+1))$, of size $2/r_j^2$. The integrated count is therefore much less noisy. Fitting $(\psi_1(x)-x^2/2)/x^{3/2}$ for $t\ge1000$ with a constant, an $x^{-1/2}$ term and the 50 Maass waves gives
+\[
+-1.33393\pm0.00022\quad\text{against}\quad -\tfrac43=-1.33333,
+\]
+that is, $B=-2.0009$. The proposition is confirmed to $0.05\%$.
+
+\paragraph{Arithmetic form.} Writing $c(n)=2\sqrt{n^2-4}\,L_n$ (so that $L_n$ is, up to normalisation, Zagier's $L(1,n^2-4)$~\citep{SoundYoung2013}), the proposition is equivalent to $\sum_{n\le N}L_n=N-\log N+O(1)$. The fitted coefficient of $\log N$ is $-0.984$. This is a restatement on the same data, not an independent test.
 
 \begin{table}[t]\centering\small
 \begin{tabular}{cccc}\toprule
 traces $t$ & $x$ & mean $E$ & s.d.\ $E$\\\midrule
-\input{bias_table.tex}
+$[30,100)$ & $9\times10^{2}$ to $10^{4}$ & $-2.222$ & 0.457\\
+$[100,300)$ & $10^{4}$ to $9\times10^{4}$ & $-2.107$ & 0.749\\
+$[300,1000)$ & $9\times10^{4}$ to $10^{6}$ & $-2.053$ & 0.911\\
+$[1000,3000)$ & $10^{6}$ to $9\times10^{6}$ & $-1.981$ & 1.138\\
+$[3000,10^4)$ & $9\times10^{6}$ to $10^{8}$ & $-2.033$ & 1.283\\
+$[10^4,3\times10^4)$ & $10^{8}$ to $9\times10^{8}$ & $-2.008$ & 1.369\\
+$[3\times10^4,6\times10^4]$ & $9\times10^{8}$ to $3.6\times10^{9}$ & $-1.934$ & 1.509\\
 \bottomrule\end{tabular}
 \caption{Mean of $E=(\psi_\Gm(x)-x)/\sqrt x$ over ranges of traces.}\label{tab:bias}
 \end{table}
@@ -125,7 +177,7 @@ traces $t$ & $x$ & mean $E$ & s.d.\ $E$\\\midrule
 We surveyed where the rest of Harish-Chandra's toolkit is used. The Plancherel density enters the Weyl law of hyperbolic surfaces and the continuum limit of hyperbolic lattices in circuit QED~\citep{Kollar2019,Boettcher2020,MaciejkoRayan2021}. The $c$-function is a scattering amplitude in Calogero--Moser--Sutherland systems~\citep{OlshanetskyPerelomov1983}. Spherical transforms give heat kernels and Gaussian processes on hyperbolic and SPD spaces~\citep{Azangulov2023}. The HCIZ integral~\citep{HC1957,IZ1980} is standard in random matrices and inference~\citep{GuionnetMaida2005}. All are in active use. The gap we found is the one this note fills: exact arithmetic data pushed through the trace formula and compared term by term.
 
 \section{Status and reproducibility}
-\emph{Background, proven:} the trace formula, the prime geodesic theorem, zeros of $Z(s)$ at $s=\rho/2$. \emph{Numerical, new as far as we checked:} exact $\psi_\Gm$ to $3.6\times10^9$ from reduced forms; the term-by-term test of \eqref{eq:ef}; amplitude and phase of six Riemann-zero resonances in class-number data; $B=-2.003\pm0.020$. \emph{Open:} the derivation of $B$; larger $T$ (the cost grows like $T^2$; $T=2\times10^5$ is about an hour) and more Maass forms would reach higher zeros.
+\emph{Background, proven:} the trace formula, the prime geodesic theorem, zeros of $Z(s)$ at $s=\rho/2$. \emph{Numerical, new as far as we checked:} exact $\psi_\Gm$ to $3.6\times10^9$ from reduced forms; the term-by-term test of \eqref{eq:ef}; amplitude and phase of six Riemann-zero resonances in class-number data; $B=-2.003\pm0.020$ and, by the integrated count, $-2.0009$, matching the derived $B=-(1-\varphi(\tfrac12))=-2$. \emph{Open:} a check of $B=-(\mathfrak h-\operatorname{Tr}\Phi(\tfrac12))$ on congruence groups such as $\Gamma_0(N)$; larger $T$ (the cost grows like $T^2$; $T=2\times10^5$ is about an hour) and more Maass forms would reach higher zeros.
 
 Everything is reproduced by \texttt{nprime harish --out DIR} in \url{https://github.com/nihalunfc/nprime} (results in \texttt{docs/results/P7H\_harish\_chandra.json}).
 

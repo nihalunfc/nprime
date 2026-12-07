@@ -265,6 +265,32 @@ def run(out="harish", T=60000, quick=False):
     blocks = np.array_split(fit["y"] - (fit["model"] - co[0]), 12)
     B_se = float(np.std([b.mean() for b in blocks], ddof=1) / math.sqrt(len(blocks)))
 
+    # theory for B: the trace-formula term (h(0)/4) Tr(I - Phi(1/2)) with one cusp and phi(1/2) = -1;
+    # for g(u) = 2 sinh(|u|/2) on |u| <= log x, h(0) ~ 4 sqrt(x), so B = -(1 - phi(1/2)) = -2.
+    phi_half = _phi_half()
+    B_theory = -(1 - phi_half)
+    # equivalent arithmetic form: sum_{n<=N} c(n) / (2 sqrt(n^2-4)) = N + (B/2) log N + O(1)
+    nn = np.arange(3, T + 1, dtype=float)
+    Ln = c[3:] / (2 * np.sqrt(nn * nn - 4))
+    S = np.cumsum(Ln)
+    sel = nn >= 100
+    a_fit = np.linalg.lstsq(np.vstack([np.log(nn[sel]), np.ones(sel.sum())]).T, (S - (nn - 2))[sel], rcond=None)[0]
+
+    # second route: the integrated count psi1(x) = int_0^x psi. A term B x^{1/2} in psi becomes
+    # B x^{3/2} / (3/2) in psi1, while Maass terms shrink to 2Re x^{s+1}/(s(s+1)) ~ 2/r^2: far less noise.
+    psi1 = np.concatenate([[0.0], np.cumsum(psi[:-1] * np.diff(x))])
+    E1 = (psi1 - x * x / 2) / x ** 1.5
+    m1 = tt >= 1000
+    cols1 = [np.ones(m1.sum()), np.exp(-u[m1] / 2)]
+    for rj in MAASS_R:
+        w1 = 2 * np.exp(1j * rj * u[m1]) / ((0.5 + 1j * rj) * (1.5 + 1j * rj))
+        cols1 += [w1.real, w1.imag]
+    A1 = np.vstack(cols1).T
+    co1 = np.linalg.lstsq(A1, E1[m1], rcond=None)[0]
+    bl1 = np.array_split(E1[m1] - (A1 @ co1 - co1[0]), 12)
+    psi1_const = float(co1[0])
+    psi1_se = float(np.std([b.mean() for b in bl1], ddof=1) / math.sqrt(12))
+
     r, F = blind_spectrum(u, E, vmin=max(6.0, u[0]))
     pk, _ = find_peaks(F, height=0.12 if not quick else 0.15, distance=8)
     peaks = []
@@ -282,7 +308,9 @@ def run(out="harish", T=60000, quick=False):
         psi_over_x_at_max=float(psi[-1] / x[-1]),
         reduced_forms_total=int(nred.sum()),
         bias_by_range=bias,
-        B_fit=float(co[0]), B_se_blocks=B_se, maass_sweep=ksweep,
+        B_fit=float(co[0]), B_se_blocks=B_se, phi_half=float(phi_half), B_theory=float(B_theory),
+        L_mean_logN_coef=float(a_fit[0]), psi1_const=psi1_const, psi1_se_blocks=psi1_se,
+        psi1_pred=float(B_theory / 1.5), B_from_psi1=float(1.5 * psi1_const), L_mean_const=float(a_fit[1]), maass_sweep=ksweep,
         zeta_resonances=zeta_rows, zeta_control_median=float(np.median(ctrl)), zeta_control_max=float(max(ctrl)),
         zeta_coef=float(co[-1]), resid_std=fit["resid_std"], resid_std_without_zeta=fit_nz["resid_std"],
         E_std=fit["E_std"], n_fit=fit["n"],
@@ -327,6 +355,14 @@ def _fig_zeta(out, u, res, zpart, G, vmin):
     ax.set_title("The Riemann zeros inside the geodesic count of the modular surface")
     ax.legend(frameon=False, loc="upper right")
     fig.tight_layout(); fig.savefig(os.path.join(out, "h05_riemann_zeros_resonances.png")); plt.close(fig)
+
+
+def _phi_half():
+    """Scattering coefficient of PSL(2,Z) at s = 1/2: phi(s) = sqrt(pi) Gamma(s-1/2) zeta(2s-1) / (Gamma(s) zeta(2s))."""
+    import mpmath as mp
+    mp.mp.dps = 30
+    f = lambda s: mp.sqrt(mp.pi) * mp.gamma(s - mp.mpf(1) / 2) * mp.zeta(2 * s - 1) / (mp.gamma(s) * mp.zeta(2 * s))
+    return float(f(mp.mpf(1) / 2 + mp.mpf(10) ** -20))
 
 
 def _zeta_ordinates(n):

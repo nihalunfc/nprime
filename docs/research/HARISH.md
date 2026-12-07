@@ -48,10 +48,21 @@ so the total is the von Mangoldt-weighted count c(t) = sum over classes of log N
    degrees; signal 12-30 times the control level at frequencies where nothing is expected. A free least-squares
    coefficient on all 40 zeros is not determined (the x^{1/4} terms are 1/100 of the noise in amplitude): the
    windowed Fourier test is what finds them.
-5. **A bias: psi_Gamma(x) - x averages -2 sqrt(x).** B = -2.003 +- 0.020 (block scatter), stable in every range
-   from 1e3 to 3.6e9. This is the geodesic analogue of Chebyshev's bias. It equals the contribution of a term
-   -x^{1/2}/(1/2), i.e. Z'/Z with residue -1 at s = 1/2. We did not find the constant stated in the papers checked;
-   the exact derivation from the identity, parabolic and scattering terms of the trace formula is open here.
+5. **A bias: psi_Gamma(x) - x averages -2 sqrt(x), and why.** B = -2.003 +- 0.020 (block scatter), stable in every
+   range from 1e3 to 3.6e9. *Derivation (v1.1).* The trace formula for a group with one cusp contains the term
+   (h(0)/4) Tr(I - Phi(1/2)) (Iwaniec, Spectral Methods, Thm 10.2). For PSL(2,Z), phi(s) = sqrt(pi) Gamma(s-1/2)
+   zeta(2s-1)/(Gamma(s) zeta(2s)) and phi(1/2) = -1 (the Gamma pole and the zeta(2s) pole cancel; zeta(0) = -1/2).
+   With the test function g(u) = 2 sinh(|u|/2) on |u| <= log x, which turns the hyperbolic side into psi_Gamma(x),
+   h(0) = 8(cosh(log x / 2) - 1) ~ 4 sqrt(x). Moving the term to the spectral side gives -(1/4)(1 - (-1)) 4 sqrt(x)
+   = -2 sqrt(x). The other terms give no sqrt(x): the identity (Harish-Chandra Plancherel) and elliptic terms are
+   O(log x), the digamma term is O(1), and the scattering integral has no singularity on Re s = 1/2 (its nearest
+   poles, s = rho/2, give the x^{1/4} resonances of result 4). So **B = -(1 - phi(1/2)) = -2**; for a group with several cusps the same argument gives
+   B = -(#cusps - Tr Phi(1/2)).
+   *Second route.* Integrate once: psi1(x) = int_0^x psi_Gamma. The same term becomes B x^{3/2}/(3/2) = -(4/3) x^{3/2},
+   while the Maass terms shrink to 2/r^2. Measured: -1.33393 (block error 0.0002) against -4/3 = -1.33333, i.e.
+   B = -2.0009. *Arithmetic form.* Equivalently sum_{n<=N} c(n)/(2 sqrt(n^2-4)) = N - log N + O(1); fitted log
+   coefficient -0.984. Status: derivation is the standard sharp-cutoff argument (a rigorous version needs the usual
+   smoothing), confirmed numerically by two routes.
 6. **Negative results.** (a) 50 Maass waves explain only 12% of the variance of E(u) (resid std 1.334 vs 1.419):
    the infinitely many higher forms dominate, as the Weyl law predicts, so no finite truncation predicts the count
    well. (b) Free regression on the zeta part fails (coefficient -0.24 with error larger than 1); only the windowed
@@ -62,4 +73,4 @@ so the total is the von Mangoldt-weighted count c(t) = sum over classes of log N
 Proven background: Selberg trace formula, prime geodesic theorem, zeros of Z(s) at rho/2.
 Numerical (new here, as far as checked): exact psi_Gamma to 3.6e9 from reduced forms; term-by-term check of the explicit
 formula; the Riemann zeros read out of class numbers with amplitude and phase; B = -2.00.
-Open: a derivation of B = -2 in the papers' normalisation; higher zeros (needs larger T or Maass forms beyond r = 35).
+Derived and confirmed (v1.1): B = -(1 - phi(1/2)) = -2. Open: test B = -(cusps - Tr Phi(1/2)) on congruence groups; higher zeros (needs larger T or Maass forms beyond r = 35).

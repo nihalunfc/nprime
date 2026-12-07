@@ -226,7 +226,7 @@ def main(argv=None):
     op.add_argument("--quick", action="store_true", help="odd n to 1e7, odd squares to 1e10 (CI)")
     sh = sub.add_parser("shapes", help="phase 7E: physical meaning of unusual shapes (hat/Penrose tilings, E8/Leech, 4D polytopes, knots, exotic spheres)")
     sh.add_argument("--out", default="shapes")
-    sh.add_argument("--part", choices=["all", "tiling", "e8", "poly"], default="all")
+    sh.add_argument("--part", choices=["all", "tiling", "hu", "e8", "poly"], default="all")
     sh.add_argument("--quick", action="store_true")
     rs = sub.add_parser("resist", help="phase 7C: why the primes resist a single useful formula (figures r01-r11)")
     rs.add_argument("--out", default="resist")
@@ -560,13 +560,16 @@ def main(argv=None):
         if args.part in ("all", "tiling"):
             from .shapes_tiling import run as run_t
             run_t(args.out, quick=args.quick)
+        if args.part in ("all", "hu"):
+            from .shapes_hu import run as run_h
+            run_h(args.out, quick=args.quick)
         if args.part in ("all", "e8"):
             from .shapes_e8 import run as run_e
             run_e(args.out, quick=args.quick)
         if args.part in ("all", "poly"):
             from .shapes_poly import run as run_p
             run_p(args.out, quick=args.quick)
-        print(f"figures t01-t08, e01-e08, k01-k08 and shapes_*.json in {args.out}/  [{_t.time()-t0:.0f} s]")
+        print(f"figures t01-t10, e01-e08, k01-k08 and shapes_*.json in {args.out}/  [{_t.time()-t0:.0f} s]")
     elif args.cmd == "practical":
         from .practical import run as run_practical
         r = run_practical(args.out, quick=args.quick)
@@ -749,6 +752,7 @@ def main(argv=None):
             res.update(CZ.run_extras(quick=args.quick))
             res["RES"] = CZ.run_resonance(quick=args.quick)
             res["R0_family"] = CZ.bound_check_family(res)
+            res["RESC"] = CZ.run_resonance_c(quick=args.quick)
             with open(os.path.join(args.out, "raw.json"), "w") as f:
                 json.dump(res, f)
         with open(os.path.join(args.out, "summary.json"), "w") as f:

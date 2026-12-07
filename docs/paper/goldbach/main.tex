@@ -19,13 +19,13 @@
 
 \title{Goldbach partition counts are sub-Poissonian:\\ fluctuations, neighbour correlations and minimal primes\\ for every even number up to $4\cdot10^{8}$ and exact windows at $10^{9}$ and $10^{10}$}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026\\[2pt]\small Draft v1.0}
+\date{December 2026\\[2pt]\small Draft v1.1}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $G(2n)$ be the number of ways to write $2n$ as $p+q$ with primes $p\le q$. We compute $G(2n)$ exactly for every $2n\le4\cdot10^8$ by one fast Fourier transform, and in two exact windows of $2^{23}$ consecutive even numbers at $10^9$ and $10^{10}$ by a blocked transform, and test five hypotheses registered before the tests were run. (i)~The Hardy--Littlewood prediction in integral form, $\HL(2n)=C_2\Sg(2n)\int_2^{2n-2}dt/(\ln t\ln(2n-t))$, is confirmed on average to $1.1\times10^{-5}$ at $10^{10}$ (replication). (ii)~The fluctuations of $G(2n)$ about $\HL(2n)$ are strongly \emph{sub-Poissonian}: the Fano factor $F=\mathrm{Var}/\mathrm{mean}$ is $0.20$ at $10^5$ and rises slowly to $0.34$ at $10^{10}$, while sieved Cram\'er-type random models give $0.45$--$0.89$ by the same estimator. (iii)~For the partial counts $G_y(2n)$ in which the smaller prime is at most $y$, the Fano factor falls linearly in $u=\ln y/\ln 2n$, $F\approx0.855-0.569\,u$ (rms $0.021$), with the same slope at $10^7$, $10^8$ and $10^9$; the random model shows no such decline. This is an analogue for Goldbach counts of the Montgomery--Soundararajan variance of primes in short intervals, with a different slope. (iv)~The normalised residuals of $2n$ and $2n+2h$ are correlated in proportion to $\Sg_2(2h)-1$, where $\Sg_2$ is the pair singular series of the shift normalised to mean~1 (Pearson $r=0.94$--$0.97$ in all fourteen windows above $3\cdot10^5$; zero intercept, as derived from the Hardy--Littlewood $k$-tuple heuristic). (v)~Negative results: the minimal prime $p_{\min}(2n)$ follows a local independence model (tail within $1$--$9\%$ down to $10^{-4}$, mean within $0.4\%$ at $2n\approx10^8$), and the entropy of partition positions shows no structure beyond the same sub-Poissonian factor. All 32 record values of $p_{\min}$ below $4\cdot10^8$ agree with the published list. Nothing here bears on the truth of Goldbach's conjecture. Code is open.
+Let $G(2n)$ be the number of ways to write $2n$ as $p+q$ with primes $p\le q$. We compute $G(2n)$ exactly for every $2n\le4\cdot10^8$ by one fast Fourier transform, and in two exact windows of $2^{23}$ consecutive even numbers at $10^9$ and $10^{10}$ by a blocked transform, and test five hypotheses registered before the tests were run. (i)~The Hardy--Littlewood prediction in integral form, $\HL(2n)=C_2\Sg(2n)\int_2^{2n-2}dt/(\ln t\ln(2n-t))$, is confirmed on average to $1.1\times10^{-5}$ at $10^{10}$ (replication). (ii)~The fluctuations of $G(2n)$ about $\HL(2n)$ are strongly \emph{sub-Poissonian}: the Fano factor $F=\mathrm{Var}/\mathrm{mean}$ is $0.20$ at $10^5$ and rises slowly to $0.34$ at $10^{10}$, while sieved Cram\'er-type random models give $0.45$--$0.89$ by the same estimator. (iii)~For the partial counts $G_y(2n)$ in which the smaller prime is at most $y$, the Fano factor falls linearly in $u=\ln y/\ln 2n$, $F\approx0.855-0.569\,u$ (rms $0.021$), with the same slope at $10^7$, $10^8$ and $10^9$; the random model shows no such decline. This is an analogue for Goldbach counts of the Montgomery--Soundararajan variance of primes in short intervals, with a different slope. A parameter-free calculation from the Hardy--Littlewood local densities, evaluated with the actual primes, reproduces the shape of this dependence at all 41 measured points but accounts for only $49\%\pm2\%$ of the drop $1-F$; with the drop doubled it fits to rms $0.025$. The missing factor of two is open. (iv)~The normalised residuals of $2n$ and $2n+2h$ are correlated in proportion to $\Sg_2(2h)-1$, where $\Sg_2$ is the pair singular series of the shift normalised to mean~1 (Pearson $r=0.94$--$0.97$ in all fourteen windows above $3\cdot10^5$; zero intercept, as derived from the Hardy--Littlewood $k$-tuple heuristic). (v)~Negative results: the minimal prime $p_{\min}(2n)$ follows a local independence model (tail within $1$--$9\%$ down to $10^{-4}$, mean within $0.4\%$ at $2n\approx10^8$), and the entropy of partition positions shows no structure beyond the same sub-Poissonian factor. All 32 record values of $p_{\min}$ below $4\cdot10^8$ agree with the published list. Nothing here bears on the truth of Goldbach's conjecture. Code is open.
 \end{abstract}
 
 \section{Introduction}
@@ -103,6 +103,33 @@ Fitted separately, the slope times $\ln X$ is $-0.584$, $-0.539$, $-0.576$. The 
 \caption{Fano factor of the partial counts $G_y(2n)$ against $u=\ln y/\ln2n$ at three heights, the random model, and the fit \eqref{eq:law}.}\label{fig:partial}
 \end{figure}
 
+
+\subsection{A Hardy--Littlewood derivation of the Fano factor (partial)}\label{sec:theory}
+We now compute what the Hardy--Littlewood local densities predict for the estimator of Section~\ref{sec:data}, with no fitted parameter. Fix the actual odd primes $p\le y$ and treat $2n$ as random, with every residue class modulo every odd prime $\ell$ equally likely. Following~\citep{HL1923}, $q=2n-p$ is prime with probability $(\ln q)^{-1}\prod_\ell\mathbf 1[\ell\nmid q]\,\ell/(\ell-1)$, and $q,q'$ are jointly prime with the product of the two-point local densities. The estimator is $z=(G_y-\mu S)/\sqrt{\mu S}$ with $S=\Sg(2n)$ and $\mu=\mathbb E[G_y/S]$, so
+\[
+F=\mathrm{Var}\,z=\frac{1}{\mu}\Bigl(\mathbb E\bigl[G_y^2/S\bigr]-2\mu\,\mathbb E[G_y]+\mu^2\,\mathbb E[S]\Bigr).
+\]
+Averaging each local factor over $2n \bmod \ell$ (independently over $\ell$, by the Chinese remainder theorem) gives, with $c_\ell=\ell(\ell-2)/(\ell-1)^2$ and $f_\ell=1-1/((\ell-1)(\ell-2))$,
+\begin{equation}
+F_{\HL}=1+\frac{P-2AB+A^2}{A},\quad A=\sum_{p\le y}\frac{1}{c_p\ln q},\quad B=\sum_{p\le y}\frac{1}{\ln q},\quad
+P=\sum_{\substack{p\neq p'\le y}}\frac{Q(p'-p)}{f_pf_{p'}\ln q\ln q'},\label{eq:FHL}
+\end{equation}
+\[
+Q(d)=\prod_{\ell\ge3}f_\ell\prod_{\ell\mid d}\frac{\ell}{(\ell-1)f_\ell}.
+\]
+(The factors $1/c_p$ and $1/f_p$ come from $\ell=p$, where $q\equiv2n\pmod p$.) We checked every local factor by exact enumeration of $2n$ modulo $3\cdot5\cdot7\cdot11\cdot13$. $Q$ has mean exactly 1 over pairs of residues coprime to $\ell$, so \eqref{eq:FHL} measures how the actual differences $p'-p$ of the primes up to $y$ line up with the local structure of $2n$. We evaluate $P$ exactly with one FFT autocorrelation of the weighted primes up to $y$ (Figure~\ref{fig:theory}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.78\linewidth]{figs/gb07_theory.png}
+\caption{Measured Fano factor of $G_y$ (solid), the parameter-free prediction \eqref{eq:FHL} (dashed) and $1-2(1-F_{\HL})$ (dotted), at three heights.}\label{fig:theory}
+\end{figure}
+
+\paragraph{Result.} $F_{\HL}<1$ everywhere and decreases linearly in $\ln y$, so sub-Poissonian counts and the shape of \eqref{eq:law} follow from the Hardy--Littlewood local structure alone. But the size is wrong by a constant: over all 41 points ($10^3\le y\le10^8$; $X=10^7,10^8,10^9$),
+\[
+\frac{1-F_{\HL}}{1-F_{\text{measured}}}=0.488\pm0.020\quad(\text{range }0.43\text{--}0.53),
+\]
+with no systematic trend in $y$ or $X$. The prediction alone misses by rms $0.27$; $1-2(1-F_{\HL})$ fits the data to rms $0.025$. The model treats the smaller primes as fixed and the larger ones as random. A plausible source of the missing half is the symmetric contribution of the smaller primes' own local structure relative to $2n$, which a one-sided model cannot see, or second-order terms beyond the local densities. We have not shown either, so this derivation is partial: it explains the shape of the law and half of its size.
+
 \subsection{Neighbour correlations (T3)}
 Write $\Sg_2(2h)=C_2\prod_{p\mid h,\,p>2}\frac{p-1}{p-2}$ for the pair singular series of an even shift, normalised to mean 1 over even shifts. Under the $k$-tuple heuristic, $G(2n)$ and $G(2n+2h)$ share fluctuations through pairs $(q,q+2h)$ of primes ($q=2n-p$ in one count and $q+2h$ in the other), whose density is weighted by $\Sg_2(2h)$; after the mean is removed this predicts
 \begin{equation}
@@ -127,9 +154,9 @@ All 32 records of $p_{\min}(2n)$ for $2n\le4\cdot10^8$ (ending with $p_{\min}(33
 For 80 random $2n$ between $10^5$ and $4\cdot10^8$ we binned the positions $p/2n\in(0,\frac12]$ of all partitions in 100 bins and compared with the density $\propto1/(\ln t\ln(2n-t))$ integrated over each bin. Multinomial noise predicts a Kullback--Leibler divergence of $(K-1)/(2G)$. The observed median ratio is $0.63,0.61,0.57,0.61$ in the four decades. So the positions carry no structure beyond the density, but their noise is again below Poisson, less strongly than for the totals ($F\approx0.3$), consistent with Section~\ref{sec:partial}: shorter sub-sums cancel less.
 
 \section{Discussion}
-The picture from $10^5$ to $10^{10}$ is consistent: the Hardy--Littlewood formula gets the mean right; the scatter around it is far smaller than chance and organised by the same singular series that sets the mean; the cancellation grows with the length of the sum roughly as $\ln y/\ln X$; and the smallest Goldbach prime shows nothing beyond local independence. In Montgomery and Soundararajan's analysis the variance reduction for primes comes from the negative mean of $\Sg(h)-1$ summed over short shifts. A similar calculation with the four-point singular series $\Sg(\{0,d,D-d,D\})$ should produce \eqref{eq:law} and fix $\kappa$; we leave it open, and offer \eqref{eq:law} and \eqref{eq:rho} as quantitative targets.
+The picture from $10^5$ to $10^{10}$ is consistent: the Hardy--Littlewood formula gets the mean right; the scatter around it is far smaller than chance and organised by the same singular series that sets the mean; the cancellation grows with the length of the sum roughly as $\ln y/\ln X$; and the smallest Goldbach prime shows nothing beyond local independence. In Montgomery and Soundararajan's analysis the variance reduction for primes comes from the negative mean of $\Sg(h)-1$ summed over short shifts. Section~\ref{sec:theory} carries out the corresponding calculation with Hardy--Littlewood local densities. It reproduces the shape of \eqref{eq:law} without any fit but only half of its size; closing that factor of two is the main open problem left by this study. We offer \eqref{eq:law}, \eqref{eq:FHL} and \eqref{eq:rho} as quantitative targets.
 
-\paragraph{Limitations.} Exact data reach $10^{10}$, which is small on the scale of $\ln x$. The law \eqref{eq:law} was found after the registered tests and is fitted on three heights. The Fano estimator is calibrated by comparison with random models rather than absolutely. The literature search, although broad, may have missed numerical work on the variance of Goldbach counts; we would be glad to credit it.
+\paragraph{Limitations.} The Hardy--Littlewood derivation of Section~\ref{sec:theory} accounts for half of the measured drop, so the theory is incomplete. Exact data reach $10^{10}$, which is small on the scale of $\ln x$. The law \eqref{eq:law} was found after the registered tests and is fitted on three heights. The Fano estimator is calibrated by comparison with random models rather than absolutely. The literature search, although broad, may have missed numerical work on the variance of Goldbach counts; we would be glad to credit it.
 
 \paragraph{Data and code.} \url{https://github.com/nihalunfc/nprime} (module \texttt{nprime/goldbach.py}, study notes \texttt{docs/research/GOLDBACH.md}, results \texttt{docs/results/GB1\_goldbach.json}). No tables are stored; every number regenerates in about 40 minutes on 4 cores.
 
