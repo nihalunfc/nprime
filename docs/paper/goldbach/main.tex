@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Sg}{\mathfrak{S}}
+\newcommand{\HL}{\mathrm{HL}}
+
+\title{Goldbach partition counts are sub-Poissonian:\\ fluctuations, neighbour correlations and minimal primes\\ for every even number up to $4\cdot10^{8}$ and exact windows at $10^{9}$ and $10^{10}$}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026\\[2pt]\small Draft v1.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G(2n)$ be the number of ways to write $2n$ as $p+q$ with primes $p\le q$. We compute $G(2n)$ exactly for every $2n\le4\cdot10^8$ by one fast Fourier transform, and in two exact windows of $2^{23}$ consecutive even numbers at $10^9$ and $10^{10}$ by a blocked transform, and test five hypotheses registered before the tests were run. (i)~The Hardy--Littlewood prediction in integral form, $\HL(2n)=C_2\Sg(2n)\int_2^{2n-2}dt/(\ln t\ln(2n-t))$, is confirmed on average to $1.1\times10^{-5}$ at $10^{10}$ (replication). (ii)~The fluctuations of $G(2n)$ about $\HL(2n)$ are strongly \emph{sub-Poissonian}: the Fano factor $F=\mathrm{Var}/\mathrm{mean}$ is $0.20$ at $10^5$ and rises slowly to $0.34$ at $10^{10}$, while sieved Cram\'er-type random models give $0.45$--$0.89$ by the same estimator. (iii)~For the partial counts $G_y(2n)$ in which the smaller prime is at most $y$, the Fano factor falls linearly in $u=\ln y/\ln 2n$, $F\approx0.855-0.569\,u$ (rms $0.021$), with the same slope at $10^7$, $10^8$ and $10^9$; the random model shows no such decline. This is an analogue for Goldbach counts of the Montgomery--Soundararajan variance of primes in short intervals, with a different slope. (iv)~The normalised residuals of $2n$ and $2n+2h$ are correlated in proportion to $\Sg_2(2h)-1$, where $\Sg_2$ is the pair singular series of the shift normalised to mean~1 (Pearson $r=0.94$--$0.97$ in all fourteen windows above $3\cdot10^5$; zero intercept, as derived from the Hardy--Littlewood $k$-tuple heuristic). (v)~Negative results: the minimal prime $p_{\min}(2n)$ follows a local independence model (tail within $1$--$9\%$ down to $10^{-4}$, mean within $0.4\%$ at $2n\approx10^8$), and the entropy of partition positions shows no structure beyond the same sub-Poissonian factor. All 32 record values of $p_{\min}$ below $4\cdot10^8$ agree with the published list. Nothing here bears on the truth of Goldbach's conjecture. Code is open.
+\end{abstract}
+
+\section{Introduction}
+
+Goldbach's conjecture asserts $G(2n)\ge1$ for every $2n\ge4$. It has been verified to $4\cdot10^{18}$~\citep{OeSHP2014}. Hardy and Littlewood~\citep{HL1923} conjectured the size of $G(2n)$:
+\begin{equation}
+G(2n)\sim\HL(2n)=C_2\,\Sg(2n)\int_2^{2n-2}\frac{dt}{\ln t\,\ln(2n-t)},\qquad \Sg(2n)=\prod_{\substack{p\mid n\\ p>2}}\frac{p-1}{p-2},\label{eq:hl}
+\end{equation}
+with $C_2=\prod_{p>2}(1-(p-1)^{-2})=0.6601618\ldots$. The plot of $G(2n)$ against $2n$, the \emph{Goldbach comet}, has bands indexed by $\Sg(2n)$; dividing by \eqref{eq:hl} collapses them (Figure~\ref{fig:comet}).
+
+The mean of $G$ is well understood: averages of Goldbach counts have explicit formulas with zeros of $\zeta$~\citep{Fujii1991,GoldstonSuriajaya2023}, and averages of the singular series are known to high precision~\citep{FriedlanderGoldston1995,GZN2017}. Much less is recorded about the \emph{spread} of the individual $G(2n)$ around \eqref{eq:hl}. For primes in short intervals, Montgomery and Soundararajan~\citep{MS2004} showed, from the Hardy--Littlewood $k$-tuple conjecture, that the variance is smaller than in Cram\'er's model~\citep{Cramer1936,Granville1995} by a factor $\approx1-\ln h/\ln x$. We ask the corresponding question for Goldbach counts, test the neighbour structure of the residuals, and check whether the smallest Goldbach prime carries structure of its own. Related empirical work concerns self-similarity of the comet~\citep{WangLiang2006}, correlations of the singular-series values themselves~\citep{Gaudin2026}, and the minimal prime~\citep{GvLtR1989,OeSHP2014,MinRank2025,Bahboui2026}.
+
+\paragraph{Pre-registration.} The tests T1--T5 below, their pass criteria and the random-model null were committed to the public repository before any test was run (file \texttt{GOLDBACH\_PREREG.md}, commit at 20:46 UTC on 7 December 2026). Section~\ref{sec:partial} is exploratory: it was added after T2 was seen.
+
+\section{Data and methods}\label{sec:data}
+
+\paragraph{Exact table.} Let $a_k=1$ if $2k+1$ is an odd prime. The self-convolution $(a*a)_m$ counts ordered pairs of odd primes with $p+q=2(m+1)$, so one real FFT of length $\approx4\cdot10^8$ gives every $G(2n)$ for $2n\le4\cdot10^8$ after rounding, adding the diagonal $p=q$ and halving. The largest rounding residual was $2.3\cdot10^{-9}$. We compared 3{,}038 values (all $2n<6000$ and 40 random ones) with direct counts: no mismatch. Known values $G(100)=6$, $G(1000)=28$, $G(10^6)=5402$ are reproduced.
+
+\paragraph{Windows at height.} For $2n\in[X,X+2B)$ with $B=2^{23}$, we split the indicator into blocks of length $B$ and convolve each block with the matching partner block of length $2B$; the outputs are summed and rounded. At $X=10^{10}$ this is 598 transforms of length $3B$ (20 minutes on 4 cores). The same code reproduces the table exactly on overlapping ranges.
+
+\paragraph{Prediction and residuals.} $\Sg(2n)$ is computed exactly for every $n$ (sieving all prime factors), and the integral in \eqref{eq:hl} by quadrature on a fine logarithmic grid with interpolation of the smooth factor. Within each window we fit a linear trend to $G/\HL$, set $\mu=\text{trend}\cdot\HL$ and $z(2n)=(G-\mu)/\sqrt{\mu}$. The \emph{Fano factor} is $F=\mathrm{Var}(z)$, averaged over 8 sub-blocks (standard error from their spread). For independent pairs $F\approx1$.
+
+\paragraph{Random model.} In the sieved Cram\'er model~\citep{Granville1995,BFT2023} each odd $m$ coprime to the odd primes $\le z$ is kept independently with probability $w_m=\min(1,\tfrac{2}{\ln m}\prod_{3\le\ell\le z}\tfrac{\ell}{\ell-1})$. One draw and its exact expectation $\sum w_pw_{2n-p}$ are computed by FFT to $2\cdot10^8$ and analysed with the same estimator.
+
+\section{Results}
+
+Table~\ref{tab:summary} lists the outcome of each registered test.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llp{7.4cm}@{}}
+\toprule
+Test & Outcome & Result\\
+\midrule
+T1 mean ratio & Pass & $\overline{G/\HL}$: $0.98727,0.99622,0.99887,0.99965,0.99985$ on decades from $10^4$ to $4\cdot10^8$; $0.999936$ at $10^9$, $0.999989$ at $10^{10}$\\
+T2 $F<0.95$ & Pass (primes) & $F=0.203$ ($10^5$) $\to0.306$ ($10^8$) $\to0.324$ ($10^9$) $\to0.341$ ($10^{10}$)\\
+T2 null $\approx1$ & Fail & random model gives $0.45$--$0.89$ with this estimator (Section~\ref{sec:null})\\
+T3 $r\ge0.9$, $\kappa>0$ & Pass & $r=0.94$--$0.97$ in all 14 windows above $3\cdot10^5$; intercept $\approx0$\\
+T3 sharp form & Undecided & underpowered at these window sizes\\
+T4a records & Pass & 32/32 records match OEIS A025018/A025019\\
+T4b independence & Fits & tail and mean of $p_{\min}$ at $10^8$ within $1$--$9\%$ and $0.4\%$\\
+T5 entropy & Noise level & KL/noise $\approx0.6$ at all heights\\
+\bottomrule
+\end{tabular}
+\caption{Pre-registered tests and outcomes.}\label{tab:summary}
+\end{table}
+
+\subsection{The mean (T1)}
+The integral form \eqref{eq:hl} is accurate on average: the mean ratio approaches 1 monotonically, and its standard deviation shrinks from $0.024$ ($10^4$) to $1.4\cdot10^{-4}$ ($10^{10}$). The cruder form $C_2\Sg(2n)\,2n/\ln^2(2n)$ underestimates by about $11\%$ at $10^8$. This is known and serves as a check of the pipeline.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figs/gb01_comet.png}
+\caption{Left: the comet, $G(2n)$ for $1.2\cdot10^5$ random $2n\le4\cdot10^8$. Right: divided by the prediction \eqref{eq:hl}, the bands collapse onto 1 and the spread narrows.}\label{fig:comet}
+\end{figure}
+
+\subsection{The size of the fluctuations (T2)}\label{sec:fano}
+Figure~\ref{fig:fano} shows the Fano factor. The real counts vary about three times less (in variance) than independent pairs would. $F$ increases slowly: fits of the forms $a+b/\ln x$, $a+b\ln\ln x/\ln x$ and $c(\ln x)^g$ above $10^6$ all leave rms $\approx0.005$ and disagree on the limit, so the data do not decide whether $F$ tends to 1.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.75\linewidth]{figs/gb02_fano.png}
+\caption{Fano factor of $G(2n)$ about the Hardy--Littlewood prediction. Blue: primes (exact, $10^5$ to $10^{10}$). Orange: one draw of the sieved random model ($z=13$). Bar: the model at $10^8$ for sieving primes up to $3,7,13,31,97$.}\label{fig:fano}
+\end{figure}
+
+\paragraph{Why the null is not 1.}\label{sec:null} In a single draw of the random model, $G-\mathbb{E}G$ contains a term linear in the model's own fluctuations, $\sum_pw_{2n-p}(a_p-w_p)$. It varies slowly in $n$, so the trend fit removes most of it, and the across-$n$ variance of one draw is below the ensemble variance (approximately $(1-w)^2$ of it, with $w\approx0.16$--$0.3$ here). The pre-registered criterion ``null within $0.05$ of 1'' therefore fails. The comparison remains like-for-like, since primes and models go through the same estimator, and the primes are below every model tried by a factor of about two. Deeper sieving lowers the model only slowly ($0.69\to0.58$ from $z=3$ to $z=97$ at $10^8$).
+
+\subsection{Partial counts: a scaling law (exploratory)}\label{sec:partial}
+Let $G_y(2n)$ count only the partitions with $p\le y$. For $y\ll 2n$ this is a sum of few terms; for $y=n$ it is $G(2n)$. We computed $F$ for $G_y$ in windows of $2^{20}$ consecutive $2n$ at $X=10^7,10^8,10^9$, for 14 values of $y$ from $10^3$ up to $X/2$ (up to $10^8$ at $X=10^9$). Plotted against $u=\ln y/\ln X$ the three heights fall on one line (Figure~\ref{fig:partial}):
+\begin{equation}
+F(y;X)\approx A-\kappa\,\frac{\ln y}{\ln X},\qquad A=0.855,\ \kappa=0.569,\ \text{rms }0.021.\label{eq:law}
+\end{equation}
+Fitted separately, the slope times $\ln X$ is $-0.584$, $-0.539$, $-0.576$. The random model at $10^8$ stays between $0.65$ and $0.89$ with no trend in $y$. For primes in short intervals of length $h$ near $x$, Montgomery and Soundararajan's formula corresponds to $F\approx1-(\ln h-B)/\ln x$; \eqref{eq:law} has the same shape with a smaller slope. We have no derivation of $\kappa$ or $A$, and the full-sum values drift slowly upward with $X$ (Section~\ref{sec:fano}), so \eqref{eq:law} is an approximate collapse over $10^7$--$10^9$, not an exact law.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.78\linewidth]{figs/gb06_partial.png}
+\caption{Fano factor of the partial counts $G_y(2n)$ against $u=\ln y/\ln2n$ at three heights, the random model, and the fit \eqref{eq:law}.}\label{fig:partial}
+\end{figure}
+
+\subsection{Neighbour correlations (T3)}
+Write $\Sg_2(2h)=C_2\prod_{p\mid h,\,p>2}\frac{p-1}{p-2}$ for the pair singular series of an even shift, normalised to mean 1 over even shifts. Under the $k$-tuple heuristic, $G(2n)$ and $G(2n+2h)$ share fluctuations through pairs $(q,q+2h)$ of primes ($q=2n-p$ in one count and $q+2h$ in the other), whose density is weighted by $\Sg_2(2h)$; after the mean is removed this predicts
+\begin{equation}
+\rho(h)=\mathrm{corr}\bigl(z(2n),z(2n+2h)\bigr)\approx\beta\,\bigl(\Sg_2(2h)-1\bigr).\label{eq:rho}
+\end{equation}
+For $h=1,\dots,60$ the correlation with $\Sg_2(2h)-1$ is $r=0.94$--$0.97$ in every window above $3\cdot10^5$ ($0.963$ at $10^9$, $0.969$ at $10^{10}$), and the fitted intercept satisfies $|\alpha|\le0.0016$ at every height above $10^6$, as \eqref{eq:rho} requires (Figure~\ref{fig:corr}). Residuals of $2n$ and $2n+6$ are positively correlated, those of $2n$ and $2n+2$ negatively. The amplitude $\beta$, however, varies between windows ($0.03$ to $0.16$) without a clear trend; we do not understand this. The sharper registered test, that lags with a prime factor $\ell>13$ follow the full $\Sg_2$ while the $z=13$ model does not, needs larger windows: the predicted difference ($\approx4\cdot10^{-4}$) is the size of the noise.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.85\linewidth]{figs/gb03_correlation.png}
+\caption{Correlation of normalised residuals at lag $h$ (bars) and the fit \eqref{eq:rho} (circles), exact window of $2^{23}$ even numbers at $10^{10}$.}\label{fig:corr}
+\end{figure}
+
+\subsection{The minimal prime (T4): a negative result}
+All 32 records of $p_{\min}(2n)$ for $2n\le4\cdot10^8$ (ending with $p_{\min}(335{,}070{,}838)=1427$) agree with OEIS A025018/A025019. Decade maxima of $p_{\min}$ divided by $\ln^2(2n)\ln\ln(2n)$, the scale of Granville, van de Lune and te Riele's conjecture~\citep{GvLtR1989}, grow from $0.9$ to $1.22$ over this range. For the distribution, we take $2\cdot10^5$ consecutive $2n$ near $10^8$ and a local independence model: $2n-p$ is prime with probability $\frac{2}{\ln(2n-p)}\prod_{3\le\ell\le z}\frac{\ell}{\ell-1}$ if it has no odd prime factor $\le z$ and is not divisible by $p$, and $0$ otherwise (calibrated: model and observed frequencies agree to $5\cdot10^{-4}$ relative). With $z=97$ the model matches the survival function $P(p_{\min}>x)$ within $0.2\%$ for $x\le47$, $0.6\%$ at $97$, $4\%$ at $199$ and $9\%$ at $401$, and the mean ($32.72$ against $32.59$; Figure~\ref{fig:pmin}). The start of the Goldbach sum therefore behaves like independent trials with the correct local densities. The sub-Poissonian structure of Section~\ref{sec:fano} lives in the bulk of the sum.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.7\linewidth]{figs/gb04_pmin.png}
+\caption{Survival function of $p_{\min}(2n)$ for $2n\in[10^8,10^8+4\cdot10^5)$ and two independence models.}\label{fig:pmin}
+\end{figure}
+
+\subsection{Entropy of partition positions (T5)}
+For 80 random $2n$ between $10^5$ and $4\cdot10^8$ we binned the positions $p/2n\in(0,\frac12]$ of all partitions in 100 bins and compared with the density $\propto1/(\ln t\ln(2n-t))$ integrated over each bin. Multinomial noise predicts a Kullback--Leibler divergence of $(K-1)/(2G)$. The observed median ratio is $0.63,0.61,0.57,0.61$ in the four decades. So the positions carry no structure beyond the density, but their noise is again below Poisson, less strongly than for the totals ($F\approx0.3$), consistent with Section~\ref{sec:partial}: shorter sub-sums cancel less.
+
+\section{Discussion}
+The picture from $10^5$ to $10^{10}$ is consistent: the Hardy--Littlewood formula gets the mean right; the scatter around it is far smaller than chance and organised by the same singular series that sets the mean; the cancellation grows with the length of the sum roughly as $\ln y/\ln X$; and the smallest Goldbach prime shows nothing beyond local independence. In Montgomery and Soundararajan's analysis the variance reduction for primes comes from the negative mean of $\Sg(h)-1$ summed over short shifts. A similar calculation with the four-point singular series $\Sg(\{0,d,D-d,D\})$ should produce \eqref{eq:law} and fix $\kappa$; we leave it open, and offer \eqref{eq:law} and \eqref{eq:rho} as quantitative targets.
+
+\paragraph{Limitations.} Exact data reach $10^{10}$, which is small on the scale of $\ln x$. The law \eqref{eq:law} was found after the registered tests and is fitted on three heights. The Fano estimator is calibrated by comparison with random models rather than absolutely. The literature search, although broad, may have missed numerical work on the variance of Goldbach counts; we would be glad to credit it.
+
+\paragraph{Data and code.} \url{https://github.com/nihalunfc/nprime} (module \texttt{nprime/goldbach.py}, study notes \texttt{docs/research/GOLDBACH.md}, results \texttt{docs/results/GB1\_goldbach.json}). No tables are stored; every number regenerates in about 40 minutes on 4 cores.
+
+\begin{thebibliography}{99}\small
+\bibitem{Bahboui2026} B.~Bahboui, BOUSSOLE-Pmin: predicting the first Goldbach prime pair from the boundary of very large even integers, Preprints.org 202609.2653 (2026).
+\bibitem{BFT2023} W.~Banks, K.~Ford, T.~Tao, Large prime gaps and probabilistic models, Invent.\ Math.\ 233 (2023) 1471--1518.
+\bibitem{Cramer1936} H.~Cram\'er, On the order of magnitude of the difference between consecutive prime numbers, Acta Arith.\ 2 (1936) 23--46.
+\bibitem{FriedlanderGoldston1995} J.~B.~Friedlander, D.~A.~Goldston, Some singular series averages and the distribution of Goldbach numbers in short intervals, Illinois J.\ Math.\ 39 (1995) 158--180.
+\bibitem{Fujii1991} A.~Fujii, An additive problem of prime numbers, Acta Arith.\ 58 (1991) 173--179.
+\bibitem{Gaudin2026} F.~Gaudin, Goldbach representations at the $e^\gamma\ln\ln m$ scale, Zenodo (2026), \url{https://zenodo.org/records/24416235}.
+\bibitem{GoldstonSuriajaya2023} D.~A.~Goldston, A.~I.~Suriajaya, On an average Goldbach representation formula of Fujii, Nagoya Math.\ J.\ (2023); arXiv:2110.14250.
+\bibitem{GZN2017} D.~A.~Goldston, J.~Ziegler Hunts, T.~Ngotiaoco, The tail of the singular series for the prime pair and Goldbach problems, Funct.\ Approx.\ Comment.\ Math.\ 56 (2017) 117--141.
+\bibitem{Granville1995} A.~Granville, Harald Cram\'er and the distribution of prime numbers, Scand.\ Actuar.\ J.\ (1995) 12--28.
+\bibitem{GvLtR1989} A.~Granville, J.~van de Lune, H.~J.~J.~te Riele, Checking the Goldbach conjecture on a vector computer, in: Number Theory and Applications (R.~A.~Mollin, ed.), Kluwer (1989) 423--433.
+\bibitem{HL1923} G.~H.~Hardy, J.~E.~Littlewood, Some problems of `Partitio numerorum' III: on the expression of a number as a sum of primes, Acta Math.\ 44 (1923) 1--70.
+\bibitem{MinRank2025} Predicting the size ranking of minimal primes in the generalised Goldbach partitions, arXiv:2510.21870 (2025).
+\bibitem{MS2004} H.~L.~Montgomery, K.~Soundararajan, Primes in short intervals, Comm.\ Math.\ Phys.\ 252 (2004) 589--617.
+\bibitem{OEIS} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, A025018 and A025019.
+\bibitem{OeSHP2014} T.~Oliveira e Silva, S.~Herzog, S.~Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$, Math.\ Comp.\ 83 (2014) 2033--2060.
+\bibitem{WangLiang2006} W.~Liang, H.~Yan, D.~Zhi-cheng, Fractal in the statistics of Goldbach partition, arXiv:nlin/0601024 (2006).
+\end{thebibliography}
+\end{document}

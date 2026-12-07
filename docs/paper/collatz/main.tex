@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Ttheta}{T_\theta}
+\DeclareMathOperator{\E}{\mathbb{E}}
+
+\title{A one-parameter family of Collatz maps:\\ one random-walk law across the threshold $\theta=2$,\\ and cycle births at every $2^{L/a}$}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For odd $n$, $(3n+1)/2=\lceil 3n/2\rceil$, so the shortcut Collatz map is the member $\theta=3/2$ of the family $\Ttheta(n)=n/2$ for even $n$ and $\Ttheta(n)=\lceil\theta n\rceil$ for odd $n$, $\theta>1$ real. The family also contains the $5x+1$ and $7x+1$ maps ($\theta=5/2,7/2$). We study it as a dynamical system with a control parameter, using exact integer arithmetic ($\theta=p/q$) and tests registered before each run. (i)~The standard random walk heuristic has drift $\tfrac12\ln(\theta/2)$ and threshold $\theta_c=2$. Below it, the number of steps per unit of $\ln n$ follows $2/\ln(2/\theta)$ for 140 values of $\theta$ (median error $-0.7\%$; the pre-registered 5\% bar was met by 79\%, with misses near $\theta_c$ and at resonances). Above it, the probability that an orbit started at $n$ ever returns to small values decays as $n^{-r(\theta)}$, with $r$ the Cram\'er--Lundberg root of $\tfrac12\theta^{-r}+\tfrac12 2^{r}=1$; 37 of 41 values of $\theta\in(2,3.6)$ agree within 15\%, and at $\theta=5/2$ the law gives $1-r=0.6505$, the exponent $\eta_5$ found by Kontorovich and Lagarias for $5x+1$. (ii)~We prove that a cycle with $a$ odd steps and $L$ halvings exists only if $\theta^a<2^L$, and that its smallest odd member is below $1/(2^{L/a}-\theta)$; for $a=L=1$ this is an exact count of the $2$-cycles. Every number $2^{L/a}$ is therefore a one-sided birth point for a class of cycles. Measured at five resonances, the number of cycles present grows as $\delta^{-1}$ with $\delta=2^{L/a}-\theta$ (fitted exponents $0.80$--$1.09$), and is zero just above. (iii)~For $3x+1$ we verify the known stopping-time laws for every $n<10^9$, show that the parity sequence is a fair coin except in the final funnel, that the share of stopping-time variance explained by $n \bmod 2^k$ is linear in $k$ with the slope the model predicts, and that the backward tree carries traffic $\approx 6.95\,N/m$ through a node $m$, twice as much for $m\equiv2$ as for $m\equiv1 \pmod 3$, with a heavy tail whose pre-registered exponent~$2$ was not reached on the planned range. Primality of $n$ has no measurable effect. No claim is made about the Collatz conjecture itself.
+\end{abstract}
+
+\section{Introduction}
+
+The Collatz map $C(n)=n/2$ ($n$ even), $3n+1$ ($n$ odd) is conjectured to send every positive integer to $1$; see Lagarias~\cite{Lagarias1985,Lagarias2010book} for surveys. The conjecture has been verified to $2^{71}$~\cite{Barina2025}, Terras~\cite{Terras1976} and Everett showed that almost all $n$ have finite stopping time, and Tao~\cite{Tao2022} proved that almost all orbits attain almost bounded values. Stochastic models~\cite{LagariasWeiss1992,BorovkovPfeifer2000,KontorovichLagarias2009} predict the distribution of stopping times; generalised maps with several residue branches have been studied since Matthews and Watts, and recently with set-valued parameters~\cite{Vasilyev2026} and on the reals~\cite{Inselmann2024}.
+
+This paper takes a simple observation as its starting point. For odd $n$, $(3n+1)/2=\lceil 3n/2\rceil$. So the shortcut map $T(n)=n/2$ or $(3n+1)/2$ is one member of
+\begin{equation}
+\Ttheta(n)=\begin{cases} n/2, & n\text{ even},\\ \lceil\theta n\rceil, & n\text{ odd},\end{cases}\qquad \theta>1. \label{eq:family}
+\end{equation}
+At $\theta=5/2$ and $7/2$ one obtains the shortcut $5x+1$ and $7x+1$ maps, since $\lceil(2k+1)n/2\rceil=((2k+1)n+1)/2$ for odd $n$. The parameter is continuous, which lets one ask where the qualitative behaviour changes, and what creates cycles. We report three kinds of result: a theorem on cycles (Section~\ref{sec:cycles}), a random-walk law that fits the family on both sides of its threshold (Section~\ref{sec:walk}), and measurements on $3x+1$ itself (Section~\ref{sec:collatz}). Every quantitative test was written down and committed to a public repository before the run that decided it~\cite{NPrimeCode}; we report all of them, including five that failed.
+
+\paragraph{Computation.} We take $\theta=p/q$ with $q=2^{12}$ or $2^{20}$ and $p$ odd, so that $\lceil pn/q\rceil=\lfloor (pn+q-1)/q\rfloor$ is exact in 64-bit integers for the ranges used. For every start $n<N$ the orbit is followed until it first drops below $n$, escapes above a bound $B$ ($10^{14}$ or $10^{15}$), or exceeds a step cap, in which case the cycle is located by Brent's algorithm. Fates and step counts are inherited from the first value below $n$, which makes runs to $N=10^9$ ($3x+1$) and $N=10^7$ (other $\theta$) take minutes on four cores.
+
+\section{Cycles: a bound, and births at $2^{L/a}$}\label{sec:cycles}
+
+\begin{theorem}\label{thm:cycle}
+Let $\theta>1$ be irrational, or $\theta=p/2^k$ with $p$ odd and $k\ge1$. Suppose $\Ttheta$ has a cycle containing $a\ge1$ odd elements and $L$ even elements. Then
+\[\theta^a<2^L\qquad\text{and}\qquad m<\frac{1}{2^{L/a}-\theta},\]
+where $m$ is the smallest odd element of the cycle.
+\end{theorem}
+
+\begin{proof}
+For odd $y$ write $\lceil\theta y\rceil=\theta y+e$ with $0\le e<1$; under the hypothesis $\theta y\notin\mathbb{Z}$, so $e>0$. Going once around the cycle, the product of the ratios $\Ttheta(x)/x$ equals $1$. Even elements contribute $1/2$ each, odd elements $y_i$ contribute $\theta(1+e_i/(\theta y_i))$. Hence
+\[\prod_{i=1}^{a}\Bigl(1+\frac{e_i}{\theta y_i}\Bigr)=\frac{2^L}{\theta^a}.\]
+The left side is $>1$, giving $\theta^a<2^L$. Each factor is $<1+1/(\theta m)$, so $(1+1/(\theta m))^a>2^L/\theta^a$, that is $1+1/(\theta m)>2^{L/a}/\theta$, which rearranges to the bound.
+\end{proof}
+
+\begin{corollary}\label{cor:two}
+For $1<\theta<2$, an odd $n$ lies on the cycle $n\to2n\to n$ if and only if $n<1/(2-\theta)$. In particular $\Ttheta$ has exactly $\lceil\lfloor 1/(2-\theta)\rfloor/2\rceil$ such $2$-cycles when $1/(2-\theta)\notin\mathbb{Z}$.
+\end{corollary}
+\begin{proof}
+$\lceil\theta n\rceil=2n$ iff $2n-1<\theta n\le 2n$, iff $n<1/(2-\theta)$ for $\theta<2$.
+\end{proof}
+
+\begin{remark}
+At $\theta=3/2$ the theorem is the classical cycle inequality for $3x+1$ (in the form $3^a<2^{a+L}$ with an upper bound on the minimum), the starting point of the cycle-length bounds of Steiner~\cite{Steiner1977}, Eliahou~\cite{Eliahou1993} and Simons--de Weger~\cite{SimonsDeWeger2005}. What the family adds is the picture: each number $\theta^*=2^{L/a}$ is a threshold. For $\theta>\theta^*$ no cycle of type $(a,L)$ exists; for $\theta=\theta^*-\delta$ the minimum of such a cycle is $<1/\delta$, so their number is bounded by $O(\delta^{-1})$ times the number of admissible parity patterns.
+\end{remark}
+
+\paragraph{Measurements.} The main run (140 values of $\theta\in[1.02,1.995]$, $2\times10^6$ starts each) found few cycles other than $2$-cycles for most $\theta$ (median $1$), and many for a handful: 66 at $\theta=1.41284$, 18 at $1.2585$, 11 at $1.1882$ and $1.4060$, 8 at $1.5813$. These lie just below $2^{1/2}, 2^{1/3}, 2^{1/4}, 2^{1/2}, 2^{2/3}$ (Figure~\ref{fig:cycles}). Corollary~\ref{cor:two} matched the observed $2$-cycles exactly at all 140 values, and all 1{,}378 cycles found in all runs satisfy Theorem~\ref{thm:cycle}. After this observation, and before running it, we registered a test of the count: at $\theta=2^{L/a}\pm\delta$ for $(a,L)\in\{(2,1),(3,1),(4,1),(3,2),(5,2)\}$ and $\delta\in\{0.0005,\dots,0.016\}$ ($q=2^{20}$, $10^6$ starts), count the cycles with $L/a$ equal to the resonance ratio. The fitted log-log slopes below the resonances are $-0.99$, $-1.09$, $-0.80$, $-1.04$, $-0.90$ (pass criterion: 4 of 5 within 20\% of $-1$; met), and no such cycle occurred above (Figure~\ref{fig:res}). The median of count$\times\delta$ is $0.089, 0.025, 0.010, 0.036, 0.008$ respectively, against $1/2$ for $(1,1)$.
+
+\begin{conjecture}
+For fixed coprime $(a,L)$ the number of cycles of $\Ttheta$ of type $(a,L)$ (or a multiple of it) is asymptotic to $C(a,L)/(2^{L/a}-\theta)$ as $\theta\uparrow 2^{L/a}$ along $\theta=p/2^k$, with $C(a,L)>0$.
+\end{conjecture}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/cycles.jpg}
+\caption{Number of distinct cycles reached from $n<2\times10^6$ against $\theta$ (symmetric log scale). Orange: the exact count of $2$-cycles (Corollary~\ref{cor:two}). Spikes sit just below $2^{L/a}$ (dotted lines).}\label{fig:cycles}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\textwidth]{figs/resonance.jpg}
+\caption{Cycles of type $(a,L)$ against the distance $\delta$ below $2^{L/a}$, five resonances. Dashed: the proven case $a=L=1$, $1/(2\delta)$.}\label{fig:res}
+\end{figure}
+
+\section{One random-walk law on both sides of $\theta=2$}\label{sec:walk}
+
+In the heuristic of Lagarias and Weiss~\cite{LagariasWeiss1992}, the parities along an orbit are independent fair coins. For $\theta=p/2^k$ with $p$ odd, $n\mapsto\lceil pn/2^k\rceil$ sends uniformly distributed residues modulo $2^{j+k}$ to uniformly distributed residues modulo $2^j$, so the heuristic is as well motivated as for $3x+1$. Then $\ln\Ttheta^j(n)$ is a random walk with steps $+\ln\theta$ and $-\ln2$ and
+\[\mu(\theta)=\tfrac12\ln(\theta/2),\qquad s^2(\theta)=\tfrac14\ln(2\theta)^2 .\]
+
+\paragraph{Below $\theta_c=2$.} By Wald's identity the number of steps to fall from $n$ to $O(1)$ is $\approx\ln n/|\mu|=2\ln n/\ln(2/\theta)$, which diverges as $\theta\uparrow2$ like $|\theta-2|^{-1}$. We measured the slope of the mean number of steps to the cycle against the mean of $\ln n$ over half-decades of $n<2\times10^6$. The median relative error over the 127 values $\theta\le1.9$ is $-0.7\%$; 79\% are within 5\% (pre-registered bar: 90\%; not met). The misses lie at two resonant values ($1.188$, $1.413$; Section~\ref{sec:cycles}) and at $\theta>1.59$, growing toward $\theta_c$, where the walk is slow and cycles of Section~\ref{sec:cycles} catch some orbits early (Figure~\ref{fig:family}, left).
+
+\paragraph{Above $\theta_c$.} For $\mu>0$ the walk escapes, and the probability that it ever falls by $x$ is $\asymp e^{-rx}$, where $r>0$ solves $\E e^{-rX}=1$ (Cram\'er--Lundberg):
+\begin{equation}
+\tfrac12\theta^{-r}+\tfrac12\,2^{r}=1.\label{eq:lundberg}
+\end{equation}
+The prediction is $P(\text{orbit of } n \text{ ever falls below } n_0)\approx c\,n^{-r(\theta)}$. We measured this share in quarter-decade bins for all $n<10^7$, and with $2\times10^5$ random starts at each of $10^8,\dots,10^{12}$ ($n_0=64$, $B=10^{14}$), for 41 values $\theta\in[2.03,3.56]$. 37 of 41 fitted exponents are within 15\% of~\eqref{eq:lundberg} (pre-registered bar: 80\%; met). For $5x+1$ we find $r=0.354$ against $0.349$, for $7x+1$ $0.623$ against $0.626$. The four misses are the values closest to $\theta_c$ ($\theta\le2.15$), where $r$ is small and finite-size effects are largest. Near $\theta_c$, $r\approx2\varepsilon/(\ln4)^2$ for $\theta=2+\varepsilon$, so the starting size at which escape becomes typical grows like $e^{c/\varepsilon}$.
+
+\begin{remark}
+At $\theta=5/2$, $1-r=0.65049$, which agrees with the exponent $\eta_5\approx0.65049$ that Kontorovich and Lagarias~\cite{KontorovichLagarias2009} obtained for the number of integers below $x$ whose $5x+1$ orbit contains~$1$ ($\approx x^{\eta_5}$), from a branching random walk on the inverse tree. The two views are consistent: if a start of size $n$ reaches $1$ with probability $n^{-r}$, then about $x^{1-r}$ starts below $x$ do. The family shows that the same law holds, with the same equation, for every $\theta>2$ that we tested.
+\end{remark}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/family.jpg}
+\caption{Left: steps per unit $\ln n$ against $\theta<2$ (dots) and $2/\ln(2/\theta)$. Right: decay exponent $r$ against $\theta>2$ (dots) and the root of~\eqref{eq:lundberg}.}\label{fig:family}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\textwidth]{figs/fall.jpg}
+\caption{Share of orbits that ever fall below 64, against the start, for four values of $\theta>2$; lines have the predicted slopes.}\label{fig:fall}
+\end{figure}
+
+\section{The $3x+1$ map}\label{sec:collatz}
+
+\paragraph{Stopping times.} All $n<10^9$ were run to $1$ under $T=T_{3/2}$. In the top decade the mean number of steps grows as $6.966\ln n$ against $2/\ln(4/3)=6.952$, and the variance per unit $\ln n$ is $94.4$ against the first-passage value $(\tfrac12\ln3)^2/|\mu|^3=101.4$, increasing with $n$ from $90.5$ at $10^4$. The maximum is $616$ steps at $670{,}617{,}279$. These are known~\cite{LagariasWeiss1992,BorovkovPfeifer2000,KontorovichLagarias2009} and serve as a check.
+
+\paragraph{Information.} Over $4\times10^5$ consecutive starts above $10^9$, the block entropy of the parity sequence is $0.9967$ bit per step for blocks of 12 while the orbit is above $976{,}562$, and $0.954$ over whole orbits; the deficit comes from the common final paths into $1$ (the pre-registered whole-orbit test failed, the bulk test passed). By Terras's theorem the first $k$ parities are a function of $n\bmod2^k$, so this residue fixes the first $k$ steps of the walk and explains a share $\approx k|\mu|/\ln n$ of the variance of the stopping time. On $[10^8,10^9)$ the measured share is linear in $k$ for $k\le24$ with slope $0.00791$ against $0.00735$ (Figure~\ref{fig:info}).
+
+\paragraph{The backward tree.} Each $m$ has the preimage $2m$, and $(2m-1)/3$ when $m\equiv2\pmod 3$. Let $S(m)$ be the number of $n<N$ whose orbit contains $m$. We computed $S$ for $m<10^6$ and $N=10^8$; the ratios $S(m)/N$ are stable from $N=10^6$. Since $\sum_m S(m)=\sum_{n<N}(\sigma(n)+1)$, the average of $W(m)=S(m)m/N$ must equal $2/\ln(4/3)=6.95$; restricted to $m\equiv1$ and $m\equiv2\pmod3$ we find $6.84$ and $13.6$ on $[10^5,10^6)$, the ratio $2$ being the Perron eigenvector of the two-type branching walk with offspring $(+\ln2)$ and, for type $2$, $(+\ln\tfrac23)$ of each type with probability $\tfrac13$. Single nodes vary widely; $94\%$ of all orbits pass through $5$, and $48\%$, $46\%$, $46\%$ through $13$, $40$, $17$. The pre-registered predictions were: slope $-1$ of $S$ against $m$ (single nodes: $-0.71$, failed; bin averages: $-1.053$, failed at the 5\% bar), and a tail $P(W>w)\sim w^{-2}$, from the second root $\kappa=2$ of $2^{-\kappa}+\tfrac13(3/2)^\kappa=1$ (measured $1.65$ on $m\in[10^3,10^5]$, failed). A follow-up after the failure gives Hill estimates $1.95$--$2.16$ on $m\in[10^5,10^6)$, so the prediction may hold asymptotically; we report this as unconfirmed.
+
+\paragraph{Negative results.} After removing the trend $6.952\ln n$ and matching residues mod $2^{12}$, primes in $[10^8,10^9)$ take $0.005\pm0.007$ more steps than odd composites. For $3x+b$ with $b<1000$, $\gcd(b,6)=1$, prime $b$ have $4.6$ cycles on average and composite $b$ have $12.0$, but counting only primitive cycles (minimum coprime to $b$) the means are $3.6$ and $3.8$: the excess is inherited from divisors. The outlier $b=499$ ($53$ cycles, mostly of length $16$ and $32$) reflects $13\cdot499=2^{16}-3^{10}$, cf.~\cite{Lagarias1990}.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/information.jpg}
+\caption{Left: parity block entropy per step, whole orbits and bulk. Right: share of stopping-time variance explained by $n\bmod 2^k$.}\label{fig:info}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/tree.jpg}
+\caption{Left: traffic $S(m)$ through node $m$ for $N=10^8$ (colour by $m\bmod3$) and $6.95N/m$. Right: tail of $W$; reference slope $-2$.}\label{fig:tree}
+\end{figure}
+
+\section{Summary of pre-registered tests}
+
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+Test & Prediction & Result & Verdict\\\midrule
+C1 steps, $3x+1$, $n<10^9$ & $6.952\ln n$ & $6.966\ln n$ & pass\\
+C2 variance & $101.4\ln n$ ($\pm15\%$) & $94.4\ln n$ & pass\\
+C3 parity entropy, whole orbits & $\ge0.99$ bit & $0.954$ & fail\\
+C3$'$ parity entropy, bulk & $\ge0.995$ bit & $0.9967$ & pass\\
+C4 variance from $n\bmod2^k$ & slope $0.0073$ ($\pm20\%$) & $0.0079$ & pass\\
+F1 steps, $\theta\le1.9$ & 90\% within 5\% & 79\% & fail\\
+F2 $2$-cycles & exact & exact (140 values) & pass\\
+F3 escape exponent, $\theta>2$ & 80\% within 15\% & 90\% & pass\\
+R0 Theorem~\ref{thm:cycle} & no exception & 0 of 1{,}378 & pass\\
+R1 cycles $\propto\delta^{-1}$ & 4 of 5 within 20\% & 4 of 5 & pass\\
+R2 none above $2^{L/a}$ & none & none & pass\\
+G1 $S\propto m^{-1}$, nodes & $\pm3\%$ & $-0.71$ & fail\\
+G1$'$ $S\propto m^{-1}$, bins & $\pm5\%$ & $-1.053$ & fail\\
+G3 tail exponent & $2\pm15\%$ & $1.65$ & fail\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Discussion}
+
+The family~\eqref{eq:family} places $3x+1$, $5x+1$ and $7x+1$ on one axis with a single threshold, and a two-point random walk describes both sides of it, including the Kontorovich--Lagarias exponent of $5x+1$ as one point of a curve. Cycles, in contrast, are not governed by the drift but by Diophantine proximity: each $2^{L/a}$ is a one-sided threshold at which a class of cycles is born, with a proven size bound and a measured $\delta^{-1}$ count. For $3x+1$, the relevant thresholds are the rationals $L/a$ just above $\log_2(3/2)$, and Theorem~\ref{thm:cycle} reduces to the classical constraint that the computational verification exploits; we make no new claim there. Open questions are the constant $C(a,L)$, a proof of the $\delta^{-1}$ law, and whether the heavy tail of the backward tree has exponent $2$.
+
+\paragraph{Data and code.} \texttt{nprime collatz} in \url{https://github.com/nihalunfc/nprime} reproduces every number and figure (about five minutes on four cores); the pre-registration is \texttt{docs/research/COLLATZ\_PREREG.md}, verdicts are in \texttt{docs/results/collatz/summary.json}. Code MIT, text and figures CC~BY~4.0.
+
+\begin{thebibliography}{99}
+\bibitem{Barina2025} D.~Barina, Improved verification limit for the convergence of the Collatz conjecture, \emph{J. Supercomputing} (2025).
+\bibitem{BorovkovPfeifer2000} K.~Borovkov and D.~Pfeifer, Estimates for the Syracuse problem via a probabilistic model, \emph{Theory Probab. Appl.} 45 (2000).
+\bibitem{Eliahou1993} S.~Eliahou, The $3x+1$ problem: new lower bounds on nontrivial cycle lengths, \emph{Discrete Math.} 118 (1993) 45--56.
+\bibitem{Inselmann2024} M.~Inselmann, Almost all orbits of an analogue of the Collatz map on the reals attain bounded values, arXiv:2401.17241 (2024).
+\bibitem{KontorovichLagarias2009} A.~V.~Kontorovich and J.~C.~Lagarias, Stochastic models for the $3x+1$ and $5x+1$ problems and related problems, arXiv:0910.1944 (2009); in \cite{Lagarias2010book}.
+\bibitem{Lagarias1985} J.~C.~Lagarias, The $3x+1$ problem and its generalizations, \emph{Amer. Math. Monthly} 92 (1985) 3--23.
+\bibitem{Lagarias1990} J.~C.~Lagarias, The set of rational cycles for the $3x+1$ problem, \emph{Acta Arith.} 56 (1990) 33--53.
+\bibitem{Lagarias2010book} J.~C.~Lagarias (ed.), \emph{The Ultimate Challenge: The $3x+1$ Problem}, Amer. Math. Soc. (2010).
+\bibitem{LagariasWeiss1992} J.~C.~Lagarias and A.~Weiss, The $3x+1$ problem: two stochastic models, \emph{Ann. Appl. Probab.} 2 (1992) 229--261.
+\bibitem{NPrimeCode} N.~V.~Sulaiman, N~Prime: code and pre-registered tests, \url{https://github.com/nihalunfc/nprime} (2026).
+\bibitem{SimonsDeWeger2005} J.~Simons and B.~de~Weger, Theoretical and computational bounds for $m$-cycles of the $3n+1$ problem, \emph{Acta Arith.} 117 (2005) 51--70.
+\bibitem{Steiner1977} R.~P.~Steiner, A theorem on the Syracuse problem, \emph{Proc. 7th Manitoba Conf. Numer. Math.} (1977) 553--559.
+\bibitem{Tao2022} T.~Tao, Almost all orbits of the Collatz map attain almost bounded values, \emph{Forum Math. Pi} 10 (2022) e12; arXiv:1909.03562.
+\bibitem{Terras1976} R.~Terras, A stopping time problem on the positive integers, \emph{Acta Arith.} 30 (1976) 241--252.
+\bibitem{Vasilyev2026} O.~Vasilyev, Up or down by half: a family of Collatz-type maps, arXiv:2611.10311 (2026).
+\end{thebibliography}
+\end{document}
