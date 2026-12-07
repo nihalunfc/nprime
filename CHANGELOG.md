@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Study C, Collatz as an emergent system: `nprime collatz` (`nprime/collatz.py`, `collatz_figs.py`), write-up docs/research/COLLATZ.md, pre-registration docs/research/COLLATZ_PREREG.md, results docs/results/collatz/, figures docs/figures/collatz/.
 - Study H1 (Clay track): `nprime hodge`, Hodge classes on Fermat varieties, K3 and CM abelian varieties; paper draft in docs/paper/hodge.
 
 ## 1.0.0 (7 December 2026): Prime Atlas
