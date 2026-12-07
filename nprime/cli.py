@@ -749,6 +749,7 @@ def main(argv=None):
             res.update(CZ.run_extras(quick=args.quick))
             res["RES"] = CZ.run_resonance(quick=args.quick)
             res["R0_family"] = CZ.bound_check_family(res)
+            res["RESC"] = CZ.run_resonance_c(quick=args.quick)
             with open(os.path.join(args.out, "raw.json"), "w") as f:
                 json.dump(res, f)
         with open(os.path.join(args.out, "summary.json"), "w") as f:

@@ -225,11 +225,37 @@ def k09_resonance(R, path):
     return _finish(fig, path)
 
 
+def k10_resonances(R, path):
+    plt = _plt()
+    X = R["RESC"]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(16, 7), dpi=100)
+    for fz in X["fits"]:
+        col = RED if fz["above_c"] else BLUE
+        a.scatter(fz["star"], -fz["slope"], s=40, color=col, zorder=3)
+        a.annotate(f"{fz['L']}/{fz['a']}", (fz["star"], -fz["slope"]), xytext=(4, 4), textcoords="offset points",
+                   color=MUTED, fontsize=9)
+    a.axhspan(0.85, 1.15, color=FAINT, alpha=0.5, lw=0)
+    a.axhline(1, color=ORANGE, lw=2)
+    a.axvline(2, color=MUTED, ls=":")
+    a.set_xlabel("resonance 2^(L/a)  (label L/a; red: above the tipping point θ = 2)")
+    a.set_ylabel("fitted exponent (loops ∝ δ^−exponent)")
+    a.set_title("21 resonances fixed in advance: all ≈ 1")
+    a.set_ylim(0.6, 1.4)
+    for fz in X["fits"]:
+        col = RED if fz["above_c"] else BLUE
+        b.scatter(fz["a"] + 0.08 * (fz["L"] % 5), fz["C"], s=40, color=col)
+    b.set_yscale("log")
+    b.set_xlabel("a = odd steps in the loop")
+    b.set_ylabel("C(a, L) = loops × δ")
+    b.set_title("The constant C(a, L)")
+    return _finish(fig, path)
+
+
 def make_all(R, out):
     os.makedirs(out, exist_ok=True)
     paths = []
     for fn, name in ((k01_orbits, "k01_orbits"), (k02_stopping, "k02_stopping"), (k03_family, "k03_family"),
                      (k04_fall, "k04_fall"), (k05_cycles, "k05_cycles"), (k06_information, "k06_information"),
-                     (k07_tree, "k07_tree"), (k08_affine, "k08_affine")) + (((k09_resonance, "k09_resonance"),) if "RES" in R else ()):
+                     (k07_tree, "k07_tree"), (k08_affine, "k08_affine")) + (((k09_resonance, "k09_resonance"),) if "RES" in R else ()) + (((k10_resonances, "k10_resonances"),) if "RESC" in R else ()):
         paths.append(fn(R, os.path.join(out, name + ".jpg")))
     return paths

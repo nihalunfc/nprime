@@ -19,6 +19,6 @@ def build(raw, out):
     os.makedirs(out, exist_ok=True)
     paths = []
     for fn, name in ((CF.k03_family, "family"), (CF.k04_fall, "fall"), (CF.k05_cycles, "cycles"),
-                     (CF.k09_resonance, "resonance"), (CF.k06_information, "information"), (CF.k07_tree, "tree")):
+                     (CF.k09_resonance, "resonance"), (CF.k06_information, "information"), (CF.k07_tree, "tree"), (CF.k10_resonances, "resonances21")):
         paths.append(fn(R, os.path.join(out, name + ".jpg")))
     return paths
