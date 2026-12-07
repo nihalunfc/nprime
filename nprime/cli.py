@@ -101,6 +101,9 @@ def main(argv=None):
     pu.add_argument("--quick", action="store_true")
     zp = sub.add_parser("zetaphys", help="phase 6 K5: every place zeta values / Euler products over primes enter physics, each checked")
     zp.add_argument("--out", default="zetaphys")
+    rj = sub.add_parser("ramanujan", help="phase 7: Ramanujan's open ends and maths without a known use, every checkable item verified")
+    rj.add_argument("--out", default="ramanujan")
+    rj.add_argument("--quick", action="store_true")
     cm = sub.add_parser("constmap", help="phase 6 K6: data + viewer for the interactive constants map")
     cm.add_argument("--results", default="constants/results.json", help="results.json from `nprime constants`")
     cm.add_argument("--out", default="constmap")
@@ -209,6 +212,11 @@ def main(argv=None):
         s = run_zp(args.out)
         print(f"{len(s['entries'])} entries, {s['checks_passed']}/{s['checks']} checks pass, primes to 1e8; "
               f"catalogue.json, results.md and figures in {args.out}/  [{s['seconds']} s]")
+    elif args.cmd == "ramanujan":
+        from .ramanujan import run as run_rj
+        d = run_rj(args.out, quick=args.quick)
+        print(f"{len(d['ramanujan'])} Ramanujan items, {len(d['structures'])} structures; "
+              f"{d['n_passed']}/{d['n_checks']} checks pass; catalogue.json, results.md, figures in {args.out}/  [{d['seconds']} s]")
     elif args.cmd == "constmap":
         from .constmap import run as run_constmap
         d = run_constmap(args.results, args.out)
