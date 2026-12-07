@@ -29,7 +29,7 @@ We enumerate all Gauss-reduced forms (a, b, c) (imprimitive included) using a sm
 divisors of (D - b^2)/4, and sum log((b + sqrt D)/2|a|) over them. Around a cycle these weights add to the regulator,
 so the total is the von Mangoldt-weighted count c(t) = sum over classes of log N(P0). An independent cycle walk
 (`classes_bruteforce`) agrees for every t <= 60 to 1e-9. psi_Gamma(x) is then exact to x = 3.6e9 (T = 60,000;
-2.15e9 reduced forms).
+1.52e9 reduced forms; 237 s on 4 cores).
 
 ## Results
 
