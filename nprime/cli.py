@@ -40,6 +40,8 @@
   nprime clay --out clay/ [--part bsd|sat|ym|hodge]   Clay problems with data: BSD (Cremona tables), P vs NP (3-SAT), Yang-Mills (lattice), Hodge
   nprime hodge --out hodge/              study H1: Hodge classes on Fermat varieties, K3s, CM abelian varieties (Clay track)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
+  nprime anomaly --out DIR               study A1: pre-registered search for deviations from Hardy-Littlewood (16 windows to 3e18)
+  nprime anomaly-paper --data DIR        figures/tables for the A1 paper (docs/paper/anomaly)
 """
 from __future__ import annotations
 
@@ -172,6 +174,12 @@ def main(argv=None):
     gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
     gp.add_argument("--out", default="docs/paper/gap-entropy")
 
+    an_ = sub.add_parser("anomaly", help="study A1: pre-registered anomaly search (docs/research/ANOMALY_PREREG.md); ~10 min windows + ~6 min analysis on 4 cores")
+    an_.add_argument("--out", default="anomaly")
+    an_.add_argument("--quick", action="store_true", help="two small windows only (CI check)")
+    anp = sub.add_parser("anomaly-paper", help="figures and tables for the A1 paper")
+    anp.add_argument("--data", default="anomaly")
+    anp.add_argument("--out", default="docs/paper/anomaly")
     mf_ = sub.add_parser("mersenne", help="study U1: Mersenne and Fermat prime heuristics (Wagstaff, sharper per-exponent model, 1/k factor laws, Fermat primes)")
     mf_.add_argument("--out", default="mersenne")
     mf_.add_argument("--quick", action="store_true")
@@ -479,6 +487,24 @@ def main(argv=None):
         from .paper_gapentropy import run as run_gp
         run_gp(args.results, args.out)
         print(f"figures, numbers.tex and table.tex in {args.out}/")
+    elif args.cmd == "anomaly":
+        from . import anomaly as A, anomaly_explore as AX
+        import json as _json
+        if args.quick:
+            obs = A.window_counts(10**10, 4 * 10**7, blk=10**7)
+            rows = A.test_table(obs, A.predictions(obs))
+            t1 = [r for r in rows if r["test"].startswith("T1")]
+            print(f"quick: {len(rows)} tests computed (4 blocks only: a smoke test, not a statistical test)")
+            g = AX.moments((0, 30))
+            print(f"quick: interior sums for g=30: {g[0]:.4f}, {g[1]:.4f}")
+        else:
+            A.run(args.out)
+            print(_json.dumps(A.analyse(args.out, "docs/results/A1_anomaly_search.json"), indent=1))
+            print(_json.dumps(A.analyse(args.out, "docs/results/A1x_higher_order.json", predict=AX.predictions_x1), indent=1))
+    elif args.cmd == "anomaly-paper":
+        from .anomaly_figs import make
+        make(args.data, args.out)
+        print(f"figures in {args.out}/figs, tables in docs/results/A1_tables.json")
     elif args.cmd == "arrow":
         from .arrow import run as run_arrow
         R = run_arrow(args.out, quick=args.quick)
