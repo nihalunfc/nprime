@@ -399,7 +399,7 @@ def main(argv=None):
         ZF.all_figures(res, os.path.join(args.out, "fig"))
         with open(os.path.join(args.out, "results.md"), "w") as f:
             f.write(ZN.markdown(res))
-        print(f"wrote {args.out}/results.json, results.md and figures zn01-zn07")
+        print(f"wrote {args.out}/results.json, results.md and figures zn01-zn08")
     elif args.cmd == "emergence-real":
         import json, os
         from . import emergence_real as ER
