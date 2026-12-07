@@ -13,6 +13,7 @@
   nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
   nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
+  nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
 """
 from __future__ import annotations
@@ -99,6 +100,9 @@ def main(argv=None):
     pu = sub.add_parser("primeuses", help="phase 7B: where primes do real physical work, vs non-prime alternatives")
     pu.add_argument("--out", default="primeuses")
     pu.add_argument("--quick", action="store_true")
+    rs = sub.add_parser("resist", help="phase 7C: why the primes resist a single useful formula (figures r01-r11)")
+    rs.add_argument("--out", default="resist")
+    rs.add_argument("--quick", action="store_true")
     zp = sub.add_parser("zetaphys", help="phase 6 K5: every place zeta values / Euler products over primes enter physics, each checked")
     zp.add_argument("--out", default="zetaphys")
     rj = sub.add_parser("ramanujan", help="phase 7: Ramanujan's open ends and maths without a known use, every checkable item verified")
@@ -207,6 +211,10 @@ def main(argv=None):
         from .prime_uses import run as run_uses
         r = run_uses(args.out, quick=args.quick)
         print(f"figures n09-n12 and uses.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "resist":
+        from .resist import run as run_resist
+        r = run_resist(args.out, quick=args.quick)
+        print(f"11 figures and resist.json in {args.out}/  [{r['seconds']} s]")
     elif args.cmd == "zetaphys":
         from .zeta_physics import run as run_zp
         s = run_zp(args.out)
