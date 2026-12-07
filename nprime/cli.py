@@ -16,6 +16,7 @@
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
+  nprime emergence-real --cache DIR --out emergence_real/   test the onset rule on real data (fireflies, neurons)
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
@@ -143,6 +144,12 @@ def main(argv=None):
     em.add_argument("--out", default="emergence")
     em.add_argument("--quick", action="store_true", help="small grids (CI, ~15 s)")
     em.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures + analysis only)")
+
+    er = sub.add_parser("emergence-real", help="test the emergence onset rule on public data (fireflies, neurons)")
+    er.add_argument("--cache", default="emergence_data", help="download cache (never commit it)")
+    er.add_argument("--out", default="emergence_real")
+    er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
+    er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
     args = ap.parse_args(argv)
 
@@ -294,6 +301,24 @@ def main(argv=None):
         with open(os.path.join(args.out, "results.json"), "w") as f:
             json.dump(ana, f, indent=1)
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
+            print(p)
+
+    elif args.cmd == "emergence-real":
+        import json, os
+        from . import emergence_real as ER
+        from . import emergence_real_figs as ERF
+        os.makedirs(args.out, exist_ok=True)
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = ER.run(args.cache, args.sessions)
+            with open(os.path.join(args.out, "raw.json"), "w") as f:
+                json.dump(res, f)
+        slim = {k: v for k, v in res.items() if k != "firefly_intervals"}
+        with open(os.path.join(args.out, "results.json"), "w") as f:
+            json.dump(slim, f, indent=1)
+        for p in ERF.make_all(res, args.out):
             print(p)
 
     elif args.cmd == "creative":

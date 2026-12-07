@@ -13,3 +13,4 @@ atlas/
 *.webm
 web/lab3d/dist/
 web/lab3d/node_modules
+emergence_data/

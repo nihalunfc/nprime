@@ -168,6 +168,9 @@ frac(√p) is a known theorem; its measured discrepancy exponent here is empiric
 
 ## Related N Prime results
 
+* [EMERGENCE_REAL.md](EMERGENCE_REAL.md): the rule tested on real data (fireflies, neurons, adoption, power grids),
+  with a floor correction for systems whose disordered side keeps some order.
+
 * [RAMANUJAN.md](RAMANUJAN.md) U2: the Vershik limit shape of random partitions approaches its limit as
   n^−0.24 (theory n^−1/4), another emergent law with a measurable onset power.
 * [TIME_ENTROPY.md](TIME_ENTROPY.md) E10: exact binomial and Ising checks that fluctuations shrink like 1/√N
