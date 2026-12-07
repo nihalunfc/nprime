@@ -1,0 +1,279 @@
+{
+ "ET1_path_vs_state": {
+  "x": 26,
+  "cavity_L": 8,
+  "steps": 200,
+  "cavity_state_entropy_equilibrium": 6.2277,
+  "nihal_path_rate_nats": 3.258097,
+  "ln_x": 3.258097,
+  "nihal_state_entropy_after_1": 3.258097,
+  "nihal_state_entropy_max": 3.295837,
+  "cavity_path_rate_nats": 1.6689,
+  "cavity_state_entropy_final": 5.5345,
+  "cavity_state_entropy_max": 6.2383,
+  "mc_vs_exact_path_entropy_max_rel": 0.0023
+ },
+ "ET2_clocks": {
+  "walkers": 10000,
+  "repeats": 12,
+  "rows": [
+   {
+    "true": 5,
+    "spread_clock_mean": 5.5,
+    "spread_clock_sd": 0.5
+   },
+   {
+    "true": 10,
+    "spread_clock_mean": 10.3,
+    "spread_clock_sd": 0.5
+   },
+   {
+    "true": 20,
+    "spread_clock_mean": 20.2,
+    "spread_clock_sd": 0.4
+   },
+   {
+    "true": 40,
+    "spread_clock_mean": 39.7,
+    "spread_clock_sd": 0.5
+   },
+   {
+    "true": 80,
+    "spread_clock_mean": 72.3,
+    "spread_clock_sd": 1.7
+   },
+   {
+    "true": 150,
+    "spread_clock_mean": 86.2,
+    "spread_clock_sd": 2.2
+   },
+   {
+    "true": 300,
+    "spread_clock_mean": 87.2,
+    "spread_clock_sd": 1.7
+   }
+  ],
+  "record_bits_per_tick_nihal_x26": 4.7004,
+  "landauer_J_per_tick_300K": 1.349e-20
+ },
+ "ET3_arrow": {
+  "bias": [
+   0.5,
+   0.51,
+   0.55,
+   0.7
+  ],
+  "steps": [
+   1,
+   2,
+   5,
+   10,
+   20,
+   50,
+   100,
+   200,
+   500,
+   1000,
+   2000,
+   5000
+  ],
+  "accuracy": {
+   "0.5": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "0.51": [
+    0.51,
+    0.51,
+    0.5187,
+    0.5246,
+    0.5352,
+    0.556,
+    0.5791,
+    0.6112,
+    0.6726,
+    0.7364,
+    0.8144,
+    0.9214
+   ],
+   "0.55": [
+    0.55,
+    0.55,
+    0.5931,
+    0.6214,
+    0.671,
+    0.7597,
+    0.8413,
+    0.9216,
+    0.9875,
+    0.9992,
+    1.0,
+    1.0
+   ],
+   "0.7": [
+    0.7,
+    0.7,
+    0.8369,
+    0.9012,
+    0.9674,
+    0.9983,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "entropy_production_per_step": {
+   "0.5": 0.0,
+   "0.51": 0.0008,
+   "0.55": 0.020067,
+   "0.7": 0.338919
+  },
+  "path_entropy_per_step": {
+   "0.5": 0.693147,
+   "0.51": 0.692947,
+   "0.55": 0.688139,
+   "0.7": 0.610864
+  }
+ },
+ "ET4_clock_cost": {
+  "runs": 20000,
+  "rows": [
+   {
+    "states": 1,
+    "rate_ratio": 1.5,
+    "accuracy_sim": 0.1996,
+    "accuracy_exact": 0.2,
+    "entropy_per_tick": 0.4055,
+    "bound": 0.2027
+   },
+   {
+    "states": 1,
+    "rate_ratio": 3,
+    "accuracy_sim": 0.5156,
+    "accuracy_exact": 0.5,
+    "entropy_per_tick": 1.0986,
+    "bound": 0.5493
+   },
+   {
+    "states": 1,
+    "rate_ratio": 10,
+    "accuracy_sim": 0.8362,
+    "accuracy_exact": 0.8182,
+    "entropy_per_tick": 2.3026,
+    "bound": 1.1513
+   },
+   {
+    "states": 1,
+    "rate_ratio": 30,
+    "accuracy_sim": 0.9258,
+    "accuracy_exact": 0.9355,
+    "entropy_per_tick": 3.4012,
+    "bound": 1.7006
+   },
+   {
+    "states": 1,
+    "rate_ratio": 100,
+    "accuracy_sim": 0.9837,
+    "accuracy_exact": 0.9802,
+    "entropy_per_tick": 4.6052,
+    "bound": 2.3026
+   },
+   {
+    "states": 3,
+    "rate_ratio": 1.5,
+    "accuracy_sim": 0.6006,
+    "accuracy_exact": 0.6,
+    "entropy_per_tick": 1.2164,
+    "bound": 0.6082
+   },
+   {
+    "states": 3,
+    "rate_ratio": 3,
+    "accuracy_sim": 1.5037,
+    "accuracy_exact": 1.5,
+    "entropy_per_tick": 3.2958,
+    "bound": 1.6479
+   },
+   {
+    "states": 3,
+    "rate_ratio": 10,
+    "accuracy_sim": 2.4442,
+    "accuracy_exact": 2.4545,
+    "entropy_per_tick": 6.9078,
+    "bound": 3.4539
+   },
+   {
+    "states": 3,
+    "rate_ratio": 30,
+    "accuracy_sim": 2.8149,
+    "accuracy_exact": 2.8065,
+    "entropy_per_tick": 10.2036,
+    "bound": 5.1018
+   },
+   {
+    "states": 3,
+    "rate_ratio": 100,
+    "accuracy_sim": 3.0168,
+    "accuracy_exact": 2.9406,
+    "entropy_per_tick": 13.8155,
+    "bound": 6.9078
+   },
+   {
+    "states": 10,
+    "rate_ratio": 1.5,
+    "accuracy_sim": 1.9946,
+    "accuracy_exact": 2.0,
+    "entropy_per_tick": 4.0547,
+    "bound": 2.0273
+   },
+   {
+    "states": 10,
+    "rate_ratio": 3,
+    "accuracy_sim": 5.028,
+    "accuracy_exact": 5.0,
+    "entropy_per_tick": 10.9861,
+    "bound": 5.4931
+   },
+   {
+    "states": 10,
+    "rate_ratio": 10,
+    "accuracy_sim": 8.1239,
+    "accuracy_exact": 8.1818,
+    "entropy_per_tick": 23.0259,
+    "bound": 11.5129
+   },
+   {
+    "states": 10,
+    "rate_ratio": 30,
+    "accuracy_sim": 9.3697,
+    "accuracy_exact": 9.3548,
+    "entropy_per_tick": 34.012,
+    "bound": 17.006
+   },
+   {
+    "states": 10,
+    "rate_ratio": 100,
+    "accuracy_sim": 9.8729,
+    "accuracy_exact": 9.802,
+    "entropy_per_tick": 46.0517,
+    "bound": 23.0259
+   }
+  ],
+  "all_below_bound": true
+ },
+ "generated": "2026-12-07T05:44:56Z",
+ "seconds": 39.3
+}

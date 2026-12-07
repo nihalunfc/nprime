@@ -16,6 +16,7 @@
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
+  nprime etime --out etime/              study T1b: V S. Nihal's "Emergence of Entropy based Time", tested
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
 from __future__ import annotations
@@ -96,6 +97,9 @@ def main(argv=None):
     cd = sub.add_parser("candidates", help="phase 5: N Prime's own candidate equations N1-N4, scored and visualised")
     cd.add_argument("--out", default="candidates")
     cd.add_argument("--quick", action="store_true")
+    et = sub.add_parser("etime", help="study T1b: V S. Nihal's entropy-based time model, tested (path entropy, clocks, arrow, clock cost)")
+    et.add_argument("--out", default="etime")
+
     ar = sub.add_parser("arrow", help="study T1: time, entropy, structure, observation; primon gas; entropy of prime gaps")
     ar.add_argument("--out", default="arrow")
     ar.add_argument("--quick", action="store_true")
@@ -213,6 +217,10 @@ def main(argv=None):
         r = run_candidates(args.out, quick=args.quick)
         print(f"N1 best A = {r['N1']['best_A']} (+{r['N1']['gain_vs_euler']:.1%} primes vs Euler); "
               f"N4 decodes {r['N4']['decoded_ok']}; figures and candidates.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "etime":
+        from .entropic_time import run as run_etime
+        R = run_etime(args.out)
+        print(f"figures et01-et04 and results.json in {args.out}/  [{R['seconds']} s]")
     elif args.cmd == "arrow":
         from .arrow import run as run_arrow
         R = run_arrow(args.out, quick=args.quick)

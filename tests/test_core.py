@@ -227,3 +227,13 @@ def test_arrow_exact_reversal_and_theorems():
     # Sackur-Tetrode for argon vs CODATA 154.846
     R7, _ = A.e7_observer(dict(fwd=out, L=8.0))
     assert abs(R7["argon_sackur_tetrode_J_per_molK"] - 154.846) < 0.01
+
+
+def test_entropic_time_path_entropy_is_n_ln_x():
+    import math
+    from nprime import entropic_time as E
+    S, Pp = E.entropies(E.complete_graph(26), 0, 50)
+    assert abs(Pp[50] - 50 * math.log(26)) < 1e-9
+    assert abs(S[50] - math.log(27)) < 1e-6
+    R, _ = E.et4(runs=4000)
+    assert R["all_below_bound"]
