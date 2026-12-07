@@ -271,3 +271,15 @@ def test_entropic_time_next_steps():
     assert abs(X._vn(G1) - math.log(7)) < 1e-6
     r = X.lyapunov_gas(n=4, t_eq=2.0, t_run=20.0)
     assert r["pairing_error"] < 0.2 and r["h_ks"] > 0
+
+
+def test_record_time():
+    import math
+    import numpy as np
+    from nprime import record_time as R
+    e = R.instants(np.full(400, math.sqrt(1 - 0.2)))
+    assert abs(e - (1 + 400 * 0.2)) / e < 0.02                     # record-probability law
+    G = R.collision_history(0.6, 1, 5)
+    assert np.allclose(abs(G), R.gram_from_overlaps(np.full(5, math.cos(0.6))))
+    L2 = R.l2_quantum(n=3, eps_list=(0.3,))
+    assert abs(L2["rows"][0]["echo_fidelity"] - 0.7 ** 3) < 1e-9   # Loschmidt echo = (1 - p)^n

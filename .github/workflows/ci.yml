@@ -6,7 +6,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,8 +23,18 @@ jobs:
           node web/constmap/test.cjs /tmp/cm/map-data.json
       - name: gap entropy (quick windows, sieve + BPSW)
         run: nprime gapentropy --quick --out /tmp/ge
+      - name: Harish-Chandra / Selberg (quick, T = 3000)
+        run: nprime harish --quick --out /tmp/hc
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: Kerala school (quick)
+        run: nprime kerala --quick --out /tmp/kl
+      - name: learning-onset study S1 (quick grids)
+        run: nprime onset --quick --out /tmp/onset
+      - name: zeta zeros vs nuclear spectra (quick Monte Carlo, public data)
+        run: nprime zetanuclear --quick --cache /tmp/zn_cache --out /tmp/zn
+      - name: collatz study (quick sizes)
+        run: nprime collatz --quick --out /tmp/cz
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10
