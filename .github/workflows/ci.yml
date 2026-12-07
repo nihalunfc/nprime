@@ -23,6 +23,8 @@ jobs:
           node web/constmap/test.cjs /tmp/cm/map-data.json
       - name: gap entropy (quick windows, sieve + BPSW)
         run: nprime gapentropy --quick --out /tmp/ge
+      - name: Mersenne and Fermat heuristics (quick)
+        run: nprime mersenne --quick --out /tmp/mf
       - name: Harish-Chandra / Selberg (quick, T = 3000)
         run: nprime harish --quick --out /tmp/hc
       - name: emergence study (quick grids)
@@ -30,6 +32,9 @@ jobs:
           nprime emergence --quick --out /tmp/em
           nprime he1 --quick --out /tmp/h1
           nprime emergence-paper --he1 /tmp/h1/raw.json --out /tmp/ep
+        run: nprime emergence --quick --out /tmp/em
+      - name: Turing robustness (quick)
+        run: nprime turing --quick --out /tmp/tu
       - name: Kerala school (quick)
         run: nprime kerala --quick --out /tmp/kl
       - name: learning-onset study S1 (quick grids)
