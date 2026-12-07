@@ -25,6 +25,10 @@ jobs:
         run: nprime gapentropy --quick --out /tmp/ge
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: Hodge census (quick, published-value checks + Normaliz cross-check)
+        run: |
+          pip install PyNormaliz || true
+          nprime hodge --quick --out /tmp/hodge
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10

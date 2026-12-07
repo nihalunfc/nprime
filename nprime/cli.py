@@ -22,6 +22,7 @@
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime hodge --out hodge/              study H1: Hodge classes on Fermat varieties, K3s, CM abelian varieties (Clay track)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
 from __future__ import annotations
@@ -179,6 +180,11 @@ def main(argv=None):
     er.add_argument("--out", default="emergence_real")
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
+
+    hg = sub.add_parser("hodge", help="study H1: Hodge conjecture computations (Fermat, K3, CM abelian)")
+    hg.add_argument("--out", default="hodge")
+    hg.add_argument("--quick", action="store_true")
+    hg.add_argument("--figs", default=None, help="also write figures to this folder")
 
     args = ap.parse_args(argv)
 
@@ -366,6 +372,16 @@ def main(argv=None):
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
             print(p)
 
+    elif args.cmd == "hodge":
+        import json
+        from . import hodge_study as HS
+        s = HS.run(args.out, quick=args.quick)
+        print(json.dumps({k: v for k, v in s.items() if k != "k3"}, indent=1)[:4000])
+        if args.figs:
+            from . import hodge_figs as HF
+            HF.make(args.out, args.figs)
+        if s["checks_passed"] != s["checks_total"]:
+            sys.exit(1)
     elif args.cmd == "emergence-real":
         import json, os
         from . import emergence_real as ER

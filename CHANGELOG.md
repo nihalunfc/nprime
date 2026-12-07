@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Study H1 (Clay track): `nprime hodge`, Hodge classes on Fermat varieties, K3 and CM abelian varieties; paper draft in docs/paper/hodge.
+
 ## 1.0.0 (7 December 2026): Prime Atlas
 - New scenes: `twins` (twin primes on the Ulam spiral) and `gaussian` (Gaussian primes).
 - New animations: `sacks-grow` and `ulam-grow`; `explicit` now holds each step for one second.
