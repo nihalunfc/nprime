@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Study ABC1, the abc conjecture by three routes: `nprime abc` (exhaustive hits to 10^9 matching OEIS A216370, three pre-registered local models vs counts to 10^18, growth-law hold-out, Hall/Pillai route). Write-up docs/research/ABC.md, paper draft docs/paper/abc/.
 - Clay track, four problems with data: `nprime clay [--part bsd|sat|ym|hodge]` (BSD on Cremona's tables with own point counts, random 3-SAT and factoring-as-SAT, SU(2)/U(1) lattice gauge, Fermat Hodge counts). Write-ups docs/research/CLAY_*.md, figures docs/figures/clay_*/, results docs/results/clay_*.json, paper draft docs/paper/clay/.
 - Study P8, Pillai's conjecture with data: `nprime pillai` (pre-registered tests, census, counting law, gap growth, occupancy with hold-outs), paper draft in `docs/paper/pillai/`.
 - Study P8 v1.1: hold-out window at c ~ 1e10 (`occupancy_window`), residual figure p05, paper v1.1.

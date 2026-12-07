@@ -41,6 +41,8 @@ jobs:
         run: nprime turbulence --quick --out /tmp/tq
       - name: Navier-Stokes blow-up probe (quick grids)
         run: nprime navier --quick --out /tmp/ns --procs 2
+      - name: abc study ABC1 (quick: hits to 1e6, models to 1e7)
+        run: nprime abc --quick --out /tmp/abc
       - name: Pillai study (quick bounds)
         run: nprime pillai --quick --out /tmp/pillai
       - name: meanings for maths with no known use (quick)

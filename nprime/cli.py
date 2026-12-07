@@ -33,6 +33,7 @@
   nprime rzeros-paper                    figures/tables for the Z2 paper (docs/paper/zero-entropy)
   nprime navier --out navier/            Navier-Stokes blow-up probe (1D CLM family, Hou-Luo wall model, 3D Taylor-Green)
   nprime pillai --out pillai/            study P8: Pillai's conjecture with data (census, counting law, gaps, occupancy)
+  nprime abc --out abc/                  study ABC1: the abc conjecture three ways (exhaustive hits to 1e9, local models, Hall/Pillai)
   nprime bosesaha --out bosesaha/        study B1: Bose condensation of prime factors into 2, Saha ladder, Fermi sea, NIST tests
   nprime erdos --out erdos/              open Erdős problems #375 #458 #677 #850 by exhaustive computation (--quick for CI)
   nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
@@ -303,6 +304,11 @@ def main(argv=None):
     tb.add_argument("--out", default="turbulence")
     tb.add_argument("--quick", action="store_true", help="32^3 DNS + short Sabra run (CI, ~30 s)")
     tb.add_argument("--figures-only", action="store_true", help="rebuild figures from --out/results.json")
+    ab = sub.add_parser("abc", help="study ABC1: the abc conjecture three ways (exhaustive hits, local models vs OEIS A216370, Hall/Pillai)")
+    ab.add_argument("--out", default="abc")
+    ab.add_argument("--quick", action="store_true", help="c <= 1e6, models to 1e7 (CI, ~1 min)")
+    ab.add_argument("--hits", default=None, help="reuse an hits .npz from an earlier search")
+    ab.add_argument("--figures-only", action="store_true", help="rebuild figures from --out/results.json")
     pl = sub.add_parser("pillai", help="study P8: Pillai's conjecture with data (census, counting law, gap growth, occupancy)")
     pl.add_argument("--out", default="pillai")
     pl.add_argument("--quick", action="store_true", help="small bounds (CI, ~20 s)")
@@ -678,6 +684,16 @@ def main(argv=None):
         for p in NF.make_all(args.out):
             print(p)
 
+    elif args.cmd == "abc":
+        import json, os
+        from . import abc as ABC
+        if args.figures_only:
+            res = json.load(open(os.path.join(args.out, "results.json")))
+        else:
+            res = ABC.study(out=args.out, quick=args.quick, hits=args.hits)
+        print(ABC.summary(res))
+        from . import abc_figs
+        abc_figs.make_all(res, os.path.join(args.out, "figs"))
     elif args.cmd == "pillai":
         from .pillai import study, summary
         r = study(args.out, quick=args.quick, workers=args.workers)
