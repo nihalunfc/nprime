@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- `nprime shapes` (phase 7E): physical meaning of unusual shapes. Hat monotile generator with checks (`nprime/hatgen.py`), diffraction / hyperuniformity / electron spectra of hat and Penrose tilings, E8 masses in the Ising chain and E8 as a quantizer, Leech minimal vectors, 600-cell and 24-cell ground states, Lennard-Jones icosahedral order, random-polygon knotting, exotic-sphere counts and their primes. Write-up `docs/research/SHAPES.md`, figures `docs/figures/shapes/`.
+
 ## 1.0.0 (7 December 2026): Prime Atlas
 - New scenes: `twins` (twin primes on the Ulam spiral) and `gaussian` (Gaussian primes).
 - New animations: `sacks-grow` and `ulam-grow`; `explicit` now holds each step for one second.
