@@ -22,6 +22,7 @@
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime cosmo --out cosmo/              study C1: Einstein's Lambda, Boltzmann's entropy, Hubble tension (Pantheon+, DESI DR2, Planck)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
 from __future__ import annotations
@@ -118,6 +119,11 @@ def main(argv=None):
     cd = sub.add_parser("candidates", help="phase 5: N Prime's own candidate equations N1-N4, scored and visualised")
     cd.add_argument("--out", default="candidates")
     cd.add_argument("--quick", action="store_true")
+    co = sub.add_parser("cosmo", help="study C1: fit LCDM/wCDM/w0wa/holographic/Tsallis/sign-switching models to Pantheon+, DESI DR2 BAO, Planck priors; horizon-entropy ledger")
+    co.add_argument("--out", default="cosmo")
+    co.add_argument("--quick", action="store_true", help="BAO+CMB only, short chains (no 33 MB download)")
+    co.add_argument("--steps", type=int, default=None)
+    co.add_argument("--figs-only", action="store_true", help="redo the entropy ledger and figures from saved results")
     et = sub.add_parser("etime", help="study T1b: entropy-based time in a cavity model (tests ET1-ET4, development D1-D6, analytic A1-A2, gas G1, many-body clock Q1)")
     et.add_argument("--out", default="etime")
     ep = sub.add_parser("etime-paper", help="figures for the entropy-based time paper (vector PDFs, journal style)")
@@ -282,6 +288,16 @@ def main(argv=None):
         from .paper_etime import run as run_paper
         run_paper(args.out)
         print(f"paper figures in {args.out}/")
+    elif args.cmd == "cosmo":
+        from . import cosmo as CO
+        from . import cosmo_figs as CF
+        if args.figs_only:
+            R = CO.redo_ledger(args.out)
+        else:
+            R = CO.run(args.out, quick=args.quick, nstep=args.steps)
+        for p in CF.make_all(args.out):
+            print(p)
+        print(f"cosmo.json in {args.out}/")
     elif args.cmd == "etime":
         from .entropic_time import run as run_etime
         R = run_etime(args.out)
