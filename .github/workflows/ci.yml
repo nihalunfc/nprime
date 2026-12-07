@@ -25,6 +25,8 @@ jobs:
         run: nprime gapentropy --quick --out /tmp/ge
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: odd perfect numbers (quick: Toth counts, Descartes and Voight spoofs)
+        run: nprime opn --quick --out /tmp/opn
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -1,6 +1,6 @@
 # Odd perfect numbers: pre-registered tests (OP1-OP7)
 
-Written 2026-12-07 15:50 ET, **before** any of the computations below were run.
+Written 2026-12-07 15:46 ET (commit time is the proof), **before** any of the computations below were run.
 Nothing here claims a proof that odd perfect numbers do or do not exist.
 
 Notation: n odd, sigma(n) the sum of divisors, I(n) = sigma(n)/n the abundancy
