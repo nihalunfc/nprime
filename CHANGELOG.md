@@ -2,6 +2,7 @@
 
 ## Unreleased
 - Study P8, Pillai's conjecture with data: `nprime pillai` (pre-registered tests, census, counting law, gap growth, occupancy with hold-outs), paper draft in `docs/paper/pillai/`.
+- Study C, Collatz as an emergent system: `nprime collatz` (`nprime/collatz.py`, `collatz_figs.py`), write-up docs/research/COLLATZ.md, pre-registration docs/research/COLLATZ_PREREG.md, results docs/results/collatz/, figures docs/figures/collatz/.
 
 ## 1.0.0 (7 December 2026): Prime Atlas
 - New scenes: `twins` (twin primes on the Ulam spiral) and `gaussian` (Gaussian primes).
