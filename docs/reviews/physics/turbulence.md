@@ -1,0 +1,9 @@
+# Ranking intermittency models with a bridge test (v1.0 → v1.1): sound, claims softened
+
+**Pass 1.** The DNS snapshots stream from S3 at about 50 s each, so the full pipeline was not rerun; the committed `results.json` was checked against every table entry (exponents, model RMS, profile χ² for C, KL fits). The bridge relation was re-derived (η_h ∝ Re^−1/(1+h), m(q) = min_h[q(h−1)+C(h)]/(1+h), χ = 2m(2) − m(4)) and recomputed independently for She–Lévêque: χ = 0.1807 (paper 0.181) (`../physics-checks/turbulence_bridge_sl.py`). SL exponents in the table check against ζ_p = p/9 + 2(1 − (2/3)^{p/3}). The HVG i.i.d. law P(k) = (1/3)(2/3)^{k−2} is correct.
+
+**Changes.** (1) "SL excluded at 4.5σ and K62 at 2.1σ" used only the jackknife error of the measured slope; the error of each model's fitted parameters is not propagated. SL has no parameter and already misfits the Sabra exponents (RMS 0.045), so its failure is expected rather than a discrimination; log-Poisson and the p-model (0.8σ) are not separated. Text now says this. (2) Both DNS have k_max·η ≈ 1.0, marginal for derivative moments, so the flatness values and the DNS bridge slope 0.19 are lower estimates; added to Limitations.
+
+**Pass 2.** Inertial range at Re_λ ≈ 90 spans less than a decade (10η to 0.8L with L/η ≈ 95), so the 0.003 agreement between the two DNS is an agreement of ESS exponents at the same low Re_λ, not of asymptotic exponents; the paper says "moderate Re_λ". The log-Poisson fit for NREL runs to the C = 8 bound, consistent with "C not identified". The linear KL–flatness relation is labelled empirical, which is right: at small F−3 the Gram–Charlier estimate K²/48 is quadratic, so the linear law cannot hold all the way to Gaussian.
+
+**Open.** Gradient statistics at Re_λ ≳ 200 (JHTDB, BLASTNet) for the real test.
