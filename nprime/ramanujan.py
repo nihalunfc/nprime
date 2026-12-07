@@ -93,7 +93,7 @@ RAMANUJAN = [
          explained="no", primes="Directly about primes.", check="tau", refs=["https://en.wikipedia.org/wiki/Ramanujan_tau_function"]),
     dict(id="R11", area="mock theta", title="Mock theta functions (last letter, 1920)",
          source="Last letter to Hardy; lost notebook", claim="17 functions that behave like theta functions near roots of unity but are not; 'mock theta conjectures' and asymptotics.",
-         status="proven", by="Definition made precise by Zwegers 2002 (harmonic Maass forms); mock theta conjectures Hickerson 1988; f(q) asymptotics Bringmann & Ono 2006; 'not a theta function' Griffin, Ono & Rolen 2013.",
+         status="proven", by="Definition made precise by Zwegers 2002 (harmonic Maass forms); mock theta conjectures Hickerson 1988; Ramanujan's asymptotic for f(q) Dragonette 1952, exact formula (Andrews-Dragonette conjecture) Bringmann & Ono 2006; 'not a theta function' Griffin, Ono & Rolen 2013.",
          explained="yes since 2002, after 82 years without one",
          primes="Indirect. Physics: counting black-hole microstates in string theory (Dabholkar, Murthy & Zagier 2012), label THEORY (no experiment).",
          check="mock", refs=["Zwegers, PhD thesis (2002)", "Bringmann & Ono, Invent. Math. 165 (2006)", "Dabholkar, Murthy & Zagier, arXiv:1208.4074"]),
@@ -883,7 +883,7 @@ def check_misc(out, quick, pe, tau):
     ax.axhline(1, color=MUTED, ls=":")
     ax.set_xlabel("n")
     ax.set_ylabel("coefficient / Ramanujan's formula")
-    ax.set_title("R11  Mock theta f(q): 1920 guess, proven 2006")
+    ax.set_title("R11  Mock theta f(q): 1920 guess vs truth")
     ax = axs[1]
     dims = [e["dim"] for e in ex]
     ax.bar(range(len(dims)), [math.log10(e["bP"]) for e in ex], color=[RED if 691 in e["bernoulli_numerator_primes"] else BLUE for e in ex])
