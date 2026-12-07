@@ -32,6 +32,7 @@ nprime atlas2 --out atlas/ --upto 1e12          # phase 2a: twins, gaps, races, 
 nprime atlas3 --out atlas/ --upto 1e13 --work /tmp/w3   # phase 2b: past 10^12 (about 2.5 h on 4 cores)
 nprime creative --out creative/                 # phase 2b: new angles, time, nature, constants (about 4 min)
 nprime gallery --out gallery/                   # the explained web gallery: labelled, colour-coded figures (about 20 s)
+nprime bench --out bench/                       # Phase 5: N Prime Bench, tasks G C N K, every baseline (about 4 min)
 nprime candidates --out candidates/             # Phase 5: N Prime's own candidate equations N1-N4 (about 6 min)
 nprime constants --out constants/               # Phase 6: constants and primes, formula search vs random baseline (about 15 s)
 nprime zetaphys --out zetaphys/                 # Phase 6 K5: where zeta values / Euler products over primes enter physics (about 5 s)
@@ -57,6 +58,7 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.experiments` | Tests of the proposal's hypotheses H2–H6 and the prime structure factor |
 | `nprime.layouts`, `render`, `scenes` | Ulam, Sacks, polar (p, p), hexagonal, grids, wheels; splat or density rendering that scales to billions of points |
 | `nprime.constants` | Phase 6: constants catalogue (CODATA 2022, PDG 2024), proven prime products, QED series, running couplings, formula search with a random-constant null and Holm correction ([write-up](docs/research/CONSTANTS.md)) |
+| `nprime.bench` | Phase 5: N Prime Bench (NPB-1): held-out tasks for generators, counting, the n-th prime and prime constants, formula-track rules, ML baselines, Kaggle package ([write-up](docs/research/BENCH.md)) |
 | `nprime.candidates` | Phase 5: candidate equations N1–N4 (optimised quadratics, damped explicit formula, nth-prime locator, gap-coded prime constant), each scored against the classics ([write-up](docs/research/CANDIDATES.md)) |
 | `nprime.zeta_physics` | Phase 6 K5: catalogue of 26 places prime-built numbers enter physics (blackbody, Casimir, Bose–Einstein, BCS, QED, dimers…), each labelled theorem / law / theory / model / analogy and checked three ways ([write-up](docs/research/ZETA_PHYSICS.md)) |
 | `nprime.export` | PNG, GIF, MP4, WebM, wallpaper presets, watermark and metadata |
@@ -87,6 +89,10 @@ Four candidates designed from the faults above, scored on the same harness. Labe
 | N2: explicit formula, 1,000 zeros, sharp vs damped | error +34 at 10¹² vs −1,476 for R(x); damping rejected | Riemann's formula, measured |
 | N3: nearest prime to π_N⁻¹(n) | exact 41% of the time vs 0.3% for Cipolla (n ≤ 6.6×10⁵) | known approach, measured |
 | N4: gap-coded constant, p_{n+1} = p_n + 2⌊M_n x_n⌋ | 2.4–2.8× fewer digits than Fridman et al. (2019) for 10⁶ primes; still circular | N4u proven for all n; not found in the literature we searched |
+
+## N Prime Bench (NPB-1)
+
+A benchmark for finding better prime equations: four tasks with fixed training ranges and much larger held-out test ranges, leakage guards (fresh test draws, a formula grammar capped at about 400 bits), and baselines from the classics, N1–N4 and machine learning. Pure ML fails to extrapolate (gradient boosting and neural nets miss by 10³–10⁵ RH units at 10⁹–10¹²); the zeta zeros (N2, N3) lead tasks C and N. A theory-guided search found **N5 = n² + n + 231,112,550,010,887**, 19% more primes than N1 on held-out n. Details in [docs/research/BENCH.md](docs/research/BENCH.md).
 
 ## 3D lab and manifold tests
 

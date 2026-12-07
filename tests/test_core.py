@@ -186,3 +186,23 @@ def test_zeta_physics_checks():
     assert {"stefan-boltzmann", "casimir", "bcs-jump", "bec-tc", "qed-ae-2loop", "dimers", "wien-peak"} <= ids
     bad = [e["id"] for e in E if e["check"] and not e["check"]["pass"] and e["id"] != "primon-gas"]
     assert bad == []
+
+
+def test_bench_rules_and_scoring():
+    import pytest
+    from nprime import bench as B
+    _, _, rep = B.check_formula("li(x) - 0.5*sqrt(x)/log(x)", "x")
+    assert rep["ops"] <= B.MAX_OPS
+    for bad in ("isprime(x)", "x*" + "1234567890123456789", " + ".join(f"{k}*x**{k}" for k in range(3, 13))):
+        with pytest.raises(B.FormulaError):
+            B.check_formula(bad, "x")
+    # draws are reproducible and inside the held-out range
+    a, b = B.draw("C", 0), B.draw("C", 0)
+    assert a == b and min(a) >= B.SPEC["C"]["test_lo"] and max(a) <= B.SPEC["C"]["test_hi"]
+    assert B.draw("C", 1) != a
+    # rank-error metric: exact p_n scores 0, the next prime scores 1
+    s = B.score_N([7919.5, 7927.0], [1000, 1000], [7919, 7919])
+    assert s["rank_errors"] == [0, 1]
+    import numpy as np
+    B._ZEROS = np.array([14.134725141734693, 21.022039638771555, 25.010857580145688, 30.424876125859513])
+    assert B.nth_prime_exact(10**6) == 15485863
