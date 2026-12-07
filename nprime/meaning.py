@@ -1,4 +1,4 @@
-"""Phase 7E: meanings for mathematics with no known use.
+"""Phase 7M: meanings for mathematics with no known use.
 
 Each experiment takes a structure that is usually called "useless" and tests one
 concrete reading of it through the project's three lenses: emergence onset

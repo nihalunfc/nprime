@@ -192,7 +192,7 @@ def main(argv=None):
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
-    mn = sub.add_parser("meaning", help="phase 7E: meanings for maths with no known use (emergence, networks, entropy), figures m01-m09")
+    mn = sub.add_parser("meaning", help="phase 7M: meanings for maths with no known use (emergence, networks, entropy), figures m01-m09")
     mn.add_argument("--out", default="meaning")
     mn.add_argument("--quick", action="store_true", help="small sizes (CI, ~20 s)")
     mn.add_argument("--raw", default=None, help="reuse an M_meaning.json (figures only)")

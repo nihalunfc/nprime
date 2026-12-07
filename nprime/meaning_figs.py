@@ -1,4 +1,4 @@
-"""Figures m01-m08 for phase 7E (meanings for mathematics with no known use)."""
+"""Figures m01-m08 for phase 7M (meanings for mathematics with no known use)."""
 from __future__ import annotations
 
 import json

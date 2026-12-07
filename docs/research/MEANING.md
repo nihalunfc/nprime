@@ -1,8 +1,8 @@
-# Phase 7E: meanings for mathematics with no known use
+# Phase 7M: meanings for mathematics with no known use
 
 `nprime meaning --out DIR` (modules `nprime/meaning.py` + `nprime/meaning_figs.py`,
-about 4 minutes on 4 cores; `--quick` about 20 s) writes `M_meaning.json` and figures
-`m01`–`m09`. Numbers in this note: `docs/results/P7E_meaning.json`. All 11 built-in
+about 6 minutes on 4 cores; `--quick` about 20 s) writes `M_meaning.json` and figures
+`m01`–`m09`. Numbers in this note: `docs/results/P7M_meaning.json`. All 11 built-in
 checks pass (j(q) coefficients, p(100), mock theta f, freeness of the rotations,
 quadratic reciprocity, composition law of the octonions, the first eight irregular
 primes, Goodstein(3), tau(1..7) and Deligne's bound).
