@@ -72,7 +72,7 @@ For all 20,728 isogeny classes with 5,000 ≤ N < 10,000 we computed a_p for eve
 ## Reproduce
 
 ```
-pip install -e .
+pip install -e .[clay]   # python-sat for the P vs NP part
 nprime clay --part bsd --out clay/        # downloads ~130 MB of allbsd files to ~/.cache/nprime/ecdata
 nprime clay --part bsd --out clay/ --quick
 ```
