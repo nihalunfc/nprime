@@ -103,6 +103,7 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.entropic_time` | Study T1b: emergence of entropy-based time in a cavity model: history vs state entropy, entropy clocks, arrow from entropy production, entropy cost per tick ([write-up](docs/research/ENTROPIC_TIME.md)) |
 | `nprime.entropic_next` | Study T1b next steps: closed-form spread of entropic time, quantum history states with records for any cavity, Lyapunov spectrum of an interacting gas, many-body clock with partial records |
 | `nprime.paper_etime` | Figures for the T1b paper, `nprime etime-paper` ([paper](docs/paper/entropic-time/)) |
+| `nprime.record_time` | Study T1c: record time (elapsed time = distinguishable instants = 1 + expected records), record-probability law, Loschmidt reversal with records ([draft paper](docs/paper/record-time/)) |
 | `nprime.export` | PNG, GIF, MP4, WebM, wallpaper presets, watermark and metadata |
 
 ## Papers
