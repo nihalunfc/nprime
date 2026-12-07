@@ -74,5 +74,39 @@
   "deficit_modelB": -0.009866313267969495,
   "deficit_fit_c3": -0.009145217107073373,
   "c3_used": 0.47043862082627863
+ },
+ "addendum_stress": {
+  "made_utc": "2026-12-07T23:02:13.398175+00:00",
+  "note": "Stress test: three new windows between the old heights; predictions (models A, B and the c3 fit from v1.1) stored before computing the zeros.",
+  "c3_used": 0.47050210416421545,
+  "windows": [
+   {
+    "n0": 3000000000.0,
+    "K": 200000.0,
+    "T": 1051019101.8148787,
+    "Neff": 4.358072168568225,
+    "deficit_modelA": -0.02249067259913151,
+    "deficit_modelB": -0.019014821836837004,
+    "deficit_fit": -0.01680635524259734
+   },
+   {
+    "n0": 30000000000.0,
+    "K": 100000.0,
+    "T": 9367362223.361027,
+    "Neff": 4.861535736411102,
+    "deficit_modelA": -0.01802741378203432,
+    "deficit_modelB": -0.015438557272384745,
+    "deficit_fit": -0.013932534318757312
+   },
+   {
+    "n0": 300000000000.0,
+    "K": 50000.0,
+    "T": 84445754380.25227,
+    "Neff": 5.367624610103057,
+    "deficit_modelA": -0.014728502212000616,
+    "deficit_modelB": -0.012776509598047436,
+    "deficit_fit": -0.01168611025895475
+   }
+  ]
  }
 }
