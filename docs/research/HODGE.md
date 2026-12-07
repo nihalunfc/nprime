@@ -57,7 +57,7 @@ In every computed case, all Hodge classes of X_d^n are pair-decomposable exactly
 The mechanism is visible in the atoms: for each prime p | d there is an atom made of a full coset {x, x + d/p, …} of length p plus one entry, of length p+1. For d = 25, 49, 77 every longest atom has this shape. We expect the criterion to be classical (Shioda 1979, Ran 1980) but did not find it stated in this form.
 
 ### R3. The atom length A(d), exact (Computed; pattern = Observation)
-See `docs/results/H1_hodge.json` → `hilbert` and figure h06. Values computed (Normaliz; degrees missing from the table did not finish in our time budget, e.g. 48, 50, 52):
+See `docs/results/H1_hodge.json` → `hilbert` and figure h06. Values computed (Normaliz; degrees missing from the table did not finish in our time budget, e.g. 48):
 
 <!-- atom-table -->
 | d | A(d) | atoms | d | A(d) | atoms |
@@ -94,7 +94,7 @@ See `docs/results/H1_hodge.json` → `hilbert` and figure h06. Values computed (
 - A(d) = 2 for every prime.
 - Prime powers: A(9) = 4, A(25) = 6, A(49) = 8, A(27) = 10, A(8) = 6, A(16) = 10, A(32) = 18. Observation: A(p^k) = p^{k−1} + 1 for odd p and A(2^k) = 2^{k−1} + 2 for k ≥ 3. **The rule was read off these seven values and then predicted before computing four more: A(64) = 34, A(81) = 28, A(121) = 12, A(125) = 26. All four were confirmed** (`prime_power_predictions` in the JSON).
 - Two or more primes: A grows fast and irregularly: A(12) = 10, A(18) = 14, A(24) = 18, A(30) = 18, A(36) = 26, A(40) = 34, A(44) = 34.
-- **The degrees where the Hodge conjecture is still open below 65 (44, 51, 52, per Miranda–Movasati–Rufino–Villaflor 2026) are not distinguished by A(d).** A(44) = 34, but A(40) = 34 too; A(51) = 18 = A(57); the conjecture is proven for d = 40 and 57. (A(52) did not finish.) So atoms alone reduce X_44^n (all n) only to dimension ≤ 32, far weaker than the published reductions (to sixfolds) that use Aoki's standard cycles and lifts. **Negative result: the monoid structure of Hodge characters alone does not see where the conjecture is hard.**
+- **The degrees where the Hodge conjecture is still open below 65 (44, 51, 52, per Miranda–Movasati–Rufino–Villaflor 2026) are not distinguished by A(d).** A(44) = 34 and A(52) = 34, but A(40) = 34 and A(64) = 34 too; A(51) = 18 = A(57); the conjecture is proven for d = 40, 57 and 64. So atoms alone reduce X_44^n (all n) only to dimension ≤ 32, far weaker than the published reductions (to sixfolds) that use Aoki's standard cycles and lifts. **Negative result: the monoid structure of Hodge characters alone does not see where the conjecture is hard.**
 
 ### R4. How much of the (k,k) cohomology is Hodge, and who reaches it (Computed)
 - The share of h^{k,k}_prim that is Hodge at the Fermat point is 1 for d = 3, 4, 6 (only units ±1) and falls roughly like a power of d otherwise, with prime degrees at the bottom (figure h01).
