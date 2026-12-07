@@ -57,3 +57,20 @@ smallest odd member m satisfies m < 1 / (2^(L/a) - theta). For a = L = 1 this is
 | R0 bound | every cycle found in every run obeys theta^a < 2^L and m < 1/(2^(L/a) - theta) | no exception |
 | R1 resonance | for theta = 2^(L/a) - delta, (a, L) in {(2,1), (3,1), (4,1), (3,2), (5,2)}, delta in {0.0005 .. 0.016}: the number of (a, L)-cycles times delta is roughly constant (count ~ C/delta) | log-log slope of count vs delta within 20% of -1 for at least 4 of 5 pairs |
 | R2 | just above 2^(L/a) (theta = 2^(L/a) + delta) there are no (a, L)-cycles | none found |
+
+## Addendum C (7 December 2026, 6:02 PM ET), more tests of the loop law, before the run
+
+nihal asked for more tests. The list of resonances is fixed here, before any of them is measured.
+Pairs (a, L) coprime with 1 <= L < a <= 7 (all 2^(L/a) in (1, 2); 17 pairs, 12 of them never measured),
+plus four resonances above the threshold theta_c = 2, where most orbits escape:
+(a, L) = (3, 4) [2^(4/3) = 2.520], (2, 3) [2.828], (3, 5) [3.175], (1, 2) [4].
+For each pair, theta = 2^(L/a) - delta and 2^(L/a) + delta with delta in {1e-5, 3e-5, 1e-4, 3e-4, 1e-3, 3e-3, 1e-2}
+(theta = p/2^20). Every start n < 10^6 is followed; since Theorem 1 puts the smallest odd member of every
+(a, L)-loop below 1/delta, the counts are complete (all such loops) whenever 1/delta < 10^6.
+
+| Test | Prediction | Pass if |
+|---|---|---|
+| R3 slope | log-log slope of the (a, L)-loop count against delta is -1, fitted on points with count >= 5 | within 15% for at least 80% of the pairs with >= 3 such points |
+| R4 above theta_c | the same 1/delta law holds for the four resonances above 2 | slope within 15% for at least 3 of 4 |
+| R5 one-sided | no (a, L)-loop just above any 2^(L/a) | none (proven; checks the code) |
+| R6 constant | exploratory: how C(a, L) = count x delta depends on a and L | report only |
