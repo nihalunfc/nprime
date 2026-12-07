@@ -16,13 +16,13 @@
 
 \title{Hodge classes on Fermat varieties, diagonal K3 surfaces\\ and cyclotomic CM abelian varieties:\\ an exact census and where elementary constructions stop}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (draft v1.0)}
+\date{December 2026 \quad (draft v1.1)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We compute exactly the rational Hodge classes of three families on which the Hodge conjecture can be made fully explicit, and record where the elementary constructions of algebraic cycles stop. We do not prove or disprove the conjecture. For Fermat varieties $X_d^n$ we enumerate the Hodge characters of surfaces to degree $400$, fourfolds to $160$, sixfolds to $84$ and eightfolds to $36$, and sort each class by the largest indecomposable block (\emph{atom}) needed to build it through the inductive structure of Shioda and Katsura. The census reproduces every published value we checked, including the split $1751=1001+720+30$ of the primitive Hodge classes of the Fermat sextic fourfold, and an independent Hilbert-basis computation (Normaliz) agrees with the enumeration on all $175$ atom counts compared. We compute exactly the longest atom $A(d)$ of the monoid of Hodge characters of degree $d$ for every $d\le47$ and further degrees up to $125$; the Hodge conjecture for $X_d^n$ for every $n$ follows from the cases $n\le A(d)-2$. We find $A(d)=2$ for primes, observe $A(p^k)=p^{k-1}+1$ for odd $p$ and $A(2^k)=2^{k-1}+2$ ($k\ge3$), a rule that correctly predicted five values computed afterwards, and show that $A(d)$ does not single out the degrees $44,51,52$ where the conjecture is still open below $65$: a documented negative result. In every computed case, all Hodge classes come from linear subspaces exactly when $d$ is prime, $d=4$, or $d$ has no prime factor $\le n+1$. Reductions modulo primes reproduce the Shioda--Katsura picture of Tate classes. For the $14$ diagonal K3 surfaces we list $\rho=22-\varphi(\operatorname{lcm} a_i)$. For the $170$ Galois classes of CM types of $\mathbb{Q}(\zeta_m)$ with $\varphi(m)\le16$, exceptional (non-Lefschetz) Hodge classes first occur on simple abelian sixfolds, for $m=21,28,36$, in two-dimensional spaces, and on eightfolds for $m=32,40,48,60$. We relate the Fermat sextic count to $G_4$ flux in F-theory. Code and data are open.
+We compute exactly the rational Hodge classes of three families on which the Hodge conjecture can be made fully explicit, and record where the elementary constructions of algebraic cycles stop. We do not prove or disprove the conjecture. For Fermat varieties $X_d^n$ we enumerate the Hodge characters of surfaces to degree $400$, fourfolds to $160$, sixfolds to $84$ and eightfolds to $36$, and sort each class by the largest indecomposable block (\emph{atom}) needed to build it through the inductive structure of Shioda and Katsura. The census reproduces every published value we checked, including the split $1751=1001+720+30$ of the primitive Hodge classes of the Fermat sextic fourfold, and an independent Hilbert-basis computation (Normaliz) agrees with the enumeration on all $175$ atom counts compared. We compute exactly the longest atom $A(d)$ of the monoid of Hodge characters of degree $d$ for every $d\le47$ and further degrees up to $125$; the Hodge conjecture for $X_d^n$ for every $n$ follows from the cases $n\le A(d)-2$. We find $A(d)=2$ for primes, observe $A(p^k)=p^{k-1}+1$ for odd $p$ and $A(2^k)=2^{k-1}+2$ ($k\ge3$), a rule that correctly predicted five values computed afterwards, and show that $A(d)$ does not single out the degrees $44,51,52$ where the conjecture is still open below $65$: a documented negative result. In every computed case, all Hodge classes come from linear subspaces exactly when $d$ is prime, $d=4$, or $d$ has no prime factor $\le n+1$. We prove that for a prime $p\ge5$ dividing $m$, with all prime factors of $m$ at least $p$, the Fermat $(p-1)$-fold has at least $(p+1)!(m-p)/p$ Hodge classes not from linear subspaces, built from explicit coset characters, and observe equality in all $108$ computed cases; for $p=5$ this explains the law $144(m-5)$ found empirically in the project's baseline study. Reductions modulo primes reproduce the Shioda--Katsura picture of Tate classes. For the $14$ diagonal K3 surfaces we list $\rho=22-\varphi(\operatorname{lcm} a_i)$. For the $394$ Galois classes of CM types of $\mathbb{Q}(\zeta_m)$ with $\varphi(m)\le20$ that we enumerate, exceptional (non-Lefschetz) Hodge classes first occur on simple abelian sixfolds, for $m=21,28,36$, in two-dimensional spaces; they also occur in dimensions $8$, $9$ (including the prime $m=19$) and $10$, and depend only on the group $(\mathbb{Z}/m)^\times$ with its element $-1$. We relate the Fermat sextic count to $G_4$ flux in F-theory. Code and data are open.
 \end{abstract}
 
 \section{Introduction}
@@ -83,6 +83,23 @@ For surfaces this is Shioda's criterion $\gcd(d,6)=1$. For fourfolds it gives $\
 \caption{Share of Hodge classes of Fermat fourfolds (top) and sixfolds (bottom) by width. Prime degrees (p) are entirely width 2.}\label{fig:width}
 \end{figure}
 
+
+\paragraph{A counting law.} The project's baseline Clay study (online at \url{https://nihalsulaiman.com/n-prime/clay/}) observed that for $\gcd(m,6)=1$, $5\mid m$, $m\le199$, the Fermat fourfold $X_m^4$ has exactly $144(m-5)$ Hodge classes not coming from linear subspaces. We prove the lower bound in general, explain the constant, and extend the law to every prime $p\ge5$.
+
+\begin{proposition}\label{prop:law}
+Let $p\ge5$ be prime, $n=p-1$, and let $m$ be divisible by $p$ with every prime factor of $m$ at least $p$. Put $s=m/p$. For each $x\not\equiv0\pmod s$ the multiset
+\[\alpha_x=\{x,\ x+s,\ x+2s,\ \dots,\ x+(p-1)s,\ -px\}\subset\mathbb{Z}/m\]
+depends only on $x\bmod s$, has $p+1$ distinct non-zero entries, is a Hodge character of $X_m^{n}$, and does not split into pairs. Hence $X_m^{p-1}$ has at least $(p+1)!\,(m-p)/p$ Hodge classes not coming from linear subspaces; for $p=5$ this is $144(m-5)$.
+\end{proposition}
+\begin{proof}
+The coset sums to $px+s\,p(p-1)/2=px+m(p-1)/2\equiv px$, so the last entry makes the total $\equiv0$; replacing $x$ by $x+s$ changes $-px$ by $-m$. Entries are non-zero because $x\not\equiv0\pmod s$ and $px\not\equiv0\pmod m$. The last entry lies in the coset only if $(p+1)x\equiv0\pmod s$, impossible since every prime factor of $p+1$ is $<p$ and hence prime to $s$. For a unit $t$, $t\alpha_x=\alpha_{tx}$ as multisets (multiplication by $t$ permutes the multiples of $s$). With $r=tx\bmod s\in[1,s-1]$, the coset contributes $\sum_{k}\langle tx+ks\rangle=pr+m(p-1)/2$ and $\langle -ptx\rangle=m-pr$, a total of $m(p+1)/2=(k+1)m$ with $n=2k$: condition~\eqref{eq:hodge} holds. A pair inside the coset would need $2x\equiv0\pmod s$, and a pair with the last entry $(1-p)x\equiv0\pmod s$; both are impossible as $s$ is prime to $2$ and to $p-1$. There are $s-1$ classes $x\bmod s$, each giving $(p+1)!$ ordered characters.
+\end{proof}
+
+\begin{observation}
+Equality holds in every computed case: the number of Hodge classes of $X_m^{p-1}$ not from linear subspaces is exactly $(p+1)!\,(m-p)/p$ (and $0$ when $p\nmid m$) for all $108$ computed pairs $(p,m)$ ($p=5$: every such $m\le160$ and every $m\le255$ prime to $6$; $p=7$: every such $m\le84$ and $m=91,119$), and at the level of the Hilbert basis: the atoms of length $p+1$ number exactly $m/p-1$ for $m=25,35,55,65,85,121,125,169$ ($p=5,11,13$ as appropriate) and $49,77,91$ ($p=7$).
+\end{observation}
+The constant is therefore $144=6!/5$, and the next law is $5760(m-7)$ on sixfolds with all prime factors of $m$ at least $7$ (e.g.\ $5760\cdot42=241{,}920$ classes on $X_{49}^6$, as computed). Completeness, i.e.\ that no other non-linear Hodge characters exist, is the statement that would need a proof.
+
 \paragraph{Width composition.} Figure~\ref{fig:width} shows the share of each width. On fourfolds the share needing a genuine fourfold atom reaches $32\%$ at $d=60$; on sixfolds width-$8$ atoms first appear at $d=12$ and reach $12\%$ at $d=60$. The fraction of $h^{k,k}_{\rm prim}$ that is Hodge at the Fermat point is $1$ for $d=3,4,6$ (where $(\mathbb{Z}/d)^\times=\{\pm1\}$) and decreases with $d$, with prime degrees lowest.
 
 \begin{observation}
@@ -110,19 +127,22 @@ For $\sum x_i^{a_i}=0$ with $\sum1/a_i=1$ (the $14$ solutions; the K3 surfaces o
 
 \section{Cyclotomic CM abelian varieties}
 
-Let $A$ have CM by $\mathbb{Q}(\zeta_m)$ with CM type $\Phi$. $H^{2k}(A,\mathbb{C})$ has basis $e_S$, $S$ a $2k$-subset of the embeddings; $e_S$ gives a Hodge class iff $|tS\cap\Phi|=k$ for every unit $t$; the Lefschetz (divisor-generated) part is spanned by $S$ that split into Hodge pairs. We enumerate all $170$ Galois classes of CM types with $\varphi(m)\le16$.
+Let $A$ have CM by $\mathbb{Q}(\zeta_m)$ with CM type $\Phi$. $H^{2k}(A,\mathbb{C})$ has basis $e_S$, $S$ a $2k$-subset of the embeddings; $e_S$ gives a Hodge class iff $|tS\cap\Phi|=k$ for every unit $t$; the Lefschetz (divisor-generated) part is spanned by $S$ that split into Hodge pairs. We enumerate all $170$ Galois classes of CM types with $\varphi(m)\le16$ ($m\le60$), and the $224$ for $m=19,25,27,33,44$ ($\varphi(m)=18,20$). The conditions involve only the group $(\mathbb{Z}/m)^\times$ and its element $-1$, so fields with isomorphic pairs give identical results ($21,28,36$; $19,27$; $33,44$), as the table shows.
 
 \begin{table}[h]\centering\footnotesize
 \begin{tabular}{llll}\toprule
 $m$ & $g$ & primitive types with exceptional classes & exceptional dimension in $H^{2k}$\\\midrule
 21, 28, 36 & 6 & 2 Galois classes each & $H^6$: 2\\
 32 & 8 & 6 & four with $H^8$: 2; two with $H^4..H^{12}$: 4, 16, 28, 16, 4\\
-40, 48, 60 & 8 & 4 each & $H^4..H^{12}$: 4, 16, 28, 16, 4\\\bottomrule
+40, 48, 60 & 8 & 4 each & $H^4..H^{12}$: 4, 16, 28, 16, 4\\
+19, 27 & 9 & 3 each & $H^6..H^{12}$: 6, 18, 18, 6\\
+25 & 10 & none & --\\
+33, 44 & 10 & 22 each & $H^{10}$: 2\\\bottomrule
 \end{tabular}
-\caption{Exceptional Hodge classes on simple cyclotomic CM abelian varieties, $\varphi(m)\le16$. None occur for $g\le5$.}
+\caption{Exceptional Hodge classes on simple cyclotomic CM abelian varieties ($\varphi(m)\le16$, plus $m=19,25,27,33,44$). None occur for $g\le5$, nor for $m=17$ ($g=8$, cyclic group).}
 \end{table}
 
-None occur for $g\le5$, consistent with the known cases. The first occur on simple sixfolds, in two-dimensional spaces, the dimension of a space of Weil classes for an imaginary quadratic subfield. $\mathbb{Q}(\zeta_{21})=\mathbb{Q}(\zeta_{42})$ is the CM field in Mostaed's study~\cite{Mostaed} of Weil classes on abelian sixfolds, whose algebraicity is stated there to be open. We did not find a reference settling the specific CM sixfolds listed in our data; we flag them for experts.
+None occur for $g\le5$, consistent with the known cases. The first occur on simple sixfolds, in two-dimensional spaces, the dimension of a space of Weil classes for an imaginary quadratic subfield. $\mathbb{Q}(\zeta_{21})=\mathbb{Q}(\zeta_{42})$ is the CM field in Mostaed's study~\cite{Mostaed} of Weil classes on abelian sixfolds, whose algebraicity is stated there to be open. We did not find a reference settling the specific CM sixfolds listed in our data; we flag them for experts. One of the two $m=21$ types is the CM type of a simple factor of the Jacobian of the Fermat curve of degree $21$; the other types in the table are not Fermat-curve types. For the prime $m=19$ the exceptional types are likewise not of Fermat-curve type.
 
 \section{Physical meaning}
 

@@ -57,6 +57,7 @@ nprime gallery --out gallery/                   # the explained web gallery: lab
 nprime bench --out bench/                       # Phase 5: N Prime Bench, tasks G C N K, every baseline (about 4 min)
 nprime candidates --out candidates/             # Phase 5: N Prime's own candidate equations N1-N4 (about 6 min)
 nprime resist --out resist/                     # Phase 7C: why the primes resist a single useful formula (about 3.5 min)
+nprime opn --out opn/                           # Odd perfect numbers: spoofs to 2.25e18, odd n to 1e11, abundancy near 2 (about 35 min; --quick 10 s)
 nprime constants --out constants/               # Phase 6: constants and primes, formula search vs random baseline (about 15 s)
 nprime emergence --out emergence/               # Side study: group size where emergence begins (about 25 min; --quick 15 s)
 nprime emergence-real --cache data/ --out er/   # The onset rule on real data: fireflies, neurons (downloads ~1.2 GB to the cache, ~8 min)
@@ -96,6 +97,7 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.practical` | Phase 7D: N6 benchmarked in real systems: 4G/5G Zadoff–Chu lengths, cost of a wrong call, radar pulse trains, multi-PRF range (CRT), zeta-chirp sonar ([write-up](docs/research/PRACTICAL.md)) |
 | `nprime.nature`, `nprime.prime_uses` | Phase 7: natural systems reverse-engineered (X1–X6, N6) and prime-built physical systems vs alternatives (X7–X13) ([write-up](docs/research/NATURE.md)) |
 | `nprime.resist` | Phase 7C: why the primes resist a single useful formula: exact formulas and their circularity, addition vs multiplication, polynomial trap, Cramér model, parity problem, test vs factor timings ([write-up](docs/research/RESIST.md)) |
+| `nprime.opn`, `nprime.opn_figs` | Odd perfect numbers: Descartes-type spoofs (parity lemma, every odd square to 2.25e18), Tóth's set S, pseudo-prime exponents 2–8, negative bases, abundancy near 2, near-miss mechanism ([pre-registration](docs/research/OPN_PREREG.md), [write-up](docs/research/OPN.md)) |
 | `nprime.candidates` | Phase 5: candidate equations N1–N4 (optimised quadratics, damped explicit formula, nth-prime locator, gap-coded prime constant), each scored against the classics ([write-up](docs/research/CANDIDATES.md)) |
 | `nprime.emergence` | Side study: at what group size does a collective behaviour appear (percolation, Kuramoto with four frequency layouts, Watts cascades, Erdős–Kac to 10¹⁸), the twin test and the rule N* ≈ C ε^−(2β+γ) ([write-up](docs/research/EMERGENCE.md)) |
 | `nprime.emergence_he1` | Controlled test of H-E1: onset exponent vs discrepancy of 13 frequency layouts with identical spread; ν̄ ≈ 1/δ_D (r = 0.90), up to 5× fewer members near the threshold ([paper](docs/paper/emergence/)) |
@@ -109,7 +111,9 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.zeta_physics` | Phase 6 K5: catalogue of 26 places prime-built numbers enter physics (blackbody, Casimir, Bose–Einstein, BCS, QED, dimers…), each labelled theorem / law / theory / model / analogy and checked three ways ([write-up](docs/research/ZETA_PHYSICS.md)) |
 | `nprime.arrow` | Study T1: time, entropy, structure and observation. 12 experiments (bit-reversible gas, cat-map recurrence set by primes, Jarzynski/Crooks, Ising order and entropy budget, observer resolution, decoherence, measurement limits, emergence with N, primon gas, entropy of prime gaps to 10¹⁸ and the limit D = 0.1004119 bits, = Kerr's κ − ln 2) ([write-up](docs/research/TIME_ENTROPY.md)) |
 | `nprime.gapentropy` | Study T1c: entropy deficit of prime gaps. D to 30 digits, limit theorem for the Hardy–Littlewood model, three-point model, exact windows to 10³⁰ (sieve + strong BPSW), `nprime gapentropy` ([write-up](docs/research/GAP_ENTROPY.md)) |
+| `nprime.bosesaha` | Study B1: Bose and Saha counting in the integers. Exact Ω/ω/exponent statistics to 10¹⁰, condensation of prime factors into 2 (occupation 2/(p−2), scaling in x/2^k), Saha ladder, Fermi sea of squarefree numbers, partitions, NIST ionisation-energy tests, `nprime bosesaha` ([write-up](docs/research/BOSE_SAHA.md), [paper](docs/paper/bose-saha/)) |
 | `nprime.paper_gapentropy` | Figures and tables for the T1c paper, `nprime gapentropy-paper` ([paper](docs/paper/gap-entropy/)) |
+| `nprime.pillai` | Study P8: Pillai's conjecture with data. Census of c = a^x − b^y, counting law across 16 exponent pairs to 10⁴⁰, gap growth, occupancy and the Mordell local-density clustering of c ≤ 4·10⁸, Pillai's Waring condition, `nprime pillai` ([write-up](docs/research/PILLAI.md), [paper](docs/paper/pillai/)) |
 | `nprime.entropic_time` | Study T1b: emergence of entropy-based time in a cavity model: history vs state entropy, entropy clocks, arrow from entropy production, entropy cost per tick ([write-up](docs/research/ENTROPIC_TIME.md)) |
 | `nprime.entropic_next` | Study T1b next steps: closed-form spread of entropic time, quantum history states with records for any cavity, Lyapunov spectrum of an interacting gas, many-body clock with partial records |
 | `nprime.paper_etime` | Figures for the T1b paper, `nprime etime-paper` ([paper](docs/paper/entropic-time/)) |
@@ -119,6 +123,7 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 ## Papers
 
 - [Where formulas for the primes fail](docs/paper/synthesis/) (synthesis of the whole study: fault atlas, taxonomy, N1–N6, natural systems as sieve or resonance, why primes resist a formula). PDF: [main.pdf](docs/paper/synthesis/main.pdf).
+- [Odd perfect numbers through their near misses](docs/paper/odd-perfect/) (draft): Descartes-type spoofs to 2.25 × 10^18, Tóth's set S, the abundancy index near 2. PDF: [main.pdf](docs/paper/odd-perfect/main.pdf).
 - [Entropy-based time in a minimal cavity universe](docs/paper/entropic-time/) (study T1b).
 
 ## Phase 1 results

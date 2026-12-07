@@ -23,17 +23,23 @@ jobs:
           node web/constmap/test.cjs /tmp/cm/map-data.json
       - name: gap entropy (quick windows, sieve + BPSW)
         run: nprime gapentropy --quick --out /tmp/ge
+      - name: Bose and Saha study (quick, x to 1e7)
+        run: nprime bosesaha --quick --out /tmp/bs
       - name: Erdős problems (quick ranges)
         run: nprime erdos --quick --out /tmp/erdos
       - name: Mersenne and Fermat heuristics (quick)
         run: nprime mersenne --quick --out /tmp/mf
       - name: Harish-Chandra / Selberg (quick, T = 3000)
         run: nprime harish --quick --out /tmp/hc
+      - name: chakravala study (quick, d up to 10^5)
+        run: nprime chakravala --quick --out /tmp/ck
       - name: emergence study (quick grids)
         run: |
           nprime emergence --quick --out /tmp/em
           nprime he1 --quick --out /tmp/h1
           nprime emergence-paper --he1 /tmp/h1/raw.json --out /tmp/ep
+      - name: Pillai study (quick bounds)
+        run: nprime pillai --quick --out /tmp/pillai
       - name: meanings for maths with no known use (quick)
         run: nprime meaning --quick --out /tmp/mn
       - name: Turing robustness (quick)
@@ -50,6 +56,8 @@ jobs:
         run: |
           pip install PyNormaliz || true
           nprime hodge --quick --out /tmp/hodge
+      - name: odd perfect numbers (quick check, Toth counts, Descartes and Voight spoofs)
+        run: nprime opn --quick --out /tmp/opn
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10

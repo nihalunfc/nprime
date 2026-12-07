@@ -56,6 +56,15 @@ In every computed case, all Hodge classes of X_d^n are pair-decomposable exactly
 - sixfolds and eightfolds: only primes and 3, 4, 5 in range, as the rule predicts.
 The mechanism is visible in the atoms: for each prime p | d there is an atom made of a full coset {x, x + d/p, …} of length p plus one entry, of length p+1. For d = 25, 49, 77 every longest atom has this shape. We expect the criterion to be classical (Shioda 1979, Ran 1980) but did not find it stated in this form.
 
+### R2b. A counting law: 144(m − 5) and its generalisation (Proven lower bound; equality Observation)
+The project's baseline Clay study found empirically that for gcd(m, 6) = 1, 5 | m, m ≤ 199, the Fermat fourfold X_m^4 has exactly 144(m − 5) Hodge classes not from linear subspaces. Explanation and generalisation:
+
+**Proposition.** Let p ≥ 5 be prime, n = p − 1, p | m, and every prime factor of m at least p; s = m/p. For each x ≢ 0 (mod s) the character α_x = {x, x+s, …, x+(p−1)s, −px} is a Hodge character of X_m^{p−1} with p+1 distinct entries that does not split into pairs; α_x depends only on x mod s, and multiplying by a unit t gives α_{tx}. So there are at least (p+1)!·(m − p)/p non-linear Hodge classes. For p = 5: 6!·(m−5)/5 = **144(m − 5)**. For p = 7: **5760(m − 7)** on sixfolds.
+
+Proof sketch: the coset sums to px + m(p−1)/2, so the last entry closes the sum; for r = tx mod s the Hodge sum is pr + m(p−1)/2 + (m − pr) = m(p+1)/2 for every unit t; pairs would need 2x ≡ 0 or (p−1)x ≡ 0 (mod s), impossible since s is prime to 2 and p−1. Full proof in the paper.
+
+**Observation (equality).** The count is exact in all 108 computed (p, m) cases (p = 5: every such m ≤ 160 and every m ≤ 255 prime to 6; p = 7: every such m ≤ 84 and m = 91, 119; see `law` in the JSON), and at Hilbert-basis level the atoms of length p+1 number exactly m/p − 1 for m = 25, 35, 55, 65, 85, 125 (p = 5), 49, 77, 91 (p = 7), 121 (p = 11), 169 (p = 13). Proving that no other non-linear Hodge characters exist is the open step.
+
 ### R3. The atom length A(d), exact (Computed; pattern = Observation)
 See `docs/results/H1_hodge.json` → `hilbert` and figure h06. Values computed (Normaliz; degrees missing from the table did not finish in our time budget, e.g. 48):
 
@@ -113,10 +122,12 @@ For X_d^2 and X_d^4, d ∈ {5, …, 24}, and every prime p < 400:
 ρ = 22 − φ(lcm): ρ = 20 for (4,4,4,4), (2,6,6,6), (3,3,6,6); 18 for six surfaces; 16 for (2,3,9,18); 14 for (2,3,8,24), (2,3,10,15), (2,4,5,20); 10 for (2,3,7,42). The Hodge conjecture holds for all surfaces (Lefschetz), so this is statistics only.
 
 ### R7. Cyclotomic CM abelian varieties: exceptional classes first in dimension 6 (Computed; status of the classes Open to our knowledge)
-All 170 Galois classes of CM types of Q(ζ_m), φ(m) ≤ 16:
+All 170 Galois classes of CM types of Q(ζ_m), φ(m) ≤ 16 (m ≤ 60), plus 224 for m = 19, 25, 27, 33, 44 (φ = 18, 20). Only the group (ℤ/m)^× with its element −1 matters, so fields with isomorphic groups agree (21, 28, 36; 19, 27; 33, 44):
 - no exceptional Hodge classes in dimension g ≤ 5 (consistent with the Hodge conjecture being known there, by Markman 2025 and earlier work);
 - **g = 6**: for m = 21, 28, 36, two Galois classes of primitive (simple) CM types each carry a 2-dimensional space of exceptional Hodge classes in H^6, the dimension of a Weil-type space;
-- **g = 8**: m = 32, 40, 48, 60 have primitive CM types with exceptional classes, some only in H^8 (2-dimensional), others from H^4 on (4, 16, 28, 16, 4 in H^4…H^12).
+- **g = 8**: m = 32, 40, 48, 60 have primitive CM types with exceptional classes, some only in H^8 (2-dimensional), others from H^4 on (4, 16, 28, 16, 4 in H^4…H^12); m = 17 (cyclic) has none;
+- **g = 9**: m = 19 (prime) and 27: three Galois classes each, exceptional 6, 18, 18, 6 in H^6…H^12; **g = 10**: m = 25 none, m = 33 and 44: 22 types each with a 2-dimensional exceptional space in H^10.
+- One of the two m = 21 types is the CM type of a simple factor of the Jacobian of the Fermat curve of degree 21; the others listed are not Fermat-curve types.
 Q(ζ_21) = Q(ζ_42) is the field in Mostaed (2026), who studies Weil classes on abelian sixfolds with this CM and says their algebraicity is open. We did not find a reference that settles the specific CM sixfolds listed in `H1_hodge.json`. **Flag for experts.**
 
 ### R8. Physics (Computed numbers; interpretation from the literature)
