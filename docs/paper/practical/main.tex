@@ -23,7 +23,7 @@
 
 \title{Prime sizes in real signal-processing systems:\\ a spectral (zeta-zero) primality detector, its fail-safe errors,\\ and what a composite size costs}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026}
+\date{December 2026 (v1.1)}
 
 \begin{document}
 \maketitle
@@ -111,7 +111,7 @@ $K$ & $T$ & first wrong call $X$ & $X/(T\ln X)$ & false primes & missed primes &
 \caption{N6 ($Q=31$) on $2\leq n\leq3{,}500$. ``To $r$ RB'': the ZC length is right for every $\NRB\leq r$.}\label{tab:oracle}
 \end{table}
 
-\paragraph{Fixed sizes.} Every size in Table~\ref{tab:systems} other than 571, 839 and 1151 is below $37^2$ and is decided by the sieve alone. The three large PRACH lengths are classified correctly from $K=1{,}000$ on.
+\paragraph{Fixed sizes.} Every size in Table~\ref{tab:systems} other than 571, 839 and 1151 is below $37^2$, where the sieve already decides primality. As defined, N6 still asks for $S_T(n)>\tfrac12$ there, and this holds for all of these sizes from $K=250$ on (the first wrong call is at $173$ or above, and every one of its misses below $37^2$ is a prime the standards do not use). A variant that accepts every sieve survivor below $Q'^2$ without consulting the zeros would be exact there at any $K$. The three large PRACH lengths are classified correctly from $K=1{,}000$ on.
 
 \paragraph{Exact-range law.} The first wrong call $X$ satisfies $X/(T\ln X)=0.0705\pm0.0005$ across a twelvefold range of $T$ (Table~\ref{tab:oracle}), an empirical law for which we have no derivation of the constant. Since $K\approx(T/2\pi)\ln(T/2\pi e)$, covering the full NR range $12\times275=3{,}300$ needs $T\approx5{,}800$, about 5{,}400--6{,}000 zeros. This is roughly twelve times the number of primes below 3{,}300 (463): a plain table of the primes would be shorter than the zero table N6 needs.
 
