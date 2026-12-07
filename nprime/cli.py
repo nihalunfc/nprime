@@ -28,6 +28,7 @@
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
   nprime pillai --out pillai/            study P8: Pillai's conjecture with data (census, counting law, gaps, occupancy)
+  nprime bosesaha --out bosesaha/        study B1: Bose condensation of prime factors into 2, Saha ladder, Fermi sea, NIST tests
   nprime erdos --out erdos/              open Erdős problems #375 #458 #677 #850 by exhaustive computation (--quick for CI)
   nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
   nprime collatz --out collatz/          study C: Collatz (3x+1) as an emergent system: theta family, tree, entropy
@@ -143,6 +144,11 @@ def main(argv=None):
     ge_ = sub.add_parser("gapentropy", help="study T1c: entropy deficit of prime gaps, limit D, three-point model, windows to 10^30 (sieve + BPSW)")
     ge_.add_argument("--out", default="gapentropy")
     ge_.add_argument("--quick", action="store_true")
+    bs_ = sub.add_parser("bosesaha", help="study B1: Bose and Saha counting in the integers (condensation into 2, Saha ladder, Fermi sea, NIST)")
+    bs_.add_argument("--out", default="bosesaha")
+    bs_.add_argument("--cache", default=None, help="directory for the per-x histogram .npz files")
+    bs_.add_argument("--upto", type=_num, default=10**10, help="largest x (runs x = 1.25e8 * 2^j up to it, and x itself)")
+    bs_.add_argument("--quick", action="store_true")
     gp = sub.add_parser("gapentropy-paper", help="figures, number macros and table for the gap-entropy paper")
     gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
     gp.add_argument("--out", default="docs/paper/gap-entropy")
@@ -396,6 +402,14 @@ def main(argv=None):
         from .gapentropy import run as run_ge
         R = run_ge(args.out, quick=args.quick)
         print(f"D = {R['D']['bits']} bits; {len(R['windows'])} windows; gapentropy.json in {args.out}/")
+    elif args.cmd == "bosesaha":
+        from .bosesaha import run as run_bs
+        xs = [125 * 10**6 * 2**j for j in range(40) if 125 * 10**6 * 2**j <= args.upto]
+        if args.upto not in xs:
+            xs.append(args.upto)
+        R = run_bs(args.out, xs=xs, quick=args.quick, cache=args.cache)
+        X = max(R["runs"], key=int); r = R["runs"][X]
+        print(f"x = {X}: transition at k = 2 log log x = {r['two_L']:.2f}; c = {r['c_fit']:.3f}; figures in {args.out}/")
     elif args.cmd == "harish":
         from .harish import run as run_hc
         R = run_hc(args.out, T=args.T, quick=args.quick)
