@@ -6,7 +6,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,6 +25,8 @@ jobs:
         run: nprime gapentropy --quick --out /tmp/ge
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: zeta zeros vs nuclear spectra (quick Monte Carlo, public data)
+        run: nprime zetanuclear --quick --cache /tmp/zn_cache --out /tmp/zn
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10

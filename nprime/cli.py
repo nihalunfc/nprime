@@ -187,6 +187,12 @@ def main(argv=None):
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
+    zn = sub.add_parser("zetanuclear", help="study Z1: Riemann zeros vs real nuclear spectra (GOE/GUE/Poisson, calibrated)")
+    zn.add_argument("--cache", default="data/nuclear", help="download cache (never commit it)")
+    zn.add_argument("--out", default="zeta_nuclear")
+    zn.add_argument("--quick", action="store_true", help="few Monte Carlo repetitions (CI, ~4 min)")
+    zn.add_argument("--raw", default=None, help="reuse a results.json from an earlier run (figures only)")
+
     args = ap.parse_args(argv)
 
     if args.cmd == "count":
@@ -381,6 +387,19 @@ def main(argv=None):
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
             print(p)
 
+    elif args.cmd == "zetanuclear":
+        import json, os
+        from . import nuclear as ZN
+        from . import nuclear_figs as ZF
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = ZN.run(cache=args.cache, out=args.out, quick=args.quick)
+        ZF.all_figures(res, os.path.join(args.out, "fig"))
+        with open(os.path.join(args.out, "results.md"), "w") as f:
+            f.write(ZN.markdown(res))
+        print(f"wrote {args.out}/results.json, results.md and figures zn01-zn07")
     elif args.cmd == "emergence-real":
         import json, os
         from . import emergence_real as ER
