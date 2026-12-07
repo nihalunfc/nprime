@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Gm}{\Gamma}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\title{Hearing the Riemann zeros in class numbers:\\ an exact test of the Selberg explicit formula\\ for the modular surface to $x=3.6\times10^{9}$}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Selberg trace formula for $\Gm=\mathrm{PSL}(2,\mathbb Z)$ is Harish-Chandra's Plancherel theorem for $\mathrm{SL}(2,\mathbb R)$ transplanted to the modular surface. Its ``primes'' are the primitive closed geodesics, whose lengths are $2\operatorname{arccosh}(t/2)$ for integer traces $t\ge3$ and whose multiplicities are class numbers of indefinite binary quadratic forms. We compute the von~Mangoldt-weighted geodesic count $\psi_\Gm(x)$ \emph{exactly} for $x\le 3.6\times10^9$ (all $1.52\times10^9$ reduced forms of discriminant $t^2-4$, $t\le 60{,}000$, audited against an explicit cycle walk) and test the explicit formula term by term. (i)~Fitting the normalised error $E(u)=(\psi_\Gm(e^u)-e^u)e^{-u/2}$ with the first 50 Maass cusp forms gives coefficients $1.007,1.006,1.009,1.018,1.031,\dots$ against the prediction~$1$; a blind Fourier transform of $E$ recovers $r_1,\dots,r_4$ to within $0.013$. (ii)~After subtracting those 50 waves with coefficient~$1$ (nothing fitted), the residual shows peaks at $r=\gamma_k/2$, half the ordinates of the Riemann zeros, where the trace formula places the scattering resonances $s=\rho/2$. For the first six zeros the measured amplitude is $0.89$--$1.06$ times the prediction and the phase agrees to within $10^\circ$ ($2^\circ$ for five of them), 12--30 times above the level at control frequencies. The Riemann zeros can thus be read off from class numbers of indefinite forms, with their predicted size $x^{1/4}$ and phase. (iii)~$\psi_\Gm(x)-x$ has a persistent mean of $B\sqrt{x}$ with $B=-2.003\pm0.020$, stable from $10^3$ to $3.6\times10^9$: a Chebyshev-type bias for geodesics. (iv)~Negative results: 50 Maass waves explain only $12\%$ of the variance of $E$, and a free least-squares coefficient on the zeta part is undetermined; only the fixed-frequency windowed test sees it. Code and data are open.
+\end{abstract}
+
+\section{Introduction}
+
+Harish-Chandra's harmonic analysis on semisimple groups~\citep{HC1958a,HC1958b,Helgason1984} supplies the Plancherel density $r\tanh(\pi r)$ of $\mathrm{SL}(2,\mathbb R)$ (the inverse square of his $c$-function), the spherical functions, and the spherical transform. On a quotient $\Gm\backslash\mathbb H$ these become the Selberg trace formula~\citep{Selberg1956,Hejhal1983,Iwaniec2002}, which equates a sum over Laplace eigenvalues $\tfrac14+r_j^2$ (quantum energies of a free particle on the surface) with a sum over closed geodesics (classical periodic orbits). In physics this is the one case where Gutzwiller's periodic-orbit formula is exact~\citep{Gutzwiller1990}, and the modular surface is the standard example of \emph{arithmetic} quantum chaos: its level spacings are Poisson rather than GOE because geodesic lengths are exponentially degenerate~\citep{BGGS1992,Sarnak1995}.
+
+For the primes, the corresponding statement is the prime geodesic theorem $\psi_\Gm(x)\sim x$. Its error term has a long history (exponents $3/4$ Selberg; $35/48$ Iwaniec~\citep{Iwaniec1984}; $7/10$ Luo--Sarnak~\citep{LuoSarnak1995}; $25/36$ Soundararajan--Young~\citep{SoundYoung2013}; recent claims near $0.692$~\citep{Kaneko2024}), with $x^{1/2+\varepsilon}$ conjectured. The cusp of the modular surface makes scattering possible, and its scattering phase contains $\zeta(2s)$; the Riemann zeros therefore enter as resonances at $s=\rho/2$. This was known from Faddeev--Pavlov~\citep{FaddeevPavlov1972} and Gutzwiller~\citep{Gutzwiller1983} and is part of the divisor of the Selberg zeta function~\citep{Venkov1990,Hejhal1983}.
+
+Exact numerics of the explicit formula for $\Gm$ are rare in the literature we checked: the analytic papers above contain none, and spectral computations (Hejhal, Booker--Str\"ombergsson--Venkatesh~\citep{BSV2006}, the LMFDB~\citep{LMFDB}) go from geodesics to eigenvalues, not the other way. This note does the converse with exact arithmetic input and asks three questions. Does the explicit formula hold term by term on exact data? Are the Riemann-zero resonances, of relative size $x^{-1/4}$, visible? Does $\psi_\Gm(x)-x$ have a mean?
+
+\section{Exact counting from reduced forms}
+
+A hyperbolic element $\gamma=\begin{psmallmatrix}\alpha&\beta\\ \gamma'&\delta\end{psmallmatrix}\in\mathrm{SL}(2,\mathbb Z)$ with trace $t\ge3$ corresponds to the binary quadratic form $(\gamma',\delta-\alpha,-\beta)$ of discriminant $D=t^2-4$, and conjugation corresponds to proper equivalence of forms. So the conjugacy classes of trace $t$ are in bijection with the proper classes of forms (of every content) of discriminant $t^2-4$. Its norm is $N(P)=\lambda^2$ with $\lambda=(t+\sqrt{t^2-4})/2$, and $\Lambda(P)=\log N(P_0)=2\log\varepsilon$, where $\varepsilon$ is the totally positive fundamental unit of the order belonging to the primitive part of the form.
+
+Each proper class contains a cycle of Gauss-reduced forms $(a,b,c)$, $0<b<\sqrt D$, $\sqrt D-b<2|a|<\sqrt D+b$, and the reduction steps multiply to the unit: $\sum_{\text{cycle}}\log\frac{b+\sqrt D}{2|a|}=\log\varepsilon$~\citep{BuchmannVollmer2007}. Hence, with no need to separate the cycles,
+\begin{equation}
+c(t):=\sum_{\mathrm{tr}\,P=t}\Lambda(P)=2\!\!\sum_{(a,b,c)\ \text{reduced},\ b^2-4ac=t^2-4}\!\!\log\frac{b+\sqrt{t^2-4}}{2|a|},\qquad \psi_\Gm(x)=\sum_{\lambda_t^2\le x}c(t).\label{eq:ct}
+\end{equation}
+We enumerate the reduced forms by running over $b\equiv t\pmod 2$ and listing the divisors $a$ of $(D-b^2)/4$ from a smallest-prime-factor table. For $t\le 60{,}000$ ($x\le3.6\times10^9$) there are $1.52\times10^9$ reduced forms; the computation takes 237\,s on four cores. An independent routine walks every cycle explicitly for $t\le60$ and agrees to $10^{-9}$. As a check, $c(3)=\log\frac{7+3\sqrt5}{2}$ (one class, the cat map), and $\psi_\Gm(3.6\times10^9)/3.6\times10^9=1.0000367$.
+
+\section{The explicit formula}
+
+We use the explicit formula in the form
+\begin{equation}
+\psi_\Gm(x)=x+\sum_{j\ge1}2\Re\frac{x^{s_j}}{s_j}+\sum_{\rho}\frac{x^{\rho/2}}{\rho/2}+B\,x^{1/2}+(\text{lower order}),\qquad s_j=\tfrac12+ir_j,\label{eq:ef}
+\end{equation}
+understood after smoothing; $r_j$ are the Maass cusp forms of $\Gm$ (both parities) and $\rho=\tfrac12+i\gamma$ the nontrivial zeros of $\zeta$. With $u=\log x$ and the midpoint convention at jumps,
+\[
+E(u)=\frac{\psi_\Gm(e^u)-e^u}{e^{u/2}}=B+\sum_j2\Re\frac{e^{ir_ju}}{s_j}+\sum_\rho e^{-u/4}\,2\Re\frac{e^{i\gamma u/2}}{\rho/2}+\dots
+\]
+The Maass waves have constant amplitude $2/|s_j|$; the zeta waves decay like $e^{-u/4}$ and are $0.003$--$0.03$ in size over our range, against a total standard deviation of $1.4$.
+
+\subsection{Maass forms, term by term}
+We fit $E(u)$ at the $59{,}970$ jump points with $t\ge30$ by least squares with a free constant and a free cosine and sine coefficient for each of the first 50 Maass parameters from the LMFDB~\citep{LMFDB}. The prediction is cosine coefficient~1 and sine coefficient~0. Table~\ref{tab:maass} lists the first twelve. The first eight agree to within $4\%$. Pairs closer than the resolution $2\pi/19\approx0.33$ of our $u$-range (for example $19.4235/19.4847$) share their weight, as expected. A blind Fourier transform of $E$ (Figure~\ref{fig:spec}) has its first four peaks at $9.535$, $12.169$, $13.767$, $14.369$, against the true $9.5337$, $12.1730$, $13.7798$, $14.3585$. Below $r_1$ the spectrum is flat at $10^{-3}$ except for one small bump at $r\approx7.06$.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{ccc}\toprule
+$r_j$ (LMFDB) & cosine coef.\ (pred.\ 1) & sine coef.\ (pred.\ 0)\\\midrule
+\input{maass_table.tex}
+\bottomrule\end{tabular}
+\caption{Least-squares coefficients of the first twelve Maass waves in $E(u)$, $x\in[900,3.6\times10^9]$.}\label{tab:maass}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/h02_blind_spectrum.png}
+\caption{$|$Fourier transform$|$ of $E(u)$ on $u\in[6,22]$ (Hann window). Green ticks: LMFDB Maass parameters. The small bump at $7.06$, below the first Maass form, is the first Riemann zero (Section~\ref{sec:zeta}).}\label{fig:spec}
+\end{figure}
+
+\subsection{The Riemann zeros}\label{sec:zeta}
+The bump at $r\approx7.06$ lies where no cusp form exists, at $\gamma_1/2=7.0674$. To test the zeta term without fitting, we subtract $B$ and all 50 Maass waves with their predicted coefficient~1 and compute the Hann-windowed Fourier coefficient
+\[
+\hat R(r)=\frac{2}{\sum w}\sum_{v}w(v)\,R(v)\,e^{-irv},\qquad v\in[4,\log 3.6\times10^9],
+\]
+of the residual $R$ on a uniform grid, and the same quantity for the predicted zeta part (40 zeros). Table~\ref{tab:zeta} and Figure~\ref{fig:zeta} compare them. Control coefficients at 40 random frequencies in $[2,6]$, where nothing is predicted, have median $4.9\times10^{-4}$ and maximum $1.5\times10^{-3}$.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{cccccc}\toprule
+$k$ & $\gamma_k$ & $\gamma_k/2$ & $|\hat R|/|\text{pred.}|$ & phase error ($^\circ$) & signal / control\\\midrule
+\input{zeta_table.tex}
+\bottomrule\end{tabular}
+\caption{Windowed Fourier coefficient of the residual (data minus $B$ minus 50 Maass waves, nothing fitted) at $r=\gamma_k/2$, against the prediction from $\sum_\rho x^{\rho/2}/(\rho/2)$. Zeros 7 and 8 sit among unresolved Maass pairs above $r=20$.}\label{tab:zeta}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/h05_riemann_zeros_resonances.png}
+\caption{Residual spectrum (blue) and prediction from the Riemann-zero resonances (orange, dashed). Red lines: $\gamma_k/2$.}\label{fig:zeta}
+\end{figure}
+
+For the first six zeros the amplitude ratio is $0.89$--$1.06$ and the phase error at most $2.2^\circ$ for five of them ($9.5^\circ$ for the sixth). The input to $c(t)$ is integer arithmetic on quadratic forms; the only spectral input to the residual is the list of Maass parameters. We read this as a direct numerical observation, in class-number data, of the zeros of the Selberg zeta function at $s=\rho/2$. A free least-squares coefficient on the summed zeta part is \emph{not} determined ($-0.24$ with an error above $1$): the zeta waves are two orders of magnitude below the Maass noise, and only a test at fixed, known frequencies finds them.
+
+\begin{remark}
+The same procedure is a route from geodesics to $\zeta$: the first zero is located blind (peak of $|\hat E|$ in $(5.5,8.8)$) at $2\times7.063=14.126$, against $\gamma_1=14.1347$.
+\end{remark}
+
+\section{A bias of $-2\sqrt x$}
+The constant $B$ is $-2.003$ in the 50-wave fit, with block-scatter error $0.020$, and the plain mean of $E$ is stable across seven ranges from $10^3$ to $3.6\times10^9$ (Table~\ref{tab:bias}, Figure~\ref{fig:bias}). So $\psi_\Gm(x)$ runs on average $2\sqrt x$ below $x$. This is what a term $-x^{1/2}/(1/2)$ in \eqref{eq:ef} produces, that is, a logarithmic derivative $Z'/Z$ of the Selberg zeta function with residue $-1$ at $s=\tfrac12$, where $\Gm$ has no eigenvalue $\tfrac14$ but its scattering matrix has $\varphi(\tfrac12)=-1$. For ordinary primes, Chebyshev's $\psi(x)-x$ has no $\sqrt x$ term (the bias of $\theta$ comes from prime squares), so the geodesic count of the modular surface is biased in a way the primes are not. We have not found the constant $B=-2$ stated for $\Gm$ in the sources we checked, and we leave its derivation from the identity, elliptic, parabolic and scattering terms of the trace formula open.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{cccc}\toprule
+traces $t$ & $x$ & mean $E$ & s.d.\ $E$\\\midrule
+\input{bias_table.tex}
+\bottomrule\end{tabular}
+\caption{Mean of $E=(\psi_\Gm(x)-x)/\sqrt x$ over ranges of traces.}\label{tab:bias}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/h01_count_and_bias.png}
+\caption{Left: $\psi_\Gm(x)$ against $x$. Right: $E(u)$ with a running mean over 400 traces; dashed: $-2$.}\label{fig:bias}
+\end{figure}
+
+\section{What did not work}
+\begin{itemize}
+\item \emph{Truncation.} The 50 Maass waves remove only $12\%$ of the variance of $E$ (residual s.d.\ $1.334$ against $1.419$). The higher forms (Weyl's law gives $\sim r^2/12$ of them below $r$, each of amplitude $2/r$) carry most of the fluctuation, so no finite truncation predicts $\psi_\Gm$ pointwise.
+\item \emph{Free fitting of the zeta part.} See Section~\ref{sec:zeta}.
+\item \emph{Zeros above the seventh.} From $r=20$ up the Maass forms are denser than the resolution and the test loses its control.
+\end{itemize}
+
+\section{Harish-Chandra's other tools: a map}
+We surveyed where the rest of Harish-Chandra's toolkit is used. The Plancherel density enters the Weyl law of hyperbolic surfaces and the continuum limit of hyperbolic lattices in circuit QED~\citep{Kollar2019,Boettcher2020,MaciejkoRayan2021}. The $c$-function is a scattering amplitude in Calogero--Moser--Sutherland systems~\citep{OlshanetskyPerelomov1983}. Spherical transforms give heat kernels and Gaussian processes on hyperbolic and SPD spaces~\citep{Azangulov2023}. The HCIZ integral~\citep{HC1957,IZ1980} is standard in random matrices and inference~\citep{GuionnetMaida2005}. All are in active use. The gap we found is the one this note fills: exact arithmetic data pushed through the trace formula and compared term by term.
+
+\section{Status and reproducibility}
+\emph{Background, proven:} the trace formula, the prime geodesic theorem, zeros of $Z(s)$ at $s=\rho/2$. \emph{Numerical, new as far as we checked:} exact $\psi_\Gm$ to $3.6\times10^9$ from reduced forms; the term-by-term test of \eqref{eq:ef}; amplitude and phase of six Riemann-zero resonances in class-number data; $B=-2.003\pm0.020$. \emph{Open:} the derivation of $B$; larger $T$ (the cost grows like $T^2$; $T=2\times10^5$ is about an hour) and more Maass forms would reach higher zeros.
+
+Everything is reproduced by \texttt{nprime harish --out DIR} in \url{https://github.com/nihalunfc/nprime} (results in \texttt{docs/results/P7H\_harish\_chandra.json}).
+
+\begin{thebibliography}{99}\small
+\bibitem{HC1957} Harish-Chandra, Differential operators on a semisimple Lie algebra, Amer.\ J.\ Math.\ 79 (1957) 87--120.
+\bibitem{HC1958a} Harish-Chandra, Spherical functions on a semisimple Lie group I, Amer.\ J.\ Math.\ 80 (1958) 241--310.
+\bibitem{HC1958b} Harish-Chandra, Spherical functions on a semisimple Lie group II, Amer.\ J.\ Math.\ 80 (1958) 553--613.
+\bibitem{Helgason1984} S.~Helgason, \emph{Groups and Geometric Analysis}, Academic Press, 1984.
+\bibitem{Selberg1956} A.~Selberg, Harmonic analysis and discontinuous groups in weakly symmetric Riemannian spaces, J.\ Indian Math.\ Soc.\ 20 (1956) 47--87.
+\bibitem{Hejhal1983} D.~A.~Hejhal, \emph{The Selberg Trace Formula for PSL(2,R)}, Vol.~2, Lecture Notes in Math.\ 1001, Springer, 1983.
+\bibitem{Iwaniec2002} H.~Iwaniec, \emph{Spectral Methods of Automorphic Forms}, 2nd ed., AMS, 2002.
+\bibitem{Venkov1990} A.~B.~Venkov, \emph{Spectral Theory of Automorphic Functions and Its Applications}, Kluwer, 1990.
+\bibitem{Iwaniec1984} H.~Iwaniec, Prime geodesic theorem, J.\ Reine Angew.\ Math.\ 349 (1984) 136--159.
+\bibitem{LuoSarnak1995} W.~Luo, P.~Sarnak, Quantum ergodicity of eigenfunctions on PSL$_2(\mathbb Z)\backslash\mathbb H^2$, Publ.\ Math.\ IHES 81 (1995) 207--237.
+\bibitem{SoundYoung2013} K.~Soundararajan, M.~P.~Young, The prime geodesic theorem, J.\ Reine Angew.\ Math.\ 676 (2013) 105--120.
+\bibitem{Kaneko2024} I.~Kaneko, The prime geodesic theorem for the modular orbifold, arXiv:2402.12133.
+\bibitem{FaddeevPavlov1972} L.~D.~Faddeev, B.~S.~Pavlov, Scattering theory and automorphic functions, Proc.\ Steklov Inst.\ 27 (1972).
+\bibitem{Gutzwiller1983} M.~C.~Gutzwiller, Stochastic behavior in quantum scattering, Physica D 7 (1983) 341--355.
+\bibitem{Gutzwiller1990} M.~C.~Gutzwiller, \emph{Chaos in Classical and Quantum Mechanics}, Springer, 1990.
+\bibitem{BGGS1992} E.~B.~Bogomolny, B.~Georgeot, M.-J.~Giannoni, C.~Schmit, Chaotic billiards generated by arithmetic groups, Phys.\ Rev.\ Lett.\ 69 (1992) 1477.
+\bibitem{Sarnak1995} P.~Sarnak, Arithmetic quantum chaos, Israel Math.\ Conf.\ Proc.\ 8 (1995) 183--236.
+\bibitem{BSV2006} A.~R.~Booker, A.~Str\"ombergsson, A.~Venkatesh, Effective computation of Maass cusp forms, IMRN (2006) 71281.
+\bibitem{LMFDB} The LMFDB Collaboration, Maass forms on $\Gamma_0(1)$, \url{https://www.lmfdb.org/ModularForm/GL2/Q/Maass/}, accessed 7 Dec 2026.
+\bibitem{BuchmannVollmer2007} J.~Buchmann, U.~Vollmer, \emph{Binary Quadratic Forms}, Springer, 2007.
+\bibitem{Kollar2019} A.~J.~Koll\'ar, M.~Fitzpatrick, A.~A.~Houck, Hyperbolic lattices in circuit quantum electrodynamics, Nature 571 (2019) 45--50.
+\bibitem{Boettcher2020} I.~Boettcher, P.~Bienias, R.~Belyansky, A.~J.~Koll\'ar, A.~V.~Gorshkov, Quantum simulation of hyperbolic space with circuit QED, Phys.\ Rev.\ A 102 (2020) 032208.
+\bibitem{MaciejkoRayan2021} J.~Maciejko, S.~Rayan, Hyperbolic band theory, Sci.\ Adv.\ 7 (2021) eabe9170.
+\bibitem{OlshanetskyPerelomov1983} M.~A.~Olshanetsky, A.~M.~Perelomov, Quantum integrable systems related to Lie algebras, Phys.\ Rep.\ 94 (1983) 313--404.
+\bibitem{Azangulov2023} I.~Azangulov, A.~Smolensky, A.~Terenin, V.~Borovitskiy, Stationary kernels and Gaussian processes on Lie groups and their homogeneous spaces II, arXiv:2301.13088.
+\bibitem{IZ1980} C.~Itzykson, J.-B.~Zuber, The planar approximation II, J.\ Math.\ Phys.\ 21 (1980) 411--421.
+\bibitem{GuionnetMaida2005} A.~Guionnet, M.~Ma\"ida, A Fourier view on the R-transform and related asymptotics of spherical integrals, J.\ Funct.\ Anal.\ 222 (2005) 435--490.
+\end{thebibliography}
+\end{document}
