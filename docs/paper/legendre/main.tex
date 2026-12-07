@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\input{numbers.tex}
+
+\title{How far is Legendre's conjecture from failing?\\ Three independent routes: exact data, sieve models, and explicit theorems}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Legendre's conjecture asserts a prime between $n^2$ and $(n+1)^2$ for every $n\ge1$; Oppermann's and Andrica's conjectures are stronger. None is proved, even under the Riemann hypothesis, and none is proved here. We ask instead how close the conjecture comes to failing, and measure that margin by three routes that share no input. \emph{Route~1, exact data.} We compute the offset $\delta^+(n)$ of the first prime after $n^2$, and the offset $\delta^-(n)$ of the last prime before it, for every $n\le10^{\NoneE}$ (all primality decisions exact below $2^{64}$), in blocks of $10^6$ consecutive $n$ at $10^9,\dots,10^{16}$, and the exact number of primes $n^2+k$ with $n\le10^8$ for every $k\le100$. \emph{Route~2, models.} A square-aware sieve model, in which the true values $n^2+j$ are sieved by small primes, predicts the distribution and the extreme values of $\delta^+(n)$ with no fitted parameter. \emph{Route~3, theorems.} We make explicit what the Baker--Harman--Pintz theorem, Dusart's explicit bounds, the Riemann-hypothesis bound of Carneiro, Milinovich and Soundararajan, and Bazzanella's exceptional-set theorem guarantee. All three routes agree. The worst offset after $n^2$ stays below $\DoneMaxW\log^2(n^2)$ (largest $613$ for $n\le10^8$ and $1076$ near $n=10^{16}$), while Legendre allows $2n+1$; the model puts the chance of any failure beyond the verified range ($n\le7.05\cdot10^{13}$, Sorenson and Webster) below $10^{-10^{12}}$; and the best theorems guarantee only $\tfrac{44}{25}n\log n$ (under RH), short of Legendre's interval by a factor $\tfrac{22}{25}\log n$. Along the way we prove several small exact facts. For $n\ge3$, the distance from $n^2$ down to the previous prime is never a perfect square. The first prime after $n^2$ avoids one residue class modulo every odd prime not dividing $n$. Because of these facts, $\delta^+(n)\equiv1\pmod 3$ in about half of all cases, where a random starting point gives one third; the square-aware model reproduces this and a random-start model does not. The Bateman--Horn constants $C(k)$ for $x^2+k$ predict the 100 offset densities to \TtwoRms\% (root mean square), where ignoring them is off by \TtwoCramer\%. As an application, the published verification of Oppermann's conjecture makes the range $10^{24}$ of our earlier computation on Erd\H{o}s problem~\#458 unconditional.
+\end{abstract}
+
+\section{Introduction}
+
+Legendre's conjecture (L) is the third of Landau's four problems of 1912: for every $n\ge1$ the open interval $(n^2,(n+1)^2)$ contains a prime. Two stronger statements are standard.
+Oppermann's conjecture (O): for $n\ge2$ both $(n^2-n,n^2)$ and $(n^2,n^2+n)$ contain a prime.
+Andrica's conjecture (A): $\sqrt{p_{k+1}}-\sqrt{p_k}<1$ for all consecutive primes.
+Each of O and A implies L (Lemma~\ref{lem:impl}).
+
+What is known is far from L. Unconditionally there is a prime in $[x,x+x^{0.525}]$ for large $x$~\citep{BHP2001}, which gives primes between consecutive $k$-th powers only for $k>1/(1-0.525)\approx2.105$; explicit versions reach consecutive cubes for $n\ge\exp(\exp(32.537))$~\citep{Dudek2016,CullyHugill2023}. Chen proved that $(n^2,(n+1)^2)$ contains a number with at most two prime factors for large $n$~\citep{Chen1975}. Bazzanella proved that all but $O(N^{1/4+\varepsilon})$ of the intervals $[n^2,(n+1)^2]\subset[1,N]$ contain the expected number of primes, and under RH all but $O(f(N)\log^2N)$ for any $f\to\infty$~\citep{Bazzanella2000}. Even RH gives only a prime in $(x-\tfrac{22}{25}\sqrt x\log x,x]$~\citep{CMS2019}, a factor $\log x$ too long. On the computational side, all prime gaps below $4\cdot10^{18}$ are known~\citep{OeSHP2014}, which gives L for $n\le2\cdot10^9$, and Sorenson and Webster verified O, hence L, for $n\le3.33\cdot10^{13}$~\citep{SorensonWebster2024}, later reported to $7.05\cdot10^{13}$~\citep{Ziegler2026}.
+
+This paper does not extend that verification. It asks a different question: \emph{how large is the margin}, and do independent ways of measuring it agree? We use three routes, chosen to share no input (Section~\ref{sec:design}), state in advance what each should show~\citep{Prereg}, and report every test.
+
+\section{Design}\label{sec:design}
+
+\paragraph{Route 1 (exact data).} D1: $\delta^+(n)=q-n^2$ and $\delta^-(n)=n^2-p$, where $p<n^2<q$ are the neighbouring primes, for every $2\le n\le10^{\NoneE}$. D2: the same for $10^6$ consecutive $n$ from $10^k$, $k=9,\dots,16$. D3: for $k=1,\dots,100$, the exact number of $n\le10^8$ with $n^2+k$ prime, by a polynomial sieve over the roots of $x^2\equiv-k\pmod p$ for every $p\le10^8$. D4: the counts $c(n)=\pi((n+1)^2)-\pi(n^2)$ for $n\le10^5$, and the Andrica differences for all primes below $10^{10}$. Primality uses BPSW, which has no pseudoprime below $2^{64}$~\citep{FeitsmaGalway}; D1, D3 and D4 are therefore exact, and the D2 blocks above $2^{64}$ are used only for statistics.
+
+\paragraph{Route 2 (models).} For each $n$ the offsets $j=1,2,\dots$ are tested in order. M0 (Cram\'er): each $n^2+j$ is prime with probability $1/\log n^2$. M1 (random start): a uniform starting point $s\in[n^2,(n+1)^2)$; every $s+j$ with a prime factor $p\le100$ is composite, and every other one is prime with probability $q=\prod_{p\le100}(1-1/p)^{-1}/\log n^2$. M2 (square-aware): as M1 but with the true values $n^2+j$. M2 is Granville's refinement of Cram\'er's model~\citep{Granville1995} applied to the actual square. Because each survivor is prime independently, M2 gives the exact conditional tail $\Pr(\delta^+>K\mid n)=(1-q)^{S(n,K)}$, where $S(n,K)$ counts survivors among $n^2+1,\dots,n^2+K$; this gives the predicted distribution of the largest offset without simulating rare events.
+
+\paragraph{Route 3 (theorems).} For each available theorem we compute the offset it guarantees at $n=10^4,10^9,7.05\cdot10^{13},10^{20}$ and compare it with $2n+1$ and with the observed worst case.
+
+\paragraph{Pre-registered tests.} T1: zero failures of L, O and A by two routes. T2: the D3 counts match the Bateman--Horn prediction $C(k)\sum_{n\le N}1/\log(n^2+k)$ with root-mean-square relative error below $0.3\%$ and $|z|<4$, where
+\begin{equation}\label{eq:Ck}
+C(k)=\prod_{p>2,\ p\nmid k}\Bigl(1-\frac{(-k\,|\,p)}{p-1}\Bigr).
+\end{equation}
+T3: M2 fits the histogram of $u=\delta^+(n)/\log n^2$ in every D2 block with $\chi^2/\mathrm{dof}<3$ and beats M1 and M0 by $\Delta\chi^2>50$. T4: the largest $\delta^+(n)/\log^2 n^2$ lies in the M2 95\% band. T5: the theorem table. T6: the Erd\H{o}s \#458 tie-in. The pre-registration~\citep{Prereg} was committed before any data were computed; one disclosed pilot (a timing run) preceded it.
+
+\paragraph{Computing $C(k)$.} The product~\eqref{eq:Ck} converges slowly. With $D$ the fundamental discriminant of $\mathbb{Q}(\sqrt{-k})$, $(-k\,|\,p)=\chi_D(p)$ for odd $p\nmid k$, so
+\[
+C(k)=\frac{1}{L(1,\chi_D)}\prod_{p\mid 2k}\Bigl(1-\frac{\chi_D(p)}{p}\Bigr)^{-1}\prod_{p\nmid2k}\frac{1-\chi_D(p)/(p-1)}{1-\chi_D(p)/p},
+\]
+where $L(1,\chi_D)=2\pi h(D)/(w\sqrt{|D|})$ by the class number formula and the last product converges absolutely. This gives $C(1)=1.37281346287\ldots$, the Hardy--Littlewood constant for $n^2+1$; the plain product to $10^6$ is off in the fifth digit.
+
+\section{Exact facts}\label{sec:facts}
+
+\begin{lemma}\label{lem:impl}
+A implies L, and O implies L.
+\end{lemma}
+\begin{proof}
+If L fails at $n$, let $p<n^2$ and $q>(n+1)^2$ be the primes on either side of the empty interval. They are consecutive, and $\sqrt q-\sqrt p>(n+1)-n=1$, contradicting A. O directly gives a prime in $(n^2,n^2+n)\subset(n^2,(n+1)^2)$.
+\end{proof}
+
+\begin{lemma}[gap reduction]\label{lem:gap}
+If L fails at $n$, the prime gap containing $n^2$ has length at least $2n+3$; if O fails at $n$, it has length at least $n+2$. If A fails at $p_k$, then $p_{k+1}-p_k>2\sqrt{p_k}+1$.
+Consequently, since every prime gap below $4\cdot10^{18}$ has length at most $1476$~\citep{OeSHP2014}, L and O hold for $n\le1.99\cdot10^9$ and A holds for $p_{k+1}\le4\cdot10^{18}$, once the finitely many cases with $2n+3\le1476$, $n+2\le1476$ or $2\sqrt{p_k}+1<1476$ are checked directly.
+\end{lemma}
+\begin{proof}
+Neither $n^2$ nor $(n+1)^2$ is prime, so if L fails the neighbouring primes satisfy $p\le n^2-1$ and $q\ge(n+1)^2+1$, and $q-p\ge2n+3$. For O the same argument applies to an interval of $n-1$ integers bounded by non-primes or by $n^2$. For A, $\sqrt{p_{k+1}}-\sqrt{p_k}\ge1$ means $p_{k+1}\ge p_k+2\sqrt{p_k}+1$. The finite cases are checked by D1 and D4.
+\end{proof}
+
+\begin{lemma}[the left side never sits at a square distance]\label{lem:left}
+For $n\ge3$, $\delta^-(n)=n^2-p$ is never a perfect square.
+\end{lemma}
+\begin{proof}
+$\delta^-(n)\ne0$ because $n^2$ is not prime. If $n^2-p=m^2$ with $m\ge1$, then $p=(n-m)(n+m)$, so $n-m=1$ and $p=2n-1$. But by Bertrand's postulate there is a prime in $(2n-1,4n-2)$, and $4n-2\le n^2$ for $n\ge3$ (for $n=3$, $7\in(5,9)$), so the prime just below $n^2$ exceeds $2n-1$. Contradiction.
+\end{proof}
+
+\begin{lemma}[residue exclusions]\label{lem:res}
+Let $n\ge2$ and $q=n^2+\delta^+(n)$. Then $\delta^+(n)$ is odd if $n$ is even and even if $n$ is odd. For every odd prime $p\nmid n$ with $p<n^2$, $\delta^+(n)\not\equiv-n^2\pmod p$, and $-n^2$ runs over exactly the $(p-1)/2$ negatives of nonzero quadratic residues as $n$ varies.
+\end{lemma}
+\begin{proof}
+If $\delta^+(n)\equiv-n^2\pmod p$ then $p\mid q$, and $q>p$, so $q$ is not prime. Parity is the case $p=2$.
+\end{proof}
+
+For $p=3$ the lemma says: if $3\nmid n$ then $\delta^+(n)\not\equiv2\pmod 3$. So in two thirds of all $n$ the first prime is forced into two of the three classes, and a short computation in model M2 predicts about half of all offsets in the class $1\bmod3$, where a random start gives one third. This is tested in Section~\ref{sec:t3}.
+
+\begin{proposition}[what RH gives, explicitly]\label{prop:rh}
+Assume RH. Then for $n\ge2$, $\delta^+(n)\le\frac{22}{25}\sqrt{x}\log x$ with $x=n^2+\delta^+(n)$, so $\delta^+(n)\le\bigl(\tfrac{44}{25}+o(1)\bigr)n\log n$. This is smaller than $2n+1$ only when $\log n<\tfrac{25}{22}$, that is for no $n\ge4$. Hence RH alone, through any bound of the form $c\sqrt x\log x$, cannot give L; the shortfall at $n$ is a factor $\tfrac{22}{25}\log n$, equal to $28$ at $n=7.05\cdot10^{13}$.
+\end{proposition}
+\begin{proof}
+By~\citep{CMS2019}, for $x\ge4$ there is a prime in $(x-\tfrac{22}{25}\sqrt x\log x,x]$. Choose the least $x>n^2$ with $x-\tfrac{22}{25}\sqrt x\log x\ge n^2$; a prime lies in $(n^2,x]$, and $x-n^2\sim\tfrac{22}{25}n\cdot2\log n$.
+\end{proof}
+
+\begin{corollary}[almost all $n$, with the verified range]\label{cor:almost}
+The number of $n\le M$ for which L fails is $O(M^{1/2+\varepsilon})$ unconditionally and $O(f(M)\log^2M)$ under RH, for any $f\to\infty$; it is $0$ for $M\le3.33\cdot10^{13}$.
+\end{corollary}
+\begin{proof}
+Apply~\citep{Bazzanella2000} with $N=(M+1)^2$: there are $O(N^{1/4+\varepsilon})=O(M^{1/2+2\varepsilon})$ exceptional intervals, and under RH $O(f(N)\log^2N)$. The last part is~\citep{SorensonWebster2024}.
+\end{proof}
+
+\section{Route 1: exact data}\label{sec:data}
+
+\paragraph{T1 (two-route verification): passed.} Route A (Lemma~\ref{lem:gap} with the gap table) and route B (direct D1) both give no failure of L, O or A in their ranges, and agree on $n\le10^{\NoneE}$. Neither is new as verification; the agreement of two independent routes is the check. Lemma~\ref{lem:left} and Lemma~\ref{lem:res} hold for every $n$ in D1 and D2 (zero violations, as they must).
+
+\paragraph{The margin.} Over $n\le10^{\NoneE}$ the largest ratio $\delta^+(n)/(2n+1)$ is \DoneMaxRatio{} (at small $n$), and the largest offset is $\delta^+=\DoneMaxDP$ at $n=\DoneMaxDPn$, against an allowed $2n+1=\DoneMaxDPAllowed$ there. Normalised by the Cram\'er scale, the worst case is $w=\delta^+/\log^2(n^2)=\DoneMaxW$ at $n=\DoneMaxWn$ ($\delta^+=\DoneMaxWd$). On the left, the largest $\delta^-$ is $\DoneMaxDM$ at $n=\DoneMaxDMn$. The mean of $u=\delta^+/\log n^2$ is \DoneMeanU{} and of $\delta^-/\log n^2$ \DoneMeanV. Figure~\ref{fig:margin} shows the records against the Legendre line, the RH line and the Cram\'er scale: the records follow $\log^2 n$ while the allowed offset grows linearly.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\linewidth]{figs/l1_margin.pdf}
+\caption{The margin. Record offsets of the first prime after $n^2$ (blue, exact for $n\le10^8$) and the largest offsets in blocks of $10^6$ consecutive $n$ up to $10^{16}$ (orange), against what Legendre's conjecture allows ($2n+1$, red), what RH guarantees (grey dashed) and the Cram\'er scale $\log^2 n^2$ (green).}\label{fig:margin}
+\end{figure}
+
+\paragraph{T2 (offset densities): \TtwoPass.} For the 100 polynomials $x^2+k$ the observed counts match $C(k)\sum1/\log(n^2+k)$ with root-mean-square relative error \TtwoRms\%, root-mean-square $z=\TtwoRmsZ$ and largest $|z|=\TtwoMaxZ$ (Figure~\ref{fig:offsets}). The constants range from $C(\TtwoCminK)=\TtwoCmin$ to $C(\TtwoCmaxK)=\TtwoCmax$; ignoring them (Cram\'er) misses by \TtwoCramer\%. The $z$-scores use Poisson noise, which overstates the true spread (rms $z$ below 1): counts of primes in a polynomial sequence are sub-Poissonian, as are Goldbach partition counts~\citep{Goldbach2026}. This is the Bateman--Horn conjecture~\citep{BatemanHorn1962} for a hundred quadratics at once, and it is the reason the first prime after a square is not a random gap: offsets $k$ with $-k$ a non-residue for many small primes are favoured.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/l1_offsets.pdf}
+\caption{Left: density of primes $n^2+k$, $n\le10^8$, relative to the Cram\'er expectation (bars), and the Bateman--Horn constant $C(k)$ (dots). Right: $z$-scores of the counts against $C(k)\sum_{n}1/\log(n^2+k)$.}\label{fig:offsets}
+\end{figure}
+
+\paragraph{Interval counts and Andrica.} For $n\le10^5$ the count $c(n)$ divided by $(2n+1)/\log(n^2+n)$ has mean \DfourMean{} and standard deviation \DfourSd{} over the last $10^4$ intervals; its smallest value for $n\ge10$ is \DfourMin{} at $n=\DfourMinN$. Below $\AndricaX$ the Andrica difference has \AndricaRecs{} records, the last at $\sqrt{11}-\sqrt7=0.6709$, and its maximum in each decade falls like $\log^2p/(2\sqrt p)$ (Figure~\ref{fig:andrica}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/l1_andrica.pdf}
+\caption{Left: the largest Andrica difference $\sqrt{p_{k+1}}-\sqrt{p_k}$ in each decade of $p_k$ below $10^{10}$, against $\min(1476,\log^2p)/(2\sqrt p)$. Right: record lows of the normalised prime count between consecutive squares.}\label{fig:andrica}
+\end{figure}
+
+\section{Route 2: the square-aware model}\label{sec:t3}
+
+\paragraph{T3 (distribution): \TthreePassCount{} of \TthreeBlocks{} blocks pass.} Table~\ref{tab:t3} and Figure~\ref{fig:hist} compare the distribution of $u=\delta^+/\log n^2$ in each D2 block with the three models (20 bins of equal M2 probability, two-sample $\chi^2$, $10^5$ simulated $n$ per block). At $10^9$, $\chi^2/\mathrm{dof}$ is \TthreeLoMTwo{} for M2, \TthreeLoMOne{} for M1 and \TthreeLoMZero{} for M0; at the top block it is \TthreeHiMTwo, \TthreeHiMOne{} and \TthreeHiMZero. The residue test is the sharpest: the share of $\delta^+\equiv1\pmod3$ is \TthreeLoShareData{} in the data at $10^9$, \TthreeLoShareMtwo{} in M2 and \TthreeLoShareMone{} in M1 (\TthreeHiShareData, \TthreeHiShareMtwo, \TthreeHiShareMone{} at the top block), as Lemma~\ref{lem:res} implies. M2 is not exact: its mean of $u$ exceeds the data by about $0.01$ in every block, so the remaining $\chi^2/\mathrm{dof}$ of 1.3--2.8 is a real, small misfit. A sieve cut at $p\le100$ with independent survivors is a first-order model, and the same kind of residual in consecutive-prime statistics was removed in our earlier study by carrying the Hardy--Littlewood expansion to higher order~\citep{Anomaly2026}; we expect the same here but have not done it.
+
+\begin{table}[t]\centering\small
+\input{table_t3.tex}
+\caption{T3. Mean of $u=\delta^+(n)/\log n^2$ in each block of $10^6$ consecutive $n$ and in the three models, and $\chi^2$ (19 degrees of freedom) of the data against each model.}\label{tab:t3}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/l1_hist.pdf}
+\caption{Distribution of the first-prime offset after $n^2$ in units of $\log n^2$, data (black) against M0 (Cram\'er), M1 (random start, sieved) and M2 (square-aware), at the lowest and highest block.}\label{fig:hist}
+\end{figure}
+
+\paragraph{T4 (worst case): \TfourInside{} of \TfourTotal{} inside the band.} Table~\ref{tab:t4} and Figure~\ref{fig:worst} compare the largest $w=\delta^+/\log^2n^2$ in each decade of D1 and in each D2 block with the 95\% band M2 predicts for the same set of $n$, computed from the exact conditional tails. The three misses are informative rather than alarming. The decade $n<10^3$ is below the band because the model is poor at tiny $n$. The blocks at $10^{10}$ and $10^{16}$ sit just below their bands ($0.258$ against $0.26$, $0.198$ against $0.20$), and in most other rows the observed maximum lies in the lower half of the band: M2, like Cram\'er's model for ordinary prime gaps~\citep{Anomaly2026}, slightly overestimates the extremes. The error is on the safe side for Legendre's conjecture.
+
+\begin{table}[t]\centering\small
+\input{table_t4.tex}
+\caption{T4. Largest normalised offset $w$ and the M2 95\% prediction band for the same range.}\label{tab:t4}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\linewidth]{figs/l1_worst.pdf}
+\caption{Observed worst normalised offset (black) against the M2 95\% band (blue) for each decade of $n\le10^8$ and each block of $10^6$ at $10^9,\dots,10^{16}$.}\label{fig:worst}
+\end{figure}
+
+\paragraph{Failure probability.} In M2 the chance that the interval $(n^2,(n+1)^2)$ is empty is $(1-q)^{S(n,2n+1)}$ with $S\approx(2n+1)\prod_{p\le100}(1-1/p)$. At $n=2\cdot10^9$ this is $10^{\FailTwoE\times10^6}$, and at the end of the verified range, $n=7.05\cdot10^{13}$, it is $10^{\FailSW\times10^{12}}$; the sum over all larger $n$ is dominated by its first term. Cram\'er's model gives the same order. A counterexample to L would therefore need a structure that no random model of the primes contains: a prime-free stretch of length about $2\sqrt x$ near $x$, against the $O(\log^2x)$ these models allow.
+
+\section{Route 3: what theorems guarantee}
+
+Table~\ref{tab:t5} lists the offset that each result guarantees. Only Proposition~\ref{prop:rh} (RH) comes within a logarithm of what L needs; Baker--Harman--Pintz is off by a factor $n^{0.05}$, Dusart's explicit bound~\citep{Dusart2018} by $n/\log^3n^2$. None of them is close to the observed worst case of order $\log^2n$, which is what Cram\'er's conjecture~\citep{Cramer1936} would give and would prove L for large $n$.
+
+\begin{table}[t]\centering\small
+\input{table_t5.tex}
+\caption{T5. Length after $n^2$ within which each result guarantees a prime. RH: Carneiro--Milinovich--Soundararajan; BHP: Baker--Harman--Pintz, for $x$ beyond an unspecified $x_0$; Dusart: $(x,x(1+1/\log^3x)]$ for $x\ge89693$.}\label{tab:t5}
+\end{table}
+
+\section{Where the routes agree}
+
+The three routes measure the same margin in different units, and they agree on three points.
+(i) \emph{Size.} Data: the worst offset after $n^2$ is at most $\DoneMaxW\log^2n^2$ up to $10^8$ and in every block to $10^{16}$. Model: M2 predicts the same order, with a band that contains 11 of the 14 observed maxima and errs, slightly, towards larger values. Theorem: Cram\'er's conjecture, the only statement of this strength, is unproved; the proven bounds are polynomially weaker. All three put the worst case at $O(\log^2 n)$, a vanishing fraction of $2n+1$.
+(ii) \emph{Structure.} Data: the share of offsets $\equiv1\pmod3$ is about one half. Model: M2 reproduces it and M1 does not. Theorem: Lemma~\ref{lem:res} explains it exactly. The first prime after a square is shaped by quadratic residues, not by a random walk.
+(iii) \emph{Exceptions.} Data: none to $10^8$ here and to $7.05\cdot10^{13}$ in the literature. Model: probability below $10^{-10^{12}}$ beyond. Theorem: at most $O(M^{1/2+\varepsilon})$ exceptions up to $M$ (Corollary~\ref{cor:almost}). The three statements are logically independent, and each would have to be wrong for L to fail at an accessible height.
+
+\section{Application: Erd\H{o}s problem \#458}
+
+In earlier work~\citep{Erdos458} we showed that $\mathrm{lcm}(1,\dots,p_{k+1}-1)<p_k\,\mathrm{lcm}(1,\dots,p_k)$ for every $p_{k+1}\le4\cdot10^{18}$ unconditionally, and up to $10^{24}$ under the hypothesis that no prime gap below $10^{24}$ contains two prime squares. That hypothesis follows from L for all $n\le10^{12}$: if $p^2<q^2$ are squares of consecutive primes in one gap, L at $n=p$ puts a prime in $(p^2,(p+1)^2)\subset(p^2,q^2)$. Since L is verified for $n\le3.33\cdot10^{13}$~\citep{SorensonWebster2024}, the hypothesis holds below $(3.33\cdot10^{13})^2\approx1.1\cdot10^{27}$, and the \#458 inequality holds \emph{unconditionally} for all $p_{k+1}\le10^{24}$. The remaining limit is the range of our search over higher prime powers, not Legendre.
+
+\section{Limits and what is new}
+
+Nothing here proves L, O or A, and no route can: data stop at a finite height, models are not theorems, and the theorems are a logarithm short even on RH. What is new is the measurement of the margin by independent routes with a fixed design; the exact facts of Section~\ref{sec:facts} (elementary, but we have not found Lemma~\ref{lem:left} stated); the distribution of the first prime after a square and its explanation by quadratic residues; a simultaneous Bateman--Horn test for $x^2+k$, $k\le100$, to $10^{16}$; and the unconditional \#458 range. Verification of L itself is due to Oliveira e Silva, Herzog and Pardi and to Sorenson and Webster.
+
+\paragraph{Reproducibility.} \texttt{nprime legendre --out DIR} (about \RunMinutes{} minutes on 4 cores) and \texttt{nprime legendre-paper --data DIR} regenerate every number, table and figure; code at \url{https://github.com/nihalunfc/nprime}; pre-registration \texttt{docs/research/LEGENDRE\_PREREG.md}.
+
+\begin{thebibliography}{99}
+\bibitem[Baker et~al.(2001)]{BHP2001} R.~C. Baker, G.~Harman, J.~Pintz, The difference between consecutive primes, II, \emph{Proc. London Math. Soc.} 83 (2001) 532--562.
+\bibitem[Bateman and Horn(1962)]{BatemanHorn1962} P.~T. Bateman, R.~A. Horn, A heuristic asymptotic formula concerning the distribution of prime numbers, \emph{Math. Comp.} 16 (1962) 363--367.
+\bibitem[Bazzanella(2000)]{Bazzanella2000} D.~Bazzanella, Primes between consecutive squares, \emph{Arch. Math.} 75 (2000) 29--34.
+\bibitem[Carneiro et~al.(2019)]{CMS2019} E.~Carneiro, M.~B. Milinovich, K.~Soundararajan, Fourier optimization and prime gaps, \emph{Comment. Math. Helv.} 94 (2019) 533--568.
+\bibitem[Chen(1975)]{Chen1975} J.~R. Chen, On the distribution of almost primes in an interval, \emph{Sci. Sinica} 18 (1975) 611--627.
+\bibitem[Cram\'er(1936)]{Cramer1936} H.~Cram\'er, On the order of magnitude of the difference between consecutive prime numbers, \emph{Acta Arith.} 2 (1936) 23--46.
+\bibitem[Cully-Hugill(2023)]{CullyHugill2023} M.~Cully-Hugill, Primes between consecutive powers, \emph{J. Number Theory} 247 (2023) 100--117.
+\bibitem[Dudek(2016)]{Dudek2016} A.~W. Dudek, An explicit result for primes between cubes, \emph{Funct. Approx.} 55 (2016) 177--197.
+\bibitem[Dusart(2018)]{Dusart2018} P.~Dusart, Explicit estimates of some functions over primes, \emph{Ramanujan J.} 45 (2018) 227--251.
+\bibitem[Feitsma and Galway]{FeitsmaGalway} J.~Feitsma, W.~Galway, Tables of pseudoprimes base 2 below $2^{64}$ (2013); with them, BPSW is exact below $2^{64}$.
+\bibitem[Granville(1995)]{Granville1995} A.~Granville, Harald Cram\'er and the distribution of prime numbers, \emph{Scand. Actuar. J.} (1995) 12--28.
+\bibitem[Oliveira e~Silva et~al.(2014)]{OeSHP2014} T.~Oliveira e Silva, S.~Herzog, S.~Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$, \emph{Math. Comp.} 83 (2014) 2033--2060.
+\bibitem[Sorenson and Webster(2024)]{SorensonWebster2024} J.~P. Sorenson, J.~Webster, An algorithm and computation to verify Legendre's conjecture up to $3.33\cdot10^{13}$, ANTS XVI (2024); arXiv:2401.13753.
+\bibitem[Ziegler(2026)]{Ziegler2026} Weakening the Legendre conjecture, arXiv:2602.22502 (2026), which cites the verification to $N=7.05\cdot10^{13}$.
+\bibitem[Sulaiman(2026a)]{Erdos458} N.~V. Sulaiman, Open Erd\H{o}s problems \#375, \#458, \#677, \#850 by exhaustive computation, N~Prime study (2026), \url{https://nihalsulaiman.com/n-prime/erdos/}.
+\bibitem[Sulaiman(2026c)]{Anomaly2026} N.~V. Sulaiman, A pre-registered search for deviations from the Hardy--Littlewood conjectures in 4.8 billion primes up to $3\cdot10^{18}$, N~Prime study A1 (2026), \url{https://nihalsulaiman.com/n-prime/anomaly/}.
+\bibitem[Sulaiman(2026d)]{Goldbach2026} N.~V. Sulaiman, The structure of Goldbach partitions, N~Prime study GB1 (2026), \url{https://nihalsulaiman.com/n-prime/goldbach/}.
+\bibitem[Sulaiman(2026b)]{Prereg} N.~V. Sulaiman, Pre-registration of study L1, \texttt{docs/research/LEGENDRE\_PREREG.md}, nprime repository, commit adae3a7 (7 Dec 2026).
+\end{thebibliography}
+\end{document}

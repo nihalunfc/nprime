@@ -96,7 +96,7 @@ def figures(R, A, out):
     n = np.logspace(0.3, 16.2, 300)
     ax.loglog(n, 2 * n + 1, color=RED, lw=1.5, label=r"Legendre allows $2n+1$")
     ax.loglog(n, 44 / 25 * n * np.log(n), color=GREY, lw=1, ls="--", label=r"RH guarantees $\approx (44/25)\,n\log n$ (CMS 2019)")
-    ax.loglog(n, (2 * np.log(n)) ** 2, color=GREEN, lw=1, ls=":", label=r"Cram\'er scale $\log^2(n^2)$")
+    ax.loglog(n, (2 * np.log(n)) ** 2, color=GREEN, lw=1, ls=":", label=r"Cramér scale $\log^2(n^2)$")
     ax.loglog(rec[:, 0], rec[:, 1], "o", ms=2.5, color=BLUE, label=r"record $\delta^+(n)$, $n\leq 10^8$ (exact)")
     blk = [(int(k), v["max_dp"]) for k, v in R["D2"].items()]
     ax.loglog([v[0] for _, v in blk], [v[1] for _, v in blk], "s", ms=3.5, color=ORANGE,
@@ -111,11 +111,13 @@ def figures(R, A, out):
     ks = sorted(R["D2"], key=int)
     fig, axs = plt.subplots(1, 2, figsize=(6.6, 2.8))
     for ax, k in zip(axs, (ks[0], ks[-1])):
-        x = 0.5 * (UBINS[1:] + UBINS[:-1])
-        h = np.array(R["D2"][k]["hist_u"], float); h /= h.sum() * 0.05
+        rb = lambda a: np.asarray(a, float).reshape(-1, 5).sum(1)
+        E = UBINS[::5]
+        x = 0.5 * (E[1:] + E[:-1])
+        h = rb(R["D2"][k]["hist_u"]); h /= h.sum() * 0.25
         ax.semilogy(x, np.maximum(h, 1e-9), color="k", lw=1.2, label="data")
         for m, c in (("M0", GREY), ("M1", ORANGE), ("M2", BLUE)):
-            g = np.array(R["models"][k][m], float); g /= g.sum() * 0.05
+            g = rb(R["models"][k][m]); g /= g.sum() * 0.25
             ax.semilogy(x, np.maximum(g, 1e-9), color=c, lw=0.9, label=m)
         ax.set_xlim(0, 8); ax.set_ylim(1e-4, 2)
         ax.set_title(f"$n\\in[10^{{{k}}},10^{{{k}}}+10^6)$", fontsize=8)
