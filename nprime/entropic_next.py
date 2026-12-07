@@ -1,6 +1,6 @@
 """Study T1b, part 3: analytic results, an interacting gas and a quantum many-body clock.
 
-Continues the entropy-based time model (V. S. Nihal; see entropic_time.py):
+Continues the entropy-based time model (Nihal Vellaramkallingal Sulaiman; see entropic_time.py):
 
 * A1 closed form for the spread of entropic time read from a single history (D1).
      For a walk on a graph with uniform moves, -ln P(history) = sum_k ln deg(s_k), an additive

@@ -1,4 +1,4 @@
-"""Figures for the paper "Entropy-based time in a minimal cavity universe" (V. S. Nihal).
+"""Figures for the paper "Entropy-based time in a minimal cavity universe" (Nihal Vellaramkallingal Sulaiman).
 
 ``nprime etime-paper --out docs/paper/entropic-time/figs`` writes four vector PDFs in a light,
 journal style (no watermark, no labels) from the same simulations as ``nprime etime``.
