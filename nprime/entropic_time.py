@@ -1,15 +1,14 @@
-"""Study T1b: "Emergence of Entropy based Time" (V S. Nihal, about 2021), tested.
+"""Study T1b: emergence of entropy-based time (Nihal Sulaiman; model first formulated about 2021).
 
-Nihal's model: one particle in a closed cavity with x + 1 allowed places. Each
-unit of time it jumps to one of the other x places with probability 1/x. After
-n jumps there are W = x^n equally likely histories, so Boltzmann's formula gives
-S = k ln W = k n ln x: entropy proportional to the number of time units.
-(The note writes x^n = e^{n ln(x^n)}; the correct identity is x^n = e^{n ln x},
-which keeps the linear result with C = k ln x.)
+The cavity model: one particle in a closed, static cavity with x + 1 allowed
+places. Each unit of time it jumps to one of the other x places with
+probability 1/x. After n jumps there are W = x^n equally likely histories, so
+Boltzmann's formula gives S = k ln W = k n ln x = C n with C = k ln x: entropy
+grows in proportion to the number of time units.
 
-``nprime etime --out DIR`` runs four experiments (about 20 s):
+``nprime etime --out DIR`` runs four experiments (about 40 s):
 
-* ET1 path entropy vs state entropy: Nihal's complete-graph model and a
+* ET1 path entropy vs state entropy: the cavity model (complete graph) and a
        3D cavity with nearest-neighbour moves. Path (history) entropy grows
        linearly forever (the Kolmogorov-Sinai / entropy rate); the entropy of
        where the particle *is* saturates after a few steps.
@@ -95,8 +94,8 @@ def et1(x=26, L=8, n=200):
     w = np.count_nonzero(Pc, 1).astype(float)
     s_eq = _H(w / w.sum())
     return dict(x=x, cavity_L=L, steps=n, cavity_state_entropy_equilibrium=round(s_eq, 4),
-                nihal_path_rate_nats=round(float(Pgp[-1] / n), 6), ln_x=round(math.log(x), 6),
-                nihal_state_entropy_after_1=round(float(Sg[1]), 6), nihal_state_entropy_max=round(math.log(x + 1), 6),
+                model_path_rate_nats=round(float(Pgp[-1] / n), 6), ln_x=round(math.log(x), 6),
+                model_state_entropy_after_1=round(float(Sg[1]), 6), model_state_entropy_max=round(math.log(x + 1), 6),
                 cavity_path_rate_nats=round(rate_c, 4), cavity_state_entropy_final=round(float(Sc[-1]), 4),
                 cavity_state_entropy_max=round(3 * math.log(L), 4),
                 mc_vs_exact_path_entropy_max_rel=round(float(np.max(np.abs(mc[1:] - Pcp[1:]) / Pcp[1:])), 4)), \
@@ -107,7 +106,7 @@ def fig_et1(path, D, R):
     plt = _plt()
     fig, axs = plt.subplots(1, 2, figsize=(16, 7.2), dpi=100)
     t = np.arange(D["n"] + 1)
-    for ax, (S, Pp, name) in zip(axs, ((D["Sg"], D["Pgp"], f"Nihal's model: x = {D['x']} other places"),
+    for ax, (S, Pp, name) in zip(axs, ((D["Sg"], D["Pgp"], f"The cavity model: x = {D['x']} other places"),
                                       (D["Sc"], D["Pcp"], f"3D cavity {D['L']}×{D['L']}×{D['L']}, moves to neighbours only"))):
         ax.plot(t, Pp, color=ORANGE, lw=2.6, label="entropy of the history (path)  S = k ln W")
         ax.plot(t, S, color=BLUE, lw=2.6, label="entropy of where the particle is now (state)")
@@ -117,13 +116,13 @@ def fig_et1(path, D, R):
         ax.set_title(name, fontsize=14.5)
         ax.legend(fontsize=10.5, loc="upper left")
     top = D["Pgp"][-1]
-    _note(axs[0], f"slope = ln x = {R['ln_x']:.3f}:  Nihal's S = C n", (150, D["Pgp"][150]), (95, 0.42 * top), color=ORANGE)
-    _note(axs[0], f"stuck near ln(x+1) = {R['nihal_state_entropy_max']:.2f} after 1 jump", (190, D["Sg"][190]), (70, 0.14 * top), color=BLUE)
+    _note(axs[0], f"slope = ln x = {R['ln_x']:.3f}:  S = C n", (150, D["Pgp"][150]), (95, 0.42 * top), color=ORANGE)
+    _note(axs[0], f"stuck near ln(x+1) = {R['model_state_entropy_max']:.2f} after 1 jump", (190, D["Sg"][190]), (70, 0.14 * top), color=BLUE)
     tp = D["Pcp"][-1]
     _note(axs[1], f"levels off at {R['cavity_state_entropy_final']:.2f} (equilibrium {R['cavity_state_entropy_equilibrium']:.2f} − ln 2:\n"
           "each step reaches only half the sites)", (185, D["Sc"][185]), (62, 0.13 * tp), color=BLUE, fontsize=11)
     _tag(axs[0], "Proven"); _tag(axs[1], "Proven")
-    fig.suptitle("ET1 · Nihal's S = C n is the entropy of the history, which grows forever; the entropy of the state stops",
+    fig.suptitle("ET1 · S = C n: the entropy of the history grows forever; the entropy of the state levels off",
                  x=0.02, ha="left", fontsize=17, fontweight="bold", color=INK)
     fig.subplots_adjust(top=0.8, wspace=0.22)
     return _finish(fig, path)
@@ -150,7 +149,7 @@ def et2(L=8, walkers=10_000, n=300, repeats=12, seed=1):
     rows = [dict(true=c, spread_clock_mean=round(float(np.mean(v)), 1), spread_clock_sd=round(float(np.std(v)), 1))
             for c, v in est.items()]
     return dict(walkers=walkers, repeats=repeats, rows=rows,
-                record_bits_per_tick_nihal_x26=round(math.log2(26), 4),
+                record_bits_per_tick_x26=round(math.log2(26), 4),
                 landauer_J_per_tick_300K=float(f"{1.380649e-23 * 300 * math.log(26):.3e}")), dict(est=est, n=n)
 
 
@@ -165,7 +164,7 @@ def fig_et2(path, D, R):
     ax.set_xlabel("true time (jumps)"); ax.set_ylabel("time read by the clock")
     ax.set_title("A spread-based clock stops when entropy saturates; a record-based clock never stops")
     ax.legend(fontsize=11.5, loc="upper left")
-    ax.text(0.98, 0.05, f"clock B's price: log₂ x bits of memory per tick ({R['record_bits_per_tick_nihal_x26']} bits for x = 26),\n"
+    ax.text(0.98, 0.05, f"clock B's price: log₂ x bits of memory per tick ({R['record_bits_per_tick_x26']} bits for x = 26),\n"
             "and erasing them later costs at least kT ln 2 per bit (Landauer)", transform=ax.transAxes, ha="right",
             color=MUTED, fontsize=11)
     _tag(ax, "Established physics")
@@ -202,7 +201,7 @@ def fig_et3(path, D, R):
     fig, axs = plt.subplots(1, 2, figsize=(16, 7.2), dpi=100)
     cols = {0.5: MUTED, 0.51: BLUE, 0.55: ORANGE, 0.7: AQUA}
     for p, a in D["acc"].items():
-        lab = f"p = {p}: σ = {D['sigma'][p]:.4f} k per step" if p != 0.5 else "p = 0.5 (Nihal's model): σ = 0"
+        lab = f"p = {p}: σ = {D['sigma'][p]:.4f} k per step" if p != 0.5 else "p = 0.5 (uniform jumps): σ = 0"
         axs[0].semilogx(D["ns"], a, "o-", color=cols[p], lw=2, ms=5, label=lab)
         if p != 0.5:
             axs[1].semilogx(np.array(D["ns"]) * D["sigma"][p], a, "o-", color=cols[p], lw=2, ms=5, label=f"p = {p}")

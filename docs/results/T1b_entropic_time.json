@@ -4,10 +4,10 @@
   "cavity_L": 8,
   "steps": 200,
   "cavity_state_entropy_equilibrium": 6.2277,
-  "nihal_path_rate_nats": 3.258097,
+  "model_path_rate_nats": 3.258097,
   "ln_x": 3.258097,
-  "nihal_state_entropy_after_1": 3.258097,
-  "nihal_state_entropy_max": 3.295837,
+  "model_state_entropy_after_1": 3.258097,
+  "model_state_entropy_max": 3.295837,
   "cavity_path_rate_nats": 1.6689,
   "cavity_state_entropy_final": 5.5345,
   "cavity_state_entropy_max": 6.2383,
@@ -53,7 +53,7 @@
     "spread_clock_sd": 1.7
    }
   ],
-  "record_bits_per_tick_nihal_x26": 4.7004,
+  "record_bits_per_tick_x26": 4.7004,
   "landauer_J_per_tick_300K": 1.349e-20
  },
  "ET3_arrow": {
@@ -274,6 +274,6 @@
   ],
   "all_below_bound": true
  },
- "generated": "2026-12-07T05:44:56Z",
- "seconds": 39.3
+ "generated": "2026-12-07T06:24:38Z",
+ "seconds": 35.3
 }
