@@ -29,6 +29,7 @@
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime navier --out navier/            Navier-Stokes blow-up probe (1D CLM family, Hou-Luo wall model, 3D Taylor-Green)
   nprime pillai --out pillai/            study P8: Pillai's conjecture with data (census, counting law, gaps, occupancy)
   nprime bosesaha --out bosesaha/        study B1: Bose condensation of prime factors into 2, Saha ladder, Fermi sea, NIST tests
   nprime erdos --out erdos/              open Erdős problems #375 #458 #677 #850 by exhaustive computation (--quick for CI)
@@ -236,6 +237,12 @@ def main(argv=None):
     em.add_argument("--out", default="emergence")
     em.add_argument("--quick", action="store_true", help="small grids (CI, ~15 s)")
     em.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures + analysis only)")
+
+    nv = sub.add_parser("navier", help="Navier-Stokes blow-up probe: model blow-ups with and without viscosity")
+    nv.add_argument("--out", default="navier")
+    nv.add_argument("--quick", action="store_true", help="small grids (CI, about a minute)")
+    nv.add_argument("--procs", type=int, default=4)
+    nv.add_argument("--figs-only", action="store_true", help="redo analysis + figures from out/raw")
 
     on = sub.add_parser("onset", help="study S1: when a deep sparse network starts to learn (light-cone law)")
     on.add_argument("--out", default="onset")
@@ -559,6 +566,20 @@ def main(argv=None):
         with open(os.path.join(args.out, "results.json"), "w") as f:
             json.dump(ana, f, indent=1)
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
+            print(p)
+
+    elif args.cmd == "navier":
+        import json, os
+        from . import ns_study as NS
+        from . import ns_figs as NF
+        if args.figs_only:
+            plan = NS._plan(args.quick)
+            R = NS.analyse(os.path.join(args.out, "raw"), plan); R["plan"] = plan; R["quick"] = args.quick
+            with open(os.path.join(args.out, "results.json"), "w") as f:
+                json.dump(R, f, indent=1, default=str)
+        else:
+            NS.run_all(args.out, quick=args.quick, procs=args.procs)
+        for p in NF.make_all(args.out):
             print(p)
 
     elif args.cmd == "pillai":
