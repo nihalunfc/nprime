@@ -1,6 +1,6 @@
 # Study T1b: emergence of entropy-based time
 
-**Author.** Nihal Sulaiman (V S. Nihal). The cavity model was first formulated about 2021 as "Emergence of Entropy based Time"; this study develops and tests it.
+**Author.** Nihal Vellaramkallingal Sulaiman (Nihal Sulaiman, V. S. Nihal). The cavity model was first formulated about 2021 as "Emergence of Entropy based Time"; this study develops and tests it.
 
 **Model.** A universe with no prior notion of time holds one particle in a static, closed 3D cavity with x + 1 allowed places. Time is identified with change: each time unit the particle jumps to one of the other x places with probability 1/x. After n units there are W = xⁿ = e^{n ln x} equally likely histories, so Boltzmann's formula gives S = k ln W = k n ln x = C n, with C = k ln x. Entropy grows in proportion to elapsed time, by log₂ x bits per tick.
 
