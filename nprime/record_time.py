@@ -58,6 +58,7 @@ def instants(q):
 def r1_law(Ns=(30, 100, 400), ps=None):
     if ps is None:
         ps = np.logspace(-3, 0, 19)[:-1].tolist() + [0.99]
+        ps = sorted(set(ps) | set(np.round(np.linspace(0.01, 0.99, 99), 4).tolist()))
     rows = []
     for N in Ns:
         for p in ps:
@@ -244,9 +245,14 @@ def l2_quantum(n=6, eps_list=(0.0, 0.05, 0.2, 0.5, 1.0)):
                 new[tuple(dst_b)] += math.sqrt(1 - eps) * st[tuple(src)]
                 new[tuple(dst_a)] += math.sqrt(eps) * st[tuple(src)]
             st = new
-        # record entropy (records measured in the place basis, blank included)
+        # record entropy (records measured in the place basis, blank included): the Shannon entropy of the
+        # read-out records, i.e. the erasure cost once the records have decohered into classical bits
         rec = (np.abs(st) ** 2).sum(0).ravel(); rec = rec[rec > 1e-15]
         H_rec = float(-(rec * np.log(rec)).sum())
+        # von Neumann entropy of the record registers = entropy of the particle (global state is pure):
+        # the Landauer minimum for erasing the quantum records, <= ln d
+        M = st.reshape(d, -1); lam = np.linalg.eigvalsh(M @ M.conj().T); lam = lam[lam > 1e-14]
+        S_vn = float(-(lam * np.log(lam)).sum())
         # perfect Loschmidt reversal of the particle alone
         for _ in range(n):
             st = np.tensordot(U.conj().T, st, axes=([1], [0]))
@@ -257,8 +263,21 @@ def l2_quantum(n=6, eps_list=(0.0, 0.05, 0.2, 0.5, 1.0)):
         p0 = float(rho[0, 0].real)
         rows.append(dict(eps=eps, ticks=n, echo_fidelity=round(F, 8), predicted=round((1 - eps) ** n, 8),
                          prob_particle_back=round(p0, 6), record_entropy_nats=round(H_rec, 5),
-                         erasure_heat_kT=round(H_rec, 5)))
+                         erasure_heat_kT_classical_records=round(H_rec, 5),
+                         record_entropy_vn_nats=round(S_vn, 5), erasure_heat_kT_min=round(S_vn, 5)))
     return dict(rows=rows)
+
+
+# ------------------------------------------------------------------ R5 ticks without records
+def r5_dilution(n=6, idle=(0, 1, 3, 6, 20), p=1.0):
+    """n ticks with records of probability p, then ticks that leave no record (the system idles or is reversed
+    with no new records). Record time of the whole history is an average over its instants, so it falls when
+    record-free ticks are appended, although no record is removed."""
+    rows = []
+    for m in idle:
+        q = np.concatenate([np.full(n, math.sqrt(1 - p)), np.ones(m)])
+        rows.append(dict(record_ticks=n, idle_ticks=m, record_time=round(instants(q) - 1, 4)))
+    return dict(rows=rows, note="T = e^E - 1 is not monotone in the length of the history; the record count is")
 
 
 # ------------------------------------------------------------------ figures (site, dark)
@@ -355,6 +374,7 @@ def run(out="rtime", log=print):
     log("R2"); R["R2_collision_model"] = r2_collisions()
     log("R3"); R["R3_heterogeneous"] = r3_heterogeneous()
     log("R4"); R["R4_continuum"] = r4_continuum()
+    log("R5"); R["R5_dilution"] = r5_dilution()
     fig_r(J("rt01_record_law.jpg"), R["R1_law"], R["R2_collision_model"], R["R3_heterogeneous"])
     log("L1"); R["L1_classical_loschmidt"], curves = l1_classical()
     cum = l1_record_curve()

@@ -1,0 +1,1 @@
+Independent checks written for the December 2026 verification pass. Each is self-contained (numpy/scipy/sympy) except `shapes_poisson_spread.py`, which deliberately reuses the study's estimator to measure its scatter. Run with `python <file>`.

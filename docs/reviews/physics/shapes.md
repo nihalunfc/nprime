@@ -1,0 +1,7 @@
+# Unusual shapes as physics (v1.1 → v1.2): sound, wording fixed
+
+**Pass 1.** Checked by hand or independent code: |bP_4k| table (28, 992, 8128, 261632, 1448424448, 67100672 from a_k 2^{2k−2}(2^{2k−1}−1) num(B_2k/4k)); 24-cell energy for (1+t)^8 = 24·(8·1.5⁸ + 6 + 8·0.5⁸) = 5065.5; E8 masses and CoNb₂O₆ RMS 0.045 from the quoted peaks; m₁ ∝ h^{8/15}; normalised second moments within 0.5σ; φ⁴ = 6.8541; 81 − 50τ = 0.0983; LJ₁₃ = −44.326801. The v1.0 hyperuniformity exponent (0.89 hat, 2.42 Poisson) was the weak point: rerunning the same estimator on six Poisson realisations gives 1.70–2.42 (`../physics-checks/shapes_poisson_spread.py`), so one patch carried about ±0.25 of scatter, and β < 1 is impossible asymptotically (Beck 1987). The v1.1 large-patch study (1.09M points, β = 0.985, Poisson 1.992, ±0.08 systematic) already resolves this.
+
+**Changes.** (1) The CoNb₂O₆ comparison with other Dynkin diagrams is a consistency check, not a test: the peak labels m₁–m₆ were assigned by Amelin et al. assuming E8, m₃ sits on the 2m₁ threshold, and the material is better described as a twisted Kitaev chain (Morris et al. 2021). Said in text and abstract. (2) Hat hyperuniformity was asserted by argument before (Rieger & Danescu 2023); cited, and "not measured before" kept.
+
+**Minor, not changed.** `unit_density` estimates density over a disc the irregular patch does not fill, so the v1.0 hat set has density 1.37 rather than 1; exponents and slopes are unaffected and v1.1's T5b uses a different window rule.

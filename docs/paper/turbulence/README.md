@@ -1,4 +1,4 @@
-# Paper: Ranking intermittency models with a dissipation-range bridge test (draft v1.0)
+# Paper: Ranking intermittency models with a dissipation-range bridge test (draft v1.1)
 
 Nihal Vellaramkallingal Sulaiman (Independent Researcher).
 

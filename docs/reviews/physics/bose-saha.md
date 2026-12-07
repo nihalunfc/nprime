@@ -1,0 +1,9 @@
+# Bose condensation of prime factors into 2 (v1.0 → v1.1): sound; novelty needs expert
+
+**Pass 1.** All proofs re-derived. Bose–Einstein mean 1/(p−1) and variance p/(p−1)². Lemma 1 (bijection, 3^{k+1} > 2x makes Ω(m) ≤ k automatic) and Corollary 1 are correct; N_k(x) = N_{k+1}(2x) is the statement that n ↦ 2n is onto when no odd n ≤ 2x has k+1 factors. Proposition 2 expansion (Σq^e = 2/(p−2), Σeq^e = 2p/(p−2)²) and Proposition 3's derivation (F = ζ^{2^s}G, G(1) = 1/(4C₂), the (s−1)^−1 log(1/(s−1)) term → Y(log log Y + γ)) check; the paper correctly calls the latter a derivation, not a full proof (the frequencies m2^−Ω(m) are not integers, so the Selberg–Delange step needs care).
+
+**Independent computation.** A depth-first enumeration of all n with Ω(n) = k (written for this pass, `../physics-checks/bose_saha_dfs_counts.py`, no sieve) gives N₁₉(10⁹) = N₂₀(2·10⁹) = 8510, N₂₀(10⁹) = N₂₁(2·10⁹) = 3962, and at x = 10^10 the counts and ⟨ν₃⟩ for k = 21–26 equal Table 1 to every digit. The theory column (with c = 1.33) is reproduced to the third decimal.
+
+**Points raised in this pass.** (1) At x = 10^10 the lemma's hypothesis 3^{k+1} > 2x holds only for k ≥ 21; the 1.2% agreement quoted for 16 ≤ k ≤ 21 is mostly outside it (the excluded m are few, so the agreement stands, but the text should say so). (2) The NIST "apparent signal" had p = 0.08, which is not significant; it is better described as a weak tendency. Both are made in v1.1 (nprime PR #79; the site's v1.1 PDF and page already carry them).
+
+**Pass 2.** The arithmetic of the condensed regime is Nicolas (1984) and Balazard (1990), as the paper says. Whether the exact-condensate reading, the 2/(p−2) occupation law and the 2 log 2 log log Y term are new needs a probabilistic number theorist (Tenenbaum's school would know); this pass found no earlier statement but cannot rule one out.
