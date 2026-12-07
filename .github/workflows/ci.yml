@@ -31,7 +31,7 @@ jobs:
         run: nprime onset --quick --out /tmp/onset
       - name: zeta zeros vs nuclear spectra (quick Monte Carlo, public data)
         run: nprime zetanuclear --quick --cache /tmp/zn_cache --out /tmp/zn
-      - name: odd perfect numbers (quick: Toth counts, Descartes and Voight spoofs)
+      - name: odd perfect numbers (quick check, Toth counts, Descartes and Voight spoofs)
         run: nprime opn --quick --out /tmp/opn
   lab3d:
     runs-on: ubuntu-latest
