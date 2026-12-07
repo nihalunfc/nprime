@@ -53,6 +53,8 @@ jobs:
         run: |
           pip install PyNormaliz || true
           nprime hodge --quick --out /tmp/hodge
+      - name: odd perfect numbers (quick check, Toth counts, Descartes and Voight spoofs)
+        run: nprime opn --quick --out /tmp/opn
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10

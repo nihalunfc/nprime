@@ -17,6 +17,7 @@
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
   nprime shapes --out shapes/           phase 7E: physical meaning of unusual shapes (tilings, E8, Leech, polytopes, knots, exotic spheres)
   nprime practical --out practical/      phase 7D: N6 in real systems (4G/5G ZC lengths, radar, sonar, codes, diffusers)
+  nprime opn --out opn/                  odd perfect numbers: near-misses, spoofs, abundancy near 2 (OP1-OP7)
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
   nprime emergence-real --cache DIR --out emergence_real/   test the onset rule on real data (fireflies, neurons)
@@ -178,6 +179,9 @@ def main(argv=None):
     pr = sub.add_parser("practical", help="phase 7D: N6 benchmarked in real systems (figures p01-p05; needs 5,000 zeta zeros)")
     pr.add_argument("--out", default="practical")
     pr.add_argument("--quick", action="store_true")
+    op = sub.add_parser("opn", help="odd perfect numbers: near-misses, Descartes-type spoofs, abundancy near 2 (tests OP1-OP7)")
+    op.add_argument("--out", default="opn")
+    op.add_argument("--quick", action="store_true", help="odd n to 1e7, odd squares to 1e10 (CI)")
     sh = sub.add_parser("shapes", help="phase 7E: physical meaning of unusual shapes (hat/Penrose tilings, E8/Leech, 4D polytopes, knots, exotic spheres)")
     sh.add_argument("--out", default="shapes")
     sh.add_argument("--part", choices=["all", "tiling", "e8", "poly"], default="all")
@@ -457,6 +461,10 @@ def main(argv=None):
         from .practical import run as run_practical
         r = run_practical(args.out, quick=args.quick)
         print(f"figures p01-p05 and practical.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "opn":
+        from .opn_figs import run as run_opn
+        run_opn(args.out, quick=args.quick)
+        print(f"results.json and figures o01-o08 in {args.out}/")
     elif args.cmd == "resist":
         from .resist import run as run_resist
         r = run_resist(args.out, quick=args.quick)

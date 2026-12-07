@@ -57,6 +57,7 @@ nprime gallery --out gallery/                   # the explained web gallery: lab
 nprime bench --out bench/                       # Phase 5: N Prime Bench, tasks G C N K, every baseline (about 4 min)
 nprime candidates --out candidates/             # Phase 5: N Prime's own candidate equations N1-N4 (about 6 min)
 nprime resist --out resist/                     # Phase 7C: why the primes resist a single useful formula (about 3.5 min)
+nprime opn --out opn/                           # Odd perfect numbers: spoofs to 2.25e18, odd n to 1e11, abundancy near 2 (about 35 min; --quick 10 s)
 nprime constants --out constants/               # Phase 6: constants and primes, formula search vs random baseline (about 15 s)
 nprime emergence --out emergence/               # Side study: group size where emergence begins (about 25 min; --quick 15 s)
 nprime emergence-real --cache data/ --out er/   # The onset rule on real data: fireflies, neurons (downloads ~1.2 GB to the cache, ~8 min)
@@ -95,6 +96,7 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.practical` | Phase 7D: N6 benchmarked in real systems: 4G/5G Zadoff–Chu lengths, cost of a wrong call, radar pulse trains, multi-PRF range (CRT), zeta-chirp sonar ([write-up](docs/research/PRACTICAL.md)) |
 | `nprime.nature`, `nprime.prime_uses` | Phase 7: natural systems reverse-engineered (X1–X6, N6) and prime-built physical systems vs alternatives (X7–X13) ([write-up](docs/research/NATURE.md)) |
 | `nprime.resist` | Phase 7C: why the primes resist a single useful formula: exact formulas and their circularity, addition vs multiplication, polynomial trap, Cramér model, parity problem, test vs factor timings ([write-up](docs/research/RESIST.md)) |
+| `nprime.opn`, `nprime.opn_figs` | Odd perfect numbers: Descartes-type spoofs (parity lemma, every odd square to 2.25e18), Tóth's set S, pseudo-prime exponents 2–8, negative bases, abundancy near 2, near-miss mechanism ([pre-registration](docs/research/OPN_PREREG.md), [write-up](docs/research/OPN.md)) |
 | `nprime.candidates` | Phase 5: candidate equations N1–N4 (optimised quadratics, damped explicit formula, nth-prime locator, gap-coded prime constant), each scored against the classics ([write-up](docs/research/CANDIDATES.md)) |
 | `nprime.emergence` | Side study: at what group size does a collective behaviour appear (percolation, Kuramoto with four frequency layouts, Watts cascades, Erdős–Kac to 10¹⁸), the twin test and the rule N* ≈ C ε^−(2β+γ) ([write-up](docs/research/EMERGENCE.md)) |
 | `nprime.emergence_real` | The onset rule against real data: firefly groups N = 1 to 20, mouse cortex awake vs asleep (twin test and floor correction), committed-minority tipping, power-grid noise ([write-up](docs/research/EMERGENCE_REAL.md)) |
@@ -119,6 +121,7 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 ## Papers
 
 - [Where formulas for the primes fail](docs/paper/synthesis/) (synthesis of the whole study: fault atlas, taxonomy, N1–N6, natural systems as sieve or resonance, why primes resist a formula). PDF: [main.pdf](docs/paper/synthesis/main.pdf).
+- [Odd perfect numbers through their near misses](docs/paper/odd-perfect/) (draft): Descartes-type spoofs to 2.25 × 10^18, Tóth's set S, the abundancy index near 2. PDF: [main.pdf](docs/paper/odd-perfect/main.pdf).
 - [Entropy-based time in a minimal cavity universe](docs/paper/entropic-time/) (study T1b).
 
 ## Phase 1 results
