@@ -1,0 +1,659 @@
+{
+ "catalogue": [
+  {
+   "id": "K01",
+   "who": "Madhava (c. 1340-1425)",
+   "src": "quoted in Yuktibhasa, Kriyakramakari",
+   "result": "pi/4 = 1 - 1/3 + 1/5 - ... (Madhava-Leibniz series)",
+   "europe": "Gregory 1671, Leibniz 1673",
+   "status": "Proven",
+   "proof": "Yuktibhasa (c. 1530) gives a derivation; modern proofs standard",
+   "check": "leibniz"
+  },
+  {
+   "id": "K02",
+   "who": "Madhava",
+   "src": "Yuktibhasa ch. 6",
+   "result": "arctan x = x - x^3/3 + x^5/5 - ... for |x| <= 1",
+   "europe": "Gregory 1671",
+   "status": "Proven",
+   "proof": "Yuktibhasa; standard",
+   "check": "arctan"
+  },
+  {
+   "id": "K03",
+   "who": "Madhava",
+   "src": "Yuktibhasa ch. 7, Tantrasangraha commentary",
+   "result": "sin x and cos x power series",
+   "europe": "Newton 1669 (published 1711)",
+   "status": "Proven",
+   "proof": "Yuktibhasa; standard",
+   "check": "sincos"
+  },
+  {
+   "id": "K04",
+   "who": "Madhava",
+   "src": "Yuktidipika on Tantrasangraha 2.271-296",
+   "result": "three correction terms f1 = 1/(2p), f2 = (p/2)/(p^2+1), f3 = (p^2+4)/(2p(p^2+5))",
+   "europe": "none (continued-fraction form: Rajagopal-Rangachari 1978, Hayashi-Kusuba-Yano 1990)",
+   "status": "Proven",
+   "proof": "they are the first three convergents of a continued fraction for the remainder",
+   "check": "corrections"
+  },
+  {
+   "id": "K05",
+   "who": "Madhava",
+   "src": "Yuktibhasa",
+   "result": "pi/sqrt12 = 1 - 1/(3*3) + 1/(5*3^2) - ...",
+   "europe": "Sharp 1699 (used for 71 digits)",
+   "status": "Proven",
+   "proof": "arctan(1/sqrt3) series",
+   "check": "sqrt12"
+  },
+  {
+   "id": "K06",
+   "who": "Madhava",
+   "src": "Sadratnamala (Sankara Varman 1823) / Karanapaddhati",
+   "result": "circumference for diameter 9e11 is 2827433388233, i.e. pi = 3.14159265359 (11 decimals)",
+   "europe": "exceeded in Europe only by Ludolph van Ceulen c. 1596-1610",
+   "status": "Proven",
+   "proof": "direct check",
+   "check": "pi11"
+  },
+  {
+   "id": "K07",
+   "who": "Nilakantha Somayaji (1444-1544)",
+   "src": "Tantrasangraha, Aryabhatiyabhasya",
+   "result": "pi = 3 + 4/(2*3*4) - 4/(4*5*6) + 4/(6*7*8) - ...",
+   "europe": "none",
+   "status": "Proven",
+   "proof": "order-1 transformed series (this study, section 2)",
+   "check": "nilakantha"
+  },
+  {
+   "id": "K08",
+   "who": "Yuktibhasa (Jyesthadeva, c. 1530)",
+   "src": "Yuktibhasa ch. 6",
+   "result": "pi/16 = sum (-1)^j / ((2j+1)^5 + 4(2j+1))",
+   "europe": "none",
+   "status": "Proven",
+   "proof": "order-2 transformed series; m^4+4 = (m^2-2m+2)(m^2+2m+2)",
+   "check": "yb5"
+  },
+  {
+   "id": "K09",
+   "who": "Nilakantha",
+   "src": "Aryabhatiyabhasya on Ganita 10",
+   "result": "pi is irrational ('the exact circumference cannot be given')",
+   "europe": "Lambert 1761",
+   "status": "Proven",
+   "proof": "Lambert 1761; Nilakantha's statement has no surviving proof",
+   "check": null
+  },
+  {
+   "id": "K10",
+   "who": "Paramesvara (c. 1380-1460)",
+   "src": "Lilavati commentary",
+   "result": "circumradius of a cyclic quadrilateral r = sqrt((ab+cd)(ac+bd)(ad+bc))/(4K)",
+   "europe": "Lhuilier 1782",
+   "status": "Proven",
+   "proof": "standard",
+   "check": "paramesvara"
+  },
+  {
+   "id": "K11",
+   "who": "Paramesvara",
+   "src": "Lilavati commentary (Siddhantadipika)",
+   "result": "a mean-value type rule for interpolating sines",
+   "europe": "Lagrange / Cauchy (mean value theorem)",
+   "status": "Proven",
+   "proof": "mean value theorem",
+   "check": null
+  },
+  {
+   "id": "K12",
+   "who": "Madhava",
+   "src": "Venvaroha",
+   "result": "sine table at 3.75 degree steps to about 8 decimals (radius 3437' 44'' 48''')",
+   "europe": "-",
+   "status": "Proven",
+   "proof": "direct check of the radius 21600/(2 pi)",
+   "check": "radius"
+  },
+  {
+   "id": "K13",
+   "who": "Putumana Somayaji (c. 1660-1740)",
+   "src": "Karanapaddhati",
+   "result": "rational values of pi 355/113, 103993/33102, 104348/33215 (continued-fraction convergents)",
+   "europe": "Wallis / Huygens era",
+   "status": "Proven",
+   "proof": "they are convergents of pi",
+   "check": "cf_pi"
+  },
+  {
+   "id": "K14",
+   "who": "Sankara Variyar (c. 1500-1560)",
+   "src": "Kriyakramakari, Yuktidipika",
+   "result": "the corrections give pi to 11+ digits with about 50 terms",
+   "europe": "-",
+   "status": "Proven",
+   "proof": "error formula (section 2)",
+   "check": "variyar"
+  },
+  {
+   "id": "K15",
+   "who": "Kerala school",
+   "src": "-",
+   "result": "how Madhava found the corrections (reconstruction: Hayashi-Kusuba-Yano 1990)",
+   "europe": "-",
+   "status": "Historical-open",
+   "proof": "no surviving derivation of f2, f3",
+   "check": null
+  },
+  {
+   "id": "K16",
+   "who": "Kerala school",
+   "src": "-",
+   "result": "whether Kerala series reached Europe (Jesuit route, Joseph 2009)",
+   "europe": "-",
+   "status": "Historical-open",
+   "proof": "no documentary proof either way",
+   "check": null
+  },
+  {
+   "id": "K17",
+   "who": "Nilakantha",
+   "src": "Tantrasangraha",
+   "result": "a partially heliocentric planetary model (inner planets orbit the mean Sun)",
+   "europe": "Tycho Brahe 1588",
+   "status": "Known",
+   "proof": "astronomy, not a theorem; no check here",
+   "check": null
+  },
+  {
+   "id": "K18",
+   "who": "Kerala school (open end found here)",
+   "src": "this study",
+   "result": "how fast do Madhava's corrections converge if you keep going, and what is the best split of work?",
+   "europe": "-",
+   "status": "Answered here (empirical)",
+   "proof": "section 3: E(n,n) = pi (sqrt2-1)^(4n+1)(1 - 1/(8 sqrt2 n) + ...)",
+   "check": "diag"
+  }
+ ],
+ "symbolic": {
+  "orders": {
+   "1": {
+    "f": "1 / (2*p)",
+    "constant": -4,
+    "ok": true
+   },
+   "2": {
+    "f": "p / (2*(p**2 + 1))",
+    "constant": 16,
+    "ok": true
+   },
+   "3": {
+    "f": "p**2 + 4 / (2*p*(p**2 + 5))",
+    "constant": -144,
+    "ok": true
+   },
+   "4": {
+    "f": "p*(p**2 + 13) / (2*(p**4 + 14*p**2 + 9))",
+    "constant": 2304,
+    "ok": true
+   },
+   "5": {
+    "f": "p**4 + 29*p**2 + 64 / (2*p*(p**4 + 30*p**2 + 89))",
+    "constant": -57600,
+    "ok": true
+   },
+   "6": {
+    "f": "p*(p**4 + 54*p**2 + 389) / (2*(p**2 + 9)*(p**4 + 46*p**2 + 25))",
+    "constant": 2073600,
+    "ok": true
+   },
+   "7": {
+    "f": "p**6 + 90*p**4 + 1433*p**2 + 2304 / (2*p*(p**6 + 91*p**4 + 1519*p**2 + 3429))",
+    "constant": -101606400,
+    "ok": true
+   },
+   "8": {
+    "f": "p*(p**6 + 139*p**4 + 4079*p**2 + 21365) / (2*(p**8 + 140*p**6 + 4214*p**4 + 24940*p**2 + 11025))",
+    "constant": 6502809600,
+    "ok": true
+   },
+   "9": {
+    "f": "p**8 + 203*p**6 + 9839*p**4 + 113077*p**2 + 147456 / (2*p*(p**8 + 204*p**6 + 10038*p**4 + 122156*p**2 + 230481))",
+    "constant": -526727577600,
+    "ok": true
+   },
+   "10": {
+    "f": "p*(p**8 + 284*p**6 + 21098*p**4 + 443476*p**2 + 1878021) / (2*(p**10 + 285*p**8 + 21378*p**6 + 463490*p**4 + 2250621*p**2 + 893025))",
+    "constant": 52672757760000,
+    "ok": true
+   },
+   "11": {
+    "f": "p**10 + 384*p**8 + 41398*p**6 + 1427376*p**4 + 13185721*p**2 + 14745600 / (2*p*(p**10 + 385*p**8 + 41778*p**6 + 1467290*p**4 + 14466221*p**2 + 23941125))",
+    "constant": -6373403688960000,
+    "ok": true
+   },
+   "12": {
+    "f": "p*(p**10 + 505*p**8 + 75762*p**6 + 3980234*p**4 + 66846317*p**2 + 241986141) / (2*(p**12 + 506*p**10 + 76263*p**8 + 4054028*p**6 + 70548511*p**4 + 296266266*p**2 + 108056025))",
+    "constant": 917770131210240000,
+    "ok": true
+   },
+   "13": {
+    "f": "p**12 + 649*p**10 + 131058*p**8 + 9941546*p**6 + 272388461*p**4 + 2140729965*p**2 + 2123366400 / (2*p*(p**12 + 650*p**10 + 131703*p**8 + 10070060*p**6 + 281838271*p**4 + 2379402090*p**2 + 3555578025))",
+    "constant": -155103152174530560000,
+    "ok": true
+   },
+   "14": {
+    "f": "p*(p**12 + 818*p**10 + 216403*p**8 + 22745324*p**6 + 945048007*p**4 + 13437757538*p**2 + 43019024229) / (2*(p**14 + 819*p**12 + 217217*p**10 + 22958507*p**8 + 966969003*p**6 + 14302100449*p**4 + 53624576979*p**2 + 18261468225))",
+    "constant": 30400217826207989760000,
+    "ok": true
+   }
+  },
+  "madhava_match": [
+   true,
+   true,
+   true
+  ],
+  "krishnachandran_f4_f5_match": [
+   true,
+   true
+  ],
+  "all_constant_ok": true
+ },
+ "lagrange_identity": {
+  "mmax": 240,
+  "mismatches": [],
+  "ok": true
+ },
+ "transformed_series_err": {
+  "1": 0.0,
+  "2": 0.0,
+  "3": 0.0,
+  "4": 0.0,
+  "5": 7.778769097326427e-62,
+  "6": 0.0
+ },
+ "catalogue_checks": {
+  "leibniz": true,
+  "arctan": true,
+  "sincos": true,
+  "corrections": true,
+  "sqrt12": true,
+  "pi11": true,
+  "nilakantha": true,
+  "yb5": true,
+  "paramesvara": true,
+  "radius": true,
+  "cf_pi": true,
+  "variyar": true,
+  "diag": true
+ },
+ "laws": {
+  "T4_large_p_ratios": [
+   0.9999999500000061,
+   0.9999998500000346,
+   0.9999996500001386,
+   0.9999993100004443,
+   0.9999987900012067,
+   0.9999980500028808,
+   0.9999970500062088,
+   0.9999957500123232,
+   0.9999941100228664,
+   0.9999920900401252
+  ],
+  "T4_pass": true,
+  "T3_fixed_p_ratios": {
+   "0.37": [
+    0.9908596196802857,
+    1.00931041061715
+   ],
+   "3.7": [
+    0.9999999952422692,
+    0.999999995242745
+   ],
+   "9.1": [
+    0.9999999555401936,
+    0.9999999555446392
+   ],
+   "17.5": [
+    0.9999997108552465,
+    0.9999997108803194
+   ]
+  },
+  "T3_pass": false,
+  "T1_diag": {
+   "10": {
+    "ratio": 0.9914199565615278,
+    "n_one_minus_r": 0.0858004343847217
+   },
+   "40": {
+    "ratio": 0.9978065277496984,
+    "n_one_minus_r": 0.08773889001206664
+   },
+   "160": {
+    "ratio": 0.9994485883534252,
+    "n_one_minus_r": 0.08822586345197468
+   },
+   "640": {
+    "ratio": 0.9998619566879893,
+    "n_one_minus_r": 0.08834771968689245
+   },
+   "1280": {
+    "ratio": 0.9999309624741384,
+    "n_one_minus_r": 0.0883680331028639
+   },
+   "2560": {
+    "ratio": 0.9999654772694394,
+    "n_one_minus_r": 0.08837819023501196
+   },
+   "5120": {
+    "ratio": 0.9999827376427917,
+    "n_one_minus_r": 0.08838326890659622
+   }
+  },
+  "T1_target": 0.08838834764831843,
+  "T1_pass": true,
+  "T2_split": {
+   "1000": {
+    "best_n": 500,
+    "best_err_log10": -765.4370732231226
+   },
+   "2001": {
+    "best_n": 1001,
+    "best_err_log10": -1531.7539568925722
+   }
+  },
+  "T2_pass": true,
+  "T9_rate": {
+   "0.25": {
+    "slope": 0.9434712181933806,
+    "phi": 0.9434715640238149,
+    "diff": -3.4583043427745984e-07
+   },
+   "1.5": {
+    "slope": 3.034212719720803,
+    "phi": 3.0342127941220554,
+    "diff": -7.440125203538368e-08
+   },
+   "4": {
+    "slope": 4.812118278530122,
+    "phi": 4.8121182505960345,
+    "diff": 2.7934087806252865e-08
+   },
+   "7": {
+    "slope": 5.905183679356347,
+    "phi": 5.905183617629183,
+    "diff": 6.172716422658364e-08
+   },
+   "20": {
+    "slope": 7.993127559030982,
+    "phi": 7.9931274785800905,
+    "diff": 8.045089128323254e-08
+   }
+  },
+  "T9_pass": true,
+  "digits_table": [
+   {
+    "N": 10,
+    "leibniz": 1.6031338747765438,
+    "madhava_f3": 6.83814224254104,
+    "diagonal": 7.548431329312198,
+    "lagrange_cf": 8.313351636903763,
+    "predicted": 7.541139519400991
+   },
+   {
+    "N": 20,
+    "leibniz": 1.903360663522562,
+    "madhava_f3": 9.47798832167105,
+    "diagonal": 15.200395569469574,
+    "lagrange_cf": 15.965773110233538,
+    "predicted": 15.196653226158253
+   },
+   {
+    "N": 50,
+    "leibniz": 2.301073405593328,
+    "madhava_f3": 12.558338463038634,
+    "diagonal": 38.164714426658,
+    "lagrange_cf": 38.93023628800057,
+    "predicted": 38.16319434643004
+   },
+   {
+    "N": 100,
+    "leibniz": 2.602070847468939,
+    "madhava_f3": 14.759743244371707,
+    "diagonal": 76.44152676924386,
+    "lagrange_cf": 77.20707061436283,
+    "predicted": 76.44076288021634
+   },
+   {
+    "N": 200,
+    "leibniz": 2.9030927012561207,
+    "madhava_f3": 16.913298951149304,
+    "diagonal": 152.99628285335703,
+    "lagrange_cf": 153.7618323237853,
+    "predicted": 152.99589994778896
+   }
+  ]
+ },
+ "euler": {
+  "V_pred": 0.15556797990146412,
+  "mean_Z": 0.992151432081426,
+  "var_Z": 0.19092367800059257,
+  "frac_overshoot": 0.9914285714285714,
+  "frac_corrected_better": 0.8771428571428571,
+  "T6_pass": true,
+  "T7_pass": true,
+  "T8_pass": true,
+  "sign_change_clusters": [
+   [
+    227,
+    229,
+    2
+   ],
+   [
+    751,
+    757,
+    2
+   ],
+   [
+    1579,
+    1579,
+    1
+   ],
+   [
+    1601,
+    1609,
+    3
+   ],
+   [
+    6211,
+    6217,
+    2
+   ],
+   [
+    11527,
+    11617,
+    4
+   ],
+   [
+    12011,
+    12037,
+    2
+   ],
+   [
+    17239,
+    17851,
+    25
+   ],
+   [
+    18041,
+    18077,
+    3
+   ],
+   [
+    40787,
+    41077,
+    10
+   ],
+   [
+    50651,
+    50821,
+    2
+   ],
+   [
+    122299,
+    122497,
+    4
+   ],
+   [
+    125687,
+    126047,
+    15
+   ],
+   [
+    128549,
+    129089,
+    13
+   ],
+   [
+    131783,
+    133669,
+    20
+   ],
+   [
+    351863,
+    352133,
+    4
+   ],
+   [
+    359207,
+    360193,
+    18
+   ],
+   [
+    770227,
+    787333,
+    48
+   ],
+   [
+    996887,
+    1001953,
+    26
+   ],
+   [
+    2432483,
+    2432501,
+    2
+   ],
+   [
+    2946683,
+    3044369,
+    192
+   ],
+   [
+    11145623,
+    11185961,
+    172
+   ],
+   [
+    61831579,
+    61940533,
+    86
+   ],
+   [
+    62634323,
+    64113293,
+    838
+   ],
+   [
+    209220787,
+    209933057,
+    100
+   ],
+   [
+    252634643,
+    253137761,
+    482
+   ],
+   [
+    496334123,
+    506372333,
+    2630
+   ],
+   [
+    1403203271,
+    1412519981,
+    378
+   ],
+   [
+    1466775767,
+    1466947753,
+    58
+   ],
+   [
+    4751719319,
+    4815574537,
+    5654
+   ],
+   [
+    16574313031,
+    16582266713,
+    98
+   ],
+   [
+    52646977211,
+    52700569433,
+    2620
+   ],
+   [
+    93556204871,
+    96990178577,
+    45524
+   ]
+  ],
+  "n_sign_changes": 59038,
+  "final_eps": -1.0741313280493436e-07,
+  "seconds": 122.5,
+  "x_max": 99426007395,
+  "median_abs_eps": 8.083279004075794e-06,
+  "median_abs_corrected": 2.3174661748676605e-06
+ },
+ "passed": {
+  "catalogue leibniz": true,
+  "catalogue arctan": true,
+  "catalogue sincos": true,
+  "catalogue corrections": true,
+  "catalogue sqrt12": true,
+  "catalogue pi11": true,
+  "catalogue nilakantha": true,
+  "catalogue yb5": true,
+  "catalogue paramesvara": true,
+  "catalogue radius": true,
+  "catalogue cf_pi": true,
+  "catalogue variyar": true,
+  "catalogue diag": true,
+  "T5 constant numerator 4(k!)^2 (k<=14)": true,
+  "Madhava f1-f3 = convergents": true,
+  "Krishnachandran f4, f5 = convergents": true,
+  "Madhava diagonal = Lagrange convergents (exact, m <= 240)": true,
+  "transformed series of orders 1-6 sum to pi/4": true,
+  "T1": true,
+  "T2": true,
+  "T3": false,
+  "T4": true,
+  "T9": true,
+  "T6": true,
+  "T7": true,
+  "T8": true
+ },
+ "n_passed": 25,
+ "n_checks": 26,
+ "quick": false,
+ "upto": 100000000000,
+ "seconds": 284.2
+}

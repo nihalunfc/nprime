@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- `nprime kaprekar`: phase 7 study of Kaprekar's routine (every base and digit length, reduced difference-vector engine), self numbers and Kaprekar numbers; 11 pre-registered checks. Paper draft in docs/paper/kaprekar/.
+- Study C, Collatz as an emergent system: `nprime collatz` (`nprime/collatz.py`, `collatz_figs.py`), write-up docs/research/COLLATZ.md, pre-registration docs/research/COLLATZ_PREREG.md, results docs/results/collatz/, figures docs/figures/collatz/.
+
 ## 1.0.0 (7 December 2026): Prime Atlas
 - New scenes: `twins` (twin primes on the Ulam spiral) and `gaussian` (Gaussian primes).
 - New animations: `sacks-grow` and `ulam-grow`; `explicit` now holds each step for one second.
