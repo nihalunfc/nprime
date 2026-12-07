@@ -74,23 +74,22 @@ def fig_window(res, ana, path):
     axl.set_ylabel("P(satisfiable)")
     axl.set_title("2-SAT: the step sharpens as N grows", fontsize=15)
     axl.legend(fontsize=10)
-    pts = ana["c2_window"].get("2sat", [])
-    if len(pts) >= 2:
+    for fam, col, lab, theo in (("2sat", BLUE, "2-SAT", 1 / 3), ("3xor", AQUA, "3-XORSAT", 1 / 2)):
+        pts = ana["c2_window"].get(fam, [])
+        if len(pts) < 2:
+            continue
         x = np.array([math.log10(n) for n, _ in pts])
         y = np.array([math.log10(w) for _, w in pts])
-        axr.plot(x, y, "o", color=BLUE, ms=9)
-        inv = ana["c2_nu"]["2sat"]["inv_nu"]
-        b = -inv
+        axr.plot(x, y, "o", color=col, ms=9)
+        b = -ana["c2_nu"][fam]["inv_nu"]
         c = y.mean() - b * x.mean()
         xx = np.array([x.min(), x.max()])
-        axr.plot(xx, b * xx + c, "-", color=ORANGE, lw=2,
-                 label=f"slope −1/ν = {b:.3f}\n(2-SAT theory −1/3)")
-        axr.plot(xx, (-1 / 3) * xx + (y.mean() + (1 / 3) * x.mean()), "--", color=MUTED, lw=1.4,
-                 label="slope −1/3")
+        axr.plot(xx, b * xx + c, "-", color=col, lw=2,
+                 label=f"{lab}: slope {b:.3f}  (proven −{theo:.3g})")
     axr.set_xlabel("log₁₀ N")
     axr.set_ylabel("log₁₀ (window width)")
-    axr.set_title("Window width W(N) ~ N^(−1/ν)", fontsize=15)
-    axr.legend(fontsize=11)
+    axr.set_title("Window is a power law — exponent differs by family", fontsize=14)
+    axr.legend(fontsize=10.5, loc="lower left")
     fig.tight_layout()
     return _finish(fig, path)
 

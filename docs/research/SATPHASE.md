@@ -4,7 +4,11 @@
 Code: [`nprime/satphase.py`](../../nprime/satphase.py), [`nprime/satfactor.py`](../../nprime/satfactor.py),
 driver [`nprime/satphase_run.py`](../../nprime/satphase_run.py). Run `nprime satphase --out satphase/`
 (about 90 s on 4 cores; `--quick` about 30 s). All numbers: [`docs/results/C1_satphase.json`](../results/C1_satphase.json).
-Figures: [`docs/figures/satphase/`](../figures/satphase/).
+Figures: [`docs/figures/satphase/`](../figures/satphase/). **v1.1** (7 Dec 2026) corrects four points from an
+internal re-verification: the 3-XORSAT window is a genuine N^(−1/2) power law (v1.0 used too coarse an α-grid and
+wrongly reported "no power law"); the finite-size exponents differ by family, so the transition's sharpness is not
+class-independent; the 3-XORSAT local-search stall is the whitening transition (below α_d), not an overlap-gap
+barrier; and the factoring baseline is π(√N) with the coNP witness stated precisely. See `docs/reviews/`.
 
 This is the second entry in the project's Clay Millennium track, after the baseline SAT study on the
 [Clay problems page](https://nihalsulaiman.com/n-prime/clay/) (which reproduced the 3-SAT threshold and a
@@ -53,33 +57,42 @@ All three families show the same qualitative picture: a plateau at P(sat) = 1, a
 The drop sits at the known thresholds — 2-SAT at α = 1 (**Proven**, Chvátal–Reed 1992), 3-XORSAT at
 α ≈ 0.918 (**Proven**, Dubois–Mandler 2002), 3-SAT at α ≈ 4.267 (**Conjecture** from the cavity method,
 Mertens–Mézard–Zecchina 2006; the satisfiability conjecture is **Proven** for large *k* by Ding–Sly–Sun 2022).
-A problem being in P (2-SAT, 3-XORSAT) or NP-complete (3-SAT) does **not** make its transition any sharper or
-blurrier — the sharpness is a property of the random ensemble, not of the difficulty of solving it. That is the
-first honest lesson: the phase transition is real and universal, but it is *not* a dividing line between P and
-NP-complete.
+All three transitions are sharp. That a problem is in P (2-SAT, 3-XORSAT) or NP-complete (3-SAT) does not
+make the *curve at a fixed size* visibly sharper or blurrier. But this is only a remark about the eye: the
+*rate* at which the transition sharpens with N differs by family, and Section 3 shows it is governed by
+distinct, class-dependent exponents. The sharp transition is universal; the finite-size exponent that
+measures it is not.
 
 ## 3. Finite-size scaling: the 2-SAT window closes like N^(−1/3) (figure s02)
 
-![left: 2-SAT P(sat) curves for N from 2,000 to 400,000, sharpening into a step at alpha=1; right: window width against N on a log-log plot, points on a line of slope -0.306 next to a reference line of slope -1/3](../figures/satphase/s02_window.png)
+![left: 2-SAT P(sat) curves for N from 2,000 to 128,000, sharpening into a step at alpha=1; right: window width against N on a log-log plot for 2-SAT (slope near -1/3) and 3-XORSAT (slope near -1/2)](../figures/satphase/s02_window.png)
 
 A finite formula never switches perfectly sharply. The **scaling window** is the α-range over which P(sat)
-falls from 0.75 to 0.25. For 2-SAT the window closes as a power of the size, W(N) ∼ N^(−1/ν). Measuring W at
-five sizes from N = 2,000 to 400,000 and fitting on a log-log scale gives
+falls from 0.75 to 0.25. It closes as a power of the size, W(N) ∼ N^(−1/ν). One caveat makes or breaks the
+measurement: the α-grid must be *finer than the window*, or W(N) saturates at the grid step and the fitted
+exponent is spurious. Measuring W on a fine grid (step 0.01 for 2-SAT, 0.005 for 3-XORSAT) gives two genuine,
+*different* power laws:
 
-> **1/ν = 0.306** (r² = 0.94), i.e. **ν ≈ 3.3** — against the **Proven** value 1/3 (ν = 3) of Bollobás,
-> Borgs, Chayes, Kim & Wilson (2001).
+> **2-SAT: 1/ν = 0.30** (r² = 0.92, ν ≈ 3) — the **Proven** value 1/3 of Bollobás, Borgs, Chayes, Kim &
+> Wilson (2001).
+> **3-XORSAT: 1/ν = 0.61** (r² = 0.999, ν ≈ 2) — the **Proven** Θ(N^(−1/2)) window of random *k*-XORSAT
+> (Ayre–Coja-Oghlan and refs; cf. arXiv:1610.07431); the measured slope sits slightly above 1/2 from
+> small-N corrections, but the power law is unmistakable.
 
-This is a clean reproduction of a rigorously known exponent from scratch (**Empirical**, matching **Proven**).
-The 2-SAT window exponent 3 is the same exponent that governs the birth of the giant component in a random
-graph — 2-SAT *is* a percolation-type transition in disguise. For 3-XORSAT the same measurement gives a much
-smaller apparent 1/ν ≈ 0.08 with a poorer fit (r² = 0.80): its transition is **not** a simple continuous one
-(it is a one-step replica-symmetry-breaking, discontinuous transition), so a single power-law window is the
-wrong model — a documented negative that is itself informative.
+Both are reproductions of rigorously known exponents (**Empirical**, matching **Proven**). The 2-SAT exponent 3
+is shared with the birth of the giant component in a random graph — 2-SAT *is* a percolation-type transition in
+disguise. The 3-XORSAT exponent 2 is different, and its transition is discontinuous (one-step replica-symmetry-
+breaking): **a discontinuous transition still has a power-law window, just a different one.** (An earlier version
+of this study reported "no power law" for 3-XORSAT; that was an artifact of too coarse an α-grid, now corrected.)
+The two distinct exponents are also the honest refutation of any claim that the transition's sharpness is the
+same across complexity classes — it is not; the finite-size exponents differ.
 
 ## 4. The solution space freezes and shatters before the threshold (figures s03, s04)
 
 Exact enumeration of *every* satisfying assignment (feasible to N = 18) lets us watch the solution space itself,
-not just whether it is empty.
+not just whether it is empty. These quantities are **exact at N = 18** but are **finite-size proxies** for the
+asymptotic (large-N) backbone, clustering and complexity transitions, which sit at specific densities only in the
+limit; at N = 18 the thresholds are smeared. We read the *trends*, not sharp onset values.
 
 ![two panels: backbone fraction rising toward 1 as alpha grows for both 3-SAT and 3-XORSAT; and the mean number of solution clusters, high at low alpha and collapsing toward 1 near the threshold](../figures/satphase/s03_geometry.png)
 
@@ -130,14 +143,17 @@ This is the sharpest lesson of the study, and it cuts against the naive reading 
 **in P**: Gaussian elimination over GF(2) solves every instance exactly, here in **1–8 milliseconds** even at
 the threshold. But the *natural local-search heuristic* — flip the variable in a violated clause that breaks the
 fewest others — tells a completely different story. On planted (always-satisfiable) 3-XORSAT it solves instances
-easily below α ≈ 0.6 (0.35–5.6 flips per variable), then **fails outright** at α = 0.7 and above, in the
-vicinity of the clustering threshold α_d ≈ 0.818: it solves **0 of 10** instances within a budget of 1,200·N
-flips, on instances that elimination cracks instantly.
+easily below α ≈ 0.6 (0.35–5.6 flips per variable), then **fails outright** at α = 0.7 and above: it solves
+**0 of 10** instances within a budget of 1,200·N flips, on instances that elimination cracks instantly.
+The stall sets in **below** the clustering threshold α_d ≈ 0.818, so it is not caused by the solution set
+splitting into well-separated clusters there. It is the *local-search* (whitening / uncovered) transition of
+Semerjian–Monasson (2003), which for this focused walk lies lower: simple heuristics on XORSAT lose their guide
+before the geometry shatters. (An earlier version of this study attributed the stall to clustering / the
+overlap-gap property at α_d; that was unsupported, because the stall precedes α_d, and is corrected here.)
 
-The moral: **"hard for a heuristic" and "hard in principle" are different things.** The exponential-looking wall a
-local search hits can be an artifact of the solution space shattering into clusters (the overlap-gap barrier of
-Gamarnik 2021), not evidence that the problem is intractable. The same clustering that stalls WalkSAT is
-invisible to the algebraic method. For comparison, on 3-SAT the same focused walk shows the expected steep (but
+The moral stands: **"hard for a heuristic" and "hard in principle" are different things.** A problem in P can
+stop a natural heuristic cold, long before anything about the problem is intractable. For comparison, on 3-SAT
+the same focused walk shows the expected steep (but
 still successful) rise in cost toward the threshold — 1.1 flips per variable at α = 3.0 climbing to ≈ 84 at
 α = 3.9. Local search on 3-SAT is believed (Conjecture) to work in linear time up to past α ≈ 4.2
 (Seitz–Alava–Orponen 2005), but no fast method is known at the threshold itself.
@@ -153,38 +169,44 @@ to recover the factors of a balanced semiprime as a function of its bit length. 
 
 > CDCL conflicts to factor ∼ 2^(0.46·bits) = **N^0.46** (r² = 0.992, 16–40 bits).
 
-Trial division costs about √N = N^0.5 operations (it tries every prime up to the smaller factor). The two are
-**almost indistinguishable** — not just in exponent but in absolute count:
+Trial division by primes tries π(√N) primes up to the smaller factor — about √N / (½ ln N) of them, so its
+*local* exponent over this bit range is a little below 0.5 (≈ 0.45), not exactly 0.5. The CDCL exponent 0.46 and
+trial division's are **statistically indistinguishable**, and so are the absolute counts:
 
-| bits | CDCL conflicts (median) | primes tried by trial division |
+| bits | CDCL conflicts (median) | primes tried by trial division, π(√N) |
 |---|---|---|
 | 24 | 512 | 459 |
 | 32 | 6,366 | 5,016 |
 | 40 | 56,028 | 57,890 |
 
 A general-purpose SAT solver on the multiplier encoding gets **no asymptotic speedup over schoolbook trial
-division** (**Empirical**). This is exactly the behaviour one expects of a problem believed to sit strictly
-between P and NP-complete. Note the complexity placement is itself a reason it is *not* expected to be
-NP-complete: factoring's decision form is in **NP ∩ coNP** (a factor is a witness; a Pratt 1975 primality
-certificate witnesses the complement), so if it were NP-complete then NP = coNP, which almost nobody believes.
+division** (**Empirical**). This is consistent with the companion [Clay page](https://nihalsulaiman.com/n-prime/clay/),
+which found SAT-encoded semiprime work growing roughly as 2.8 bits of effort per doubling of N on a different
+(primality-style) encoding; both encodings land near the √N wall. It is the behaviour one expects of a problem
+believed to sit strictly between P and NP-complete: factoring's decision form is in **NP ∩ coNP** (a nontrivial
+factor is a witness for "composite"; the complement is witnessed by the full prime factorization together with a
+Pratt 1975 certificate of primality for each factor), so if it were NP-complete then NP = coNP, which almost
+nobody believes.
 
 ## 8. What was learned, and what stays open
 
 **Positive, data-backed:**
 
-1. The 2-SAT scaling window closes as N^(−1/3) (measured 1/ν = 0.306), reproducing the proven percolation-class
-   exponent from first principles.
-2. Random instances are already structurally hard below the SAT/UNSAT threshold: backbone freezes, solutions
-   cluster, entropy drains — three independent exact measurements that agree.
-3. CDCL cost on the hardest 3-SAT density grows as 2^(0.055 N); factoring-as-SAT grows as N^0.46, tracking trial
-   division to within ~15% in absolute count at 40 bits.
+1. Two scaling windows reproduce proven exponents on fine α-grids: 2-SAT closes as N^(−1/3) (measured 1/ν ≈ 0.30,
+   percolation class), 3-XORSAT as N^(−1/2) (measured 1/ν ≈ 0.61, r² = 0.999). Different exponents, both power laws.
+2. Random instances are structurally hard below the threshold: backbone freezes, solutions cluster, entropy
+   drains — three agreeing measurements, exact at N = 18 (finite-size proxies for the asymptotic transitions).
+3. CDCL cost on the hardest 3-SAT density grows as 2^(0.055 N); factoring-as-SAT grows as N^0.46, matching
+   trial division's π(√N) in both exponent and absolute count (within ~15%) at 40 bits.
 
 **The informative negatives (a failed search is still a study):**
 
-4. The sharpness of the transition is the same whether the problem is in P or NP-complete — the phase transition
-   is **not** a complexity-class detector.
-5. A problem in P (3-XORSAT) can defeat its natural local-search heuristic completely, above the clustering
-   threshold, on instances a polynomial algorithm solves in milliseconds. "Hard for this algorithm" ≠ "hard".
+4. The finite-size sharpening exponent *differs* by family (ν = 3 for 2-SAT, 2 for 3-XORSAT, and ≥ 2 for 3-SAT
+   by Wilson 2002): the transition is sharp for all, but its scaling is **not** class-independent. (The curves
+   at a fixed size look equally sharp to the eye; that visual impression does not survive measurement.)
+5. A problem in P (3-XORSAT) can defeat its natural local-search heuristic completely — and the stall sets in
+   *below* the clustering threshold α_d, so it is the local-search (whitening) transition of Semerjian–Monasson
+   (2003), not an overlap-gap/clustering barrier. "Hard for this algorithm" ≠ "hard".
 6. Everything here is average-case; the three barriers (relativization, natural proofs, algebrization) mean these
    tools cannot, even in principle, settle the worst-case P vs NP question. Measured hardness of random instances
    is **not** evidence that P ≠ NP.

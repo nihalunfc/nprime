@@ -55,11 +55,15 @@ def compute_all(quick=False, workers=4):
     out["c1"] = S.pool_map(S.c1_task, tasks, workers)
 
     # ---- C2 finite-size scaling of poly-time families -----------------
-    two_al = [0.80, 0.88, 0.94, 0.97, 1.0, 1.03, 1.06, 1.12, 1.20]
-    xo_al = [0.80, 0.86, 0.90, 0.918, 0.94, 0.97, 1.00]
-    two_ns = [2000, 8000, 32000] if quick else [2000, 8000, 32000, 128000, 400000]
-    xo_ns = [400, 1500, 6000] if quick else [500, 1500, 3000, 8000]
-    tr2 = 200 if quick else 600
+    # Alpha grids must be FINE relative to the scaling window, or W(N) saturates at the grid step
+    # and the fitted exponent is wrong (both windows are genuine power laws of different exponent).
+    two_al = [round(0.80 + 0.02 * i, 3) for i in range(21)] if quick else \
+             [round(0.80 + 0.01 * i, 3) for i in range(41)]            # 0.80..1.20
+    xo_al = [round(0.84 + 0.01 * i, 3) for i in range(14)] if quick else \
+            [round(0.85 + 0.005 * i, 3) for i in range(25)]            # 0.85..0.97
+    two_ns = [2000, 8000, 32000] if quick else [2000, 8000, 32000, 128000]
+    xo_ns = [300, 1000, 3000] if quick else [250, 500, 1000, 2000, 4000]
+    tr2 = 200 if quick else 500
     tasks = []
     for n in two_ns:
         for a in two_al:
@@ -195,8 +199,8 @@ def summary_lines(a):
         L.append(f"2-SAT window W~N^(-1/nu): 1/nu={a['c2_nu']['2sat']['inv_nu']:.3f} "
                  f"(theory 1/3), r2={a['c2_nu']['2sat']['r2']:.3f}.")
     if "3xor" in a["c2_nu"]:
-        L.append(f"3-XORSAT window: 1/nu={a['c2_nu']['3xor']['inv_nu']:.3f}, "
-                 f"r2={a['c2_nu']['3xor']['r2']:.3f}.")
+        L.append(f"3-XORSAT window: 1/nu={a['c2_nu']['3xor']['inv_nu']:.3f} "
+                 f"(proven 1/2), r2={a['c2_nu']['3xor']['r2']:.3f}.")
     if "c3_rate" in a:
         L.append(f"3-SAT CDCL cost at the peak grows as 2^(omega N), omega="
                  f"{a['c3_rate']['omega_bits_per_var']:.4f}/var (Cocco-Monasson ~0.09).")

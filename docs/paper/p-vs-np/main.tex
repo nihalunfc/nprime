@@ -17,7 +17,7 @@ solution-space geometry, solver cost, and factoring as SAT}}
 \author{Nihal Vellaramkallingal Sulaiman\\
 \small Independent Researcher\\
 \small ORCID: 0009-0006-6065-5369 \quad\textbar\quad \href{https://nihalsulaiman.com/n-prime/p-vs-np/}{nihalsulaiman.com/n-prime/p-vs-np}}
-\date{7 December 2026 (v1.0)}
+\date{7 December 2026 (v1.1)}
 
 \begin{document}
 \maketitle
@@ -29,7 +29,7 @@ computationally across four families chosen to span complexity classes---2-SAT a
 (both in P), 3-SAT (NP-complete), and integer factoring encoded as SAT (in NP$\,\cap\,$coNP)---
 with every decision procedure validated against exhaustive enumeration. Three results stand
 out. (i) Finite-size scaling of the 2-SAT transition up to $N=4\times10^5$ variables gives a
-window exponent $1/\nu = 0.306$ ($\nu\approx3.3$), reproducing the rigorously known value
+window exponent $1/\nu = 0.30$ ($\nu\approx3$), reproducing the rigorously known value
 $1/3$ of Bollob\'as et al.\ (2001) from first principles. (ii) Exact enumeration of the full
 solution set (to $N=18$) shows the backbone freezing, the solution set shattering into
 clusters, and the solution entropy draining to zero \emph{below} the satisfiability threshold,
@@ -96,18 +96,21 @@ For 2-SAT, a continuous (percolation-type) transition, we measure the scaling wi
 $W(N)=\alpha_{0.25}-\alpha_{0.75}$ at five sizes $N=2\times10^3$ to $4\times10^5$. A log--log fit
 (Figure~\ref{fig:window}) gives
 \begin{equation}
-W(N)\propto N^{-1/\nu},\qquad 1/\nu = 0.306\ (r^2=0.94),\quad\text{i.e. }\nu\approx 3.3,
+W(N)\propto N^{-1/\nu},\qquad 1/\nu = 0.30\ (r^2=0.92),\quad\text{i.e. }\nu\approx 3,
 \end{equation}
 consistent with the rigorous value $1/\nu=1/3$ of Bollob\'as, Borgs, Chayes, Kim and Wilson
 \cite{bbckw2001}; the exponent $3$ is shared with the emergence of the giant component in a
-random graph. For 3-XORSAT the same procedure does not fit a single power law
-($1/\nu\approx0.08$, $r^2=0.80$), as expected for its discontinuous (1RSB) transition---a
-negative result that correctly flags the wrong model.
+random graph. The $\alpha$-grid must be finer than the window, or $W(N)$ saturates at the grid
+step and the fitted exponent is spurious. On a fine grid 3-XORSAT also gives a clean power law,
+$1/\nu=0.61$ ($r^2=0.999$), consistent with the proven $\Theta(N^{-1/2})$ XORSAT window
+\cite{acoglan}: a discontinuous (1RSB) transition still has a power-law window, with a
+\emph{different} exponent ($\nu=2$ vs $\nu=3$). The sharpness is thus not complexity-class-
+independent---only the fixed-size curves look alike.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{figs/s02_window.png}
-\caption{Left: 2-SAT $P(\text{sat})$ sharpening with $N$. Right: window width $W(N)$ vs $N$
-(log--log); fitted slope $-0.306$ against the reference $-1/3$.}
+\caption{Left: 2-SAT $P(\text{sat})$ sharpening with $N$. Right: window width $W(N)$ vs $N$ (log--log) for
+2-SAT (slope $-0.30$, proven $-1/3$) and 3-XORSAT (slope $-0.61$, proven $-1/2$): both power laws, different exponent.}
 \label{fig:window}
 \end{figure}
 
@@ -158,11 +161,11 @@ empirical statement about one algorithm on random instances---not a lower bound.
 \section{A problem in P that defeats its natural heuristic}
 3-XORSAT is in P, yet the natural focused local search fails where Gaussian elimination does not
 (Figure~\ref{fig:ls}). On planted (satisfiable) instances the walk solves easily below
-$\alpha\approx0.6$ but fails completely ($0/10$ within $1200N$ flips) above it, near the clustering
-threshold $\alpha_d\approx0.818$, on instances elimination solves in $1$--$8$ ms. The
-exponential-looking wall is an artifact of solution-space clustering (the overlap-gap property
-\cite{gamarnik2021}), not of intractability: ``hard for this algorithm'' is not ``hard''. On
-3-SAT the same walk shows the expected steep but successful rise in cost toward the threshold.
+$\alpha\approx0.6$ but fails completely ($0/10$ within $1200N$ flips) above it, on instances
+elimination solves in $1$--$8$ ms. The stall sets in \emph{below} the clustering threshold
+$\alpha_d\approx0.818$, so it is the local-search (whitening) transition \cite{sm2003}, not an
+overlap-gap barrier: ``hard for this algorithm'' is not ``hard''. On 3-SAT the same walk shows the
+expected steep but successful rise in cost toward the threshold.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{figs/s07_localsearch.png}
@@ -179,12 +182,13 @@ count grows as (Figure~\ref{fig:factor})
 \begin{equation}
 \text{conflicts}\propto 2^{0.46\,b}=N^{0.46}\quad(r^2=0.99),\qquad b=\log_2 N,
 \end{equation}
-statistically indistinguishable from trial division's $N^{0.5}$---at $40$ bits the solver uses
-$\approx 56{,}000$ conflicts against $\approx 58{,}000$ primes tried. A general-purpose solver on
-this encoding obtains \emph{no} asymptotic speedup over schoolbook trial division. This matches
-factoring's believed placement strictly between P and NP-complete: its decision form lies in
-NP$\,\cap\,$coNP (a factor is a witness; a Pratt certificate \cite{pratt1975} witnesses the
-complement), so NP-completeness would force NP$\,=\,$coNP.
+statistically indistinguishable from trial division's $\pi(\sqrt N)$ (local exponent $\approx0.45$ over this
+range)---at $40$ bits the solver uses $\approx 56{,}000$ conflicts against $\approx 58{,}000$ primes tried. A
+general-purpose solver on this encoding obtains \emph{no} asymptotic speedup over schoolbook trial division. This
+matches factoring's believed placement strictly between P and NP-complete: its decision form lies in
+NP$\,\cap\,$coNP (a nontrivial factor witnesses ``composite''; the complement is witnessed by the full prime
+factorization with a Pratt certificate \cite{pratt1975} of primality for each factor), so NP-completeness would
+force NP$\,=\,$coNP.
 
 \begin{figure}[t]\centering
 \includegraphics[width=0.74\linewidth]{figs/s08_factoring.png}
@@ -194,12 +198,14 @@ against the $N^{0.5}$ of trial division.}
 \end{figure}
 
 \section{Conclusion}
-Positive, data-backed: the 2-SAT window closes as the proven $N^{-1/3}$; the solution space
-freezes, clusters and empties below the threshold (three agreeing exact measurements); CDCL
-peak cost grows $2^{0.055N}$; factoring-as-SAT tracks trial division to within $\sim15\%$ at
-$40$ bits. Informative negatives: transition sharpness is complexity-class-independent; a
-P problem can defeat its natural heuristic; a single power-law window misfits the 3-XORSAT
-transition. The caveat is structural and we restate it: these are average-case measurements and,
+Positive, data-backed: the 2-SAT window closes as the proven $N^{-1/3}$ and the 3-XORSAT window as
+the proven $N^{-1/2}$ (on fine $\alpha$-grids); the solution space freezes, clusters and empties
+below the threshold (three agreeing measurements, exact at $N=18$ as finite-size proxies); CDCL
+peak cost grows $2^{0.055N}$; factoring-as-SAT tracks trial division's $\pi(\sqrt N)$ to within
+$\sim15\%$ at $40$ bits. Informative negatives: the finite-size exponents differ by class
+($\nu=3,2$ for 2-SAT, 3-XORSAT), so the sharpness is \emph{not} class-independent though fixed-size
+curves look alike; and a P problem (3-XORSAT) defeats its natural heuristic via the whitening
+transition below $\alpha_d$. The caveat is structural and we restate it: these are average-case measurements and,
 by the known barriers, cannot settle the worst-case P versus NP question in either direction.
 Future work: a finite-size ``twin'' onset test linking the SAT window to the emergence-onset
 exponents of the companion study, and survey-propagation placement of the algorithmic barrier
@@ -224,6 +230,8 @@ CC~BY~4.0.
 \bibitem{bbckw2001} B.~Bollob\'as, C.~Borgs, J.~Chayes, J.~H.~Kim, D.~B.~Wilson, \emph{The scaling window of the 2-SAT transition}, Random Struct.\ Alg.\ 18(3):201--256, 2001.
 \bibitem{kmrsz2007} F.~Krzaka\l a et al., \emph{Gibbs states and the set of solutions of random constraint satisfaction problems}, PNAS 104(25):10318--10323, 2007.
 \bibitem{cm2004} S.~Cocco, R.~Monasson, \emph{Analysis of the DPLL algorithm}, Theor.\ Comput.\ Sci.\ 320:345--372, 2004.
+\bibitem{acoglan} P.~Ayre, A.~Coja-Oghlan, et al. \emph{The satisfiability threshold and scaling window of random $k$-XORSAT / linear systems over GF(2)}, cf. arXiv:1610.07431, 2016.
+\bibitem{sm2003} G.~Semerjian, R.~Monasson, \emph{Relaxation and metastability in a local-search procedure for random satisfiability}, Phys.\ Rev.\ E 67:066103, 2003.
 \bibitem{gamarnik2021} D.~Gamarnik, \emph{The overlap gap property}, PNAS 118(41):e2108492118, 2021.
 \bibitem{pratt1975} V.~Pratt, \emph{Every prime has a succinct certificate}, SIAM J.\ Comput.\ 4(3):214--220, 1975.
 \bibitem{code} N.~V.~Sulaiman, \emph{N Prime: SATPHASE study C1}, \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/SATPHASE.md}, 2026.
