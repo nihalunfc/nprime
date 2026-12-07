@@ -29,6 +29,8 @@
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime rzeros --out rzeros/            study Z2: entropy and fine statistics of Riemann zero spacings, 10^4..10^13
+  nprime rzeros-paper                    figures/tables for the Z2 paper (docs/paper/zero-entropy)
   nprime navier --out navier/            Navier-Stokes blow-up probe (1D CLM family, Hou-Luo wall model, 3D Taylor-Green)
   nprime pillai --out pillai/            study P8: Pillai's conjecture with data (census, counting law, gaps, occupancy)
   nprime bosesaha --out bosesaha/        study B1: Bose condensation of prime factors into 2, Saha ladder, Fermi sea, NIST tests
@@ -153,6 +155,13 @@ def main(argv=None):
     ge_ = sub.add_parser("gapentropy", help="study T1c: entropy deficit of prime gaps, limit D, three-point model, windows to 10^30 (sieve + BPSW)")
     ge_.add_argument("--out", default="gapentropy")
     ge_.add_argument("--quick", action="store_true")
+    rz = sub.add_parser("rzeros", help="study Z2: spacing entropy, Lehmer pairs, gap ratio, MI of Riemann zeros at 10^4..10^12 vs GUE and Bogomolny's CUE(N_eff)")
+    rz.add_argument("--out", default="rzeros")
+    rz.add_argument("--cache", default=None, help="directory for recomputed zero windows (never committed)")
+    rz.add_argument("--quick", action="store_true")
+    rzp = sub.add_parser("rzeros-paper", help="figures, number macros and table for the Z2 paper")
+    rzp.add_argument("--results", default="docs/results/Z2_zero_entropy.json")
+    rzp.add_argument("--out", default="docs/paper/zero-entropy")
     bs_ = sub.add_parser("bosesaha", help="study B1: Bose and Saha counting in the integers (condensation into 2, Saha ladder, Fermi sea, NIST)")
     bs_.add_argument("--out", default="bosesaha")
     bs_.add_argument("--cache", default=None, help="directory for the per-x histogram .npz files")
@@ -432,6 +441,14 @@ def main(argv=None):
         from .gapentropy import run as run_ge
         R = run_ge(args.out, quick=args.quick)
         print(f"D = {R['D']['bits']} bits; {len(R['windows'])} windows; gapentropy.json in {args.out}/")
+    elif args.cmd == "rzeros":
+        from .rzeros.study import run as run_rz
+        R = run_rz(args.out, quick=args.quick, cache=args.cache)
+        print(f"kappa = {R['constants']['kappa']:.5f}; {len(R['windows'])} windows; rzeros.json in {args.out}/")
+    elif args.cmd == "rzeros-paper":
+        from .rzeros.paper import run as run_rzp
+        run_rzp(args.results, args.out)
+        print(f"figures, numbers.tex and table.tex in {args.out}/")
     elif args.cmd == "bosesaha":
         from .bosesaha import run as run_bs
         xs = [125 * 10**6 * 2**j for j in range(40) if 125 * 10**6 * 2**j <= args.upto]
