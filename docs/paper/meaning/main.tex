@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{definition}
+\newtheorem{observation}{Observation}
+\newtheorem{question}{Question}
+
+\title{Meaning for mathematics without a known use:\\ emergence onset, spectral gaps and entropy clocks in nine structures}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 (draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Many celebrated mathematical structures have no known application: the Monster module, the free rotations behind the Banach--Tarski paradox, the arithmetic-topology dictionary in which primes are knots, $p$-adic numbers, octonions, sporadic simple groups, irregular primes, and statements independent of Peano arithmetic. We give each of them one concrete, falsifiable reading in one of three physical lenses (emergence onset, network expansion, and entropy production) and test it numerically against a null model. Nine experiments are reported, with exact arithmetic where it matters. (i)~The Monster module $V^\natural$ obeys the Cardy (black-hole) entropy to within 5\% from level $n^\ast=18$, whereas 24 free bosons with the same central charge need $n^\ast=11{,}239$; the difference is the sub-leading power $n^{-3/4}$ versus $n^{-27/4}$, fitted to four digits. (ii)~The averaging operator of the two Banach--Tarski rotations (angle $\arccos\frac13$ about two orthogonal axes) has every non-trivial eigenvalue on spherical harmonics of degree $1\le\ell\le 58$ inside the Ramanujan bound $\sqrt3/2$ (largest $0.8652$), while pairs of random rotations break it at 6 to 19 of the first 40 degrees. (iii)~The Legendre ``linking'' matrix of the first $n$ primes $\equiv1\pmod4$ has a Wigner semicircle bulk, but its spectral edge lies about 4\% inside that of a random sign matrix ($1.920\sqrt n$ versus $1.996\sqrt n$ at $n=4000$). (iv)~Vladimirov diffusion on $\mathbb Z_p$ produces entropy at the rate $dS/d\ln t=1/\alpha$ for every $p$: a logarithmic entropy clock. (v)~Random Cayley graphs of $M_{11}$, $M_{12}$ and $A_8$ are worse expanders than random regular graphs of the same size (10 of 12 break the Ramanujan bound). (vi)~The Sato--Tate angles of Ramanujan's $\tau$ approach their limit law with discrepancy $\propto N^{-0.548}$, faster than independent samples ($N^{-0.503}$). Octonion bracketing, irregular primes and Goodstein sequences give an established or a negative result. Across the experiments, the structures of arithmetic origin sit on the ordered side of their random null model and the generic ones on the disordered side. Code and every number are open.
+\end{abstract}
+
+\section{Introduction}
+
+``Useless'' mathematics has a long record of becoming useful: number theory became cryptography, group theory became particle physics, and Riemannian geometry became gravity. The structures in this paper have no such application yet. Rather than wait for one, we ask a narrower question that can be settled by computation: \emph{does the structure behave, under a physically meaningful measurement, differently from a random object of the same size?} If it does, the difference is a property that a physical system built on the structure would inherit.
+
+We use three lenses that earlier parts of the N~Prime study developed~\citep{NPrime}. \textbf{Emergence onset}: the size $N^\ast(\varepsilon)$ at which a limit law first holds to within $\varepsilon$, the quantity measured for percolation and synchronisation in the project's emergence study. \textbf{Networks}: the second eigenvalue of a graph or averaging operator built from the structure, compared with the Ramanujan bound and with random graphs of equal degree. \textbf{Entropy and time}: the rate at which a process built from the structure produces entropy, read as a clock, as in the entropy-based time model $S=k\,n\ln x$.
+
+Every claim carries one label: \emph{Proven} (a theorem), \emph{Established} (in the literature and re-measured here), \emph{Empirical} (measured here, no proof), \emph{Speculative} (an interpretation) or \emph{Negative}. The software is the \texttt{nprime} package, command \texttt{nprime meaning} (about four minutes on four cores); all numbers below are in \texttt{docs/results/P7E\_meaning.json} of the repository.
+
+\section{Results}
+
+\subsection{E1. When does a state count become thermodynamics? (moonshine, partitions, mock theta)}
+
+For a two-dimensional conformal field theory of central charge $c$, the Cardy formula $S(n)=2\pi\sqrt{c\,(n-c/24)/6}$ gives the logarithm of the number of states at level $n$ for large $n$~\citep{Cardy1986}; for $c=24$ it is the entropy of a BTZ black hole in Witten's proposal that the Monster module $V^\natural$ is dual to pure three-dimensional gravity~\citep{Witten2007,FLM1988}. We computed exactly, with integer arithmetic to $n=2000$, the coefficients of $\prod(1-q^k)^{-c}$ for $c\in\{1,2,3,4,6,8,12,24\}$ ($c$ free bosons; $c=1$ gives the partition function $p(n)$), of $j(q)-744=E_4^3/\Delta$ (the graded dimensions of $V^\natural$; $c(1)=196884$ and $c(2)=21493760$ are checked) and of Ramanujan's third-order mock theta function $f(q)=\sum q^{n^2}/(-q;q)_n^2$. We fit $\ln a(n)=S(n)-b\ln n+a_0+a_1n^{-1/2}$ on $n\in[1000,2000]$ and define the onset $n^\ast(\varepsilon)$ as the first level after which $|\ln a(n)-S(n)|/\ln a(n)\le\varepsilon$.
+
+The fitted exponents agree with the known asymptotics to four digits: $b=(c+3)/4$ for the free bosons (e.g.\ $6.7456$ for $c=24$, theory $6.75$), $b=0.75000$ for $j$ and $b=0.49999$ for $f$, which behaves as a theory with effective central charge $c_{\rm eff}=\tfrac14$ (Table~\ref{tab:e1}, Fig.~\ref{fig:e1}). The onset levels differ by orders of magnitude.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}\toprule
+Series & $c$ & $b$ (fit) & $n^\ast(10\%)$ & $n^\ast(5\%)$\\\midrule
+$p(n)$ & 1 & 1.0000 & 1599 & 8030$^\dagger$\\
+$1/\eta^{4}$ & 4 & 1.7499 & 992 & 5184$^\dagger$\\
+$1/\eta^{24}$ (24 free bosons) & 24 & 6.7456 & 2082$^\dagger$ & 11239$^\dagger$\\
+$j-744$ (Monster module) & 24 & 0.7500 & 10 & \textbf{18}\\
+mock theta $f$ & $\tfrac14$ & 0.5000 & 1361 & 7058$^\dagger$\\\bottomrule
+\end{tabular}
+\caption{Thermal onset levels. $^\dagger$ beyond $n=2000$, extrapolated from the fitted asymptotic; where both are available the exact and extrapolated values agree to within 0.4\%.}\label{tab:e1}
+\end{table}
+
+\begin{observation}[Empirical; asymptotics Proven]
+At equal central charge, the Monster module reaches the Cardy regime about 600 times earlier than free bosons.
+\end{observation}
+The reason is visible in the prefactor: the free-boson count carries $n^{-27/4}$, the Monster count only $n^{-3/4}$, because $V^\natural$ has no weight-one states (the constant term of $j-744$ vanishes). This is the finite-size face of the result of Hartman, Keller and Stoica that a sparse light spectrum extends the Cardy regime~\citep{HKS2014}. Read physically: if pure gravity in three dimensions is the Monster theory, black-hole thermodynamics holds already for microstates at level 18.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.78\linewidth]{figs/m01_thermal_onset.png}
+\caption{E1: relative error of the Cardy entropy. Grey: $1/\eta^{c}$ for $c=2,3,6,8,12$.}\label{fig:e1}
+\end{figure}
+
+\subsection{E2. The Banach--Tarski rotations as a mixer on the sphere}
+
+Let $A$ and $B$ be rotations by $\theta=\arccos\frac13$ about the $x$- and $z$-axes. They generate a free group~\citep{Swierczkowski1958}, which is the engine of the Banach--Tarski paradox. We checked freeness numerically: all $39{,}365$ reduced words of length $\le9$ give distinct rotations. The averaging operator $T=\frac14(A+A^{-1}+B+B^{-1})$ acts on the $(2\ell+1)$-dimensional space of spherical harmonics of degree $\ell$; we computed its matrix by exact Gauss--Legendre quadrature (unitarity error $3\times10^{-15}$). For a free group on two generators, Kesten's theorem puts the spectrum of the corresponding tree operator in $[-\sqrt3/2,\sqrt3/2]$~\citep{Kesten1959}; an operator whose non-trivial eigenvalues all stay in that interval is called Ramanujan, and is an optimal mixer. Lubotzky, Phillips and Sarnak constructed such rotations from quaternions of prime norm~\citep{LPS1986}; Gamburd, Jakobson and Sarnak studied generic rotations numerically~\citep{GJS1999}; Bourgain and Gamburd proved a spectral gap for rotations with algebraic entries~\citep{BourgainGamburd2008}.
+
+\begin{observation}[Empirical]
+For every $1\le\ell\le58$ the largest non-trivial $|\lambda|$ of $T$ is at most $0.8652<\sqrt3/2=0.8660$ (maximum at $\ell=30$). Four pairs of Haar-random rotations break the bound at 6, 9, 19 and 19 of the degrees $\ell\le40$. Pooled over $\ell=31$--$40$, the eigenvalues follow the Kesten--McKay law of the 4-regular tree (Fig.~\ref{fig:e2e3}).
+\end{observation}
+
+The pair has entries in $\mathbb Z[\sqrt2,\tfrac13]$ and corresponds to quaternions $(\sqrt2+i)/\sqrt3$ and $(\sqrt2+k)/\sqrt3$ over $\mathbb Q(\sqrt2)$, so it is an arithmetic object; whether Deligne's bound applies to it as it does to the LPS rotations is the question we leave open. Read physically: the rotations used only to ``double a ball'' are, as far as we can measure, a mixer as good as the golden gates used to compile single-qubit quantum gates~\citep{ParzanchevskiSarnak2018}. The random walk they drive produces entropy at the exact rate $\tfrac12\ln3=0.549$ nats per step.
+
+\subsection{E3. Primes as knots: the linking matrix}
+
+In arithmetic topology the Legendre symbol $(q/p)$ plays the role of a linking number between the ``knots'' $p$ and $q$~\citep{Morishita2012}. We form $M_{pq}=(q/p)$ (zero diagonal) for the first $n$ primes $\equiv1\pmod4$, where quadratic reciprocity makes $M$ symmetric, and for primes $\equiv3\pmod4$, where it makes $M$ antisymmetric (we use the Hermitian $iM$). The null model is a random symmetric (antisymmetric) $\pm1$ matrix, whose spectrum fills $[-2\sqrt n,2\sqrt n]$~\citep{FurediKomlos1981}.
+
+\begin{observation}[Empirical; flagged as unexpected]
+The bulk of the spectrum of $M/\sqrt n$ is the Wigner semicircle (Kolmogorov--Smirnov distance $0.008$ at $n=4000$), triangles are balanced to $10^{-5}$ and half the pairs are linked. But the spectral edge lies inside the random edge at every size: $1.876,1.867,1.889,1.906,1.920$ versus $1.968,1.971,1.982,1.996,1.996$ for $n=250,\dots,4000$ (symmetric case); $1.909$ versus $1.991$ at $n=4000$ in the antisymmetric case. The gap closes slowly, if at all.
+\end{observation}
+Large-sieve bounds for quadratic characters~\citep{HeathBrown1995} control $\|M\|$ only up to factors $n^{\varepsilon}$, so neither the semicircle nor the edge is predicted by a theorem we know of. In the knot reading: the primes form a link that is random pair by pair but slightly more rigid than chance as a whole.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.98\linewidth]{figs/m02_banach_tarski.png}\\
+\includegraphics[width=0.98\linewidth]{figs/m03_prime_links.png}
+\caption{Top, E2: largest non-trivial eigenvalue of the Banach--Tarski averaging operator (blue) and of random pairs (grey), with the Ramanujan bound (red). Bottom, E3: spectral edge of the Legendre linking matrix of primes versus random sign matrices, and its semicircle bulk.}\label{fig:e2e3}
+\end{figure}
+
+\subsection{E4. $p$-adic diffusion keeps a logarithmic clock}
+
+On $\mathbb Z/p^L$ with the $p$-adic distance, the Vladimirov operator of order $\alpha$ moves a walker from $x$ to $y$ at rate $\propto|x-y|_p^{-1-\alpha}$. It is a convolution, so its heat kernel follows from one FFT. Starting from a point, we computed the Shannon entropy $S(t)$ for $p=2,3,5,7$ and $\alpha=\frac12,1,2$.
+
+\begin{observation}[Established exponent; reading Speculative]
+In the scaling window $dS/d\ln t=1/\alpha$ for every $p$: slopes $0.985$--$0.989$ for $\alpha=1$ and $0.500$--$0.508$ for $\alpha=2$ (finite-size lag at $\alpha=\frac12$: $1.74$--$1.83$ for $2$). Ordinary one-dimensional diffusion gives $0.5002$.
+\end{observation}
+The exponent is the spectral dimension $2/\alpha$ of $p$-adic diffusion~\citep{Kochubei2001,VVZ1994}. In the entropy-time reading, a process on a hierarchy (a $p$-adic tree) keeps time as $\ln t$: the aging clock of glasses and protein landscapes, for which ultrametric diffusion was proposed as a model~\citep{OgielskiStein1985,Avetisov1999}.
+
+\subsection{E5--E9. Octonions, sporadic networks, irregular primes, Goodstein, Sato--Tate}
+
+\textbf{E5 Octonions.} For $n$ random unit octonions we computed the product under every one of the $C_{n-1}$ bracketings and the coherence $R=\|\text{mean}\|$. $R$ drops about 20\% per extra factor ($0.78$ at $n=3$, $0.16$ at $n=11$) but stays far above the value $C_{n-1}^{-1/2}$ for independent bracketings ($0.008$ at $n=11$); quaternions give $R=1$. Non-associativity is a partial memory of the grouping, not a randomiser~\citep{Baez2002}. No physical meaning survives (\emph{Negative}).
+
+\textbf{E6 Sporadic groups as networks.} Random generating pairs of $M_{11}$ ($|G|=7920$), $A_8$ ($20160$) and $M_{12}$ ($95040$) give 4-regular Cayley graphs with second eigenvalue $3.41$--$3.75$; 10 of 12 break the Ramanujan bound $2\sqrt3=3.464$, while random 4-regular graphs of the same size give $3.459$--$3.465$, as Friedman's theorem predicts~\citep{Friedman2008}. Finite simple groups give expanders~\citep{BGGT2015,Lubotzky1994}, but with these generators worse ones than chance: large multiplicities of irreducible representations push extreme eigenvalues out (\emph{Empirical}).
+
+\textbf{E7 Irregular primes.} The orders of the groups of exotic spheres contain numerators of Bernoulli numbers~\citep{KervaireMilnor1963}, whose prime factors are the irregular primes. For the 781 primes in $[5,6000]$ the irregular share is $0.3944$ against Siegel's $1-e^{-1/2}=0.3935$~\citep{Siegel1964}, and the entropy of the irregularity index is $1.334$ bits against $1.336$ for Poisson$(\frac12)$: a maximum-entropy process, as known to $2^{31}$~\citep{BuhlerHarvey2011,HartHarveyOng2017} (\emph{Established}).
+
+\textbf{E8 Goodstein.} Goodstein's theorem cannot be proved in Peano arithmetic~\citep{Goodstein1944,KirbyParis1982}; the sequence from 4 ends after $3\cdot2^{402653211}-2\approx10^{1.2\times10^8}$ steps. We found no physical clock that this time scale measures (\emph{Negative}).
+
+\textbf{E9 Sato--Tate for Ramanujan's $\tau$.} We computed $\tau(n)$ exactly to $n=60{,}000$ (four 31-bit moduli and the Chinese remainder theorem; Deligne's bound holds at all 6{,}057 primes). The angles $\theta_p$ with $\tau(p)=2p^{11/2}\cos\theta_p$ follow the Sato--Tate law~\citep{BLGHT2011}. The Kolmogorov discrepancy falls below 5\% from $p\approx2297$ and decays as $N^{-0.548}$, against $N^{-0.503}$ for independent samples from the same law (40 replicas). A rate $N^{-1/2+o(1)}$ is equivalent to the Riemann hypothesis for all symmetric-power $L$-functions of $\Delta$~\citep{AkiyamaTanigawa1999,RouseThorner2017}; the measured rate is consistent with it (\emph{Empirical}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.49\linewidth]{figs/m04_padic_clock.png}\hfill
+\includegraphics[width=0.49\linewidth]{figs/m06_group_networks.png}\\
+\includegraphics[width=0.98\linewidth]{figs/m09_sato_tate.png}
+\caption{E4 (top left): entropy of $p$-adic diffusion against $\ln t$. E6 (top right): Cayley graphs of sporadic and alternating groups. E9 (bottom): discrepancy of $\tau$'s Sato--Tate angles and their histogram.}\label{fig:rest}
+\end{figure}
+
+\section{A pattern, and what is not claimed}
+
+Three structures have arithmetic origin: the Banach--Tarski pair (entries in $\mathbb Z[\sqrt2,\frac13]$), the Legendre linking matrix, and the $\tau$ angles. All three sit on the \emph{ordered} side of their random null model: no eigenvalue outside the Ramanujan interval, a spectral edge inside the random edge, a discrepancy decaying faster than independent sampling. Generic choices (random rotations, random generators of sporadic groups) sit on the \emph{disordered} side. And the most structured state count (the Monster module) reaches its thermodynamic limit first.
+
+\begin{question}
+Is there a common reason why objects of arithmetic origin are ``super-random'', i.e.\ closer to their limit law than independent samples? For the LPS rotations and for Sato--Tate the reason is known or conjectured to be a Ramanujan--Petersson bound (Deligne; symmetric-power GRH). For the Legendre matrix of primes we know of none.
+\end{question}
+
+We do not claim new theorems. The candidate-new items are measurements: the Cardy onset level of $V^\natural$ against free bosons, the Ramanujan property of the Banach--Tarski pair up to degree 58, and the edge deficit of the Legendre matrix of primes. No prior work reporting them was found in a literature search (December 2026); experts may know otherwise. Structures for which no test could be designed in this pass (exotic $\mathbb R^4$, the smooth four-dimensional Poincar\'e conjecture, Calabi--Yau manifolds, Kervaire invariant one manifolds) are listed as negative rather than omitted.
+
+\paragraph{Acknowledgement.} Computations, code and drafting were assisted by Claude (Anthropic), an AI system; the author takes responsibility for the content.
+
+\paragraph{Data and code.} \url{https://github.com/nihalunfc/nprime} (MIT licence), command \texttt{nprime meaning}; write-up \texttt{docs/research/MEANING.md}; figures CC BY 4.0. Project page: \url{https://nihalsulaiman.com/n-prime/meaning/}.
+
+\begin{thebibliography}{99}\small
+\bibitem{NPrime} N.~V. Sulaiman, \emph{N Prime: a visual and numerical study of the primes}, \url{https://nihalsulaiman.com/n-prime/} (2026).
+\bibitem{Cardy1986} J.~L. Cardy, Operator content of two-dimensional conformally invariant theories, Nucl.\ Phys.\ B \textbf{270} (1986) 186--204.
+\bibitem{Witten2007} E.~Witten, Three-dimensional gravity revisited, arXiv:0706.3359 (2007).
+\bibitem{FLM1988} I.~Frenkel, J.~Lepowsky, A.~Meurman, \emph{Vertex Operator Algebras and the Monster}, Academic Press (1988).
+\bibitem{HKS2014} T.~Hartman, C.~A. Keller, B.~Stoica, Universal spectrum of 2d conformal field theory in the large $c$ limit, JHEP \textbf{09} (2014) 118.
+\bibitem{Swierczkowski1958} S.~\'Swierczkowski, On a free group of rotations of the Euclidean space, Indag.\ Math.\ \textbf{20} (1958) 376--378.
+\bibitem{Kesten1959} H.~Kesten, Symmetric random walks on groups, Trans.\ AMS \textbf{92} (1959) 336--354.
+\bibitem{LPS1986} A.~Lubotzky, R.~Phillips, P.~Sarnak, Hecke operators and distributing points on the sphere I, Comm.\ Pure Appl.\ Math.\ \textbf{39} (1986) S149--S186.
+\bibitem{GJS1999} A.~Gamburd, D.~Jakobson, P.~Sarnak, Spectra of elements in the group ring of SU(2), J.\ Eur.\ Math.\ Soc.\ \textbf{1} (1999) 51--85.
+\bibitem{BourgainGamburd2008} J.~Bourgain, A.~Gamburd, On the spectral gap for finitely-generated subgroups of SU(2), Invent.\ Math.\ \textbf{171} (2008) 83--121.
+\bibitem{ParzanchevskiSarnak2018} O.~Parzanchevski, P.~Sarnak, Super-Golden-Gates for PU(2), Adv.\ Math.\ \textbf{327} (2018) 869--901.
+\bibitem{Morishita2012} M.~Morishita, \emph{Knots and Primes}, Springer (2012).
+\bibitem{FurediKomlos1981} Z.~F\"uredi, J.~Koml\'os, The eigenvalues of random symmetric matrices, Combinatorica \textbf{1} (1981) 233--241.
+\bibitem{HeathBrown1995} D.~R. Heath-Brown, A mean value estimate for real character sums, Acta Arith.\ \textbf{72} (1995) 235--275.
+\bibitem{VVZ1994} V.~S. Vladimirov, I.~V. Volovich, E.~I. Zelenov, \emph{$p$-adic Analysis and Mathematical Physics}, World Scientific (1994).
+\bibitem{Kochubei2001} A.~N. Kochubei, \emph{Pseudo-Differential Equations and Stochastics over Non-Archimedean Fields}, Marcel Dekker (2001).
+\bibitem{OgielskiStein1985} A.~T. Ogielski, D.~L. Stein, Dynamics on ultrametric spaces, Phys.\ Rev.\ Lett.\ \textbf{55} (1985) 1634.
+\bibitem{Avetisov1999} V.~A. Avetisov, A.~H. Bikulov, S.~V. Kozyrev, Application of $p$-adic analysis to models of breaking of replica symmetry, J.\ Phys.\ A \textbf{32} (1999) 8785.
+\bibitem{Baez2002} J.~C. Baez, The octonions, Bull.\ AMS \textbf{39} (2002) 145--205.
+\bibitem{Friedman2008} J.~Friedman, A proof of Alon's second eigenvalue conjecture and related problems, Mem.\ AMS \textbf{195} (2008).
+\bibitem{BGGT2015} E.~Breuillard, B.~Green, R.~Guralnick, T.~Tao, Expansion in finite simple groups of Lie type, J.\ Eur.\ Math.\ Soc.\ \textbf{17} (2015) 1367--1434.
+\bibitem{Lubotzky1994} A.~Lubotzky, \emph{Discrete Groups, Expanding Graphs and Invariant Measures}, Birkh\"auser (1994).
+\bibitem{KervaireMilnor1963} M.~Kervaire, J.~Milnor, Groups of homotopy spheres I, Ann.\ Math.\ \textbf{77} (1963) 504--537.
+\bibitem{Siegel1964} C.~L. Siegel, Zu zwei Bemerkungen Kummers, Nachr.\ Akad.\ Wiss.\ G\"ottingen (1964) 51--57.
+\bibitem{BuhlerHarvey2011} J.~Buhler, D.~Harvey, Irregular primes to 163 million, Math.\ Comp.\ \textbf{80} (2011) 2435--2444.
+\bibitem{HartHarveyOng2017} W.~Hart, D.~Harvey, W.~Ong, Irregular primes to two billion, Math.\ Comp.\ \textbf{86} (2017) 3031--3049.
+\bibitem{Goodstein1944} R.~L. Goodstein, On the restricted ordinal theorem, J.\ Symb.\ Logic \textbf{9} (1944) 33--41.
+\bibitem{KirbyParis1982} L.~Kirby, J.~Paris, Accessible independence results for Peano arithmetic, Bull.\ LMS \textbf{14} (1982) 285--293.
+\bibitem{BLGHT2011} T.~Barnet-Lamb, D.~Geraghty, M.~Harris, R.~Taylor, A family of Calabi--Yau varieties and potential automorphy II, Publ.\ RIMS \textbf{47} (2011) 29--98.
+\bibitem{AkiyamaTanigawa1999} S.~Akiyama, Y.~Tanigawa, Calculation of values of $L$-functions associated to elliptic curves, Math.\ Comp.\ \textbf{68} (1999) 1201--1231.
+\bibitem{RouseThorner2017} J.~Rouse, J.~Thorner, The explicit Sato--Tate conjecture and densities pertaining to Lehmer-type questions, Trans.\ AMS \textbf{369} (2017) 3575--3604.
+\end{thebibliography}
+\end{document}
