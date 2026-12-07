@@ -20,6 +20,7 @@
   nprime emergence-real --cache DIR --out emergence_real/   test the onset rule on real data (fireflies, neurons)
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
+  nprime rtime --out rtime/              study T1c: record time and Loschmidt's paradox
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
@@ -120,6 +121,10 @@ def main(argv=None):
     cd.add_argument("--quick", action="store_true")
     et = sub.add_parser("etime", help="study T1b: entropy-based time in a cavity model (tests ET1-ET4, development D1-D6, analytic A1-A2, gas G1, many-body clock Q1)")
     et.add_argument("--out", default="etime")
+    rt = sub.add_parser("rtime", help="study T1c: record time (records define time) and Loschmidt's paradox")
+    rt.add_argument("--out", default="rtime")
+    rp = sub.add_parser("rtime-paper", help="figures for the record-time paper")
+    rp.add_argument("--out", default="docs/paper/record-time/figs")
     ep = sub.add_parser("etime-paper", help="figures for the entropy-based time paper (vector PDFs, journal style)")
     ep.add_argument("--out", default="docs/paper/entropic-time/figs")
 
@@ -278,6 +283,14 @@ def main(argv=None):
         r = run_candidates(args.out, quick=args.quick)
         print(f"N1 best A = {r['N1']['best_A']} (+{r['N1']['gain_vs_euler']:.1%} primes vs Euler); "
               f"N4 decodes {r['N4']['decoded_ok']}; figures and candidates.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "rtime-paper":
+        from .record_time import paper_figs
+        paper_figs(args.out)
+        print(f"paper figures in {args.out}/")
+    elif args.cmd == "rtime":
+        from .record_time import run as run_rtime
+        R = run_rtime(args.out)
+        print(f"figures rt01-rt02 and results.json in {args.out}/  [{R['seconds']} s]")
     elif args.cmd == "etime-paper":
         from .paper_etime import run as run_paper
         run_paper(args.out)
