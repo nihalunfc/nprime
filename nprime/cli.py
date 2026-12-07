@@ -17,6 +17,7 @@
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
   nprime shapes --out shapes/           phase 7E: physical meaning of unusual shapes (tilings, E8, Leech, polytopes, knots, exotic spheres)
   nprime practical --out practical/      phase 7D: N6 in real systems (4G/5G ZC lengths, radar, sonar, codes, diffusers)
+  nprime opn --out opn/                  odd perfect numbers: near-misses, spoofs, abundancy near 2 (OP1-OP7)
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
   nprime emergence-real --cache DIR --out emergence_real/   test the onset rule on real data (fireflies, neurons)
@@ -24,9 +25,11 @@
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime rtime --out rtime/              study T1c: record time and Loschmidt's paradox
+  nprime chakravala --out chakravala/    phase 7E: chakravala vs continued fractions, log2(phi) law, Bhaskara midpoint
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime pillai --out pillai/            study P8: Pillai's conjecture with data (census, counting law, gaps, occupancy)
   nprime bosesaha --out bosesaha/        study B1: Bose condensation of prime factors into 2, Saha ladder, Fermi sea, NIST tests
   nprime erdos --out erdos/              open Erdős problems #375 #458 #677 #850 by exhaustive computation (--quick for CI)
   nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
@@ -182,6 +185,9 @@ def main(argv=None):
     cl.add_argument("--part", choices=["all", "bsd", "sat", "ym", "hodge"], default="all")
     cl.add_argument("--data", default=None, help="cache folder for Cremona's allbsd files (downloaded if missing)")
     cl.add_argument("--quick", action="store_true")
+    op = sub.add_parser("opn", help="odd perfect numbers: near-misses, Descartes-type spoofs, abundancy near 2 (tests OP1-OP7)")
+    op.add_argument("--out", default="opn")
+    op.add_argument("--quick", action="store_true", help="odd n to 1e7, odd squares to 1e10 (CI)")
     sh = sub.add_parser("shapes", help="phase 7E: physical meaning of unusual shapes (hat/Penrose tilings, E8/Leech, 4D polytopes, knots, exotic spheres)")
     sh.add_argument("--out", default="shapes")
     sh.add_argument("--part", choices=["all", "tiling", "e8", "poly"], default="all")
@@ -245,6 +251,10 @@ def main(argv=None):
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
+    pl = sub.add_parser("pillai", help="study P8: Pillai's conjecture with data (census, counting law, gap growth, occupancy)")
+    pl.add_argument("--out", default="pillai")
+    pl.add_argument("--quick", action="store_true", help="small bounds (CI, ~20 s)")
+    pl.add_argument("--workers", type=int, default=4)
     mn = sub.add_parser("meaning", help="phase 7M: meanings for maths with no known use (emergence, networks, entropy), figures m01-m09")
     mn.add_argument("--out", default="meaning")
     mn.add_argument("--quick", action="store_true", help="small sizes (CI, ~20 s)")
@@ -258,6 +268,10 @@ def main(argv=None):
     zn.add_argument("--out", default="zeta_nuclear")
     zn.add_argument("--quick", action="store_true", help="few Monte Carlo repetitions (CI, ~4 min)")
     zn.add_argument("--raw", default=None, help="reuse a results.json from an earlier run (figures only)")
+    ck = sub.add_parser("chakravala", help="phase 7E: why Bhaskara's chakravala is efficient (exact scan vs continued fractions)")
+    ck.add_argument("--out", default="chakravala")
+    ck.add_argument("--upto", type=float, default=1e7)
+    ck.add_argument("--quick", action="store_true", help="d up to 10^5 (CI)")
     hg = sub.add_parser("hodge", help="study H1: Hodge conjecture computations (Fermat, K3, CM abelian)")
     hg.add_argument("--out", default="hodge")
     hg.add_argument("--quick", action="store_true")
@@ -377,6 +391,10 @@ def main(argv=None):
         from .entropic_time import run as run_etime
         R = run_etime(args.out)
         print(f"figures et01-et12 and results.json in {args.out}/  [{R['seconds']} s]")
+    elif args.cmd == "chakravala":
+        from .chakravala import run as run_ck
+        R = run_ck(out=args.out, upto=int(args.upto), quick=args.quick)
+        print(f"{R['n_d']} d; L1 holds for {R['L1_holds']}; pooled C/R = {R['pooled'][-1]['C_over_R']:.7f}; chakravala.json in {args.out}/")
     elif args.cmd == "erdos":
         import json as _j, os as _os
         from .erdos import grimm, lcmgap, lcmblocks, woods
@@ -461,6 +479,10 @@ def main(argv=None):
                 mod = __import__(f"nprime.clay_{part}", fromlist=["run"])
                 r = mod.run(sub_out, quick=args.quick)
             print(f"clay {part}: {sub_out}/  [{r['seconds']} s]")
+    elif args.cmd == "opn":
+        from .opn_figs import run as run_opn
+        run_opn(args.out, quick=args.quick)
+        print(f"results.json and figures o01-o08 in {args.out}/")
     elif args.cmd == "resist":
         from .resist import run as run_resist
         r = run_resist(args.out, quick=args.quick)
@@ -547,6 +569,16 @@ def main(argv=None):
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
             print(p)
 
+    elif args.cmd == "pillai":
+        from .pillai import study, summary
+        r = study(args.out, quick=args.quick, workers=args.workers)
+        print(summary(r))
+        for key in ("H5", "H5_holdout", "H5_holdout2", "H5_holdout3"):
+            h = r.get(key)
+            if h:
+                print(f"{key}: c <= {h['C']:,}: worst |obs - independent| {h['worst_abs_error']:.4f}, "
+                      f"worst |obs - local| {h['worst_local_error']:.4f}, var/mean {h['top_var_over_mean']:.3f} "
+                      f"(local model {h['top_var_over_mean_model']:.3f})" + (f", hold-out {'PASS' if h.get('passed_local') else 'FAIL'}" if 'passed_local' in h else ""))
     elif args.cmd == "turing":
         import json, os
         from . import turing as TU

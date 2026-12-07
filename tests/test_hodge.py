@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 
 from nprime import hodge as H
@@ -60,3 +61,13 @@ def test_hilbert_basis_small():
     r = H.hodge_monoid_hilbert(6)
     assert r["by_length"] == {2: 3, 4: 2, 6: 2}
     assert H.hodge_monoid_hilbert(12)["A"] == 10
+
+
+@pytest.mark.parametrize("p,m", [(5, 25), (5, 35), (5, 55), (5, 77), (7, 49)])
+def test_coset_law(p, m):
+    c = H.fermat_census(m, p - 1)
+    assert c["hodge_prim"] - c["by_width"][2] == H.coset_law(p, m)
+    U = H.units(m)
+    for a in (H.coset_characters(p, m) if m % p == 0 else []):
+        arr = np.array(a, dtype=np.int64)
+        assert H._is_hodge(arr, p + 1, m, U, (p + 1) // 2 * m)
