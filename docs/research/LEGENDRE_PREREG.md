@@ -1,8 +1,10 @@
 # Pre-registration: Legendre's and Andrica's conjectures by three routes (study L1)
 
-Registered 2026-12-07 (UTC 23:30), before the data below was computed. The commit
+Registered 2026-12-07, before the data below was computed. The commit
 that adds this file is the time stamp. Nothing here changes after the first full
 count; later additions go in `LEGENDRE.md`, marked post hoc.
+
+Clerical note: the first commit of this file said "UTC 23:30"; the true time is the commit time, 23:10:47 UTC.
 
 Disclosed pilot (before this file): one timing run of 200,000 values
 n in [10^9, 10^9 + 2*10^5) gave mean first-prime offset 38.77. No other data was seen.
