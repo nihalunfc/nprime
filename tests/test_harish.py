@@ -25,3 +25,7 @@ def test_prime_geodesic_theorem_and_bias():
     assert abs(psi[-1] / x[-1] - 1) < 2e-3
     E = (psi - c[3:] / 2 - x) / np.sqrt(x)
     assert -2.3 < E[300:].mean() < -1.7
+
+
+def test_scattering_at_half_is_minus_one():
+    assert abs(hc._phi_half() + 1) < 1e-12
