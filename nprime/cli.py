@@ -224,7 +224,7 @@ def main(argv=None):
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
-    tb = sub.add_parser("turbulence", help="study T2: Kolmogorov intermittency on DNS data (NREL OEDI + own DNS), Sabra shell model, models, entropy/network/geometry views")
+    tb = sub.add_parser("turbulence", help="study K1: Kolmogorov intermittency on DNS data (NREL OEDI + own DNS), Sabra shell model, models, entropy/network/geometry views")
     tb.add_argument("--work", default="turb_work", help="data cache (never commit it)")
     tb.add_argument("--out", default="turbulence")
     tb.add_argument("--quick", action="store_true", help="32^3 DNS + short Sabra run (CI, ~30 s)")

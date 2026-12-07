@@ -1,4 +1,4 @@
-"""Figures t01-t09 for study T2 (turbulence intermittency). Gallery palette + watermark."""
+"""Figures t01-t09 for study K1 (turbulence intermittency). Gallery palette + watermark."""
 from __future__ import annotations
 
 import glob

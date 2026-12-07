@@ -1,4 +1,4 @@
-"""Study T2: Kolmogorov intermittency tested on data. Per-field analysis + aggregation.
+"""Study K1: Kolmogorov intermittency tested on data. Per-field analysis + aggregation.
 
 Pipeline:
   field_record(u, nu)    -> everything measured on one 3D snapshot (json-able)

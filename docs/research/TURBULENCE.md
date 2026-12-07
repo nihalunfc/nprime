@@ -1,4 +1,4 @@
-# Study T2: Kolmogorov's intermittency problem, tested on data
+# Study K1: Kolmogorov's intermittency problem, tested on data
 
 N Prime study, 7 December 2026. Nihal Vellaramkallingal Sulaiman, Independent Researcher.
 Code: `nprime turbulence --work DIR --out DIR` (`nprime/turbulence/`). `--quick` runs a 32³ check in about 30 s.

@@ -1,4 +1,4 @@
-"""`nprime turbulence`: study T2, Kolmogorov intermittency tested on data.
+"""`nprime turbulence`: study K1, Kolmogorov intermittency tested on data.
 
 Stages (each cached in --work, never committed):
   nrel   fetch snapshots of the public NREL OEDI "3C scalar mixing" DNS (256^3, velocity
