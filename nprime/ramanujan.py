@@ -524,7 +524,7 @@ def check_partitions(N, out, quick):
         ax.set_xticks(range(l))
         ax.set_xlabel(f"n mod {l}")
         ax.set_ylabel("row (n div %d)" % l)
-        ax.set_title(f"p(n) divisible by {l}: column {b} always", color=col)
+        ax.set_title(f"by {l}: column {b} always full", color=col, fontsize=14)
     fig.suptitle("R01  Ramanujan's partition congruences: one full column lights up for 5, 7 and 11", color=INK, x=0.01, ha="left", fontsize=16, fontweight="bold")
     fig.tight_layout()
     _finish(fig, os.path.join(out, "r01_partition_congruences.jpg"))
