@@ -42,3 +42,9 @@ The H1 census showed that every c with no solution is ≡ 2 (mod 4) (Reble's rem
 
 - **Claim (to be proved in PILLAI.md, elementary):** the pairs of perfect powers, not both squares, with difference ≤ C number O(C^{5/6}); so the c ≡ 2 (mod 4) that are differences of perfect powers have density 0, and the numbers that are *not* differences of perfect powers have natural density exactly 1/4.
 - **H5 (occupancy law).** Census of every c ≤ 10⁶, c ≡ 2 (mod 4), values ≤ 10²¹. In 15 log-spaced bins of c over [10³, 10⁶], with λ = (pairs with difference in the bin) / (number of c ≡ 2 mod 4 in the bin), the share of those c that have at least one solution equals 1 − e^{−λ} (independent placement). Pass if |observed − predicted| ≤ 0.03 in every bin. If it fails, check whether residue classes (mod 3, 5, 7, 8) carry different λ.
+
+## Amendment A3 (after H5 ran, before the hold-out was computed, 5:02 PM ET)
+
+H5 failed as written: the observed share of c ≡ 2 (mod 4) with a solution sits below 1 − e^{−λ} (worst bin 0.0302 > 0.03; 5.5σ in the top bin). Diagnosis on [10⁵, 10⁶]: the counts are over-dispersed (variance/mean 1.116) and the rate depends on c mod 9, 13, 25, 49 the way the local densities of y² = x³ + c say (mod 9: 5/3 for c ≡ 0, ±1 and 2/3 otherwise). A post hoc model gives the (2,3) pairs the local factor f(c) = ∏_{m ∈ {27, 25, 49, 13}} #{(x,y) mod m : y² − x³ ≡ c}/m (other pairs uniform) and fits every bin within 1.2σ; a wider product (adding 19, 31, 37, 43, 121, 169) over-corrects.
+
+**Hold-out test H5′ (fixed now, nothing changed after):** extend the census to c ≤ 4·10⁶ (values ≤ 10²¹) and, in 4 log-spaced bins over [10⁶, 4·10⁶], compare the observed share with the local model above, moduli exactly {27, 25, 49, 13}. Pass if every bin is within 3 standard errors and the variance/mean of the multiplicity on [10⁶, 4·10⁶] is within 0.02 of the model's value.
