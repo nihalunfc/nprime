@@ -11,6 +11,7 @@
   nprime atlas2 --out atlas/ --upto 1e12 phase 2a statistics (twins, record gaps, races, Goldbach)
   nprime atlas3 --out atlas/ --upto 1e13 phase 2b: past 10^12 (full pass, exact pi to 10^16, windows to 10^18)
   nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
+  nprime resist --out resist/            phase 7: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
 """
 from __future__ import annotations
@@ -91,6 +92,9 @@ def main(argv=None):
     cd = sub.add_parser("candidates", help="phase 5: N Prime's own candidate equations N1-N4, scored and visualised")
     cd.add_argument("--out", default="candidates")
     cd.add_argument("--quick", action="store_true")
+    rs = sub.add_parser("resist", help="phase 7: why the primes resist a single useful formula (figures r01-r11)")
+    rs.add_argument("--out", default="resist")
+    rs.add_argument("--quick", action="store_true")
     zp = sub.add_parser("zetaphys", help="phase 6 K5: every place zeta values / Euler products over primes enter physics, each checked")
     zp.add_argument("--out", default="zetaphys")
     cm = sub.add_parser("constmap", help="phase 6 K6: data + viewer for the interactive constants map")
@@ -187,6 +191,10 @@ def main(argv=None):
         r = run_candidates(args.out, quick=args.quick)
         print(f"N1 best A = {r['N1']['best_A']} (+{r['N1']['gain_vs_euler']:.1%} primes vs Euler); "
               f"N4 decodes {r['N4']['decoded_ok']}; figures and candidates.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "resist":
+        from .resist import run as run_resist
+        r = run_resist(args.out, quick=args.quick)
+        print(f"11 figures and resist.json in {args.out}/  [{r['seconds']} s]")
     elif args.cmd == "zetaphys":
         from .zeta_physics import run as run_zp
         s = run_zp(args.out)
