@@ -22,7 +22,8 @@ Krishnachandran (arXiv:2405.11134, 2024).
 |---|---|
 | R - f_k ~ (-1)^k (k!)^2 / (2 p^(2k+1)) for large p | Known (J-fraction theory); T4 pass |
 | Series of every order: 1/m - f_k(m-1) - f_k(m+1) = (-1)^k 4 (k!)^2 / (m D_k(m-1) D_k(m+1)) | Known pattern (Krishnachandran 2024); short proof here; T5 pass for k <= 14 |
-| n terms + depth n (and n+1 terms + depth n) = Lagrange's 1776 continued fraction for arctan 1, convergent by convergent | Verified exactly, m <= 240; not found in the literature checked |
+| n terms + depth n (and n+1 terms + depth n) = Lagrange's 1776 continued fraction for arctan 1, convergent by convergent | **Proven** (paper v1.1, Theorem 1: remainder integral e_k(p) = (-1)^k k! int_0^1 x^p u^k dx/(1+x^2), u = (1-x^2)/(1+x^2), plus the shift 2Y_{k+1}(p) = (p+2k+1)Y_k(p) +- (p-1)Y_k(p-2)); also verified exactly for m <= 240; not found in the literature checked |
+| D_n(2n) = n! (-1)^n P_2n(i), D_n(2n+2) = n! i^(-2n-1) P_2n+1(i) (Legendre) | Proven (corollary) |
 | Fixed p: R - f_k ~ (-1)^k Gamma((p+1)/2)^2 / (2^(p+1) (k+1/2)^p) | Conjecture; T3 pass at p = 3.7, 9.1, 17.5, FAIL at p = 0.37 (2nd term ~ k^-p relative) |
 | Rate: -(1/k) log|R(lambda k) - f_k(lambda k)| -> Phi(lambda) = int_0^lambda arcsinh(2/u) du | Conjecture; T9 pass (5 values, error < 4e-7) |
 | Best split of work n + k is n = k (follows from Phi; direct search T2 pass) | Corollary of the conjecture |
