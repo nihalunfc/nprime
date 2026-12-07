@@ -29,11 +29,15 @@
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime rzeros --out rzeros/            study Z2: entropy and fine statistics of Riemann zero spacings, 10^4..10^13
+  nprime rzeros-paper                    figures/tables for the Z2 paper (docs/paper/zero-entropy)
+  nprime navier --out navier/            Navier-Stokes blow-up probe (1D CLM family, Hou-Luo wall model, 3D Taylor-Green)
   nprime pillai --out pillai/            study P8: Pillai's conjecture with data (census, counting law, gaps, occupancy)
   nprime bosesaha --out bosesaha/        study B1: Bose condensation of prime factors into 2, Saha ladder, Fermi sea, NIST tests
   nprime erdos --out erdos/              open Erdős problems #375 #458 #677 #850 by exhaustive computation (--quick for CI)
   nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
   nprime collatz --out collatz/          study C: Collatz (3x+1) as an emergent system: theta family, tree, entropy
+  nprime clay --out clay/ [--part bsd|sat|ym|hodge]   Clay problems with data: BSD (Cremona tables), P vs NP (3-SAT), Yang-Mills (lattice), Hodge
   nprime hodge --out hodge/              study H1: Hodge classes on Fermat varieties, K3s, CM abelian varieties (Clay track)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
@@ -63,6 +67,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="nprime", description="N Prime: a visual atlas of the primes")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
+    # study Y1 (registered first to keep merges with other studies conflict-free)
+    ym = sub.add_parser("yangmills", help="study Y1: SU(2) lattice Yang-Mills, mass gap, string tension, deconfinement onset")
+    ym.add_argument("--cache", default="ym_cache", help="where raw Monte Carlo files go (never commit them)")
+    ym.add_argument("--out", default="yangmills")
+    ym.add_argument("--quick", action="store_true", help="tiny lattices, ~30 s (CI check, not physics)")
+    ym.add_argument("--analyse-only", action="store_true", help="skip the Monte Carlo, analyse what is in --cache")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -146,6 +156,13 @@ def main(argv=None):
     ge_ = sub.add_parser("gapentropy", help="study T1c: entropy deficit of prime gaps, limit D, three-point model, windows to 10^30 (sieve + BPSW)")
     ge_.add_argument("--out", default="gapentropy")
     ge_.add_argument("--quick", action="store_true")
+    rz = sub.add_parser("rzeros", help="study Z2: spacing entropy, Lehmer pairs, gap ratio, MI of Riemann zeros at 10^4..10^12 vs GUE and Bogomolny's CUE(N_eff)")
+    rz.add_argument("--out", default="rzeros")
+    rz.add_argument("--cache", default=None, help="directory for recomputed zero windows (never committed)")
+    rz.add_argument("--quick", action="store_true")
+    rzp = sub.add_parser("rzeros-paper", help="figures, number macros and table for the Z2 paper")
+    rzp.add_argument("--results", default="docs/results/Z2_zero_entropy.json")
+    rzp.add_argument("--out", default="docs/paper/zero-entropy")
     bs_ = sub.add_parser("bosesaha", help="study B1: Bose and Saha counting in the integers (condensation into 2, Saha ladder, Fermi sea, NIST)")
     bs_.add_argument("--out", default="bosesaha")
     bs_.add_argument("--cache", default=None, help="directory for the per-x histogram .npz files")
@@ -179,6 +196,11 @@ def main(argv=None):
     pr = sub.add_parser("practical", help="phase 7D: N6 benchmarked in real systems (figures p01-p05; needs 5,000 zeta zeros)")
     pr.add_argument("--out", default="practical")
     pr.add_argument("--quick", action="store_true")
+    cl = sub.add_parser("clay", help="Clay problems with data: BSD on Cremona's tables, random 3-SAT, lattice Yang-Mills, Fermat Hodge classes")
+    cl.add_argument("--out", default="clay")
+    cl.add_argument("--part", choices=["all", "bsd", "sat", "ym", "hodge"], default="all")
+    cl.add_argument("--data", default=None, help="cache folder for Cremona's allbsd files (downloaded if missing)")
+    cl.add_argument("--quick", action="store_true")
     op = sub.add_parser("opn", help="odd perfect numbers: near-misses, Descartes-type spoofs, abundancy near 2 (tests OP1-OP7)")
     op.add_argument("--out", default="opn")
     op.add_argument("--quick", action="store_true", help="odd n to 1e7, odd squares to 1e10 (CI)")
@@ -231,6 +253,12 @@ def main(argv=None):
     em.add_argument("--quick", action="store_true", help="small grids (CI, ~15 s)")
     em.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures + analysis only)")
 
+    nv = sub.add_parser("navier", help="Navier-Stokes blow-up probe: model blow-ups with and without viscosity")
+    nv.add_argument("--out", default="navier")
+    nv.add_argument("--quick", action="store_true", help="small grids (CI, about a minute)")
+    nv.add_argument("--procs", type=int, default=4)
+    nv.add_argument("--figs-only", action="store_true", help="redo analysis + figures from out/raw")
+
     on = sub.add_parser("onset", help="study S1: when a deep sparse network starts to learn (light-cone law)")
     on.add_argument("--out", default="onset")
     on.add_argument("--quick", action="store_true", help="tiny grids, 3 epochs (CI)")
@@ -278,6 +306,10 @@ def main(argv=None):
 
     args = ap.parse_args(argv)
 
+    if args.cmd == "yangmills":
+        from .yangmills_runs import run_all
+        run_all(args.cache, args.out, quick=args.quick, analyse_only=args.analyse_only)
+        return
     if args.cmd == "count":
         from .sieve import prime_pi
         t = time.perf_counter()
@@ -420,6 +452,14 @@ def main(argv=None):
         from .gapentropy import run as run_ge
         R = run_ge(args.out, quick=args.quick)
         print(f"D = {R['D']['bits']} bits; {len(R['windows'])} windows; gapentropy.json in {args.out}/")
+    elif args.cmd == "rzeros":
+        from .rzeros.study import run as run_rz
+        R = run_rz(args.out, quick=args.quick, cache=args.cache)
+        print(f"kappa = {R['constants']['kappa']:.5f}; {len(R['windows'])} windows; rzeros.json in {args.out}/")
+    elif args.cmd == "rzeros-paper":
+        from .rzeros.paper import run as run_rzp
+        run_rzp(args.results, args.out)
+        print(f"figures, numbers.tex and table.tex in {args.out}/")
     elif args.cmd == "bosesaha":
         from .bosesaha import run as run_bs
         xs = [125 * 10**6 * 2**j for j in range(40) if 125 * 10**6 * 2**j <= args.upto]
@@ -466,6 +506,18 @@ def main(argv=None):
         from .practical import run as run_practical
         r = run_practical(args.out, quick=args.quick)
         print(f"figures p01-p05 and practical.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "clay":
+        import os as _os
+        parts = ["bsd", "sat", "ym", "hodge"] if args.part == "all" else [args.part]
+        for part in parts:
+            sub_out = _os.path.join(args.out, part)
+            if part == "bsd":
+                from .clay_bsd import run as run_part
+                r = run_part(sub_out, quick=args.quick, data=args.data)
+            else:
+                mod = __import__(f"nprime.clay_{part}", fromlist=["run"])
+                r = mod.run(sub_out, quick=args.quick)
+            print(f"clay {part}: {sub_out}/  [{r['seconds']} s]")
     elif args.cmd == "opn":
         from .opn_figs import run as run_opn
         run_opn(args.out, quick=args.quick)
@@ -554,6 +606,20 @@ def main(argv=None):
         with open(os.path.join(args.out, "results.json"), "w") as f:
             json.dump(ana, f, indent=1)
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
+            print(p)
+
+    elif args.cmd == "navier":
+        import json, os
+        from . import ns_study as NS
+        from . import ns_figs as NF
+        if args.figs_only:
+            plan = NS._plan(args.quick)
+            R = NS.analyse(os.path.join(args.out, "raw"), plan); R["plan"] = plan; R["quick"] = args.quick
+            with open(os.path.join(args.out, "results.json"), "w") as f:
+                json.dump(R, f, indent=1, default=str)
+        else:
+            NS.run_all(args.out, quick=args.quick, procs=args.procs)
+        for p in NF.make_all(args.out):
             print(p)
 
     elif args.cmd == "pillai":

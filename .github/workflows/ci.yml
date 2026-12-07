@@ -23,6 +23,8 @@ jobs:
           node web/constmap/test.cjs /tmp/cm/map-data.json
       - name: gap entropy (quick windows, sieve + BPSW)
         run: nprime gapentropy --quick --out /tmp/ge
+      - name: Riemann zero spacing entropy (quick windows)
+        run: pip install python-flint && nprime rzeros --quick --out /tmp/rz
       - name: Bose and Saha study (quick, x to 1e7)
         run: nprime bosesaha --quick --out /tmp/bs
       - name: Erdős problems (quick ranges)
@@ -37,6 +39,8 @@ jobs:
         run: nprime emergence --quick --out /tmp/em
       - name: turbulence study K1 (32^3 DNS + short Sabra run)
         run: nprime turbulence --quick --out /tmp/tq
+      - name: Navier-Stokes blow-up probe (quick grids)
+        run: nprime navier --quick --out /tmp/ns --procs 2
       - name: Pillai study (quick bounds)
         run: nprime pillai --quick --out /tmp/pillai
       - name: meanings for maths with no known use (quick)
@@ -49,6 +53,8 @@ jobs:
         run: nprime onset --quick --out /tmp/onset
       - name: zeta zeros vs nuclear spectra (quick Monte Carlo, public data)
         run: nprime zetanuclear --quick --cache /tmp/zn_cache --out /tmp/zn
+      - name: Yang-Mills lattice study (tiny lattices)
+        run: nprime yangmills --quick --cache /tmp/ymc --out /tmp/ym
       - name: collatz study (quick sizes)
         run: nprime collatz --quick --out /tmp/cz
       - name: Hodge census (quick, published-value checks + Normaliz cross-check)

@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,hyperref}
+\usepackage[T1]{fontenc}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\title{Four Millennium Prize problems with data:\\ reproducible numerical probes of Birch--Swinnerton-Dyer,\\ P versus NP, the Yang--Mills mass gap and the Hodge conjecture}
+\author{Nihal Vellaramkallingal Sulaiman\\ \small Independent Researcher \quad ORCID 0009-0006-6065-5369}
+\date{Draft v1.0, 7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+None of the problems studied here is solved, and nothing in this paper claims progress towards a proof. We give open, from-scratch numerical probes of four Clay Millennium problems, each checked against the literature, and report a few measurements we have not found published.
+\emph{Birch and Swinnerton-Dyer.} On all $1\,282\,361$ elliptic curves over $\mathbb{Q}$ with conductor $N<2\times10^5$ (Cremona's tables) we recompute $L(E,1)$ and $L'(E,1)$ from our own point counts for 600 curves (agreement $4.7\times10^{-15}$), confirm that the analytic order of Sha is an integer square on every curve, and test Goldfeld's conditional constant $C=\sqrt2\,e^{r\gamma}r!/L^{(r)}(E,1)$ for partial Euler products at the centre on 1\,200 curves of ranks 0--3: median log-ratios lie in $[-0.08,0.12]$, whereas omitting the $\sqrt2$ shifts them to $[0.27,0.47]$. The rank read from the slope of $\log\prod_{p\le x}N_p/p$ plateaus at 63\% accuracy by $x\approx3\times10^3$. Murmurations of $a_p$ (20\,728 isogeny classes, $5\,000\le N<10\,000$) reach $3\sigma$ at about 400 curves.
+\emph{P vs NP.} Random 3-SAT reproduces the threshold and the effective window exponent $\nu\approx1.5$; exact solution counts ($n\le24$) show the typical entropy falling below the annealed bound; factoring encoded as SAT needs work doubling every 2.0 bits to certify a prime, against microseconds for Miller--Rabin.
+\emph{Yang--Mills.} SU(2) lattice gauge theory in $2+1$ dimensions gives $m_{0^{++}}/\sqrt\sigma=4.64(18),4.82(12),4.80(9)$ at $\beta=5,6,7.5$ (Teper: 4.718(43)); compact U(1) in 4D shows a massless photon in the Coulomb phase and a gap in the confined phase.
+\emph{Hodge.} Exact character counts on Fermat surfaces and fourfolds reproduce the known Picard numbers and Shioda's prime-degree theorem; for all $m\le199$ with $\gcd(m,6)=1$ the number of Hodge characters on $X_m^4$ not reached by one-step reductions equals $144(m-5)$ if $5\mid m$, $m>5$, and $0$ otherwise (exact count; the lower bound has since been proved in a companion study).
+\end{abstract}
+
+\section{Scope and labels}
+Each result carries one label: \textbf{Proven} (published theorem), \textbf{Exact} (computed with no error beyond floating point), \textbf{Empirical} (seeded sample), \textbf{Reproduction} (our measurement of a published result), \textbf{Open}. Code: \url{https://github.com/nihalunfc/nprime}, command \texttt{nprime clay --out DIR} (about 35 minutes on 4 cores). Technical write-ups with every number are in \texttt{docs/research/CLAY\_*.md}; all quoted values are in the JSON files the command writes.
+
+\section{Birch and Swinnerton-Dyer}
+\paragraph{Data and point counting.} Cremona's \texttt{allbsd} tables \cite{cremona} list, for every curve with $N<2\times10^5$, the minimal model, analytic rank $r$, torsion $T$, Tamagawa product $\prod c_p$, period $\Omega$, $L^{(r)}(E,1)/r!$, regulator and analytic Sha. We count points on the minimal model modulo every prime ourselves ($a_p=p-\#\{\text{affine points}\}$, valid at bad primes too), using multi-limb reduction of the coefficients; all 2.7 million counts satisfy Hasse's bound.
+
+\paragraph{Rank census (Reproduction).} Of 876\,914 isogeny classes, 329\,235 have rank 0, 444\,345 rank 1, 101\,309 rank 2 and 2\,025 rank 3. Average rank is 0.745 overall and 0.779 in the last conductor bin, where rank $\ge2$ is 13.5\%; the minimalist conjecture predicts $1/2$ and $0$ in the limit, the same tension as in \cite{bmsw}.
+
+\paragraph{Independent $L$-values (Exact).} For 300 rank-0 and 300 rank-1 class representatives ($N>1000$) we sum $L(E,1)=2\sum a_n n^{-1}e^{-2\pi n/\sqrt N}$ and $L'(E,1)=2\sum a_n n^{-1}E_1(2\pi n/\sqrt N)$ from our $a_p$. Worst relative difference from the table: $4.7\times10^{-15}$ (median $6.5\times10^{-16}$), Fig.~\ref{fig:l}.
+
+\paragraph{The BSD quotient (Exact over the table).} For all curves, $L^{(r)}(1)/r!\cdot T^2/(\Omega\prod c_p\,\mathrm{Reg})$ is within $1.5\times10^{-5}$ of an integer, equals the tabulated analytic Sha, and is a perfect square in every case (90\,196 curves non-trivial, largest $5625=75^2$ on 165066d3), as the Cassels--Tate pairing requires if Sha is finite.
+
+\paragraph{Sha versus Delaunay (Empirical; a negative result).} The share of rank-0 curves with $p^2\mid\#\text{Sha}$ is 12.1\%, 3.8\%, 0.64\%, 0.16\% for $p=2,3,5,7$, against Delaunay's limits \cite{delaunay} 58.1\%, 36.1\%, 20.7\%, 14.5\%; rank 1: 0.88\%, 0.062\%, 0.004\%, 0.0009\% against 16.1\%, 4.1\%, 0.83\%, 0.30\%. The shares are still rising with $N$; at this size Sha cannot yet be large, so the test cannot fail.
+
+\paragraph{Goldfeld's constant (Empirical).} Goldfeld \cite{goldfeld} proved that if $\prod_{p\le x,\,p\nmid N}N_p/p\sim C(\log x)^r$ then $L(E,s)$ satisfies GRH, $r=\operatorname{ord}_{s=1}L(E,s)$ and $C=\sqrt2\,e^{r\gamma}r!/L^{(r)}(E,1)$; the $\sqrt2$ is explained in \cite{conrad,kuomurty}. For 300 random class representatives of each rank 0--3 we compute $\log(\prod_{p\le x}N_p/p)-\log C-r\log\log x$ for $x\le2\times10^4$ and average over $x\in[5000,20000]$. Table~\ref{tab:g} and Fig.~\ref{fig:g}.
+\begin{table}[h]\centering
+\begin{tabular}{ccccc}\toprule
+rank & median log-ratio & interquartile range & without $\sqrt2$ & without $e^{r\gamma}$\\\midrule
+0 & $-0.080$ & $[-0.43,\,0.32]$ & $+0.27$ & $-0.08$\\
+1 & $+0.123$ & $[-0.15,\,0.43]$ & $+0.47$ & $+0.70$\\
+2 & $-0.023$ & $[-0.25,\,0.36]$ & $+0.32$ & $+1.13$\\
+3 & $-0.053$ & $[-0.25,\,0.12]$ & $+0.29$ & $+1.68$\\\bottomrule
+\end{tabular}
+\caption{Partial Euler products at $s=1$ against Goldfeld's constant (300 curves per rank).}\label{tab:g}
+\end{table}
+The data select the full constant, $\sqrt2$ included, at the 10\% level; per-curve scatter is $\pm0.35$ and a linear extrapolation in $1/\log x$ is unstable, so we do not claim a sharper measurement.
+
+\paragraph{Reading the rank from primes (Empirical).} Rounding the least-squares slope of $\log\prod_{p\le x}N_p/p$ against $\log\log x$ ($30\le p\le x$) recovers the rank for 37\%, 42\%, 57\%, 62\%, 63\%, 63\% of the 1\,200 curves at $x=10^2,\,3\cdot10^2,\,10^3,\,3\cdot10^3,\,10^4,\,2\cdot10^4$. Median slopes by true rank are $-0.52, 1.30, 2.04, 3.37$ (s.d.\ 1.07, 0.69, 0.51, 0.32): the readout plateaus, consistent with an error term controlled by low-lying zeros and decaying only like $1/\log x$.
+
+\paragraph{Murmurations and their onset (Reproduction, Empirical).} For all 20\,728 isogeny classes with $5\,000\le N<10\,000$ we compute $a_p$ for $p<15\,000$ (36 million counts) and average $a_p/\sqrt p$ in bins of $p/N$. Even and odd ranks oscillate in mirror image \cite{hlop,zubrilina}; the even-rank average changes sign at $p/N\approx0.11,0.31,0.67,1.11$. In random subsamples the even-minus-odd gap over $p/N\in(0.02,0.3)$ has signal-to-noise $0.6,0.7,1.1,1.7,3.9,5.0,6.3,8.3$ for $25,50,\dots,3200$ curves, crossing $3\sigma$ near 400 curves (Fig.~\ref{fig:m}).
+
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{figs/b02_lvalue_check.png}
+\caption{Our $L$-values against Cremona's table (600 curves).}\label{fig:l}
+\includegraphics[width=\linewidth]{figs/b06_sqrt2_test.png}
+\caption{Left: partial Euler products against Goldfeld's constant, medians and interquartile bands by rank; dashed: level without $\sqrt2$. Right: rank readout accuracy against $x$.}\label{fig:g}
+\includegraphics[width=\linewidth]{figs/b08_murmurations.png}
+\caption{Murmurations for $5\,000\le N<10\,000$ and their onset in random subsamples.}\label{fig:m}
+\end{figure}
+
+\section{P versus NP}
+We measure MiniSat 2.2 (via PySAT) on random 3-SAT with $n=25,50,100,200$ variables and clause density $\alpha\in[3,6]$ (seeded; work counted in conflicts, which is deterministic).
+\paragraph{Threshold (Reproduction).} The 50\% points are $4.586(20), 4.396(13), 4.314(7), 4.279(4)$, drifting towards the cavity prediction $\alpha_c\approx4.267$ \cite{mmz}. The 10--90\% width scales as $n^{-0.669(13)}$, i.e.\ effective $\nu\approx1.5$ as in \cite{ks}; Wilson proved $\nu\ge2$ asymptotically \cite{wilson}, so this is a pre-asymptotic value.
+\paragraph{Cost (Reproduction, Empirical).} Median conflicts peak at $\alpha\approx4.4$--$4.7$; at $\alpha=4.26$ they grow as $e^{0.043n}$, at $\alpha=3$ decisions grow as $n^{0.85}$.
+\paragraph{Entropy (Exact for $n\le24$).} The typical entropy $s=\frac1n\ln\#\mathrm{SOL}$ lies below the annealed bound $\ln2+\alpha\ln(7/8)$, by $0.012$ at $\alpha=3$ and $0.038$ at $\alpha=4$ ($n=24$). At $n=24$, $\alpha=4.2$, Spearman $\rho=-0.66$ between $\ln\#\mathrm{SOL}$ and solver work.
+\paragraph{Factoring as SAT (Empirical).} Encoding $N=pq$ as an array multiplier with non-trivial factors, certifying that a prime has no factorisation costs work doubling every 2.0 bits ($R^2=0.998$, 8--34 bits), and balanced semiprimes every 2.8 bits; at 34 bits the SAT certificate takes 10.2\,s against $40\,\mu$s for deterministic Miller--Rabin, although primality is in P \cite{aks}. The cost reflects the encoding, not the question.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figs/s07.png}
+\caption{Factoring encoded as SAT: solver work for primes and balanced semiprimes, and the SAT certificate against Miller--Rabin.}
+\end{figure}
+
+\section{Yang--Mills mass gap}
+\paragraph{SU(2) in $2+1$ dimensions (Reproduction).} Heat-bath plus over-relaxation on $12^3$ ($\beta=5$), $16^3$ ($\beta=6$) and $20^3$ ($\beta=7.5$). From APE-smeared plaquette correlators (variational, jackknife) and the static potential: $am_{0^{++}}=1.441(54), 1.205(29), 0.922(16)$, $\sigma a^2=0.0962(7), 0.0624(3), 0.03694(15)$, giving $m/\sqrt\sigma=4.64(18), 4.82(12), 4.80(9)$; with torelon string tensions $4.46(18), 4.70(12), 4.64(9)$. Teper's continuum value is $4.718(43)$ \cite{teper}. A straight-line extrapolation of $\sqrt\sigma/g^2$ through our coarse lattices falls 9\% below Teper's continuum value, a known systematic of extrapolating from $\beta\le7.5$.
+\paragraph{Gap versus no gap (Reproduction).} Compact U(1) in 4D on $8^4$ shows the plaquette jump between $\beta=1.005$ and $1.010$. In the Coulomb phase ($\beta=1.5$) the lowest energy at momentum $2\pi/L$ is $1.347(13), 0.958(20), 0.753(13), 0.620(9)$ for $L=4,6,8,10$, matching the free massless photon $1.317, 0.962, 0.748, 0.609$; in the confined phase ($\beta=0.8$) it stays at 3.5--3.8, near the strong-coupling estimate 3.97. The Clay problem asks for a proof that four-dimensional SU($N$) is always of the second kind \cite{jaffewitten}.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figs/y06.png}
+\caption{Compact U(1) in 4D: massless photon in the Coulomb phase, gap in the confined phase.}
+\end{figure}
+
+\section{Hodge conjecture}
+For the Fermat variety $X_m^n$ the primitive middle cohomology splits into characters $a=(a_0,\dots,a_{n+1})$, and for $n=2k$ a character is Hodge iff $\sum_i\langle ta_i/m\rangle=k+1$ for all $t\in(\mathbb Z/m)^\times$ \cite{shioda}. We enumerate them exactly (numba).
+\paragraph{Reproduction.} Hypersurface Hodge numbers (K3: $1,20,1$; quintic threefold $h^{2,1}=101$; cubic fourfold $1,21,1$) and Fermat-surface Picard numbers $\rho=7,20,37,86,91,176,217,271,397$ for $m=3,\dots,13$ match the literature \cite{ssl}; for prime $m\le150$ every Hodge character of $X_m^4$ decomposes into pairs, as Shioda and Ran proved \cite{shioda,ran}.
+\paragraph{Observation (Exact, no proof).} Call a Hodge character of $X_m^4$ \emph{residual} if it is not a product of pairs, of a pair and a surface character, or of two three-entry halves. For all 66 values $m\le199$ with $\gcd(m,6)=1$, the number of residual characters equals $144(m-5)$ if $5\mid m$ and $m>5$, and $0$ otherwise; each has six distinct entries. The companion Hodge study has since proved this count as a lower bound (each class is an explicit coset pattern; $144=6!/5$) and extended it to $(p+1)!\,(m-p)/p$ for every prime $p\ge5$, with equality in all 108 cases tested up to $m=255$ \cite{h1}. A residual class is not a counterexample: the conjecture is proven for $m=25$ \cite{aoki} and announced for all $\gcd(m,6)=1$ \cite{dasilva}. A deeper census, with atom lengths and CM abelian varieties, is in the companion study (\texttt{docs/research/HODGE.md}).
+
+\section{What did not work}
+Delaunay's Sha heuristic cannot be tested below $N=2\times10^5$; extrapolating Goldfeld's constant in $1/\log x$ is unstable; primes alone cap rank readout near 63\%; a default SAT solver factors $3p$ instantly by habit, not insight; coarse lattices bias $\sqrt\sigma/g^2$ low.
+
+\section*{Data and code availability}
+Code (MIT) and write-ups: \url{https://github.com/nihalunfc/nprime}. Elliptic-curve data: \url{https://github.com/JohnCremona/ecdata}. Figures and text: CC BY 4.0.
+
+\begin{thebibliography}{99}\small
+\bibitem{aks} M.~Agrawal, N.~Kayal, N.~Saxena, PRIMES is in P, Ann.\ Math.\ 160 (2004).
+\bibitem{aoki} N.~Aoki, Some new algebraic cycles on Fermat varieties, J.\ Math.\ Soc.\ Japan 39 (1987).
+\bibitem{bmsw} B.~Bektemirov, B.~Mazur, W.~Stein, M.~Watkins, Average ranks of elliptic curves: tension between data and conjecture, Bull.\ AMS 44 (2007).
+\bibitem{conrad} K.~Conrad, Partial Euler products on the critical line, Canad.\ J.\ Math.\ 57 (2005).
+\bibitem{cremona} J.~E.~Cremona, Algorithms for Modular Elliptic Curves, 2nd ed., CUP 1997; ecdata tables.
+\bibitem{dasilva} G.~da Silva Jr., On the Hodge conjecture for Fermat varieties, arXiv:2101.04739 (2021).
+\bibitem{delaunay} C.~Delaunay, Heuristics on Tate--Shafarevitch groups of elliptic curves defined over $\mathbb Q$, Experiment.\ Math.\ 10 (2001).
+\bibitem{goldfeld} D.~Goldfeld, Sur les produits partiels eul\'eriens attach\'es aux courbes elliptiques, C.\ R.\ Acad.\ Sci.\ Paris 294 (1982).
+\bibitem{h1} N.~V.~Sulaiman, Hodge classes on Fermat varieties, diagonal K3 surfaces and cyclotomic CM abelian varieties: an exact census and where elementary constructions stop, draft v1.1 (2026), \url{https://nihalsulaiman.com/n-prime/hodge/}.
+\bibitem{hlop} Y.-H.~He, K.-H.~Lee, T.~Oliver, A.~Pozdnyakov, Murmurations of elliptic curves, arXiv:2204.10140.
+\bibitem{jaffewitten} A.~Jaffe, E.~Witten, Quantum Yang--Mills theory, Clay Mathematics Institute problem description (2000).
+\bibitem{ks} S.~Kirkpatrick, B.~Selman, Critical behavior in the satisfiability of random Boolean expressions, Science 264 (1994).
+\bibitem{kuomurty} W.~Kuo, M.~R.~Murty, On a conjecture of Birch and Swinnerton-Dyer, Canad.\ J.\ Math.\ 57 (2005).
+\bibitem{mmz} S.~Mertens, M.~M\'ezard, R.~Zecchina, Threshold values of random K-SAT from the cavity method, Random Struct.\ Alg.\ 28 (2006).
+\bibitem{ran} Z.~Ran, Cycles on Fermat hypersurfaces, Compositio Math.\ 42 (1980).
+\bibitem{shioda} T.~Shioda, The Hodge conjecture for Fermat varieties, Math.\ Ann.\ 245 (1979).
+\bibitem{ssl} M.~Sch\"utt, T.~Shioda, R.~van Luijk, Lines on Fermat surfaces, J.\ Number Theory 130 (2010).
+\bibitem{teper} M.~Teper, SU($N$) gauge theories in $2+1$ dimensions, Phys.\ Rev.\ D 59 (1999), 014512.
+\bibitem{wilson} D.~B.~Wilson, On the critical exponents of random k-SAT, Random Struct.\ Alg.\ 21 (2002).
+\bibitem{zubrilina} N.~Zubrilina, Murmurations, arXiv:2310.07681.
+\end{thebibliography}
+\end{document}

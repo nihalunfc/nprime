@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\input{numbers.tex}
+
+\title{When does viscosity stop a model blow-up?\\ A scale-exponent test on the Constantin--Lax--Majda family,\\ the Hou--Luo wall model and the Taylor--Green vortex}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (Draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Most candidate singularities of incompressible flow are found for the inviscid (Euler) equations, and the question for the Navier--Stokes Millennium problem is whether viscosity stops them. A standard scaling argument says: if near the singular time $T$ the peak vorticity grows like $(T-t)^{-c_\omega}$ while its width shrinks like $(T-t)^{c_\ell}$, the ratio of viscous to nonlinear terms behaves like $\nu\,(T-t)^{c_\omega-2c_\ell}$, so viscosity wins when the \emph{margin} $m=2c_\ell-c_\omega$ is positive and is irrelevant when $m<0$. Recent conditional theorems of Constantin, Ignatova and Vicol make this threshold ($\gamma=c_\ell/c_\omega=1/2$) precise for self-similar Euler and axisymmetric Navier--Stokes blow-up. We test the argument numerically, with resolved pseudo-spectral computations, on three model problems where both the inviscid and the viscous dynamics can be computed. (i) In the one-dimensional Hou--Luo wall model the inviscid collapse has $c_\ell/c_\omega\approx\numHLgamma$ in our fitting window (Chen and Hou report $2.92$ for the asymptotic profile of the related 2D Boussinesq problem), so $m>0$; with viscosity the collapse is always stopped, and the highest vorticity reached grows only like $\nu^{-q}$ with $q=\numHLq$ over \numHLdecades{} decades of $\nu$, between the scaling predictions $1/(2\gamma-1)=\numHLqpredA$ (our $\gamma$) and $\numHLqpredB$ (Chen--Hou $\gamma$), and the smallest width shrinks like $\nu^{\numHLell}$ (predicted $\gamma/(2\gamma-1)=\numHLellpredA$--$\numHLellpredB$). Each tenfold drop in viscosity buys only a factor $\numHLfactor$ in peak vorticity. (ii) In the generalised Constantin--Lax--Majda (Okamoto--Sakajo--Wunsch) family the argument fails: for advection strengths $a=0$ and $a=0.25$ the inviscid collapse has $\gamma=\numGgammaZero$ and $\numGgammaQ$ (margin positive), yet the viscous equation still blows up, at a time that agrees to four digits or better under a sixteen-fold grid refinement. This agrees with the pole solutions of Schochet and Sakajo for $a=0$, and shows that the scale-exponent test is a heuristic, not a criterion: a coherent structure can absorb the viscous term. For $a<0$ viscosity stops the collapse and the stopped peak diverges as $|a|^{-2}$ when $a\to0^-$; the switch sits where $\gamma$ crosses $1$, not $1/2$. (iii) For the three-dimensional Taylor--Green vortex at Reynolds numbers 100 to 1600 there is no sign of a singularity; the analyticity-strip width stays above a Reynolds-dependent floor that shrinks like $Re^{\numTGdexp}$ (Kolmogorov: $-3/4$), and the peak spectral entropy grows like $\numTGSslope\ln Re$. (iv) We test the spectral (Shannon) entropy of the enstrophy spectrum as a blow-up diagnostic and report a negative result: it tracks the number of active scales for spread-out turbulence, but for a localised collapse it grows three times more slowly than the collapse itself ($\numHLSslope$ versus $\numHLell$ per $\ln(1/\nu)$), because the collapsing region holds a vanishing share of the enstrophy. All claims are numerical and concern model problems; nothing here proves or disproves regularity of the Navier--Stokes equations. Code is open.
+\end{abstract}
+
+\section{Introduction}
+
+The Clay problem asks whether smooth, finite-energy solutions of the three-dimensional incompressible Navier--Stokes equations stay smooth for all time~\cite{Fefferman2006}. Regularity is guaranteed as long as $\int_0^T\|\omega\|_\infty\,dt<\infty$~\cite{BKM1984}, singular sets are small~\cite{CKN1982}, and solutions bounded in $L^3$ do not blow up~\cite{ESS2003}. The past decade turned the inviscid problem around: Luo and Hou found a stable, nearly self-similar collapse at the boundary of an axisymmetric Euler flow~\cite{LuoHou2014}, Chen and Hou proved it with computer assistance for smooth data~\cite{ChenHou2022,ChenHou2025}, neural-network searches located self-similar profiles and families of \emph{unstable} singularities~\cite{WLGSB2023,Wang2025}, and blow-up with a smooth forcing term has been proved for the porous-medium, Boussinesq and Euler equations~\cite{CMZ2024,Tao2026}. Hou also reported potentially singular behaviour for Navier--Stokes with a carefully tuned, time-dependent viscosity~\cite{Hou2022}. In 2026 Constantin, Ignatova and Vicol showed, under stated assumptions, that a self-similar Euler blow-up needs $\gamma\ge1/2$ and that an axisymmetric Navier--Stokes blow-up needs an ``Euler length'' shrinking faster than parabolic, $\ell(t)\gg\sqrt{T-t}$ excluded~\cite{CIV2026a,CIV2026b}. Together these say that the parabolic exponent $\gamma=1/2$ is where viscosity and inviscid collapse meet.
+
+This paper does not attempt the Millennium problem. It asks a smaller, testable question: \emph{when we can compute both an inviscid blow-up and its viscous counterpart, does the scale-exponent margin predict whether viscosity stops it, and how strongly?} We answer it for three model problems chosen because they can be resolved on a laptop-class machine, and we report the failures as carefully as the successes.
+
+\section{Models, numerics and diagnostics}
+
+\paragraph{Generalised CLM family.} On the periodic interval $[-\pi,\pi)$,
+\begin{equation}
+\omega_t+a\,u\,\omega_x=\omega\,H\omega+\nu\,\omega_{xx},\qquad u_x=H\omega,\label{eq:gclm}
+\end{equation}
+with $H$ the Hilbert transform. $a=0$ is the Constantin--Lax--Majda model~\cite{CLM1985}, $a=1$ the De~Gregorio model~\cite{DeGregorio1990}, general $a$ the Okamoto--Sakajo--Wunsch family~\cite{OSW2008,LSS2021,CHH2021}. Initial data $\omega_0=-\sin x$; for $a=0$ the exact inviscid solution blows up at $T=2$, which the code reproduces (test suite).
+
+\paragraph{Hou--Luo wall model.} The one-dimensional model of Choi, Hou, Kiselev, Luo, \v{S}ver\'ak and Yao~\cite{CHKLSY2017}, the restriction of the Hou--Luo scenario to the wall,
+\begin{equation}
+\omega_t+u\,\omega_x=\theta_x+\nu\omega_{xx},\qquad \theta_t+u\,\theta_x=\nu\theta_{xx},\qquad u_x=H\omega,\label{eq:hl}
+\end{equation}
+with $\omega_0=0$, $\theta_0=-\cos x$, so that the wall flow converges on the stagnation point $x=0$.
+
+\paragraph{Taylor--Green vortex.} The 3D Navier--Stokes equations on $[0,2\pi)^3$ with $u_0=(\sin x\cos y\cos z,-\cos x\sin y\cos z,0)$~\cite{Brachet1983}, $Re=1/\nu\in\{100,200,400,800,1600\}$ and an inviscid run.
+
+\paragraph{Numerics.} Fourier pseudo-spectral discretisation, $2/3$ dealiasing, classical RK4 with an integrating factor for the viscous term, adaptive steps limited by advective CFL and by $1/\|\omega\|_\infty$. One-dimensional grids from $2^{12}$ to $2^{16}$ points; 3D grids $64^3$ and $128^3$. Inviscid runs stop when the energy in the top fifth of the resolved wavenumbers exceeds $10^{-10}$ of the total (``resolution'' stop). Viscous runs stop at $\|\omega\|_\infty=10^5$ (treated as blow-up) or at $t=6$ ($t=4$ for \eqref{eq:hl}).
+
+\paragraph{Diagnostics.} Peak vorticity $W(t)=\|\omega\|_\infty$; width $\ell(t)=\|\omega\|_\infty/\|\omega_x\|_\infty$; fitted exponents from $W\sim(T-t)^{-c_\omega}$, $\ell\sim(T-t)^{c_\ell}$ on the last 30--35\% of an inviscid run, with $T$ chosen by grid search to straighten both log-log fits; analyticity-strip width $\delta$ from $E(k)\propto k^{-n}e^{-2\delta k}$~\cite{SSF1983,BB2012}; and the spectral entropy
+\begin{equation}
+S(t)=-\sum_k p_k\ln p_k,\qquad p_k=\frac{k^2E(k)}{\sum_j j^2E(j)},\label{eq:S}
+\end{equation}
+the Shannon entropy of the enstrophy spectrum. $e^{S}$ counts the number of effectively active wavenumber shells.
+
+\begin{definition}[Margin]
+For an inviscid collapse with exponents $c_\omega,c_\ell$, the margin is $m=2c_\ell-c_\omega$ and the scale exponent is $\gamma=c_\ell/c_\omega$. The ratio of the viscous term $\nu\omega_{xx}\sim\nu W/\ell^2$ to the stretching term $\sim W^{2}$ scales like $\nu(T-t)^{m}$.
+\end{definition}
+
+The heuristic has two consequences. If $m<0$ viscosity is negligible near $T$ and the blow-up should survive. If $m>0$ a viscous solution should follow the inviscid one until $\nu(T-t)^{m}\sim1$ and then turn over, so the highest vorticity reached scales like
+\begin{equation}
+W_{\rm peak}\propto\nu^{-q},\qquad q=\frac{c_\omega}{2c_\ell-c_\omega}=\frac{1}{2\gamma-1},\label{eq:q}
+\end{equation}
+and the peak spectral entropy like $S_{\max}\approx\sigma\ln(1/\nu)$ with $\sigma=c_\ell/m=\gamma/(2\gamma-1)$, since $S\approx\ln(L/\ell)$.
+
+\section{Results}
+
+\subsection{Hou--Luo wall model: viscosity always wins, and slowly}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/ns03_houluo.jpg}
+\caption{Hou--Luo wall model. Left: inviscid collapse against time to the fitted blow-up time. Right: highest vorticity reached with viscosity, with the fitted power law and the scaling prediction~\eqref{eq:q}.}\label{fig:hl}
+\end{figure}
+
+The inviscid run collapses at $T\approx\numHLT$ (Fig.~\ref{fig:hl}). In the fitting window $c_\omega=\numHLcw$, $c_\ell=\numHLcl$; the vorticity exponent is still below its asymptotic value $1$, so our $\gamma=\numHLgamma$ is pre-asymptotic; the 2D Boussinesq profile of Chen and Hou has $c_\ell/|c_\omega|=2.92$~\cite{ChenHou2022}. Either way the margin is large and positive. With viscosity, every run from $\nu=10^{-2}$ to $\nu=\numHLnumin$ stops growing, reaching
+\numHLtable.
+A power law fits with $q=\numHLq$ ($R^2=\numHLrtwo$); doubling the grid at $\nu=10^{-3}$ changes $W_{\rm peak}$ by about $10^{-4}$ relative. The smallest width reached follows $\ell_{\min}\propto\nu^{\numHLell}$, against the prediction $\gamma/(2\gamma-1)=\numHLellpredA$ (our $\gamma$) or $\numHLellpredB$ (Chen--Hou). The scaling prediction~\eqref{eq:q} gives $\numHLqpredA$ with our exponents and $\numHLqpredB$ with the Chen--Hou ratio. The measured value lies between them: the scaling argument is quantitatively right for this model. The steepest temperature gradient follows $\nu^{-\numHLqth}$ (prediction $2q$, since $\theta_x\sim(T-t)^{-2}$ when $\omega\sim(T-t)^{-1}$).
+
+\begin{remark}
+A tenfold smaller viscosity buys a factor $\numHLfactor$ in peak vorticity. Extrapolating the fit, reaching $W_{\rm peak}=10^3$ from these data would need $\nu\approx10^{\numHLnuthousand}$. This is a quantitative statement of why a wall collapse of Hou--Luo type, with $\gamma\approx3$, is far from a Navier--Stokes singularity, in line with~\cite{CIV2026a,CIV2026b}.
+\end{remark}
+
+\subsection{CLM family: where the heuristic fails}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/ns01_gclm_scaling.jpg}\\[4pt]
+\includegraphics[width=0.92\textwidth]{figs/ns02_gclm_viscous.jpg}
+\caption{Generalised CLM family. Top: inviscid collapses and the fitted scale exponent $\gamma(a)$. Bottom: highest vorticity reached with viscosity, and which runs blow up anyway.}\label{fig:gclm}
+\end{figure}
+
+\input{gclm_table.tex}
+
+Table~\ref{tab:gclm} and Fig.~\ref{fig:gclm} summarise the sweep. Three regimes appear.
+
+\emph{Collapse with large $\gamma$ ($a<0$).} The peak narrows much faster than it grows ($\gamma=\numGgammaMone$ at $a=-1$, $\numGgammaMhalf$ at $a=-0.5$, falling almost linearly to $1$ at $a=0$). Viscosity stops the growth at every $\nu$ tested, as the heuristic predicts, and the stopped peak follows $W_{\rm peak}\propto\nu^{-q}$ (Table~\ref{tab:arrest}, Fig.~\ref{fig:onset}). The measured $q$ follows the trend of $1/(2\gamma-1)$ but is larger by a factor $\numArrLo$--$\numArrHi$ in every case: the heuristic is right in form and about 30\% low in value over the one to two decades of $\nu$ we cover.
+
+\emph{Collapse with $1/2<\gamma\le1$ ($a=0$, $0.02$, $0.1$, $0.25$).} The heuristic predicts arrest, with $q=1/(2\gamma-1)$ between $1$ and $2.3$, but the viscous equation blows up for every $\nu$ tested. Because this contradicts the scaling argument, we checked it under grid refinement: at $a=0$, $\nu=10^{-3}$, the time at which $W$ passes $10^4$ is $\numConvA$ on $2^{12}$, $2^{14}$ and $2^{16}$ points (the coarsest grid is visibly under-resolved); at $a=0.25$, $\nu=10^{-2}$ it is $\numConvB$ (Table~\ref{tab:onset}). For $a=0$ this is the classical result of Schochet and Sakajo~\cite{Schochet1986,Sakajo2003}: the viscous CLM equation has explicit pole solutions that still reach the real axis. Our data show that the same survival extends to $0<a\le0.25$, where no explicit solution is known to us.
+
+\emph{No collapse ($a\ge0.5$).} The width stays of order one (exact collapsing solution at $a=1/2$ with $T=\pi$, and the ``neither expanding nor collapsing'' blow-up reported by Lushnikov, Silantyev and Siegel for $a_c<a\le0.95$~\cite{LSS2021}); viscosity is irrelevant and every run blows up, as predicted. At $a=0.8$ nothing has blown up by $t=6$, with or without viscosity; at $a=1$ the datum is a steady state.
+
+\subsection{The switch at $a=0$}\label{sec:onset}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/ns06_gclm_onset.jpg}
+\caption{Left: highest vorticity reached with viscosity as $a\to0^-$, with power-law fits. Right: arrest exponent $q$ against the scaling prediction.}\label{fig:onset}
+\end{figure}
+
+\input{arrest_table.tex}
+
+The switch between ``stopped'' and ``blows up anyway'' lies between \numOnset{}. Approaching it from below at fixed viscosity, the stopped peak diverges as a clean power of the distance,
+\begin{equation}
+W_{\rm peak}(a,\nu)\approx C(\nu)\,|a|^{-p},\qquad p=\numOnsetPa\ (\nu=10^{-3}),\quad p=\numOnsetPb\ (\nu=3\times10^{-3}),\label{eq:onset}
+\end{equation}
+over $-0.4\le a\le-0.05$ with $R^2\ge\numOnsetRtwo$, while $q$ rises to $\numArrQneg$ at $a=-0.05$. At $a=-0.02$ the run with $\nu=10^{-2}$ stops (peak $925$) and the run with $\nu=10^{-3}$ passes our $10^4$ threshold, in line with~\eqref{eq:onset}; we count it as undecided. So in this family the transition from viscous arrest to viscous blow-up is continuous in the sense that the arrested peak diverges as $|a|^{-2}$, and it happens where $\gamma$ crosses $1$, not $1/2$. We record this as an empirical observation for one family of models (hypothesis H-NS1), not as a law.
+
+\input{onset_table.tex}
+
+\subsection{Taylor--Green vortex}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/ns04_taylor_green.jpg}
+\caption{Taylor--Green vortex at $Re=100$--$1600$ and without viscosity: enstrophy, analyticity-strip width $\delta$, spectral entropy.}\label{fig:tg}
+\end{figure}
+
+\input{tg_table.tex}
+
+The enstrophy peaks near $t\approx5$--$9$ and decays (Fig.~\ref{fig:tg}, Table~\ref{tab:tg}), reproducing the classical picture~\cite{Brachet1983}; at $Re=1600$ the peak dissipation $2\nu Z_{\max}=\numTGepsmax$ near $t\approx9$ is close to the value of about $0.0127$ found in well-resolved benchmark computations, although our $128^3$ run is under-resolved there. The strip width $\delta$, fitted to the far dissipation range of the shell spectrum ($0.5k_{\max}\le k\le0.9k_{\max}$, $t>1$), stays bounded below at each Reynolds number, which is what regularity looks like at finite resolution. Over the resolved runs ($\delta_{\min}k_{\max}>1$, $Re=\numTGdruns$) its minimum shrinks like $Re^{\numTGdexp}$, matching the Kolmogorov expectation $Re^{-3/4}$ for the dissipation scale. Runs with $\delta_{\min}k_{\max}<1$ are under-resolved and used only qualitatively. Without viscosity $\delta(t)$ decreases roughly exponentially and shows no finite-time collapse up to $t=4$, as in~\cite{Brachet1983,BB2012}.
+
+\subsection{An entropy view}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.62\textwidth]{figs/ns05_entropy.jpg}
+\caption{Peak spectral entropy against $\ln(1/\nu)$.}\label{fig:S}
+\end{figure}
+
+Spectral entropy~\eqref{eq:S} turns the blow-up question into an information count: a singularity requires infinitely many active scales, $S\to\infty$, and for a collapse with width $\ell$ one has $S\approx\ln(L/\ell)+{\rm const}$. For Taylor--Green $S_{\max}$ grows linearly in $\ln Re$ with slope $\numTGSslope$, compared with the Kolmogorov count $3/4$ of active shells (the highest-$Re$ runs are under-resolved, which lowers it). For the Hou--Luo model it also grows linearly in $\ln(1/\nu)$, but with slope $\numHLSslope$, well below the prediction $\gamma/(2\gamma-1)=\numHLSpred$ and below the measured slope $\numHLell$ of $\ln(1/\ell_{\min})$. The reason is simple: $S$ weights scales by their share of the enstrophy, and a collapse confined to a shrinking neighbourhood of one point carries a shrinking share. So spectral entropy is a good count of active scales for spread-out turbulence and a poor detector of localised singularities; local measures ($\ell_{\min}$, $\delta$, $\|\omega\|_\infty$) should be preferred. We record this as a negative result. Note also that $S$ is bounded whenever $\delta$ is bounded below, which holds for Navier--Stokes on any interval of regularity~\cite{FoiasTemam1989}.
+
+\section{Discussion}
+
+\paragraph{What survives.} (1) For the Hou--Luo wall model the scale-exponent heuristic is quantitatively correct: viscosity stops the collapse and the peak vorticity grows as $\nu^{-q}$ with $q\approx\numHLq$, matching $1/(2\gamma-1)$ to within the uncertainty of $\gamma$. (2) In the CLM family the heuristic predicts arrest where the viscous equation in fact blows up ($a=0$, $0.25$); the survival is resolved and converged. A positive margin is therefore not sufficient for viscosity to win: the comparison of term sizes ignores alignment, and a coherent singular structure (poles, in the CLM case) can carry the viscous term with it. (3) The 3D Taylor--Green vortex up to $Re=800$ is resolved and regular, with $\delta_{\min}$ and $S_{\max}$ following power and logarithmic laws in $Re$. (4) Spectral entropy, an appealing ``information'' view of the singularity question, under-reports localised collapse.
+
+\paragraph{What this says about Navier--Stokes.} Nothing rigorous. It sharpens one point that matters for the programme around~\cite{CIV2026a,CIV2026b,Hou2022}: arguments that a blow-up scenario ``cannot survive viscosity'' because $\gamma>1/2$ are scaling arguments, and model (ii) shows they can fail when the nonlinearity is dominated by stretching rather than transport. The 3D equations have both; the theorems of~\cite{CIV2026a,CIV2026b} use structure beyond scaling, which is why they are conditional.
+
+\paragraph{Negative results.} We did not attempt a resolved 2D Boussinesq or 3D axisymmetric wall computation (a reflection to a periodic domain makes the wall vorticity discontinuous and destroys spectral accuracy; a wall-resolving discretisation is future work). The Taylor--Green runs at $Re=1600$ are under-resolved on $128^3$. Fitted exponents are window-dependent at the $\pm0.1$ level for $\gamma\lesssim1$ and more for the Hou--Luo model, whose $c_\omega$ has not reached its asymptotic value.
+
+\paragraph{Reproducibility.} \texttt{nprime navier --out DIR} reruns everything (about 40 minutes on 4 cores; \texttt{--quick} in a minute), writing time series, \texttt{results.json} and the figures. Code: \url{https://github.com/nihalunfc/nprime}, module \texttt{nprime/ns\_models.py}.
+
+\input{refs.tex}
+\end{document}
