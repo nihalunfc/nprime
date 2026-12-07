@@ -15,6 +15,7 @@
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
+  nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
 from __future__ import annotations
 
@@ -94,6 +95,10 @@ def main(argv=None):
     cd = sub.add_parser("candidates", help="phase 5: N Prime's own candidate equations N1-N4, scored and visualised")
     cd.add_argument("--out", default="candidates")
     cd.add_argument("--quick", action="store_true")
+    ar = sub.add_parser("arrow", help="study T1: time, entropy, structure, observation; primon gas; entropy of prime gaps")
+    ar.add_argument("--out", default="arrow")
+    ar.add_argument("--quick", action="store_true")
+
     nt = sub.add_parser("nature", help="phase 7A: primes from natural occurrences, reverse-engineered, with fault maps (needs 5,000 zeta zeros)")
     nt.add_argument("--out", default="nature")
     nt.add_argument("--quick", action="store_true")
@@ -202,6 +207,10 @@ def main(argv=None):
         r = run_candidates(args.out, quick=args.quick)
         print(f"N1 best A = {r['N1']['best_A']} (+{r['N1']['gain_vs_euler']:.1%} primes vs Euler); "
               f"N4 decodes {r['N4']['decoded_ok']}; figures and candidates.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "arrow":
+        from .arrow import run as run_arrow
+        R = run_arrow(args.out, quick=args.quick)
+        print(f"12 experiments, figures te01-te11 + GIF, results.json in {args.out}/  [{R['seconds']} s]")
     elif args.cmd == "nature":
         from .nature import run as run_nature
         r = run_nature(args.out, quick=args.quick)
