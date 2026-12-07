@@ -44,7 +44,7 @@ def fano(R, out):
         v = list(zs.values())
         ax.vlines(1.3e8, min(v), max(v), color=INK, lw=3)
         ax.annotate(f"random model, sieving primes up to {min(zs, key=int)}…{max(zs, key=int)}:\nF = {min(v):.2f}–{max(v):.2f}",
-                    (1.3e8, max(v)), xytext=(8, 4), textcoords="offset points", fontsize=7.5)
+                    (1.3e8, max(v)), xytext=(-4, 22), textcoords="offset points", fontsize=7.5, ha="center")
     ax.axhline(1, color="#999999", lw=1, ls="--")
     ax.text(1.2e5, 1.02, "Poisson (independent pairs)", fontsize=8, color="#666666")
     ax.set(xscale="log", ylim=(0, 1.15), xlabel="height 2n", ylabel="Fano factor F = Var / mean",
