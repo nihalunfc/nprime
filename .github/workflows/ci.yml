@@ -29,6 +29,8 @@ jobs:
         run: nprime harish --quick --out /tmp/hc
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: Turing robustness (quick)
+        run: nprime turing --quick --out /tmp/tu
       - name: Kerala school (quick)
         run: nprime kerala --quick --out /tmp/kl
       - name: learning-onset study S1 (quick grids)
