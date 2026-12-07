@@ -273,6 +273,8 @@ def run(out="etime", log=print):
     log("ET3"); R["ET3_arrow"], D3 = et3(); fig_et3(J("et03_arrow.jpg"), D3, R["ET3_arrow"])
     log("ET4"); R["ET4_clock_cost"], rows = et4(); fig_et4(J("et04_clock_cost.jpg"), rows)
     R["development"] = run_dev(out, log=log)
+    from .entropic_next import run_next
+    R["next_steps"] = run_next(out, log=log)
     R["generated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     R["seconds"] = round(time.perf_counter() - t0, 1)
     with open(J("results.json"), "w", encoding="utf-8") as f:

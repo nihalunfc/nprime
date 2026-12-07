@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\hKS}{h_{\mathrm{KS}}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+
+\title{Entropy-based time in a minimal cavity universe:\\history entropy, direction, records and the cost of ticking}
+\author{V.~S.~Nihal\\[2pt]\small Independent researcher\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a minimal universe in which time is not assumed but defined: a single particle in a closed, static cavity with $x+1$ allowed places, which, once it can move, jumps to one of the other $x$ places at random. After $n$ jumps the universe has $W=x^n$ equally likely histories, so the Boltzmann entropy of its history is $S=\kB n\ln x$: elapsed time is proportional to accumulated history entropy. We develop this observation into a set of quantitative results. (i)~Entropic time, $\tau=-\ln P(\text{history})/h$ with $h$ the entropy rate, can be read from a single history with no background clock; we give the closed-form asymptotic variance of $\tau$ and show that it vanishes identically when every place has the same number of moves, and that for a cubic lattice cavity entropic time is about four times sharper than a Poisson clock. (ii)~The amount of time and its direction are distinct: a weak drive leaves $h$ almost unchanged while the entropy production $\sigma$ fixes the arrow, and the log-ratio of forward to reversed histories obeys the detailed fluctuation theorem. (iii)~For deterministic dynamics the rate $\kB\ln x$ becomes the Kolmogorov--Sinai entropy; we measure it from the full Lyapunov spectrum of an interacting, time-reversible gas of soft disks. (iv)~Recording the history costs at least $h$ per event in memory and $\kB T h$ in erasure heat. (v)~In a quantum Page--Wootters version, perfect records make every tick distinguishable (clock--universe entanglement $\ln(N+1)$ for any cavity) and the entropy of the records reproduces $S=\kB n\ln x$; without records the entanglement is capped by the dimension and the period of the dynamics. For partial records of strength $\varepsilon$ the overlap between ticks $\Delta$ apart is bounded by $(1-\varepsilon)^{M\Delta/2}$ for $M$ recorded particles, and many-body numerics show time becoming fine-grained as records sharpen. All results are reproducible with open code.
+\end{abstract}
+
+\section{Introduction}
+
+What it means for time to pass has been approached from many sides: the thermodynamic arrow and Boltzmann's entropy~\citep{Boltzmann1877,Lebowitz1993}, information theory~\citep{Shannon1948}, the dynamical entropy of Kolmogorov and Sinai~\citep{Kolmogorov1958,Sinai1959}, timeless formulations of quantum mechanics in which a clock is a subsystem correlated with the rest~\citep{PageWootters1983,Wootters1984,Giovannetti2015}, the thermal time hypothesis~\citep{ConnesRovelli1994}, entropic dynamics~\citep{Caticha2011}, causal sets~\citep{Bombelli1987} and the thermodynamics of clocks~\citep{Erker2017,Pearson2021}.
+
+This paper starts from a deliberately minimal model, first formulated by the author around 2021 under the title ``Emergence of entropy based time'': a universe with no prior notion of time, containing one particle in a static, closed cavity. Time is identified with change. Once the particle can move, every unit of time is one jump, and the number of possible histories grows as $x^n$. The entropy of the history is therefore proportional to the number of elapsed time units, $S=Cn$ with $C=\kB\ln x$. The observation is elementary (it is the entropy rate of the process), but taking it seriously as a \emph{definition} of time raises sharp questions: can time be read without a background clock, what gives it a direction, what happens with deterministic or interacting dynamics, what does keeping time cost, and is there a quantum version? We answer each with a proposition, a closed form or a numerical experiment.
+
+\paragraph{Contributions.} The individual ingredients are established results; what we add, to the author's knowledge, is the following. (1)~A closed-form expression for the spread of entropic time read from a single history (Proposition~\ref{prop:clt}), with the corollary that it is exact, history by history, in regular cavities, and a comparison with a Poisson clock. (2)~A numerical separation of the amount of time ($h$) from its direction ($\sigma$) in one family of cavities, with an exact fluctuation theorem. (3)~A direct measurement of the history-entropy rate of an interacting, reversible gas from its Lyapunov spectrum, as the deterministic counterpart of $C$. (4)~In the quantum version, the statement that records both make every tick distinguishable and carry exactly the classical history entropy (Theorem~\ref{thm:records}), and a bound on tick resolution for partial records (Proposition~\ref{prop:partial}), with many-body numerics. Section~\ref{sec:discussion} places these against prior work.
+
+\section{The cavity model}\label{sec:model}
+
+A closed three-dimensional cavity contains one particle restricted to $x+1$ places. The cavity does not change shape or size and exchanges no energy with anything outside it. Time is not defined in advance beyond ``time passes when something happens''. Once the particle can move, in each unit of time it jumps to one of the other $x$ places with probability $1/x$.
+
+\begin{proposition}\label{prop:basic}
+After $n$ jumps the number of equally likely histories is $W=x^n=e^{n\ln x}$, and their Boltzmann entropy is
+\begin{equation}
+S=\kB\ln W=\kB\, n\ln x = C n,\qquad C=\kB\ln x. \label{eq:SCn}
+\end{equation}
+\end{proposition}
+
+Each tick adds the same entropy, $\kB\ln x$ ($\log_2 x$ bits). Eq.~\eqref{eq:SCn} is the history (path) entropy; the entropy of the particle's \emph{position} saturates at $\kB\ln(x+1)$ after one jump. The same holds in a physical lattice cavity where the particle steps only to a neighbour: on an $8^3$ cubic lattice the history entropy grows by $1.669\,\kB$ per jump without bound, while the position entropy levels off at $5.53\,\kB$ (the equilibrium value $\ln 512$ minus $\ln 2$, because the lattice is bipartite) [Fig.~\ref{fig:clock}(a)]. A time defined by entropy must therefore be a property of histories, not of states: a clock that reads the spread of an ensemble of particles stops once the ensemble is uniform (in our simulation of $10^4$ particles in the $x=26$ cavity it reads $39.7\pm0.5$ at $t=40$ and stalls near $87$ thereafter).
+
+\begin{definition}
+For a cavity with transition matrix $P$ and entropy rate $h=-\sum_{ij}\pi_iP_{ij}\ln P_{ij}$, the \emph{entropic time} of an observed sequence of places $\omega_n=(s_0,\dots,s_n)$ is
+\begin{equation}
+\tau(\omega_n)=-\frac{1}{h}\ln P(\omega_n\mid s_0)=-\frac1h\sum_{k=0}^{n-1}\ln P_{s_ks_{k+1}}. \label{eq:tau}
+\end{equation}
+\end{definition}
+
+\section{Time without a background clock}\label{sec:clock}
+
+The original model counts ticks. To remove that assumption, let the jumps occur at random moments (a continuous-time Markov process) and let an inhabitant see only the sequence of places. By the Shannon--McMillan--Breiman theorem~\citep{McMillan1953,Breiman1957,CoverThomas2006}, $\tau(\omega_n)/n\to1$ for almost every history: the history carries its own clock. Its precision follows from the central limit theorem for additive functionals of Markov chains.
+
+\begin{proposition}\label{prop:clt}
+Let the particle move to each of the $d(s)$ neighbours of place $s$ with equal probability, and let $P$ be irreducible and aperiodic with stationary distribution $\pi$. Then $-\ln P(\omega_n\mid s_0)=\sum_{k<n}f(s_k)$ with $f=\ln d$, and
+\begin{equation}
+\frac{\tau(\omega_n)-n}{\sqrt n}\;\xrightarrow{d}\;\mathcal N\!\left(0,\frac{\sigma_\tau^2}{h^2}\right),\qquad
+\sigma_\tau^2=\langle g,(2Z-I)g\rangle_\pi, \label{eq:var}
+\end{equation}
+where $g=f-h$, $Z=(I-P+\mathbf 1\pi^{\!\top})^{-1}$ is the fundamental matrix~\citep{KemenySnell1960} and $\langle u,v\rangle_\pi=\sum_s\pi_su_sv_s$.
+\end{proposition}
+\begin{proof}
+With uniform moves $P_{s s'}=1/d(s)$ for every allowed $s'$, so each factor of $P(\omega_n\mid s_0)$ depends only on the current place. The sum $\sum_k f(s_k)$ is an additive functional of a finite ergodic chain; its mean per step is $\langle f\rangle_\pi=h$ and its asymptotic variance is~\citep{KemenySnell1960}
+\[\operatorname{Var}_\pi f+2\sum_{t\ge1}\operatorname{Cov}_\pi\big(f(s_0),f(s_t)\big)=\langle g,(2Z-I)g\rangle_\pi .\] Dividing by $h$ gives Eq.~\eqref{eq:var}.
+\end{proof}
+
+\begin{corollary}
+If every place has the same number of moves (the original model, $d\equiv x$, or the $2^3$ cube), then $g\equiv0$ and $\tau(\omega_n)=n$ exactly, for every history.
+\end{corollary}
+
+For a cubic $L^3$ cavity the edges and corners have fewer neighbours and $\sigma_\tau>0$. For $L=6$, $h=1.623242$ and $\sigma_\tau^2=0.171247$ per event, so the relative spread of entropic time is $0.255/\sqrt n$; an outside Poisson clock with the same mean rate spreads as $1/\sqrt n$. Entropic time is therefore about four times sharper than a clock ticking at random moments [Fig.~\ref{fig:clock}(b,c)]. Simulating 400 histories of $2\times10^4$ events gives $\sigma_\tau^2=0.1647$ (within the $7\%$ sampling error of a variance from 400 samples), a mean $\tau/n=1.0001$, and a relative spread of $0.177\%$ at $n=2\times10^4$, against $0.71\%$ for the Poisson clock. The ratio $\sigma_\tau/h$ grows slowly with the cavity size, from $0.19$ ($L=3$) to $0.28$ ($L=12$). The variance in Eq.~\eqref{eq:var} is the varentropy rate of information theory~\citep{Kontoyiannis1997}; its interpretation as the resolution of an intrinsic clock is, as far as we know, new.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_history_clock.pdf}
+\caption{(a)~History entropy grows linearly; position entropy saturates (complete cavity with $x=26$, and an $8^3$ lattice). (b)~Relative spread of entropic time over 400 histories of a $6^3$ cavity, compared with a Poisson clock and with Proposition~\ref{prop:clt}. (c)~$\sigma_\tau/h$ for cubic cavities of increasing size; a Poisson clock has $1$.}
+\label{fig:clock}
+\end{figure}
+
+\section{The direction of time}\label{sec:arrow}
+
+History entropy measures how much time has passed but not which way it runs. In the model, a history and its reversal are equally likely, so no inhabitant could tell a film of the universe from the film played backwards. To give time a direction we drive the cavity gently: on a ring of $x+1=9$ places the jump to the next place carries weight $1+e$, the jump to the previous place $1-e$, and the other jumps weight $1$. For a history $\omega$ and its reversal $\tilde\omega$ define $a(\omega)=\ln[P(\omega)/P(\tilde\omega)]$. With the stationary distribution uniform there is no boundary term, and
+\begin{equation}
+\langle a\rangle = n\sigma,\qquad \sigma=\sum_{ij}\pi_iP_{ij}\ln\frac{P_{ij}}{P_{ji}},\qquad \frac{P(a)}{P(-a)}=e^{a}, \label{eq:ft}
+\end{equation}
+the last being the detailed fluctuation theorem~\citep{Evans1993,GallavottiCohen1995,Crooks1999,Seifert2012} (exact here at every $n$, since $P(\tilde\omega)$ is the probability of a history with $a\to-a$).
+
+For $e=0,0.05,0.1,0.2$ the entropy rate barely changes ($h=2.0794,2.0791,2.0782,2.0744$, all close to $\ln 8$), while $\sigma=0,\,0.00125,\,0.00502,\,0.0203$ per jump. Over $10^5$ histories of $400$ jumps, $\langle a\rangle=0.500,1.994,8.118$ against $n\sigma=0.500,2.007,8.109$; the fraction of histories that ``look backward'' ($a<0$) is $32.6\%$, $16.1\%$ and $2.5\%$; and fitted slopes of $\ln[P(a)/P(-a)]$ against $a$ are $0.995,0.984,0.96$ [Fig.~\ref{fig:arrow}]. The amount of time and its direction are carried by different quantities. A biased ring walk shows the same structure in its simplest form: the probability of correctly identifying the direction of a film depends on $n$ and the bias only through $n\sigma$, reaching $76\%$ at $n\sigma=1$ and $99\%$ at $n\sigma\approx10$ (cf.\ Ref.~\citep{Kawai2007}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_direction.pdf}
+\caption{(a)~Distribution of the forward/reversed log-ratio $a$ for driven rings. (b)~$\ln[P(a)/P(-a)]$ against $a$: the fluctuation theorem, Eq.~\eqref{eq:ft}.}
+\label{fig:arrow}
+\end{figure}
+
+\section{Deterministic dynamics and an interacting gas}\label{sec:chaos}
+
+A universe need not be random for its history entropy to grow. For a deterministic, invertible dynamics the role of $\ln x$ is taken by the Kolmogorov--Sinai entropy $\hKS$, which by Pesin's formula equals the sum of the positive Lyapunov exponents~\citep{Pesin1977}, and the coarse-grained entropy of a small cloud of initial conditions grows at rate $\hKS$ until it saturates~\citep{LatoraBaranger1999}. For baker's maps with 2 and 3 strips and the cat maps $\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}$, $\begin{psmallmatrix}3&2\\1&1\end{psmallmatrix}$ ($4\times10^5$ points, $256^2$ cells) we measure growth rates $0.676,1.057,0.922,1.311$ against $\hKS=0.693,1.099,0.962,1.317$ [Fig.~\ref{fig:chaos}(a)]; the finite grid biases the slopes slightly low.
+
+\paragraph{Interacting gas.} We next take $N$ soft disks in a periodic square box at number density $\rho$, interacting through the purely repulsive Weeks--Chandler--Andersen potential~\citep{WCA1971}, integrated with velocity Verlet (time step $0.004$, initial kinetic temperature $T=1$, reduced units). The dynamics is deterministic, symplectic and time-reversible. We compute the full Lyapunov spectrum by the Benettin method~\citep{Benettin1980}, propagating $4N$ tangent vectors through the exact linearisation of the Verlet map (using the analytic Hessian of the potential) and re-orthonormalising every 10 steps over $t=300$. As in earlier studies of Lennard-Jones fluids and hard disks~\citep{PoschHoover1988,Dellago1996}, the exponents pair, $\lambda_i+\lambda_{4N+1-i}\approx0$ (maximum deviation $0.012$ for $N=24$), with six near-zero exponents ($|\lambda|\le0.03$) from momentum conservation, translation invariance and energy conservation [Fig.~\ref{fig:chaos}(b)]. For $N=24$ at $\rho=0.4$, $\hKS=\sum_{i\le 2N-3}\lambda_i=52.6$ and $\lambda_{\max}=1.90$ per unit time. Per particle, $\hKS/N\approx2.2$--$2.35$ for $N\ge12$, and at fixed $N=12$ it grows almost linearly with density, from $0.69$ at $\rho=0.1$ to $3.42$ at $\rho=0.6$ [Fig.~\ref{fig:chaos}(c)].
+
+In the language of the model, an interacting gas is a cavity universe whose entropic clock runs at $C=\kB\hKS$, a rate that is extensive in the number of particles and increases with the collision rate. The constant of Proposition~\ref{prop:basic} is thus not tied to dice: any chaotic deterministic universe defines an entropy-based time at a rate fixed by its laws.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig3_chaos_gas.pdf}
+\caption{(a)~Coarse-grained entropy of a small cloud under four chaotic maps. (b)~Full Lyapunov spectrum of $N=24$ WCA disks at $\rho=0.4$ with its mirror image. (c)~$\hKS$ per particle against $N$ ($\rho=0.4$, green) and against density ($N=12$, magenta, top axis).}
+\label{fig:chaos}
+\end{figure}
+
+\section{Records and the cost of keeping time}\label{sec:records}
+
+An inhabitant who wants to know how much time has passed must keep a record. By Shannon's source-coding theorem the record cannot be compressed below the entropy rate. For $2\times10^5$ events in a $6^3$ cavity, writing full positions takes $7.755$ bits per event, a general-purpose compressor (LZMA) $2.776$ bits, and the minimum is $h/\ln2=2.342$ bits. By Landauer's principle~\citep{Landauer1961,Bennett1982}, erasing the record dissipates at least $\kB T\ln2$ per bit, i.e.\ $\kB T h=6.7\times10^{-21}$\,J per event at $300$\,K. The constant $C$ of Eq.~\eqref{eq:SCn} is therefore the minimum memory each tick occupies and sets the minimum heat paid to forget it.
+
+The same proportionality appears in real clocks. For a stochastic clock with $d$ internal states, the accuracy (the number of ticks before the clock is off by one tick) obeys the thermodynamic uncertainty relation $\mathcal A\le\Sigma_{\text{tick}}/2\kB$~\citep{BaratoSeifert2015,GingrichHorowitz2017,Erker2017}; all 15 clocks we simulated ($d=1,3,10$, $2\times10^4$ ticks each) satisfy it, and the trade-off has been measured in a nanomechanical clock~\citep{Pearson2021}. A speculative consequence: in a universe at equilibrium, a clock based on the spread of matter stops; a clock based on records continues only while free energy remains to erase old records.
+
+\section{Quantum version}\label{sec:quantum}
+
+In the Page--Wootters formalism the whole universe is in a stationary state, and time is the correlation between a clock and the rest~\citep{PageWootters1983,Wootters1984,Giovannetti2015,Moreva2014}. For a discrete clock with $N+1$ readings,
+\begin{equation}
+\ket\Psi=\frac{1}{\sqrt{N+1}}\sum_{k=0}^{N}\ket{k}_C\otimes\ket{\psi_k},\qquad \ket{\psi_k}=V_k\cdots V_1\ket{\psi_0}, \label{eq:pw}
+\end{equation}
+and the clock--universe entanglement is $E(\Psi)=S(\rho_C)$ with $\rho_C=G/(N+1)$, $G_{kl}=\langle\psi_l|\psi_k\rangle$. $E$ measures how many ticks are distinguishable~\citep{Boette2016}: $e^{E}$ ranges from 1 (nothing happens) to $N+1$ (every tick distinguishable).
+
+\paragraph{Quantum cavity.} The particle lives on $d=x+1$ places and one tick is a unitary $U$. For $d=4$, the antisymmetric conference matrix $C_4$ gives $U=C_4/\sqrt3$ with $|U_{ij}|^2=(1-\delta_{ij})/3$: every jump goes to one of the other $x=3$ places with probability $1/3$, as in the classical model.
+
+\begin{proposition}[No records]\label{prop:norec}
+If $V_k=U$ for all $k$, then $E(\Psi)\le\ln\min(N+1,d,q)$, where $q$ is the smallest integer with $U^q\propto I$ (or $\infty$).
+\end{proposition}
+\begin{proof}
+$\operatorname{rank}G=\dim\operatorname{span}\{\psi_k\}\le\min(N+1,d)$; if $U^q\propto I$ the span is that of $\psi_0,\dots,\psi_{q-1}$. The entropy of a rank-$r$ state is at most $\ln r$.
+\end{proof}
+For $U=C_4/\sqrt3$, $U^2=-I$, so a coherent single-particle cavity can distinguish only ``even'' from ``odd'' ticks: $E\le\ln2$ for every $N$. For Haar-random $U$ on $d=3,\dots,9$ places, $E$ saturates below $\ln d$ [Fig.~\ref{fig:quantum}(a)].
+
+\paragraph{Records.} Now let each tick also write the particle's place into a fresh register $R_k$, prepared in a blank state $\ket{b}$ orthogonal to the place states: $V_k=W_k(U\otimes I)$ with $W_k\ket a\ket b_{R_k}=\ket a\ket a_{R_k}$.
+
+\begin{theorem}\label{thm:records}
+With perfect records, for every unitary $U$ and every $d$: (i) $E(\Psi)=\ln(N+1)$; (ii) the record string $r=(r_1,\dots,r_n)$ read at tick $n$ has the distribution of the classical Markov chain $T_{ij}=|U_{ji}|^2$ started at $s_0$, so its entropy is $H_n=\sum_{k<n}\sum_i p_k(i)\,H(T_{i\cdot})$. If $|U_{ij}|^2=(1-\delta_{ij})/x$, then $H_n=n\ln x$, which is Eq.~\eqref{eq:SCn}.
+\end{theorem}
+\begin{proof}
+(i) In $\ket{\psi_k}$ the registers $R_1,\dots,R_k$ are written and $R_{k+1},\dots,R_N$ are blank. For $k<l$, $R_l$ is blank in $\psi_k$ and written in $\psi_l$, so $\langle\psi_k|\psi_l\rangle=0$. Hence $G=I$ and $\rho_C=I/(N+1)$. (ii) Writing the record after each jump makes the branches with different place sequences orthogonal, so the probability of $r$ is $\prod_k|\bra{r_{k}}U\ket{r_{k-1}}|^2$ with $r_0=s_0$: a Markov chain with transition matrix $T$. The entropy of a Markov path is the sum of the conditional entropies of its steps. If each row of $T$ is uniform on $x$ places, each step contributes $\ln x$.
+\end{proof}
+Numerically, for Haar-random $U$ with $d=3,\dots,9$ the computed record entropy agrees with Theorem~\ref{thm:records}(ii) to $10^{-6}$, and for $U=C_4/\sqrt3$ the record entropy is $n\ln3$ exactly. For dimensions without a conference matrix, a coin-and-shift construction (a fresh coin register in uniform superposition of $c=1,\dots,x$, the particle shifted by $c$ places) gives the same result with the coin as the record. Part (i) is the maximal-entanglement case discussed in Ref.~\citep{Boette2016}; what the theorem adds is that records are a mechanism that reaches it for any dynamics, and that the entropy carried by the records is exactly the classical history entropy of the cavity model.
+
+\paragraph{Partial records.} Real records are imperfect. Let each tick write, for each of $M$ particles, $\ket{\phi_a}=\sqrt{1-\varepsilon}\,\ket b+\sqrt\varepsilon\,\ket a$, so $\varepsilon=0$ is no record and $\varepsilon=1$ a perfect one.
+
+\begin{proposition}\label{prop:partial}
+Let $\mathcal W$ be the many-body tick unitary and $\mathcal D_\varepsilon$ the dephasing channel that multiplies each matrix element $\ket{\mathbf a}\bra{\mathbf b}$ by $\prod_m[(1-\varepsilon)+\varepsilon\,\delta_{a_mb_m}]$. With $\rho_0=\ket{\psi_0}\bra{\psi_0}$ and $\rho_k=\mathcal D_\varepsilon(\mathcal W\rho_{k-1}\mathcal W^\dagger)$, for $k\le l$
+\begin{equation}
+G_{lk}=(1-\varepsilon)^{M(l-k)/2}\operatorname{Tr}\!\left[\mathcal W^{\,l-k}\rho_k\right],\qquad |G_{lk}|\le(1-\varepsilon)^{M(l-k)/2}. \label{eq:partial}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For ticks $j\le k$ both branches carry written records of the same tick, whose overlap $\langle\phi_b|\phi_a\rangle=(1-\varepsilon)+\varepsilon\delta_{ab}$ gives $\mathcal D_\varepsilon$. For $k<j\le l$ the register is written in $\psi_l$ and blank in $\psi_k$, and $\langle b|\phi_a\rangle=\sqrt{1-\varepsilon}$ for every $a$ and every particle, which gives the prefactor; meanwhile only the $\psi_l$ branch evolves. The bound follows from $|\operatorname{Tr}(\mathcal W^{l-k}\rho_k)|\le\operatorname{Tr}\rho_k=1$.
+\end{proof}
+Ticks closer than about $2/(M\varepsilon)$ therefore cannot be fully told apart: weak records give a coarse-grained time, and more recorded particles sharpen it. For one particle starting on a place, the bound is attained, $|G_{l0}|=(1-\varepsilon)^{l/2}$ for even $l$ (odd separations are orthogonal because $U^2=-I$).
+
+\paragraph{Many-body clock.} We take $M=1$ to $4$ particles, each on its own 4-place cavity with $U=C_4/\sqrt3$, coupled by a contact interaction (phase $e^{i\varphi}$, $\varphi=1$, for every pair on the same place), and $N=30$ ticks. Without records the number of distinguishable ticks $e^{E}$ is $2.0$, $3.4$, $7.5$ and $7.4$ for $M=1,\dots,4$: interactions lengthen the recurrence and a larger universe can hold a finer coherent clock, but far fewer than 31 ticks are distinguishable. As $\varepsilon$ grows, $e^{E}$ rises to $31$ for every $M$, and it does so earlier for more particles (at $\varepsilon=0.03$: $3.7$, $8.6$, $16.2$, $20.3$) [Fig.~\ref{fig:quantum}(b)]. No observer is involved: what makes time fine-grained is the existence of records, as in decoherence and quantum Darwinism~\citep{Zurek2003,Zurek2009}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig4_quantum.pdf}
+\caption{(a)~Clock--universe entanglement for Haar-random cavities with $d$ places and no records (dotted lines: $\ln d$), and with perfect records (Theorem~\ref{thm:records}). (b)~Distinguishable ticks $e^{E}$ for $M$ interacting particles, $N=30$ ticks, against record strength $\varepsilon$.}
+\label{fig:quantum}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Relation to prior work.} That entropy grows linearly in time at the entropy rate is classical~\citep{Shannon1948,Kolmogorov1958,Sinai1959}, and the thermodynamic arrow is usually tied to entropy increase~\citep{Lebowitz1993}. Caticha's entropic time~\citep{Caticha2011} builds a notion of duration from entropic inference and has an arrow built in; the thermal time hypothesis~\citep{ConnesRovelli1994} derives the flow of time from a statistical state; causal set theory~\citep{Bombelli1987} counts elements to measure volume and time. Page and Wootters~\citep{PageWootters1983}, and the history-state analyses of Refs.~\citep{Giovannetti2015,Boette2016}, define time as correlation within a stationary quantum state. The model here is closest in spirit to these but uses only the counting of histories. Its distinctive features are that time is \emph{defined} by accumulated history entropy, that the amount and the direction of time are carried by different quantities ($h$ and $\sigma$), and that records connect the classical and quantum versions: the records' entropy is the classical $S=Cn$, and their presence is what makes ticks distinguishable.
+
+\paragraph{Limitations.} The interacting gas is two-dimensional and small ($N\le24$), and finite-time Lyapunov exponents carry errors of order $10^{-2}$. The many-body quantum clock is limited to four particles on four places each. The partial-record model uses one register per particle per tick and a simple overlap structure. The statement that time ends with free energy at heat death is speculative.
+
+\paragraph{Outlook.} Natural next steps are a continuum (Brownian) version of Proposition~\ref{prop:clt}; Lyapunov spectra of larger three-dimensional gases; quantum clocks whose records are generated by an environment rather than added by hand; and an analysis of how the energy cost of records constrains the resolution in Proposition~\ref{prop:partial}.
+
+\section{Conclusion}
+
+In a minimal cavity universe, elapsed time can be defined as accumulated history entropy, $S=\kB n\ln x$. Such a time can be read from a single history, with a precision given in closed form; it acquires a direction only through entropy production; it generalises to deterministic and interacting dynamics through the Kolmogorov--Sinai entropy; each tick costs at least $h$ in memory and $\kB Th$ in heat; and in a quantum universe it is the entanglement between a clock and records, whose entropy is again $S=\kB n\ln x$.
+
+\section*{Code and data availability}
+All simulations are reproducible with the open-source package \texttt{nprime} (MIT licence), \url{https://github.com/nihalunfc/nprime}: \texttt{nprime etime} writes every number quoted here to a JSON file, and \texttt{nprime etime-paper} regenerates the figures. An accessible account with interactive figures is at \url{https://nihalsulaiman.com/n-prime/entropic-time/}.
+
+\section*{Acknowledgements}
+Simulations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Boltzmann1877} L.~Boltzmann, \"Uber die Beziehung zwischen dem zweiten Hauptsatze der mechanischen W\"armetheorie und der Wahrscheinlichkeitsrechnung, Wiener Berichte \textbf{76}, 373 (1877).
+\bibitem{Lebowitz1993} J.~L.~Lebowitz, Boltzmann's entropy and time's arrow, Phys.\ Today \textbf{46}(9), 32 (1993).
+\bibitem{Shannon1948} C.~E.~Shannon, A mathematical theory of communication, Bell Syst.\ Tech.\ J.\ \textbf{27}, 379 (1948).
+\bibitem{Kolmogorov1958} A.~N.~Kolmogorov, A new metric invariant of transitive dynamical systems and automorphisms of Lebesgue spaces, Dokl.\ Akad.\ Nauk SSSR \textbf{119}, 861 (1958).
+\bibitem{Sinai1959} Ya.~G.~Sinai, On the notion of entropy of a dynamical system, Dokl.\ Akad.\ Nauk SSSR \textbf{124}, 768 (1959).
+\bibitem{PageWootters1983} D.~N.~Page and W.~K.~Wootters, Evolution without evolution: dynamics described by stationary observables, Phys.\ Rev.\ D \textbf{27}, 2885 (1983).
+\bibitem{Wootters1984} W.~K.~Wootters, ``Time'' replaced by quantum correlations, Int.\ J.\ Theor.\ Phys.\ \textbf{23}, 701 (1984).
+\bibitem{Giovannetti2015} V.~Giovannetti, S.~Lloyd and L.~Maccone, Quantum time, Phys.\ Rev.\ D \textbf{92}, 045033 (2015).
+\bibitem{ConnesRovelli1994} A.~Connes and C.~Rovelli, Von Neumann algebra automorphisms and time-thermodynamics relation in generally covariant quantum theories, Class.\ Quantum Grav.\ \textbf{11}, 2899 (1994).
+\bibitem{Caticha2011} A.~Caticha, Entropic dynamics, time and quantum theory, J.\ Phys.\ A \textbf{44}, 225303 (2011).
+\bibitem{Bombelli1987} L.~Bombelli, J.~Lee, D.~Meyer and R.~D.~Sorkin, Space-time as a causal set, Phys.\ Rev.\ Lett.\ \textbf{59}, 521 (1987).
+\bibitem{Erker2017} P.~Erker, M.~T.~Mitchison, R.~Silva, M.~P.~Woods, N.~Brunner and M.~Huber, Autonomous quantum clocks: does thermodynamics limit our ability to measure time?, Phys.\ Rev.\ X \textbf{7}, 031022 (2017).
+\bibitem{Pearson2021} A.~N.~Pearson, Y.~Guryanova, P.~Erker, E.~A.~Laird, G.~A.~D.~Briggs, M.~Huber and N.~Ares, Measuring the thermodynamic cost of timekeeping, Phys.\ Rev.\ X \textbf{11}, 021029 (2021).
+\bibitem{McMillan1953} B.~McMillan, The basic theorems of information theory, Ann.\ Math.\ Stat.\ \textbf{24}, 196 (1953).
+\bibitem{Breiman1957} L.~Breiman, The individual ergodic theorem of information theory, Ann.\ Math.\ Stat.\ \textbf{28}, 809 (1957).
+\bibitem{CoverThomas2006} T.~M.~Cover and J.~A.~Thomas, \emph{Elements of Information Theory}, 2nd ed.\ (Wiley, 2006).
+\bibitem{KemenySnell1960} J.~G.~Kemeny and J.~L.~Snell, \emph{Finite Markov Chains} (Van Nostrand, 1960).
+\bibitem{Kontoyiannis1997} I.~Kontoyiannis, Second-order noiseless source coding theorems, IEEE Trans.\ Inf.\ Theory \textbf{43}, 1339 (1997).
+\bibitem{Evans1993} D.~J.~Evans, E.~G.~D.~Cohen and G.~P.~Morriss, Probability of second law violations in shearing steady states, Phys.\ Rev.\ Lett.\ \textbf{71}, 2401 (1993).
+\bibitem{GallavottiCohen1995} G.~Gallavotti and E.~G.~D.~Cohen, Dynamical ensembles in nonequilibrium statistical mechanics, Phys.\ Rev.\ Lett.\ \textbf{74}, 2694 (1995).
+\bibitem{Crooks1999} G.~E.~Crooks, Entropy production fluctuation theorem and the nonequilibrium work relation for free energy differences, Phys.\ Rev.\ E \textbf{60}, 2721 (1999).
+\bibitem{Seifert2012} U.~Seifert, Stochastic thermodynamics, fluctuation theorems and molecular machines, Rep.\ Prog.\ Phys.\ \textbf{75}, 126001 (2012).
+\bibitem{Kawai2007} R.~Kawai, J.~M.~R.~Parrondo and C.~Van den Broeck, Dissipation: the phase-space perspective, Phys.\ Rev.\ Lett.\ \textbf{98}, 080602 (2007).
+\bibitem{Pesin1977} Ya.~B.~Pesin, Characteristic Lyapunov exponents and smooth ergodic theory, Russ.\ Math.\ Surveys \textbf{32}(4), 55 (1977).
+\bibitem{LatoraBaranger1999} V.~Latora and M.~Baranger, Kolmogorov--Sinai entropy rate versus physical entropy, Phys.\ Rev.\ Lett.\ \textbf{82}, 520 (1999).
+\bibitem{WCA1971} J.~D.~Weeks, D.~Chandler and H.~C.~Andersen, Role of repulsive forces in determining the equilibrium structure of simple liquids, J.\ Chem.\ Phys.\ \textbf{54}, 5237 (1971).
+\bibitem{Benettin1980} G.~Benettin, L.~Galgani, A.~Giorgilli and J.-M.~Strelcyn, Lyapunov characteristic exponents for smooth dynamical systems and for Hamiltonian systems; a method for computing all of them, Meccanica \textbf{15}, 9 (1980).
+\bibitem{PoschHoover1988} H.~A.~Posch and W.~G.~Hoover, Lyapunov instability of dense Lennard-Jones fluids, Phys.\ Rev.\ A \textbf{38}, 473 (1988).
+\bibitem{Dellago1996} Ch.~Dellago, H.~A.~Posch and W.~G.~Hoover, Lyapunov instability in a system of hard disks in equilibrium and nonequilibrium steady states, Phys.\ Rev.\ E \textbf{53}, 1485 (1996).
+\bibitem{Landauer1961} R.~Landauer, Irreversibility and heat generation in the computing process, IBM J.\ Res.\ Dev.\ \textbf{5}, 183 (1961).
+\bibitem{Bennett1982} C.~H.~Bennett, The thermodynamics of computation---a review, Int.\ J.\ Theor.\ Phys.\ \textbf{21}, 905 (1982).
+\bibitem{BaratoSeifert2015} A.~C.~Barato and U.~Seifert, Thermodynamic uncertainty relation for biomolecular processes, Phys.\ Rev.\ Lett.\ \textbf{114}, 158101 (2015).
+\bibitem{GingrichHorowitz2017} T.~R.~Gingrich and J.~M.~Horowitz, Fundamental bounds on first passage time fluctuations for currents, Phys.\ Rev.\ Lett.\ \textbf{119}, 170601 (2017).
+\bibitem{Moreva2014} E.~Moreva, G.~Brida, M.~Gramegna, V.~Giovannetti, L.~Maccone and M.~Genovese, Time from quantum entanglement: an experimental illustration, Phys.\ Rev.\ A \textbf{89}, 052122 (2014).
+\bibitem{Boette2016} A.~Boette, R.~Rossignoli, N.~Gigena and M.~Cerezo, System-time entanglement in a discrete-time model, Phys.\ Rev.\ A \textbf{93}, 062127 (2016).
+\bibitem{Zurek2003} W.~H.~Zurek, Decoherence, einselection, and the quantum origins of the classical, Rev.\ Mod.\ Phys.\ \textbf{75}, 715 (2003).
+\bibitem{Zurek2009} W.~H.~Zurek, Quantum Darwinism, Nature Phys.\ \textbf{5}, 181 (2009).
+\end{thebibliography}
+\end{document}

@@ -4,7 +4,7 @@
 
 **Model.** A universe with no prior notion of time holds one particle in a static, closed 3D cavity with x + 1 allowed places. Time is identified with change: each time unit the particle jumps to one of the other x places with probability 1/x. After n units there are W = xⁿ = e^{n ln x} equally likely histories, so Boltzmann's formula gives S = k ln W = k n ln x = C n, with C = k ln x. Entropy grows in proportion to elapsed time, by log₂ x bits per tick.
 
-**Command.** `nprime etime --out etime/` (about 50 s): figures `et01`–`et09` and `results.json` (copy: [`docs/results/T1b_entropic_time.json`](../results/T1b_entropic_time.json)). Web page: nihalsulaiman.com/n-prime/entropic-time/.
+**Command.** `nprime etime --out etime/` (about 80 s): figures `et01`–`et12` and `results.json` (copy: [`docs/results/T1b_entropic_time.json`](../results/T1b_entropic_time.json)). Web page: nihalsulaiman.com/n-prime/entropic-time/.
 
 ## Results
 
@@ -26,6 +26,17 @@
 | D5 | quantum (Page–Wootters) | 4-place cavity, U = C/√3 with C the antisymmetric conference matrix of order 4 (every jump probability 1/3; U² = −I). Without records the clock–universe entanglement stays ≤ ln 2; with one record per tick it is ln(N + 1), the maximum (2.079 at N = 7); record entropy = n ln 3 exactly. Time is as fine-grained as the records are distinguishable |
 | D6 | heat death (illustrative) | state clock stops at saturation (400); record clock with 2,000 bits of memory and h = 2.4 bits/event stops at 833 events; a free-energy budget to erase 3,000 bits extends it to 2,083. Without free energy, record clocks stop too (Speculative) |
 
+## Next steps A1, A2, G1, Q1 (module `nprime.entropic_next`)
+
+| | Step | Result |
+|---|---|---|
+| A1 | closed-form spread of entropic time | −ln P(history) = Σ ln deg(s_k); asymptotic variance σ² = ⟨g,(2Z−I)g⟩_π, g = ln deg − h, Z = (I − P + 1πᵀ)⁻¹; relative spread σ/(h√n). 6³ cavity: σ² = 0.171247 (D1 simulation 0.1647), σ/h = 0.255, so entropic time is about 4× sharper than a Poisson clock. Regular cavities (every place the same number of moves, incl. the original model): σ = 0, τ = n exactly. σ/h rises from 0.19 (3³) to 0.28 (12³) |
+| A2 | quantum version for any x | perfect records: clock–universe entanglement = ln(N+1) for every unitary (written vs blank registers are orthogonal); record entropy = path entropy of the chain T_ij = &#124;U_ji&#124;², checked to 1e-6 for Haar-random U on 3–9 places; = n ln x when &#124;U_ij&#124;² = (1−δ_ij)/x. No records: E ≤ ln min(N+1, d, period of U) |
+| G1 | interacting reversible gas | 2D WCA disks, periodic box, velocity Verlet, full Lyapunov spectrum (Benettin, exact tangent map). N = 24, ρ = 0.4: h_KS = 52.6, λ_max = 1.90, pairing error 0.012, six near-zero exponents. h_KS/N ≈ 2.2–2.35 for N ≥ 12; at N = 12 it rises from 0.69 (ρ = 0.1) to 3.42 (ρ = 0.6) |
+| Q1 | many-body clock, partial records ε | overlap bound &#124;G_lk&#124; ≤ (1−ε)^{M(l−k)/2}, attained for one particle. N = 30 ticks, contact phase 1: distinguishable ticks e^E without records 2.0, 3.4, 7.5, 7.4 (M = 1–4); at ε = 0.03: 3.7, 8.6, 16.2, 20.3; at ε = 1: 31 for all |
+
+Paper: [`docs/paper/entropic-time/`](../paper/entropic-time/) (LaTeX source, figures from `nprime etime-paper`, compiled PDF).
+
 ## Conclusions
 
-S = C n is the entropy rate of the process (Shannon; Kolmogorov–Sinai). Elapsed time can be defined as accumulated history entropy, τ = S/(k ln x), and by the Shannon–McMillan–Breiman theorem this agrees with the tick count for almost every single history. The direction of time is a separate quantity, set by entropy production σ. The development shows that the model survives without background ticks (D1), gains an arrow when driven (D2), carries over to deterministic chaos with C = k h_KS (D3), has a physical memory and energy cost (D4), and has a quantum form in which time is the entanglement between a clock and records (D5). Next: analytic proofs of the D1 spread and D5 entanglement formula, an interacting gas, and a paper draft. Related work: entropic time (Caticha 2010), thermal time (Connes–Rovelli 1994), Page–Wootters (1983), causal sets (Bombelli et al. 1987), clock thermodynamics (Erker et al. 2017; Pearson et al. 2021).
+S = C n is the entropy rate of the process (Shannon; Kolmogorov–Sinai). Elapsed time can be defined as accumulated history entropy, τ = S/(k ln x), and by the Shannon–McMillan–Breiman theorem this agrees with the tick count for almost every single history. The direction of time is a separate quantity, set by entropy production σ. The development shows that the model survives without background ticks (D1), gains an arrow when driven (D2), carries over to deterministic chaos with C = k h_KS (D3), has a physical memory and energy cost (D4), and has a quantum form in which time is the entanglement between a clock and records (D5). The next steps (A1, A2, G1, Q1) give the closed-form spread, the quantum results for any cavity, the deterministic many-particle rate and a partial-record many-body clock; they are written up as a paper in docs/paper/entropic-time/. Related work: entropic time (Caticha 2010), thermal time (Connes–Rovelli 1994), Page–Wootters (1983), causal sets (Bombelli et al. 1987), clock thermodynamics (Erker et al. 2017; Pearson et al. 2021).
