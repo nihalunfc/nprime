@@ -32,7 +32,7 @@ def ulam(width=2048, height=2048, n=None, theme="night", cell=1, overlay=None, l
     (e.g. 'euler'): its outputs are drawn as hits (prime) / false positives
     (composite) over the primes."""
     cols, rows = width // cell, height // cell
-    side = min(cols, rows) | 1
+    side = max(cols, rows) | 1  # cover the frame (wallpapers fill edge to edge)
     N = n or side * side
     p = primes_between(0, N + 1)
     x, y = ulam_xy(p)
@@ -52,11 +52,12 @@ def ulam(width=2048, height=2048, n=None, theme="night", cell=1, overlay=None, l
 
 
 def sacks(width=2048, height=2048, n=1_000_000, theme="night", label=None, overlay=None):
+    """Sacks spiral: n at radius sqrt(n), one turn per square; prime curves appear."""
     p = primes_between(0, n + 1)
     x, y = LAYOUTS["sacks"](p)
     c = Canvas(width, height, theme=theme)
     R = math.sqrt(n)
-    c.set_view(0, 0, 2.08 * R * width / height)
+    c.set_view(0, 0, 2.08 * R * max(width / height, 1.0))
     c.points(x, y, "prime")
     if overlay:
         v = G.GENERATORS[overlay].fn(int(math.isqrt(n)) + 10)
@@ -69,7 +70,7 @@ def sacks(width=2048, height=2048, n=1_000_000, theme="night", label=None, overl
 
 
 def polar(width=2048, height=2048, n=20_000, theme="night", label=None, radius=None, integers=False):
-    """(p, p radians). ``n`` is the radius of the view."""
+    """Primes at polar coordinates (p, p radians): spirals that turn into rays."""
     p = primes_between(0, int(n * 1.5) + 1)
     x, y = LAYOUTS["polar"](p)
     c = Canvas(width, height, theme=theme)
@@ -99,6 +100,7 @@ def polar_zoom(width=1280, height=1280, start=30, end=2_000_000, frames=240, the
 
 
 def residue_wheel(width=2048, height=2048, n=100_000, m=10, theme="aurora", label=None):
+    """Primes by last digit (mod 10) on a wheel: Dirichlet's theorem made visible."""
     p = primes_between(0, n + 1)
     th = 2 * np.pi * (p % m) / m
     r = np.sqrt(p.astype(float))
@@ -132,7 +134,8 @@ def density_strip(width=3840, height=2160, n=10**9, theme="night", label=None):
     return _label(Image.fromarray(rgb), label, theme)
 
 
-def explicit_formula_frames(width=1280, height=720, xmax=60, zeros=(0, 1, 2, 3, 5, 10, 20, 35, 50, 100, 200, 500, 1000), theme="paper"):
+def explicit_formula_frames(width=1280, height=720, xmax=60, zeros=(0, 1, 2, 3, 5, 10, 20, 35, 50, 100, 200, 500, 1000), theme="paper",
+                            hold=1):
     """pi(x) rebuilt from zeta zeros, wave by wave (Riemann's explicit formula)."""
     import matplotlib
     matplotlib.use("Agg")
@@ -161,7 +164,8 @@ def explicit_formula_frames(width=1280, height=720, xmax=60, zeros=(0, 1, 2, 3, 
         fig.canvas.draw()
         img = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3].copy())
         plt.close(fig)
-        yield img
+        for _ in range(hold):
+            yield img
 
 
 def hexagonal(width=2048, height=2048, n=None, theme="night", label=None):
@@ -176,6 +180,75 @@ def hexagonal(width=2048, height=2048, n=None, theme="night", label=None):
     return _label(c.image(), label, theme)
 
 
+
+def gaussian(width=2048, height=2048, n=None, theme="night", label=None):
+    """Gaussian primes a + bi with |a|, |b| <= n (default: about 1 cell per 4 px)."""
+    from .experiments import gaussian_primes
+    R = int(n or max(20, max(width, height) // 8))
+    g = gaussian_primes(R)
+    b, a = np.nonzero(g)
+    x, y = (a - R).astype(np.float64), (b - R).astype(np.float64)
+    c = Canvas(width, height, theme=theme)
+    span = (2 * R + 3) * min(width / height, 1.0)  # cover the frame
+    c.set_view(0, 0, span)
+    cell = width / span
+    c.points(x, y, "prime", radius=max(0.6, 0.42 * cell), mode="splat")
+    return _label(c.image(), label, theme)
+
+
+def twins(width=2048, height=2048, n=None, theme="night", label=None):
+    """Ulam spiral with twin primes (p, p + 2) in gold over all other primes."""
+    side = max(width, height) | 1
+    N = int(n or side * side)
+    p = primes_between(0, N + 3)
+    tw = np.zeros(p.size, bool)
+    d = np.diff(p) == 2
+    tw[:-1] |= d
+    tw[1:] |= d
+    c = Canvas(width, height, 0, 0, span=width * math.sqrt(N) / side, theme=theme)
+    c.x0 -= 0.5
+    c.y0 += 0.5
+    cell = side / math.sqrt(N)
+    for mask, col in ((~tw, "prime"), (tw, "hit")):
+        x, y = ulam_xy(p[mask])
+        c.points(x, y, col, radius=max(0.55, 0.5 * cell))
+    return _label(c.image(), label, theme)
+
+
+def ulam_grow(width=1280, height=1280, n=None, frames=180, theme="night"):
+    """The Ulam spiral filling in from the centre, one ring of integers at a time."""
+    side = min(width, height) | 1
+    N = int(n or side * side)
+    p = primes_between(0, N + 1)
+    x, y = ulam_xy(p)
+    cell = side / math.sqrt(N)
+    for i in range(1, frames + 1):
+        k = np.searchsorted(p, N * (i / frames) ** 2)
+        c = Canvas(width, height, 0, 0, span=width / cell, theme=theme)
+        c.x0 -= 0.5
+        c.y0 += 0.5
+        c.points(x[:k], y[:k], "prime", radius=max(0.55, 0.5 * cell))
+        yield _label(c.image(), f"Ulam spiral   n ≤ {int(N * (i / frames) ** 2):,}", theme, 0.02)
+
+
+def sacks_grow(width=1280, height=1280, n=1_000_000, frames=180, theme="night"):
+    """The Sacks spiral growing outward while the camera pulls back."""
+    p = primes_between(0, int(n) + 1)
+    x, y = LAYOUTS["sacks"](p)
+    for i in range(1, frames + 1):
+        t = i / frames
+        top = max(50.0, n * t ** 2)
+        k = np.searchsorted(p, top)
+        R = math.sqrt(top)
+        c = Canvas(width, height, theme=theme)
+        c.set_view(0, 0, 2.08 * R * max(width / height, 1.0))
+        px_per = width * height / max(k, 1)
+        rad = float(np.clip(0.35 * math.sqrt(px_per) / 3, 0.6, 6))
+        c.points(x[:k], y[:k], "prime", radius=rad)
+        yield _label(c.image(), f"Sacks spiral   n ≤ {int(top):,}", theme, 0.02)
+
+
 SCENES = {"hex": hexagonal, "ulam": ulam, "sacks": sacks, "polar": polar, "wheel": residue_wheel,
-          "density": density_strip}
-ANIMATIONS = {"polar-zoom": polar_zoom, "explicit": explicit_formula_frames}
+          "density": density_strip, "gaussian": gaussian, "twins": twins}
+ANIMATIONS = {"polar-zoom": polar_zoom, "explicit": explicit_formula_frames,
+              "ulam-grow": ulam_grow, "sacks-grow": sacks_grow}

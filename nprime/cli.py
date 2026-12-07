@@ -37,6 +37,15 @@ def _num(s):
     return int(float(s))
 
 
+def _first(doc):
+    t = " ".join((doc or "").split()).split("``")[0]
+    return (t[:92] + "…") if len(t) > 93 else t.rstrip(". ")
+
+
+STILLS = ["ulam", "sacks", "polar", "hex", "wheel", "density", "gaussian", "twins"]
+MOVIES = ["polar-zoom", "sacks-grow", "ulam-grow", "explicit"]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="nprime", description="N Prime: a visual atlas of the primes")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -61,18 +70,25 @@ def main(argv=None):
     common.add_argument("--overlay", default=None, help="formula key to overlay (euler, legendre, fung_ruby, euler79)")
 
     r = sub.add_parser("render", parents=[common], help="render a still")
-    r.add_argument("scene", choices=["ulam", "sacks", "polar", "hex", "wheel", "density"])
+    r.add_argument("scene", choices=STILLS)
     r.add_argument("--size", default="2048", help="N or WxH")
 
     w = sub.add_parser("wallpaper", parents=[common], help="render a still at a wallpaper preset")
-    w.add_argument("scene", choices=["ulam", "sacks", "polar", "hex", "wheel", "density"])
-    w.add_argument("--preset", default="4k")
+    w.add_argument("scene", choices=STILLS)
+    w.add_argument("--preset", default="4k", help="4k, 1440p, 1080p, ultrawide, macbook, 8k, iphone, android, ipad, square, instagram, or WxH")
 
     a = sub.add_parser("animate", parents=[common], help="render an animation (.gif, .mp4, .webm)")
-    a.add_argument("scene", choices=["polar-zoom", "explicit"])
+    a.add_argument("scene", choices=MOVIES)
     a.add_argument("--size", default="1280")
     a.add_argument("--frames", type=int, default=240)
     a.add_argument("--fps", type=int, default=30)
+
+    sub.add_parser("list", help="list scenes, animations, wallpaper presets, themes and overlays")
+
+    pk = sub.add_parser("pack", help="render a ready-made pack of stills, wallpapers, GIFs and videos")
+    pk.add_argument("--out", default="nprime-pack")
+    pk.add_argument("--quick", action="store_true", help="small sizes, for a fast test")
+    pk.add_argument("--theme", default="night", choices=["night", "paper", "aurora"])
 
     sub.add_parser("score", help="print the formula fault-analysis table")
 
@@ -192,14 +208,17 @@ def main(argv=None):
         from .scenes import SCENES
         from .export import save_png, WALLPAPERS
         if args.cmd == "wallpaper":
-            W, H = WALLPAPERS[args.preset]
+            W, H = (WALLPAPERS[args.preset] if args.preset in WALLPAPERS
+                    else map(int, args.preset.lower().split("x")))
         else:
             W, H = (map(int, args.size.lower().split("x")) if "x" in args.size.lower()
                     else (int(args.size), int(args.size)))
         kw = dict(width=W, height=H, theme=args.theme)
         if args.n:
             kw["n"] = args.n
-        if args.overlay and args.scene in ("ulam", "sacks"):
+        if args.overlay:
+            if args.scene not in ("ulam", "sacks"):
+                sys.exit("--overlay works with the ulam and sacks scenes")
             kw["overlay"] = args.overlay
         img = SCENES[args.scene](**kw)
         save_png(img, args.out, academic=args.academic, corner=args.corner,
@@ -211,16 +230,35 @@ def main(argv=None):
         W, H = (map(int, args.size.lower().split("x")) if "x" in args.size.lower()
                 else (int(args.size), int(args.size)))
         kw = dict(width=W, height=H, theme=args.theme)
-        if args.scene == "polar-zoom":
+        if args.scene == "explicit":
+            kw["hold"] = 12 if args.out.endswith(".gif") else args.fps   # one second per step
+        else:
             kw["frames"] = args.frames
             if args.n:
-                kw["end"] = args.n
+                kw["end" if args.scene == "polar-zoom" else "n"] = args.n
         frames = ANIMATIONS[args.scene](**kw)
         if args.out.endswith(".gif"):
             save_gif(list(frames), args.out, fps=min(args.fps, 25), academic=args.academic, corner=args.corner)
         else:
             save_video(frames, args.out, fps=args.fps, academic=args.academic, corner=args.corner)
         print(args.out)
+    elif args.cmd == "list":
+        from .scenes import SCENES, ANIMATIONS
+        from .export import WALLPAPERS
+        from .render import THEMES
+        from .formulas.generators import GENERATORS
+        print("Stills (nprime render / wallpaper):")
+        for k in STILLS:
+            print(f"  {k:11} {_first(SCENES[k].__doc__)}")
+        print("Animations (nprime animate, .gif / .mp4 / .webm):")
+        for k in MOVIES:
+            print(f"  {k:11} {_first(ANIMATIONS[k].__doc__)}")
+        print("Wallpaper presets: " + ", ".join(f"{k} {w}x{h}" for k, (w, h) in WALLPAPERS.items()))
+        print("Themes: " + ", ".join(THEMES))
+        print("Overlays (ulam, sacks): " + ", ".join(k for k in GENERATORS if k in ("euler", "legendre", "fung_ruby", "euler79")))
+    elif args.cmd == "pack":
+        from .pack import build_pack
+        build_pack(args.out, quick=args.quick, theme=args.theme)
     elif args.cmd == "score":
         from . import harness as Hn
         rows = [Hn.score_sieve(10**9)] + [Hn.score_polynomial(k) for k in ("euler", "legendre", "fung_ruby", "euler79")] \

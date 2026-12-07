@@ -9,6 +9,28 @@ This repository is the open tool behind the study. Anyone can run it locally to 
 
 <p align="center"><img src="docs/atlas/ulam_euler.jpg" width="32%"> <img src="docs/atlas/polar_200k.jpg" width="32%"> <img src="docs/atlas/sacks_euler.jpg" width="32%"></p>
 
+## Prime Atlas: make your own images, GIFs, videos and wallpapers
+
+**Download ready-made renders** from the [latest release](https://github.com/nihalunfc/nprime/releases/latest): 4096 px stills, 4K, ultrawide and phone wallpapers, GIFs and 1080p MP4s, or the whole pack as one zip. Free to use with credit (CC BY 4.0).
+
+**Or make your own at any size:**
+
+```bash
+pip install git+https://github.com/nihalunfc/nprime      # Python 3.10+; ffmpeg on PATH for MP4/WebM
+nprime list                                              # every scene, animation, preset, theme and overlay
+nprime wallpaper sacks --preset iphone --out wall.png    # 4k, 1440p, 1080p, ultrawide, macbook, 8k, iphone, android, ipad, square, instagram, or WxH
+nprime render twins --size 4096 --out twins.png          # twin primes in gold on the Ulam spiral
+nprime render gaussian --size 3840x2160 --theme aurora --out gaussian.png
+nprime animate sacks-grow --out sacks.mp4                # or .gif / .webm
+nprime pack --out my-pack/                               # the whole release pack (about 2 min)
+```
+
+| Stills | Animations |
+|---|---|
+| `ulam` (with `--overlay euler`, `legendre`, `fung_ruby`, `euler79`), `twins`, `sacks`, `polar`, `hex`, `wheel`, `gaussian`, `density` | `polar-zoom`, `sacks-grow`, `ulam-grow`, `explicit` (π(x) rebuilt from zeta zeros) |
+
+Themes: `night`, `paper`, `aurora`. Every export carries a small `N Prime · nihalsulaiman.com` mark at 18% opacity, about 1.5% of the image height, placed in the emptiest corner so it never covers the pattern (`--corner` to choose). The credit is also written into the file metadata. `--academic` drops the visible mark and keeps the metadata, for papers.
+
 ## Install
 
 ```bash
