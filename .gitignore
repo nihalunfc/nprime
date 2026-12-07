@@ -14,3 +14,7 @@ atlas/
 web/lab3d/dist/
 web/lab3d/node_modules
 emergence_data/
+docs/paper/meaning/main.aux
+docs/paper/meaning/main.log
+docs/paper/meaning/main.out
+docs/paper/meaning/main.pdf

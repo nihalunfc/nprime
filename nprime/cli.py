@@ -229,6 +229,10 @@ def main(argv=None):
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
+    mn = sub.add_parser("meaning", help="phase 7M: meanings for maths with no known use (emergence, networks, entropy), figures m01-m09")
+    mn.add_argument("--out", default="meaning")
+    mn.add_argument("--quick", action="store_true", help="small sizes (CI, ~20 s)")
+    mn.add_argument("--raw", default=None, help="reuse an M_meaning.json (figures only)")
     tu = sub.add_parser("turing", help="Turing robustness: when do reaction-diffusion patterns appear robustly")
     tu.add_argument("--out", default="turing")
     tu.add_argument("--quick", action="store_true", help="small samples (CI, ~10 s)")
@@ -595,6 +599,15 @@ def main(argv=None):
     elif args.cmd == "atlas":
         from .atlas import build
         build(args.out, quick=args.quick)
+    elif args.cmd == "meaning":
+        import json
+        from . import meaning as MN, meaning_figs as MF
+        R = json.load(open(args.raw)) if args.raw else MN.run(args.out, quick=args.quick)
+        MF.build(R, args.out)
+        bad = [k for k, ok in R["checks"].items() if not ok]
+        print("checks:", "ALL OK" if not bad else f"FAILED {bad}")
+        if bad:
+            raise SystemExit(1)
     elif args.cmd == "gallery":
         from .explained import build as build_gallery
         build_gallery(args.out)
