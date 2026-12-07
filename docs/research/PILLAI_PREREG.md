@@ -31,3 +31,7 @@ Search: every pair of primes p < q ≤ 67; iterate the larger-exponent side, com
 - **H4 (Pillai's Waring formula, reproduction).** g(k) = 2^k + ⌊(3/2)^k⌋ − 2 holds when 2^k{(3/2)^k} + ⌊(3/2)^k⌋ ≤ 2^k. Check every k ≤ 10⁴ exactly. Known verified far beyond (Kubina–Wunderlich 1990); this is a reproduction, not new.
 
 Labels used in the results: Proven, Known, Reproduced, Numerical (model test), Candidate-new, Unexpected.
+
+## Amendment A1 (before the run, 3:58 PM ET)
+
+The model needs the chance of a hit per base, 2U/(p·a), to be small. With U = 16 and tiny bases (a = 2, 3, …) it is above 1, so H2 events are counted only for iterated bases a ≥ 32 (and max ≥ 10⁶), and the expected count is the exact sum Σ 2U/(p·a) over those bases instead of the ln X form. Pairs left with no range drop out. No count had been run when this was added.
