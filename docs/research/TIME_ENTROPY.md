@@ -43,7 +43,7 @@ D = Σ_{p ≥ 3} [ (1/(p−1)) log₂(p/(p−1)) + ((p−2)/(p−1)) log₂(p(p�
 
 using all primes < 10⁸ (`hl_gap_information`; the tail is below 10⁻⁹). A brute-force average of s log₂ s over even g ≤ 2 × 10⁷ gives 0.10041, agreeing. Terms decay like 1/(2p²).
 
-**Status.** The sum identity is a short mean-value argument (to be written out rigorously). That the primes' order per gap tends to D depends on the Hardy–Littlewood conjecture. Literature search (arXiv, 7 Dec 2026: Ortiz Tapia–Støleum 1606.08293, Pun–Martin–Kempf 1808.00572 and others) found no such constant: **candidate new result, unverified by a specialist.**
+**Status.** Known: the same constant was found first by J. C. Kerr, "The entropy deficit of prime gaps", Zenodo, 5 Dec 2026 (doi:10.5281/zenodo.24866487); his κ − ln 2 equals D to 13 digits. This computation is an independent rediscovery and a numerical check to 10¹⁸. Convergence of the real deficit to D depends on the Hardy–Littlewood conjecture.
 
 **Unexpected.** The measured deficit is flat at 0.0828–0.0833 bits from 10⁶ to 10¹² while the HL prediction rises, then grows to 0.0851 at 10¹⁸ with the HL residual falling from 0.0127 to 0.0024. Consistent with slow (≈ 1/ln x) convergence to D, not a proof.
 
@@ -56,7 +56,7 @@ using all primes < 10⁸ (`hl_gap_information`; the tail is below 10⁻⁹). A b
 - **Structure ↔ position, movement, time, observation.** Entropy counts phase-space (position × momentum) cells at the observer's resolution, floored by h (E7); chaos moves structure into finer scales over time (E1).
 - **Quantum observation.** Any record-making interaction decoheres (E8); no humans needed, which is why it has always happened. Limits: complementarity, uncertainty, standard/Heisenberg limits; knowledge below them comes from ensembles, weak and interaction-free measurement, and Bell-type exclusions (E9). The single-outcome question is interpretation.
 - **Emergence.** No universal threshold; sharpness grows smoothly with N, fluctuations ~1/√N (E10).
-- **Primes.** Primon gas (model), cat-map recurrence (theorem), gap entropy and D (conjecture-based, new to us).
+- **Primes.** Primon gas (model), cat-map recurrence (theorem), gap entropy and D (conjecture-based; D found first by Kerr 2026).
 
 ## Sources
 
