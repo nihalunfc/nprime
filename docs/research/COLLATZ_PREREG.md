@@ -31,7 +31,7 @@ step variance s2(theta) = (1/4) log(2 theta)^2. Critical point theta_c = 2.
 Labels used on results: Proven (with reference), Verified (computed exactly to the stated range),
 Model (agrees with the random-walk heuristic), Empirical (a fit, no theory), Failed.
 
-## Addendum A (7 December 2026, 4:08 PM ET), after the 10-second smoke test, before the full runs
+## Addendum A (7 December 2026, 3:58 PM ET), after the 10-second smoke test, before the full runs
 
 The smoke test (N = 1e6) showed the inverse-tree slope at -0.75 and a heavy spread of W. Two
 predictions derived from branching random walk theory, and two more tests, fixed before the full run:
