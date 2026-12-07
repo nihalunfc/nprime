@@ -110,3 +110,5 @@ The share of primitive middle classes that are Hodge decays roughly like 3/m for
 * "Known cases of the Hodge conjecture", survey, arXiv:2105.04695 (2021).
 
 Figures for this part: [`docs/figures/clay_hodge/`](../figures/clay_hodge/). Numbers: [`docs/results/clay_hodge.json`](../results/clay_hodge.json).
+
+**Update (7 December 2026).** Study H1 ([HODGE.md](HODGE.md), page /n-prime/hodge/) proved the 144(m − 5) count as a lower bound (explicit coset classes, 144 = 6!/5) and extended it to (p+1)!(m − p)/p for every prime p ≥ 5, with equality in all 108 cases tested up to m = 255.
