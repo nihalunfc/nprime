@@ -251,3 +251,23 @@ def test_entropic_time_development():
         assert abs(r["record_entropy"] - r["n_ln3"]) < 1e-4
         assert abs(r["clock_system_entanglement_recorded"] - r["ln_ticks_plus_1"]) < 1e-4
         assert r["clock_system_entanglement_coherent"] <= math.log(2) + 1e-4
+
+
+def test_entropic_time_next_steps():
+    import math
+    import numpy as np
+    from nprime import entropic_next as X
+    A = X.a1_closed_form(Ls=(2, 6))
+    assert A["rows"][0]["variance_per_event"] == 0.0            # every corner site has 3 neighbours
+    assert A["complete_graph_variance"] < 1e-9
+    rng = np.random.default_rng(0)
+    Q, R = np.linalg.qr(rng.normal(size=(5, 5)) + 1j * rng.normal(size=(5, 5)))
+    U = Q * (np.diag(R) / abs(np.diag(R)))
+    G, H = X._history_gram(U, 3, True, return_records=True)
+    assert abs(X._vn(G) - math.log(4)) < 1e-9                    # records: ln(N + 1) for any unitary
+    assert abs(H - X.record_entropy_theory(U, 3)) < 1e-9
+    assert X._vn(X._history_gram(U, 30, False)) <= math.log(5) + 1e-9
+    G1 = X.q1_gram(2, 1.0, 6)
+    assert abs(X._vn(G1) - math.log(7)) < 1e-6
+    r = X.lyapunov_gas(n=4, t_eq=2.0, t_run=20.0)
+    assert r["pairing_error"] < 0.2 and r["h_ks"] > 0
