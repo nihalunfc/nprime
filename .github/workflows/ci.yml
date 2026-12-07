@@ -23,6 +23,8 @@ jobs:
           node web/constmap/test.cjs /tmp/cm/map-data.json
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: learning-onset study S1 (quick grids)
+        run: nprime onset --quick --out /tmp/onset
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10
