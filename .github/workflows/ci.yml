@@ -25,6 +25,8 @@ jobs:
         run: nprime gapentropy --quick --out /tmp/ge
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: turbulence study T2 (32^3 DNS + short Sabra run)
+        run: nprime turbulence --quick --out /tmp/tq
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10
