@@ -17,7 +17,7 @@
 
 \title{Hearing the Riemann zeros in class numbers:\\ an exact test of the Selberg explicit formula\\ for the modular surface to $x=3.6\times10^{9}$}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (draft v1.1)}
+\date{December 2026 \quad (draft v1.2)}
 
 \begin{document}
 \maketitle
@@ -30,13 +30,13 @@ The Selberg trace formula for $\Gm=\mathrm{PSL}(2,\mathbb Z)$ is Harish-Chandra'
 
 Harish-Chandra's harmonic analysis on semisimple groups~\citep{HC1958a,HC1958b,Helgason1984} supplies the Plancherel density $r\tanh(\pi r)$ of $\mathrm{SL}(2,\mathbb R)$ (the inverse square of his $c$-function), the spherical functions, and the spherical transform. On a quotient $\Gm\backslash\mathbb H$ these become the Selberg trace formula~\citep{Selberg1956,Hejhal1983,Iwaniec2002}, which equates a sum over Laplace eigenvalues $\tfrac14+r_j^2$ (quantum energies of a free particle on the surface) with a sum over closed geodesics (classical periodic orbits). In physics this is the one case where Gutzwiller's periodic-orbit formula is exact~\citep{Gutzwiller1990}, and the modular surface is the standard example of \emph{arithmetic} quantum chaos: its level spacings are Poisson rather than GOE because geodesic lengths are exponentially degenerate~\citep{BGGS1992,Sarnak1995}.
 
-For the primes, the corresponding statement is the prime geodesic theorem $\psi_\Gm(x)\sim x$. Its error term has a long history (exponents $3/4$ Selberg; $35/48$ Iwaniec~\citep{Iwaniec1984}; $7/10$ Luo--Sarnak~\citep{LuoSarnak1995}; $25/36$ Soundararajan--Young~\citep{SoundYoung2013}; recent claims near $0.692$~\citep{Kaneko2024}), with $x^{1/2+\varepsilon}$ conjectured. The cusp of the modular surface makes scattering possible, and its scattering phase contains $\zeta(2s)$; the Riemann zeros therefore enter as resonances at $s=\rho/2$. This was known from Faddeev--Pavlov~\citep{FaddeevPavlov1972} and Gutzwiller~\citep{Gutzwiller1983} and is part of the divisor of the Selberg zeta function~\citep{Venkov1990,Hejhal1983}.
+For the primes, the corresponding statement is the prime geodesic theorem $\psi_\Gm(x)\sim x$. Its error term has a long history (exponents $3/4$ Selberg; $35/48$ Iwaniec~\citep{Iwaniec1984}; $7/10$ Luo--Sarnak~\citep{LuoSarnak1995}; $25/36$ Soundararajan--Young~\citep{SoundYoung2013}; $9/13\approx0.6923$ Kaneko~\citep{Kaneko2024}), with $x^{1/2+\varepsilon}$ conjectured. The cusp of the modular surface makes scattering possible, and its scattering phase contains $\zeta(2s)$; the Riemann zeros therefore enter as resonances at $s=\rho/2$. This was known from Faddeev--Pavlov~\citep{FaddeevPavlov1972} and Gutzwiller~\citep{Gutzwiller1983} and is part of the divisor of the Selberg zeta function~\citep{Venkov1990,Hejhal1983}.
 
 Exact numerics of the explicit formula for $\Gm$ are rare in the literature we checked: the analytic papers above contain none, and spectral computations (Hejhal, Booker--Str\"ombergsson--Venkatesh~\citep{BSV2006}, the LMFDB~\citep{LMFDB}) go from geodesics to eigenvalues, not the other way. This note does the converse with exact arithmetic input and asks three questions. Does the explicit formula hold term by term on exact data? Are the Riemann-zero resonances, of relative size $x^{-1/4}$, visible? Does $\psi_\Gm(x)-x$ have a mean?
 
 \section{Exact counting from reduced forms}
 
-A hyperbolic element $\gamma=\begin{psmallmatrix}\alpha&\beta\\ \gamma'&\delta\end{psmallmatrix}\in\mathrm{SL}(2,\mathbb Z)$ with trace $t\ge3$ corresponds to the binary quadratic form $(\gamma',\delta-\alpha,-\beta)$ of discriminant $D=t^2-4$, and conjugation corresponds to proper equivalence of forms. So the conjugacy classes of trace $t$ are in bijection with the proper classes of forms (of every content) of discriminant $t^2-4$. Its norm is $N(P)=\lambda^2$ with $\lambda=(t+\sqrt{t^2-4})/2$, and $\Lambda(P)=\log N(P_0)=2\log\varepsilon$, where $\varepsilon$ is the totally positive fundamental unit of the order belonging to the primitive part of the form.
+A hyperbolic element $\gamma=\begin{psmallmatrix}\alpha&\beta\\ \gamma'&\delta\end{psmallmatrix}\in\mathrm{SL}(2,\mathbb Z)$ with trace $t\ge3$ corresponds to the binary quadratic form $(\gamma',\delta-\alpha,-\beta)$ of discriminant $D=t^2-4$, and conjugation corresponds to proper equivalence of forms. So the conjugacy classes of trace $t$ are in bijection with the proper classes of forms (of every content) of discriminant $t^2-4$; this is the correspondence through which Sarnak~\citep{Sarnak1982} turned the prime geodesic theorem into asymptotics for class numbers of indefinite forms. Its norm is $N(P)=\lambda^2$ with $\lambda=(t+\sqrt{t^2-4})/2$, and $\Lambda(P)=\log N(P_0)=2\log\varepsilon$, where $\varepsilon$ is the totally positive fundamental unit of the order belonging to the primitive part of the form.
 
 Each proper class contains a cycle of Gauss-reduced forms $(a,b,c)$, $0<b<\sqrt D$, $\sqrt D-b<2|a|<\sqrt D+b$, and the reduction steps multiply to the unit: $\sum_{\text{cycle}}\log\frac{b+\sqrt D}{2|a|}=\log\varepsilon$~\citep{BuchmannVollmer2007}. Hence, with no need to separate the cycles,
 \begin{equation}
@@ -198,6 +198,7 @@ Everything is reproduced by \texttt{nprime harish --out DIR} in \url{https://git
 \bibitem{Gutzwiller1983} M.~C.~Gutzwiller, Stochastic behavior in quantum scattering, Physica D 7 (1983) 341--355.
 \bibitem{Gutzwiller1990} M.~C.~Gutzwiller, \emph{Chaos in Classical and Quantum Mechanics}, Springer, 1990.
 \bibitem{BGGS1992} E.~B.~Bogomolny, B.~Georgeot, M.-J.~Giannoni, C.~Schmit, Chaotic billiards generated by arithmetic groups, Phys.\ Rev.\ Lett.\ 69 (1992) 1477.
+\bibitem{Sarnak1982} P.~Sarnak, Class numbers of indefinite binary quadratic forms, J.\ Number Theory 15 (1982) 229--247.
 \bibitem{Sarnak1995} P.~Sarnak, Arithmetic quantum chaos, Israel Math.\ Conf.\ Proc.\ 8 (1995) 183--236.
 \bibitem{BSV2006} A.~R.~Booker, A.~Str\"ombergsson, A.~Venkatesh, Effective computation of Maass cusp forms, IMRN (2006) 71281.
 \bibitem{LMFDB} The LMFDB Collaboration, Maass forms on $\Gamma_0(1)$, \url{https://www.lmfdb.org/ModularForm/GL2/Q/Maass/}, accessed 7 Dec 2026.

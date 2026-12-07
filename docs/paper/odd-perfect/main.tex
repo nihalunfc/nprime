@@ -23,7 +23,7 @@
 
 \title{Odd perfect numbers through their near misses:\\ Descartes-type spoofs up to $2.25\times10^{18}$,\\ the abundancy index near 2, and a heuristic put to the test}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 (draft)}
+\date{December 2026 (draft v0.2)}
 
 \begin{document}
 \maketitle
@@ -40,7 +40,7 @@ Descartes noticed in 1638 that
 \[
 D=3^2\cdot7^2\cdot11^2\cdot13^2\cdot22021
 \]
-would be an odd perfect number if $22021=19^2\cdot61$ were prime. Numbers of this kind are called spoofs. Dittmer~\cite{Dittmer} and the BYU Computational Number Theory Group~\cite{BYU} formalised them and enumerated all odd primitive spoofs with fewer than seven bases (21 of them, including Voight's spoof with the negative base $-127$~\cite{Voight}). Tóth~\cite{Toth} studied the set $S$ of odd $m$ for which $\sigma(m)/(2m-\sigma(m))$ is a positive integer, showed by an eight-month computation that no other Descartes-type spoof has $m\le10^{12}$, and conjectured a logarithmic growth law for $S$.
+would be an odd perfect number if $22021=19^2\cdot61$ were prime. Numbers of this kind are called spoofs. Dittmer~\cite{Dittmer} and the BYU Computational Number Theory Group~\cite{BYU} formalised them and enumerated all odd primitive spoofs with fewer than seven bases (21 of them, including Voight's spoof with the negative base $-127$~\cite{Voight}). Tóth~\cite{Toth} studied the set $S$ of odd $m$ for which $\sigma(m)/(2m-\sigma(m))$ is a positive integer, showed by an eight-month computation that no other Descartes-type spoof has $m\le10^{12}$, and conjectured a logarithmic growth law for $S$. He later extended the search to spoof \emph{multiperfect} numbers of Descartes type~\cite{Toth2025}, a different question from the one treated here.
 
 Our aim is narrow. We collect the computations that are cheap with a modern segmented divisor-sum sieve, state each expectation before running it (the pre-registration file is in the repository with its commit time), and report the outcome, including the tests that came out against our expectation. Section~\ref{sec:spoof} gives a short parity lemma that reduces the search for odd Descartes-type spoofs to squares and runs it to $\nSqMax$. Section~\ref{sec:S} extends Tóth's counts. Section~\ref{sec:alpha} allows repeated pseudo-primes. Section~\ref{sec:near} examines the abundancy index of odd numbers near~2 and tests a smooth-density heuristic. Section~\ref{sec:mech} explains where near misses come from. We claim no progress on the existence question.
 
@@ -172,6 +172,7 @@ OP7 $\alpha=2..8$ & as expected & $\nAlphaHits$ solutions, all with even $x$\\\b
 \bibitem{Nielsen07} P.~P.~Nielsen, \emph{Odd perfect numbers have at least nine distinct prime factors}, Math.\ Comp.\ 76 (2007) 2109--2126.
 \bibitem{OchemRao} P.~Ochem, M.~Rao, \emph{Odd perfect numbers are greater than $10^{1500}$}, Math.\ Comp.\ 81 (2012) 1869--1877.
 \bibitem{Toth} L.~Tóth, \emph{On the density of spoof odd perfect numbers}, arXiv:2101.09718.
+\bibitem{Toth2025} L.~Tóth, \emph{Odd spoof multiperfect numbers}, arXiv:2502.16954 (2025).
 \bibitem{Voight} J.~Voight, \emph{On the nonexistence of odd perfect numbers}, in MASS Selecta, Amer.\ Math.\ Soc.\ (2003) 293--300.
 \bibitem{OEIS} OEIS Foundation, \emph{A088012: odd solutions to $|\sigma(k)-2k|\le\log k$}, \url{https://oeis.org/A088012}.
 \end{thebibliography}
