@@ -21,6 +21,10 @@ S. N. Bose's counting (1924) and M. N. Saha's ionisation equation (1920): what d
 | B2b | E[ν_p ∣ Ω = k] = Σ_e A(Y(2/p)^e)/A(Y) → 2/(p−2) (BE occupation, fugacity 2), with correction −2p log(p/2)/((p−2)² log Y). | Proven (identity) + Derived (expansion) |
 | B2c | A(Y) = (Y/4C₂)(log Y + 2 log 2 · log log Y + c), C₂ twin-prime constant. Leading term = Nicolas (1984). The log log term from the s-dependence of the pole order 2^s. Fitted c = 1.33. | Derived (sketch) + Numerical |
 | B2d | With c fitted on the counts only, predicted ν₃, ν₅, ν₇ match the data within 1.2% for 16 ≤ k ≤ 21 at x = 10¹⁰ (3.4% for 14 ≤ k ≤ 23). | Numerical |
+| R1 | Canonical cloud: B(Y) = Σ_{λ(m)≤Y} 1/λ(m) ~ (log Y)²/(8C₂), λ(m) = m 2^−Ω(m) (Karamata Tauberian theorem on F(1+ε) ~ ε⁻²/(4C₂)). | Proven (v1.1) |
+| R2 | Canonical ensemble: P(ν_p ≥ e) → (2/p)^e, E ν_p → 2/(p−2), independent across primes: exactly an ideal Bose gas with fugacity 2. | Proven (v1.1) |
+| R3 | Microcanonical (natural density): E[ν_p ∣ Ω=k] → 2/(p−2) whenever A is regularly varying of index 1 (Potter bounds), e.g. given Nicolas's leading term. | Proven, conditional (v1.1) |
+| R4 | Second route to the log log term: saddle point over j = Ω(m) with the Sathe–Selberg formula for odd integers gives the same 2 log 2. Direct count of all 1.66·10⁸ odd m with λ(m) ≤ 2·10⁷ (`shell_counts`): fitted β = 1.40 with next-order terms (two-term fit 1.06), predicted 1.386. | Heuristic + Numerical (v1.1) |
 | S1 | Saha ladder: N_{k+1}/N_k ≈ log log x / k (thermal) below, → ½ (Boltzmann factor of the ground level) above; they cross at k = 2 log log x. | Reading of known asymptotics |
 | B3 | Squarefree n with ω(n) = k: P(p ∣ n) fits Fermi–Dirac 1/((p/e^μ)^β + 1) within a few %; β rises with k (colder Fermi sea). | Empirical |
 | B4 | Partitions of n: mean multiplicity of part j = Σ_r p(n−rj)/p(n) ≈ 1/(e^(βj)−1), β = π/√(6n) (Auluck–Kothari 1946). | Known, reproduced |
