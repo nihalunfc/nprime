@@ -67,6 +67,8 @@ jobs:
         run: nprime opn --quick --out /tmp/opn
       - name: anomaly search (quick window)
         run: nprime anomaly --quick
+      - name: maximal gaps study M1 (quick window, records verified by BPSW)
+        run: pip install gmpy2 && nprime maxgaps --quick --work /tmp/mg
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{observation}{Observation}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Sg}{\mathfrak{S}}
+
+\title{Maximal prime gaps to $10^{20}$:\\ Cram\'er's model, the Hardy--Littlewood corrections\\ and extreme values}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cram\'er's conjecture states that gaps between consecutive primes satisfy $g_n=O(\log^2 p_n)$; Granville's refinement predicts that $\limsup g_n/\log^2p_n$ is at least $2e^{-\gamma}\approx1.12$, above the value 1 of Cram\'er's model, and the random sieve model of Banks, Ford and Tao ties the constant to the interval sieve problem. No finite computation can decide either statement. This paper asks the question finite data can answer: which probabilistic description of large prime gaps is correct where gaps can actually be seen, and what does it predict for the next records? We use three independent kinds of evidence: the 85 known maximal gaps up to $1.014\cdot10^{20}$, each re-verified here; 1,400 exact block maxima in fourteen new windows of $10^{10}$ integers between $2\cdot10^{12}$ and $5\cdot10^{18}$ (3.99 billion primes); and five model families with no free parameters: Cram\'er, Gallagher's singular-series model, the Hardy--Littlewood (HL) consecutive-gap law at orders 1, 2 and 3 in $1/\log x$, and a Granville-type sieved model computed exactly over full periods. Tests were registered before any model statistic was computed. Cram\'er's model, Gallagher's model, first-order HL and every sieved model fail: they put the records too early ($z>7$), and, frozen at $2^{64}$, Cram\'er's model gives probability below $10^{-6}$ to the largest gap actually found up to $10^{20}$. The second-order HL law passes the out-of-sample test (probability 0.16) but still fails in-sample ($z=5.6$). Adding the third factorial cumulant, which we compute exactly up to $g=640$ and extrapolate, gives a law that passes all three tests ($z=1.7$; out-of-sample 0.35; Kolmogorov--Smirnov $p=0.12$ on the block maxima). A purely statistical route reaches the same tail: Gumbel fits to the fresh block maxima give shape $\xi=-0.05\pm0.08$ and a scale that grows like $0.88\log x$ rather than $\log x$, and the extrapolated fit passes the same three tests. We show that the deficit in scale is the second factorial cumulant of the singular series, which equals $-\tfrac12 g\log g+O(g)$ in line with the Montgomery--Soundararajan average, and that it reproduces the $\log x-2\log\log x$ correction found empirically by Wolf and by Kourbatov and Wolf. The two routes agree on where the next records should fall: a gap of at least 1856 with median location $4.0\cdot10^{20}$ (80\% interval $1.8$--$7.4\cdot10^{20}$), and the first gap of 2000 or more near $2.1$--$2.3\cdot10^{21}$. The data at these heights are fully consistent with Cram\'er's conjecture (largest ratio 0.9206) and cannot see the mechanism behind Granville's constant; we explain why.
+\end{abstract}
+
+\section{Introduction}
+
+Let $g_n=p_{n+1}-p_n$ and $G(x)=\max_{p_n\le x}g_n$. Cram\'er~\citep{Cramer1936} modelled the primes as independent events of probability $1/\log n$ and conjectured $G(x)=O(\log^2x)$, with $\limsup G(x)/\log^2 x=1$ in his model. Granville~\citep{Granville1995} showed that the model is wrong in exactly this regime: Maier's method~\citep{Maier1985} produces intervals with fewer primes than expected, and a model that respects divisibility by small primes gives $\limsup G(x)/\log^2x\ge2e^{-\gamma}$. Banks, Ford and Tao~\citep{BanksFordTao2023} built a random sieve model, derived heuristic upper and lower bounds for $G(x)$ in terms of extremal bounds for the interval sieve problem, and linked the Hardy--Littlewood conjectures for a set to lower bounds on its largest gaps. The best proven lower bounds are far smaller: $G(x)\gg\log x\log_2x\log_4x/\log_3x$ since Ford, Green, Konyagin, Maynard and Tao~\citep{FGKMT2018}, with recent refinements of the covering step~\citep{Freiberg2026tilted}. The best unconditional upper bound is $G(x)\ll x^{0.525}$~\citep{BHP2001}.
+
+Computation has reached far. Exhaustive searches by Nicely~\citep{Nicely}, Oliveira e Silva, Herzog and Pardi~\citep{OHP2014} and Nyman found every maximal gap below $2^{64}$ (80 records, the largest 1550), and the PGS search has continued to about $10^{20}$ (records 81--85, the largest 1854 at $1.014\cdot10^{20}$)~\citep{OEIS_A002386,PrimeGapList}. The ratio $g/\log^2p$ has never exceeded 0.9206 (the gap of 1132 at $1.69\cdot10^{15}$). Wolf~\citep{Wolf2014} and Kourbatov and Wolf~\citep{KourbatovWolf2019} gave empirical formulas for the size of maximal gaps, and Kourbatov~\citep{Kourbatov2014} showed that in Cram\'er's model the maxima follow a Gumbel law. Funkhouser, Goldston and Ledoan~\citep{FGL2018} surveyed what the Hardy--Littlewood conjectures imply for large gaps.
+
+\paragraph{What is new.} (i) A pre-registered comparison~\citep{Prereg} of parameter-free models against all known records, an out-of-sample test above $2^{64}$, and 1,400 new block maxima. (ii) The Hardy--Littlewood consecutive-gap law carried to second order exactly up to $g=2400$ and to third order exactly up to $g=640$, which is far enough to reach the record frontier. (iii) An exact computation of a Granville-type sieved model over full periods up to $y=23$. (iv) An independent extreme-value route that uses no number theory, and agrees with (ii). (v) A heuristic derivation of the $\log\log$ correction in the record sizes from the Montgomery--Soundararajan singular-series average. (vi) Falsifiable forecasts for the next records. Nothing here proves or disproves Cram\'er's conjecture; Section~\ref{sec:granville} explains what finite data can and cannot say about it.
+
+\section{Data}\label{sec:data}
+
+\paragraph{Records.} The start primes of the 85 maximal gaps are taken from OEIS A002386~\citep{OEIS_A002386}. For each we checked, with the BPSW test (gmpy2), that the start is prime, found the next prime by BPSW search, and checked that the gap exceeds the previous record. All 85 pass. Records 1--80 lie below $2^{64}$ and are peer-reviewed~\citep{OHP2014}; records 81--85 come from the PGS distributed search, which reports exhaustive coverage to about $10^{20}$~\citep{PrimeGapList}.
+
+\paragraph{Fresh windows.} We sieved exactly the fourteen windows $[H,H+10^{10})$, $H=2\cdot10^k,5\cdot10^k$, $k=12,\dots,18$, none of which was used in our earlier study A1~\citep{SulaimanA1}. Each window is cut into 100 blocks of $10^8$, and the largest gap starting in each block is recorded together with the number of primes in the block. The 14 window maxima were re-verified with BPSW; a unit test checks the block code against a direct sieve. The windows hold 3,990,625,423 primes; the largest gap seen is 786, starting at $5{,}000{,}000{,}002{,}122{,}122{,}273$.
+
+\section{Models}\label{sec:models}
+
+Let $T(G;L)$ be the probability that the gap following a prime near $e^L$ is at least $G$.
+
+\paragraph{Cram\'er (C).} $T=(1-1/L)^{G-2}$ (integers independent with probability $1/L$, folded to even gaps).
+
+\paragraph{Gallagher (G0).} Gap law $\propto\Sg(0,g)e^{-g/L}$, the Cram\'er law reweighted by the twin-type singular series~\citep{Gallagher1976}.
+
+\paragraph{Hardy--Littlewood, orders 1--3 (HL1, HL2, HL3).} Given that $n$ and $n+g$ are prime, let $N$ be the number of primes strictly between them. Inclusion--exclusion gives $\Pr(N=0)=\sum_{r\ge0}(-1)^r\,\mathbb E\binom Nr$, and the Hardy--Littlewood conjecture gives
+\[
+\mathbb E\binom Nr\approx\frac{M_r(g)}{L^r},\qquad M_r(g)=\sum_{0<m_1<\dots<m_r<g}\frac{\Sg(0,m_1,\dots,m_r,g)}{\Sg(0,g)},
+\]
+with $m_i$ even. Taking logarithms turns the alternating sum into factorial cumulants:
+\begin{equation}\label{eq:cumulant}
+\log\Pr(N=0)=-\frac{A}{L}+\frac{k_2}{L^2}-\frac{k_3}{L^3}+\cdots,\qquad A=M_1,\quad k_2=M_2-\tfrac12A^2,\quad k_3=M_3-AM_2+\tfrac13A^3 .
+\end{equation}
+The gap law at order $r$ is $\Sg(0,g)\exp(\cdots)$ truncated after the $r$-th term and normalised over $g$. This is the expansion used in study A1~\citep{SulaimanA1}, where orders 1--4 were compared with gap counts. We compute $A$ and $k_2$ exactly for all even $g\le2400$ (a compiled four-fold singular-series sum; 3 minutes on four cores) and $k_3$ exactly for $g\le640$. Unit tests compare each sum with a direct evaluation of the singular series.
+
+\paragraph{Sieved model GS($y$).} Integers coprime to all primes $\le y$ are prime independently with probability $c_y/L$, $c_y=\prod_{p\le y}p/(p-1)$, and the rest are composite. This is the model Granville used, with $y$ fixed. For $y\le23$ the distribution of the number of $y$-rough integers inside $(n,n+G)$, $n$ $y$-rough, is computed exactly over one full period ($223{,}092{,}870$ for $y=23$), so $T(G;L)$ is exact in the model for every $L$.
+
+\paragraph{From tails to records.} If gaps of size $\ge G$ start at the points of a Poisson process with mean measure
+\[
+N_G(x)=\int_2^x T(G;\log t)\,\frac{dt}{\log t},
+\]
+then the following is exact.
+
+\begin{lemma}\label{lem:exp}
+Let $X_G$ be the first point of a Poisson process with continuous mean measure $N_G$. Then $U=N_G(X_G)$ is exponentially distributed with mean 1, so $\mathbb E\log U=-\gamma$ and $\operatorname{Var}\log U=\pi^2/6$.
+\end{lemma}
+\begin{proof}
+$\Pr(U>u)=\Pr(\text{no point in }[2,N_G^{-1}(u)])=e^{-u}$. For $U\sim\mathrm{Exp}(1)$,\[\mathbb E\log U=\int_0^\infty e^{-u}\log u\,du=\Gamma'(1)=-\gamma,\qquad\operatorname{Var}\log U=\psi'(1)=\pi^2/6.\]
+\end{proof}
+
+A record gap $G_k$ found at $p_k$ is the first gap $\ge G_k$, so under a correct model the values $U_k=N_{G_k}(p_k)$ behave like unit exponentials, and the mean of $\log U_k$ should be $-\gamma=-0.5772$. A model that predicts large gaps too often gives $U_k$ that are too large. The block maxima are tested through $\Pr(M_b<G)=\exp(-n_bT(G;L_b))$, where $n_b$ is the number of primes in the block.
+
+\section{Registered tests and results}\label{sec:results}
+
+Three tests were registered~\citep{Prereg}: H1, the mean of $\log U_k$ over records 19--80 ($10^6\le p<2^{64}$, 62 records), passing if $|z|<3$ with $z$ computed from the exponential variance; H2, with models frozen at $2^{64}$, the probability $u$ that the largest gap in $(2^{64},10^{20}]$ is below 1724, the largest gap actually found there, rejecting if $u<0.01$ or $u>0.99$; and H3, Kolmogorov--Smirnov tests of the randomised probability integral transform of the 1,400 block maxima, and a GEV fit to them. Table~\ref{tab:main} gives every result.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrrrrr}\toprule
+& \multicolumn{2}{c}{H1: records 19--80} & \multicolumn{3}{c}{H2: $(2^{64},10^{20}]$, frozen} & H3: blocks\\
+model & mean $\log U$ & $z$ & $u$ & median max & records & KS $p$\\\midrule
+Cram\'er & 2.77 & 20.5 & $<10^{-6}$ & 1912 & 7.1 & $10^{-300}$\\
+Gallagher (order 0) & 3.23 & 23.4 & $<10^{-6}$ & 1934 & 7.1 & $<10^{-300}$\\
+HL order 1 & 3.37 & 24.2 & $<10^{-6}$ & 1940 & 7.1 & $<10^{-300}$\\
+Sieved, $y=7$ & 1.32 & 11.7 & 0.0001 & 1840 & 6.4 & $10^{-84}$\\
+Sieved, $y=13$ & 0.95 & 9.4 & 0.0015 & 1822 & 6.2 & $10^{-52}$\\
+Sieved, $y=19$ & 0.69 & 7.8 & 0.0071 & 1810 & 6.0 & $10^{-32}$\\
+Sieved, $y=23$ & 0.59 & 7.2 & 0.012 & 1804 & 5.9 & $10^{-26}$\\
+HL order 2 & 0.34 & 5.6 & 0.16 & 1766 & 5.3 & $6\cdot10^{-13}$\\\midrule
+\emph{post hoc:} HL order 3 (ext.) & $-0.31$ & 1.7 & 0.35 & 1742 & 4.8 & 0.12\\
+\emph{post hoc:} extreme-value fit & $-0.40$ & 1.1 & 0.28 & 1750 & 4.9 & 0.15\\\midrule
+observed / target & $-0.577$ & 0 & & 1724 & 4 & \\\bottomrule
+\end{tabular}
+\caption{All registered tests. H1: a correct model has mean $\log U=-\gamma$; $z$ uses the exponential standard deviation $\pi/\sqrt6$ per record (a record-level jackknife gives the same $z$ within 10\%, except for the extreme-value fit, where it gives 0.8). H2: $u=\Pr(\text{max}<1724)$ with all models frozen at $2^{64}$; also the median predicted maximum and the expected number of new records (observed: 4, records 81--84). H3: Kolmogorov--Smirnov $p$ for 1,400 block maxima. The last two rows were added after the registered tests had been run.}
+\label{tab:main}
+\end{table}
+
+\paragraph{Cram\'er's model fails at every height we can see.} It puts records too early: the mean of $\log U$ is 2.77 instead of $-0.58$, so in the model's own units the records come $e^{3.3}\approx28$ times later than predicted. Frozen at $2^{64}$, it predicts a largest gap of about 1912 by $10^{20}$ and seven new records; the search found 1724 and four. In the fresh windows, 47\% of block maxima fall in the lowest 5\% of Cram\'er's predicted distribution. Reweighting by the singular series alone (Gallagher) or adding only the first HL correction makes the tail \emph{heavier} and the fit worse, because these laws shift weight from small to medium gaps but leave the decay rate at $1/L$.
+
+\paragraph{The sieved models approach the HL law from above.} As $y$ grows from 7 to 23 every statistic moves monotonically toward HL order 2 (Table~\ref{tab:main}). Fixed-$y$ sieving accounts for part of the effect, but the primes above 23 still matter at $g\sim10^3$.
+
+\paragraph{HL order 2 is close but not enough.} It passes the out-of-sample test with $u=0.16$ but fails H1 ($z=5.6$) and H3 (the block maxima are still smaller than it predicts: mean transform 0.44). The registered answer is therefore: among the registered models, only HL order 2 survives the out-of-sample test, and none survives all three.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/m1_records.pdf}
+\caption{Left: the 85 record gaps against $\log p$, with the median location of the first gap $\ge G$ under four models. The dotted line is $2^{64}$. Right: the ratio $g/\log^2p$ of the records, with Cram\'er's limsup 1 and Granville's lower bound $2e^{-\gamma}$.}
+\label{fig:records}
+\end{figure}
+
+\section{Post hoc: the third cumulant and the extreme-value route}\label{sec:posthoc}
+
+\paragraph{Route A: number theory.} We computed $k_3(g)$ exactly for even $g\le640$. On $60\le g\le640$ it is fitted by $g(a\log^2g+b\log g+c)$ with $a=0.2815$, $b=2.545$, $c=-5.357$, (largest relative error 4\% at $g=60$, under 1\% for $g\ge300$), and we use this form beyond 640. The extrapolation is the one assumption of this route. At the record frontier ($L=44.4$, $g=1550$) the three terms of~\eqref{eq:cumulant} are $34.7$, $-3.42$ and $-0.51$; they shrink by a factor of about 7--10 per order, so the fourth term should change $\log T$ by about 0.1 or less. With the third term included, the law passes all three tests (Table~\ref{tab:main}). The worst single record under it is the gap of 1132 at $1.69\cdot10^{15}$ ($U=e^{-6.0}$), which is unusual under every model, as its ratio $0.9206$ suggests.
+
+\paragraph{Route B: extreme values, no number theory.} We fitted a generalised extreme-value distribution by maximum likelihood to the 100 dequantised block maxima of each fresh window. The shape parameters are all compatible with zero; the inverse-variance mean is $\xi=-0.05\pm0.08$, so the maxima are Gumbel, as for any tail of exponential type. The Gumbel scale $\beta$ grows linearly in $L=\log x$ (Figure~\ref{fig:evt}), with slope $0.88$ and intercept 1.4: the effective decay length of the gap tail is about 12\% shorter than Cram\'er's $L$ at these heights. Writing $n_bT(G;L)=\exp(-(G-\mu)/\beta)$ and fitting $\beta$ linearly and $\mu-\beta\log n_b$ quadratically in $L$ gives a tail law built from the windows alone. Extrapolated to the records, it passes all three tests (Table~\ref{tab:main}). It was fitted to the block maxima, so its H3 result is not an independent test; its H1 and H2 results are, because no record entered the fit.
+
+\paragraph{The two routes agree.} The local scale of the HL order-3 law, $\beta_{\rm eff}=-1/\partial_G\log T$, is 26.6 at $L=30.6$ and 38.4 at $L=40.75$; the Gumbel fits give 28.5 and 37.2 at the same heights. Cram\'er's model gives 30.1 and 40.3.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/m1_tests.pdf}
+\caption{Left: $\log U$ for records 19--80 under six models; bars are means, the dotted line is the target $-\gamma$. Right: frozen at $2^{64}$, the predicted distribution of the largest gap in $(2^{64},10^{20}]$; the dotted line is the observed 1724.}
+\label{fig:tests}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/m1_evt.pdf}
+\caption{Left: probability integral transform of the 1,400 block maxima (uniform if the model is right). Right: Gumbel scale of the block maxima against $\log x$, with Cram\'er's scale $\log x$, a linear fit, and the local scale of the HL order-3 law.}
+\label{fig:evt}
+\end{figure}
+
+\section{Why the tail is shorter: the singular-series variance}\label{sec:why}
+
+The first two cumulants have simple forms. Numerically, $g-A(g)=1.004\log g+2.38$ for $200\le g\le2400$, the form found in~\citep{SulaimanGap}, and
+\[
+\frac{k_2(g)}{g}=-0.49\log g-0.84+O(g^{-1/2})\qquad(600\le g\le2400).
+\]
+
+\begin{observation}\label{obs:k2}
+$k_2(g)=-\tfrac12g\log g+O(g)$.
+\end{observation}
+
+\noindent\emph{Heuristic.} $2k_2=\sum_{a\ne b}[\Sg(0,a,b,g)\Sg(0,g)-\Sg(0,a,g)\Sg(0,b,g)]/\Sg(0,g)^2$ is the integrated pair correlation of the primes inside the interval, conditioned on its ends. Away from the ends, the conditional pair correlation is close to $\Sg(0,b-a)-1$, and the Montgomery--Soundararajan evaluation~\citep{MontgomerySoundararajan2004} $\sum_{h\le H}(H-h)(\Sg(0,h)-1)=-\tfrac12H\log H+O(H)$ gives the stated leading term. We have not controlled the end effects, so this is a heuristic, confirmed by the exact values to $g=2400$, and not a theorem.
+
+The same variance makes primes in short intervals sub-Poissonian~\citep{MontgomerySoundararajan2004}. Here it shortens the tail. Using $A=g-\log g+O(1)$ and Observation~\ref{obs:k2} in~\eqref{eq:cumulant},
+\[
+-\log T(G;L)=\frac{G}{L}\Bigl(1+\frac{\log G}{2L}+O(L^{-1})\Bigr)-\log G\,\frac{1}{L}+\cdots,\qquad \beta_{\rm eff}=L-\tfrac12\log G+O(1).
+\]
+For record gaps $G\approx L^2$ this is $\beta_{\rm eff}=L-\log L+O(1)$. Solving $N_G(x)=1$ with $N_G(x)\approx(x/L)e^{-G/\beta_{\rm eff}}$ gives
+\[
+G(x)\approx\beta_{\rm eff}\,(L-\log L)=L^2-2L\log L+O(L),
+\]
+against $L^2-L\log L+O(L)$ for Cram\'er's model. The form $L^2-2L\log L$ is the one Wolf~\citep{Wolf2014} and Kourbatov and Wolf~\citep{KourbatovWolf2019} found empirically, $G(x)\approx\frac{x}{\pi(x)}\log\frac{\pi(x)^2}{x}$. The argument above gives a number-theoretic reason for it: the $-2L\log L$ term is the Montgomery--Soundararajan variance of the singular series, acting on the tail. A free fit of the record data to $G=L^2-c_1L\log L+c_2L$ gives $c_1=2.38$, and the HL order-3 medians give $c_1=2.53$; the range of $\log L$ in the data is too short to pin $c_1$ more precisely.
+
+\section{Where the next records should be}\label{sec:forecast}
+
+The PGS search reports no gap of 1856 or more below about $1.014\cdot10^{20}$. Conditional on that, Table~\ref{tab:forecast} gives the predicted location of the first gap at least $G$. The two routes that pass the tests, built from different data and different mathematics, agree to within 10\% in location for $G\le2000$.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lcccc}\toprule
+first gap $\ge$ & HL order 2 & HL order 3 (ext.) & extreme-value fit & Cram\'er\\\midrule
+1856 & $3.2\ (1.6\text{--}5.6)$ & $4.0\ (1.8\text{--}7.2)$ & $4.0\ (1.8\text{--}7.5)$ & $1.2\ (1.0\text{--}1.4)$\\
+1900 & $5.1\ (2.2\text{--}9.2)$ & $6.6\ (2.8\text{--}12)$ & $6.8\ (2.7\text{--}13)$ & $1.4\ (1.1\text{--}2.0)$\\
+2000 & $16\ (6.3\text{--}29)$ & $21\ (8.3\text{--}38)$ & $23\ (8.5\text{--}44)$ & $2.9\ (1.5\text{--}5.3)$\\
+2200 & $150\ (59\text{--}275)$ & $196\ (77\text{--}357)$ & $247\ (91\text{--}468)$ & $25\ (9.6\text{--}47)$\\\bottomrule
+\end{tabular}
+\caption{Median location of the first gap $\ge G$ after $1.014\cdot10^{20}$, in units of $10^{20}$, with the 10--90\% range. Computed from the Poisson first-occurrence law (Lemma~\ref{lem:exp}).}
+\label{tab:forecast}
+\end{table}
+
+These forecasts can be checked as the search continues. If a gap of 1856 or more turns up below $1.5\cdot10^{20}$, that would be unlikely (5--6\%) under both passing models; if none appears below $8\cdot10^{20}$, also unlikely (6--7\%).
+
+\section{What this says about Cram\'er's conjecture}\label{sec:granville}
+
+The data are consistent with $G(x)\le\log^2x$ everywhere checked: the largest ratio is 0.9206, and the ratio of the records drifts up only slowly ($0.78$--$0.87$ for records 75--85). The fixed-order HL law predicts $G(x)/\log^2x=1-2\log L/L+O(1/L)$, which tends to 1, Cram\'er's value, from below.
+
+Granville's larger constant comes from a different place. His intervals start at integers $n$ divisible by the product of many small primes, so that every integer in a long interval is forced to share a factor with that product; the count of such $n$ below $x$ is tiny, but there are enough of them for one to hold a gap of $2e^{-\gamma}\log^2x$. In the cumulant expansion~\eqref{eq:cumulant} these intervals are not visible at any fixed order, because each $M_r$ averages over all $n$; they would show up only as a failure of the expansion far out in the tail. Our sieved models with $y\le23$ contain the mechanism, but only for primes up to 23, and at these heights they give smaller, not larger, gaps than Cram\'er's model. To see the mechanism in records, the relevant primes must be comparable with $\log x$, and the effect must beat the $-2L\log L$ term; Banks, Ford and Tao~\citep{BanksFordTao2023} show how slowly such extreme configurations take over. Nothing at $x\le10^{20}$, $L\le46$, can separate $\limsup=1$ from $\limsup\ge2e^{-\gamma}$, and this paper does not claim to.
+
+\section{Limitations}
+
+The third-order cumulant beyond $g=640$ is an extrapolation of a fitted form. The Poisson first-occurrence approximation ignores weak correlations between nearby large gaps. The records are nested, so the H1 values are not independent; the jackknife standard error agrees with the exponential one within 10\% for all models except the extreme-value fit. Records 81--85 come from a search that is not peer-reviewed; we verified each gap but not that the search missed nothing. The author had seen these five gap sizes, and study A1's window maxima, before registering. The tests use no fitted parameter, but they are not blind.
+
+\section{Reproducibility}
+
+Code: \url{https://github.com/nihalunfc/nprime}, module \texttt{nprime/maxgaps.py}, driver \texttt{nprime maxgaps} \texttt{--work DIR} (about 15 minutes on four cores). Results: \texttt{docs/results/M1\_maxgaps.json}. Pre-registration: \texttt{docs/research/MAXGAP\_PREREG.md}. No prime data are stored; everything is regenerated.
+
+\begin{thebibliography}{99}
+\bibitem{BHP2001} R.~C. Baker, G.~Harman and J.~Pintz, The difference between consecutive primes, II, \emph{Proc. London Math. Soc.} 83 (2001) 532--562.
+\bibitem{BanksFordTao2023} W.~Banks, K.~Ford and T.~Tao, Large prime gaps and probabilistic models, \emph{Invent. Math.} 233 (2023) 1471--1518; arXiv:1908.08613.
+\bibitem{Cramer1936} H.~Cram\'er, On the order of magnitude of the difference between consecutive prime numbers, \emph{Acta Arith.} 2 (1936) 23--46.
+\bibitem{FGKMT2018} K.~Ford, B.~Green, S.~Konyagin, J.~Maynard and T.~Tao, Long gaps between primes, \emph{J. Amer. Math. Soc.} 31 (2018) 65--105.
+\bibitem{Freiberg2026tilted} T.~Freiberg, A tyro's approach to the tilted sieve: beyond the Erd\H{o}s--Rankin bound, arXiv:2609.28253 (2026).
+\bibitem{FGL2018} S.~Funkhouser, D.~A. Goldston and A.~H. Ledoan, Distribution of large gaps between primes, in \emph{Irregularities in the Distribution of Prime Numbers}, Springer (2018); arXiv:1802.07609.
+\bibitem{Gallagher1976} P.~X. Gallagher, On the distribution of primes in short intervals, \emph{Mathematika} 23 (1976) 4--9.
+\bibitem{Granville1995} A.~Granville, Harald Cram\'er and the distribution of prime numbers, \emph{Scand. Actuar. J.} 1995 (1995) 12--28.
+\bibitem{Kourbatov2014} A.~Kourbatov, The distribution of maximal prime gaps in Cram\'er's probabilistic model of primes, \emph{Int. J. Stat. Probab.} 3 (2014) 18--29; arXiv:1401.6959.
+\bibitem{KourbatovWolf2019} A.~Kourbatov and M.~Wolf, Predicting maximal gaps in sets of primes, \emph{Mathematics} 7 (2019) 400; arXiv:1901.03785.
+\bibitem{Maier1985} H.~Maier, Primes in short intervals, \emph{Michigan Math. J.} 32 (1985) 221--225.
+\bibitem{MontgomerySoundararajan2004} H.~L. Montgomery and K.~Soundararajan, Primes in short intervals, \emph{Comm. Math. Phys.} 252 (2004) 589--617.
+\bibitem{Nicely} T.~R. Nicely, First occurrence prime gaps, \url{https://faculty.lynchburg.edu/~nicely/gaps/gaplist.html}.
+\bibitem{OEIS_A002386} OEIS Foundation, Sequences A002386 and A005250 (maximal prime gaps), \url{https://oeis.org/A002386}, accessed 7 December 2026.
+\bibitem{OHP2014} T.~Oliveira e Silva, S.~Herzog and S.~Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$, \emph{Math. Comp.} 83 (2014) 2033--2060.
+\bibitem{PrimeGapList} Prime Gap List project, Exhaustively analyzed gaps, \url{https://primegap-list-project.github.io/fully-analyzed/}, accessed 7 December 2026.
+\bibitem{Prereg} N.~V. Sulaiman, Pre-registration: maximal prime gaps and Cram\'er's conjecture, \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/MAXGAP_PREREG.md} (7 December 2026).
+\bibitem{SulaimanA1} N.~V. Sulaiman, A pre-registered search for deviations from the Hardy--Littlewood conjectures in 4.8 billion primes up to $3\cdot10^{18}$, preprint (2026), \url{https://nihalsulaiman.com/n-prime/anomaly/}.
+\bibitem{SulaimanGap} N.~V. Sulaiman, The entropy deficit of prime gaps, preprint (2026), \url{https://nihalsulaiman.com/n-prime/gap-entropy/}.
+\bibitem{Wolf2014} M.~Wolf, Nearest-neighbor-spacing distribution of prime numbers and quantum chaos, \emph{Phys. Rev. E} 89 (2014) 022922.
+\end{thebibliography}
+\end{document}

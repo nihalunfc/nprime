@@ -42,6 +42,7 @@
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
   nprime anomaly --out DIR               study A1: pre-registered search for deviations from Hardy-Littlewood (16 windows to 3e18)
   nprime anomaly-paper --data DIR        figures/tables for the A1 paper (docs/paper/anomaly)
+  nprime maxgaps --work DIR              study M1: maximal prime gaps and Cramer's conjecture (records to 1e20, 14 fresh windows)
 """
 from __future__ import annotations
 
@@ -186,6 +187,11 @@ def main(argv=None):
     an_ = sub.add_parser("anomaly", help="study A1: pre-registered anomaly search (docs/research/ANOMALY_PREREG.md); ~10 min windows + ~6 min analysis on 4 cores")
     an_.add_argument("--out", default="anomaly")
     an_.add_argument("--quick", action="store_true", help="two small windows only (CI check)")
+    mg_ = sub.add_parser("maxgaps", help="study M1: maximal prime gaps vs Cramer / Hardy-Littlewood / extreme values (docs/research/MAXGAP_PREREG.md); ~15 min on 4 cores")
+    mg_.add_argument("--work", default="m1work")
+    mg_.add_argument("--out", default="docs/results/M1_maxgaps.json")
+    mg_.add_argument("--figs", default="docs/paper/maxgaps/figs")
+    mg_.add_argument("--quick", action="store_true", help="one small window, small tables (CI check)")
     anp = sub.add_parser("anomaly-paper", help="figures and tables for the A1 paper")
     anp.add_argument("--data", default="anomaly")
     anp.add_argument("--out", default="docs/paper/anomaly")
@@ -537,6 +543,15 @@ def main(argv=None):
             A.run(args.out)
             print(_json.dumps(A.analyse(args.out, "docs/results/A1_anomaly_search.json"), indent=1))
             print(_json.dumps(A.analyse(args.out, "docs/results/A1x_higher_order.json", predict=AX.predictions_x1), indent=1))
+    elif args.cmd == "maxgaps":
+        import json as _json
+        if args.quick:
+            from .maxgaps import run as run_mg
+            print(_json.dumps(run_mg(args.work, quick=True), indent=1, default=str)[:4000])
+        else:
+            from .maxgaps_full import main as mg_main
+            r = mg_main(["--work", args.work, "--out", args.out, "--figs", args.figs])
+            print(_json.dumps({k: r[k] for k in ("total_primes", "gev_pooled", "k3_fit")}, indent=1))
     elif args.cmd == "anomaly-paper":
         from .anomaly_figs import make
         make(args.data, args.out)
