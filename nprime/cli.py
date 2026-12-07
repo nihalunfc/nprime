@@ -11,6 +11,7 @@
   nprime atlas2 --out atlas/ --upto 1e12 phase 2a statistics (twins, record gaps, races, Goldbach)
   nprime atlas3 --out atlas/ --upto 1e13 phase 2b: past 10^12 (full pass, exact pi to 10^16, windows to 10^18)
   nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
+  nprime emergence --out emergence/      at what group size does a collective appear (percolation, sync, cascades, Erdos-Kac)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
 """
 from __future__ import annotations
@@ -110,6 +111,11 @@ def main(argv=None):
     cr.add_argument("--out", default="creative")
     cr.add_argument("--quick", action="store_true")
     cr.add_argument("--only", nargs="*", default=None, help="subset of visuals to rebuild")
+
+    em = sub.add_parser("emergence", help="emergence: at what group size does a collective appear, and what starts it")
+    em.add_argument("--out", default="emergence")
+    em.add_argument("--quick", action="store_true", help="small grids (CI, ~15 s)")
+    em.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures + analysis only)")
 
     args = ap.parse_args(argv)
 
@@ -215,6 +221,24 @@ def main(argv=None):
         from . import bench as BN
         BN.kaggle_package(args.out, seed=args.seed, n_test=args.rows, quick=args.quick)
         print(f"Kaggle package in {args.out}/ (keep solution_*.csv private)")
+    elif args.cmd == "emergence":
+        import json, os
+        from . import emergence as EM
+        from . import emergence_figs as EF
+        os.makedirs(args.out, exist_ok=True)
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = EM.compute_all(quick=args.quick)
+            with open(os.path.join(args.out, "raw.json"), "w") as f:
+                json.dump(res, f)
+        ana = EM.analyze(res)
+        with open(os.path.join(args.out, "results.json"), "w") as f:
+            json.dump(ana, f, indent=1)
+        for p in EF.make_all(res, ana, args.out, quick=args.quick):
+            print(p)
+
     elif args.cmd == "creative":
         from . import creative as CR
         CR.build(out=args.out, quick=args.quick, only=args.only)
