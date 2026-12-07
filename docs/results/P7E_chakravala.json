@@ -1,0 +1,1408 @@
+{
+ "upto": 50000000,
+ "n_d": 49992929,
+ "L1_holds": 49992929,
+ "tau": 0.6942419136306174,
+ "levy_rcf": 1.1865691104156255,
+ "levy_nscf": 1.7091579853056216,
+ "pooled": [
+  {
+   "X": 100,
+   "C_over_R": 0.6932773109243697,
+   "growth_per_rcf_step": 1.138846150771668,
+   "growth_per_chak_step": 1.6426992962645879
+  },
+  {
+   "X": 1000,
+   "C_over_R": 0.6964049039098741,
+   "growth_per_rcf_step": 1.2147613929718002,
+   "growth_per_chak_step": 1.7443320490014953
+  },
+  {
+   "X": 10000,
+   "C_over_R": 0.6940926716732931,
+   "growth_per_rcf_step": 1.2141105276033632,
+   "growth_per_chak_step": 1.7492052245364156
+  },
+  {
+   "X": 100000,
+   "C_over_R": 0.6941779452465784,
+   "growth_per_rcf_step": 1.2064445639822523,
+   "growth_per_chak_step": 1.7379471247155684
+  },
+  {
+   "X": 1000000,
+   "C_over_R": 0.6942325553379368,
+   "growth_per_rcf_step": 1.1981051947336723,
+   "growth_per_chak_step": 1.7257980564602902
+  },
+  {
+   "X": 10000000,
+   "C_over_R": 0.6942564767257894,
+   "growth_per_rcf_step": 1.1929401511494957,
+   "growth_per_chak_step": 1.7182989156623618
+  },
+  {
+   "X": 50000000,
+   "C_over_R": 0.6942471083195771,
+   "growth_per_rcf_step": 1.1906427025341737,
+   "growth_per_chak_step": 1.7150128365908797
+  }
+ ],
+ "rho_min_long": 0.5,
+ "rho_max_long": 0.9615384615384616,
+ "count_rho_half": 138938,
+ "first_rho_half_long": [
+  857378,
+  1956220,
+  18798722,
+  29503782,
+  31056905,
+  40879725
+ ],
+ "bhaskara_primes": {
+  "1": {
+   "n": 750019,
+   "midpoint": 750019
+  },
+  "3": {
+   "n": 750360,
+   "midpoint": 750360
+  },
+  "5": {
+   "n": 750432,
+   "midpoint": 243076,
+   "early": 507356,
+   "early_fraction": 0.6760852415675238,
+   "early_B_over_steps": 0.16646220087069327
+  },
+  "7": {
+   "n": 750319,
+   "midpoint": 750319
+  }
+ },
+ "bhaskara_over_pure": {
+  "primes": 0.41890511942838515,
+  "composites": 0.7467946733257609
+ },
+ "bhaskara_over_rcf": {
+  "primes": 0.29074600899578723,
+  "composites": 0.5178675505792479
+ },
+ "bigint_check": {
+  "upto": 20000,
+  "mismatches": []
+ },
+ "example_61": {
+  "d": 61,
+  "x": "1766319049",
+  "y": "226153980",
+  "chakravala_rows": [
+   [
+    "8",
+    "1",
+    3,
+    null
+   ],
+   [
+    "39",
+    "5",
+    -4,
+    7
+   ],
+   [
+    "164",
+    "21",
+    -5,
+    9
+   ],
+   [
+    "453",
+    "58",
+    5,
+    6
+   ],
+   [
+    "1523",
+    "195",
+    4,
+    9
+   ],
+   [
+    "5639",
+    "722",
+    -3,
+    7
+   ],
+   [
+    "29718",
+    "3805",
+    -1,
+    8
+   ],
+   [
+    "469849",
+    "60158",
+    -3,
+    8
+   ],
+   [
+    "2319527",
+    "296985",
+    4,
+    7
+   ],
+   [
+    "9747957",
+    "1248098",
+    5,
+    9
+   ],
+   [
+    "26924344",
+    "3447309",
+    -5,
+    6
+   ],
+   [
+    "90520989",
+    "11590025",
+    -4,
+    9
+   ],
+   [
+    "335159612",
+    "42912791",
+    3,
+    7
+   ],
+   [
+    "1766319049",
+    "226153980",
+    1,
+    8
+   ]
+  ],
+  "rcf_period": [
+   1,
+   4,
+   3,
+   1,
+   2,
+   2,
+   1,
+   3,
+   4,
+   1,
+   14
+  ],
+  "rcf_steps": 22,
+  "chakravala_triples": 14,
+  "bhaskara_steps_before_compose": 1,
+  "bhaskara_solution_matches": true
+ },
+ "variants": [
+  {
+   "upto": 20000,
+   "rule": 0,
+   "rule_name": "nearest square, ties to larger m (Bhaskara)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 0.694155278883559,
+   "ratio_primes": 0.6944184109132563,
+   "ratio_composites": 0.6940514169541256
+  },
+  {
+   "upto": 20000,
+   "rule": 0,
+   "rule_name": "nearest square, ties to larger m (Bhaskara)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.6010074447537609,
+   "ratio_primes": 0.47412266999895863,
+   "ratio_composites": 0.6510906578726875
+  },
+  {
+   "upto": 20000,
+   "rule": 0,
+   "rule_name": "nearest square, ties to larger m (Bhaskara)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.5252280579258064,
+   "ratio_primes": 0.3472112080359503,
+   "ratio_composites": 0.595493823452227
+  },
+  {
+   "upto": 20000,
+   "rule": 0,
+   "rule_name": "nearest square, ties to larger m (Bhaskara)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.43855131076632903,
+   "ratio_primes": 0.2859843478400179,
+   "ratio_composites": 0.49877164637327404
+  },
+  {
+   "upto": 20000,
+   "rule": 0,
+   "rule_name": "nearest square, ties to larger m (Bhaskara)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 0.7031053056338922,
+   "ratio_primes": 0.6980230536931568,
+   "ratio_composites": 0.7051113422727546
+  },
+  {
+   "upto": 20000,
+   "rule": 0,
+   "rule_name": "nearest square, ties to larger m (Bhaskara)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.6099574715040942,
+   "ratio_primes": 0.47772731277885916,
+   "ratio_composites": 0.6621505831913165
+  },
+  {
+   "upto": 20000,
+   "rule": 0,
+   "rule_name": "nearest square, ties to larger m (Bhaskara)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.5341769511874428,
+   "ratio_primes": 0.35081184565720647,
+   "ratio_composites": 0.6065537487708559
+  },
+  {
+   "upto": 20000,
+   "rule": 0,
+   "rule_name": "nearest square, ties to larger m (Bhaskara)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.4474990705392686,
+   "ratio_primes": 0.28957697514398545,
+   "ratio_composites": 0.5098331525846015
+  },
+  {
+   "upto": 20000,
+   "rule": 0,
+   "rule_name": "nearest square, ties to larger m (Bhaskara)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 0.7031687810009158,
+   "ratio_primes": 0.6980550949623114,
+   "ratio_composites": 0.705187225122282
+  },
+  {
+   "upto": 20000,
+   "rule": 0,
+   "rule_name": "nearest square, ties to larger m (Bhaskara)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.6100220803598146,
+   "ratio_primes": 0.4777633592066582,
+   "ratio_composites": 0.6622264660408439
+  },
+  {
+   "upto": 20000,
+   "rule": 0,
+   "rule_name": "nearest square, ties to larger m (Bhaskara)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.53424269353186,
+   "ratio_primes": 0.3508478920850055,
+   "ratio_composites": 0.6066312125130819
+  },
+  {
+   "upto": 20000,
+   "rule": 0,
+   "rule_name": "nearest square, ties to larger m (Bhaskara)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.44756481288368594,
+   "ratio_primes": 0.2896170267304288,
+   "ratio_composites": 0.5099090354341289
+  },
+  {
+   "upto": 20000,
+   "rule": 1,
+   "rule_name": "nearest square, ties to smaller m",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 0.694155278883559,
+   "ratio_primes": 0.6944184109132563,
+   "ratio_composites": 0.6940514169541256
+  },
+  {
+   "upto": 20000,
+   "rule": 1,
+   "rule_name": "nearest square, ties to smaller m",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.6010074447537609,
+   "ratio_primes": 0.47412266999895863,
+   "ratio_composites": 0.6510906578726875
+  },
+  {
+   "upto": 20000,
+   "rule": 1,
+   "rule_name": "nearest square, ties to smaller m",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.5252280579258064,
+   "ratio_primes": 0.3472112080359503,
+   "ratio_composites": 0.595493823452227
+  },
+  {
+   "upto": 20000,
+   "rule": 1,
+   "rule_name": "nearest square, ties to smaller m",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.43855131076632903,
+   "ratio_primes": 0.2859843478400179,
+   "ratio_composites": 0.49877164637327404
+  },
+  {
+   "upto": 20000,
+   "rule": 1,
+   "rule_name": "nearest square, ties to smaller m",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 0.703137043317404,
+   "ratio_primes": 0.6980550949623114,
+   "ratio_composites": 0.7051429601267244
+  },
+  {
+   "upto": 20000,
+   "rule": 1,
+   "rule_name": "nearest square, ties to smaller m",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.609989209187606,
+   "ratio_primes": 0.47775935404801384,
+   "ratio_composites": 0.6621822010452862
+  },
+  {
+   "upto": 20000,
+   "rule": 1,
+   "rule_name": "nearest square, ties to smaller m",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.5342086888709546,
+   "ratio_primes": 0.35084388692636115,
+   "ratio_composites": 0.6065853666248258
+  },
+  {
+   "upto": 20000,
+   "rule": 1,
+   "rule_name": "nearest square, ties to smaller m",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.44752967473408356,
+   "ratio_primes": 0.2896050112544958,
+   "ratio_composites": 0.5098647704385713
+  },
+  {
+   "upto": 20000,
+   "rule": 1,
+   "rule_name": "nearest square, ties to smaller m",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 0.7032005186844277,
+   "ratio_primes": 0.6980831310728218,
+   "ratio_composites": 0.7052204238689503
+  },
+  {
+   "upto": 20000,
+   "rule": 1,
+   "rule_name": "nearest square, ties to smaller m",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.6100538180433265,
+   "ratio_primes": 0.4777913953171685,
+   "ratio_composites": 0.6622596647875122
+  },
+  {
+   "upto": 20000,
+   "rule": 1,
+   "rule_name": "nearest square, ties to smaller m",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.5342744312153719,
+   "ratio_primes": 0.35087592819551583,
+   "ratio_composites": 0.6066644112597501
+  },
+  {
+   "upto": 20000,
+   "rule": 1,
+   "rule_name": "nearest square, ties to smaller m",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.44759655056719777,
+   "ratio_primes": 0.2896450628409391,
+   "ratio_composites": 0.5099422341807972
+  },
+  {
+   "upto": 20000,
+   "rule": 2,
+   "rule_name": "largest m below sqrt d (gives the RCF)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 0.9888124665620834,
+   "ratio_primes": 0.9955382532702121,
+   "ratio_composites": 0.9861577035320305
+  },
+  {
+   "upto": 20000,
+   "rule": 2,
+   "rule_name": "largest m below sqrt d (gives the RCF)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.8548386365491163,
+   "ratio_primes": 0.6785379568884724,
+   "ratio_composites": 0.9244270054414326
+  },
+  {
+   "upto": 20000,
+   "rule": 2,
+   "rule_name": "largest m below sqrt d (gives the RCF)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.7455533238422547,
+   "ratio_primes": 0.49554225842885635,
+   "ratio_composites": 0.844236223310579
+  },
+  {
+   "upto": 20000,
+   "rule": 2,
+   "rule_name": "largest m below sqrt d (gives the RCF)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.6207539513415973,
+   "ratio_primes": 0.4076170107097942,
+   "ratio_composites": 0.7048821128314737
+  },
+  {
+   "upto": 20000,
+   "rule": 2,
+   "rule_name": "largest m below sqrt d (gives the RCF)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 1.0,
+   "ratio_primes": 1.0,
+   "ratio_composites": 1.0
+  },
+  {
+   "upto": 20000,
+   "rule": 2,
+   "rule_name": "largest m below sqrt d (gives the RCF)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.8660261699870329,
+   "ratio_primes": 0.6829997036182603,
+   "ratio_composites": 0.9382693019094022
+  },
+  {
+   "upto": 20000,
+   "rule": 2,
+   "rule_name": "largest m below sqrt d (gives the RCF)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.7567397237914744,
+   "ratio_primes": 0.5,
+   "ratio_composites": 0.8580785197785485
+  },
+  {
+   "upto": 20000,
+   "rule": 2,
+   "rule_name": "largest m below sqrt d (gives the RCF)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.6319358173360295,
+   "ratio_primes": 0.4120627368050048,
+   "ratio_composites": 0.7187228284067447
+  },
+  {
+   "upto": 20000,
+   "rule": 2,
+   "rule_name": "largest m below sqrt d (gives the RCF)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 0.9999761967373662,
+   "ratio_primes": 1.000132170235263,
+   "ratio_composites": 0.9999146317942816
+  },
+  {
+   "upto": 20000,
+   "rule": 2,
+   "rule_name": "largest m below sqrt d (gives the RCF)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.8660035002130959,
+   "ratio_primes": 0.6831358790121677,
+   "ratio_composites": 0.9381839337036838
+  },
+  {
+   "upto": 20000,
+   "rule": 2,
+   "rule_name": "largest m below sqrt d (gives the RCF)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.7567181875062342,
+   "ratio_primes": 0.5001361753939073,
+   "ratio_composites": 0.8579947324655286
+  },
+  {
+   "upto": 20000,
+   "rule": 2,
+   "rule_name": "largest m below sqrt d (gives the RCF)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.6319176815168799,
+   "ratio_primes": 0.4122069225162009,
+   "ratio_composites": 0.7186406219864233
+  },
+  {
+   "upto": 20000,
+   "rule": 3,
+   "rule_name": "smallest m above sqrt d (ceiling rule)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 9989,
+   "ratio_all": 2.9115198810850984,
+   "ratio_primes": 3.463041637804972,
+   "ratio_composites": 2.6927398180374915
+  },
+  {
+   "upto": 20000,
+   "rule": 3,
+   "rule_name": "smallest m above sqrt d (ceiling rule)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 9989,
+   "ratio_all": 2.9115198810850984,
+   "ratio_primes": 3.463041637804972,
+   "ratio_composites": 2.6927398180374915
+  },
+  {
+   "upto": 20000,
+   "rule": 3,
+   "rule_name": "smallest m above sqrt d (ceiling rule)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 9989,
+   "ratio_all": 2.7919929175683653,
+   "ratio_primes": 3.223497267759563,
+   "ratio_composites": 2.620821884350003
+  },
+  {
+   "upto": 20000,
+   "rule": 3,
+   "rule_name": "smallest m above sqrt d (ceiling rule)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 9989,
+   "ratio_all": 2.3735654797035872,
+   "ratio_primes": 2.5141460786577388,
+   "ratio_composites": 2.317799352750809
+  },
+  {
+   "upto": 20000,
+   "rule": 3,
+   "rule_name": "smallest m above sqrt d (ceiling rule)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 19859,
+   "ratio_all": null
+  },
+  {
+   "upto": 20000,
+   "rule": 3,
+   "rule_name": "smallest m above sqrt d (ceiling rule)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 19859,
+   "ratio_all": null
+  },
+  {
+   "upto": 20000,
+   "rule": 3,
+   "rule_name": "smallest m above sqrt d (ceiling rule)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 19859,
+   "ratio_all": null
+  },
+  {
+   "upto": 20000,
+   "rule": 3,
+   "rule_name": "smallest m above sqrt d (ceiling rule)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 19859,
+   "ratio_all": null
+  },
+  {
+   "upto": 20000,
+   "rule": 3,
+   "rule_name": "smallest m above sqrt d (ceiling rule)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 3.111721179916394,
+   "ratio_primes": 3.5836036815418257,
+   "ratio_composites": 2.9254624901589428
+  },
+  {
+   "upto": 20000,
+   "rule": 3,
+   "rule_name": "smallest m above sqrt d (ceiling rule)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 3.111721179916394,
+   "ratio_primes": 3.5836036815418257,
+   "ratio_composites": 2.9254624901589428
+  },
+  {
+   "upto": 20000,
+   "rule": 3,
+   "rule_name": "smallest m above sqrt d (ceiling rule)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 2.991875153020974,
+   "ratio_primes": 3.340154118504634,
+   "ratio_composites": 2.85440452514726
+  },
+  {
+   "upto": 20000,
+   "rule": 3,
+   "rule_name": "smallest m above sqrt d (ceiling rule)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 2.5254309524025427,
+   "ratio_primes": 2.5880614231129697,
+   "ratio_composites": 2.5007098208216214
+  },
+  {
+   "upto": 20000,
+   "rule": 4,
+   "rule_name": "nearest square but never repeat m (anti-backtrack)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 0.7119136462971192,
+   "ratio_primes": 0.7016757583767893,
+   "ratio_composites": 0.7159546852916905
+  },
+  {
+   "upto": 20000,
+   "rule": 4,
+   "rule_name": "nearest square but never repeat m (anti-backtrack)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.6164738980222889,
+   "ratio_primes": 0.47779540047581287,
+   "ratio_composites": 0.6712122601390553
+  },
+  {
+   "upto": 20000,
+   "rule": 4,
+   "rule_name": "nearest square but never repeat m (anti-backtrack)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.5375207428431523,
+   "ratio_primes": 0.3472112080359503,
+   "ratio_composites": 0.61263860476734
+  },
+  {
+   "upto": 20000,
+   "rule": 4,
+   "rule_name": "nearest square but never repeat m (anti-backtrack)",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.44793886415364664,
+   "ratio_primes": 0.2859843478400179,
+   "ratio_composites": 0.5118645997021598
+  },
+  {
+   "upto": 20000,
+   "rule": 4,
+   "rule_name": "nearest square but never repeat m (anti-backtrack)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 0.7202164510015506,
+   "ratio_primes": 0.7051522360800712,
+   "ratio_composites": 0.7261625094458338
+  },
+  {
+   "upto": 20000,
+   "rule": 4,
+   "rule_name": "nearest square but never repeat m (anti-backtrack)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.6247767027267204,
+   "ratio_primes": 0.48127187817909467,
+   "ratio_composites": 0.6814200842931987
+  },
+  {
+   "upto": 20000,
+   "rule": 4,
+   "rule_name": "nearest square but never repeat m (anti-backtrack)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.5459777020103556,
+   "ratio_primes": 0.35081184565720647,
+   "ratio_composites": 0.6230124226548247
+  },
+  {
+   "upto": 20000,
+   "rule": 4,
+   "rule_name": "nearest square but never repeat m (anti-backtrack)",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.45647063357484197,
+   "ratio_primes": 0.28957697514398545,
+   "ratio_composites": 0.5223459182931418
+  },
+  {
+   "upto": 20000,
+   "rule": 4,
+   "rule_name": "nearest square but never repeat m (anti-backtrack)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 0.7198015941385032,
+   "ratio_primes": 0.7051482309214268,
+   "ratio_composites": 0.7255854836108854
+  },
+  {
+   "upto": 20000,
+   "rule": 4,
+   "rule_name": "nearest square but never repeat m (anti-backtrack)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.6245239347473227,
+   "ratio_primes": 0.4813800174624917,
+   "ratio_composites": 0.6810248611185764
+  },
+  {
+   "upto": 20000,
+   "rule": 4,
+   "rule_name": "nearest square but never repeat m (anti-backtrack)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.5457294679857453,
+   "ratio_primes": 0.3508478920850055,
+   "ratio_composites": 0.6226519791195693
+  },
+  {
+   "upto": 20000,
+   "rule": 4,
+   "rule_name": "nearest square but never repeat m (anti-backtrack)",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.4562246665276254,
+   "ratio_primes": 0.2896170267304288,
+   "ratio_composites": 0.5219870556505848
+  },
+  {
+   "upto": 20000,
+   "rule": 5,
+   "rule_name": "random of the two neighbours",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 1.095267457992909,
+   "ratio_primes": 1.1014506684609777,
+   "ratio_composites": 1.092826857469876
+  },
+  {
+   "upto": 20000,
+   "rule": 5,
+   "rule_name": "random of the two neighbours",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.9467566354428314,
+   "ratio_primes": 0.7502262914634049,
+   "ratio_composites": 1.0243299386297455
+  },
+  {
+   "upto": 20000,
+   "rule": 5,
+   "rule_name": "random of the two neighbours",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.8256036960799427,
+   "ratio_primes": 0.5480699140492955,
+   "ratio_composites": 0.9351502006152834
+  },
+  {
+   "upto": 20000,
+   "rule": 5,
+   "rule_name": "random of the two neighbours",
+   "start": 0,
+   "start_name": "a = nearest integer to sqrt d",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.6870494382430018,
+   "ratio_primes": 0.450568332011631,
+   "ratio_composites": 0.7803918716821014
+  },
+  {
+   "upto": 20000,
+   "rule": 5,
+   "rule_name": "random of the two neighbours",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 1.1075918805937668,
+   "ratio_primes": 1.1061567298680701,
+   "ratio_composites": 1.1081583548598222
+  },
+  {
+   "upto": 20000,
+   "rule": 5,
+   "rule_name": "random of the two neighbours",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.9595299195676421,
+   "ratio_primes": 0.7557534103925857,
+   "ratio_composites": 1.039963386525103
+  },
+  {
+   "upto": 20000,
+   "rule": 5,
+   "rule_name": "random of the two neighbours",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.8383452425212415,
+   "ratio_primes": 0.5537011671032289,
+   "ratio_composites": 0.9506982803049225
+  },
+  {
+   "upto": 20000,
+   "rule": 5,
+   "rule_name": "random of the two neighbours",
+   "start": 1,
+   "start_name": "a = floor(sqrt d)",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.7000505535958795,
+   "ratio_primes": 0.4563517810940491,
+   "ratio_composites": 0.7962419018771519
+  },
+  {
+   "upto": 20000,
+   "rule": 5,
+   "rule_name": "random of the two neighbours",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 0,
+   "stop_name": "k = 1 only (pure)",
+   "nonterminating": 0,
+   "ratio_all": 1.1093000480599207,
+   "ratio_primes": 1.1085878611651807,
+   "ratio_composites": 1.1095811582884623
+  },
+  {
+   "upto": 20000,
+   "rule": 5,
+   "rule_name": "random of the two neighbours",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 1,
+   "stop_name": "k = +-1 (square at -1)",
+   "nonterminating": 0,
+   "ratio_all": 0.9610159232492134,
+   "ratio_primes": 0.7576959123350876,
+   "ratio_composites": 1.041269203894055
+  },
+  {
+   "upto": 20000,
+   "rule": 5,
+   "rule_name": "random of the two neighbours",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 2,
+   "stop_name": "k in {-1, +-2}",
+   "nonterminating": 0,
+   "ratio_all": 0.8397700378131829,
+   "ratio_primes": 0.5550749365182355,
+   "ratio_composites": 0.9521432162313415
+  },
+  {
+   "upto": 20000,
+   "rule": 5,
+   "rule_name": "random of the two neighbours",
+   "start": 2,
+   "start_name": "a = ceil(sqrt d)",
+   "stop": 3,
+   "stop_name": "k in {-1, +-2, +-4} (Bhaskara)",
+   "nonterminating": 0,
+   "ratio_all": 0.7008473961497655,
+   "ratio_primes": 0.45720087472664794,
+   "ratio_composites": 0.79701812019211
+  },
+  {
+   "rule": "rcf",
+   "rule_name": "plain RCF with the same stop rules",
+   "stops": {
+    "k = 1 only (pure)": {
+     "ratio_all": 1.0,
+     "ratio_primes": 1.0,
+     "ratio_composites": 1.0
+    },
+    "k = +-1 (square at -1)": {
+     "ratio_all": 0.8660261699870329,
+     "ratio_primes": 0.6829997036182603,
+     "ratio_composites": 0.9382693019094022
+    },
+    "k in {-1, +-2}": {
+     "ratio_all": 0.7567397237914744,
+     "ratio_primes": 0.5,
+     "ratio_composites": 0.8580785197785485
+    },
+    "k in {-1, +-2, +-4} (Bhaskara)": {
+     "ratio_all": 0.6319358173360295,
+     "ratio_primes": 0.4120627368050048,
+     "ratio_composites": 0.7187228284067447
+    }
+   }
+  }
+ ],
+ "general_compose": {
+  "upto": 200000,
+  "wrong_solution": 0,
+  "stops_within_one_of_middle": 195691,
+  "n": 199553,
+  "steps_over_rcf_all": 0.34204991486433234,
+  "steps_over_rcf_primes": 0.3442495035664303,
+  "steps_over_pure_chakravala": 0.49855664916462666
+ },
+ "fluctuations": [
+  {
+   "l_from": 20,
+   "l_to": 25,
+   "n": 342752,
+   "offset": -0.22164160009891012,
+   "sd_over_sqrt_l": 0.39018453781603357
+  },
+  {
+   "l_from": 25,
+   "l_to": 31,
+   "n": 343999,
+   "offset": -0.23325401863771097,
+   "sd_over_sqrt_l": 0.38692002774888656
+  },
+  {
+   "l_from": 31,
+   "l_to": 38,
+   "n": 352941,
+   "offset": -0.19880326410617855,
+   "sd_over_sqrt_l": 0.38504377197617307
+  },
+  {
+   "l_from": 38,
+   "l_to": 47,
+   "n": 550983,
+   "offset": -0.21102159150806535,
+   "sd_over_sqrt_l": 0.38727603093296753
+  },
+  {
+   "l_from": 47,
+   "l_to": 58,
+   "n": 560639,
+   "offset": -0.18807034001070833,
+   "sd_over_sqrt_l": 0.38453271660327387
+  },
+  {
+   "l_from": 58,
+   "l_to": 72,
+   "n": 747895,
+   "offset": -0.19683847395364454,
+   "sd_over_sqrt_l": 0.3846151123428713
+  },
+  {
+   "l_from": 72,
+   "l_to": 90,
+   "n": 942685,
+   "offset": -0.17838618837365533,
+   "sd_over_sqrt_l": 0.38294075833391755
+  },
+  {
+   "l_from": 90,
+   "l_to": 112,
+   "n": 1097256,
+   "offset": -0.17726165668532592,
+   "sd_over_sqrt_l": 0.3825216064632996
+  },
+  {
+   "l_from": 112,
+   "l_to": 140,
+   "n": 1337114,
+   "offset": -0.1675055582945369,
+   "sd_over_sqrt_l": 0.3806897872190903
+  },
+  {
+   "l_from": 140,
+   "l_to": 175,
+   "n": 1614925,
+   "offset": -0.14550004435318134,
+   "sd_over_sqrt_l": 0.3791829887028867
+  },
+  {
+   "l_from": 175,
+   "l_to": 218,
+   "n": 1776481,
+   "offset": -0.1390828400819068,
+   "sd_over_sqrt_l": 0.37699228645804733
+  },
+  {
+   "l_from": 218,
+   "l_to": 272,
+   "n": 2099209,
+   "offset": -0.11413997799055785,
+   "sd_over_sqrt_l": 0.37522354269881775
+  },
+  {
+   "l_from": 272,
+   "l_to": 340,
+   "n": 2401911,
+   "offset": -0.09495000824706436,
+   "sd_over_sqrt_l": 0.37234150249719705
+  },
+  {
+   "l_from": 340,
+   "l_to": 425,
+   "n": 2706639,
+   "offset": -0.08452938915271611,
+   "sd_over_sqrt_l": 0.36923441738051993
+  },
+  {
+   "l_from": 425,
+   "l_to": 531,
+   "n": 2921275,
+   "offset": -0.06750169219188415,
+   "sd_over_sqrt_l": 0.36605779573446023
+  },
+  {
+   "l_from": 531,
+   "l_to": 663,
+   "n": 3115581,
+   "offset": -0.029332922802650378,
+   "sd_over_sqrt_l": 0.3622354038307052
+  },
+  {
+   "l_from": 663,
+   "l_to": 828,
+   "n": 3246027,
+   "offset": 0.011564831587563345,
+   "sd_over_sqrt_l": 0.35727650248934023
+  },
+  {
+   "l_from": 828,
+   "l_to": 1035,
+   "n": 3342448,
+   "offset": 0.016400513886049323,
+   "sd_over_sqrt_l": 0.3528388155353211
+  },
+  {
+   "l_from": 1035,
+   "l_to": 1293,
+   "n": 3251238,
+   "offset": 0.04635968226850132,
+   "sd_over_sqrt_l": 0.3475862337282759
+  },
+  {
+   "l_from": 1293,
+   "l_to": 1616,
+   "n": 3108348,
+   "offset": 0.08963811968905924,
+   "sd_over_sqrt_l": 0.3411944792576413
+  },
+  {
+   "l_from": 1616,
+   "l_to": 2020,
+   "n": 2879790,
+   "offset": 0.11572859856558253,
+   "sd_over_sqrt_l": 0.33506630234065005
+  },
+  {
+   "l_from": 2020,
+   "l_to": 2525,
+   "n": 2543741,
+   "offset": 0.11554303936987556,
+   "sd_over_sqrt_l": 0.328812225200041
+  },
+  {
+   "l_from": 2525,
+   "l_to": 3156,
+   "n": 2152978,
+   "offset": 0.1359745809733415,
+   "sd_over_sqrt_l": 0.32289048743534127
+  },
+  {
+   "l_from": 3156,
+   "l_to": 3945,
+   "n": 1759217,
+   "offset": 0.21625909191334308,
+   "sd_over_sqrt_l": 0.318184291265652
+  },
+  {
+   "l_from": 3945,
+   "l_to": 4931,
+   "n": 1361405,
+   "offset": 0.16533464186165014,
+   "sd_over_sqrt_l": 0.31541462622074923
+  },
+  {
+   "l_from": 4931,
+   "l_to": 6163,
+   "n": 985525,
+   "offset": 0.22783181983318873,
+   "sd_over_sqrt_l": 0.3157616549838491
+  },
+  {
+   "l_from": 6163,
+   "l_to": 7703,
+   "n": 653685,
+   "offset": 0.28849594887254315,
+   "sd_over_sqrt_l": 0.31642635189071133
+  },
+  {
+   "l_from": 7703,
+   "l_to": 9628,
+   "n": 398532,
+   "offset": 0.3062370952499559,
+   "sd_over_sqrt_l": 0.31740858101407504
+  },
+  {
+   "l_from": 9628,
+   "l_to": 12035,
+   "n": 226090,
+   "offset": 0.4685007416302673,
+   "sd_over_sqrt_l": 0.31096337543391683
+  },
+  {
+   "l_from": 12035,
+   "l_to": 15043,
+   "n": 96513,
+   "offset": 0.6575026852088379,
+   "sd_over_sqrt_l": 0.29884799038981114
+  },
+  {
+   "l_from": 15043,
+   "l_to": 18803,
+   "n": 18539,
+   "offset": 1.4941657397860668,
+   "sd_over_sqrt_l": 0.27995243853196766
+  },
+  {
+   "l_from": 18803,
+   "l_to": 23503,
+   "n": 284,
+   "offset": 0.30687495865722153,
+   "sd_over_sqrt_l": 0.24354238146155976
+  }
+ ],
+ "gauss_sigma2": {
+  "mean_saving_per_quotient": 0.30578656077224226,
+  "one_minus_tau": 0.3057580863693826,
+  "sigma2": 0.08053355369704354,
+  "quotients": 4204691
+ },
+ "seconds": 1052.1,
+ "figures": [
+  "k01_ratio.png",
+  "k02_spread.png",
+  "k03_bhaskara.png",
+  "k04_growth.png"
+ ]
+}
