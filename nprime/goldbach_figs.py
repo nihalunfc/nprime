@@ -109,7 +109,29 @@ def partial(R, out):
     _wm(fig); fig.tight_layout(); fig.savefig(out); plt.close(fig)
 
 
+def theory(R, out):
+    import math
+    T = R.get("HL_theory")
+    if not T:
+        return
+    fig, ax = plt.subplots(figsize=(6.8, 4.2))
+    cols = {"1e7": ORANGE, "1e8": BLUE, "1e9": GREEN}
+    for X, v in T["points"].items():
+        lx = math.log(float(X)); u = [math.log(a["y"]) / lx for a in v]
+        ax.plot(u, [a["F_meas"] for a in v], marker="o", ms=4, color=cols[X], label=f"measured, 2n ≈ {X}")
+        ax.plot(u, [a["F_pred"] for a in v], ls="--", color=cols[X], lw=1.5)
+        ax.plot(u, [1 - 2 * (1 - a["F_pred"]) for a in v], ls=":", color=cols[X], lw=1.5)
+    ax.plot([], [], ls="--", color=INK, lw=1.5, label="Hardy–Littlewood prediction (no fit)")
+    ax.plot([], [], ls=":", color=INK, lw=1.5, label="1 − 2 × (its drop below 1)")
+    ax.axhline(1, color="#999999", lw=1, ls="--")
+    ax.set(xlabel="u = ln y / ln 2n", ylabel="Fano factor F", ylim=(0, 1.05),
+           title="Theory gets the shape, and half the size, of the drop")
+    ax.legend(frameon=False, fontsize=8, loc="lower left")
+    _wm(fig); fig.tight_layout(); fig.savefig(out); plt.close(fig)
+
+
 def main(results, outdir, table=None):
+    theory(json.load(open(results)), f"{outdir}/gb07_theory.png")
     partial(R := json.load(open(results)), f"{outdir}/gb06_partial.png")
     R = json.load(open(results))
     fano(R, f"{outdir}/gb02_fano.png")

@@ -25,7 +25,7 @@
 
 \title{Where formulas for the primes fail:\\a computational fault atlas, two natural mechanisms,\\and the limits of a useful formula}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 (v1.1)}
+\date{December 2026 (v1.2)}
 
 \begin{document}
 \maketitle
@@ -176,7 +176,7 @@ Let $M_n=\lfloor g^*_n/2\rfloor+1$ with $g^*_n=1+(p_n+1)/(25\ln^2(p_n+1))$ for $
 Dusart~\citep{Dusart2010} proved that $[x,x+x/(25\ln^2x)]$ contains a prime for $x\ge396{,}738$; Bertrand's postulate covers smaller $x$. Hence $h_n<M_n$ for all $n$, and the mixed-radix digits of $c$ are exactly the $h_n$.
 \end{proof}
 
-\noindent N4c uses $M_n=\lceil\ln^2p_n\rceil$. It is valid while every gap is below $2\lceil\ln^2 p\rceil$; since all maximal gaps below $2^{64}$ are known~\citep{OliveiraSilva2014} and the largest ratio $g/\ln^2p$ there (for $p\ge11$) is $0.9206$, N4c is \st{Proven} below $2^{64}$ and conjectural beyond (Cram\'er--Granville heuristics~\citep{Granville1995} suggest ratios above $1.12$ eventually, still below 2). Its first digits are $c=0.75906709925459010812921672645873050105\ldots$; both constants were built from the first 10{,}002 primes and decoded back exactly. For the first $10^6$ primes the digit totals are 6.72 million (Fridman et al.), 2.78 million (N4u), 2.38 million (N4c), against an information floor of 1.27 million set by the gap entropy (Figure~\ref{fig:n2n4}b). Per prime the cost grows like $2\log_{10}\ln p$ instead of $\log_{10}p$.
+\noindent N4c uses $M_n=\lceil\ln^2p_n\rceil$. It is valid while every gap is below $2\lceil\ln^2 p\rceil$; since all maximal gaps below $2^{64}$ are known~\citep{OliveiraSilva2014} and the largest ratio $g/\ln^2p$ there (for $p\ge11$) is $0.9206$, N4c is \st{Proven} below $2^{64}$ and conjectural beyond (Granville's refinement of Cram\'er's model~\citep{Granville1995} suggests ratios of at least $2e^{-\gamma}\approx1.12$ infinitely often; no proven or widely accepted bound keeps them below $2$, so N4c beyond $2^{64}$ rests on an unproven gap bound). Its first digits are $c=0.75906709925459010812921672645873050105\ldots$; both constants were built from the first 10{,}002 primes and decoded back exactly. For the first $10^6$ primes the digit totals are 6.72 million (Fridman et al.), 2.78 million (N4u), 2.38 million (N4c), against an information floor of 1.27 million set by the gap entropy (Figure~\ref{fig:n2n4}b). Per prime the cost grows like $2\log_{10}\ln p$ instead of $\log_{10}p$.
 
 \noindent\textbf{Status.} N4 is circular, like every prime-representing constant, and cannot beat the gap entropy. We did not find a construction that uses an explicit short-interval theorem as the radix; OEIS A255311 concatenates gaps as decimal digits, which is not decodable by a formula. This is a \st{Candidate} limited to our search.
 
@@ -284,7 +284,7 @@ Two results outside the main line are reported here. The first turned out to be 
 \begin{equation}
 D=\sum_{p\ge3}\left[\frac{1}{p-1}\log_2\frac{p}{p-1}+\frac{p-2}{p-1}\log_2\frac{p(p-2)}{(p-1)^2}\right],
 \end{equation}
-which evaluates to $D=0.100411881$ bits ($0.069600212$ nats). $D$ is the mean of $s\log_2 s$ over even gaps, where $s$ is the singular-series factor normalised to mean 1. The sum identity follows from a mean-value argument that remains to be written out rigorously; convergence of the real deficit to $D$ is conditional on Hardy--Littlewood and appears slow. The same constant was obtained first by Kerr~\citep{Kerr2026}, two days before our computation: his $\kappa-\ln2$ equals our $D$ (in nats) to 13 digits. Our derivation and the exact windows to $10^{18}$ are therefore an independent rediscovery and a numerical check of his result.
+which evaluates to $D=0.100411881$ bits ($0.069600212$ nats). $D$ is the mean of $s\log_2 s$ over even gaps, where $s$ is the singular-series factor normalised to mean 1. The sum identity and the convergence of the Hardy--Littlewood model to $D$ are proved in the companion paper~\citep{SulaimanD2026}; convergence of the real deficit to $D$ is conditional on an explicit hypothesis on the gap law and is slow. The same constant was obtained first by Kerr~\citep{Kerr2026}, two days before our computation: his $\kappa-\ln2$ equals our $D$ (in nats) to 13 digits. Our derivation and the exact windows to $10^{18}$ are therefore an independent rediscovery and a numerical check of his result.
 
 \paragraph{Emergence onset (\st{Candidate} hypothesis).} In percolation and Kuramoto synchronisation, the smallest system size $N^*$ at which a collective state can be told apart from its absence at distance $\varepsilon$ from threshold scales as $\varepsilon^{-(2\beta+\gamma)}$ with mean-field exponents (measured 2.91 vs 3 and 2.05 vs 2). Deterministic frequency layouts lower the exponent in the order of their discrepancy, with $\mathrm{frac}(\sqrt p)$ over primes behaving like random. This is a measurement of established scaling and a hypothesis, not a new law.
 
@@ -368,6 +368,7 @@ Computations, analysis and the preparation of this manuscript were assisted by C
 \bibitem{Lehmer1947} D.~H.~Lehmer, The vanishing of Ramanujan's function $\tau(n)$, Duke Math.\ J.\ \textbf{14}, 429--433 (1947).
 \bibitem{Robin1984} G.~Robin, Grandes valeurs de la fonction somme des diviseurs et hypoth\`ese de Riemann, J.\ Math.\ Pures Appl.\ \textbf{63}, 187--213 (1984).
 \bibitem{Kerr2026} J.~C.~Kerr, The entropy deficit of prime gaps, Zenodo (5 December 2026), doi:10.5281/zenodo.24866487.
+\bibitem{SulaimanD2026} N.~V.~Sulaiman, The entropy deficit of prime gaps: the even-gap limit, a three-point correction, and exact counts to $10^{30}$, preprint (2026), source in \url{https://github.com/nihalunfc/nprime} (docs/paper/gap-entropy).
 \end{thebibliography}
 
 \end{document}

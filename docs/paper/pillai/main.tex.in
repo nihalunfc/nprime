@@ -19,7 +19,7 @@
 
 \title{Differences of perfect powers in data:\\ a counting law for Pillai's equation across exponent pairs,\\ and the arithmetic clustering of $c=a^x-b^y$}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{7 December 2026 \quad (v1.1, draft)}
+\date{7 December 2026 \quad (v1.2, draft)}
 
 \begin{document}
 \maketitle
@@ -34,7 +34,7 @@ S.~S.~Pillai (1901--1950) conjectured in 1931 and 1945 that for every $c\ge1$ th
 \begin{equation}
 a^x-b^y=c,\qquad a,b\ge1,\ x,y\ge2, \label{eq:pillai}
 \end{equation}
-has finitely many solutions; equivalently, the gaps between consecutive perfect powers tend to infinity~\citep{Pillai1945,Waldschmidt2009}. The case $c=1$ is Catalan's conjecture, proved by Mih\u{a}ilescu~\citep{Mihailescu2004}. For every other $c$ the conjecture is open. Its quantitative form, attributed to Lang and implied by the $abc$ conjecture, reads $|a^x-b^y|\ge\kappa(\varepsilon)\max(a^x,b^y)^{1-1/x-1/y-\varepsilon}$~\citep{Waldschmidt2009}; for $(x,y)=(3,2)$ this is Hall's conjecture~\citep{Hall1971}. Elkies~\citep{Elkies2000} found all $0<|x^3-y^2|<\tfrac12\sqrt x$ with $x<10^{18}$ and stated the heuristic that there are about $\delta\log X$ cases with $0<|x^3-y^2|<\delta\sqrt x$, $x<X$. Aanderaa, Kristensen and Ruud~\citep{Aanderaa2018} extended the search for large Hall ratios. Bennett and Siksek~\citep{BennettSiksek2021} solved several families of prime power gaps. OEIS A074981~\citep{OEIS74981} lists the $c$ with no known representation, checked by Reble below $10^{19}$ and by Fiorentini below $10^{27}$.
+has finitely many solutions; equivalently, the gaps between consecutive perfect powers tend to infinity~\citep{Pillai1945,Waldschmidt2009}. The case $c=1$ is Catalan's conjecture, proved by Mih\u{a}ilescu~\citep{Mihailescu2004}. For every other $c$ the conjecture is open. Its quantitative form, attributed to Lang and implied by the $abc$ conjecture, reads $|a^x-b^y|\ge\kappa(\varepsilon)\max(a^x,b^y)^{1-1/x-1/y-\varepsilon}$~\citep{Waldschmidt2009}; for $(x,y)=(3,2)$ this is Hall's conjecture~\citep{Hall1971}. Elkies~\citep{Elkies2000} found all $0<|x^3-y^2|<\tfrac12\sqrt x$ with $x<10^{18}$ and stated the heuristic that there are about $\delta\log X$ cases with $0<|x^3-y^2|<\delta\sqrt x$, $x<X$. Aanderaa, Kristensen and Ruud~\citep{Aanderaa2018} extended the search for large Hall ratios. Bennett and Siksek~\citep{BennettSiksek2021} solved several families of prime power gaps. Luca~\citep{Luca2002} studied the integers that are not differences of two powers, after a question of Erd\H{o}s, and Guy~\citep[D9]{Guy2004} surveys the problem. OEIS A074981~\citep{OEIS74981} lists the $c$ with no known representation, checked by Reble below $10^{19}$ and by Fiorentini below $10^{27}$.
 
 This study asks what large-scale computation can add. Every test was written down and committed before the count it concerns (Section~\ref{sec:prereg}), and the paper reports failures alongside successes.
 
@@ -66,7 +66,7 @@ Table~\ref{tab:law} and Figure~\ref{fig:law} give the result. Pooled over the 16
 
 \section{Gap growth}\label{sec:gaps}
 
-Pillai's conjecture in its original form says that the smallest gap $m_k$ between consecutive perfect powers in $[2^k,2^{k+1})$ tends to infinity. From $2^{43}$ on, the smallest gap in every block is a cube against a square, as the law predicts, since $(2,3)$ has the smallest exponent $e=1/6$; below that, a fifth power against a square wins in a few blocks. The fit of $\ln m_k$ against $\ln 2^k$ for $30\le k<70$ has slope @@H3SLOPE@@ (pre-registered window $[0.14,0.19]$, model $1/6$). The normalised minima $m_k/\max^{1/6}$ follow the exponential law with rate $(\ln2)/3$ implied by~\eqref{eq:law} (KS $p=@@H3KS@@$); their mean is @@H3MEAN@@ against $3/\ln2=4.33$, the same $(2,3)$ shortfall as above. The model also says why the $\varepsilon$ in Hall's conjecture is needed: the count in~\eqref{eq:law} diverges for every fixed $U$, so $\liminf m_k/2^{k/6}=0$, while $m_k\to\infty$ like $2^{k/6}$ on average (Figure~\ref{fig:gaps}).
+Pillai's conjecture in its original form says that the smallest gap $m_k$ between consecutive perfect powers in $[2^k,2^{k+1})$ tends to infinity. From $2^{43}$ on, the smallest gap in every block is a cube against a square, as the law predicts, since $(2,3)$ has the smallest exponent $e=1/6$; below that, a fifth power against a square wins in a few blocks. The fit of $\ln m_k$ against $\ln 2^k$ for $30\le k<70$ has slope @@H3SLOPE@@ (pre-registered window $[0.14,0.19]$, model $1/6$). The normalised minima $m_k/\max^{1/6}$ are compatible with the exponential law with rate $(\ln2)/3$ implied by~\eqref{eq:law} at the pre-registered level (KS $p=@@H3KS@@$); their mean is @@H3MEAN@@ against $3/\ln2=4.33$, the same $(2,3)$ shortfall as above. With 40 blocks this is a $1.9\sigma$ excess in the mean, and the KS value is marginal, so the fit is weak evidence for the law, not a confirmation. The model also says why the $\varepsilon$ in Hall's conjecture is needed: the count in~\eqref{eq:law} diverges for every fixed $U$, so $\liminf m_k/2^{k/6}=0$, while $m_k\to\infty$ like $2^{k/6}$ on average (Figure~\ref{fig:gaps}).
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{figs/p03_gap_growth.pdf}
@@ -81,13 +81,13 @@ Every odd $c\ge5$ and every multiple of 4 from 8 on is a difference of two squar
 \begin{equation}
 P(C)\approx\frac18\sum_{p<q}I_{p,q}\,C^{1/p+1/q},\qquad I_{p,q}=\int_0^\infty\Bigl((t^q+1)^{1/p}-(t^q-1)_+^{1/p}\Bigr)\,dt,\label{eq:pairs}
 \end{equation}
-with $I_{2,3}=3.13976$, $I_{2,5}=1.75756$, $I_{3,5}=1.35008$ and $I_{2,7}=1.46750$. The main term comes from small bases and is an ordinary lattice-point count. The pairs with $a^q>C$ form a tail whose size is a Pillai-type question. Against the census, \eqref{eq:pairs} is within 1.2\% at $C=10^8$ (1{,}960{,}479 pairs found, 1{,}937{,}753 predicted) and within 4\% from $C=10^4$ on.
+with $I_{2,3}=3.13981$, $I_{2,5}=1.75756$, $I_{3,5}=1.35008$ and $I_{2,7}=1.46750$. The main term comes from small bases and is an ordinary lattice-point count. The pairs with $a^q>C$ form a tail whose size is a Pillai-type question. Against the census, \eqref{eq:pairs} is within 1.2\% at $C=10^8$ (1{,}960{,}479 pairs found, 1{,}937{,}753 predicted) and within 4\% from $C=10^4$ on.
 
 \begin{conjecture}\label{conj:density}
 The integers that are not differences of two perfect powers have natural density $1/4$. More precisely, the number of represented $c\le C$ with $c\equiv2\pmod4$ is $\asymp C^{5/6}$.
 \end{conjecture}
 
-The census has 1{,}820{,}957 represented $c\equiv2\pmod 4$ below $10^8$, out of $2.5\cdot10^7$. Conjecture~\ref{conj:density} would follow from \eqref{eq:pairs} if the tail were $o(C)$, which is what the probabilistic model gives ($\approx2C^{2/3}$). We could not find it stated in the literature we checked. Proving it unconditionally seems to need control of integral points on all Mordell curves $y^2=x^3+c$ at once; Alpöge~\citep{Alpoge2014} bounds their average number but not the density of curves that have one.
+The census has 1{,}820{,}957 represented $c\equiv2\pmod 4$ below $10^8$, out of $2.5\cdot10^7$. Conjecture~\ref{conj:density} would follow from \eqref{eq:pairs} if the tail were $o(C)$, which is what the probabilistic model gives ($\approx2C^{2/3}$). We could not find it stated in the literature we checked; Luca~\citep{Luca2002} and Guy~\citep[D9]{Guy2004} are the closest sources we found, and we could not access the full text of the former. Proving it unconditionally seems to need control of integral points on all Mordell curves $y^2=x^3+c$ at once; Alpöge~\citep{Alpoge2014} bounds their average number but not the density of curves that have one.
 
 \paragraph{Occupancy.} If the $P$ pairs in a range of $n$ values of $c\equiv2\pmod4$ landed independently, the share of represented $c$ would be $1-e^{-\lambda}$ with $\lambda=P/n$. The data fall short of that by up to @@H5MAXZ@@ standard errors (Figure~\ref{fig:occ}). The multiplicities are over-dispersed (variance/mean @@VOM@@ on $[10^5,10^6]$) and depend on $c$ modulo 9, 13, 25 and 49 just as the local densities
 \[
@@ -143,5 +143,7 @@ What is new here is modest and empirical. The counting law~\eqref{eq:law} is the
 \bibitem[Pillai(1936)]{Pillai1936} S.~S.~Pillai, On Waring's problem, \emph{J.\ Indian Math.\ Soc.} 2 (1936) 16--44.
 \bibitem[Pillai(1945)]{Pillai1945} S.~S.~Pillai, On the equation $2^x-3^y=2^X+3^Y$, \emph{Bull.\ Calcutta Math.\ Soc.} 37 (1945) 15--20.
 \bibitem[Waldschmidt(2009)]{Waldschmidt2009} M.~Waldschmidt, Perfect powers: Pillai's works and their developments, arXiv:0908.4031.
+\bibitem[Luca(2002)]{Luca2002} F.~Luca, On integers which are not differences of two powers, \emph{Mathematika} 49 (2002), 231--243.
+\bibitem[Guy(2004)]{Guy2004} R.~K.~Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004.
 \end{thebibliography}
 \end{document}

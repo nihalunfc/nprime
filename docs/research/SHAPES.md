@@ -15,7 +15,7 @@ Nihal Vellaramkallingal Sulaiman, Independent Researcher (ORCID 0009-0006-6065-5
 | T1 | Hat monotile | — (generator check) | 54,289 tiles, all congruent, no overlap; hats per mirror-hat 6.8543 vs φ⁴ = 6.8541 | Proven, checked |
 | T2–T3 | Hat, Penrose | X-ray diffraction | Sharp Bragg spots: brightest-spot intensity per atom grows as N^1.00 (lattice 1.00, Penrose 1.00, random gas 0.28) | Empirical (Proven: BGMS 2025) |
 | T4 | Hat | quasicrystal fingerprint | At most 25% of strong spots fit any single 2D grid (lattice 100%): spot positions need rank 4 | Empirical (Proven rank 4) |
-| T5 | Hat, Penrose | hyperuniformity | Count variance ∝ R^0.89 (hat), R^1.00 (Penrose), R^1.10 (lattice), R^2.42 (random); variance/R bounded for all three ordered sets | Empirical, apparently new for the hat |
+| T5 | Hat, Penrose | hyperuniformity | Large patches (T5b, up to 1.09 million tiles per disc): β = 0.985 [0.979, 0.990] for the hat, 0.941 for Penrose, 1.078 for the lattice, 1.992 for a random gas; variance/R constant at 0.46 for the hat across 25k → 1.09M tiles | Empirical, apparently new for the hat |
 | T6 | Penrose | electron zero modes | 9.79–9.83% of states at exactly zero energy away from the edge; theory 81−50τ = 9.83% | Empirical check of Proven |
 | T6–T7 | Hat (one orbital per tile) | electron spectrum | No zero modes, extended states (D₂ = 1.82, crystal 1.95, disordered 0.94), level spacings GOE-like ⟨r⟩ = 0.527 | Empirical, Negative for flat bands |
 | T8 | Hat | entropy lens | 114, 294, 636, 1,062, 1,546, 2,080 distinct neighbourhoods at radius 1–6: polynomial (≈ d^1.8), zero entropy | Empirical |
@@ -37,6 +37,22 @@ Nihal Vellaramkallingal Sulaiman, Independent Researcher (ORCID 0009-0006-6065-5
 - **Hyperuniformity (T5).** Number variance in random discs (10,000 per radius). Both tilings behave like the lattice (variance grows with the rim, not the area). For the hat this appears to be new; we did not find a published hyperuniformity measurement of the hat (searched 7 Dec 2026). The hat's window in the cut-and-project description has a fractal boundary (dimension 1.368, BGMS), so a small anomaly in the exponent is possible; our β = 0.89 ± ~0.1 cannot decide it.
 - **Electrons (T6–T7).** Penrose vertex model: the zero-energy fraction, measured as the local density of zero modes away from the cut edge, is 0.0980, 0.0983, 0.0979 for 1,556 to 6,196 sites, matching the exact 81−50τ = 0.0983 (Day-Roberts, Fernandes, Kamenev, PRB 2020). Counting all states gives 0.100–0.104 because the cut edge adds dangling sites. For the hat we put one orbital on each tile (a molecular crystal of hats) and hop across shared edges: no zero modes, nearly extended eigenstates and GOE-like level statistics. This differs from Schirmann, Franca, Flicker and Grushin (PRL 132, 086402, 2024), who used the tile-vertex model and found many zero modes; the flat-band physics of the hat therefore depends on where the electrons sit, not on the shape alone (Empirical).
 - **Entropy (T8).** The number of distinct graph-neighbourhoods saturates with sample size (114 at radius 1 for 2,320 or 25,761 centres), i.e. finite local complexity, and grows polynomially with radius: zero configurational entropy, unlike a random tiling.
+
+## T5b: hyperuniformity on large patches (added 7 Dec 2026, 6 PM ET)
+
+`nprime shapes --part hu` (`nprime/shapes_hu.py`, about 2 minutes). Hat patches of 54k, 372k and 2.55M tiles (levels 5–7); the test disc is the largest disc about the centre with no empty 6×6 cell, so no window touches the patch edge. 20,000 random windows per radius, 18 radii from 2 to R_disc/5, fit for R ≥ 5, 95% bootstrap over windows.
+
+| point set | points in disc | β (95% CI) | mean σ²/R | 
+|---|---|---|---|
+| hat level 5, centroids | 25,163 | 0.972 [0.956, 0.988] | 0.479 |
+| hat level 6, centroids | 158,216 | 1.003 [0.995, 1.012] | 0.460 |
+| hat level 7, centroids | 1,090,339 | 0.985 [0.979, 0.990] | 0.458 |
+| hat level 7, tile tips | 1,090,575 | 0.949 [0.943, 0.955] | 1.573 |
+| Penrose vertices | 1,049,500 | 0.941 [0.935, 0.946] | 0.520 |
+| triangular lattice | 1,049,551 | 1.078 [1.072, 1.084] | 0.444 |
+| Poisson gas | 1,047,803 | 1.992 [1.986, 1.998] | 115.7 |
+
+Reading. The bootstrap intervals cover window sampling only. The lattice, which is exactly class I, gives 1.078 because σ²/R oscillates; we take ±0.08 as the systematic error of a single β fit, so all ordered sets are consistent with β = 1 and the hat is hyperuniform of class I with surface coefficient σ²/R ≈ 0.46 (centroids), stable to 4% from 25k to 1.09M tiles. The centroid pattern is about as uniform as the triangular lattice (0.444) and more uniform than Penrose vertices (0.520). The coefficient depends on the decoration (tips: 1.57), the class does not. The small-patch value 0.89 in T5 used a disc that reached the irregular patch edge and is superseded. **Spectre:** not tested; we had no generator we could verify in the time available. BGMS prove the spectre is also a model set with pure point diffraction, which suggests class I as well (not checked).
 
 ## E: E8 and the Leech lattice
 

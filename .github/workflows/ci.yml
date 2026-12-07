@@ -30,7 +30,9 @@ jobs:
       - name: Erdős problems (quick ranges)
         run: nprime erdos --quick --out /tmp/erdos
       - name: Mersenne and Fermat heuristics (quick)
-        run: nprime mersenne --quick --out /tmp/mf
+        run: |
+          nprime mersenne --quick --out /tmp/mf
+          nprime mersenne-round2 --quick --out /tmp/mf2
       - name: Harish-Chandra / Selberg (quick, T = 3000)
         run: nprime harish --quick --out /tmp/hc
       - name: chakravala study (quick, d up to 10^5)

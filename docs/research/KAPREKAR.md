@@ -27,7 +27,7 @@ range; "confirmatory" means the range was run only after the statement was fixed
 | K4 | K3b + COST Cor. 27 imply the COST remark: the even bases with a unique 4-digit cycle are exactly 2^{2n+1}·3, 2^{2n+1}·5, 2^{3n±1}·7 | – | every even B ≤ 3000 | follows from K3b |
 | K5a | 5 digits, odd B ≥ 15: a unique terminal cycle iff B ≡ 3 or 5 (mod 6); a fixed point (2B/3, B/3) when B ≡ 3, a 4-cycle when B ≡ 5 | B ≤ 60 | 61 ≤ B ≤ 800 | existence proved (symbolic), uniqueness conjecture |
 | K5b | 7 digits, B ≥ 20: a unique terminal cycle iff B ≡ 2 or 3 (mod 4) (4-cycle, 8-cycle) | B ≤ 60 | 61 ≤ B ≤ 130 | existence proved (symbolic), uniqueness conjecture |
-| K6 | Self numbers in even base b ≥ 8 have density (b−2)(b+1)/(b²(b−1)); in base 10 that is 22/225 = 0.0977… | fitted on b = 8, 10, 12, 16 (base 6 was in the exploratory set; at full precision it misses by 3.8·10⁻⁶, so it is excluded and reported) | b = 14, 18, 20, 22, 24, 30 (and 100) to 10⁹ | conjecture |
+| K6 | Self numbers in even base b ≥ 8 have density (b−2)(b+1)/(b²(b−1)); in base 10 that is 22/225 = 0.0977… | fitted on b = 8, 10, 12, 16 (base 6 was in the exploratory set; at full precision it misses by 3.8·10⁻⁶, so it is excluded and reported) | b = 14, 18, 20, 22, 24, 30 (and 100) to 10⁹ | refuted in round 2 (true density exceeds it by ~b^−b) |
 | K7 | Being a self number is blind to primality: the count of self primes ≤ 10⁹ matches the residue-class prediction (mod 990), \|z\| < 4 | – | ≤ 10⁹ | null result |
 | K8 | Kaprekar numbers for 10ⁿ − 1: count = 2^ω(10ⁿ−1) (Iannucci 2000) | – | n ≤ 14 (brute force n ≤ 5) | known, reproduced |
 
@@ -46,7 +46,7 @@ Headlines:
 3. **New infinite families** of unique Kaprekar cycles: 5 digits in odd bases ≡ 3, 5 mod 6,
    7 digits in bases ≡ 2, 3 mod 4. The cycles are proved to exist for every such base;
    that every number falls into them is verified, not proved.
-4. **Self numbers:** in even bases b ≥ 8 the density appears to be the rational number
+4. **Self numbers (refuted in round 2, see below):** in even bases b ≥ 8 the density appeared to be the rational number
    (b−2)(b+1)/(b²(b−1)); base 2 is different and is known to be transcendental
    (Troi–Zannier); bases 4 and 6 also miss it. Whether this closed form is already in Finch (2003, §2.24) or in
    Troi–Zannier (1995) we could not check: the texts were not accessible to us.
@@ -63,3 +63,23 @@ Chen–Ono–Schwartz–Thakur, arXiv:2606.20439 / JIS 29 (2026), "Four-digit Ka
 Self numbers: Kaprekar 1963; Recamán 1974; Guaraldo 1978; Zannier 1982; Troi–Zannier 1995, 1999;
 Finch 2003 §2.24; OEIS A003052, A010061, A242403, A400107; Triana 2026.
 Kaprekar numbers: Iannucci 2000 (JIS 3, 00.1.2).
+
+## Round 2 (7 December 2026, evening): proofs by another route
+
+nihal asked for proofs by other routes. The self-number density was attacked through collisions
+of f(m) = m + s(m) (`nprime/selfdensity.py`, `nprime selfdensity`).
+
+- Two preimages m < m + d of one x need s(m + d) = s(m) − d, so adding d to m must carry exactly
+  c = (d + s(d))/(b − 1) times. Every pair or triple density is therefore the probability of an exact
+  carry pattern, an exact fraction.
+- Exact identity (Theorem): for j ≤ b the pair density at gap j(b − 1) is
+  P_j = (b − 1) j b^−(j+2) ((b − j) + (j − 1)/b).
+- The K6 number (b − 2)(b + 1)/(b²(b − 1)) is exactly Σ_{j ≥ 1} P_j with this two-digit expression
+  continued to all j. For j > b the real terms differ, which is why K6 looked exact to 8 digits.
+- Bounds: P − T ≤ δ_b ≤ P (P = all pairs, T = all triples), computed exactly with tails below b^−18.
+  Base 10: 0.0977777777880577… ≤ δ₁₀ ≤ 0.0977777777896397…, so δ₁₀ exceeds 22/225 by at least
+  1.028·10⁻¹¹. Base 8 by ≥ 7.77·10⁻⁹, base 12 by ≥ 9.53·10⁻¹⁵.
+- **K6 is refuted** (computer-assisted). The 10⁹ counts could not see a difference this small.
+- Why bases 4 and 6 break: x with three preimages have density 2·10⁻⁴ (b = 4) and 4·10⁻⁷ (b = 6),
+  and the leading pair terms differ more; in base 10 triples exist too but only at density 1.6·10⁻¹².
+- The even-base 4-digit rule (K3b) was not proved in this round.

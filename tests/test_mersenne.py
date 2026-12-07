@@ -32,3 +32,10 @@ def test_fermat_prime_estimate():
     r = mf.f2_fermat_primes()
     assert 1e-9 < r["expected_new_sieve"] < 1e-7
     assert abs(r["prob_all_F5_F32_composite"] - math.exp(-r["prior_expected_F5_F32"])) < 1e-12
+
+
+def test_round2_repunit_scan_small():
+    from nprime import mersenne_round2 as r2
+    out, lim = r2.scan_repunits(workers=1, bits=1200, pmin=30)
+    assert out[3] == [71, 103, 541]      # known base-3 repunit prime exponents in [30, 757)
+    assert out[10] == [317]              # R317

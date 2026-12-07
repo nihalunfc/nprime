@@ -174,6 +174,24 @@ def run(results, out):
     axs[1].set_xlabel("conditional-logit $\\beta$ (95% CI), one covariate at a time")
     _save(fig, out, "u07_residues"); plt.close(fig)
 
+    # u08 round 2: the mod-8 lead on fresh data
+    r2p = os.path.join(os.path.dirname(results), "U1b_round2.json")
+    if os.path.exists(r2p):
+        R2 = json.load(open(r2p))
+        fig, axs = plt.subplots(1, 3, figsize=(7.6, 2.8), sharey=False)
+        r8 = M45["M5b"]["residues"]["8"]
+        panels = [("Mersenne (round 1, found here)", r8["observed"], r8["expected"]),
+                  (f"Wagstaff, {R2['R1']['n']} exponents (fresh)", R2["R1"]["mod8_observed"], R2["R1"]["mod8_expected"]),
+                  (f"repunits b=3..12, {R2['R2']['n']} exponents (fresh)", R2["R2"]["mod8_observed"], R2["R2"]["mod8_expected"])]
+        for ax, (t, o, e) in zip(axs, panels):
+            xx = np.arange(4)
+            ax.bar(xx - 0.2, o, width=0.4, color=BLUE, label="observed")
+            ax.bar(xx + 0.2, e, width=0.4, color=ORANGE, label="heuristic")
+            ax.set_xticks(xx); ax.set_xticklabels(["1", "3", "5", "7"])
+            ax.set_xlabel("$p$ mod 8"); ax.set_title(t, fontsize=7.5)
+        axs[0].set_ylabel("exponents"); axs[0].legend(fontsize=7)
+        _save(fig, out, "u08_round2"); plt.close(fig)
+
     # numbers.tex
     N = {}
     N["nM"] = len(R["mersenne_exponents"])
@@ -215,6 +233,14 @@ def run(results, out):
     N["wagRate"] = f"{W1['rate']:.2f}"; N["wagLo"] = f"{W1['rate_ci'][0]:.2f}"; N["wagHi"] = f"{W1['rate_ci'][1]:.2f}"
     pr = R["predictions"]
     N["predBillion"] = f"{pr['1.43e+08-1e+09']['expected']:.1f}"; N["predTwoE"] = f"{pr['1.43e+08-2e+08']['p_at_least_one']:.2f}"
+    if os.path.exists(r2p):
+        for key, L in (("R1", "A"), ("R2", "B"), ("R3", "C")):
+            x = R2[key]
+            N["n" + "R" + L] = x["n"]
+            N["o" + "R" + L] = x["obs_1mod8"]; N["e" + "R" + L] = f"{x['exp_1mod8']:.1f}"
+            N["p" + "R" + L] = f"{x['p_1mod8']:.2f}"; N["v" + "R" + L] = f"{x['mean_v2']:.2f}"
+            N["ev" + "R" + L] = f"{x['exp_mean_v2']:.2f}"; N["pv" + "R" + L] = f"{x['p_v2']:.2f}"
+        N["wagSeven"] = R2["R1"]["mod8_observed"][3]; N["wagSevenE"] = f"{R2['R1']['mod8_expected'][3]:.1f}"
     with open(os.path.join(out, "numbers.tex"), "w") as f:
         for k, v in N.items():
             assert k.isalpha(), k
