@@ -30,3 +30,16 @@ step variance s2(theta) = (1/4) log(2 theta)^2. Critical point theta_c = 2.
 
 Labels used on results: Proven (with reference), Verified (computed exactly to the stated range),
 Model (agrees with the random-walk heuristic), Empirical (a fit, no theory), Failed.
+
+## Addendum A (7 December 2026, 4:08 PM ET), after the 10-second smoke test, before the full runs
+
+The smoke test (N = 1e6) showed the inverse-tree slope at -0.75 and a heavy spread of W. Two
+predictions derived from branching random walk theory, and two more tests, fixed before the full run:
+
+| Test | Prediction | Pass if |
+|---|---|---|
+| G3 tail of W (highways) | backward tree = branching random walk with children at +ln 2 (always) and +ln(2/3) (prob 1/3). Martingale-limit tail P(W > w) ~ w^-kappa, kappa = the second root of 2^-k + (1/3)(3/2)^k = 1, which is exactly kappa = 2 | fitted tail exponent within 15% of 2 |
+| G1' | the -1 slope holds for the bin-averaged S(m), not for single nodes (heavy tail) | bin-mean slope within 5% of -1 |
+| C4 how much the low bits know | share of the variance of sigma(n) explained by n mod 2^k (Terras: the first k parities are a function of n mod 2^k): R^2(k) ~ k |mu| / ln n, linear in k with slope ~0.0072 at n ~ 5e8 | slope within 20% |
+| C3' bulk entropy | parity entropy measured only while the orbit is above 2^20 is >= 0.995 bit/step for k <= 12; any deficit on whole orbits comes from the final funnel | holds |
+| A1 3x+b cycles | exploratory: number of cycles of n -> n/2, (3n+b)/2 reached from n < 1e6, b coprime to 6, b < 1000 | report only |
