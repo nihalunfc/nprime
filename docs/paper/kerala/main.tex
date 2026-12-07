@@ -12,6 +12,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
 \newtheorem{conjecture}{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
@@ -22,13 +23,13 @@
 
 \title{M\=adhava's correction terms at every depth:\\ a rate function, the optimal split, and Lagrange's continued fraction}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026}
+\date{December 2026 (version 1.1)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-M\=adhava of Sa\.ngamagr\=ama (c.\ 1340--1425) accelerated the series $\pi/4=1-\tfrac13+\tfrac15-\cdots$ by adding a correction $f(p)$ after the last term, and three such corrections are recorded in the Kerala texts. They are the first three convergents $f_1,f_2,f_3$ of a continued fraction for the remainder. We study the whole two-parameter family ``$n$ terms plus a depth-$k$ correction'' and report the following. (i)~For every depth $k$, the Kerala series transformation produces a series for $\pi$ whose terms are $(-1)^k4(k!)^2/\bigl(mD_k(m-1)D_k(m+1)\bigr)$, $m$ odd; Nilakantha's series and the fifth-power series of the \emph{Yuktibh\=a\d{s}\=a} are the cases $k=1,2$. The constant numerator was observed before; we give a two-line proof. (ii)~Along the staircase $(n,k)=(j,j)$ and $(j+1,j)$ the corrected sums coincide exactly with the convergents of Lagrange's continued fraction for $\arctan 1$ (verified in exact rational arithmetic for the first 240 convergents). (iii)~We conjecture, with numerical evidence to several thousand digits, that the error at depth $k$ and $p=\lambda k$ decays like $e^{-k\Phi(\lambda)}$ with
+M\=adhava of Sa\.ngamagr\=ama (c.\ 1340--1425) accelerated the series $\pi/4=1-\tfrac13+\tfrac15-\cdots$ by adding a correction $f(p)$ after the last term, and three such corrections are recorded in the Kerala texts. They are the first three convergents $f_1,f_2,f_3$ of a continued fraction for the remainder. We study the whole two-parameter family ``$n$ terms plus a depth-$k$ correction'' and report the following. (i)~For every depth $k$, the Kerala series transformation produces a series for $\pi$ whose terms are $(-1)^k4(k!)^2/\bigl(mD_k(m-1)D_k(m+1)\bigr)$, $m$ odd; Nilakantha's series and the fifth-power series of the \emph{Yuktibh\=a\d{s}\=a} are the cases $k=1,2$. The constant numerator was observed before; we give a two-line proof. (ii)~Along the staircase $(n,k)=(j,j)$ and $(j+1,j)$ the corrected sums coincide exactly with the convergents of Lagrange's continued fraction for $\arctan 1$. We prove this (new in version 1.1), using an integral formula for the remainder at every depth and a shift relation in $p$; as a corollary the denominators are values of Legendre polynomials at $i$. (iii)~We conjecture, with numerical evidence to several thousand digits, that the error at depth $k$ and $p=\lambda k$ decays like $e^{-k\Phi(\lambda)}$ with
 $\Phi(\lambda)=\int_0^\lambda\asinh(2/u)\,du=2\asinh(\lambda/2)+\lambda\asinh(2/\lambda)$, confirmed to $10^{-7}$ at five pre-registered values of $\lambda$. Given $\Phi$, the best use of a fixed amount of work $n+k$ is exactly $n=k$, the Lagrange staircase, with rate $\log(3+2\sqrt2)$ per step. (iv)~On that diagonal the error is $\pi(\sqrt2-1)^{4n+1}\bigl(1-\tfrac{1}{8\sqrt2\,n}+O(n^{-2})\bigr)$, checked to $n=5120$; at fixed $p$ the error is $(-1)^k\Gamma(\tfrac{p+1}{2})^2/\bigl(2^{p+1}(k+\tfrac12)^p\bigr)$ to leading order. (v)~As a prime-number analogue, we propose the Kerala-style correction $c(x)=-\tfrac12E_1(\tfrac12\log x)$ for Euler's product $\prod_{p\le x}p/(p-\chi_4(p))\to\pi/4$, derive its mean and spread from the zeros of $L(s,\chi_4)$, and test it on all primes below $10^{11}$: it cuts the median error by a factor 3.5, and the product exceeds $\pi/4$ at 99.1\% of logarithmically spaced points, as predicted. All tests were pre-registered; one (the fixed-$p$ law at $p=0.37$) failed, and we report it.
 \end{abstract}
 
@@ -84,13 +85,52 @@ For $k=1$, $D_1(p)=2p$ and the term is $-1/(m^3-m)$: Nilakantha's series $\pi=3+
 
 Lagrange's continued fraction for the arctangent is $\arctan x=\cfrac{x}{1+\cfrac{x^2}{3+\cfrac{4x^2}{5+\cfrac{9x^2}{7+\cdots}}}}$~\citep{Lagrange1776,Khovanskii1963}. Let $L_m$ be its $m$-th convergent at $x=1$.
 
-\begin{proposition}[Verified]\label{prop:lagrange}
-For $1\le m\le240$, in exact rational arithmetic,
+\begin{theorem}\label{prop:lagrange}
+For every $j\ge1$,
 \[
 L_{2j-1}=S_j+(-1)^jf_j(2j),\qquad L_{2j}=S_{j+1}+(-1)^{j+1}f_j(2j+2).
 \]
-\end{proposition}
-So the Kerala scheme with as many correction levels as series terms reproduces, convergent by convergent, the continued fraction that Lagrange published in 1776. We have not found this stated in the literature we checked~\citep{Rajagopal1978,Hayashi1990,Roy1990,Pouvreau2015,Krishnachandran2024}; a proof is left open (both sides are Pad\'e-type approximants built from the same moments, which suggests one).
+\end{theorem}
+So the Kerala scheme with as many correction levels as series terms reproduces, convergent by convergent, the continued fraction that Lagrange published in 1776. Version~1.0 of this paper stated this as an exact verification for $m\le240$; we now prove it. We have not found it stated in the literature we checked~\citep{Rajagopal1978,Hayashi1990,Roy1990,Pouvreau2015,Krishnachandran2024}.
+
+Throughout, $D_k(p)$ and $N_k(p)$ denote the denominator and numerator of $f_k$ normalised by $D_0=1$, $D_1=p$, $N_0=0$, $N_1=\frac12$ and $Y_{k+1}=pY_k+k^2Y_{k-1}$ (this $D_k$ is half of the one in Proposition~\ref{prop:series}).
+
+\begin{lemma}[remainder integral]\label{lem:I}
+Let $u=\frac{1-x^2}{1+x^2}$ and $I_k(p)=\int_0^1x^p\,u^k\,\frac{dx}{1+x^2}$. For $p>-1$ and $k\ge0$,
+\[
+e_k(p):=D_k(p)R(p)-N_k(p)=(-1)^k\,k!\,I_k(p).
+\]
+\end{lemma}
+\begin{proof}
+For $k=0$ this is~\eqref{eq:R}. For $k=1$, $pR(p)=\int_0^1px^{p-1}\frac{x}{1+x^2}dx=\frac12-\int_0^1x^p\frac{1-x^2}{(1+x^2)^2}dx$ by parts, so $e_1=pR-\frac12=-I_1$. Both sides satisfy $Y_{k+1}=pY_k+k^2Y_{k-1}$: the left side because $D_k,N_k$ do; for the right side this is $pI_k=kI_{k-1}-(k+1)I_{k+1}$, which follows by integrating $px^{p-1}\cdot\frac{xu^k}{1+x^2}$ by parts, using $\frac{d}{dx}\frac{xu^k}{1+x^2}=\frac{(k+1)u^{k+1}-ku^{k-1}}{1+x^2}$ and $u(1)=0$.
+\end{proof}
+
+\begin{lemma}[a shift in $p$]\label{lem:shift}
+For $k\ge0$ and $p>1$,
+\begin{align}
+2D_{k+1}(p)&=(p+2k+1)D_k(p)+(p-1)D_k(p-2),\label{eq:shiftD}\\
+2e_{k+1}(p)&=(p+2k+1)e_k(p)-(p-1)e_k(p-2).\label{eq:shiftE}
+\end{align}
+\end{lemma}
+\begin{proof}
+The recurrence gives $\sum_kD_k(p)t^k/k!=G_p(t)=(1+t)^{(p-1)/2}(1-t)^{-(p+1)/2}$, since $G_p$ solves $(1-t^2)G'=(p+t)G$ with $G(0)=1$, $G'(0)=p$. Then $2(1-t)G_p'-(p+1)G_p-(p-1)G_{p-2}=G_p\bigl[2(p+t)-(p+1)(1+t)-(p-1)(1-t)\bigr]/(1+t)=0$, and the coefficient of $t^k/k!$ is~\eqref{eq:shiftD}. For~\eqref{eq:shiftE}, by Lemma~\ref{lem:I} it is $2(k+1)I_{k+1}(p)+(p+2k+1)I_k(p)=(p-1)I_k(p-2)$. Put $J_k=\int_0^1x^{p-2}u^k\,dx$; since $\frac{x^2}{1+x^2}=\frac{1-u}{2}$ and $\frac{1}{1+x^2}=\frac{1+u}2$, we have $I_k(p)=\frac12(J_k-J_{k+1})$ and $I_k(p-2)=\frac12(J_k+J_{k+1})$, and the claim becomes $(k+1)(J_k-J_{k+2})=(p-1)J_{k+1}$. This is integration by parts of $(p-1)x^{p-2}u^{k+1}$, with $u'=-x(1+u)^2$ and $x^2=\frac{1-u}{1+u}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{prop:lagrange}]
+For $n\ge0$ put $\mathcal D_k(n)=D_k(2n)$, $\mathcal E_k(n)=(-1)^ne_k(2n)$ and $\mathcal A_k(n)=\frac\pi4\mathcal D_k(n)-\mathcal E_k(n)=S_nD_k(2n)+(-1)^nN_k(2n)$, so that $\mathcal A_k(n)/\mathcal D_k(n)=S_n+(-1)^nf_k(2n)$. By the recurrence and Lemma~\ref{lem:shift} (the sign $(-1)^n$ turns~\eqref{eq:shiftE} into the form of~\eqref{eq:shiftD}), each $Y\in\{\mathcal D,\mathcal A\}$ satisfies, for $n\ge1$ (the first relation for $k\ge1$, the second for $k\ge0$),
+\begin{equation}\label{eq:twoway}
+Y_{k+1}(n)=2nY_k(n)+k^2Y_{k-1}(n),\qquad 2Y_{k+1}(n)=(2n+2k+1)Y_k(n)+(2n-1)Y_k(n-1).
+\end{equation}
+Taking the second relation at $k=n-1$ gives $2Y_n(n)=(4n-1)Y_{n-1}(n)+(2n-1)Y_{n-1}(n-1)$. Taking it at $(k,n)\to(n,n+1)$ and $(n-1,n+1)$, and eliminating $Y_{n+1}(n+1)$ and $Y_{n-1}(n+1)$ with the first relation, gives $(2n+1)Y_n(n+1)=(4n+1)Y_n(n)+2n^2Y_{n-1}(n)$. Hence the interleaved sequence $Z_{2n}=\frac{(2n)!}{n!}Y_n(n)$, $Z_{2n+1}=\frac{(2n+1)!}{n!}Y_n(n+1)$ satisfies $Z_j=(2j-1)Z_{j-1}+(j-1)^2Z_{j-2}$ for $j\ge2$, which is the recurrence for the numerators $A_j$ and denominators $B_j$ of Lagrange's fraction ($L_m=A_{m+1}/B_{m+1}$). The initial values agree: $(Z_0,Z_1)=(1,1)=(B_0,B_1)$ for $\mathcal D$ and $(0,1)=(A_0,A_1)$ for $\mathcal A$. So $Z_j(\mathcal A)=A_j$ and $Z_j(\mathcal D)=B_j$, and $A_{2n}/B_{2n}=\mathcal A_n(n)/\mathcal D_n(n)$, $A_{2n+1}/B_{2n+1}=\mathcal A_n(n+1)/\mathcal D_n(n+1)$, which is the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:legendre}
+$D_n(2n)=n!\,(-1)^nP_{2n}(i)$ and $D_n(2n+2)=n!\,i^{-2n-1}P_{2n+1}(i)$, with $P_N$ the Legendre polynomials; and on the diagonal $E(n,n)=n!\,I_n(2n)/D_n(2n)$.
+\end{corollary}
+\begin{proof}
+$\lambda_N=i^{-N}P_N(i)$ satisfies $(N+1)\lambda_{N+1}=(2N+1)\lambda_N+N\lambda_{N-1}$, so $N!\lambda_N$ obeys the recurrence of $B_N$ with the same initial values; combine with $B_{2n}=\frac{(2n)!}{n!}D_n(2n)$ and $B_{2n+1}=\frac{(2n+1)!}{n!}D_n(2n+2)$. The last formula is Lemma~\ref{lem:I}.
+\end{proof}
+By Corollary~\ref{cor:legendre}, Conjecture~\ref{conj:diag} below is a statement about $I_n(2n)$ and $P_{2n}(i)$ alone; the growth $|P_N(i)|^{1/N}\to1+\sqrt2$ already gives the rate $(\sqrt2-1)^{4n}$, and the constant needs the matching asymptotics of $I_n(2n)$, which we have not written out.
 
 \section{Convergence at every depth}
 
@@ -127,7 +167,7 @@ $\lambda$ & slope between $k=1000$ and $k=2000$ & $\Phi(\lambda)$ & difference\\
 \begin{corollary}[optimal split; conditional on Conjecture~\ref{conj:rate}]\label{cor:split}
 With total work $N=n+k$ and $n=\theta N$, the error decays like $\exp\bigl(-N(1-\theta)\Phi(\frac{2\theta}{1-\theta})\bigr)$. Since $\Phi'(\lambda)=\asinh(2/\lambda)$, the exponent is stationary when $\Phi(\lambda)=(\lambda+2)\Phi'(\lambda)$, i.e.\ $\asinh(\lambda/2)=\asinh(2/\lambda)$, i.e.\ $\lambda=2$: $n=k$. The optimal rate is $\frac12\Phi(2)=2\asinh1=\log(3+2\sqrt2)$ per unit of work.
 \end{corollary}
-Independently of the conjecture, a direct search (T2) over all splits of $N=1000$ and $N=2001$ finds the optimum at $n=500$ and $n=1001$. By Proposition~\ref{prop:lagrange} the optimal points are Lagrange's convergents.
+Independently of the conjecture, a direct search (T2) over all splits of $N=1000$ and $N=2001$ finds the optimum at $n=500$ and $n=1001$. By Theorem~\ref{prop:lagrange} the optimal points are Lagrange's convergents.
 
 \begin{conjecture}[diagonal constant]\label{conj:diag}
 $E(n,n)=\pi(\sqrt2-1)^{4n+1}\Bigl(1-\dfrac{1}{8\sqrt2\,n}+O(n^{-2})\Bigr)$. Equivalently $\pi/4-L_m\sim(-1)^{m+1}\pi(\sqrt2-1)^{2m+3}$ for odd $m$.
@@ -180,11 +220,11 @@ We computed $\varepsilon(x)$ exactly (compensated summation over all $4.1\times1
 
 \section{Pre-registered tests}\label{sec:prereg}
 
-The tests and tolerances were committed to the public repository before the confirmatory runs~\citep{NPrimeCode} (\texttt{docs/research/KERALA\_PREREG.md}; T9 in a dated addendum). T1 (diagonal constant at $n=2560,5120$): pass. T2 (optimal split at $N=1000,2001$): pass. T3 (fixed-$p$ law at $k=20000$, tolerance $10^{-3}$): fail at $p=0.37$, pass at the other three values. T4 (Proposition~\ref{prop:largep} at $p=10^4$): pass. T5 (Proposition~\ref{prop:series} for $k\le14$): pass. T6 (mean and variance of $Z$): pass. T7 ($P(x)>\pi/4$ at $\ge97\%$ of points): pass. T8 (correction helps at $\ge80\%$ of points): pass. T9 (rate function): pass. Proposition~\ref{prop:lagrange} was found after the tests were written and is reported as an exact verification, not a test.
+The tests and tolerances were committed to the public repository before the confirmatory runs~\citep{NPrimeCode} (\texttt{docs/research/KERALA\_PREREG.md}; T9 in a dated addendum). T1 (diagonal constant at $n=2560,5120$): pass. T2 (optimal split at $N=1000,2001$): pass. T3 (fixed-$p$ law at $k=20000$, tolerance $10^{-3}$): fail at $p=0.37$, pass at the other three values. T4 (Proposition~\ref{prop:largep} at $p=10^4$): pass. T5 (Proposition~\ref{prop:series} for $k\le14$): pass. T6 (mean and variance of $Z$): pass. T7 ($P(x)>\pi/4$ at $\ge97\%$ of points): pass. T8 (correction helps at $\ge80\%$ of points): pass. T9 (rate function): pass. Theorem~\ref{prop:lagrange} was found after the tests were written; version~1.0 reported it as an exact verification for $m\le240$, and version~1.1 proves it.
 
 \section{Conclusion}
 
-M\=adhava's three corrections are the beginning of a two-parameter family whose convergence is governed by one function, $\Phi(\lambda)=\int_0^\lambda\asinh(2/u)\,du$. The family's best member at every budget is Lagrange's continued fraction of 1776, so the Kerala construction, pushed to its optimum, meets the European one exactly; neither is faster than the other. The new statements here are the exact staircase identity (verified), the rate function, the fixed-$p$ law and the diagonal constant (conjectured, with numerical evidence), and a Kerala-style mean correction for Euler's prime product (heuristic under GRH and LI, tested to $10^{11}$). Open problems: prove Proposition~\ref{prop:lagrange} and Conjectures~\ref{conj:fixedp}--\ref{conj:diag}; find the second term at fixed small $p$; and determine the limiting distribution of the corrected Euler product exactly. Code: \texttt{nprime kerala} in~\citep{NPrimeCode} (about five minutes on four cores).
+M\=adhava's three corrections are the beginning of a two-parameter family whose convergence is governed by one function, $\Phi(\lambda)=\int_0^\lambda\asinh(2/u)\,du$. The family's best member at every budget is Lagrange's continued fraction of 1776, so the Kerala construction, pushed to its optimum, meets the European one exactly; neither is faster than the other. The new statements here are the staircase identity with Lagrange's fraction (proven, Theorem~\ref{prop:lagrange}), the remainder integral (Lemma~\ref{lem:I}), the rate function, the fixed-$p$ law and the diagonal constant (conjectured, with numerical evidence), and a Kerala-style mean correction for Euler's prime product (heuristic under GRH and LI, tested to $10^{11}$). Open problems: prove Conjectures~\ref{conj:fixedp}--\ref{conj:diag}; find the second term at fixed small $p$; and determine the limiting distribution of the corrected Euler product exactly. Code: \texttt{nprime kerala} in~\citep{NPrimeCode} (about five minutes on four cores).
 
 \begin{thebibliography}{99}\small
 \bibitem{ChenIsmail1998} Y.~Chen and M.~E.~H.~Ismail, Asymptotics of extreme zeros of the Meixner--Pollaczek polynomials, \emph{J. Comput. Appl. Math.} 82 (1997) 59--78.
