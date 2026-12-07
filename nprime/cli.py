@@ -16,7 +16,7 @@
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
-  nprime etime --out etime/              study T1b: V S. Nihal's "Emergence of Entropy based Time", tested
+  nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
 from __future__ import annotations
@@ -97,7 +97,7 @@ def main(argv=None):
     cd = sub.add_parser("candidates", help="phase 5: N Prime's own candidate equations N1-N4, scored and visualised")
     cd.add_argument("--out", default="candidates")
     cd.add_argument("--quick", action="store_true")
-    et = sub.add_parser("etime", help="study T1b: V S. Nihal's entropy-based time model, tested (path entropy, clocks, arrow, clock cost)")
+    et = sub.add_parser("etime", help="study T1b: entropy-based time in a cavity model (path entropy, clocks, arrow, clock cost)")
     et.add_argument("--out", default="etime")
 
     ar = sub.add_parser("arrow", help="study T1: time, entropy, structure, observation; primon gas; entropy of prime gaps")
