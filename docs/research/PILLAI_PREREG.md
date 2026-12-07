@@ -48,3 +48,7 @@ The H1 census showed that every c with no solution is ≡ 2 (mod 4) (Reble's rem
 H5 failed as written: the observed share of c ≡ 2 (mod 4) with a solution sits below 1 − e^{−λ} (worst bin 0.0302 > 0.03; 5.5σ in the top bin). Diagnosis on [10⁵, 10⁶]: the counts are over-dispersed (variance/mean 1.116) and the rate depends on c mod 9, 13, 25, 49 the way the local densities of y² = x³ + c say (mod 9: 5/3 for c ≡ 0, ±1 and 2/3 otherwise). A post hoc model gives the (2,3) pairs the local factor f(c) = ∏_{m ∈ {27, 25, 49, 13}} #{(x,y) mod m : y² − x³ ≡ c}/m (other pairs uniform) and fits every bin within 1.2σ; a wider product (adding 19, 31, 37, 43, 121, 169) over-corrects.
 
 **Hold-out test H5′ (fixed now, nothing changed after):** extend the census to c ≤ 4·10⁶ (values ≤ 10²¹) and, in 4 log-spaced bins over [10⁶, 4·10⁶], compare the observed share with the local model above, moduli exactly {27, 25, 49, 13}. Pass if every bin is within 3 standard errors and the variance/mean of the multiplicity on [10⁶, 4·10⁶] is within 0.02 of the model's value.
+
+## Amendment A4 (after H5′ passed, before this run, 5:06 PM ET)
+
+Second hold-out H5″, same rule and same moduli {27, 25, 49, 13}: census of c ≤ 10⁸ (values ≤ 10²¹), 6 log-spaced bins over [4·10⁶, 10⁸]; pass if every bin is within 3 standard errors of the local model and variance/mean on [10⁷, 10⁸] is within 0.02 of the model.
