@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{observation}{Observation}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\st}[1]{\textsc{#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.12}
+
+\title{Primes in nature are a sieve or a resonance:\\fault lines of natural prime detectors, the drifting clock sieve,\\and where primes do physical work}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 (v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Periodical cicadas, biological clocks, interfering waves, crystals and quantum-chaotic spectra are often said to ``know'' the prime numbers. We build a faithful numerical model of each, read off the arithmetic function it actually computes, and measure the size at which it stops identifying primes. Every model reduces to one of two known mechanisms: a \emph{periodic filter} (a sieve of Eratosthenes, realised in time, in phase or in Bragg peaks) or a \emph{spectral filter} (the explicit formula, with the nontrivial zeros of the Riemann zeta function as resonances). Each has a measured fault line: a sieve by periods up to $Q$ first fails at the square of the next prime, and a spectrum cut at height $T$ separates every integer only up to $x\approx T/4.9$. Spectra with the statistics of the zeros but not their positions (GUE, Poisson, shuffled) recover nothing; this surrogate test and the ranking form of the bandwidth law were reported first by Ebrahem (2026), and we present them as replications. Three results are, as far as we could find, new. (i)~A sieve run by free-running clocks with jitter $\sigma$ per tick first errs at $n^*\approx2.15\,\sigma^{-0.82}$; past that point its output becomes statistically independent of primality, so its error share is $b+\rho-2b\rho$ (with $b$ its own survivor density and $\rho$ the prime density) to within $0.013$ over $10^4\le n\le10^6$, which decays like $1.77/\ln n$ and appears as a slow 12--16\% plateau. (ii)~The bandwidth needed to separate every prime power from its neighbours is $T^*\approx4.9\,x^{1.00}$. (iii)~A normalised detector N6 that multiplies a wheel by the Gaussian-tapered zero sum scores primes near $1$ and prime powers $p^k$ near $1/k$; with 5{,}000 zeros it is exact below $3{,}061$, more than twice the range of the zeros alone, and past its range it fails almost only by missing primes. Reversing the question, we measure where engineered systems work better \emph{because} a size is prime (diffusers, coded apertures, Costas arrays, Zadoff--Chu sequences, Ramanujan graphs and codes on them) and find that in each case the prime enters as a field size or a Gauss sum, never through the positions of primes; we find no role for primes in dark energy or collider physics. Every claim is labelled by status and all code is open.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 11N05, 11M26 (primary); 11N35, 81Q50, 94A05. \quad \textbf{Keywords:} explicit formula, zeta zeros, sieve, random sieve, prime detection, quantum chaos, Ramanujan graphs, Zadoff--Chu sequences.
+
+\section{Introduction}\label{sec:intro}
+
+\paragraph{The question.} Claims that nature ``uses'' or ``computes'' the primes are common: periodical cicadas emerge after 13 or 17 years~\citep{Goles2001,Campos2004,Tanaka2009}, interference experiments factor numbers with Gauss sums~\citep{Mehring2007,Gilowski2008}, the primes show Bragg peaks like a quasicrystal~\citep{Torquato2018}, and the Riemann zeros behave like the energy levels of a chaotic quantum system~\citep{Montgomery1973,Odlyzko1987,BerryKeating1999}. Each of these is a statement about a \emph{mechanism}. If a system really computes the primes, it computes some function $f(n)$, and the function can be written down and tested: where is it exact, where does it fail, and does it contain anything that is not already in a classical method?
+
+\paragraph{Approach.} For each system we build a faithful numerical model, extract the function it computes, and score it against exact primality on a common harness: the first wrong call, the area under the ROC curve (AUC) for separating prime powers from the rest, and top-$k$ precision (the share of primes among the $k$ highest scores, with $k$ the number of primes in range). We then vary the one physical parameter that limits the system (predator periods, clock jitter, pulse count, wavenumber cut-off, spectral height) and fit the fault line. Section~\ref{sec:work} asks the reverse question: in which engineered systems does a prime size do real physical work, measured against non-prime designs of equal size?
+
+\paragraph{Status labels.} We separate replication from novelty with five labels. \st{Proven}: follows from a cited theorem. \st{Exact}: an exact computation over the stated range. \st{Empirical}: measured or fitted on the stated range; could change elsewhere. \st{Known}: the result already appears in the literature and we only measure it. \st{Candidate}: not found in the literature we searched, unverified by a specialist, not a claim of priority.
+
+\paragraph{Contributions.} (1)~A classification: every system we modelled is a periodic filter or a spectral filter, with no third mechanism found (Section~\ref{sec:two}); the ingredients are \st{Known}, the side-by-side measurement is ours. (2)~The drifting clock sieve, its fault law, and the explanation of its error plateau as decorrelation (Section~\ref{sec:clocks}, \st{Candidate}). (3)~The exact-separation bandwidth law $T^*\approx4.9\,x$ (Section~\ref{sec:spectral}, \st{Candidate}), next to the surrogate test and ranking law, which replicate Ebrahem~\citep{Ebrahem2026}. (4)~The normalised wheel-plus-zeros detector N6 and its behaviour in engineering use (Section~\ref{sec:n6}, \st{Candidate}). (5)~A measured list of physical systems in which a prime size is essential, and the negative finding that prime \emph{positions} do no work (Section~\ref{sec:work}, designs \st{Known}). Table~\ref{tab:novelty} in Section~\ref{sec:discussion} lists every claim with its status.
+
+\section{Methods}\label{sec:methods}
+
+\paragraph{Ground truth.} Primality and the von Mangoldt function $\Lambda$ come from an exact sieve. The first 5{,}000 nontrivial zeros $\tfrac12+i\gamma_j$ of $\zeta(s)$ ($\gamma_{5000}=T_{\max}=5447.862$) were computed with \texttt{mpmath}~\citep{mpmath} and cached; no prime table is stored.
+
+\paragraph{The spectral detector.} Differentiating the explicit formula $\psi(x)=x-\sum_\rho x^\rho/\rho-\log2\pi-\tfrac12\log(1-x^{-2})$~\citep{Riemann1859,Ingham1932} and keeping the zeros with a Gaussian taper gives a smoothed prime-power density
+\begin{equation}\label{eq:psiT}
+\psi'_T(x)=1-\frac{2}{\sqrt x}\sum_{0<\gamma\le T} e^{-4\gamma^2/T^2}\cos(\gamma\ln x),
+\end{equation}
+in which each prime power $m$ appears as a bump at $x=m$. For a spectrum $\{\gamma\}$ that is not the zeta zeros, (\ref{eq:psiT}) is the same detector fed with different resonances.
+
+\paragraph{Scores.} AUC and top-$k$ precision are computed against the indicator of prime powers ($\Lambda(n)>0$) in Section~\ref{sec:spectral}, and against primes for the sieve-type systems and N6. ``Exact up to $x$'' means every $n\le x$ is classified correctly.
+
+\paragraph{Reproducibility.} All numbers come from the open package \texttt{nprime}~\citep{nprime}: \texttt{nprime nature} (about one minute with 5{,}000 cached zeros), \texttt{nprime primeuses} (about four minutes) and \texttt{nprime practical} (21~s). The clock-sieve decorrelation test of Section~\ref{sec:clocks} is \url{docs/paper/nature/clock_plateau.py} (pure NumPy, about two minutes), and \url{make_figs.py} redraws every figure from the committed result files.
+
+\section{Two mechanisms}\label{sec:two}
+
+Table~\ref{tab:nature} summarises the six systems. We describe the periodic ones briefly, since their behaviour follows from sieve theory, and give detail only where a measurement is new.
+
+\begin{table}[t]
+\centering\small
+\caption{Natural systems reverse-engineered. Fault laws are \st{Empirical} fits on the stated ranges; ``Status'' refers to the fault result.}\label{tab:nature}
+\begin{tabularx}{\textwidth}{l L L L l}
+\toprule
+& System & Function it computes & Fault line (measured) & Status\\
+\midrule
+X1 & cicada broods vs predators & $\sum_{k\le K}\gcd(c,k)/k$; with all periods $<c$, Pillai's gcd sum & first non-prime winner $=(\text{next prime}>K)^2$ & \st{Known}\\
+X2 & clocks born at silence & sieve of Eratosthenes in time & $n^*\approx2.15\,\sigma^{-0.82}$; then independent of primality & \st{Candidate}\\
+X3 & truncated Gauss sums (NMR, cold atoms) & divisibility by a trial factor & ghost factors vanish at $M^*\approx0.81\,N^{0.27}$ & \st{Known}\\
+X4 & Bragg peaks $q\le Q$ & Hardy's Ramanujan-sum series, truncated & first false prime at $(\text{next prime}>Q)^2$ & \st{Known}\\
+X5 & quantum-chaos spectrum & explicit formula (\ref{eq:psiT}) & surrogates with the same statistics: chance & \st{Known}~\citep{Ebrahem2026}\\
+X6 & resonance bandwidth & cut-off $T$ needed at $n\sim x$ & separation $T^*\approx4.9\,x$; ranking $T\approx2.1\cdot2\pi x/\ln x$ & new / \st{Known}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{X1: cicadas.} A brood of period $c$ meets a predator of period $k$ once every $\operatorname{lcm}(c,k)$ years, i.e.\ $\gcd(c,k)/k$ times per emergence. With predators of every period $2\le k\le K$, the period that minimises meetings in a window is a number with no factor $\le K$; if $K\ge c-1$ the sum is Pillai's gcd-sum and the minimum is attained exactly at primes. With real predator cycles ($K=2$--$5$ years) selection picks numbers free of small factors, so the first non-prime winner is $(\text{next prime above }K)^2$: 49 for $K=5$, 121 for $K=8$, 169 for $K=12$ (\st{Exact}, windows up to 400). This is the predator--prey selection of Goles et al.\ and Campos et al.~\citep{Goles2001,Campos2004}, read as a sieve.
+
+\paragraph{X3: interference.} The truncated Gauss sum $A^{(M)}_N(\ell)=\frac1{M+1}\sum_{m=0}^{M}e^{2\pi i m^2N/\ell}$ has modulus $1$ when $\ell\mid N$; for other $\ell$ it is small only if the pulse number $M$ is large enough~\citep{Mehring2007,Gilowski2008}. Requiring every non-factor below $1/\sqrt2$ for $N$ with 3--8 digits gives $M^*=4,8,12,24,48,96$, a fit $M^*\approx0.81\,N^{0.27}$, in agreement with the published $N^{1/4}$ scaling~\citep{Mahesh2008} (\st{Known}). The mechanism is trial division by one factor at a time.
+
+\paragraph{X4: crystals.} Hardy's identity~\citep{Hardy1921}
+\begin{equation}\label{eq:hardy}
+\frac{\varphi(n)}{n}\Lambda(n)=\sum_{q\ge1}\frac{\mu(q)}{\varphi(q)}c_q(n),
+\end{equation}
+with Ramanujan sums $c_q(n)$, writes the primes as a superposition of periodic waves; the $q$-th term contains exactly the Bragg peaks at wavenumbers $a/q$ that Torquato, Zhang and de Courcy-Ireland found in the structure factor of the primes~\citep{Torquato2018}. Truncating at $q\le Q$ (a crystal with finite resolution) gives AUC $0.78,0.91,0.97,0.997$ for $Q=2,6,30,100$ on $n\le20{,}000$, and the first composite that scores like a prime is the square of the next prime above $Q$: $9,49,121,961,3721,10201$ for $Q=2,6,10,30,60,100$ (\st{Exact}). Any sieve by primes $\le Q$ must fail there (\st{Proven}).
+
+\paragraph{Result.} X1--X4 are periodic filters: each removes multiples of small periods and fails at the first number all of whose prime factors exceed its largest period. X5 and X6 are spectral filters. We found no natural system whose function is neither. This classification is \st{Known} in its parts; what we add is that the reduction is explicit for each model and the fault lines are measured on one harness (Figure~\ref{fig:mech}).
+
+\section{The drifting clock sieve}\label{sec:clocks}
+
+\begin{definition}[clock sieve]
+Time advances in unit steps $n=2,3,\dots$. If no clock ticks at step $n$, a new clock is born there with period $n$, and $n$ is declared prime. A clock born at $p$ ticks at $t_{j}=p+\sum_{i\le j}p(1+\sigma\varepsilon_i)$ with independent $\varepsilon_i\sim\mathcal N(0,1)$ (a free-running oscillator, so phase errors accumulate as a random walk), and a tick covers the step nearest to it.
+\end{definition}
+
+With $\sigma=0$ this is the sieve of Eratosthenes run in time, and it is exact for every $n$. It is the natural model of a population of biological oscillators that are each started by a silence; we know of no earlier treatment of it.
+
+\paragraph{Fault law.} For $\sigma\in\{10^{-3},3\cdot10^{-3},10^{-2},3\cdot10^{-2}\}$ and $n\le10^6$, the first wrong call is at $n^*=587,313,61,46$; a least-squares fit gives
+\begin{equation}\label{eq:clock}
+n^*\approx2.15\,\sigma^{-0.82}\qquad(\text{\st{Empirical}, four jitter values}),
+\end{equation}
+above the one-tick bound $1/(2\sigma)$ (a single tick of a clock of period $p$ drifts by half a step once $p\sigma\approx\tfrac12$) because a wrong call needs both a drifted tick and a composite that no other clock covers (Figure~\ref{fig:clocks}a). Animal interval timing has a coefficient of variation of about $0.1$--$0.3$ (the scalar property~\citep{Gibbon1977}); by (\ref{eq:clock}), a biological clock sieve would fail by $n\approx5$--$15$. Periodical cicadas, whose cycles of 13 and 17 years sit just above this range, therefore need an external count (such as host-tree cycles) rather than an internal oscillator, consistent with field evidence~\citep{Karban2000}.
+
+\paragraph{After the fault line.} In every run the share of wrong calls appears to settle at 12--16\%, whatever $\sigma$. The explanation is decorrelation. Once a clock's phase has wandered by more than one step, its ticks fall on residues that no longer track multiples of its period, and the clocks behave like the random sieve of Hawkins~\citep{Hawkins1958}, in which each survivor $p$ removes later numbers with probability $1/p$. Let $b(n)$ be the local density of born clocks and $\rho(n)\approx1/\ln n$ the prime density.
+
+\begin{observation}[\st{Candidate}, \st{Empirical}]\label{obs:indep}
+Past the fault line, being born and being prime are statistically independent: in 16 logarithmic bins with $10^4\le n\le10^6$ and $\sigma\in\{3\cdot10^{-3},10^{-2},3\cdot10^{-2}\}$ the density of numbers that are both born and prime equals $b\rho$ within sampling noise, and the share of wrong calls equals $b+\rho-2b\rho$ to within $0.013$ (to within $0.004$ in the top three bins). The born density is $b\approx(0.66\text{--}0.80)/\ln n$, so the error share is
+\[
+\varepsilon(n)\approx\frac{1.77}{\ln n}-\frac{1.5}{\ln^2 n},
+\]
+which falls from $0.16$ at $n\approx10^4$ to $0.12$ at $n\approx7.5\times10^5$.
+\end{observation}
+
+So the plateau is not a constant: it is the slow $1/\ln n$ decay of two independent sparse sets of comparable density (Figure~\ref{fig:clocks}b). The jitter only decides \emph{where} the sieve decorrelates; after that, all memory of the primes is lost. A proof of Observation~\ref{obs:indep} would need the phase random walk to equidistribute the clocks' residues modulo every small prime, which we expect but have not shown. The survivor density of Hawkins' sieve is asymptotically $1/\ln n$~\citep{Hawkins1958,Wunderlich1974}; our measured $b\ln n$ rises from about $0.66$ to $0.80$ over the range and may approach $1$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_clocks.pdf}
+\caption{The drifting clock sieve. (a) First wrong call against jitter, with the fit (\ref{eq:clock}) and the one-tick bound. (b) Share of wrong calls in logarithmic bins (dots) and the independence prediction $b+\rho-2b\rho$ computed from the same run (lines); the dotted curve is $1.77/\ln n$.}\label{fig:clocks}
+\end{figure}
+
+\section{Spectral filters: replication and the separation law}\label{sec:spectral}
+
+\paragraph{X5: positions, not statistics (replication).} Feeding (\ref{eq:psiT}) with the first 5{,}000 zeta zeros separates every prime power $n\le600$ from the rest (AUC $1.000$, precision $1.000$). Feeding it with 5{,}000 levels that have the zeros' mean density and either GUE, Poisson or shuffled-spacing statistics gives precision $0.26$, $0.27$ and $0.22$ (AUC $0.51$, $0.52$, $0.48$): chance (Figure~\ref{fig:spectral}a). Displacing each true zero by a Gaussian error of $\epsilon$ mean spacings leaves precision $1.00$ up to $\epsilon=0.01$, $0.99$ at $0.03$ and $0.94$ at $0.1$, and destroys it at $0.3$ (precision $0.48$; Figure~\ref{fig:spectral}b). The arithmetic is in the exact positions of the zeros; random-matrix statistics carry none of it. \textbf{This surrogate test was reported first by Ebrahem}~\citep{Ebrahem2026} (GUE AUC $0.504$, Poisson $0.503$ with 1{,}000 zeros), twelve days before our run; our result is an independent replication with a different detector and five times as many zeros (\st{Known}).
+
+\paragraph{X6: how many zeros.} For windows $[0.9x,1.1x]$ we find the smallest cut-off $T$ at which the detector reaches each criterion (Figure~\ref{fig:spectral}c).
+\begin{itemize}\itemsep0pt
+\item \emph{Ranking} (AUC $\ge0.90$): $T\approx2.1\cdot2\pi x/\ln x$, the median over ten windows $30\le x\le3000$. Ebrahem reports the same law in the form $x/\ln x\approx0.97\,T/2\pi$~\citep{Ebrahem2026}; our constant is about twice his, as expected because the taper $e^{-4\gamma^2/T^2}$ halves the effective bandwidth. \st{Known}; ours is a replication.
+\item \emph{Separation} (top-$k$ precision $\ge0.99$, i.e.\ every prime power above every neighbour): $T^*\approx4.9\,x^{1.00}$, fitted on the six windows $30\le x\le700$ reachable with 5{,}000 zeros. \st{Candidate}, \st{Empirical}.
+\end{itemize}
+The two laws differ by a factor $\ln x$, as they should: ranking needs the bumps to stand above the background on average, which a bandwidth of order $x/\ln x$ (the mean prime spacing in frequency) supplies, while separation needs the bump at $n$ to be narrower than the distance $1$ to its neighbours, which in the variable $\ln x$ is $1/x$ and therefore needs $T\propto x$. Ebrahem's noise law $\sigma\approx0.675\,n/(T/2\pi)$ implies $T\propto n$ for a fixed margin, consistent with ours; we did not find the separation threshold or its constant stated.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_spectral.pdf}
+\caption{Spectral filters. (a) Top-$k$ precision for prime powers $n\le600$ from 5{,}000 zeta zeros and from surrogate spectra with the same density (replicating~\citep{Ebrahem2026}). (b) Precision when each zero is displaced by a Gaussian error, in units of the local mean spacing (the left-most point is $\epsilon=0$). (c) Cut-off $T$ needed at $n\sim x$: separation (red) and ranking (blue).}\label{fig:spectral}
+\end{figure}
+
+\section{N6: a normalised wheel-plus-zeros detector}\label{sec:n6}
+
+The two mechanisms fail in complementary ways: a sieve by primes $\le Q$ is exact and cheap but stops at $(\text{next prime})^2$, while the spectral detector is exact only for $x\lesssim T/4.9$ but needs no factor list. N6 uses each where it works.
+
+\begin{definition}[N6]
+For $Q\ge2$ and zeros up to height $T$, let
+\begin{equation}\label{eq:n6}
+S_T(n)=\bigl(\psi'_T(n)-1\bigr)\,\frac{4\sqrt\pi\,n}{T\ln n},\qquad
+\mathrm{N6}(n)=\mathbf 1\bigl[\gcd(n,Q\#)=1\ \text{or}\ n\le Q\bigr]\cdot S_T(n),
+\end{equation}
+and call $n$ prime when $\mathrm{N6}(n)>\tfrac12$.
+\end{definition}
+
+\paragraph{Normalisation.} With the taper in (\ref{eq:psiT}), the zero sum turns a prime power $m$ into a Gaussian bump in $\ln x$ whose peak height is $\frac{\Lambda(m)}{m}\cdot\frac{T}{4\sqrt\pi}$ (the integral of the taper $e^{-4\gamma^2/T^2}$ over all real $\gamma$, $\sqrt\pi\,T/2$, divided by $2\pi$). Multiplying by $4\sqrt\pi\,n/(T\ln n)$ therefore gives $S_T(p)\approx1$ at a prime and $S_T(p^k)\approx1/k$ at a prime power, and about $0$ elsewhere, so the threshold $\tfrac12$ has a meaning independent of $n$ and $T$. We did not find this normalisation stated; its ingredients (the explicit formula, the Gaussian window~\citep{Ingham1932} and the wheel) are classical, and we label N6 a \st{Candidate} construction, not new mathematics.
+
+\paragraph{Range.} With $K=5{,}000$ zeros ($T=5447.9$) on $n\le6{,}000$ (Figure~\ref{fig:mech}b):
+\begin{itemize}\itemsep0pt
+\item zeros alone ($Q=0$): first error at $1{,}428\approx T/3.8$, 533 errors;
+\item N6 with $Q=7$, $31$ or $97$: exact below $3{,}061\approx0.56\,T$, 148--150 errors, all but at most two of them missed primes (\st{Exact}).
+\end{itemize}
+The wheel more than doubles the exact range at no cost: it removes every composite with a small factor, so the spectral half only has to separate primes from products of large primes, which are rarer and sparser. Past $0.56\,T$ the errors come from neighbouring bumps blurring together, and the remaining false primes at small $K$ are squares $p^2$ just above $Q$, which score exactly $\tfrac12$ by construction (for $K=1{,}000$ and $Q=31$, the only false primes below $3{,}500$ are $37^2$ and $47^2$).
+
+\paragraph{N6 in engineering use.} Several standards fix sizes that must be prime (Section~\ref{sec:work}). Used as a primality oracle for those sizes, N6 with $Q=31$ classifies every fixed standard size correctly from $K=1{,}000$ zeros on (LTE/NR PRACH root lengths 139, 571, 839 and 1151; Schroeder diffusers 7--31; MURA apertures 5--61; Welch--Costas primes 11--61; LPS parameters up to 73), and picks the correct Zadoff--Chu uplink length (the largest prime below $12N_{\mathrm{RB}}$~\citep{TS36211}) for $96\%$ of allocations $3\le N_{\mathrm{RB}}\le275$ with $K=5{,}000$ (all up to 255). Because its errors past range are almost all misses, a wrong pick returns a smaller prime, which is still a valid length; with $K=5{,}000$ it never returned a composite below $3{,}500$. It is, however, about $100$ times slower than a Miller--Rabin test (96~$\mu$s against $0.84$~$\mu$s per decision in the same Python environment), so in practice Miller--Rabin should be used; the value of N6 is as an explicit, measurable demonstration that the two mechanisms are complementary. (\st{Exact} on the stated ranges.)
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig3_two_mechanisms.pdf}
+\caption{The two mechanisms and their fault lines (shared with~\citep{Sulaiman2026synth}). (a) A periodic filter that keeps Bragg peaks $q\le Q$ first calls a composite prime at the square of the next prime above $Q$. (b) A spectral filter from 5{,}000 zeta zeros classifies every $n<1{,}428$; adding a wheel ($Q=7$, N6) extends this to $3{,}060$. Zero error is drawn at $10^{-4}$.}\label{fig:mech}
+\end{figure}
+
+\section{Where primes do physical work}\label{sec:work}
+
+We now ask the opposite question: where does a device work better \emph{because} it is built from a prime, measured against non-prime designs of equal size and cost? All designs below are \st{Known}; the comparisons are our measurements (Table~\ref{tab:work}).
+
+\begin{table}[t]
+\centering\small
+\caption{Prime designs against non-prime designs of equal size (\st{Exact} or \st{Empirical} as stated in the text).}\label{tab:work}
+\begin{tabularx}{\textwidth}{l L L L}
+\toprule
+& System & Prime design & Result against non-prime designs\\
+\midrule
+X9 & acoustic diffuser & wells $n^2\bmod p$~\citep{Schroeder1975} & prime $p$: every lobe gets exactly $1/p$ of the energy at every harmonic below $p$ ($|G|=\sqrt p$); composite $N$ collapses to a mirror at harmonics sharing a factor\\
+X10 & coded-aperture telescope & MURA $61\times61$~\citep{GottesmanFenimore1989} & side lobes exactly $0$; star-field SNR $176$ against $17$ (random mask) and $3.2$ (squares mod 60)\\
+X11 & radar/sonar frequency hopping & Welch--Costas from a primitive root mod 31~\citep{Costas1984,GolombTaylor1984} & at most one coincidence under every time--Doppler shift (checked for all primes 5--61); random permutations: worst 3.9 on average; chirp: 29\\
+X13 & 4G/5G random access & Zadoff--Chu of prime length~\citep{Chu1972} & every pair of roots cross-correlates at exactly $1/\sqrt N$; composite $N<80$: worst pair $0.38$--$0.58$\\
+X7 & networks, 12{,}180 nodes, degree 6 & LPS Ramanujan graph $X^{5,29}$~\citep{LPS1988} & spectral gap $0.260$ (random regular $0.254$, cubic lattice $0.012$, small-world $0.029$)\\
+X12 & cycle codes on graphs & bits on edges of $X^{5,13}$, $X^{5,29}$ & minimum distance $=$ girth $=8$, $9$ against $3$ for random 6-regular graphs of the same size and rate $2/3$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{The prime is a field size.} In X9, X10, X11 and X13 the prime is essential: a composite size breaks the design, and the reason is always the same. Quadratic-residue diffusers and Zadoff--Chu sequences rely on the quadratic Gauss sum having modulus exactly $\sqrt p$ for every nonzero frequency, which fails at frequencies sharing a factor with a composite modulus; for a Zadoff--Chu length $N$ the worst cross-correlation becomes $1/\sqrt{s}$ with $s$ the smallest prime factor of $N$ (Figure~\ref{fig:work}a; e.g.\ $0.186$ against $0.035$ at $N=841=29^2$). MURA masks and Welch--Costas arrays need the multiplicative group modulo $p$ to be cyclic with a primitive root. In every case the system uses the arithmetic of $\mathbb Z/p\mathbb Z$, not the location of primes among the integers.
+
+\paragraph{The prime is a certificate.} For networks the prime construction is excellent but not unique: LPS graphs meet the Ramanujan bound $2\sqrt{d-1}$ by Deligne's theorem~\citep{LPS1988}, while random regular graphs are nearly Ramanujan with high probability~\citep{Friedman2008}, and bipartite Ramanujan graphs exist in every degree without primes~\citep{MSS2015}. We measure a gap of $0.260$ against $0.254$ for a random graph of the same size. The difference appears in girth: as codes, the LPS graphs give minimum distance 8--9 against 3 for random graphs, and under erasure the prime graph recovers every message up to $15\%$ erased bits, where the random graph already loses some at $10\%$ (Figure~\ref{fig:work}b). The primes supply a deterministic, certified construction.
+
+\paragraph{Prime positions do no work.} Using the primes themselves as a design (rather than a prime size) does not help in any case we tried. Radar pulses placed at prime times have worst side lobe $12$ (31 pulses) against $3.4$ for random positions, while the prime-built Golomb ruler (Erd\H{o}s--Tur\'an) reaches the ideal $1$; for multi-PRF range resolution, sets of consecutive integers beat sets of primes, coprimality rather than primality is what matters, and with $\pm1$-bin noise every pairwise-coprime set fails while common-factor (robust CRT) sets survive; a filter bank whose rates are the zeta zeros has less cross-talk than GUE or Poisson rates but far more than uniform spacing (\st{Empirical}).
+
+\paragraph{Negative findings.} We found no role for primes in dark energy, the cosmic web or particle cascades. Zeta regularisation appears in Casimir-energy calculations~\citep{Elizalde1994}, but it uses the analytic continuation of $\zeta$, not the primes. In collider work primes appear only in the simulation: Geant4's default MIXMAX generator works modulo the Mersenne prime $2^{61}-1$~\citep{Savvidy2015}, and the Mersenne Twister has period $2^{19937}-1$~\citep{Matsumoto1998}. That is engineering, not nature.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig4_work.pdf}
+\caption{Primes at work. (a) Worst cross-correlation between Zadoff--Chu roots: prime lengths sit exactly on $1/\sqrt N$, composite lengths do not. (b) Erasure decoding of cycle codes on an LPS prime graph and on a random 6-regular graph of the same size (40 trials per point).}\label{fig:work}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{One picture.} The primes can be found from the outside in two ways: by removing everything that has a small period (a sieve, which is local in the integers) or by listening to the right set of frequencies (the zeros, which are local in $\ln x$). Every natural or laboratory system we examined does one of the two, and its limit is set by the largest period it can hold or the highest frequency it can resolve: $(\text{next prime}>Q)^2$ for a sieve, and $x\approx T/4.9$ for full separation by a spectrum. A drifting sieve does not degrade gracefully: past its fault line it forgets the primes entirely (Observation~\ref{obs:indep}), which is why living clocks are a poor place to look for prime arithmetic.
+
+\paragraph{Answering ``why look for primes?''} In engineering the answer is narrow and precise: when a design needs a finite field or a Gauss sum of exact modulus, a prime size is essential and a composite fails measurably. The positions of the primes, the zeros' statistics and the primes as a sequence of numbers are not used by any system we found.
+
+\paragraph{What is new.} Table~\ref{tab:novelty} lists every claim. Most of the paper measures known mathematics. What we did not find in the literature, within our searches, is: the drifting clock sieve with its fault law and the decorrelation explanation of its error share; the exact-separation bandwidth law $T^*\approx4.9\,x$; and the normalised N6 score with its measured range and fail-safe behaviour. Each needs checking by specialists before any claim of priority. The surrogate test and the ranking law replicate Ebrahem~\citep{Ebrahem2026}.
+
+\begin{table}[h]
+\centering\small
+\caption{Claims and their status.}\label{tab:novelty}
+\begin{tabularx}{\textwidth}{L l l}
+\toprule
+Claim & Section & Status\\
+\midrule
+Each natural model is a periodic or a spectral filter & \ref{sec:two} & \st{Known} parts, measured\\
+Cicada, Gauss-sum and Bragg fault lines & \ref{sec:two} & \st{Known} / \st{Proven}\\
+Clock-sieve fault law $n^*\approx2.15\,\sigma^{-0.82}$ & \ref{sec:clocks} & \st{Candidate}, \st{Empirical}\\
+Clock sieve becomes independent of primality; error $\approx b+\rho-2b\rho\approx1.77/\ln n$ & \ref{sec:clocks} & \st{Candidate}, \st{Empirical}\\
+Surrogate spectra (GUE, Poisson, shuffled) recover nothing & \ref{sec:spectral} & \st{Known} (Ebrahem 2026), replicated\\
+Ranking law $T\approx2.1\cdot2\pi x/\ln x$ & \ref{sec:spectral} & \st{Known} (Ebrahem 2026), replicated\\
+Separation law $T^*\approx4.9\,x^{1.00}$ & \ref{sec:spectral} & \st{Candidate}, \st{Empirical}\\
+N6 normalisation (prime $\approx1$, $p^k\approx1/k$); exact below $3{,}061$ with 5{,}000 zeros & \ref{sec:n6} & \st{Candidate}; range \st{Exact}\\
+N6 correct for all standardised prime sizes from $K=1{,}000$; fails safe & \ref{sec:n6} & \st{Exact} on range\\
+Prime size essential in diffusers, MURA, Costas, Zadoff--Chu & \ref{sec:work} & \st{Known} designs, measured\\
+Prime positions give no advantage in the designs tested & \ref{sec:work} & \st{Empirical}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Limitations.} The fits use few points (four jitter values, six windows) and small ranges, limited by 5{,}000 zeros; larger zero tables (e.g.\ Odlyzko's) would test the separation law further. The cicada and clock models are idealised. The cosmic-web network in our study was a filament proxy, not a cosmological simulation, and is not reported here.
+
+\section*{Code and data availability}
+Code: \url{https://github.com/nihalunfc/nprime} (MIT licence). Commands: \texttt{nprime nature} (Sections~\ref{sec:two}--\ref{sec:n6}), \texttt{nprime primeuses} and \texttt{nprime practical} (Sections~\ref{sec:n6}--\ref{sec:work}); \url{docs/paper/nature/clock_plateau.py} (Observation~\ref{obs:indep}); \url{docs/paper/nature/make_figs.py} (figures). Results are in \url{docs/results/P7_nature.json}, \url{P7_uses.json} and \url{P7_clock_plateau.json}. Interactive figures and plain-language explanations: \url{https://nihalsulaiman.com/n-prime/nature/}. Text and figures CC BY 4.0.
+
+\section*{Acknowledgements}
+Computations and drafting were assisted by an AI system (Claude, Anthropic); the author is responsible for the content.
+
+\begin{thebibliography}{99}\small\itemsep1pt
+\bibitem{Goles2001} E.~Goles, O.~Schulz and M.~Markus, Prime number selection of cycles in a predator--prey model, Complexity \textbf{6}(4), 33--38 (2001).
+\bibitem{Campos2004} P.~R.~A.~Campos, V.~M.~de Oliveira, R.~Giro and D.~S.~Galv\~ao, Emergence of prime numbers as the result of evolutionary strategy, Phys.\ Rev.\ Lett.\ \textbf{93}, 098107 (2004).
+\bibitem{Tanaka2009} Y.~Tanaka, J.~Yoshimura, C.~Simon, J.~R.~Cooley and K.~Tainaka, Allee effect in the selection for prime-numbered cycles in periodical cicadas, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{106}, 8975--8979 (2009).
+\bibitem{Mehring2007} M.~Mehring, K.~M\"uller, I.~Sh.~Averbukh, W.~Merkel and W.~P.~Schleich, NMR experiment factors numbers with Gauss sums, Phys.\ Rev.\ Lett.\ \textbf{98}, 120502 (2007).
+\bibitem{Gilowski2008} M.~Gilowski, T.~Wendrich, T.~M\"uller, Ch.~Jentsch, W.~Ertmer, E.~M.~Rasel and W.~P.~Schleich, Gauss sum factorization with cold atoms, Phys.\ Rev.\ Lett.\ \textbf{100}, 030201 (2008).
+\bibitem{Mahesh2008} X.~Peng and D.~Suter, NMR implementation of factoring large numbers with Gauss sums: suppression of ghost factors, arXiv:0803.3396 (2008); the $N^{1/4}$ scaling is due to \v{S}tef\v{a}\v{n}\'ak et al., cited there.
+\bibitem{Torquato2018} S.~Torquato, G.~Zhang and M.~de Courcy-Ireland, Uncovering multiscale order in the prime numbers via scattering, J.\ Stat.\ Mech.\ 093401 (2018); arXiv:1802.10498.
+\bibitem{Hardy1921} G.~H.~Hardy, Note on Ramanujan's trigonometrical function $c_q(n)$ and certain series of arithmetical functions, Proc.\ Cambridge Philos.\ Soc.\ \textbf{20}, 263--271 (1921).
+\bibitem{Montgomery1973} H.~L.~Montgomery, The pair correlation of zeros of the zeta function, Proc.\ Sympos.\ Pure Math.\ \textbf{24}, 181--193 (1973).
+\bibitem{Odlyzko1987} A.~M.~Odlyzko, On the distribution of spacings between zeros of the zeta function, Math.\ Comp.\ \textbf{48}, 273--308 (1987).
+\bibitem{BerryKeating1999} M.~V.~Berry and J.~P.~Keating, The Riemann zeros and eigenvalue asymptotics, SIAM Rev.\ \textbf{41}, 236--266 (1999).
+\bibitem{Riemann1859} B.~Riemann, \"Uber die Anzahl der Primzahlen unter einer gegebenen Gr\"osse, Monatsber.\ Berliner Akad.\ (1859).
+\bibitem{Ingham1932} A.~E.~Ingham, \emph{The Distribution of Prime Numbers} (Cambridge University Press, 1932).
+\bibitem{Ebrahem2026} Ebrahem, preprint, Research Square rs-11849960 (25 November 2026), not peer reviewed.
+\bibitem{mpmath} The mpmath development team, mpmath: a Python library for arbitrary-precision floating-point arithmetic, \url{https://mpmath.org}.
+\bibitem{nprime} N.~V.~Sulaiman, \texttt{nprime}: open tools for the N~Prime study, \url{https://github.com/nihalunfc/nprime} (2026).
+\bibitem{Sulaiman2026synth} N.~V.~Sulaiman, Where formulas for the primes fail: a computational fault atlas, two natural mechanisms, and the limits of a useful formula, preprint (2026), \url{https://nihalsulaiman.com/n-prime/paper/}.
+\bibitem{Gibbon1977} J.~Gibbon, Scalar expectancy theory and Weber's law in animal timing, Psychol.\ Rev.\ \textbf{84}, 279--325 (1977).
+\bibitem{Karban2000} R.~Karban, C.~A.~Black and S.~A.~Weinbaum, How 17-year cicadas keep track of time, Ecol.\ Lett.\ \textbf{3}, 253--256 (2000).
+\bibitem{Hawkins1958} D.~Hawkins, The random sieve, Math.\ Mag.\ \textbf{31}, 1--3 (1958).
+\bibitem{Wunderlich1974} M.~C.~Wunderlich, A probabilistic setting for prime number theory, Acta Arith.\ \textbf{26}, 59--81 (1974).
+\bibitem{TS36211} 3GPP TS 36.211, Evolved Universal Terrestrial Radio Access (E-UTRA); Physical channels and modulation, \S5.5.1 and \S5.7.2.
+\bibitem{Schroeder1975} M.~R.~Schroeder, Diffuse sound reflection by maximum-length sequences, J.\ Acoust.\ Soc.\ Am.\ \textbf{57}, 149--150 (1975).
+\bibitem{GottesmanFenimore1989} S.~R.~Gottesman and E.~E.~Fenimore, New family of binary arrays for coded aperture imaging, Appl.\ Opt.\ \textbf{28}, 4344--4352 (1989).
+\bibitem{Costas1984} J.~P.~Costas, A study of a class of detection waveforms having nearly ideal range--Doppler ambiguity properties, Proc.\ IEEE \textbf{72}, 996--1009 (1984).
+\bibitem{GolombTaylor1984} S.~W.~Golomb and H.~Taylor, Constructions and properties of Costas arrays, Proc.\ IEEE \textbf{72}, 1143--1163 (1984).
+\bibitem{Chu1972} D.~C.~Chu, Polyphase codes with good periodic correlation properties, IEEE Trans.\ Inf.\ Theory \textbf{18}, 531--532 (1972).
+\bibitem{LPS1988} A.~Lubotzky, R.~Phillips and P.~Sarnak, Ramanujan graphs, Combinatorica \textbf{8}, 261--277 (1988).
+\bibitem{Friedman2008} J.~Friedman, A proof of Alon's second eigenvalue conjecture and related problems, Mem.\ Amer.\ Math.\ Soc.\ \textbf{195}, no.~910 (2008).
+\bibitem{MSS2015} A.~W.~Marcus, D.~A.~Spielman and N.~Srivastava, Interlacing families I: bipartite Ramanujan graphs of all degrees, Ann.\ of Math.\ \textbf{182}, 307--325 (2015).
+\bibitem{Elizalde1994} E.~Elizalde, S.~D.~Odintsov, A.~Romeo, A.~A.~Bytsenko and S.~Zerbini, \emph{Zeta Regularization Techniques with Applications} (World Scientific, 1994).
+\bibitem{Savvidy2015} K.~G.~Savvidy, The MIXMAX random number generator, Comput.\ Phys.\ Commun.\ \textbf{196}, 161--165 (2015).
+\bibitem{Matsumoto1998} M.~Matsumoto and T.~Nishimura, Mersenne twister: a 623-dimensionally equidistributed uniform pseudo-random number generator, ACM Trans.\ Model.\ Comput.\ Simul.\ \textbf{8}, 3--30 (1998).
+\end{thebibliography}
+
+\end{document}
