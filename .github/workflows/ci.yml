@@ -21,6 +21,8 @@ jobs:
           nprime constants --quick --out /tmp/c
           nprime constmap --results /tmp/c/results.json --out /tmp/cm
           node web/constmap/test.cjs /tmp/cm/map-data.json
+      - name: gap entropy (quick windows, sieve + BPSW)
+        run: nprime gapentropy --quick --out /tmp/ge
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
   lab3d:

@@ -18,6 +18,8 @@
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
+  nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
+  nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
 from __future__ import annotations
@@ -102,6 +104,13 @@ def main(argv=None):
     et.add_argument("--out", default="etime")
     ep = sub.add_parser("etime-paper", help="figures for the entropy-based time paper (vector PDFs, journal style)")
     ep.add_argument("--out", default="docs/paper/entropic-time/figs")
+
+    ge_ = sub.add_parser("gapentropy", help="study T1c: entropy deficit of prime gaps, limit D, three-point model, windows to 10^30 (sieve + BPSW)")
+    ge_.add_argument("--out", default="gapentropy")
+    ge_.add_argument("--quick", action="store_true")
+    gp = sub.add_parser("gapentropy-paper", help="figures, number macros and table for the gap-entropy paper")
+    gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
+    gp.add_argument("--out", default="docs/paper/gap-entropy")
 
     ar = sub.add_parser("arrow", help="study T1: time, entropy, structure, observation; primon gas; entropy of prime gaps")
     ar.add_argument("--out", default="arrow")
@@ -228,6 +237,14 @@ def main(argv=None):
         from .entropic_time import run as run_etime
         R = run_etime(args.out)
         print(f"figures et01-et12 and results.json in {args.out}/  [{R['seconds']} s]")
+    elif args.cmd == "gapentropy":
+        from .gapentropy import run as run_ge
+        R = run_ge(args.out, quick=args.quick)
+        print(f"D = {R['D']['bits']} bits; {len(R['windows'])} windows; gapentropy.json in {args.out}/")
+    elif args.cmd == "gapentropy-paper":
+        from .paper_gapentropy import run as run_gp
+        run_gp(args.results, args.out)
+        print(f"figures, numbers.tex and table.tex in {args.out}/")
     elif args.cmd == "arrow":
         from .arrow import run as run_arrow
         R = run_arrow(args.out, quick=args.quick)
