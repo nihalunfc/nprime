@@ -63,7 +63,7 @@ share that ever comes back to the small numbers falls as a power of the start, n
 ½θ^−r + ½·2^r = 1 (the Cramér–Lundberg root of the walk). For 5x+1 this gives 1 − r = 0.6505,
 which is exactly the exponent η₅ that Kontorovich and Lagarias derived for 5x+1 by a different route
 (the inverse-tree branching walk); the family view extends it to every θ > 2 and the measurements
-confirm it across the range. F1 failed its own 90% bar: the errors sit at θ > 1.59 and grow toward 2,
+confirm it across the range. F1 failed its own 90% bar: the errors sit at two resonant multipliers (1.188, 1.413, see section 3) and at θ > 1.59, growing toward 2,
 where 2 million starts are not enough (the orbits get long) and resonant cycles (section 3) stop some
 orbits early.
 
