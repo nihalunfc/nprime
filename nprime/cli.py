@@ -24,10 +24,13 @@
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime rtime --out rtime/              study T1c: record time and Loschmidt's paradox
+  nprime chakravala --out chakravala/    phase 7E: chakravala vs continued fractions, log2(phi) law, Bhaskara midpoint
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
   nprime navier --out navier/            Navier-Stokes blow-up probe (1D CLM family, Hou-Luo wall model, 3D Taylor-Green)
+  nprime pillai --out pillai/            study P8: Pillai's conjecture with data (census, counting law, gaps, occupancy)
+  nprime bosesaha --out bosesaha/        study B1: Bose condensation of prime factors into 2, Saha ladder, Fermi sea, NIST tests
   nprime erdos --out erdos/              open Erdős problems #375 #458 #677 #850 by exhaustive computation (--quick for CI)
   nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
   nprime collatz --out collatz/          study C: Collatz (3x+1) as an emergent system: theta family, tree, entropy
@@ -143,6 +146,11 @@ def main(argv=None):
     ge_ = sub.add_parser("gapentropy", help="study T1c: entropy deficit of prime gaps, limit D, three-point model, windows to 10^30 (sieve + BPSW)")
     ge_.add_argument("--out", default="gapentropy")
     ge_.add_argument("--quick", action="store_true")
+    bs_ = sub.add_parser("bosesaha", help="study B1: Bose and Saha counting in the integers (condensation into 2, Saha ladder, Fermi sea, NIST)")
+    bs_.add_argument("--out", default="bosesaha")
+    bs_.add_argument("--cache", default=None, help="directory for the per-x histogram .npz files")
+    bs_.add_argument("--upto", type=_num, default=10**10, help="largest x (runs x = 1.25e8 * 2^j up to it, and x itself)")
+    bs_.add_argument("--quick", action="store_true")
     gp = sub.add_parser("gapentropy-paper", help="figures, number macros and table for the gap-entropy paper")
     gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
     gp.add_argument("--out", default="docs/paper/gap-entropy")
@@ -240,6 +248,10 @@ def main(argv=None):
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
+    pl = sub.add_parser("pillai", help="study P8: Pillai's conjecture with data (census, counting law, gap growth, occupancy)")
+    pl.add_argument("--out", default="pillai")
+    pl.add_argument("--quick", action="store_true", help="small bounds (CI, ~20 s)")
+    pl.add_argument("--workers", type=int, default=4)
     mn = sub.add_parser("meaning", help="phase 7M: meanings for maths with no known use (emergence, networks, entropy), figures m01-m09")
     mn.add_argument("--out", default="meaning")
     mn.add_argument("--quick", action="store_true", help="small sizes (CI, ~20 s)")
@@ -253,6 +265,10 @@ def main(argv=None):
     zn.add_argument("--out", default="zeta_nuclear")
     zn.add_argument("--quick", action="store_true", help="few Monte Carlo repetitions (CI, ~4 min)")
     zn.add_argument("--raw", default=None, help="reuse a results.json from an earlier run (figures only)")
+    ck = sub.add_parser("chakravala", help="phase 7E: why Bhaskara's chakravala is efficient (exact scan vs continued fractions)")
+    ck.add_argument("--out", default="chakravala")
+    ck.add_argument("--upto", type=float, default=1e7)
+    ck.add_argument("--quick", action="store_true", help="d up to 10^5 (CI)")
     hg = sub.add_parser("hodge", help="study H1: Hodge conjecture computations (Fermat, K3, CM abelian)")
     hg.add_argument("--out", default="hodge")
     hg.add_argument("--quick", action="store_true")
@@ -372,6 +388,10 @@ def main(argv=None):
         from .entropic_time import run as run_etime
         R = run_etime(args.out)
         print(f"figures et01-et12 and results.json in {args.out}/  [{R['seconds']} s]")
+    elif args.cmd == "chakravala":
+        from .chakravala import run as run_ck
+        R = run_ck(out=args.out, upto=int(args.upto), quick=args.quick)
+        print(f"{R['n_d']} d; L1 holds for {R['L1_holds']}; pooled C/R = {R['pooled'][-1]['C_over_R']:.7f}; chakravala.json in {args.out}/")
     elif args.cmd == "erdos":
         import json as _j, os as _os
         from .erdos import grimm, lcmgap, lcmblocks, woods
@@ -398,6 +418,14 @@ def main(argv=None):
         from .gapentropy import run as run_ge
         R = run_ge(args.out, quick=args.quick)
         print(f"D = {R['D']['bits']} bits; {len(R['windows'])} windows; gapentropy.json in {args.out}/")
+    elif args.cmd == "bosesaha":
+        from .bosesaha import run as run_bs
+        xs = [125 * 10**6 * 2**j for j in range(40) if 125 * 10**6 * 2**j <= args.upto]
+        if args.upto not in xs:
+            xs.append(args.upto)
+        R = run_bs(args.out, xs=xs, quick=args.quick, cache=args.cache)
+        X = max(R["runs"], key=int); r = R["runs"][X]
+        print(f"x = {X}: transition at k = 2 log log x = {r['two_L']:.2f}; c = {r['c_fit']:.3f}; figures in {args.out}/")
     elif args.cmd == "harish":
         from .harish import run as run_hc
         R = run_hc(args.out, T=args.T, quick=args.quick)
@@ -536,6 +564,16 @@ def main(argv=None):
         for p in NF.make_all(args.out):
             print(p)
 
+    elif args.cmd == "pillai":
+        from .pillai import study, summary
+        r = study(args.out, quick=args.quick, workers=args.workers)
+        print(summary(r))
+        for key in ("H5", "H5_holdout", "H5_holdout2", "H5_holdout3"):
+            h = r.get(key)
+            if h:
+                print(f"{key}: c <= {h['C']:,}: worst |obs - independent| {h['worst_abs_error']:.4f}, "
+                      f"worst |obs - local| {h['worst_local_error']:.4f}, var/mean {h['top_var_over_mean']:.3f} "
+                      f"(local model {h['top_var_over_mean_model']:.3f})" + (f", hold-out {'PASS' if h.get('passed_local') else 'FAIL'}" if 'passed_local' in h else ""))
     elif args.cmd == "turing":
         import json, os
         from . import turing as TU
