@@ -62,6 +62,7 @@ nprime emergence --out emergence/               # Side study: group size where e
 nprime emergence-real --cache data/ --out er/   # The onset rule on real data: fireflies, neurons (downloads ~1.2 GB to the cache, ~8 min)
 nprime ramanujan --out ramanujan/               # Phase 7: Ramanujan's open ends + maths without a known use, 56 checks (about 30 s)
 nprime zetaphys --out zetaphys/                 # Phase 6 K5: where zeta values / Euler products over primes enter physics (about 5 s)
+nprime zetanuclear --out zeta_nuclear/          # Study Z1: Riemann zeros vs real nuclear spectra, GOE/GUE/Poisson, calibrated (about 13 min; downloads public data)
 nprime nature --out nature/                     # Phase 7A: primes from natural systems, reverse-engineered, + candidate N6 (about 1 min)
 nprime primeuses --out uses/                    # Phase 7B: where primes do physical work: networks, neural wiring, diffusers, telescopes (about 4 min)
 ```
@@ -94,6 +95,7 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.emergence` | Side study: at what group size does a collective behaviour appear (percolation, Kuramoto with four frequency layouts, Watts cascades, Erdős–Kac to 10¹⁸), the twin test and the rule N* ≈ C ε^−(2β+γ) ([write-up](docs/research/EMERGENCE.md)) |
 | `nprime.emergence_real` | The onset rule against real data: firefly groups N = 1 to 20, mouse cortex awake vs asleep (twin test and floor correction), committed-minority tipping, power-grid noise ([write-up](docs/research/EMERGENCE_REAL.md)) |
 | `nprime.ramanujan` | Phase 7: 33 Ramanujan items (proven / open / false / RH-conditional, and whether anyone knows why), 14 structures with no known use (exotic spheres, moonshine, E8…), unexpected finds incl. a measured emergence onset ([write-up](docs/research/RAMANUJAN.md)) |
+| `nprime.nuclear` | Study Z1: Odlyzko's zeros (to height 10²²) vs s-wave neutron resonances of 31 even-even nuclei (ENDF/B-VIII.1, JENDL-5, JEFF-4.0): spacing, Σ², Δ₃, gap ratio and Porter–Thomas widths, each calibrated on same-length β-ensemble sequences ([write-up](docs/research/ZETA_NUCLEAR.md)) |
 | `nprime.zeta_physics` | Phase 6 K5: catalogue of 26 places prime-built numbers enter physics (blackbody, Casimir, Bose–Einstein, BCS, QED, dimers…), each labelled theorem / law / theory / model / analogy and checked three ways ([write-up](docs/research/ZETA_PHYSICS.md)) |
 | `nprime.arrow` | Study T1: time, entropy, structure and observation. 12 experiments (bit-reversible gas, cat-map recurrence set by primes, Jarzynski/Crooks, Ising order and entropy budget, observer resolution, decoherence, measurement limits, emergence with N, primon gas, entropy of prime gaps to 10¹⁸ and the limit D = 0.1004119 bits, = Kerr's κ − ln 2) ([write-up](docs/research/TIME_ENTROPY.md)) |
 | `nprime.gapentropy` | Study T1c: entropy deficit of prime gaps. D to 30 digits, limit theorem for the Hardy–Littlewood model, three-point model, exact windows to 10³⁰ (sieve + strong BPSW), `nprime gapentropy` ([write-up](docs/research/GAP_ENTROPY.md)) |
@@ -102,6 +104,7 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.entropic_time` | Study T1b: emergence of entropy-based time in a cavity model: history vs state entropy, entropy clocks, arrow from entropy production, entropy cost per tick ([write-up](docs/research/ENTROPIC_TIME.md)) |
 | `nprime.entropic_next` | Study T1b next steps: closed-form spread of entropic time, quantum history states with records for any cavity, Lyapunov spectrum of an interacting gas, many-body clock with partial records |
 | `nprime.paper_etime` | Figures for the T1b paper, `nprime etime-paper` ([paper](docs/paper/entropic-time/)) |
+| `nprime.record_time` | Study T1c: record time (elapsed time = distinguishable instants = 1 + expected records), record-probability law, Loschmidt reversal with records ([draft paper](docs/paper/record-time/)) |
 | `nprime.export` | PNG, GIF, MP4, WebM, wallpaper presets, watermark and metadata |
 
 ## Papers
