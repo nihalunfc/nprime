@@ -1,0 +1,20 @@
+\begin{table}[t]\centering\small
+\caption{Generalised CLM family. Inviscid exponents (fit on the last 30\% of the run) and the highest vorticity reached with viscosity ($\dagger$: passed $10^5$, blow-up).}\label{tab:gclm}
+\begin{tabular}{rrrrrrrr}\toprule
+$a$ & $c_\omega$ & $c_\ell$ & $\gamma$ & margin & $\nu=10^{-2}$ & $3\times10^{-3}$ & $10^{-3}$\\\midrule
+-1 & 0.86 & 2.10 & 2.45 & +3.35 & 2.9 & 4.4 & 6.5\\
+-0.5 & 0.92 & 1.61 & 1.74 & +2.30 & 5.6 & 11.4 & 21.0\\
+-0.4 & 0.93 & 1.50 & 1.60 & +2.06 & -- & -- & --\\
+-0.3 & 0.95 & 1.39 & 1.47 & +1.83 & -- & -- & --\\
+-0.2 & 0.96 & 1.27 & 1.33 & +1.59 & -- & -- & --\\
+-0.1 & 0.96 & 1.15 & 1.19 & +1.33 & -- & -- & --\\
+-0.05 & 0.97 & 1.09 & 1.12 & +1.21 & -- & -- & --\\
+0 & 0.98 & 1.02 & 1.04 & +1.06 & $\dagger$ & $\dagger$ & $\dagger$\\
+0.25 & 0.99 & 0.71 & 0.72 & +0.43 & $\dagger$ & $\dagger$ & $\dagger$\\
+0.5 & 1.21 & 0.43 & 0.35 & -0.35 & $\dagger$ & $\dagger$ & $\dagger$\\
+0.6 & 1.34 & 0.26 & 0.20 & -0.81 & $\dagger$ & $\dagger$ & $\dagger$\\
+0.7 & 1.49 & 0.08 & 0.05 & -1.33 & $\dagger$ & $\dagger$ & $\dagger$\\
+0.8 & \multicolumn{4}{c}{no blow-up by $t=6$} & 10.4* & 24.9* & 40.3*\\
+\bottomrule\end{tabular}
+\par\smallskip\footnotesize At $a=1$ the initial datum $-\sin x$ is an exact steady state of the De~Gregorio equation and nothing happens. *: still growing when the run ended at $t=6$.
+\end{table}
