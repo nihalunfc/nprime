@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\rad}{\operatorname{rad}}
+
+\input{numbers.tex}
+
+\title{Four Erd\H{o}s problems by exhaustive computation:\\ Grimm's conjecture past $10^{12}$, prime powers inside prime gaps,\\ and coincidences of block least common multiples}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report exhaustive computations on four open problems from the Erd\H{o}s problems database that a finite search can falsify, together with the elementary arguments that make the searches complete. \emph{Problem~375 (Grimm's conjecture).} Every run of consecutive composites has distinct prime divisors for all $n<2.5\times10^{10}$ (an independent replication of the published bound) and for all $n\in[10^{12},\GrimmHi)$, a range not previously checked; we report how rarely a run needs any choice at all ($\GrimmMatchHi$ runs out of $\GrimmRunsHi$ above $10^{12}$). \emph{Problem~458} asks whether $\mathrm{lcm}(1,\dots,p_{k+1}-1)<p_k\,\mathrm{lcm}(1,\dots,p_k)$. We show it is equivalent to $J_k<p_k$, where $J_k$ is the product of the bases of the prime powers inside the gap $(p_k,p_{k+1})$, prove an exponent-budget lemma (when $p_{k+1}-p_k<2\sqrt{p_k}$ a failure needs at least three prime powers with pairwise coprime exponents in one gap), and verify the inequality for every $p_{k+1}\le4\times10^{18}$ unconditionally and up to $10^{24}$ assuming no prime gap contains two prime squares (a consequence of Legendre's conjecture). Along the way we find that \emph{no prime gap with $32771<p_k$ and $p_{k+1}\le4\times10^{18}$ contains more than one prime power}, so in that range the lcm grows across a gap by at most $\sqrt{p_{k+1}}$. The five gaps that do hold two prime powers are solutions of classical exponential equations; the last, $(32749,32771)\ni181^2,2^{15}$, is the largest solution of the Ramanujan--Nagell equation $2^n-7=x^2$. \emph{Problem~677.} We list every coincidence $M(n,k)=M(m,l)$ of least common multiples of disjoint blocks with $k,l\ge2$ and value at most $10^{21}$: besides Erd\H{o}s's $210$ and $420$ there are exactly two more, $\mathrm{lcm}(9,\dots,12)=44\cdot45=1980$ and $\mathrm{lcm}(154,155,156)=1364\cdot1365=1861860$, and no coincidence with $k=l$. For Erd\H{o}s's stronger form (blocks whose products have the same prime factors) we give the complete lists up to $10^8$ for $k=3,\dots,6$: 16, 5, 2 and 0 pairs. \emph{Problem~850 (Erd\H{o}s--Woods).} A complete pair search reproduces exactly the known two-term solutions with $y\le\WoodsPairsN$ and finds no three-term solution with $y\le\WoodsTripN$. No problem is solved here; every claim is either a proof of a stated lemma or a statement about a finite range, and we say which of our ranges extend earlier work and which only replicate it.
+\end{abstract}
+
+\section{Introduction}
+
+The database at \url{https://www.erdosproblems.com} and its community mirror~\citep{ErdosDB} classify open problems by whether a finite computation could settle them. As of 26 October 2026 the mirror lists 56 problems as \emph{falsifiable} (a counterexample would be finite) and 18 as \emph{verifiable}. In 2026 many of them were attacked with computer help, some by AI-assisted contributors, so the first task of any new computation is to check what has already been done. Table~\ref{tab:status} summarises what we found before computing, and where our results stand relative to it.
+
+\begin{table}[h]\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llll@{}}\toprule
+Problem & Status (database) & Prior computation found & This paper\\\midrule
+375 Grimm & falsifiable & $n<1.9\times10^{10}$~\citep{LaishramShorey2006}; $n<10^{12}$ (2026, unrefereed)~\citep{Brock2026} & $[1,2.5\cdot10^{10}]$, $[10^{12},\GrimmHiShort)$\\
+458 lcm jumps & falsifiable & conditional claim to $10^{20}$ (2026 write-up)~\citep{EPaDay458} & $\le4\cdot10^{18}$; cond.\ $\le10^{24}$\\
+677 block lcms & falsifiable & small $k$ closed (2026 forum)~\citep{EPaDay677} & all values $\le10^{21}$\\
+850 Erd\H{o}s--Woods & verifiable & triples to $4.6\times10^{11}$ (2026)~\citep{Wilder2026} & pairs $\le\WoodsPairsShort$, triples $\le\WoodsTripN$ (replication)\\\bottomrule
+\end{tabular}}
+\caption{Status before this work. Ranges are for the larger of the two numbers involved.}\label{tab:status}
+\end{table}
+
+All code is in the open repository \texttt{nihalunfc/nprime} (module \texttt{nprime.erdos}); each search is a few hundred lines of Numba or gmpy2, and each has a test against brute force on a small range.
+
+\section{Problem 375: Grimm's conjecture}
+
+\emph{Statement.} If $n+1,\dots,n+k$ are all composite, there are distinct primes $p_1,\dots,p_k$ with $p_i\mid n+i$~\citep{Grimm1969}. It implies $p_{k+1}-p_k<p_k^{1/2-c}$ for some $c>0$ (Erd\H{o}s--Selfridge), far beyond what is known.
+
+\paragraph{Reduction.} It suffices to treat maximal runs, the composites strictly between consecutive primes $p<p'$, with $k=p'-p-1$. A prime $q>k$ divides at most one of $k$ consecutive integers, so every member with a prime factor larger than $k$ takes it, and it cannot clash with anything. Only the \emph{$k$-smooth} members need a choice, among primes $\le k$; this is a bipartite matching, which we solve exactly (augmenting paths), so Hall's condition is checked rather than assumed.
+
+\paragraph{Implementation.} A segmented sieve marks primes; a logarithmic sieve over primes $\le2048$ (above every gap below $4\times10^{18}$) flags candidates for smoothness with a threshold that can only over-flag, and flagged numbers are factored exactly. The float sieve therefore never decides the answer. On $[1,3\times10^5)$ the counts of runs and of $k$-smooth members agree with a brute-force check using \texttt{sympy}; on $[1,10^9)$ the number of runs equals $\pi(10^9)=50{,}847{,}534$.
+
+\begin{theorem}[computation]
+Grimm's conjecture holds for every $n<2.5\times10^{10}$ and every $n\in[10^{12},\GrimmHi)$. With Laishram and Shorey's bound and the 2026 run to $10^{12}$~\citep{Brock2026}, which we replicate on $[1,2.5\times10^{10}]$, it holds for all $n<\GrimmHi$.
+\end{theorem}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & $[1,2.5\cdot10^{10})$ & $[10^{12},\GrimmHiShort)$\\\midrule
+maximal runs checked & 1{,}091{,}987{,}405 & \GrimmRunsHi\\
+$k$-smooth members (need a choice) & 2{,}467{,}844 & \GrimmSmoothHi\\
+runs needing a real matching ($\ge2$ smooth members) & 62{,}237 & \GrimmMatchHi\\
+most smooth members in one run & 10 (at $n=31397$) & \GrimmMaxSmoothHi\\
+longest run $k$ & 393 & \GrimmMaxRunHi\\
+failures & 0 & 0\\\bottomrule
+\end{tabular}
+\caption{Grimm verification statistics.}\label{tab:grimm}
+\end{table}
+
+Figure~\ref{fig:grimm} shows why the problem gets \emph{easier} with height in this sense: the expected number of $k$-smooth members per run falls roughly like a Dickman-function probability, from $1.6\times10^{-2}$ at $10^7$ to $2.8\times10^{-4}$ at $10^{12}$, and runs with two or more competing members fall faster still. A counterexample would need a long run of composites that are all smooth relative to the run length, which is exactly what smooth-number heuristics forbid~\citep{LaishramMurty2013}.
+
+\begin{figure}[h]\centering\includegraphics[width=.8\linewidth]{figs/e4_grimm_profile.png}
+\caption{Grimm: members that need a choice, per run, in windows of $10^8$ integers.}\label{fig:grimm}\end{figure}
+
+\section{Problem 458: prime powers inside prime gaps}
+
+\emph{Statement}~\citep{ErdosGraham1980}. Is $[1,\dots,p_{k+1}-1]<p_k[1,\dots,p_k]$ for all $k$, where $[\cdot]$ is the least common multiple? Erd\H{o}s and Graham thought it ``almost certainly'' true and beyond reach, the obstacle being several prime squares in one gap.
+
+\begin{lemma}[reformulation]
+$[1,\dots,p_{k+1}-1]/[1,\dots,p_k]=J_k:=\prod q$, the product over all prime powers $q^a$ with $a\ge2$ and $p_k<q^a<p_{k+1}$. So the inequality is $J_k<p_k$.
+\end{lemma}
+\begin{proof}$\log[1,\dots,x]=\psi(x)=\sum_{q^a\le x}\log q$, and the gap holds no primes.\end{proof}
+
+We call $E_k=\log J_k/\log p_k$ the \emph{jump exponent}; the problem asks whether $E_k<1$ always.
+
+\begin{lemma}[exponent budget]\label{lem:budget}
+Let $p=p_k\ge11$, $p'=p_{k+1}$, and suppose $p'-p<2\sqrt p$. Let $S$ be the set of exponents of the prime powers in $(p,p')$.
+\begin{enumerate}
+\item For each $d\ge2$, $(p,p')$ contains at most one perfect $d$-th power. Hence the exponents in $S$ are distinct and pairwise coprime.
+\item $J_k<(p')^{\sum_{a\in S}1/a}$, so $J_k\ge p$ forces $\sum_{a\in S}1/a>\log p/\log p'$.
+\item If $J_k\ge p$ then $|S|\ge3$; if moreover $p\ge1000$, then either $\{2,3\}\subseteq S$ or $|S|\ge5$. In every case $S$ contains an exponent $\ge3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) If $m^d>p$ then $(m+1)^d-m^d\ge dm^{d-1}>d\,p^{(d-1)/d}\ge2\sqrt p$. If $q^a,r^b$ lie in the gap with $\gcd(a,b)=d\ge2$, both are $d$-th powers, a contradiction (for $a=b$ take $d=a$). (2) $q^a<p'$ gives $q<(p')^{1/a}$. (3) $\log p/\log(p+2\sqrt p)$ is increasing, equals $0.8356>5/6$ at $p=11$ and $0.9912$ at $p=1000$. Two pairwise-coprime exponents give at most $\tfrac12+\tfrac13=\tfrac56$. A direct enumeration shows that the largest sum over at most four pairwise-coprime exponents $\ge2$ not containing both $2$ and $3$ is $\tfrac12+\tfrac15+\tfrac17+\tfrac19=0.9540$. Finally, the exponents in $S$ are distinct and $|S|\ge3$, so some exponent is at least $3$.
+\end{proof}
+
+So a counterexample needs a near-coincidence of at least three perfect powers inside one prime gap, typically a square and a cube within a gap's width (the regime of Hall's conjecture $|x^3-y^2|\gg x^{1/2-\varepsilon}$), together with a fifth or seventh power or several more powers. Figure~\ref{fig:budget} shows the cheapest budgets. The unit interval is ``tiled'' by reciprocals of pairwise coprime exponents; among the budgets that fall just short of $1$ are the partial sums $\tfrac12+\tfrac13+\tfrac17+\tfrac1{43}+\cdots$ of Sylvester's sequence, whose terms are pairwise coprime, so they are admissible exponent sets that come within $1/1806$, $1/3263442,\dots$ of a failure budget. (The idea of a reciprocal-exponent budget also appears, without a published proof that we could find, in a July 2026 write-up~\citep{EPaDay458}.)
+
+\begin{figure}[h]\centering\includegraphics[width=.8\linewidth]{figs/e2_exponent_budget.png}
+\caption{Exponent budgets $\sum1/a$ of pairwise coprime exponent sets. A failure of Problem~458 needs a budget above $\log p_k/\log p_{k+1}$, which is close to the red line.}\label{fig:budget}\end{figure}
+
+\paragraph{Computation.} Part A visits the gap around every prime power $q^a\le10^{12}$ ($a\ge2$); part B visits the gap around every prime power $q^a$ with $a\ge3$ up to $X_B=\XB$. For each visited gap, the enclosing primes are found with gmpy2, whose primality test (GMP~6.3, \texttt{mpz\_probab\_prime\_p}) runs Baillie--PSW, which is proven correct below $2^{64}>4\times10^{18}$; above $2^{64}$ it has no known counterexample, and every prime power inside is enumerated by integer roots, so $J_k$ is exact. Part A visited \GapsA\ gaps and part B \GapsB.
+
+\begin{theorem}[computation + Lemma~\ref{lem:budget}]\label{thm:458}
+(a) $J_k<p_k$ for every $k$ with $p_{k+1}\le4\times10^{18}$.
+(b) The only prime gaps with $p_{k+1}\le4\times10^{18}$ that contain two or more prime powers are $(7,11)\ni8,9$; $(23,29)\ni25,27$; $(113,127)\ni121,125$; $(2179,2203)\ni2187,2197$; $(32749,32771)\ni32761,32768$. None contains three.
+(c) Hence $E_k<\tfrac12+10^{-6}$, i.e.\ $J_k\le\sqrt{p_{k+1}}$, for all $32771<p_k$ with $p_{k+1}\le4\times10^{18}$.
+(d) If no prime gap below $X_B$ contains two prime squares (true under Legendre's conjecture), (a)--(c) hold with $4\times10^{18}$ replaced by $X_B$.
+\end{theorem}
+\begin{proof}
+Below $10^{12}$ every gap containing a prime power was visited in part A. Above $10^{12}$ and below $4\times10^{18}$ every prime gap is at most $1476<2\sqrt{p_k}$~\citep{OliveiraESilva2014}, so by Lemma~\ref{lem:budget}(1) a gap holds at most one square, and any gap with two or more prime powers holds one with exponent $\ge3$ and was visited in part B. The visited gaps with two or more powers are exactly the five listed, all far below $10^{12}$. A gap with one power $q^a$ has $J_k=q\le\sqrt{p_{k+1}}<p_k$. For (d), Legendre's conjecture puts a prime between $m^2$ and $(m+1)^2$, so two prime squares never share a gap; the rest of the argument is unchanged.
+\end{proof}
+
+The largest jump exponents are all at tiny primes: $E=0.9208$ at $(7,11)$ (where $J=6$), $0.8637$ at $(23,29)$, $0.8477$ at $(113,127)$, and $0.5667$ at $(32749,32771)$ ($J=181\cdot2$). Figure~\ref{fig:jumps} shows $E_k$ for every gap below $10^{10}$ that holds a prime power: after $32749$ the values sit on the levels $1/a$ of a single prime power. \begin{remark}[the exceptional gaps are classical Diophantine solutions]
+The five gaps of Theorem~\ref{thm:458}(b) are exactly where two prime powers come very close, and each is a known extremal solution of an exponential Diophantine equation: $3^2-2^3=1$ (Catalan, Mih\u{a}ilescu's theorem); $3^3-5^2=2$ (the only solution of $y^3=x^2+2$, Fermat--Euler); $5^3-11^2=4$ (the larger of the two solutions of $y^3=x^2+4$); $13^3-3^7=10$; and $2^{15}-181^2=7$, the largest solution of the Ramanujan--Nagell equation $2^n-7=x^2$ (Ramanujan 1913, proved by Nagell 1948~\citep{Nagell1961}). So the last gap that contains two prime powers is Ramanujan's: past $2^{15}$, perfect prime powers are too far apart to share a prime gap in the range we checked. A counterexample to Problem~458 would need an even closer coincidence of at least three of them.
+\end{remark}
+
+This is the sense in which Erd\H{o}s and Graham's remark that small primes ``cause trouble'' is literally true: every gap where the inequality is even close is below $120$.
+
+\begin{figure}[h]\centering\includegraphics[width=.85\linewidth]{figs/e1_jump_exponents.png}
+\caption{Jump exponents $E_k=\log J_k/\log p_k$ for every gap below $10^{10}$ that holds a prime power. Orange: the only gaps (to $4\times10^{18}$) with two prime powers.}\label{fig:jumps}\end{figure}
+
+\paragraph{A physical reading.} $\psi(x)=\log[1,\dots,x]$ is the staircase whose explicit formula $\psi(x)=x-\sum_\rho x^\rho/\rho-\log2\pi-\tfrac12\log(1-x^{-2})$ writes it as a sum of oscillations at the zeta zeros, like a signal built from its spectrum. Each prime is a ``click'' of height $\log p$, and each prime power $q^a$ an echo of height $\log q$. Problem~458 says the echoes heard between two consecutive clicks never add up to the click that precedes them (Figure~\ref{fig:psi}). Theorem~\ref{thm:458} says that, past $32771$ and as far as we checked, there is at most one echo between clicks.
+
+\begin{figure}[h]\centering\includegraphics[width=.8\linewidth]{figs/e3_psi_clicks.png}
+\caption{$\psi(x)$ near the gap $(113,127)$. Green: primes; orange: prime powers $11^2$ and $5^3$.}\label{fig:psi}\end{figure}
+
+\section{Problem 677: equal lcms of disjoint blocks}
+
+Let $M(n,k)=[n+1,\dots,n+k]$. Erd\H{o}s asked whether $M(m,k)\ne M(n,k)$ for all $m\ge n+k$, expected few solutions of $M(n,k)=M(m,l)$ with $m\ge n+k$, $l>1$, and none with $l\ge k$; he knew $M(4,3)=M(13,2)=210$ and $M(3,4)=M(19,2)=420$~\citep{Erdos1979,Guy2004}. Thue--Siegel gives finiteness for each fixed $k$.
+
+\paragraph{Search.} Every pair $(n,k)$ with $k\ge2$ and $M(n,k)\le V$ is listed: for $k\ge3$ by running $k$ upward for each $n$ while $M(n,k)\le V$ (it is nondecreasing in $k$), with $n$ bounded by $M(n,3)\ge(n+1)(n+2)(n+3)/2$. Equal values are grouped and disjoint pairs kept. The search to $V=10^{21}$ takes 24 seconds (blocks up to length $k=48$ occur); the $k=2$ partner is found by testing whether $4v+1$ is a perfect square.
+
+\begin{proposition}[computation]\label{prop:677}
+All solutions of $M(n,k)=M(m,l)$ with $k,l\ge2$, $m\ge n+k$ and common value at most $10^{21}$ are:
+$M(4,3)=M(13,2)=210$; $M(n,7-n)=M(19,2)=420$ for $n=0,1,2,3$; $M(8,4)=M(43,2)=1980$; $M(153,3)=M(1363,2)=1861860$. In particular there is no solution with $l\ge k$, and none with $k=l$.
+\end{proposition}
+
+The two solutions beyond Erd\H{o}s's list are $\mathrm{lcm}(9,10,11,12)=1980=44\cdot45$ and $\mathrm{lcm}(154,155,156)=1861860=1364\cdot1365$. We did not find them in the database pages or OEIS~A399050 that we could read, but the problem's forum may contain them. Both, like Erd\H{o}s's examples, equal a product of two consecutive integers. Geometrically (Figure~\ref{fig:blocks}) each $k$ traces a band of height about $k\log n$, and a coincidence is a horizontal line meeting two bands; bands with $k\ge3$ meet the $k=2$ band only at small $n$, where the gcd losses in the lcm are large.
+
+\paragraph{Erd\H{o}s's stronger form.} Erd\H{o}s also conjectured that for $k>2$ and $m\ge n+k$ the products $\prod_{i\le k}(n+i)$ and $\prod_{i\le k}(m+i)$ have the same set of prime factors only finitely often~\citep{Erdos1979}. Primes $\ge k$ divide at most one member of a block, so the product of the member radicals with the primes below $k$ removed is exactly the large-prime part of the block's radical; hashing it modulo $2^{64}$ together with a bitmask of the small primes, sorting, and re-checking every collision with exact integers lists every such pair with $m+k\le10^8$ (tested against brute force below $3000$). Table~\ref{tab:blockrad} gives the complete lists.
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}cp{0.78\linewidth}@{}}\toprule
+$k$ & pairs of blocks $\{n+1,\dots,n+k\}$, $\{m+1,\dots,m+k\}$ with the same prime factors, $m+k\le10^8$\\\midrule
+3 & $3\text{--}5\,/\,8\text{--}10$; $4\text{--}6\,/\,8\text{--}10$; $5\text{--}7\,/\,14\text{--}16$; $5\text{--}7\,/\,48\text{--}50$; $12\text{--}14\,/\,26\text{--}28$; $13\text{--}15\,/\,63\text{--}65$; $14\text{--}16\,/\,48\text{--}50$; $20\text{--}22\,/\,54\text{--}56$; $20\text{--}22\,/\,98\text{--}100$; $33\text{--}35\,/\,119\text{--}121$; $34\text{--}36\,/\,49\text{--}51$; $54\text{--}56\,/\,98\text{--}100$; $55\text{--}57\,/\,75\text{--}77$; $89\text{--}91\,/\,623\text{--}625$; $169\text{--}171\,/\,323\text{--}325$; $2650\text{--}2652\,/\,58563\text{--}58565$\\
+4 & $12\text{--}15\,/\,25\text{--}28$; $13\text{--}16\,/\,25\text{--}28$; $14\text{--}17\,/\,48\text{--}51$; $19\text{--}22\,/\,54\text{--}57$; $152\text{--}155\,/\,340\text{--}343$\\
+5 & $12\text{--}16\,/\,24\text{--}28$; $13\text{--}17\,/\,48\text{--}52$\\
+6 & none\\
+\bottomrule\end{tabular}
+\caption{Erd\H{o}s's stronger form of Problem 677: every coincidence of prime supports of blocks of length $k$ up to $10^8$.}\label{tab:blockrad}\end{table}
+The lists are finite in the searched range and stop early: the largest pair for $k=3$ is $2650\text{--}2652$ against $58563\text{--}58565$ (both with prime set $\{2,3,5,11,13,17,53,241\}$), for $k=4$ it is $152\text{--}155$ against $340\text{--}343$, for $k=5$ it is $13\text{--}17$ against $48\text{--}52$, and there is none for $k=6$. This is consistent with Erd\H{o}s's conjecture and with the results of Balasubramanian, Shorey and Waldschmidt on the maximal length of two such blocks~\citep{BSW1991}. We did not find these lists published, but cannot rule out that they are known.
+
+\begin{figure}[h]\centering\includegraphics[width=.8\linewidth]{figs/e5_lcm_blocks.png}
+\caption{$\log_{10}M(n,k)$ for $k=2,\dots,5$; red segments join the coincidences of Proposition~\ref{prop:677}.}\label{fig:blocks}\end{figure}
+
+\section{Problem 850: the Erd\H{o}s--Woods question}
+
+Are there $x\ne y$ with $\rad(x+i)=\rad(y+i)$ for $i=0,1,2$? For two terms there are the family $x=2^k-2$, $y=2^k(2^k-2)$ and M\k{a}kowski's $(75,1215)$~\citep{Makowski1968}; as of 2025 no other two-term solution was known~\citep{LL2025}.
+
+\paragraph{Complete search without storing radicals.} If $x<y$ is a solution then $y+i\ne\rad(y+i)$ for each $i$, so every $y+i$ is non-squarefree. For such $y$ we pick the index $i$ with smallest $s_i=(y+i)/\rad(y+i)$ and try every $x+i=t\cdot\rad(y+i)$, $1\le t<s_i$; each candidate is checked exactly. This visits every candidate pair, so no hit proves there is no solution with $y\le N$, with no restriction on $x$.
+
+\begin{proposition}[computation]
+The two-term solutions with $y\le\WoodsPairsN$ are exactly $(75,1215)$ and $(2^k-2,\,2^k(2^k-2))$ for $2\le k\le\WoodsPairsKmax$. There is no three-term solution with $y\le\WoodsTripN$.
+\end{proposition}
+
+The three-term range replicates, and stays below, the 2026 search of Wilder~\citep{Wilder2026} to $4.6\times10^{11}$; we include it as an independent check by a different method. We also note that a 2026 online claim of a short proof that no three-term solution exists~\citep{Firesh2026} rests on deducing $\rad(x)=\rad(x+2)$ from $\rad(x)=\rad(y)$ and $\rad(x+2)=\rad(y+2)$, which does not follow; the problem remains open.
+
+\section{What did not give anything new}
+
+We record the approaches that produced no new result, since they bound what this kind of search can do.
+\begin{itemize}
+\item \emph{Grimm below $10^{12}$} and \emph{Erd\H{o}s--Woods triples} were already covered by 2026 computations~\citep{Brock2026,Wilder2026}; our runs there are replications only.
+\item \emph{Problem 647} ($\max_{m<n}(m+\tau(m))\le n+2$ for some $n>24$) has a 2026 kernel-checked exclusion certificate and an extensive forum record; we did not find a range we could extend in the time available.
+\item \emph{Problem 779} (a prime $p_n<p<P$ with $P+p$ prime, $P$ the primorial) was verified by Deaconescu for $n\le1000$; each further $n$ needs hundreds of probable-prime tests on numbers of several thousand digits, too slow to extend meaningfully here.
+\item For Problem~458 the squares part of the scan (part A) cannot be pushed far past $10^{12}$ by brute force, and nothing short of Legendre-type gap bounds removes the two-squares case; the unconditional range is set by the prime-gap verification to $4\times10^{18}$, not by our computation.
+\end{itemize}
+
+\section{Reproducibility}
+
+\texttt{nprime.erdos.grimm}, \texttt{lcmgap}, \texttt{lcmblocks}, \texttt{woods} and \texttt{figs}; tests in \texttt{tests/test\_erdos.py}; all numbers in \texttt{docs/results/erdos.json}. Hardware: one 4-core cloud container. Grimm runs at about $2\times10^8$ integers per second near $10^{12}$.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{99}
+\bibitem[Brock(2026)]{Brock2026} thebrockchain, \emph{Grimm's conjecture verification to $10^{12}$}, GitHub repository \url{https://github.com/thebrockchain/grimm-conjecture-verification}, 2026.
+\bibitem[Balasubramanian et al.(1989)]{BSW1991} R.~Balasubramanian, T.~N.~Shorey and M.~Waldschmidt, On the maximal length of two sequences of consecutive integers with the same prime divisors, \emph{Acta Math.\ Hungar.} 54 (1989), 225--236.
+\bibitem[Lebowitz-Lockard(2025)]{LL2025} N.~Lebowitz-Lockard, On pairs of consecutive sequences with the same radicals, arXiv:2507.09899, 2025.
+\bibitem[Erd\H{o}s(1979)]{Erdos1979} P.~Erd\H{o}s, Some unconventional problems in number theory, \emph{Math.\ Mag.} 52 (1979), 67--70.
+\bibitem[Erd\H{o}s and Graham(1980)]{ErdosGraham1980} P.~Erd\H{o}s and R.~L.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, L'Enseignement Math\'ematique, 1980.
+\bibitem[ErdosDB(2026)]{ErdosDB} T.~Bloom, \emph{Erd\H{o}s problems}, \url{https://www.erdosproblems.com}; community database \url{https://github.com/teorth/erdosproblems} (data/problems.yaml, accessed 7 December 2026).
+\bibitem[EPaDay(2026a)]{EPaDay458} Erd\H{o}s Problem a Day, Problem 458, \url{https://erdosproblemaday.com/problem/458} (accessed 7 December 2026).
+\bibitem[EPaDay(2026b)]{EPaDay677} Erd\H{o}s Problem a Day, Problem 677, \url{https://erdosproblemaday.com/problem/677} (accessed 7 December 2026).
+\bibitem[Firesh(2026)]{Firesh2026} firesh, \emph{jsp-000703-three-shift-radical-obstruction}, GitHub repository, 2026.
+\bibitem[Grimm(1969)]{Grimm1969} C.~A.~Grimm, A conjecture on consecutive composite numbers, \emph{Amer.\ Math.\ Monthly} 76 (1969), 1126--1128.
+\bibitem[Guy(2004)]{Guy2004} R.~K.~Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004, Problem B35.
+\bibitem[Laishram and Murty(2013)]{LaishramMurty2013} S.~Laishram and M.~R.~Murty, Grimm's conjecture and smooth numbers, \emph{Michigan Math.\ J.} 61 (2012), 151--160; arXiv:1306.0765.
+\bibitem[Laishram and Shorey(2006)]{LaishramShorey2006} S.~Laishram and T.~N.~Shorey, Grimm's conjecture on consecutive integers, \emph{Int.\ J.\ Number Theory} 2 (2006), 207--211.
+\bibitem[M\k{a}kowski(1968)]{Makowski1968} A.~M\k{a}kowski, On a problem of Erd\H{o}s, \emph{Enseign.\ Math.} 14 (1968), 193.
+\bibitem[Nagell(1961)]{Nagell1961} T.~Nagell, The diophantine equation $x^2+7=2^n$, \emph{Ark.\ Mat.} 4 (1961), 185--187 (first published in Norwegian, 1948).
+\bibitem[Oliveira e Silva et al.(2014)]{OliveiraESilva2014} T.~Oliveira e Silva, S.~Herzog and S.~Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$, \emph{Math.\ Comp.} 83 (2014), 2033--2060.
+\bibitem[Wilder(2026)]{Wilder2026} J.~Wilder, \emph{erdos850-radical-coincidences}, GitHub repository \url{https://github.com/jaredwilder/erdos850-radical-coincidences}, 2026.
+\end{thebibliography}
+\end{document}
