@@ -166,6 +166,14 @@ their spread alone. Next test: more layouts (Halton, Sobol, frac(n√2), frac(�
 fit of ν̄ against the discrepancy exponent. Where primes enter (labelled): equidistribution of
 frac(√p) is a known theorem; its measured discrepancy exponent here is empirical.
 
+## Related N Prime results
+
+* [RAMANUJAN.md](RAMANUJAN.md) U2: the Vershik limit shape of random partitions approaches its limit as
+  n^−0.24 (theory n^−1/4), another emergent law with a measurable onset power.
+* [TIME_ENTROPY.md](TIME_ENTROPY.md) E10: exact binomial and Ising checks that fluctuations shrink like 1/√N
+  and that there is no single universal N; this study's answer is the same in spirit: the onset size is
+  universal only once you fix the distance to the threshold, and then it follows 2β + γ.
+
 ## References
 
 * Bollobás (1984), Łuczak (1990): the Erdős–Rényi critical window of width n^(−1/3).
