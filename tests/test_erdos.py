@@ -43,3 +43,16 @@ def test_woods_pairs_reproduce_known():
     assert (75, 1215) in [tuple(h) for h in r["hits"]]
     assert (14, 224) in [tuple(h) for h in r["hits"]]
     assert woods.search(1, 10**5, 3)["hits"] == []
+
+
+def test_blockrad_matches_brute_force():
+    import sympy
+    from nprime.erdos import blockrad
+    N, k = 3000, 3
+    sig = {}
+    for n in range(N):
+        s = frozenset().union(*[sympy.primefactors(n + i) for i in range(1, k + 1)])
+        sig.setdefault(s, []).append(n)
+    brute = sorted((a, b) for ns in sig.values() for i, a in enumerate(ns) for b in ns[i + 1:] if b >= a + k)
+    got = sorted((a, b) for a, b, _ in blockrad.search(N, k)["hits"])
+    assert got == brute
