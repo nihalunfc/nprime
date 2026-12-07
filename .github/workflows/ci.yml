@@ -6,7 +6,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,10 +23,52 @@ jobs:
           node web/constmap/test.cjs /tmp/cm/map-data.json
       - name: gap entropy (quick windows, sieve + BPSW)
         run: nprime gapentropy --quick --out /tmp/ge
+      - name: Riemann zero spacing entropy (quick windows)
+        run: pip install python-flint && nprime rzeros --quick --out /tmp/rz
+      - name: Bose and Saha study (quick, x to 1e7)
+        run: nprime bosesaha --quick --out /tmp/bs
+      - name: Erdős problems (quick ranges)
+        run: nprime erdos --quick --out /tmp/erdos
+      - name: Mersenne and Fermat heuristics (quick)
+        run: |
+          nprime mersenne --quick --out /tmp/mf
+          nprime mersenne-round2 --quick --out /tmp/mf2
+      - name: Harish-Chandra / Selberg (quick, T = 3000)
+        run: nprime harish --quick --out /tmp/hc
+      - name: chakravala study (quick, d up to 10^5)
+        run: nprime chakravala --quick --out /tmp/ck
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
       - name: SAT phase transition (quick grids, P vs NP study C1)
         run: nprime satphase --quick --no-figs --out /tmp/sp
+      - name: turbulence study K1 (32^3 DNS + short Sabra run)
+        run: nprime turbulence --quick --out /tmp/tq
+      - name: Navier-Stokes blow-up probe (quick grids)
+        run: nprime navier --quick --out /tmp/ns --procs 2
+      - name: Pillai study (quick bounds)
+        run: nprime pillai --quick --out /tmp/pillai
+      - name: meanings for maths with no known use (quick)
+        run: nprime meaning --quick --out /tmp/mn
+      - name: Turing robustness (quick)
+        run: nprime turing --quick --out /tmp/tu
+      - name: Kerala school (quick)
+        run: nprime kerala --quick --out /tmp/kl
+      - name: learning-onset study S1 (quick grids)
+        run: nprime onset --quick --out /tmp/onset
+      - name: zeta zeros vs nuclear spectra (quick Monte Carlo, public data)
+        run: nprime zetanuclear --quick --cache /tmp/zn_cache --out /tmp/zn
+      - name: Yang-Mills lattice study (tiny lattices)
+        run: nprime yangmills --quick --cache /tmp/ymc --out /tmp/ym
+      - name: collatz study (quick sizes)
+        run: nprime collatz --quick --out /tmp/cz
+      - name: Hodge census (quick, published-value checks + Normaliz cross-check)
+        run: |
+          pip install PyNormaliz || true
+          nprime hodge --quick --out /tmp/hodge
+      - name: odd perfect numbers (quick check, Toth counts, Descartes and Voight spoofs)
+        run: nprime opn --quick --out /tmp/opn
+      - name: anomaly search (quick window)
+        run: nprime anomaly --quick
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -37,3 +79,15 @@ jobs:
           node-version: "22"
       - run: node web/lab3d/test.mjs
       - run: cd web/lab3d && npm install --no-save three@0.187.0 esbuild@0.28.2 && node build.mjs dist && ls -la dist
+  cosmo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_cosmo.py
+      - name: cosmology study C1 (BAO+CMB only, short chains)
+        run: nprime cosmo --quick --steps 600 --out /tmp/co

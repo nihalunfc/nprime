@@ -166,6 +166,19 @@ their spread alone. Next test: more layouts (Halton, Sobol, frac(n√2), frac(�
 fit of ν̄ against the discrepancy exponent. Where primes enter (labelled): equidistribution of
 frac(√p) is a known theorem; its measured discrepancy exponent here is empirical.
 
+## Update: controlled test of H-E1 (7 December 2026)
+
+`nprime he1` fixes the spread by hand (sample sd exactly 1) and varies only the layout, over 13 layouts:
+random, block-jittered (b = N^0.75, N^0.5, N^0.25), stratified, evenly spaced, frac(iφ), frac(i√2), van der Corput
+base 2 and 3 (1-D Sobol and Halton), frac(√n), frac(√p), frac(pφ). Results ([`docs/results/he1/results.json`](../results/he1/results.json)):
+
+* ν̄ ranges from 1.15 to 1.95 and tracks 1/δ_D (Pearson 0.90 over all 13; 0.98 over the 10 constructed layouts); ν̄ ≈ 1/δ_D holds to within 0.17 on average.
+* At ε = 0.126, evenly spaced populations need 5.0× fewer members than random ones; Weyl, van der Corput and stratified need 3.6–4.6× fewer.
+* The assumed mechanism (disordered twin decaying as N^−δ_D) is not what the data show. frac(√n) has the random discrepancy exponent but ν̄ = 1.45, so local evenness also counts.
+* Prime layouts: frac(√p) gives 1.84 and frac(pφ) gives 1.73, both close to random.
+
+Write-up: the paper in [`docs/paper/emergence/`](../paper/emergence/).
+
 ## Related N Prime results
 
 * [EMERGENCE_REAL.md](EMERGENCE_REAL.md): the rule tested on real data (fireflies, neurons, adoption, power grids),
@@ -182,6 +195,6 @@ frac(√p) is a known theorem; its measured discrepancy exponent here is empiric
 * Bollobás (1984), Łuczak (1990): the Erdős–Rényi critical window of width n^(−1/3).
 * Hong, Chaté, Park, Tang, PRL 99, 184101 (2007): Kuramoto ν̄ = 5/2 for random frequencies.
 * Hong, Chaté, Tang, Park, PRE 92, 022122 (2015): ν̄ = 5/4 for regular frequencies.
-* Ottino-Löffler, Strogatz, PRE 94, 062220 (2016): Kuramoto with uniformly spaced frequencies.
+* Ottino-Löffler, Strogatz, PRE 93, 062220 (2016): Kuramoto with uniformly spaced frequencies.
 * Watts, PNAS 99, 5766 (2002): a simple model of global cascades on random networks.
 * Erdős, Kac, Amer. J. Math. 62 (1940); Rényi, Turán, Acta Arith. 4 (1958); Sathe (1953), Selberg (1954).

@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{heuristic}{Heuristic}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\input{numbers.tex}
+\emergencystretch=3em
+
+\title{Six open problems around Ramanujan's work:\\ exact computations and random-model tests}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 (version 1.1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Almost every result Ramanujan stated without proof has since been proved or corrected. We audited 33 of his results and the questions they raised, and six remain open: Lehmer's question whether $\tau(n)$ ever vanishes, the infinitude of primes $p$ with $p\mid\tau(p)$, the Riemann hypothesis for $L(\Delta,s)$, Robin's inequality (equivalent to the Riemann hypothesis by Robin's theorem; Ramanujan, in the part of his 1915 memoir on highly composite numbers that was left unpublished until 1997, had shown under the Riemann hypothesis that it holds for all large $n$), the Brocard--Ramanujan equation $n!+1=m^2$, and the parity of the partition function. We do not solve any of them. We report independent computations for each and test the probabilistic models on which belief in the conjectured answers rests. (i)~Exact values of $\tau(n)$ for $n\le\ntauN$ by a five-prime number-theoretic transform give $\tau(p)\ne0$ and recover the non-ordinary primes $2,3,5,7,2411$. Under the hypothesis, tested here, that $\tau(p)\bmod p$ is uniform, the model predicts $\nnonordexp$ non-ordinary primes in $(7,10^{10}]$ against 2 observed, and the next one expected near $10^{\nnextnonord}$. (ii)~The densities of primes with $\ell\mid\tau(p)$ match the Chebotarev values $\ell/(\ell^2-1)$ for $\ell=11,\dots,31$ to within $1.2$ standard errors. (iii)~We make explicit that the Atkin--Serre conjecture $|\tau(p)|\gg_\varepsilon p^{9/2-\varepsilon}$ sits exactly on the Borel--Cantelli boundary of the Sato--Tate random model: the model gives $\frac{2c}{\pi}\sum_p 1/p$ primes with $|\tau(p)|<c\,p^{9/2}$, so $\varepsilon$ cannot be removed, and the counts to $\ntauN$ agree with it for $c$ from $0.5$ to $50$. (iv)~$L(\Delta,s)$ has $\nLzeros$ sign changes on the critical line up to height $\nLT$, against $\nLsmooth$ from the smooth term of the zero-counting function. (v)~Robin's inequality holds for every colossally abundant number with fewer than $\nrobindigits$ digits (far inside the known range). The quantity $(e^\gamma\log\log n-\sigma(n)/n)\sqrt{\log n}$, for which Ramanujan's suppressed manuscript gives the RH-conditional asymptotic lower bound $\nramC$, falls slowly toward that bound: it equals $\nramlast$ at the largest $n$, and dips to $\nrammin$ in between. (vi)~The equation $n!+1=m^2$ has no solution with $7<n\le\nbrocN$, and $p(n)$ is odd for a fraction $\nparodd$ of $n\le\nparN$, with no detectable deviation from coin-flip statistics. All records cited are larger than ours except where stated. Code and data are open.
+\end{abstract}
+
+\section{Introduction}
+
+Ramanujan left roughly 3{,}900 results without proof in his notebooks~\cite{BerndtI} and the ``lost'' notebook~\cite{AndrewsBerndt}. A century of work has proved nearly all of them; where he was wrong, it was mainly in his claims about the error in counting primes, which depend on the zeros of the zeta function that he did not use~\cite{Hardy40}. In a companion survey (online at \url{https://nihalsulaiman.com/n-prime/ramanujan/}) we classified 33 of his results and the questions they raised as proven, proven under the Riemann hypothesis (RH) or its generalisation, open, false as stated, or too vague to judge. Six are open. This note pushes each as far as a single four-core machine allows and, more usefully, tests the random models that make the expected answers plausible.
+
+Table~\ref{tab:status} lists the six with the best published record. None of our bounds beats a record; we say so in each section. What is new here is modest and explicit: a clean exact computation of $\tau(n)$ to $\ntauN$, the random-model tests in Sections~\ref{sec:nonord}--\ref{sec:as}, the observation in Section~\ref{sec:as} that the Atkin--Serre exponent is the Borel--Cantelli boundary of the Sato--Tate model, and the comparison in Section~\ref{sec:robin} of Ramanujan's own RH-conditional constant with colossally abundant numbers up to $10^{7.7\times10^7}$.
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{lll}\toprule
+Problem & Best published record & This paper\\\midrule
+Lehmer: $\tau(n)\ne0$ & $n<8.16\times10^{23}$ \cite{DvHZ} & $n\le\ntauN$\\
+Non-ordinary primes $p\mid\tau(p)$ & none new below $10^{10}$ \cite{LygerosRozier} & to $\ntauN$; model test\\
+RH for $L(\Delta,s)$ & many thousands of zeros \cite{LMFDB} & $\nLzeros$ zeros to $t=\nLT$\\
+Robin's inequality & $5040<n\le10^{10^{13.11}}$ \cite{MorrillPlatt} & CA numbers to $10^{\nrobindigits}$\\
+$n!+1=m^2$ & searches far beyond $10^9$ \cite{EpsteinGlickman} & $n\le10^9$\\
+Parity of $p(n)$ & distribution to $10^9$ \cite{Calkin} & $n\le\nparN$; run statistics\\\bottomrule
+\end{tabular}
+\caption{The six open problems and the records we do not beat.}\label{tab:status}
+\end{table}
+
+\section{Exact values of $\tau(n)$}\label{sec:tau}
+
+We use $\Delta(q)=q\prod_{n\ge1}(1-q^n)^{24}=q\,(\eta_3)^8$ with Jacobi's identity $\eta_3:=\prod(1-q^n)^3=\sum_{k\ge0}(-1)^k(2k+1)q^{k(k+1)/2}$. For each of the five primes $m\in\{167772161,\allowbreak\,469762049,\allowbreak\,754974721,\allowbreak\,2013265921,\allowbreak\,1811939329\}$, all $\equiv1\pmod{2^{24}}$, we form $\eta_3^2$ directly from the sparse series (about $4{,}000$ terms each), then square twice by a number-theoretic transform of length $2^{24}$, truncating to $q^{N}$ with $N=\ntauN$. The product of the moduli is $M\approx2.17\times10^{44}$. Deligne's bound $|\tau(n)|\le d(n)n^{11/2}$ with $d(n)\le448$ for $n\le10^7$ gives $|\tau(n)|<4.3\times10^{40}<M/2$, so the Chinese remainder theorem returns $\tau(n)$ exactly. We checked the values against $\tau(1),\dots,\tau(6)$, multiplicativity, and the congruences $\tau(p)\equiv1+p^{11}\pmod{691}$, $\tau(p)\equiv p(1+p^3)\pmod 7$, $\tau(p)\equiv p(1+p^9)\pmod{25}$, $\tau(p)\equiv p^2(1+p^7)\pmod{27}$, and $\tau(p)\equiv1+p^{11}\pmod{2^{11}}$ for $p\equiv1\pmod 8$, at all $\ntauNP$ primes $p\le N$.
+
+\paragraph{Lehmer's question.} Lehmer~\cite{Lehmer47} showed that the least $n$ with $\tau(n)=0$, if any, is prime. All $\tau(p)$, $p\le N$, are non-zero, so $\tau(n)\ne0$ for $n\le N$; the record~\cite{DvHZ} is far larger.
+
+\begin{heuristic}\label{heu:lehmer}
+Write $\tau(p)=2p^{11/2}\cos\theta_p$. If $\cos\theta_p$ were distributed by the Sato--Tate density $\frac2\pi\sqrt{1-x^2}$ (a theorem~\cite{BLGHT}) and $\tau(p)$ were otherwise a random integer of that size, then $\Pr(\tau(p)=0)\approx\frac{2}{\pi}\cdot\frac{1}{2p^{11/2}}$, and the expected number of primes $p>X$ with $\tau(p)=0$ is about $X^{-9/2}/(\tfrac92\pi\log X)$. At the record $X=8.16\times10^{23}$ this is $\nlehmerexp$.
+\end{heuristic}
+
+The congruences above force $\tau(p)$ to be divisible by fixed integers in fixed classes of $p$, which changes the local factor but not the order of magnitude. The heuristic is the reason Lehmer's conjecture is believed; it is not evidence beyond that.
+
+\section{Non-ordinary primes}\label{sec:nonord}
+
+A prime $p$ is non-ordinary for $\Delta$ if $p\mid\tau(p)$. The known ones are $2,3,5,7,2411$ and $7758337633$~\cite{LygerosRozier}, and none other below $10^{10}$. Our values recover the first five below $\ntauN$.
+
+The natural model treats $\tau(p)\bmod p$ as uniform on $\{0,\dots,p-1\}$. We tested this on our primes $p>1000$: the Kolmogorov--Smirnov test of $(\tau(p)\bmod p)/p$ against the uniform law gives $p=\nunifks$. Under the model the expected number of non-ordinary primes in $(a,b]$ is $\sum_{a<p\le b}1/p\approx\log\log b-\log\log a$. For $(7,10^{10}]$ this is $\nnonordexp$, against 2 observed (2411 and 7758337633). The model expects one more in $(10^{10},x]$ when $\log\log x=\log\log10^{10}+1$, that is $x\approx10^{\nnextnonord}$; this explains why searches to $10^{10}$ find so few, and it predicts that the infinitude question is beyond direct search.
+
+\section{The Galois-image law for $\tau(p)\bmod\ell$}
+
+For a prime $\ell\notin\{2,3,5,7,23,691\}$ the mod-$\ell$ Galois representation of $\Delta$ has image $\{g\in\mathrm{GL}_2(\mathbb F_\ell):\det g\in(\mathbb F_\ell^\times)^{11}\}$~\cite{SwD}. When $11\nmid\ell-1$ this is all of $\mathrm{GL}_2(\mathbb F_\ell)$.
+
+\begin{lemma}
+The proportion of matrices of trace $0$ in $\mathrm{GL}_2(\mathbb F_\ell)$ is $\ell/(\ell^2-1)$.
+\end{lemma}
+\begin{proof}
+A trace-zero matrix is $\begin{psmallmatrix}a&b\\c&-a\end{psmallmatrix}$, singular iff $a^2+bc=0$. For $a=0$ there are $2\ell-1$ pairs $(b,c)$ with $bc=0$; for each of the $\ell-1$ values $a\ne0$ there are $\ell-1$ pairs with $bc=-a^2$. So $\ell^2$ of the $\ell^3$ trace-zero matrices are singular, and $(\ell^3-\ell^2)/|\mathrm{GL}_2(\mathbb F_\ell)|=\ell^2(\ell-1)/((\ell^2-1)(\ell^2-\ell))=\ell/(\ell^2-1)$.
+\end{proof}
+By Chebotarev, the primes $p$ with $\ell\mid\tau(p)$ have density $\ell/(\ell^2-1)$. Table~\ref{tab:cheb} compares this with our $\ntauNP$ primes; all deviations are within $1.2$ standard errors. For $\ell=23$ the image is dihedral and exactly half the primes have $23\mid\tau(p)$; we observe $0.5003$.
+
+\begin{table}[h]\centering\small\input{table_cheb.tex}\caption{Share of primes $p\le\ntauN$ with $\ell\mid\tau(p)$.}\label{tab:cheb}\end{table}
+
+\section{How close can $\tau(p)$ come to zero?}\label{sec:as}
+
+Atkin and Serre conjectured that $|\tau(p)|\gg_\varepsilon p^{9/2-\varepsilon}$ (see~\cite{Serre81}). Under the model of Heuristic~\ref{heu:lehmer}, for $c\ll p$,
+\[
+\Pr\bigl(|\tau(p)|<c\,p^{9/2}\bigr)=\Pr\Bigl(|\cos\theta_p|<\frac{c}{2p}\Bigr)\approx\frac{2}{\pi}\cdot\frac{c}{p}.
+\]
+
+\begin{proposition}[model statement]
+Let $X_p$ be independent random variables with the Sato--Tate law, and $T_p=2p^{11/2}X_p$. For every fixed $c>0$, almost surely infinitely many $p$ satisfy $|T_p|<c\,p^{9/2}$, and their number up to $x$ is $\sim\frac{2c}{\pi}\log\log x$. If $c$ is replaced by $p^{-\varepsilon}$ with $\varepsilon>0$, almost surely only finitely many do.
+\end{proposition}
+\begin{proof}
+The probabilities are $\frac{2c}{\pi p}(1+O(c^2/p^2))$, whose sum diverges like $\frac{2c}{\pi}\log\log x$; the second Borel--Cantelli lemma (independence) and the strong law for sums of independent indicators with divergent variance sum give the first two claims. With $c=p^{-\varepsilon}$ the sum $\sum p^{-1-\varepsilon}$ converges and the first Borel--Cantelli lemma applies.
+\end{proof}
+
+So the exponent $9/2$ in the Atkin--Serre conjecture is exactly the Borel--Cantelli boundary of the Sato--Tate random model, and the $\varepsilon$ cannot be dropped if the model is right. This is presumably known to experts; we state it because it can be tested. Table~\ref{tab:as} and Figure~\ref{fig:as} compare the model with the $\ntauNP$ exact values (primes $50<p\le\ntauN$). The smallest ratio $|\tau(p)|/p^{9/2}$ over all $p\le\ntauN$ is $0.764$, at $p=43$ ($\tau(43)=-17125708$); the smallest beyond $50$ is $2.49$ at $p=130079$. For $c\le2$ the model expects at most $1.7$ primes and we see none (probability about $0.18$); for $c=5,10,20,50$ the counts are $5,8,16,53$ against $4.3,8.7,17.4,43.5$.
+
+\begin{table}[h]\centering\small\input{table_as.tex}\caption{Primes $50<p\le\ntauN$ with $|\tau(p)|<c\,p^{9/2}$.}\label{tab:as}\end{table}
+\begin{figure}[h]\centering\includegraphics[width=0.6\textwidth]{figs/atkin_serre.pdf}\caption{Counts of small $|\tau(p)|$ against the Sato--Tate random model.}\label{fig:as}\end{figure}
+
+\section{Zeros of $L(\Delta,s)$}
+
+$\Lambda(s)=(2\pi)^{-s}\Gamma(s)L(\Delta,s)$ is entire with $\Lambda(s)=\Lambda(12-s)$. Splitting the Mellin integral at $y=1$ and using $\Delta(i/y)=y^{12}\Delta(iy)$ gives
+\[
+\Lambda(s)=\sum_{n\ge1}\tau(n)\Bigl[\Gamma(s,2\pi n)(2\pi n)^{-s}+\Gamma(12-s,2\pi n)(2\pi n)^{s-12}\Bigr],
+\]
+and on $s=6+it$ the two terms are complex conjugates, so $\Lambda(6+it)=2\,\mathrm{Re}\sum_n\tau(n)\Gamma(6+it,2\pi n)(2\pi n)^{-6-it}$ is real. We evaluated it with $\pi T/(2\log10)+30$ digits at steps of $0.1$ for $1\le t\le\nLT$ and refined each sign change by bisection. We find $\nLzeros$ sign changes, the first at $t=\nLfirst$ (LMFDB: $9.22237939992$). The zero-counting function is $N(T)=\theta(T)/\pi+S(T)$ with $\theta(T)=\mathrm{Im}\log\Gamma(6+iT)-T\log2\pi$ (no $+1$ since $\Lambda$ has no pole); $\theta(\nLT)/\pi=\nLsmooth$, so $S(\nLT)\approx\nLS$, consistent with all zeros up to $t=\nLT$ lying on the line. This is a check, not a proof: a Turing-type bound on $S(T)$ would be needed, and far larger heights are in the LMFDB~\cite{LMFDB}.
+
+\section{Robin's inequality and Ramanujan's constant}\label{sec:robin}
+
+Robin~\cite{Robin84} proved that RH is equivalent to $\sigma(n)<e^\gamma n\log\log n$ for all $n>5040$, and that a counterexample, if any, can be taken colossally abundant (CA). The CA number for parameter $\varepsilon>0$ is $n=\prod p^{a_p}$ with $a_p=\lfloor\log\frac{p^{1+\varepsilon}-1}{p^\varepsilon-1}/\log p\rfloor-1$. We chose $\varepsilon$ so that the largest prime of $n$ runs through $200$ values up to $1.8\times10^8$ and computed $\log n$ and $\log(\sigma(n)/n)$ in double precision as sums over all primes. The inequality holds at every point; the largest $n$ has $\nrobindigits$ digits, inside the range already settled by Morrill and Platt~\cite{MorrillPlatt}.
+
+In the part of his 1915 memoir that the London Mathematical Society did not print (published 1997 with notes by Nicolas and Robin~\cite{Ram97}), Ramanujan shows that, if RH holds,
+\[
+\limsup_{n\to\infty}\Bigl(\frac{\sigma(n)}{n}-e^\gamma\log\log n\Bigr)\sqrt{\log n}\le-e^\gamma\bigl(2\sqrt2-4-\gamma+\log4\pi\bigr)=-\nramC
+\]
+(see also~\cite{Caveney}). Put $Q(n)=(e^\gamma\log\log n-\sigma(n)/n)\sqrt{\log n}$, so that RH implies $\liminf Q(n)\ge\nramC$ and CA numbers are the extremal case. Table~\ref{tab:robin} and Figure~\ref{fig:robin} show $Q$ on CA numbers. It rises to about $1.58$ near $300$ digits and then falls slowly: $1.43$ at $10^6$ digits, $\nramlast$ at $\nrobindigits$ digits. Between, it dips to $\nrammin$, below the asymptotic bound.
+
+\begin{remark}
+This does not contradict RH: Ramanujan's statement is a $\limsup$, and lower-order terms of relative size $1/\log\log n\approx5\%$ at these sizes are not controlled. Using $\sum_\rho1/(\rho(1-\rho))=2+\gamma-\log4\pi$, the constant splits as $e^\gamma\cdot2(\sqrt2-1)=1.4753$ minus the largest possible contribution $e^\gamma\sum_\rho1/|\rho|^2=0.0821$ of the zeros. Our reading is that $Q$ on CA numbers should oscillate in roughly $[1.39,1.56]$ for very large $n$; at $10^{7.7\times10^7}$ it is still near the lower edge, which points to a negative lower-order correction. We flag this as a numerical observation for experts, not a claim.
+\end{remark}
+
+\begin{table}[h]\centering\small\input{table_robin.tex}\caption{$Q(n)$ on colossally abundant numbers (a selection).}\label{tab:robin}\end{table}
+\begin{figure}[h]\centering\includegraphics[width=0.6\textwidth]{figs/robin.pdf}\caption{$Q(n)$ on colossally abundant numbers and Ramanujan's RH-conditional bound.}\label{fig:robin}\end{figure}
+
+\section{The Brocard--Ramanujan equation}
+
+If $n!+1=m^2$ then $n!+1$ is a quadratic residue modulo every prime $q>n$. We kept $n!\bmod q$ for 28 primes $q$ just above $10^9$ and discarded $n$ as soon as $\bigl(\frac{n!+1}{q}\bigr)=-1$. For $n\le10^9$ the survivors were $4,5,7$ (solutions) and $n=\nbrocsurv$, which the prime $q=\nbrockill$ rules out. Hence $n!+1=m^2$ has no solution with $7<n\le10^9$, reproducing Berndt and Galway~\cite{BerndtGalway}; the search has since been carried much further~\cite{EpsteinGlickman}. For $n\ge4$ a solution has $m$ odd and $n!/4=a(a+1)$ with $a=(m-1)/2$ and $\gcd(a,a+1)=1$, so the prime powers of $n!/4$ split into two blocks whose products differ by $1$; finiteness follows from the $abc$ conjecture~\cite{Overholt}.
+
+\section{Parity of the partition function}
+
+Parkin and Shanks~\cite{ParkinShanks} conjectured that $p(n)$ is odd for half of all $n$; the best unconditional lower bound for both the odd and the even counts up to $X$ is $X^{3/4}/(\log X\log\log X)$~\cite{Wang2026}. We computed $p(n)\bmod2$ for $n\le\nparN$ from Euler's pentagonal recurrence. The odd share is $\nparodd$ (a coin would give $0.5\pm0.00011$). Every residue class $a\bmod m$ with $m\le32$ has odd share in $[0.498,0.502]$; the most extreme is $\nparworstam$ at $\nparworst$. Runs of equal parity have the geometric law of fair coin flips ($\chi^2=\nparchi$ on $11$ degrees of freedom) and autocorrelations at lags $1,2,3,5,7,24$ are below $4\times10^{-4}$. No structure is visible; the computation of Calkin et al.~\cite{Calkin} goes to $10^9$.
+
+\section{Conclusion}
+
+None of the six problems moves. The random models behind each expected answer pass every test we could make: Sato--Tate and Chebotarev for $\tau(p)$, uniformity of $\tau(p)\bmod p$, coin-flip parity for $p(n)$, and the zero count for $L(\Delta,s)$. Two quantitative statements may be of use: the Atkin--Serre exponent is the Borel--Cantelli boundary of the Sato--Tate model, and on colossally abundant numbers up to $10^{7.7\times10^7}$ Ramanujan's suppressed RH constant is approached slowly from above, with excursions below it.
+
+\paragraph{Data and code.} \texttt{nprime ramanujan-open} and \texttt{nprime ramanujan-paper} in \url{https://github.com/nihalunfc/nprime} (MIT); results in \texttt{docs/results/R7\_ramanujan\_open.json}. Full run about 25 minutes on four cores.
+
+\begin{thebibliography}{99}\small
+\bibitem{AndrewsBerndt} G.~E.~Andrews and B.~C.~Berndt, \emph{Ramanujan's Lost Notebook}, Parts I--V, Springer, 2005--2018.
+\bibitem{BerndtI} B.~C.~Berndt, \emph{Ramanujan's Notebooks}, Parts I--V, Springer, 1985--1998.
+\bibitem{BerndtGalway} B.~C.~Berndt and W.~F.~Galway, On the Brocard--Ramanujan Diophantine equation $n!+1=m^2$, Ramanujan J.\ \textbf{4} (2000), 41--42.
+\bibitem{BLGHT} T.~Barnet-Lamb, D.~Geraghty, M.~Harris and R.~Taylor, A family of Calabi--Yau varieties and potential automorphy II, Publ.\ RIMS \textbf{47} (2011), 29--98.
+\bibitem{Calkin} N.~Calkin, J.~Davis, K.~James, E.~Perez and C.~Swannack, Computing the integer partition function, Math.\ Comp.\ \textbf{76} (2007), 1619--1638.
+\bibitem{Caveney} G.~Caveney, J.-L.~Nicolas and J.~Sondow, Ramanujan, Robin, highly composite numbers, and the Riemann hypothesis, arXiv:1211.6944.
+\bibitem{DvHZ} M.~Derickx, M.~van Hoeij and J.~Zeng, Computing Galois representations and equations for modular curves $X_H(\ell)$, arXiv:1312.6819 (2013).
+\bibitem{EpsteinGlickman} R.~Matson (2017) and A.~Epstein and J.~Glickman (2020), computer searches for $n!+1=m^2$ beyond $10^9$, as cited in the survey literature on Brocard's problem.
+\bibitem{Hardy40} G.~H.~Hardy, \emph{Ramanujan: Twelve Lectures}, Cambridge, 1940.
+\bibitem{Lehmer47} D.~H.~Lehmer, The vanishing of Ramanujan's function $\tau(n)$, Duke Math.\ J.\ \textbf{14} (1947), 429--433.
+\bibitem{LMFDB} The LMFDB Collaboration, The L-functions and modular forms database, \url{https://www.lmfdb.org}.
+\bibitem{LygerosRozier} N.~Lygeros and O.~Rozier, A new solution to the equation $\tau(p)\equiv0\pmod p$, J.\ Integer Seq.\ \textbf{13} (2010), Article 10.7.4.
+\bibitem{MorrillPlatt} T.~Morrill and D.~Platt, Robin's inequality for 20-free integers, Integers \textbf{21} (2021).
+\bibitem{Overholt} M.~Overholt, The Diophantine equation $n!+1=m^2$, Bull.\ London Math.\ Soc.\ \textbf{25} (1993), 104.
+\bibitem{ParkinShanks} T.~R.~Parkin and D.~Shanks, On the distribution of parity in the partition function, Math.\ Comp.\ \textbf{21} (1967), 466--480.
+\bibitem{Ram97} S.~Ramanujan, Highly composite numbers, annotated by J.-L.~Nicolas and G.~Robin, Ramanujan J.\ \textbf{1} (1997), 119--153.
+\bibitem{Robin84} G.~Robin, Grandes valeurs de la fonction somme des diviseurs et hypoth\`ese de Riemann, J.\ Math.\ Pures Appl.\ \textbf{63} (1984), 187--213.
+\bibitem{Serre81} J.-P.~Serre, Quelques applications du th\'eor\`eme de densit\'e de Chebotarev, Publ.\ Math.\ IHES \textbf{54} (1981), 123--201.
+\bibitem{Wang2026} L.~Wang, New lower bounds for even and odd values of the partition function, arXiv:2611.10899 (2026).
+\bibitem{SwD} H.~P.~F.~Swinnerton-Dyer, On $\ell$-adic representations and congruences for coefficients of modular forms, in \emph{Modular Functions of One Variable III}, LNM \textbf{350}, Springer, 1973, 1--55.
+\end{thebibliography}
+\end{document}

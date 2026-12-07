@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Neff}{N_{\mathrm{eff}}}
+\newcommand{\HG}{H_{\mathrm{GUE}}}
+
+\input{numbers.tex}
+
+\title{The entropy of Riemann zero spacings at finite height:\\ a deficit of $\kappa/\Neff^{2}$ and a larger-than-predicted $\Neff^{-3}$ term}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At large height the normalised spacings between consecutive zeros of the Riemann zeta function follow the Gaudin distribution of the Gaussian Unitary Ensemble (GUE), whose differential entropy we evaluate as $\HG=\numHGUE$ nats. Bogomolny, Bohigas, Leboeuf and Monastra showed that at height $T$ the spacing law agrees to order $\Neff^{-2}$ with that of the circular unitary ensemble of the non-integer size $\Neff=\log(T/2\pi)/\sqrt{12\Lambda}$, $\Lambda=1.57314\ldots$. We turn this into a statement about information: the spacing entropy at height $T$ is $H(T)=\HG-\kappa\,\Neff^{-2}+O(\Neff^{-3})$, with $\kappa=\numkappa$, equivalently $\HG-\numkappaL/\log^2(T/2\pi)$. We test this with \numnzeros\ zeros computed for this study in \numnwin\ windows starting at zero number $10^4,10^5,\dots,10^{13}$ (Arb's certified zeros at the two lowest heights, a Riemann--Siegel solver checked against Arb elsewhere). The deficit is detected in every window from $10^6$ up, at $\numzGmin$--$\numzGmax$ standard errors, but it is only $\numratioAmin$--$\numratioAmax$ of the size predicted by the $\Neff^{-2}$ term, and the gap closes as the height grows. A single extra term $c_3\Neff^{-3}$ with $c_3=\numcthree\pm\numcthreese$ fits all windows ($\chi^2=\numchithree$ for $\numdofthree$ degrees of freedom). Bogomolny et al.'s own $O(\Neff^{-3})$ refinement, a rescaling $s\mapsto\alpha s$ of the correction, accounts for less than half of this term. Two controls behave as published: the rate of close pairs (Lehmer-type pairs) follows the factor $1-\Neff^{-2}$ exactly, and the mean gap ratio follows the $\Neff^{-3}$ law reported by Nishigaki in 2025. The mutual information between neighbouring spacings is much closer to its GUE limit than in CUE matrices of size $\Neff$. We give a falsifiable prediction for Odlyzko's zeros near $10^{23}$. Nothing here bears on the truth of the Riemann Hypothesis. Code is open; zeros are recomputed, not stored.
+\end{abstract}
+
+\section{Introduction}
+
+Montgomery's pair-correlation theorem~\citep{Montgomery1973} and Odlyzko's computations~\citep{Odlyzko1987,Odlyzko2001} established that, after normalising to unit mean spacing, the zeros $\tfrac12+i\gamma_n$ of $\zeta(s)$ behave like eigenvalues of large random unitary (GUE/CUE) matrices. At finite height the agreement is not exact. Bogomolny, Bohigas, Leboeuf and Monastra~\citep{Bogomolny2006} derived from the Hardy--Littlewood conjecture the expansion of the two-point function in powers of $1/\log(T/2\pi)$ and observed that its leading correction coincides with that of CUE at an effective size
+\begin{equation}
+\Neff(T)=\frac{\log(T/2\pi)}{\sqrt{12\Lambda}},\qquad \Lambda=\gamma_0^2+2\gamma_1+\sum_p\frac{\log^2p}{(p-1)^2}=1.57314\ldots,\label{eq:neff}
+\end{equation}
+where $\gamma_0,\gamma_1$ are Stieltjes constants. Forrester and Mays~\citep{ForresterMays2015} and Bornemann, Forrester and Mays~\citep{Bornemann2017} worked out the $O(N^{-2})$ CUE correction to the spacing law and compared it with Odlyzko's $10^9$ zeros near zero number $10^{23}$, and Nishigaki~\citep{Gap2025} showed that the mean ratio of consecutive gaps, in which the $N^{-2}$ term cancels, deviates from its limit like $\Neff^{-3}$.
+
+The literature measures these corrections through densities. Here we ask how much \emph{information} a spacing carries. The Shannon (differential) entropy of the spacing law is a single number, it is maximised by Poisson-like disorder, and level repulsion lowers it. Section~\ref{sec:theory} computes it for GUE and the first finite-size correction; Section~\ref{sec:data} measures it on zeros from height $10^4$ to $2.4\times10^{12}$; Section~\ref{sec:other} reports three further statistics; Section~\ref{sec:discussion} discusses what the excess $\Neff^{-3}$ term may mean and what would decide it. This continues a line of the N~Prime study~\citep{NPrime} in which entropy deficits were measured for prime gaps~\citep{Kerr2026,SulaimanD}; the zeros give a second, independent arithmetic sequence with a computable deficit.
+
+We make no claim about the Riemann Hypothesis. All zeros used here were found on the critical line by sign changes of Hardy's $Z$-function, which is what any such computation does.
+
+\section{Theory}\label{sec:theory}
+
+Let $p_\infty(s)=\frac{d^2}{ds^2}\det(I-K_{\sin})_{L^2(0,s)}$ be the Gaudin density with sine kernel $K_{\sin}(x,y)=\operatorname{sinc}(x-y)$, and for CUE of size $N$ let $p_N$ be defined in the same way with kernel $\sin\pi(x-y)/(N\sin(\pi(x-y)/N))$. Write $p_N=p_\infty+r_2N^{-2}+O(N^{-4})$~\citep{Bornemann2017}. We evaluate the Fredholm determinants by Gauss--Legendre quadrature with 40 nodes~\citep{Bornemann2010}, fit $\det(I-K)$ on $[0,5]$ by a Chebyshev series of degree 120, differentiate it twice, and obtain $r_2$ by Richardson extrapolation from $N=60$ and $N=120$. The normalisation and mean of $p_\infty$ are reproduced to $10^{-10}$.
+
+\begin{definition}
+The spacing entropy is $H(p)=-\int_0^\infty p(s)\log p(s)\,ds$ (nats).
+\end{definition}
+
+\begin{proposition}\label{prop:kappa}
+$\HG=H(p_\infty)=\numHGUE$, and for CUE, $H(p_N)=\HG-\kappa N^{-2}+c_4^{\rm CUE}N^{-4}+\dots$ with $\kappa=-\int r_2\log p_\infty\,ds=\numkappa$ and $c_4^{\rm CUE}\approx\numcuefour$.
+\end{proposition}
+The linear term is $-\int r_2(1+\log p_\infty)$, and $\int r_2=0$ because every $p_N$ is normalised. The constants are numerical: $\kappa$ is fitted to $N^2(H(p_N)-\HG)$ at $N=20,\dots,120$ (spread $<10^{-4}$), and a simulation of $1.2\times10^6$ CUE spacings at each $N=3,\dots,60$ reproduces $H(p_N)$ to the sampling error (Section~\ref{sec:data}). We found no closed form for $\kappa$; it is close to, but not equal to, $\pi^2/24=0.41123$.
+
+\paragraph{Prediction for the zeros.} Combining with~\eqref{eq:neff}, model~A is
+\begin{equation}
+H(T)\approx\HG-\frac{\kappa}{\Neff^2}=\HG-\frac{12\Lambda\kappa}{\log^2(T/2\pi)}=\HG-\frac{\numkappaL}{\log^2(T/2\pi)}.\label{eq:A}
+\end{equation}
+Bogomolny et al.\ also give the $O(\log^{-3})$ term of the two-point function and absorb it by rescaling the correction: $p(s)\approx p_\infty(s)+\Neff^{-2}r_2(\alpha s)$ with $\alpha=1+C/\log(T/2\pi)$, $C=Q/\Lambda=1.4720$ (their eq.~17); this is model~B. Both models have no free parameter. Their predictions for the windows at $10^8,\dots,10^{12}$ were written to a time-stamped file before those windows were analysed. The window at $10^{13}$ was added last: its predictions, including the fitted model of Section~4, were stored before its spacings were looked at.
+
+\section{Zeros and estimator}\label{sec:data}
+
+\paragraph{Zeros.} For each height we take $K$ consecutive zeros starting at the zero numbered $n_0$ ($K=5\times10^4$ at $10^4$, $10^{12}$ and $10^{13}$, $10^5$ at $10^5$ and $10^{11}$, $2\times10^5$ otherwise). At $n_0\le10^5$ we use the certified zeros of Arb~\citep{Arb} (via python-flint), which isolates every zero rigorously by Platt's method~\citep{Platt2017}. Elsewhere we use our own Riemann--Siegel solver in double precision: the phases $t_0\log k$ at the start of the window are computed in 40-digit arithmetic, $Z$ is sampled at one sixth of the mean spacing, every sign change is refined by the Illinois method, and every local minimum of $|Z|$ without a sign change is searched for a hidden pair. Against Arb the solver finds the same zeros and agrees to $10^{-5}$ at $n=10^6$ (3000 zeros) and, at $n=10^{12}$, to the resolution of double precision ($3\times10^{-5}$, about $10^{-4}$ of a mean spacing) for all 99 zeros of Arb's 96-bit list that fall in the window. In all windows the unfolded spacings have mean $1$ to five decimals and no spacing exceeds $3.3$, so no zero is missing.
+
+\paragraph{Unfolding.} $x_n=\theta(\gamma_n)/\pi+1$ with the Riemann--Siegel theta function, and $s_n=x_{n+1}-x_n$. The height of a window is the geometric mean of its zeros, and $\Neff$ is evaluated there.
+
+\paragraph{Estimator.} We histogram the spacings in bins of width $0.02$ on $[0,4]$ and use the plug-in entropy with the Miller--Madow correction; the theoretical values are binned identically, so no discretisation bias enters the comparison. Standard errors come from a bootstrap over blocks of 100 consecutive spacings (spacings are correlated). Applied to $1.2\times10^6$ simulated CUE spacings at $N=60$ the estimator returns $\HG$ within $10^{-4}$. With bins of width $0.01$ or $0.05$ instead, every measured deficit changes by at most $3\times10^{-4}$ nats, well inside its error.
+
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrlrrrlrrr@{}}
+\toprule
+$n_0$ & $T$ & $\Neff$ & spacings & $H$ & $H-\HG$ & model A & model B & $L_{0.2}$ & $1-\Neff^{-2}$ & $\langle\tilde r\rangle$ & MI\\
+\midrule
+\input{table.tex}
+\end{tabular}
+\caption{All windows. $H$ in nats with its block-bootstrap error in the last digits; models A and B are the parameter-free predictions of $H-\HG$. $L_{0.2}=P(s<0.2)/P_{\rm GUE}(s<0.2)$. $\langle\tilde r\rangle$ is the mean of $\min(r,1/r)$ for consecutive gap ratios (sine-kernel limit $0.59975$). MI is the mutual information of neighbouring spacings (bins $0.1$).}\label{tab:all}
+\end{table}
+
+\section{Results: the entropy deficit}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figs/fig1_entropy.pdf}
+\caption{Left: entropy deficit against $\Neff$ (labels: first zero number of each window; bars $\pm2$ s.e.). Dashed blue: model A, $-\kappa/\Neff^2$. Orange squares: model B. Green: model A plus the fitted $c_3/\Neff^3$. Right: the same data multiplied by $\Neff^2$ against $1/\Neff$. Model A is the horizontal line at $-\kappa$; the data lie on a straight line that meets it at $1/\Neff=0$.}\label{fig:H}
+\end{figure}
+
+Table~\ref{tab:all} and Figure~\ref{fig:H} give the result.
+\begin{enumerate}
+\item \emph{The deficit exists.} Every window with $\Neff\ge2.5$ has $H<\HG$, by $\numzGmin$ to $\numzGmax$ standard errors ($\chi^2=\numchiG$ for $\numdofmod$ windows against pure GUE).
+\item \emph{It is smaller than model A.} The observed deficit is $\numratioAmin$--$\numratioAmax$ of $\kappa/\Neff^2$, rising with height ($\chi^2=\numchiA$ for model A, $\numchiB$ for model B, $\numdofmod$ windows). The pre-registered predictions for $10^8$--$10^{12}$ all lie below the data; model A misses by \numpreAlo--\numpreAhi\ standard errors, model B by \numpreBlo--\numpreBhi, the misses shrinking with height as the statistical errors grow.
+\item \emph{One more term fits.} $N_{\rm eff}^2(H-\HG)$ is linear in $1/\Neff$ with intercept $-\kappa$: fixing the intercept, $c_3=\numcthree\pm\numcthreese$ with $\chi^2=\numchithree$ for $\numdofthree$ degrees of freedom. Freeing an $\Neff^{-4}$ term as well gives $c_3=\numctwothree\pm\numctwothreese$, $c_4=\numctwofour\pm\numctwofourse$. The fit was first made on the windows up to $10^{12}$ ($c_3=0.470\pm0.017$); it then predicted $-0.0091$ for the out-of-sample window at $10^{13}$, where we measured $-0.0084\pm0.0030$ (model A: $-0.0112$).
+\end{enumerate}
+In the variable $L=\log(T/2\pi)$ the fit reads
+\begin{equation}
+H(T)\approx\HG-\frac{\numkappaL}{L^2}+\frac{c_3\,(12\Lambda)^{3/2}}{L^3},\qquad c_3(12\Lambda)^{3/2}\approx\numcthreeL.
+\end{equation}
+Model B moves in the right direction: the rescaling $s\mapsto\alpha s$ shifts the correction to larger $s$ and reduces its entropy cost. It explains less than half of the observed $c_3$ (Figure~\ref{fig:H}, orange squares). Figure~\ref{fig:dens} shows where the remainder sits. At $10^6$ the small-$s$ dip of $\Neff^2(p-p_\infty)$ follows $r_2(\alpha s)$, but the positive lobe around $s\approx1$--$1.5$ is lower and ends earlier, and the negative lobe near $s\approx2$ is shallower: the measured law is closer to Gaudin's in the bulk of typical spacings, where $-\log p_\infty$ weighs most. At $10^{10}$ the same pattern is within the errors.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figs/fig3_density.pdf}
+\caption{Scaled deviation of the spacing density from Gaudin's law at the lowest Riemann--Siegel window and the highest window with $2\times10^5$ zeros ($\pm2$ s.e.), with the CUE correction $r_2(s)$ (model A) and its rescaled form $r_2(\alpha s)$ (model B).}\label{fig:dens}
+\end{figure}
+
+\section{Other statistics}\label{sec:other}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figs/fig2_other.pdf}
+\caption{Left: rate of close pairs $s<0.2$ relative to GUE, with $1-\Neff^{-2}$. Middle: relative excess of the mean gap ratio with the 2025 fit~\citep{Gap2025}. Right: excess mutual information between neighbouring spacings over its limit, for the zeros and for simulated CUE($N$), log-log, with power-law fits.}\label{fig:other}
+\end{figure}
+
+\paragraph{Close pairs.} For CUE the small-$s$ behaviour is $p_N(s)=\frac{\pi^2}{3}(1-N^{-2})s^2+O(s^4)$ exactly in $N$, so the rate of close (Lehmer-type) pairs should be reduced by the factor $1-\Neff^{-2}$. The data follow this factor in every window (Figure~\ref{fig:other}, left), at the 2--5\% precision that our counts allow. The excess entropy is therefore not a small-$s$ effect.
+
+\paragraph{Gap ratio.} The mean of $\tilde r=\min(s_{n+1}/s_n,s_n/s_{n+1})$ exceeds its sine-kernel value $0.59975$ by an amount that follows Nishigaki's fit $0.1896\,\Neff^{-3.081}$~\citep{Gap2025} (Figure~\ref{fig:other}, middle). This independent control confirms the unfolding and the zero lists.
+
+\paragraph{Neighbour information.} The mutual information $I(s_n;s_{n+1})$ (bins $0.1$, Miller--Madow, minus the value for the same spacings randomly permuted, which removes the small-sample bias) falls from $0.067$ nats at $10^6$ to $0.057$ at $10^{13}$, against $I_\infty=\numMIinf$ for CUE at $N=60$. CUE matrices of size $N=3$--$6$ have much larger values ($0.16$--$0.064$), partly because their spacings are tied by the fixed sum $\sum s=N$. More unexpectedly, the excess of the zeros over the limit decays like a power with exponent close to one: a weighted fit gives $I-I_\infty\approx\numMIamp\,\Neff^{-\numMIpow}$, while for CUE between $N=4$ and $20$ the excess falls like $\numMIcueamp\,N^{-\numMIcuepow}$. The effective-size picture, exact for one spacing at $O(\Neff^{-2})$, thus does not describe the dependence between neighbouring spacings at these heights. Extrapolated, the two power laws meet near $N\approx\numMIcross$, close to the $\Neff\approx11.3$ of Odlyzko's zeros near $10^{23}$, where Nishigaki found the joint law of two spacings to agree with CUE($\Neff$)~\citep{Gap2025}. We flag this as an empirical observation: an $\Neff^{-1}$ term is absent from the two-point function~\citep{Bogomolny2006}, so if real it must come from three-point correlations.
+
+\section{Stress tests}\label{sec:stress}
+
+\paragraph{New heights, predicted first.} After v1.1 we stored, for three new windows between the old ones (zero numbers $3\times10^9$, $3\times10^{10}$, $3\times10^{11}$), the predictions of model A, model B and the fit $-\kappa/\Neff^2+c_3/\Neff^3$ with $c_3=0.470$, and only then computed the zeros. The fit predicted $-0.0168$, $-0.0139$, $-0.0117$; we measured $-0.0162\pm0.0012$, $-0.0137\pm0.0022$ and $-0.0135\pm0.0031$. Model A predicted $-0.0225$, $-0.0180$, $-0.0147$, off by $5.3$, $1.9$ and $0.4$ standard errors. Together with the window at $10^{13}$ (Section~4), four out-of-sample windows agree with the fit within one standard error.
+
+\paragraph{An independent zero source.} For the 30{,}000 zeros from number $10^6$ we compared our list with Arb's certified zeros: the two lists have the same zeros, one to one, with largest difference $9\times10^{-6}$, and give identical entropies. At $10^{12}$ the 99 Arb zeros that fall in our window agree to double-precision resolution.
+
+\paragraph{Leave one window out.} Dropping any single window and refitting gives $c_3$ between $0.466$ and $0.486$, against $0.469$ from all of them; no window drives the result.
+
+\paragraph{Error bars.} Block-bootstrap errors with blocks of 20, 100 and 500 spacings differ by up to 40\% (at $10^6$: $0.0014$, $0.0010$, $0.0008$); using the largest would raise the error of $c_3$ by about 40\% and leave its value unchanged. The $\chi^2$ of the fit ($\numchithree$ for $\numdofthree$ degrees of freedom) is below its expectation, so our error bars are, if anything, conservative. The two halves of each window agree within their errors.
+
+\paragraph{Unfolding and estimator.} Unfolding by a running mean over 1001 spacings instead of the smooth counting function changes $H$ by less than $5\times10^{-5}$ nats, and bins of width $0.01$ or $0.05$ change the deficits by at most $3\times10^{-4}$ (Section~\ref{sec:data}).
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What is new.} The constant $\kappa$, the form~\eqref{eq:A} of the deficit, its measurement at \numnwin\ heights, the finding that the $\Neff^{-3}$ correction to the entropy is more than twice what the rescaling of~\citep{Bogomolny2006} gives, and the slow $\Neff^{-1}$ decay of the neighbour information. The $\Neff^{-2}$ part of the spacing law is known~\citep{Bogomolny2006,ForresterMays2015,Bornemann2017}; the entropy is a functional of it and adds no new physics at that order, but it weights the law in a way (heavily near $s\approx1$) that makes the next order visible at modest heights.
+
+\paragraph{Caveats.} Our heights are low: $\Neff$ runs from 2.7 to 6.1, where $\Neff^{-3}$ and $\Neff^{-4}$ terms are not well separated, and the two-parameter fit has large errors. The $O(\log^{-3})$ term of~\citep{Bogomolny2006} is derived from the Hardy--Littlewood conjecture for pairs of primes, and its rescaled form is exact only to that order; part of the excess may be $O(\log^{-4})$ terms of the two-point function and contributions of higher correlation functions, which the spacing law also contains. We have not derived $c_3$ from first principles.
+
+\paragraph{A test at $10^{23}$.} For Odlyzko's $10^9$ zeros near zero number $10^{23}$ ($\Neff\approx\numNtt$), model A gives $H-\HG=\numpredA$ and our fit $\numpredfit$. The difference, $\numpreddiff$ nats, is more than ten times the standard error that $10^9$ spacings give (about $3\times10^{-5}$). That data set would decide whether the excess is an $\Neff^{-3}$ term or a low-height effect, and would also test the $\Neff^{-1}$ law of the neighbour information.
+
+\paragraph{The Riemann Hypothesis.} These statistics assume the zeros are on the line, as all the computed ones are; they neither support nor threaten RH beyond confirming, again, the random-matrix picture with its arithmetic corrections.
+
+\section*{Code and data availability}
+Code: \url{https://github.com/nihalunfc/nprime}, module \texttt{nprime.rzeros}; \texttt{nprime rzeros --out DIR} recomputes all windows (about 45 minutes on 4 cores), \texttt{nprime rzeros-paper} rebuilds the figures and tables. The result file with all histograms and the pre-registration file are in \texttt{docs/results/}. No zero lists are stored.
+
+\section*{Acknowledgements}
+Computations used Arb/FLINT (python-flint), mpmath, NumPy and Numba. Analysis and drafting were assisted by an AI system (Claude, Anthropic); the author is responsible for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Montgomery1973} H.~L.~Montgomery, The pair correlation of zeros of the zeta function, Proc.\ Sympos.\ Pure Math.\ \textbf{24}, 181--193 (1973).
+\bibitem{Odlyzko1987} A.~M.~Odlyzko, On the distribution of spacings between zeros of the zeta function, Math.\ Comp.\ \textbf{48}, 273--308 (1987).
+\bibitem{Odlyzko2001} A.~M.~Odlyzko, The $10^{22}$-nd zero of the Riemann zeta function, in: Dynamical, Spectral, and Arithmetic Zeta Functions, Contemp.\ Math.\ \textbf{290}, 139--144 (2001).
+\bibitem{Bogomolny2006} E.~Bogomolny, O.~Bohigas, P.~Leboeuf and A.~G.~Monastra, On the spacing distribution of the Riemann zeros: corrections to the asymptotic result, J.\ Phys.\ A \textbf{39}, 10743--10754 (2006), arXiv:math/0602270.
+\bibitem{ForresterMays2015} P.~J.~Forrester and A.~Mays, Finite size corrections in random matrix theory and Odlyzko's data set for the Riemann zeros, Proc.\ R.\ Soc.\ A \textbf{471}, 20150436 (2015), arXiv:1506.06531.
+\bibitem{Bornemann2017} F.~Bornemann, P.~J.~Forrester and A.~Mays, Finite size effects for spacing distributions in random matrix theory: circular ensembles and Riemann zeros, Stud.\ Appl.\ Math.\ \textbf{138}, 401--437 (2017), arXiv:1608.04638.
+\bibitem{Gap2025} S.~M.~Nishigaki, Distributions of consecutive level spacings of circular unitary ensemble and their ratio: finite-size corrections and Riemann $\zeta$ zeros, arXiv:2507.10193 (2025).
+\bibitem{Bornemann2010} F.~Bornemann, On the numerical evaluation of Fredholm determinants, Math.\ Comp.\ \textbf{79}, 871--915 (2010).
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ \textbf{66}, 1281--1292 (2017); FLINT team, FLINT: Fast Library for Number Theory, \url{https://flintlib.org}.
+\bibitem{Platt2017} D.~J.~Platt, Isolating some non-trivial zeros of zeta, Math.\ Comp.\ \textbf{86}, 2449--2467 (2017).
+\bibitem{Kerr2026} J.~C.~Kerr, The entropy deficit of prime gaps, preprint, Zenodo (5 December 2026), \href{https://doi.org/10.5281/zenodo.24866488}{doi:10.5281/zenodo.24866488}.
+\bibitem{SulaimanD} N.~V.~Sulaiman, The entropy deficit of prime gaps: the even-gap limit, a three-point correction, and exact counts to $10^{30}$, preprint (2026), \url{https://nihalsulaiman.com/n-prime/gap-entropy/}.
+\bibitem{NPrime} N.~V.~Sulaiman, N~Prime: a visual and numerical study of prime-number formulas, \url{https://nihalsulaiman.com/n-prime/} and \url{https://github.com/nihalunfc/nprime} (2026).
+\end{thebibliography}
+\end{document}

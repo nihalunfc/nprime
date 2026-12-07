@@ -1,0 +1,25 @@
+{
+ "frozen_at": "2026-12-07T22:22:05Z",
+ "n_tests": 316,
+ "bh_q": 0.01,
+ "candidates": [
+  "T2-gap g=2",
+  "T2-gap g=4",
+  "T2-gap g=6",
+  "T2-gap g=8",
+  "T2-gap g=10",
+  "T2-gap g=12",
+  "T2-gap g=14",
+  "T2-gap g=16",
+  "T2-gap g=18",
+  "T2-gap g=20",
+  "T2-gap g=22",
+  "T2-gap g=24",
+  "T2-gap g=26",
+  "T2-gap g=28",
+  "T2-gap g=30",
+  "T2-gap g=36",
+  "T2-res q=7 (3,3)",
+  "T2-res q=12 (7,7)"
+ ]
+}

@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\input{numbers.tex}
+
+\title{Why the chakravala is fast: the $\log_2\varphi$ step law, Bhaskara's half-cycle stop for primes, and an exhaustive benchmark against continued fractions}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{Version 1.3, 7 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The chakravala (cyclic) method of Jayadeva and Bh\=askara~II (1150) solves Pell's equation $x^2-dy^2=1$ in visibly fewer steps than the regular continued fraction (RCF). We measure this exactly for every non-square $d\le\NumUpto$ ($\NumD$ values) and separate what the speed is made of. (i)~The step identity $C(d)=R(d)-S(d)$, where $S$ counts the partial quotients equal to~$1$ that the nearest-square choice skips, holds for every $d$; it is the known Ayyangar--Matthews--Robertson accounting, here checked exhaustively. (ii)~Pooled over $d\le X$ the chakravala needs $\NumRatio$ of the RCF steps at $X=\NumUpto$, against $\log_2\varphi=0.6942419\ldots$ ($\varphi$ the golden ratio), the limit conjectured by Matthews, Robertson and White; we explain it as the ratio of the L\'evy constants $\pi^2/(12\ln 2)$ and $\pi^2/(12\ln\varphi)$ and note that the ratio converges far faster than either constant. Each single $d$ lies in $[\tfrac12,1]$, with both bounds sharp and characterised. (iii)~The second half of the speed is Bh\=askara's own stopping rule: compose as soon as $k\in\{-1,\pm2,\pm4\}$. We prove that these values can occur only at positions fixed by the fundamental unit $\varepsilon$, namely $\sqrt\varepsilon$, $\sqrt{2\varepsilon}$, $2\sqrt\varepsilon$, and (odd $\pm4$, $d\equiv5\pmod8$ only) $2\varepsilon^{i/6}$ with $i\in\{1,2,4,5\}$, the first of them at $2\varepsilon^{1/6}$ or $2\varepsilon^{1/3}$. For every prime $p\not\equiv5\pmod 8$, $p>7$, the rule therefore cannot fire before the middle of the cycle. Using the palindrome of the continued fraction and the description of the chakravala as its nearest-square singularisation, we prove that the rule fires exactly at the middle for all these primes; data confirm it for all $\NumPone+\NumPthree+\NumPseven$ of them in range. For $p\equiv5\pmod8$ it fires at about one sixth of the cycle in a fraction $\NumPfiveEarly$ of cases (unit index~3; Bh\=askara's showcase $d=61$ is one of them) and at the middle otherwise. With the rule, the method costs $\NumBrP$ of the RCF for primes and $\NumBrC$ for composites. (iv)~We test every variant of the step (tie rule, start, ceiling and random choices, anti-backtracking) and every stop rule, and the RCF with the same shortcuts; the nearest-square step is the best variant tested, and the $\log_2\varphi$ advantage survives every shortcut. (v)~A negative result: a Gauss-measure model with palindromic doubling overestimates the scatter of $S$ at fixed period length. The doubling holds, but the half-periods are more regular than random digits. We identify a cap effect from the size of the regulator and a start effect (the first partial quotient is $1$ with probability $1/2$, not $0.415$), and part of the reduction remains unexplained. Code is open.
+\end{abstract}
+
+\section{Introduction}
+
+Brahmagupta (628) found the composition law that turns two solutions of $x^2-dy^2=k_1$ and $x^2-dy^2=k_2$ into one of $x^2-dy^2=k_1k_2$~\citep{Brahmagupta}. Jayadeva and Bh\=askara~II (\emph{B\=ijaga\d{n}ita}, 1150) turned it into a cyclic algorithm, the \emph{chakravala}, that always reaches $k=1$~\citep{Bhaskara,Selenius1975}. Bh\=askara's example $d=61$, whose least solution is $x=1\,766\,319\,049$, $y=226\,153\,980$, was posed again by Fermat in 1657. Selenius~\citep{Selenius1975} showed the method corresponds to a semi-regular continued fraction and called it ``ideal''; Ayyangar~\citep{Ayyangar1929,Ayyangar1941} had already developed it as the \emph{nearest square continued fraction} (NSCF). Matthews, Robertson and White~\citep{MRW2010} gave midpoint criteria for the NSCF and observed, from tables, that its period is on average about $70\%$ of the RCF period, conjecturing the limit $\log_2\varphi$; Williams and Buhr~\citep{WilliamsBuhr1979} saw the same for the nearest integer continued fraction (NICF), and Matthews and Robertson~\citep{MR2011} proved that the NICF and NSCF periods are equal, with the exact relation to the RCF period through runs of partial quotients equal to $1$. Lenstra~\citep{Lenstra2002} and Jacobson and Williams~\citep{JacobsonWilliams2009} survey the algorithmic side.
+
+This paper asks the plain question ``why is the chakravala so efficient?'' and answers it with exact counts for every $d$ up to $\NumUpto$. We label each claim as \emph{known}, \emph{conjectured} or \emph{new here} (new as far as we could find). The speed has two independent sources: the nearest-square step, which saves the factor $\log_2\varphi$ (Sections~\ref{sec:L1}--\ref{sec:L2}); and Bh\=askara's stopping rule, which halves the remaining work for most primes (Section~\ref{sec:L3}). Section~\ref{sec:variants} tests every alternative we could construct, and Section~\ref{sec:negative} reports what did not work.
+
+\paragraph{Contributions.} (1)~An exhaustive check of the step identity and the $\log_2\varphi$ limit to $\NumUpto$, with a heuristic derivation (known identity, conjectured limit; extended data). (2)~Sharp per-$d$ bounds $\tfrac12\le C/R\le1$ with the extremal period patterns (elementary; we did not find it stated). (3)~A position theorem for Bh\=askara's stopping values and its consequence for primes (new here as stated; the ingredients are classical). (4)~A full benchmark of step and stop variants including the RCF with the same shortcuts (new here). (5)~A proof that the stop is exactly at the middle of the cycle for every prime $p\not\equiv5\pmod 8$, and for $p\equiv5\pmod8$ with unit index~$1$ (Section~\ref{sec:mirror}). (6)~A generalised Bh\=askara stop, valid for every $d$ (new here as a rule; it is the chakravala form of the midpoint criteria of~\citep{MRW2010}). (7)~Negative results on fluctuations, with two effects identified.
+
+\section{The method and the counts}\label{sec:def}
+
+\begin{definition}[Chakravala]
+Let $d>1$ be a non-square and $s=\lfloor\sqrt d\rfloor$. Start with $a_0$ the integer nearest to $\sqrt d$, $b_0=1$, $k_0=a_0^2-d$. Given $(a,b,k)$ with $a^2-db^2=k$ and the previous multiplier $m_{\rm prev}$ ($=a_0$ at the start), choose $m>0$ with $m\equiv-m_{\rm prev}\pmod{|k|}$ and $|m^2-d|$ least (on a tie, the larger $m$), and set
+\[
+a'=\frac{am+db}{|k|},\qquad b'=\frac{a+bm}{|k|},\qquad k'=\frac{m^2-d}{k}.
+\]
+Stop when $k=1$. Let $C(d)$ be the number of triples produced, the initial one included.
+\end{definition}
+
+The congruence on $m$ is equivalent to $|k|\mid a+bm$ (Bh\=askara's condition), and $a'+b'\sqrt d=(a+b\sqrt d)(m+\sqrt d)/|k|$. Write $\alpha_j=a_j+b_j\sqrt d$. The $\alpha_j$ increase strictly and the last one is the fundamental unit $\varepsilon=x_1+y_1\sqrt d$ of norm $+1$ in $\mathbb{Z}[\sqrt d]$~\citep{Ayyangar1929,Selenius1975}.
+
+For the RCF $\sqrt d=[s;\overline{q_1,\dots,q_\ell}]$ let $R(d)=\ell$ if $\ell$ is even and $2\ell$ if $\ell$ is odd: the number of RCF steps to the norm $+1$ solution. Let $S(d)$ be the sum of $\lfloor(m+1)/2\rfloor$ over the maximal runs of $m$ consecutive quotients equal to $1$ in those $R$ quotients (every run is closed by a quotient $>1$, since $q_\ell=2s$).
+
+\section{The step identity (known; verified for every $d\le\NumUpto$)}\label{sec:L1}
+
+\begin{proposition}[Ayyangar; Matthews--Robertson~\citep{MR2011}]\label{prop:L1}
+$C(d)=R(d)-S(d)$.
+\end{proposition}
+
+The NSCF replaces each run of $m$ ones and its closing quotient by $m+1-\lfloor(m+1)/2\rfloor$ terms with numerators $-1$; Matthews and Robertson prove the corresponding period relation $L_{\rm NSCF}+N_{\rm NSCF}=L_{\rm RCF}$. We checked the identity in the form above, with the tie rule stated, for all $\NumLone$ non-square $d\le\NumUpto$ with no exception, and we checked that the chakravala, the RCF and the Bh\=askara variant of Section~\ref{sec:L3} return the same $(x_1,y_1)$ in exact arithmetic for every $d<\NumBigCheck$.
+
+\begin{proposition}[Bounds; elementary]\label{prop:bounds}
+For every non-square $d$, $\tfrac12\le C(d)/R(d)\le1$. The upper bound holds with equality if and only if no partial quotient in the period equals $1$. The lower bound holds with equality if and only if every maximal run of ones in the period has odd length and every quotient $>1$ closes a run (no two quotients $>1$ are adjacent).
+\end{proposition}
+\begin{proof}
+Split the $R$ quotients into the blocks ``run of $m\ge0$ ones followed by a quotient $>1$''. A block has $m+1$ terms and contributes $\lfloor(m+1)/2\rfloor\le(m+1)/2$ to $S$, with equality if and only if $m$ is odd. Summing, $0\le S\le R/2$; $S=0$ exactly when every $m=0$.
+\end{proof}
+
+Both bounds are attained: $C/R=1$ for $d=n^2+1$, and $C/R=\tfrac12$ for $\NumHalf$ values of $d\le\NumUpto$. Among $d$ with period at least $50$ the largest ratio is below $0.97$.
+
+\section{The \texorpdfstring{$\log_2\varphi$}{log2 phi} law (conjectured; extended data and a derivation)}\label{sec:L2}
+
+\begin{table}[t]\centering\small
+\input{pooled.tex}
+\caption{Pooled step ratio over all non-square $d\le X$, and the growth of the solution per step.}\label{tab:pooled}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.49\textwidth]{figs/k01_ratio.png}\hfill
+\includegraphics[width=0.49\textwidth]{figs/k02_spread.png}
+\caption{Left: pooled ratio of chakravala to RCF steps over $d\le X$. Right: the ratio for single $d$ (random sample of $60\,000$) against the RCF period; every point lies in $[\frac12,1]$ (Proposition~\ref{prop:bounds}).}\label{fig:ratio}
+\end{figure}
+
+Table~\ref{tab:pooled} and Figure~\ref{fig:ratio} show the pooled ratio. At $X=\NumUpto$ it equals $\NumRatio$, a difference of $\NumRatioDiff$ from $\log_2\varphi$.
+
+\paragraph{Why $\log_2\varphi$.} For a real number whose RCF digits follow the Gauss measure, the probability of a run of exactly $m$ ones closed by a larger quotient, per digit, makes the expected saving per RCF digit equal to $1-\log_2\varphi=0.3057581$; a Monte Carlo over random rationals with $60\,000$-bit denominators gives $\NumMCMean$. Equivalently, the RCF and NICF have L\'evy constants $\pi^2/(12\ln 2)$ and $\pi^2/(12\ln\varphi)$~\citep{Rieger1978}, the mean growth of $\ln q_n$ per step. For $\sqrt d$ both expansions end at the same $\varepsilon$, so $C/R\approx(\pi^2/12\ln2)/(\pi^2/12\ln\varphi)=\log_2\varphi$. The argument is a heuristic: it assumes that the digits of the periods of $\sqrt d$, pooled over $d$, are Gauss-distributed.
+
+\paragraph{An observation.} The growth per step converges slowly: at $X=\NumUpto$ it is $\NumGrowR$ per RCF step and $\NumGrowC$ per chakravala step, about $\NumGrowPct\%$ above the limits (Table~\ref{tab:pooled}, last columns). The \emph{ratio} of steps is accurate to $10^{-5}$ at the same $X$. The finite-size bias is therefore common to both expansions and cancels in the ratio, which is why the $\log_2\varphi$ law is visible so early.
+
+In words: each chakravala step multiplies $x+y\sqrt d$ by $e^{1.709}\approx5.5$ on average and each RCF step by $e^{1.187}\approx3.3$. The nearest-square choice never makes the short step that a partial quotient $1$ represents.
+
+\section{Bh\=askara's stopping rule (new here as stated)}\label{sec:L3}
+
+Bh\=askara does not run the cycle to $k=1$. When $k=-1$, $\pm2$ or $\pm4$ appears he composes the triple with itself (and, for $\pm4$ with $a,b$ odd, cubes it) and is done. Let $B(d)$ be the number of steps before the first such $k$.
+
+\begin{theorem}[Where the stopping values sit]\label{thm:pos}
+Let $d$ be a non-square, $\varepsilon$ the fundamental unit of norm $+1$ of $\mathbb{Z}[\sqrt d]$, and $\alpha_j=a_j+b_j\sqrt d$ a chakravala triple with $1<\alpha_j<\varepsilon$.
+\begin{enumerate}
+\item If $k_j=-1$ then $\alpha_j=\sqrt\varepsilon$ (the fundamental unit has norm $-1$).
+\item If $k_j=\pm2$ then $\alpha_j=\sqrt{2\varepsilon}$.
+\item If $k_j=\pm4$ and $a_j$ is even then $4\mid d$ and $\alpha_j=2\sqrt\varepsilon$.
+\item If $k_j=\pm4$ and $a_j$ is odd then $d\equiv5\pmod8$, $\eta=\alpha_j/2$ is a unit of the maximal order $\mathcal O$ that does not lie in $\mathbb{Z}[\sqrt d]$, the unit index $[\mathcal O^\times:\mathbb{Z}[\sqrt d]^\times]$ is $3$, and $\alpha_j=2\eta_1^{\,i}$ with $\eta_1>1$ the fundamental unit of $\mathcal O$ and $3\nmid i$. Concretely $\alpha_j\in\{2\varepsilon^{1/6},2\varepsilon^{1/3},2\varepsilon^{2/3},2\varepsilon^{5/6}\}$ if $N(\eta_1)=-1$, and $\alpha_j\in\{2\varepsilon^{1/3},2\varepsilon^{2/3}\}$ if $N(\eta_1)=+1$.
+\end{enumerate}
+In particular $-1$, $\pm2$ and an even $\pm4$ each occur at most once in a cycle, while an odd $\pm4$ can occur at up to four positions; no stopping value occurs before $\alpha$ reaches $2\varepsilon^{1/6}$, and the first odd $\pm4$, if any, is at $2\eta_1$, that is $2\varepsilon^{1/6}$ or $2\varepsilon^{1/3}$.
+\end{theorem}
+\begin{proof}
+The triples are primitive: $\gcd(a_j,b_j)=1$. (1)~$\alpha_j$ is a unit of norm $-1$ between $1$ and $\varepsilon$; the units of norm $-1$ are the odd powers of the fundamental unit $\eta_0$ and $\varepsilon=\eta_0^2$, so $\alpha_j=\eta_0=\sqrt\varepsilon$. (2)~From $a^2-db^2=\pm2$, $a\equiv db\pmod 2$, so $a^2+db^2$ is even and $u=\alpha^2/2=\frac{a^2+db^2}{2}+ab\sqrt d\in\mathbb{Z}[\sqrt d]$ has norm $k^2/4=1$. As $u>1$ is a unit, $u=\varepsilon^n$, and $u<\varepsilon^2/2$ forces $n=1$. (3)~If $a$ is even then $b$ is odd and $db^2=a^2\mp4\equiv0\pmod4$, so $4\mid d$; then $\alpha^2/4=\frac{a^2+db^2}{4}+\frac{ab}{2}\sqrt d\in\mathbb{Z}[\sqrt d]$ has norm $1$ and the same size argument gives $\alpha^2/4=\varepsilon$. (4)~If $a$ is odd then $b$ is odd and $d\equiv a^2\mp4\equiv5\pmod 8$. Then $\eta=(a+b\sqrt d)/2$ is integral of norm $\pm1$; expanding, $\eta^3=\frac{a^3+3adb^2}{8}+\frac{3a^2b+db^3}{8}\sqrt d$ and both numerators are divisible by $8$ because $a^2\equiv b^2\equiv1$ and $d\equiv5\pmod 8$. So $\eta^3\in\mathbb{Z}[\sqrt d]$, while $\eta\notin\mathbb{Z}[\sqrt d]$ because $a,b$ are odd. Hence the unit index is $3$ (it always divides $3$ when $d\equiv5\pmod8$), $\mathbb{Z}[\sqrt d]^\times\cap\mathbb{R}_{>1}$ is generated by $\eta_1^3$, $\varepsilon=\eta_1^3$ or $\eta_1^6$ according as $N(\eta_1)=\pm1$, and $\eta=\eta_1^i$ with $3\nmid i$ and $1<\eta<\varepsilon$. This gives the listed positions. For every $d\le60\,000$ with $d\equiv5\pmod8$ the chakravala visits all of them: four positions when $N(\eta_1)=-1$ and two when $N(\eta_1)=+1$ (Bh\=askara's $d=61$: $k=-4,4,4,-4$ at steps $1,4,8,11$ of a 14-step cycle). The mirror $\alpha\mapsto4\varepsilon/\alpha$ of Section~\ref{sec:mirror} pairs $2\varepsilon^{i/6}$ with $2\varepsilon^{1-i/6}$.
+\end{proof}
+
+\begin{corollary}[Primes, stopping value]\label{cor:primes}
+Let $p>7$ be prime. If $p\not\equiv5\pmod8$, cases (3) and (4) cannot occur, and Bh\=askara's rule fires at $\alpha=\sqrt\varepsilon$ when $p\equiv1\pmod4$ (Legendre: $x^2-py^2=-1$ is solvable) and at $\alpha=\sqrt{2\varepsilon}$ when $p\equiv3\pmod4$ (Legendre: $x^2-py^2=\pm2$ is solvable, with $-2$ for $p\equiv3$ and $+2$ for $p\equiv7\pmod8$), and the chakravala visits that element exactly at the middle of the cycle (proved in Section~\ref{sec:mirror}, Corollary~\ref{cor:p3}):
+\[
+B(p)=\frac{C(p)-2}{2}\qquad\text{for all }\NumPone+\NumPthree+\NumPseven\text{ primes }p\le\NumUpto,\ p\equiv1,3,7\pmod8.
+\]
+\end{corollary}
+
+Section~\ref{sec:mirror} shows why the element is visited and why it sits exactly at the middle. Figure~\ref{fig:bhaskara} shows the stopping position for every prime.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/k03_bhaskara.png}
+\caption{Where Bh\=askara's rule fires, as a fraction of the full cycle, for every prime $p\le\NumUpto$ by class mod 8. For $p\equiv1,3,7$ it is always the middle. For $p\equiv5$ it is the middle or near one sixth (Theorem~\ref{thm:pos}(4)).}\label{fig:bhaskara}
+\end{figure}
+
+\paragraph{The class $p\equiv5\pmod8$.} Here $2$ is inert and $\mathcal{O}/2\mathcal{O}\cong\mathbb{F}_4$. If the fundamental unit $\eta$ of the maximal order is not in $\mathbb{Z}[\sqrt p]$ (unit index $3$), case~(4) applies and the rule fires at $\alpha=2\varepsilon^{1/6}$ (for prime $p\equiv1\pmod4$, $N(\eta)=-1$). Among the $\NumPfive$ primes $p\equiv5\pmod8$ up to $\NumUpto$ this happens for a fraction $\NumPfiveEarly$, at a mean position $\NumPfiveEarlyPos$ of the cycle. If $\eta\bmod2$ were equidistributed over $\mathbb{F}_4^\times$ the fraction would be $2/3$; the data drift slowly toward it ($0.691$ at $10^5$, $0.684$ at $10^6$, $0.679$ at $10^7$, $\NumPfiveEarly$ at $\NumUpto$). Bh\=askara's own $d=61$ is in this class: $8^2-61=3$, and one step later $39^2-61\cdot5^2=-4$ with $39,5$ odd, after which one cube and one squaring give the answer. The method he showcased is exactly the case in which his shortcut is most powerful.
+
+\paragraph{Cost.} With the rule, the chakravala needs $\NumBpP$ of its own full cycle for primes and $\NumBpC$ for composites, which is $\NumBrP$ and $\NumBrC$ of the RCF. For composite $d$ the norm at the middle of the cycle is usually a divisor of $d$ outside $\{-1,\pm2,\pm4\}$, so the rule does not fire and the whole cycle is run.
+
+\paragraph{A generalised stop (new here as a rule).} Theorem~\ref{thm:pos} suggests composing at any $k$ for which $\alpha^2/|k|\in\mathbb{Z}[\sqrt d]$: the result then has norm $1$ and is a power of $\varepsilon$. We ran this for every $d\le\NumGenUpto$. It always returned the fundamental solution, stopped within one step of the middle for $\NumGenMid\%$ of $d$, and cost $\NumGenPure$ of the full cycle, or $\NumGenAll$ of the RCF. This is the chakravala form of the midpoint criteria of~\citep{MRW2010}. It extends Bh\=askara's halving from primes to every $d$, at the price of one divisibility test per step.
+
+\section{Why the stop is exactly in the middle}\label{sec:mirror}
+
+Write the RCF over the $R$ quotients needed for the norm $+1$ solution as $\sqrt d=[a_0;a_1,\dots,a_R]$ (the period, taken twice when $\ell$ is odd), with convergents $p_n/q_n$, and put $\gamma_n=p_n+q_n\sqrt d$ for $-1\le n\le R-1$ ($\gamma_{-1}=1$, $\gamma_{R-1}=\varepsilon$). Classically $a_1\dots a_{R-1}$ is a palindrome and $a_R=2a_0$, and the norms satisfy $N(\gamma_n)=(-1)^{n+1}Q_{n+1}$ with $Q_{R-n}=Q_n$. Put the chakravala's own start $\alpha_{-1}=1$ in front of its cycle, so that it lists $C+1$ elements.
+
+\begin{proposition}[The chakravala keeps the RCF convergents minus about half of each run of ones]\label{prop:sing}
+The chakravala elements $\alpha_{-1}<\alpha_0<\dots<\alpha_{C-1}$ are exactly the $\gamma_n$, in the same order, with some indices $n$ removed. Every removed $n$ has $a_{n+1}=1$, and a maximal run of $m$ consecutive ones among $a_1,\dots,a_R$ removes exactly $\lfloor(m+1)/2\rfloor$ indices.
+\end{proposition}
+
+This is the description of the chakravala as the nearest square continued fraction (Ayyangar~\citep{Ayyangar1929,Ayyangar1941}), which arises from the RCF by \emph{singularisation}: replacing a partial quotient $1$ by a numerator $-1$ deletes the convergent $p_n/q_n$ with $a_{n+1}=1$, and the convergents of a singularised expansion are a subsequence of the RCF convergents~\citep{Kraaikamp1991}. The count per run is equation~(7.2) of Matthews and Robertson~\citep{MR2011}, and it gives Proposition~\ref{prop:L1}. We also checked the proposition directly, element by element, with our tie rule, for every non-square $d<10^6$.
+
+\begin{theorem}[Middle of the cycle]\label{thm:mid}
+Let $d$ be a non-square whose central RCF quotient $a_{R/2}$ is not $1$. Then $C$ is even, the central convergent $\gamma_{R/2-1}$ is a chakravala element, and it sits exactly at index $(C-2)/2$, the middle of the cycle. It is fixed by the mirror $\alpha\mapsto\varepsilon|\sigma(\alpha)|$, so $\gamma_{R/2-1}^2=\varepsilon\,Q_{R/2}$.
+\end{theorem}
+\begin{proof}
+$R$ is even. The palindrome $a_i=a_{R-i}$ ($1\le i\le R-1$) maps every maximal run of ones with indices below $R/2$ to one of the same length above $R/2$, and no run contains $R/2$ because $a_{R/2}\ne1$. A removed index $n$ belongs to the quotient $a_{n+1}$ of its run, so runs below the centre remove only indices $n<R/2-1$, and runs above it only $n>R/2-1$. By Proposition~\ref{prop:sing} the counts depend only on run lengths. Hence exactly $S/2$ indices are removed on each side, $S$ is even, $C=R-S$ is even, and the centre $n^*=R/2-1$ is kept. Among the $R+1$ elements $\gamma_{-1},\dots,\gamma_{R-1}$ the centre is number $R/2$ (counting from $0$); removing $S/2$ before it leaves it as number $(R-S)/2=C/2$ in the list $\alpha_{-1},\alpha_0,\dots$, which is index $C/2-1=(C-2)/2$. The mirror statement is the classical symmetry of the RCF convergents, $\varepsilon|\sigma(\gamma_n)|=\gamma_{R-2-n}$.
+\end{proof}
+
+\begin{corollary}[Primes]\label{cor:p3}
+For every prime $p>7$ with $p\not\equiv5\pmod 8$, Bh\=askara's rule fires exactly at index $(C-2)/2$. The same holds for $p\equiv5\pmod8$ when the fundamental unit lies in $\mathbb{Z}[\sqrt p]$; otherwise the rule fires earlier, near one sixth (Theorem~\ref{thm:pos}(4)).
+\end{corollary}
+\begin{proof}
+If $p\equiv1\pmod4$, $\ell$ is odd (Legendre), so $R=2\ell$ and the centre is $\gamma_{\ell-1}$, of norm $-1$, with central quotient $a_\ell=2a_0\ne1$. If $p\equiv3\pmod4$, $\ell$ is even and $Q_{\ell/2}=2$, the classical central value for primes $p\equiv3\pmod 4$. Then $a_{\ell/2}=\lfloor(a_0+P_{\ell/2})/2\rfloor\ge a_0-1\ge2$, because reducedness gives $P_{\ell/2}>a_0-2$. In both cases Theorem~\ref{thm:mid} puts an element of norm $-1$ or $\pm2$ exactly at the middle. By Theorem~\ref{thm:pos} no stopping value occurs before it, except in case~(4), which needs $p\equiv5\pmod8$ and a unit not in $\mathbb{Z}[\sqrt p]$.
+\end{proof}
+
+This removes every assumption from the version~1.1 argument. The tie rule is irrelevant: ties only decide which ones in a run of even length are removed, never how many. We checked Corollary~\ref{cor:p3} against all $\NumPone+\NumPthree+\NumPseven$ primes $p\equiv1,3,7\pmod 8$ below $\NumUpto$.
+
+\begin{remark}
+The mirror $\iota(\alpha)=\varepsilon|\sigma(\alpha)|$ can also be studied inside the chakravala, without the RCF. Version~1.1 of this paper did so. One mirrored chakravala step is again a step (Lemma: $\iota(\alpha_j)=\iota(\alpha_{j+1})(m+\sqrt d)/|k_{j+1}|$), and the reversed run is a chakravala run if each multiplier is also the nearest-square choice modulo the next $|k|$. That ``mirror condition'' holds at every step for all $d\le200\,000$, with equality exactly at ties. Local inequalities alone do not imply it, so an intrinsic proof would need more of the cycle's structure. With Theorem~\ref{thm:mid} it is no longer needed. We also proved along the way that $|k_j|<\sqrt d$ for every triple: if both neighbours $m_1<\sqrt d<m_2=m_1+K$ had $|m^2-d|\ge K\sqrt d$, then writing $u=\sqrt d-m_1$, $v=K-u$ would give both $u>K/2$ and $v\ge u$.
+\end{remark}
+
+\section{Every variant, and the RCF with the same shortcuts (new here)}\label{sec:variants}
+
+We varied the three choices in the method: the step rule, the start and the stop rule. The stop rules are: $k=1$ only; also $k=-1$ (then square); also $\pm2$; also $\pm4$ (Bh\=askara). Table~\ref{tab:variants} gives the pooled step count relative to the plain RCF for all non-square $d\le20\,000$.
+
+\begin{table}[t]\centering\footnotesize
+\input{variants.tex}
+\caption{Steps relative to the plain RCF, pooled over $d\le20\,000$, for each step rule, start and stop rule. ``nearest'' starts at the integer nearest to $\sqrt d$, ``floor'' at $\lfloor\sqrt d\rfloor$.}\label{tab:variants}
+\end{table}
+
+The findings are these. (a)~The tie rule never matters. (b)~Starting at $\lfloor\sqrt d\rfloor$ instead of the nearest integer costs about $1.3\%$. (c)~Always taking the largest admissible $m$ below $\sqrt d$ reproduces the RCF exactly, a check on the code and the classical fact that the RCF is the chakravala with a different choice of $m$. (d)~Always taking the smallest $m$ above $\sqrt d$ is about three times slower than the RCF and never terminates from some starts. (e)~Forbidding the repetition of $m$ (anti-backtracking) and choosing between the two neighbours at random are both worse. (f)~With the same shortcuts the RCF stays behind. The ratio of Bh\=askara's method to the RCF with Bh\=askara's stops is again close to $\log_2\varphi$: the two halves of the speed multiply. The nearest-square step is optimal among the variants tested, in line with Bosma's optimal continued fraction~\citep{Bosma1987}.
+
+\section{What did not work}\label{sec:negative}
+
+\paragraph{Fluctuations.} At a fixed RCF period length $\ell$, how much does $S$ scatter? For Gauss-typical digits the saving count has asymptotic variance $\sigma^2\ell$ with $\sigma^2=\NumSigma$ (estimated from $\NumSigmaDigits$ million digits of random rationals, autocovariances summed). The periods of $\sqrt d$ are palindromes, so $S$ is twice the saving of the half-period plus a central term. If each half were Gauss-typical, the standard deviation of $S$ would be $\sqrt2\,\sigma\sqrt\ell\approx0.40\sqrt\ell$. The data for $d\le\NumUpto$ disagree: the scatter divided by $\sqrt\ell$ falls from $\NumFlFirst$ at $\ell\approx20$ to $\NumFlLast$ at $\ell\approx\NumFlLastL$.
+
+A second look locates the discrepancy. The doubling itself holds: the half-periods carry the whole effect. For $d<4\times10^5$ the half-period saving has standard deviation $0.25$, $0.24$, $0.23$ and $0.22$ times $\sqrt{\ell/2}$ at $\ell\approx60,120,240,480$, against $\sigma=\NumSigmaSd$ for random digits. The half-periods are \emph{more regular} than random digits, increasingly so as $\ell$ grows. Two effects can be measured. (a)~A \emph{cap effect}. At fixed $\ell\in[100,140)$ and $d<10^6$, the quarter of $d$ with the largest $\ell/\sqrt d$, whose period is long for its size, shows $0.237$, against $0.260$ for the quarter with the smallest. The regulator cannot exceed about $\sqrt d\ln d$, and $S$ and $\ln\varepsilon$ are correlated at fixed $\ell$ (correlation $-0.5$ to $-0.7$; ones add little growth). Adding $\ln\varepsilon$ as a regressor lowers the half-period scatter further, to $0.16$--$0.22$. (b)~A \emph{start effect}. Right after the large quotient $2s$ the next complete quotient is close to uniformly distributed, not Gauss-distributed. So $q_1=1$ with probability $1/2$ instead of $\log_2(4/3)=0.415$ (observed $0.4996$ for $d\in[10^6,1.2\times10^6]$), relaxing as $0.390, 0.426, 0.412,\dots$. This explains why the mean offset $S-(1-\log_2\varphi)\ell$ is not zero and drifts with $\ell$. Neither effect accounts for the full reduction below $\sigma$ in the typical quarter ($0.26$ against $0.284$). That part remains unexplained. A natural suspect is that a period is a closed orbit of the Gauss map, not a random stretch of one.
+
+\paragraph{No closed form.} Beyond the families $d=n^2\pm1$, $n^2\pm2$, $n^2\pm4$, where the cycle is short and explicit, we have no closed form for $C(d)$ in terms of $d$, and we do not expect one: $C(d)$ is proportional to the regulator to within the fluctuations above, and the regulator has no known closed form.
+
+\section{Conclusion}
+
+The chakravala is fast for two separate reasons that multiply. The nearest-square step skips every short RCF step, a saving of $1-\log_2\varphi=30.6\%$ that is exact for each $d$ through $C=R-S$ and equal to $\log_2\varphi$ on average to five digits. Bh\=askara's stopping rule then halves what remains for every prime $p\not\equiv5\pmod8$, because the values he composes can sit only at $\sqrt\varepsilon$ or $\sqrt{2\varepsilon}$, and cuts it to about one sixth for two thirds of the primes $p\equiv5\pmod8$, including his own $d=61$. Together, Bh\=askara's method needs about $29\%$ of the continued-fraction steps for primes.
+
+\paragraph{Code and data.} \texttt{nprime chakravala --upto 5e7} (open source, \url{https://github.com/nihalunfc/nprime}) recomputes every number in this paper from scratch in about half an hour on four cores; no data files are needed. Write-up: \url{https://nihalsulaiman.com/n-prime/chakravala/}.
+
+\begin{thebibliography}{99}\small
+\bibitem{Brahmagupta} Brahmagupta, \emph{Br\=ahmasphu\d{t}asiddh\=anta} (628), ch.~18.
+\bibitem{Bhaskara} Bh\=askara~II, \emph{B\=ijaga\d{n}ita} (1150); English tr.\ H.~T.~Colebrooke, \emph{Algebra, with Arithmetic and Mensuration, from the Sanscrit of Brahmegupta and Bh\'ascara}, London (1817).
+\bibitem{Selenius1975} C.-O.~Selenius, Rationale of the chakrav\=ala process of Jayadeva and Bh\=askara~II, Historia Math.\ \textbf{2}, 167--184 (1975).
+\bibitem{Ayyangar1929} A.~A.~Krishnaswami Ayyangar, New light on Bhaskara's chakravala or cyclic method of solving indeterminate equations of the second degree in two variables, J.\ Indian Math.\ Soc.\ \textbf{18}, 225--248 (1929--30).
+\bibitem{Ayyangar1941} A.~A.~Krishnaswami Ayyangar, Theory of the nearest square continued fraction, J.\ Mysore Univ.\ Sect.~A \textbf{1}, 21--32 and 97--117 (1941).
+\bibitem{MRW2010} K.~R.~Matthews, J.~P.~Robertson and J.~White, Midpoint criteria for solving Pell's equation using the nearest square continued fraction, Math.\ Comp.\ \textbf{79}, 485--499 (2010).
+\bibitem{MR2011} K.~R.~Matthews and J.~P.~Robertson, Period-length equality for the nearest integer and nearest square continued fraction expansions of a quadratic surd, Glas.\ Mat.\ \textbf{46(66)}, 269--282 (2011).
+\bibitem{WilliamsBuhr1979} H.~C.~Williams and P.~A.~Buhr, Calculation of the regulator of $\mathbb{Q}(\sqrt D)$ by use of the nearest integer continued fraction algorithm, Math.\ Comp.\ \textbf{33}, 369--381 (1979).
+\bibitem{Kraaikamp1991} C.~Kraaikamp, A new class of continued fraction expansions, Acta Arith.\ \textbf{57}, 1--39 (1991).
+\bibitem{Bosma1987} W.~Bosma, Optimal continued fractions, Indag.\ Math.\ \textbf{49}, 353--379 (1987).
+\bibitem{Rieger1978} G.~J.~Rieger, Ein Gauss--Kusmin--L\'evy-Satz f\"ur Kettenbr\"uche nach n\"achsten Ganzen, Manuscripta Math.\ \textbf{24}, 437--448 (1978).
+\bibitem{Lenstra2002} H.~W.~Lenstra~Jr., Solving the Pell equation, Notices Amer.\ Math.\ Soc.\ \textbf{49}, 182--192 (2002).
+\bibitem{JacobsonWilliams2009} M.~J.~Jacobson~Jr.\ and H.~C.~Williams, \emph{Solving the Pell Equation}, CMS Books in Mathematics, Springer (2009).
+\end{thebibliography}
+
+\end{document}
