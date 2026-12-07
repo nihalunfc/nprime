@@ -11,6 +11,8 @@
   nprime atlas2 --out atlas/ --upto 1e12 phase 2a statistics (twins, record gaps, races, Goldbach)
   nprime atlas3 --out atlas/ --upto 1e13 phase 2b: past 10^12 (full pass, exact pi to 10^16, windows to 10^18)
   nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
+  nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
+  nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
@@ -96,6 +98,12 @@ def main(argv=None):
     ar.add_argument("--out", default="arrow")
     ar.add_argument("--quick", action="store_true")
 
+    nt = sub.add_parser("nature", help="phase 7A: primes from natural occurrences, reverse-engineered, with fault maps (needs 5,000 zeta zeros)")
+    nt.add_argument("--out", default="nature")
+    nt.add_argument("--quick", action="store_true")
+    pu = sub.add_parser("primeuses", help="phase 7B: where primes do real physical work, vs non-prime alternatives")
+    pu.add_argument("--out", default="primeuses")
+    pu.add_argument("--quick", action="store_true")
     zp = sub.add_parser("zetaphys", help="phase 6 K5: every place zeta values / Euler products over primes enter physics, each checked")
     zp.add_argument("--out", default="zetaphys")
     cm = sub.add_parser("constmap", help="phase 6 K6: data + viewer for the interactive constants map")
@@ -196,6 +204,15 @@ def main(argv=None):
         from .arrow import run as run_arrow
         R = run_arrow(args.out, quick=args.quick)
         print(f"12 experiments, figures te01-te11 + GIF, results.json in {args.out}/  [{R['seconds']} s]")
+    elif args.cmd == "nature":
+        from .nature import run as run_nature
+        r = run_nature(args.out, quick=args.quick)
+        print(f"N6 first error at n = {r['N6']['rows']['97']['first_error']}, spectral-only at {r['N6']['rows']['0']['first_error']}; "
+              f"figures and nature.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "primeuses":
+        from .prime_uses import run as run_uses
+        r = run_uses(args.out, quick=args.quick)
+        print(f"figures n09-n12 and uses.json in {args.out}/  [{r['seconds']} s]")
     elif args.cmd == "zetaphys":
         from .zeta_physics import run as run_zp
         s = run_zp(args.out)
