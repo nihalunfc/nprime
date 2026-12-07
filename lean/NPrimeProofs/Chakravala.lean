@@ -16,12 +16,14 @@ Formalised here are the three arithmetic steps the proof rests on:
 * `odd_length_cases`: the odd-length case `m² − p = K²` with `K² < p` (from
   `|k| < √p`) happens only for `(p, K, m) = (3, 1, 2)` or `(5, 2, 3)`.
 
-**Gap found.** `odd_length_cases` shows the paper's exclusion of odd `C` covers every
-prime `p ≡ 3 (mod 4)` except `p = 3`. And `p = 3` really is an exception:
-`a₀ = 2`, `k₀ = 2² − 3 = 1`, so the chakravala stops at once with `C(3) = 1`, and
-`(C − 2)/2` is not an index. The corollary should read "every prime `p ≡ 3 (mod 4)`,
-`p ≥ 7`" (the code and the data already use `p > 7`; `p = 7` also satisfies it:
-`C(7) = 2`, stop at index 0). `chakravala_three` records the `p = 3` run.
+**Gap found (paper v1.1).** `odd_length_cases` shows that v1.1's exclusion of odd `C`
+covers every prime `p ≡ 3 (mod 4)` except `p = 3`, and `p = 3` really is an
+exception: `a₀ = 2`, `k₀ = 2² − 3 = 1`, so the chakravala stops at once with `C(3) = 1`
+and `(C − 2)/2` is not an index. The v1.1 corollary ("every prime `p ≡ 3 (mod 4)`")
+is false at `p = 3`. Paper v1.2/v1.3 state the law for `p > 7` and prove it by a different,
+unconditional route (palindrome of the continued fraction + nearest-square
+singularisation); that route is not formalised here. `chakravala_three` records the
+`p = 3` run.
 -/
 import Mathlib.Tactic
 import Mathlib.Data.Nat.Prime.Basic

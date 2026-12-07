@@ -342,7 +342,8 @@ def _count_self(ns):
 
 
 def self_density_formula(b):
-    """Conjecture K6: density of self numbers in even base b >= 8 (bases 2, 4 and 6 do not follow it)."""
+    """The K6 candidate (b-2)(b+1)/(b^2(b-1)). Refuted in round 2 (nprime/selfdensity.py): it is the sum of the
+    two-digit-gap carry terms continued to all gaps, and the true density exceeds it by about b^-b."""
     return (b - 2) * (b + 1) / (b * b * (b - 1))
 
 

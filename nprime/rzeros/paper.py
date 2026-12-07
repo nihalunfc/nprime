@@ -12,6 +12,11 @@ plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.righ
                      "axes.labelcolor": INK, "xtick.color": "#444", "ytick.color": "#444", "legend.frameon": False})
 
 
+def _lab(n0):
+    e = int(math.floor(math.log10(n0) + 1e-9)); m = round(n0 / 10 ** e)
+    return f"$10^{{{e}}}$" if m == 1 else f"${m}\\times10^{{{e}}}$"
+
+
 def _save(fig, out, name):
     os.makedirs(os.path.join(out, "figs"), exist_ok=True)
     fig.savefig(os.path.join(out, "figs", name + ".pdf"), bbox_inches="tight")
@@ -28,7 +33,7 @@ def run(results, out):
     c3 = F["c3_only"]["c3"]
     N = np.array([w["Neff"] for w in W]); dH = np.array([w["dH"] for w in W]); se = np.array([w["seH"] for w in W])
     dA = np.array([w["dH_A"] for w in W]); dB = np.array([w["dH_B"] for w in W])
-    lab = [f"$10^{{{int(round(math.log10(w['n0'])))}}}$" for w in W]
+    lab = [_lab(w["n0"]) for w in W]
 
     # Figure 1: deficit vs Neff, and N^2 dH vs 1/N
     fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.9))
@@ -40,7 +45,9 @@ def run(results, out):
     lo = N < 2.5
     ax[0].errorbar(N[~lo], dH[~lo], yerr=2 * se[~lo], fmt="o", ms=3.5, color=INK, label="zeta zeros")
     ax[0].errorbar(N[lo], dH[lo], yerr=2 * se[lo], fmt="o", ms=3.5, mfc="white", color=INK, label=r"$N_{\rm eff}<2.5$ (not fitted)")
-    for x, y, l in zip(N, dH, lab):
+    for x, y, l, w in zip(N, dH, lab, W):
+        if not (w["n0"] in (1e4, 1e6, 1e8, 1e10, 1e13)):
+            continue
         ax[0].annotate(l, (x, y), textcoords="offset points", xytext=(3, -10), fontsize=6.5, color="#555")
     ax[0].set_xlabel(r"effective size $N_{\rm eff}=\log(T/2\pi)/\sqrt{12\Lambda}$")
     ax[0].set_ylabel(r"$H(T)-H_{\rm GUE}$ (nats)")
@@ -53,7 +60,7 @@ def run(results, out):
     ax[1].errorbar(x[~lo], (N ** 2 * dH)[~lo], yerr=(2 * N ** 2 * se)[~lo], fmt="o", ms=3.5, color=INK)
     ax[1].errorbar(x[lo], (N ** 2 * dH)[lo], yerr=(2 * N ** 2 * se)[lo], fmt="o", ms=3.5, mfc="white", color=INK)
     ax[1].plot(x, N ** 2 * dB, "s", ms=3.5, mfc="none", color=ORANGE)
-    ax[1].annotate(rf"$-\kappa=-{kap:.5f}$", (0.01, -kap), xytext=(0.03, -kap + 0.015), fontsize=7, color=BLUE)
+    ax[1].annotate(rf"$-\kappa=-{kap:.5f}$", (0.01, -kap), xytext=(0.02, -kap - 0.035), fontsize=7, color=BLUE)
     ax[1].set_xlabel(r"$1/N_{\rm eff}$"); ax[1].set_ylabel(r"$N_{\rm eff}^2\,(H-H_{\rm GUE})$")
     ax[1].set_xlim(0, 0.75)
     _save(fig, out, "fig1_entropy")
@@ -107,7 +114,7 @@ def run(results, out):
         al = 1 + 1.4720 / w["log_T_2pi"]
         a.plot(xs, r2(xs), color=BLUE, ls="--", lw=1.2, label=r"$r_2(s)$ (A)")
         a.plot(xs, r2(al * xs), color=ORANGE, lw=1.2, label=r"$r_2(\alpha s)$ (B)")
-        a.set_title(f"zeros from $n=10^{{{int(round(math.log10(w['n0'])))}}}$, $N_{{\\rm eff}}={Nw:.2f}$", fontsize=8)
+        a.set_title(f"zeros from n = {_lab(w['n0'])}, $N_{{\\rm eff}}={Nw:.2f}$", fontsize=8)
         a.set_xlabel("normalised spacing $s$")
     ax[0].set_ylabel(r"$N_{\rm eff}^2\,(p(s)-p_{\rm GUE}(s))$"); ax[0].legend(fontsize=6.5)
     _save(fig, out, "fig3_density")
@@ -144,7 +151,6 @@ def run(results, out):
     open(os.path.join(out, "numbers.tex"), "w").write(s)
     rows = []
     for w in W:
-        e = int(round(math.log10(w["n0"])))
-        rows.append(f"$10^{{{e}}}$ & {w['T']:.3e} & {w['Neff']:.3f} & {w['n']:,} & {w['H']:.5f}({int(round(w['seH']*1e5))}) & {w['dH']:+.5f} & {w['dH_A']:+.5f} & {w['dH_B']:+.5f} & {w['lehmer_0.2']['ratio']:.3f}({int(round(w['lehmer_0.2']['se']*1e3))}) & {1-1/w['Neff']**2:.3f} & {w['rmean']:.4f} & {w['MI']:.4f} \\\\")
+        rows.append(f"{_lab(w['n0'])} & {w['T']:.3e} & {w['Neff']:.3f} & {w['n']:,} & {w['H']:.5f}({int(round(w['seH']*1e5))}) & {w['dH']:+.5f} & {w['dH_A']:+.5f} & {w['dH_B']:+.5f} & {w['lehmer_0.2']['ratio']:.3f}({int(round(w['lehmer_0.2']['se']*1e3))}) & {1-1/w['Neff']**2:.3f} & {w['rmean']:.4f} & {w['MI']:.4f} \\\\")
     tab = "\n".join(rows).replace("e+", "e").replace(",", "{,}")
     open(os.path.join(out, "table.tex"), "w").write(tab + "\n\\bottomrule\n")

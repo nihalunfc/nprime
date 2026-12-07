@@ -71,3 +71,11 @@ def test_coset_law(p, m):
     for a in (H.coset_characters(p, m) if m % p == 0 else []):
         arr = np.array(a, dtype=np.int64)
         assert H._is_hodge(arr, p + 1, m, U, (p + 1) // 2 * m)
+
+
+def test_prime_power_theorem():
+    # Theorem (paper v1.2): exact for m = p^k; and all linear when n + 2 <= q
+    c = H.fermat_census(125, 4)
+    assert c["hodge_prim"] - c["by_width"][2] == 144 * (125 - 5)
+    c = H.fermat_census(49, 4)
+    assert c["hodge_prim"] == c["by_width"][2]

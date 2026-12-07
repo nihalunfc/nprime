@@ -17,9 +17,9 @@
 \newtheorem*{remark}{Remark}
 \newcommand{\Z}{\mathbb{Z}}
 
-\title{Kaprekar's routine and self numbers in every base:\\ where the primes enter, an even-base decomposition,\\ new unique-cycle families, and a rational self-number density}
+\title{Kaprekar's routine and self numbers in every base:\\ where the primes enter, an even-base decomposition,\\ new unique-cycle families,\\ and the self-number density as a carry series}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (draft v1.0)}
+\date{December 2026 \quad (draft v1.1)}
 
 \begin{document}
 \maketitle
@@ -30,7 +30,7 @@ D.~R.~Kaprekar's digit routine (sort the digits down, sort them up, subtract) an
 (ii)~Hence the routine in base $p-1$ has a single cycle exactly when $2$ or $-2$ is a primitive root modulo the prime $p$; under GRH the share of such primes is $\tfrac32A=0.560934\ldots$ ($A$ Artin's constant). On all $11{,}078{,}936$ odd primes below $2\cdot10^8$ the measured share is $0.560921$ ($z\approx-0.1$). The same condition governs the longest four-digit cycles in odd bases (Chen--Ono--Schwartz--Thakur 2026), so this is where primes enter Kaprekar's routine.
 (iii)~For four digits in even bases $B=2^e u$ we conjecture an explicit decomposition: the cycles are those of the odd base $u$ plus a short, explicit list of ``2-adic'' cycles. It holds for every even $B\le 3000$ (exploratory range $B\le1500$, confirmatory range $1502\le B\le3000$) and implies the numerical remark of Chen--Ono--Schwartz--Thakur on which even bases have a unique cycle.
 (iv)~We find infinite families of unique Kaprekar cycles: five digits in odd bases $B\equiv3,5\pmod 6$ and seven digits in bases $B\equiv2,3\pmod4$. We prove that the cycles exist in every such base by a symbolic, linear-in-$B$ computation; that every number reaches them is verified for $B\le800$ (five digits) and $B\le130$ (seven digits).
-(v)~The density of self numbers in every even base $b\ge8$ appears to be the rational number $(b-2)(b+1)/(b^2(b-1))$, which is $22/225$ in base ten. The formula was found on four bases and then confirmed to eight digits on six further bases up to $10^9$; bases $2$ (transcendental, Troi--Zannier), $4$ and $6$ do not follow it.
+(v)~For self numbers, the counts to $10^9$ in even bases $8\le b\le30$ agree to eight digits with the rational number $(b-2)(b+1)/(b^2(b-1))$ ($22/225$ in base ten). We show this is not the density. Two preimages of one $x$ under $m\mapsto m+s(m)$ correspond to an exact carry pattern, which gives the density as an exactly computable series. Its two-digit-gap terms, summed over all gaps, give that rational number exactly, but the true terms differ beyond gap $b(b-1)$. Rigorous bounds give $0.0977777777880577\ldots\le\delta_{10}\le0.0977777777896397\ldots$, which exceeds $22/225$ by at least $1.028\cdot10^{-11}$. The same method explains why bases $4$ and $6$ looked different.
 (vi)~Null results: being a self number is blind to primality beyond congruences ($z=-1.4$ on $5.1\cdot10^7$ primes); Harshad primes, Demlo numbers and the base-ten Kaprekar constants carry no prime structure.
 \end{abstract}
 
@@ -51,7 +51,7 @@ K2 & single-cycle share of prime bases $\to\tfrac32A$ & primes $<2\cdot10^8$ & $
 K3a & COST odd-base cycle counts & odd $B\le1500$ & reproduced\\
 K3b & even-base decomposition (Conj.~\ref{conj:ebd}) & even $1502\le B\le3000$ & holds\\
 K5 & five- and seven-digit families (Thm.~\ref{thm:fam}) & $B\le800$, $B\le130$ & holds\\
-K6 & self-number density formula (Conj.~\ref{conj:self}) & $b=14,\dots,30$ to $10^9$ & 8 digits\\
+K6 & self-number density $=\phi_b$ & $b=14,\dots,30$ to $10^9$ & 8 digits; refuted (Thm.~\ref{thm:self})\\
 K7 & self primes are prime-blind & $x\le10^9$ & $z=-1.4$ (null)\\
 K8 & Kaprekar numbers: $2^{\omega(10^n-1)}$ (Iannucci) & $n\le14$ & reproduced\\\bottomrule
 \end{tabular}
@@ -122,22 +122,46 @@ When all $d_i\ge1$, the digits of $\mathrm{desc}-\mathrm{asc}$ are $d_1,\dots,d_
 \begin{conjecture}\label{conj:fam}
 For odd $B\ge15$ the five-digit routine has a unique terminal cycle iff $B\equiv3,5\pmod6$, namely the cycle of Theorem~\ref{thm:fam}(a). For $B\ge20$ the seven-digit routine has a unique terminal cycle iff $B\equiv2,3\pmod4$, namely the cycle of Theorem~\ref{thm:fam}(b).
 \end{conjecture}
-Verified for every $B\le800$ (five digits) and $B\le130$ (seven digits). Below these thresholds the exceptions are $B=3,4,5,7,11,13$ (five digits, unique) and $B=19$ (seven digits, unique 14-cycle). Kay and Downes-Ward~\cite{KDW22} treat bases 5, 7 and 9 for many digit counts; we did not find these families stated for all bases.
+Verified for every $B\le800$ (five digits) and $B\le130$ (seven digits). Below the thresholds the bases with a unique cycle are $B=3,4,5,7,11,13$ (five digits) and $B=4,5,6,7,9,10,14,18,19$ (seven digits; $4$, $5$ and $9$ are $\equiv0,1\pmod 4$, and $19$ has a unique 14-cycle), so the residue patterns start at $B=15$ and $B=20$. Kay and Downes-Ward~\cite{KDW22} treat bases 5, 7 and 9 for many digit counts; we did not find these families stated for all bases.
 
 \section{Self numbers}
-\begin{conjecture}\label{conj:self}
-For every even base $b\ge8$ the self numbers have density
-\[\delta_b=\frac{(b-2)(b+1)}{b^2(b-1)}=\frac{1-1/b-2/b^2}{b-1};\qquad \delta_{10}=\frac{22}{225}=0.09\overline{7}.\]
-\end{conjecture}
-The closed form was guessed from the counts to $10^9$ in bases $8,10,12,16$ and then tested in bases $14,18,20,22,24,30$ (and $100$). Table~\ref{tab:self} gives the result. The deviation is of the size allowed by Zannier's error term $O(\log^2x)$~\cite{Z82}. In base 10 the counts in $[10^n+1,10^{n+1}]$ are $8,89,881,8801,88002,\dots$ (Triana, via OEIS A003052), consistent with $88/900$. Base 2 ($0.2526602\ldots$, transcendental~\cite{TZ99}), base 4 ($0.209468\ldots$) and base 6 ($0.155559\ldots$, which differs from the formula value $7/45$ by $3.8\cdot10^{-6}$, four hundred times the deviation in the other bases) do not follow the formula. We could not access Finch's \S2.24~\cite{Finch} or Troi--Zannier~\cite{TZ95}, so we do not know whether the closed form is already recorded there; we found it nowhere else.
+\paragraph{A pattern in the counts.} Counting self numbers to $10^9$ in even bases suggested the closed form
+\[\phi_b=\frac{(b-2)(b+1)}{b^2(b-1)},\qquad \phi_{10}=\frac{22}{225}=0.09\overline{7}.\]
+We found it on bases $8,10,12,16$ and then tested it on $14,18,20,22,24,30$ (and $100$). Table~\ref{tab:self} shows agreement to about $10^{-8}$, which is within the finite-size error. Base 2 (transcendental~\cite{TZ99}) and bases 4 and 6 did not fit. This section shows that the agreement is a near miss.
 
 \begin{table}[h]\centering\small
 \begin{tabular}{rllll}\toprule
-$b$ & role & measured to $10^9$ & formula & difference\\\midrule
+$b$ & role & measured to $10^9$ & $\phi_b$ & difference\\\midrule
 \input{selftable.tex}
 \bottomrule\end{tabular}
-\caption{Density of self numbers below $10^9$ against Conjecture~\ref{conj:self}.}\label{tab:self}
+\caption{Share of self numbers below $10^9$ against $\phi_b$.}\label{tab:self}
 \end{table}
+
+\paragraph{Collisions are carry patterns.} Let $f(m)=m+s_b(m)$ and let $\rho_k$ be the density of $x$ with exactly $k$ preimages. Since $\sum_k k\rho_k=1$, the self density is $\delta_b=\rho_0=\sum_{k\ge2}(k-1)\rho_k$. Let $P=\sum_k\binom k2\rho_k$ be the density of preimage pairs and $T=\sum_k\binom k3\rho_k$ that of triples. Since $0\le\binom{k-1}2\le\binom k3$,
+\[P-T\le\delta_b\le P.\]
+A pair $m<m+d$ needs $s(m+d)=s(m)-d$. Adding $d$ with $c$ carries gives $s(m+d)=s(m)+s(d)-(b-1)c$, so
+\[c=\frac{d+s(d)}{b-1}.\]
+For even $b$ this forces $(b-1)\mid d$. The density of $m$ for which adding $d$ carries exactly $c$ times depends only on uniformly distributed digit blocks, so it is an exact fraction. A two-state carry chain computes it, and triples need a four-state chain.
+
+\begin{proposition}\label{prop:pair}
+For $1\le j\le b$ the density of pairs at gap $j(b-1)$ is
+\[P_j=\frac{(b-1)\,j}{b^{j+2}}\Bigl((b-j)+\frac{j-1}{b}\Bigr),\]
+and $\sum_{j=1}^{\infty}P_j=\phi_b$ exactly, when $P_j$ is given by this formula for every $j$.
+\end{proposition}
+\begin{proof}
+$d=j(b-1)$ has digits $(j-1,b-j)$ and needs $c=j+1$ carries. Carries above the second digit form one chain through digits equal to $b-1$. So either both low positions carry, with probability $\frac{b-j}{b}\cdot\frac jb$, and the chain has length $j-1$, or only the second carries, with probability $\frac jb\cdot\frac{j-1}{b}$, and the chain has length $j$. A chain of length exactly $r$ has probability $b^{-r}(b-1)/b$. The infinite sum is a geometric-series computation, which we checked in exact arithmetic.
+\end{proof}
+
+For $j>b$ the gap has three or more digits, and the true term is not given by that formula. The rational number $\phi_b$ is therefore the two-digit part of the series continued past where it applies. The true density differs from it by terms of size about $b^{-b}$, which is why it matched to eight digits.
+
+\begin{theorem}[computer-assisted]\label{thm:self}
+\[0.0977777777880577\ldots\le\delta_{10}\le0.0977777777896397\ldots,\]
+so $\delta_{10}>22/225$ by at least $1.028\cdot10^{-11}$. Likewise $\delta_8>\phi_8$ by at least $7.77\cdot10^{-9}$ and $\delta_{12}>\phi_{12}$ by at least $9.53\cdot10^{-15}$.
+\end{theorem}
+\begin{proof}
+$P$ is summed exactly over gaps $j(b-1)$ with $j\le60$, and $T$ over gap pairs up to $20(b-1)$. A pair or triple with a larger gap needs more than $18$ carries, so the omitted terms are below $b^{-18}$, far smaller than the differences stated. The code is \texttt{nprime selfdensity}.
+\end{proof}
+The bound $\delta_b\le P$ also shows the excess is positive in every even base, and Zannier's error term $O(\log^2x)$ explains why the counts to $10^9$ could not detect it. In base 10, triples first occur at gaps $(9,99)$, with density $7.2\cdot10^{-13}$. In bases 4 and 6 triples have density $2\cdot10^{-4}$ and $4\cdot10^{-7}$, and there the series' leading terms already move the density away from $\phi_b$. That is why those bases looked different. Whether $\delta_b$ is irrational for $b\ge8$, as Troi and Zannier showed for $b=2$, we leave open.
 
 \paragraph{Self primes (null result).} Whether $n$ is a self number depends on $n\bmod 9$ (since $m+s(m)\equiv2m$) and on its low digits. Conditioning on $n\bmod990$, the number of self primes below $10^9$ should be $5{,}266{,}421$ if primality and selfness are independent; we count $5{,}263{,}827$ ($z=-1.4$; mod $9900$: $z=-1.6$). Self primes are therefore exactly as common as their residue classes predict.
 
@@ -145,7 +169,7 @@ $b$ & role & measured to $10^9$ & formula & difference\\\midrule
 \emph{Kaprekar numbers} ($k^2=q\cdot10^n+r$, $q+r=k$) correspond to unitary divisors of $10^n-1$ (Iannucci~\cite{I00}); we reproduced the count $2^{\omega(10^n-1)}$ for $n\le14$ (brute force for $n\le5$). Here primes enter only through the factorisation of $10^n-1$. \emph{Harshad numbers} that are prime are only $2,3,5,7$ (a prime $p\ge10$ would need $s(p)\in\{1,p\}$). \emph{Demlo numbers} $1,121,12321,\dots$ are squares of repunits and never prime. A prime $k$ is an $n$-digit Kaprekar number iff $k\,\|\,10^n-1$ and $(10^n-1)/k$ divides $k-1$ (from Iannucci's description: the unitary divisor must be $k$ itself). None has fewer than 19 digits; the smallest is the repunit $R_{19}$ (noted by Rivera in Prime Curios), consistent with the repunit Kaprekar numbers $R_{9m-8}$ (OEIS A382161), so the probable-prime repunits $R_{109297}$ and $R_{270343}$ are further examples. The base-10 Kaprekar constants $495$, $6174$, $549945$, $631764$ have no prime structure beyond their digit form.
 
 \section{Conclusion}
-Primes enter Kaprekar's routine in one place: the projective order of 2 modulo the odd part of the base (or of the base plus one). A single long cycle needs that number to be a prime for which 2 or $-2$ is a primitive root, which is an Artin-type event with density $\frac32A$ under GRH. Everything else we tested is either a 2-adic correction (even bases), an arithmetic family in the base (five and seven digits), or blind to primes (self primes). The rational self-number densities, if confirmed, say that Kaprekar's other construction is governed by the last two digits and the residue mod $b-1$, again with no role for primes.
+Primes enter Kaprekar's routine in one place: the projective order of 2 modulo the odd part of the base (or of the base plus one). A single long cycle needs that number to be a prime for which 2 or $-2$ is a primitive root, which is an Artin-type event with density $\frac32A$ under GRH. Everything else we tested is either a 2-adic correction (even bases), an arithmetic family in the base (five and seven digits), or blind to primes (self primes). The self-number density is an exact carry series. Its two-digit part sums to the rational $\phi_b$, which explains the near-rational values, and primes play no role there either.
 
 \paragraph{Data and code.} \texttt{nprime kaprekar --out DIR} reproduces every number and figure (about 10 minutes on 4 cores). Write-up and pre-registration: \texttt{docs/research/KAPREKAR.md}. Page: \url{https://nihalsulaiman.com/n-prime/kaprekar/}.
 

@@ -13,7 +13,7 @@ theorem depends on an axiom other than Lean's standard three (`propext`,
 | `NPrimeProofs/Erdos458.lean` | erdos, Lemma "exponent budget" (1), (3) | At most one `d`-th power per short gap; exponents distinct and coprime; a failure of #458 needs ≥ 3 prime powers in one gap |
 | `NPrimeProofs/Collatz.lean` | collatz, Theorem "cycle", Corollary "two" | `θ^a < 2^L`, `m (2^(L/a) − θ) < 1`; no cycle for `θ ≥ 2^(L/a)`; exact 2-cycle criterion |
 | `NPrimeProofs/EntropicTime.lean` | entropic-time, Eq. (SCn) | `W = x^n` jump histories; `S = k ln W = k n ln x` (Boltzmann and Shannon forms) |
-| `NPrimeProofs/Chakravala.lean` | chakravala, Thm "middle", Cor. `p ≡ 3 (mod 4)` | Middle norm `\|k\| ∈ {1, 2}`; no ties for `p ≡ 3 (mod 4)`; odd case only at `p = 3, 5`. **Found the `p = 3` exception** |
+| `NPrimeProofs/Chakravala.lean` | chakravala, Thm "middle", Cor. `p ≡ 3 (mod 4)` | v1.1 route: middle norm `\|k\| ∈ {1, 2}`; no ties for `p ≡ 3 (mod 4)`; odd case only at `p = 3, 5` (the `p = 3` exception to v1.1, already fixed in v1.2) |
 | `NPrimeProofs/Hodge.lean` | hodge, Proposition "law" | Coset characters are non-zero, distinct, sum to 0, satisfy the Hodge condition for every unit, have no pairs; there are exactly `(p+1)!(s−1) = (p+1)!(m−p)/p` of them |
 | `NPrimeProofs/Kaprekar.lean` | kaprekar, Thm "two" (step), Cor. "artin" | Step `T(j) = \|B+1−2j\| ≡ ±2j`; `λ(p) = (p−1)/2` iff `2` or `−2` is a primitive root mod `p` |
 
