@@ -24,8 +24,8 @@ use coprimality). The numeric fact `(p + g)^5 ≤ p^6` used for `p ≥ 11` is th
 paper's "log p / log(p + 2√p) > 5/6 at p = 11"; it is proved for `p ≥ 100` by
 algebra and checked by the kernel for `11 ≤ p < 100`.
 
-Not formalised: the reformulation `lcm(1..p'-1)/lcm(1..p) = J` and the
-"`p ≥ 1000` ⇒ `{2,3} ⊆ S` or `|S| ≥ 5`" refinement (an enumeration).
+The reformulation `lcm(1..p'-1) = lcm(1..p) · J` is in `Erdos458Lcm.lean`.
+Not formalised: the "`p ≥ 1000` ⇒ `{2,3} ⊆ S` or `|S| ≥ 5`" refinement (an enumeration).
 -/
 import Mathlib.Tactic
 import Mathlib.Data.Nat.Prime.Basic

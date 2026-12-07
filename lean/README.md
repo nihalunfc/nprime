@@ -10,7 +10,7 @@ theorem depends on an axiom other than Lean's standard three (`propext`,
 | File | Paper / study | What is checked |
 |---|---|---|
 | `NPrimeProofs/OddPerfect.lean` | odd-perfect, Lemma "parity" | An odd Descartes-type spoof with odd `x` needs `m` square, `d(m) ∣ m`, `x = 2m/d − 1`, `x ≡ 1 (mod 4)` |
-| `NPrimeProofs/Erdos458.lean` | erdos, Lemma "exponent budget" (1), (3) | At most one `d`-th power per short gap; exponents distinct and coprime; a failure of #458 needs ≥ 3 prime powers in one gap |
+| `NPrimeProofs/Erdos458.lean`, `Erdos458Lcm.lean` | erdos, Lemmas "reformulation" and "exponent budget" (1), (3) | `lcm(1..p'−1) = lcm(1..p)·J`, so #458 at `p` ⇔ `J < p`; at most one `d`-th power per short gap; exponents distinct and coprime; a failure of #458 needs ≥ 3 prime powers in one gap |
 | `NPrimeProofs/Collatz.lean` | collatz, Theorem "cycle", Corollary "two" | `θ^a < 2^L`, `m (2^(L/a) − θ) < 1`; no cycle for `θ ≥ 2^(L/a)`; exact 2-cycle criterion |
 | `NPrimeProofs/EntropicTime.lean` | entropic-time, Eq. (SCn) | `W = x^n` jump histories; `S = k ln W = k n ln x` (Boltzmann and Shannon forms) |
 | `NPrimeProofs/Chakravala.lean` | chakravala, Thm "middle", Cor. `p ≡ 3 (mod 4)` | v1.1 route: middle norm `\|k\| ∈ {1, 2}`; no ties for `p ≡ 3 (mod 4)`; odd case only at `p = 3, 5` (the `p = 3` exception to v1.1, already fixed in v1.2) |
