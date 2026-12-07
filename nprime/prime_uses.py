@@ -22,7 +22,16 @@ non-prime alternatives of the same size and cost.
                               X-ray / gamma-ray telescopes: prime size gives a
                               perfect point-spread function.
 
-``nprime primeuses --out DIR`` writes figures n09-n12 and ``uses.json``.
+  X11 Radar / sonar           Costas arrays by Welch's construction (primitive
+                              root mod p): an ideal 'thumbtack' ambiguity
+                              function (Costas 1984; Golomb 1984)
+  X12 Error-correcting codes   cycle codes on prime-built graphs: minimum distance
+                              = girth, which LPS guarantees to be large
+  X13 Mobile phones (4G/5G)    Zadoff-Chu sequences: prime length N makes the
+                              cross-correlation of every pair of roots exactly
+                              1/sqrt N (LTE random access uses N = 839)
+
+``nprime primeuses --out DIR`` writes figures n09-n15 and ``uses.json``.
 """
 from __future__ import annotations
 
@@ -623,6 +632,264 @@ def _fig_aperture(path, x10, pics):
     return _finish(fig, path)
 
 
+# --------------------------------------------------------------------------
+# X11. Costas arrays (radar / sonar frequency hopping)
+# --------------------------------------------------------------------------
+
+
+def primitive_root(p):
+    fac = [q for q in range(2, p) if (p - 1) % q == 0 and all(q % r for r in range(2, int(q ** 0.5) + 1))]
+    for g in range(2, p):
+        if all(pow(g, (p - 1) // q, p) != 1 for q in fac):
+            return g
+    raise ValueError
+
+
+def welch_costas(p):
+    """Welch (1982): f(i) = g^i mod p, i = 1..p-1, a Costas permutation of order p-1."""
+    g = primitive_root(p)
+    return np.array([pow(g, i, p) for i in range(1, p)]) - 1
+
+
+def ambiguity(perm):
+    """Number of dots that coincide when the n x n dot pattern is shifted by
+    (dx, dy): the discrete (hit-count) auto-ambiguity function."""
+    n = perm.size
+    A = np.zeros((2 * n - 1, 2 * n - 1), int)
+    for i in range(n):
+        for j in range(n):
+            A[i - j + n - 1, perm[i] - perm[j] + n - 1] += 1
+    return A
+
+
+def is_costas(perm):
+    A = ambiguity(perm)
+    n = perm.size
+    A[n - 1, n - 1] = 0
+    return int(A.max()) <= 1
+
+
+def x11_costas(seed=0):
+    rng = np.random.default_rng(seed)
+    p = 31
+    perms = {"Welch Costas (prime 31)": welch_costas(p),
+             "random permutation": rng.permutation(p - 1),
+             "linear sweep (chirp)": np.arange(p - 1)}
+    out = {}
+    pics = {}
+    for k, v in perms.items():
+        A = ambiguity(v)
+        n = v.size
+        side = A.copy()
+        side[n - 1, n - 1] = 0
+        out[k] = dict(n=int(n), max_sidelobe=int(side.max()), peak=int(A.max()),
+                      share_sidelobes_ge2=float(np.mean(side >= 2)))
+        pics[k] = (v, A)
+    checks = {int(q): is_costas(welch_costas(q)) for q in (5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61)}
+    # how rare is Costas among random permutations?
+    rare = {}
+    for n in (6, 8, 10, 12):
+        hits = sum(is_costas(rng.permutation(n)) for _ in range(20000))
+        rare[n] = hits / 20000
+    random_side = [int(ambiguity(rng.permutation(30))[np.arange(59) != 29][:, np.arange(59) != 29].max()) for _ in range(200)]
+    return dict(rows=out, welch_all_costas=checks, random_costas_share=rare,
+                random_max_sidelobe_mean=float(np.mean(random_side)),
+                random_max_sidelobe_min=int(np.min(random_side))), pics
+
+
+# --------------------------------------------------------------------------
+# X12. Cycle codes on graphs: minimum distance = girth
+# --------------------------------------------------------------------------
+
+
+def girth(A):
+    """Length of the shortest cycle, BFS from every vertex (undirected, simple)."""
+    A = A.tocsr()
+    n = A.shape[0]
+    best = 10 ** 9
+    indptr, idx = A.indptr, A.indices
+    for s in range(n):
+        dist = np.full(n, -1)
+        par = np.full(n, -1)
+        dist[s] = 0
+        q = [s]
+        h = 0
+        while h < len(q):
+            u = q[h]
+            h += 1
+            if 2 * dist[u] + 1 >= best:
+                break
+            for v in idx[indptr[u]:indptr[u + 1]]:
+                if dist[v] < 0:
+                    dist[v] = dist[u] + 1
+                    par[v] = u
+                    q.append(v)
+                elif par[u] != v:
+                    best = min(best, dist[u] + dist[v] + 1)
+    return int(best)
+
+
+def peeling_bec(A, eps, trials=40, seed=0):
+    """Cycle code: bits on edges, a parity check at every vertex. Erase each
+    bit with prob eps; peel (a check with exactly one erased bit fixes it).
+    Returns the share of trials fully decoded."""
+    rng = np.random.default_rng(seed)
+    C = sp.triu(A, 1).tocoo()
+    u, v = C.row, C.col
+    m = u.size
+    n = A.shape[0]
+    ok = 0
+    for _ in range(trials):
+        er = rng.random(m) < eps
+        while True:
+            cnt = np.bincount(u[er], minlength=n) + np.bincount(v[er], minlength=n)
+            single = cnt == 1
+            fix = er & (single[u] | single[v])
+            if not fix.any():
+                break
+            er &= ~fix
+        ok += not er.any()
+    return ok / trials
+
+
+def x12_codes():
+    rows = []
+    for name, A in ((f"LPS X^(5,13) (prime)", lps_graph(5, 13)[0]), ("random 6-regular, same size", random_regular(2184, 6, 7)),
+                    ("LPS X^(5,29) (prime)", lps_graph(5, 29)[0]), ("random 6-regular, same size ", random_regular(12180, 6, 8))):
+        A = A.tocsr()
+        A.setdiag(0)
+        A.eliminate_zeros()
+        A.data[:] = 1
+        g = girth(A)
+        n = A.shape[0]
+        m = int(A.nnz // 2)
+        rows.append(dict(name=name.strip(), n=int(n), bits=m, rate=float(1 - (n - 1) / m), girth=g,
+                         min_distance=g, guaranteed_erasures=g - 1))
+        print(f"  X12 {name}: girth {g}")
+    eps = np.round(np.linspace(0.05, 0.4, 15), 3)
+    curves = {}
+    for name, A in (("LPS X^(5,29) (prime)", lps_graph(5, 29)[0]), ("random 6-regular", random_regular(12180, 6, 8))):
+        A = A.tocsr()
+        A.setdiag(0)
+        A.eliminate_zeros()
+        curves[name] = [peeling_bec(A, e) for e in eps]
+    return dict(rows=rows, eps=eps.tolist(), decode=curves)
+
+
+# --------------------------------------------------------------------------
+# X13. Zadoff-Chu sequences (4G/5G)
+# --------------------------------------------------------------------------
+
+
+def zadoff_chu(u, N):
+    n = np.arange(N)
+    return np.exp(-1j * np.pi * u * n * (n + 1) / N)
+
+
+def zc_max_cross(N):
+    """Largest normalised periodic cross-correlation over all pairs of usable
+    roots u (1 <= u < N, gcd(u, N) = 1), and the number of such roots."""
+    roots = [u for u in range(1, N) if math.gcd(u, N) == 1]
+    F = {u: np.fft.fft(zadoff_chu(u, N)) for u in roots}
+    worst = 0.0
+    for i, a in enumerate(roots):
+        for b in roots[i + 1:]:
+            cc = np.abs(np.fft.ifft(F[a] * np.conj(F[b]))) / N
+            worst = max(worst, float(cc.max()))
+    return worst, len(roots)
+
+
+def x13_zadoff_chu():
+    rows = []
+    for N in range(15, 80, 2):
+        w, k = zc_max_cross(N)
+        isp = all(N % d for d in range(2, int(N ** 0.5) + 1))
+        rows.append(dict(N=N, prime=isp, max_cross=w, ideal=1 / math.sqrt(N), roots=k))
+    # LTE PRACH length 839 (prime) vs 841 = 29^2: sample of root pairs
+    big = {}
+    for N in (839, 841):
+        rng = np.random.default_rng(1)
+        roots = [u for u in range(1, N) if math.gcd(u, N) == 1]
+        worst = []
+        F0 = np.fft.fft(zadoff_chu(roots[0], N))
+        for b in roots[1:]:
+            cc = np.abs(np.fft.ifft(F0 * np.conj(np.fft.fft(zadoff_chu(b, N))))) / N
+            worst.append(float(cc.max()))
+        big[str(N)] = dict(max_cross=float(np.max(worst)), ideal=1 / math.sqrt(N), roots=len(roots),
+                           share_ideal=float(np.mean(np.isclose(worst, 1 / math.sqrt(N), atol=1e-9))))
+    return dict(rows=rows, lte=big)
+
+
+def _fig_costas(path, x11, pics):
+    from .explained import _plt, _finish, INK, MUTED
+    plt = _plt()
+    fig, axs = plt.subplots(2, 3, figsize=(15, 10), dpi=100)
+    for j, (k, (perm, A)) in enumerate(pics.items()):
+        n = perm.size
+        ax = axs[0, j]
+        ax.scatter(np.arange(n), perm, s=40, color=INK)
+        ax.set_xlim(-1, n)
+        ax.set_ylim(-1, n)
+        ax.set_aspect("equal")
+        ax.set_title(k, fontsize=12.5)
+        ax.set_xlabel("time slot")
+        ax.set_ylabel("frequency")
+        bx = axs[1, j]
+        bx.imshow(A, cmap="magma", vmax=6, interpolation="nearest", origin="lower")
+        r = x11["rows"][k]
+        bx.set_title(f"echo ambiguity: largest false match {r['max_sidelobe']}", fontsize=12.5)
+        bx.set_xticks([])
+        bx.set_yticks([])
+    fig.suptitle("Radar and sonar: a frequency-hopping pattern from a primitive root mod 31 matches itself only once\n"
+                 "(every shift in time and Doppler overlaps at most one dot), so echoes are never confused", fontsize=14, y=0.995)
+    fig.tight_layout()
+    return _finish(fig, path)
+
+
+def _fig_codes(path, x12):
+    from .explained import _plt, _finish, BLUE, INK, MUTED
+    plt = _plt()
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(15, 6.8), dpi=100)
+    rows = x12["rows"]
+    lab = [("prime graph" if "LPS" in r["name"] else "random graph") + f"\n{r['n']:,} checks" for r in rows]
+    cols = [INK, BLUE, INK, BLUE]
+    ax.bar(range(len(rows)), [r["min_distance"] for r in rows], color=cols)
+    ax.set_xticks(range(len(rows)))
+    ax.set_xticklabels(lab, fontsize=11)
+    ax.set_ylabel("minimum distance = girth (shortest loop)")
+    ax.set_title("Codes on graphs: the prime graph's long loops give a\nlarger guaranteed number of correctable erasures", pad=10, fontsize=13)
+    for i, r in enumerate(rows):
+        ax.text(i, r["min_distance"] + 0.1, str(r["min_distance"]), ha="center", fontsize=13, color=INK)
+    for (k, v), col in zip(x12["decode"].items(), (INK, BLUE)):
+        bx.plot(x12["eps"], v, "o-", color=col, lw=2.2, label=k)
+    bx.set_xlabel("share of bits erased")
+    bx.set_ylabel("share of messages fully recovered")
+    bx.set_title("Average case: random wiring decodes just as well", pad=10, fontsize=13)
+    bx.legend(fontsize=11)
+    return _finish(fig, path)
+
+
+def _fig_zc(path, x13):
+    from .explained import _plt, _finish, BLUE, RED, INK, MUTED
+    plt = _plt()
+    fig, ax = plt.subplots(figsize=(13, 7), dpi=100)
+    rows = x13["rows"]
+    N = np.array([r["N"] for r in rows])
+    w = np.array([r["max_cross"] for r in rows])
+    pr = np.array([r["prime"] for r in rows])
+    ax.plot(N, 1 / np.sqrt(N), color=MUTED, ls="--", label="ideal: 1/√N (smallest possible for every pair)")
+    ax.scatter(N[pr], w[pr], color=BLUE, s=60, zorder=3, label="prime length")
+    ax.scatter(N[~pr], w[~pr], color=RED, s=60, zorder=3, label="composite length")
+    ax.set_xlabel("sequence length N")
+    ax.set_ylabel("worst cross-talk between two phones' signals")
+    lte = x13["lte"]
+    ax.set_title("4G/5G phones: Zadoff–Chu signals of prime length never interfere more than 1/√N.\n"
+                 f"LTE uses N = 839 (prime): worst {lte['839']['max_cross']:.3f}; N = 841 = 29² would give {lte['841']['max_cross']:.3f}",
+                 pad=10, fontsize=13)
+    ax.legend(fontsize=11)
+    return _finish(fig, path)
+
+
 def run(out="primeuses", quick=False):
     t0 = time.time()
     os.makedirs(out, exist_ok=True)
@@ -642,6 +909,16 @@ def run(out="primeuses", quick=False):
     R["X10"] = x10
     _fig_aperture(os.path.join(out, "n12_aperture.jpg"), x10, pics)
     print(f"X9-X10 done {time.time() - t0:.0f}s")
+    x11, cp = x11_costas()
+    R["X11"] = x11
+    _fig_costas(os.path.join(out, "n13_costas.jpg"), x11, cp)
+    x12 = x12_codes()
+    R["X12"] = x12
+    _fig_codes(os.path.join(out, "n14_codes.jpg"), x12)
+    x13 = x13_zadoff_chu()
+    R["X13"] = x13
+    _fig_zc(os.path.join(out, "n15_zadoff_chu.jpg"), x13)
+    print(f"X11-X13 done {time.time() - t0:.0f}s")
     R["seconds"] = round(time.time() - t0, 1)
     with open(os.path.join(out, "uses.json"), "w") as f:
         json.dump(R, f, indent=1)

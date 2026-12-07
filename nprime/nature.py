@@ -437,7 +437,7 @@ def x6_bandwidth(zeros, centres=(30, 60, 100, 200, 400, 700, 1000, 1500, 2000, 3
         n = np.arange(max(2, lo), hi + 1)
         lam = von_mangoldt_upto(hi)[n]
         lab = lam > 0
-        Tstar, Kstar = None, None
+        Tstar, Kstar, Tauc = None, None, None
         prec = []
         for K in Ks:
             s = peak_score(n, zeros[:K])
@@ -445,7 +445,9 @@ def x6_bandwidth(zeros, centres=(30, 60, 100, 200, 400, 700, 1000, 1500, 2000, 3
             prec.append(p)
             if Tstar is None and p >= target:
                 Tstar, Kstar = float(zeros[K - 1]), int(K)
-        rows.append(dict(x=x, T_star=Tstar, K_star=Kstar, precision=prec))
+            if Tauc is None and auc(s, lab) >= 0.90:
+                Tauc = float(zeros[K - 1])
+        rows.append(dict(x=x, T_star=Tstar, K_star=Kstar, T_auc90=Tauc, precision=prec))
     pts = [(r["x"], r["T_star"]) for r in rows if r["T_star"]]
     a = b = None
     if len(pts) >= 3:
@@ -453,7 +455,10 @@ def x6_bandwidth(zeros, centres=(30, 60, 100, 200, 400, 700, 1000, 1500, 2000, 3
         b, la = np.polyfit(lx, lt, 1)
         a = float(math.exp(la))
         b = float(b)
-    return dict(rows=rows, Ks=Ks.tolist(), fit_a=a, fit_b=b, target=target, width=width)
+    # ranking criterion (AUC >= 0.90), compared with Ebrahem (2026): x/ln x = 0.97 T/2pi
+    ra = [r["T_auc90"] / (2 * math.pi * r["x"] / math.log(r["x"])) for r in rows if r["T_auc90"]]
+    return dict(rows=rows, Ks=Ks.tolist(), fit_a=a, fit_b=b, target=target, width=width,
+                auc_law_c=float(np.median(ra)) if ra else None)
 
 
 # --------------------------------------------------------------------------
@@ -699,7 +704,13 @@ def _fig_bandwidth(path, x6):
     pts = [(r["x"], r["T_star"]) for r in x6["rows"] if r["T_star"]]
     if pts:
         xx, tt = np.array(pts).T
-        bx.loglog(xx, tt, "o", color=RED, ms=9, label=f"measured T* (precision ≥ {x6['target']})")
+        bx.loglog(xx, tt, "o", color=RED, ms=9, label=f"exact separation: precision ≥ {x6['target']}")
+        pa = np.array([(r["x"], r["T_auc90"]) for r in x6["rows"] if r["T_auc90"]])
+        if pa.size:
+            bx.loglog(pa[:, 0], pa[:, 1], "s", color=BLUE, ms=8, label="ranking only: AUC ≥ 0.90")
+            gg = np.logspace(math.log10(pa[:, 0].min()), math.log10(pa[:, 0].max()), 50)
+            bx.loglog(gg, x6["auc_law_c"] * 2 * np.pi * gg / np.log(gg), color=BLUE, lw=1.2,
+                      label=f"T ≈ {x6['auc_law_c']:.2f} · 2πx / ln x (Ebrahem 2026 reports 1.03)")
         if x6["fit_b"]:
             g = np.logspace(math.log10(xx.min()), math.log10(xx.max() * 3), 50)
             bx.loglog(g, x6["fit_a"] * g ** x6["fit_b"], color=INK, lw=1.8,
@@ -707,7 +718,7 @@ def _fig_bandwidth(path, x6):
             bx.loglog(g, 4 * g, color=MUTED, ls="--", lw=1.4, label="Gaussian-taper prediction  T = 4x")
     bx.set_xlabel("size of the numbers x")
     bx.set_ylabel("highest resonance needed T*")
-    bx.set_title("The fault line: a resonance detector needs T ∝ x,\nso about x·ln x zeros, more work than a sieve", pad=10, fontsize=13)
+    bx.set_title("The fault line: telling every neighbour apart needs T ∝ x;\nranking alone needs T ∝ x / ln x", pad=10, fontsize=13)
     bx.legend(fontsize=10.5, loc="upper left")
     return _finish(fig, path)
 
