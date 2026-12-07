@@ -25,6 +25,8 @@ jobs:
         run: nprime gapentropy --quick --out /tmp/ge
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: Navier-Stokes blow-up probe (quick grids)
+        run: nprime navier --quick --out /tmp/ns --procs 2
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10

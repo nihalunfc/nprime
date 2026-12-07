@@ -59,6 +59,7 @@ nprime candidates --out candidates/             # Phase 5: N Prime's own candida
 nprime resist --out resist/                     # Phase 7C: why the primes resist a single useful formula (about 3.5 min)
 nprime constants --out constants/               # Phase 6: constants and primes, formula search vs random baseline (about 15 s)
 nprime emergence --out emergence/               # Side study: group size where emergence begins (about 25 min; --quick 15 s)
+nprime navier --out navier/                     # Side study: does viscosity stop a model blow-up? (CLM family, Hou-Luo wall model, Taylor-Green; ~40 min; --quick 15 s)
 nprime emergence-real --cache data/ --out er/   # The onset rule on real data: fireflies, neurons (downloads ~1.2 GB to the cache, ~8 min)
 nprime ramanujan --out ramanujan/               # Phase 7: Ramanujan's open ends + maths without a known use, 56 checks (about 30 s)
 nprime zetaphys --out zetaphys/                 # Phase 6 K5: where zeta values / Euler products over primes enter physics (about 5 s)
@@ -91,6 +92,7 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.nature`, `nprime.prime_uses` | Phase 7: natural systems reverse-engineered (X1–X6, N6) and prime-built physical systems vs alternatives (X7–X13) ([write-up](docs/research/NATURE.md)) |
 | `nprime.resist` | Phase 7C: why the primes resist a single useful formula: exact formulas and their circularity, addition vs multiplication, polynomial trap, Cramér model, parity problem, test vs factor timings ([write-up](docs/research/RESIST.md)) |
 | `nprime.candidates` | Phase 5: candidate equations N1–N4 (optimised quadratics, damped explicit formula, nth-prime locator, gap-coded prime constant), each scored against the classics ([write-up](docs/research/CANDIDATES.md)) |
+| `nprime.ns_models` | Side study: Navier–Stokes blow-up probe. Pseudo-spectral solvers for the generalised CLM family, the Hou–Luo wall model and the 3D Taylor–Green vortex; scale-exponent fits, viscous arrest law, spectral entropy ([write-up](docs/research/NAVIER_STOKES.md), [paper draft](docs/paper/navier-stokes/)) |
 | `nprime.emergence` | Side study: at what group size does a collective behaviour appear (percolation, Kuramoto with four frequency layouts, Watts cascades, Erdős–Kac to 10¹⁸), the twin test and the rule N* ≈ C ε^−(2β+γ) ([write-up](docs/research/EMERGENCE.md)) |
 | `nprime.emergence_real` | The onset rule against real data: firefly groups N = 1 to 20, mouse cortex awake vs asleep (twin test and floor correction), committed-minority tipping, power-grid noise ([write-up](docs/research/EMERGENCE_REAL.md)) |
 | `nprime.ramanujan` | Phase 7: 33 Ramanujan items (proven / open / false / RH-conditional, and whether anyone knows why), 14 structures with no known use (exotic spheres, moonshine, E8…), unexpected finds incl. a measured emergence onset ([write-up](docs/research/RAMANUJAN.md)) |

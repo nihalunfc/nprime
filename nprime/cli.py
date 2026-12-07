@@ -22,6 +22,7 @@
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime navier --out navier/            Navier-Stokes blow-up probe (1D CLM family, Hou-Luo wall model, 3D Taylor-Green)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
 from __future__ import annotations
@@ -173,6 +174,12 @@ def main(argv=None):
     em.add_argument("--out", default="emergence")
     em.add_argument("--quick", action="store_true", help="small grids (CI, ~15 s)")
     em.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures + analysis only)")
+
+    nv = sub.add_parser("navier", help="Navier-Stokes blow-up probe: model blow-ups with and without viscosity")
+    nv.add_argument("--out", default="navier")
+    nv.add_argument("--quick", action="store_true", help="small grids (CI, about a minute)")
+    nv.add_argument("--procs", type=int, default=4)
+    nv.add_argument("--figs-only", action="store_true", help="redo analysis + figures from out/raw")
 
     er = sub.add_parser("emergence-real", help="test the emergence onset rule on public data (fireflies, neurons)")
     er.add_argument("--cache", default="emergence_data", help="download cache (never commit it)")
@@ -364,6 +371,20 @@ def main(argv=None):
         with open(os.path.join(args.out, "results.json"), "w") as f:
             json.dump(ana, f, indent=1)
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
+            print(p)
+
+    elif args.cmd == "navier":
+        import json, os
+        from . import ns_study as NS
+        from . import ns_figs as NF
+        if args.figs_only:
+            plan = NS._plan(args.quick)
+            R = NS.analyse(os.path.join(args.out, "raw"), plan); R["plan"] = plan; R["quick"] = args.quick
+            with open(os.path.join(args.out, "results.json"), "w") as f:
+                json.dump(R, f, indent=1, default=str)
+        else:
+            NS.run_all(args.out, quick=args.quick, procs=args.procs)
+        for p in NF.make_all(args.out):
             print(p)
 
     elif args.cmd == "emergence-real":
