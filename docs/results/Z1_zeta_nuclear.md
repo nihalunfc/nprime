@@ -113,3 +113,11 @@ p values: two-sided, from the spacing likelihood-ratio statistic against same-le
 | 30% | 0.40 | 0.79 | 0.561 | 0.287 |
 | GUE | - | 2.01 | 0.601 | 0.176 |
 
+## Round 2: low-lying levels (ENSDF), even-even nuclei Z >= 50, same J^pi, firm assignments, up to the completeness cut-off
+
+| shape class | nuclei | sequences | spacings | Brody | <r> | sim Brody P / GOE / GUE | sim <r> P / GOE / GUE |
+|---|---|---|---|---|---|---|---|
+| spherical / vibrational (R4/2 < 2.4) | 44 | 154 | 1619 | 0.00 | 0.437 | 0.06 / 0.98 / 1.00 | 0.386±0.008 / 0.531±0.008 / 0.601±0.007 |
+| transitional (2.4 to 3.0) | 18 | 37 | 284 | 0.14 | 0.451 | 0.10 / 0.97 / 1.00 | 0.385±0.019 / 0.531±0.019 / 0.600±0.018 |
+| deformed / rotational (R4/2 >= 3.0) | 36 | 120 | 1112 | 0.00 | 0.412 | 0.07 / 0.98 / 1.00 | 0.386±0.009 / 0.530±0.009 / 0.601±0.009 |
+

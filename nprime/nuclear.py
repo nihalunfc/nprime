@@ -660,6 +660,7 @@ def run(cache="data/nuclear", out="zeta_nuclear", quick=False, seed=7):
     R["zero_chunks"] = chunks
     R["power"] = power_curve(rng, reps=60 if quick else 200)
     R["imperfect"] = imperfection_grid(rng, reps=8 if quick else 30)
+    R["ensdf"] = ensdf_study(cache, rng, reps=200, quick=quick)
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "results.json"), "w") as f:
         json.dump(R, f, indent=1, default=float)
@@ -715,4 +716,132 @@ def markdown(R):
         L.append(f"| {g['miss']:.0%} | {g['merge']:.2f} | {g['beta']:.2f} | {g['r']:.3f} | {g['d3']:.3f} |")
     gg = R["imperfect"]["gue"]
     L.append(f"| GUE | - | {gg['beta']:.2f} | {gg['r']:.3f} | {gg['d3']:.3f} |\n")
+    if "ensdf" in R:
+        L.append("## Round 2: low-lying levels (ENSDF), even-even nuclei Z >= 50, same J^pi, firm assignments, up to the completeness cut-off\n")
+        L.append("| shape class | nuclei | sequences | spacings | Brody | <r> | sim Brody P / GOE / GUE | sim <r> P / GOE / GUE |")
+        L.append("|---|---|---|---|---|---|---|---|")
+        for k, v in R["ensdf"].items():
+            sb = " / ".join(f"{v['sim'][b]['brody'][0]:.2f}" for b in "012")
+            sr = " / ".join(f"{v['sim'][b]['r'][0]:.3f}±{v['sim'][b]['r'][1]:.3f}" for b in "012")
+            L.append(f"| {k} | {v['nuclei']} | {v['sequences']} | {v['spacings']} | {v['brody']:.2f} | {v['r']:.3f} | {sb} | {sr} |")
+        L.append("")
     return "\n".join(L) + "\n"
+
+
+# ----------------------------------------------------------------------------- round 2: low-lying ENSDF levels
+LEV_URL = f"https://raw.githubusercontent.com/arjankoning1/talys/{TALYS_SHA}/structure/levels/exp/{{el}}.lev"
+HEAVY_ELEMENTS = ["Sn", "Sb", "Te", "I", "Xe", "Cs", "Ba", "La", "Ce", "Pr", "Nd", "Pm", "Sm", "Eu", "Gd", "Tb", "Dy",
+                  "Ho", "Er", "Tm", "Yb", "Lu", "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg", "Tl", "Pb", "Bi",
+                  "Po", "At", "Rn", "Fr", "Ra", "Ac", "Th", "Pa", "U", "Np", "Pu", "Am", "Cm"]
+
+
+def read_ensdf_levels(path):
+    """ENSDF levels as distributed with TALYS (RIPL format): {name: dict(Z, A, ncomp, levels=[(E MeV, Jpi str)])}."""
+    import re
+    out, cur = {}, None
+    for ln in open(path):
+        if ln.startswith("                    "):
+            continue                                   # gamma branching lines
+        p = ln.split()
+        if not p:
+            continue
+        if len(ln) > 70 and len(p) >= 5 and "." not in p[1] and re.match(r"^[A-Z][a-z]?\d+$", ln[70:].strip() or "x"):
+            Zn, A, nl, nc = (int(v) for v in p[:4])
+            cur = dict(Z=Zn, A=A, ncomp=nc, levels=[])
+            out[ln[70:].strip()] = cur
+            continue
+        if cur is None:
+            continue
+        idx, E = int(p[0]), float(p[1])
+        jp = ln[60:].strip().split()[-1] if ln[60:].strip() else ""
+        cur["levels"].append((idx, E, jp))
+    return out
+
+
+_FIRM = None
+
+
+def firm_jpi(s):
+    """Return 'J+' / 'J-' when ENSDF gives one firm spin and parity (no brackets, no lists)."""
+    import re
+    global _FIRM
+    _FIRM = _FIRM or re.compile(r"^(\d+(?:/2)?)([+-])$")
+    m = _FIRM.match(s)
+    return m.group(0) if m else None
+
+
+def lowlying_sequences(nuc, min_len=5):
+    """Same-J^pi sequences among levels up to the completeness cut-off (excluding the ground state)."""
+    lv = [(E, firm_jpi(j)) for i, E, j in nuc["levels"] if 0 < i <= nuc["ncomp"]]
+    groups = {}
+    for E, j in lv:
+        if j:
+            groups.setdefault(j, []).append(E)
+    return {j: np.sort(np.array(v)) for j, v in groups.items() if len(v) >= min_len}
+
+
+def r42(nuc):
+    """E(4+_1)/E(2+_1): about 3.33 for a rigid rotor (deformed), 2 for a vibrator, lower near closed shells."""
+    e2 = e4 = None
+    for i, E, j in nuc["levels"]:
+        if i == 0:
+            continue
+        if j == "2+" and e2 is None:
+            e2 = E
+        if j == "4+" and e4 is None:
+            e4 = E
+    return e4 / e2 if (e2 and e4) else None
+
+
+def ensdf_study(cache, rng, reps=200, quick=False):
+    """Pool same-J^pi spacings of low-lying levels by nuclear shape; calibrate against same-length sequences."""
+    nucs = {}
+    for el in (HEAVY_ELEMENTS[::4] if quick else HEAVY_ELEMENTS):
+        p = _get(LEV_URL.format(el=el), os.path.join(cache, "levels", f"{el}.lev"))
+        if p:
+            nucs.update(read_ensdf_levels(p))
+    classes = {"spherical / vibrational (R4/2 < 2.4)": (0, 2.4), "transitional (2.4 to 3.0)": (2.4, 3.0),
+               "deformed / rotational (R4/2 >= 3.0)": (3.0, 9)}
+    out = {}
+    for cname, (lo, hi) in classes.items():
+        S, lens, R, names = [], [], [], []
+        for name, n in nucs.items():
+            if n["Z"] % 2 or (n["A"] - n["Z"]) % 2:       # even-even only: same spin rules as the resonance study
+                continue
+            r = r42(n)
+            if r is None or not (lo <= r < hi):
+                continue
+            seqs = lowlying_sequences(n)
+            if not seqs:
+                continue
+            names.append(name)
+            for j, E in seqs.items():
+                x = unfold_poly(E, 1)
+                S.append(spacings(x))
+                lens.append(len(E))
+                R.append((r_ratio(E), len(E) - 2))
+        if not S:
+            continue
+        S = np.concatenate(S)
+        rr = float(np.sum([a * w for a, w in R]) / np.sum([w for _, w in R]))
+        sims = {}
+        for b in (0, 1, 2):
+            vals = []
+            for _ in range(reps if not quick else 30):
+                ss, rs = [], []
+                for L in lens:
+                    lv = rmt_sequence(L - 1, b, rng, pad=6)
+                    ss.append(spacings(unfold_poly(lv, 1)))
+                    rs.append((r_ratio(lv), L - 2))
+                ss = np.concatenate(ss)
+                vals.append([fit_brody(ss), float(np.sum([a * w for a, w in rs]) / np.sum([w for _, w in rs])),
+                             float(np.mean(ss < 0.25))])
+            sims[b] = np.array(vals)
+        stat = [fit_brody(S), rr, float(np.mean(S < 0.25))]
+        out[cname] = dict(nuclei=len(names), sequences=len(lens), spacings=int(len(S)), brody=stat[0], r=stat[1],
+                          small_s=stat[2], beta=fit_beta(S),
+                          sim={str(b): {k: [float(sims[b][:, i].mean()), float(sims[b][:, i].std())]
+                                        for i, k in enumerate(("brody", "r", "small_s"))} for b in sims},
+                          hist=np.histogram(S, bins=np.linspace(0, 3.5, 36))[0].tolist(),
+                          examples=sorted(names)[:12])
+    return out
