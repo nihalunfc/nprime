@@ -171,16 +171,13 @@ def main(argv=None):
     pr = sub.add_parser("practical", help="phase 7D: N6 benchmarked in real systems (figures p01-p05; needs 5,000 zeta zeros)")
     pr.add_argument("--out", default="practical")
     pr.add_argument("--quick", action="store_true")
-<<<<<<< HEAD
     op = sub.add_parser("opn", help="odd perfect numbers: near-misses, Descartes-type spoofs, abundancy near 2 (tests OP1-OP7)")
     op.add_argument("--out", default="opn")
     op.add_argument("--quick", action="store_true", help="odd n to 1e7, odd squares to 1e10 (CI)")
-=======
     sh = sub.add_parser("shapes", help="phase 7E: physical meaning of unusual shapes (hat/Penrose tilings, E8/Leech, 4D polytopes, knots, exotic spheres)")
     sh.add_argument("--out", default="shapes")
     sh.add_argument("--part", choices=["all", "tiling", "e8", "poly"], default="all")
     sh.add_argument("--quick", action="store_true")
->>>>>>> origin/main
     rs = sub.add_parser("resist", help="phase 7C: why the primes resist a single useful formula (figures r01-r11)")
     rs.add_argument("--out", default="resist")
     rs.add_argument("--quick", action="store_true")
