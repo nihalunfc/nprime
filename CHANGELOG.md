@@ -2,7 +2,9 @@
 
 ## Unreleased
 - Study P8, Pillai's conjecture with data: `nprime pillai` (pre-registered tests, census, counting law, gap growth, occupancy with hold-outs), paper draft in `docs/paper/pillai/`.
+- `nprime kaprekar`: phase 7 study of Kaprekar's routine (every base and digit length, reduced difference-vector engine), self numbers and Kaprekar numbers; 11 pre-registered checks. Paper draft in docs/paper/kaprekar/.
 - Study C, Collatz as an emergent system: `nprime collatz` (`nprime/collatz.py`, `collatz_figs.py`), write-up docs/research/COLLATZ.md, pre-registration docs/research/COLLATZ_PREREG.md, results docs/results/collatz/, figures docs/figures/collatz/.
+- Study H1 (Clay track): `nprime hodge`, Hodge classes on Fermat varieties, K3 and CM abelian varieties; paper draft in docs/paper/hodge.
 
 ## 1.0.0 (7 December 2026): Prime Atlas
 - New scenes: `twins` (twin primes on the Ulam spiral) and `gaussian` (Gaussian primes).
