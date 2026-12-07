@@ -15,9 +15,9 @@ Nothing here proves or disproves that an odd perfect number exists.
 ## Results (labels: proven / exact / observation)
 - **Parity lemma (proven).** σ(m)(x + 1) = 2mx with m, x odd forces m square, d(m) | m, x ≡ 1 (mod 4); non-square m only give even x.
 - **OP3 (exact).** Odd squares ≤ 2.25e18: only Descartes (3003², x = 22021) and Voight (13167², x = −127). Tóth's bound for a second Descartes-type spoof rises from 1e12 to 2.25e18.
-- **OP1 (exact).** S reproduced (7, 48, 227 at 1e3, 1e6, 1e9). Growth looks like a small power X^0.16–0.21, not a logarithm (observation). The "ends in 5" skew follows from σ(n)/n ≈ 2.
-- **OP7 (exact).** α = 2..8: all solutions have even x; Euclid's 28, 496, 8128 reappear as 7·2², 31·2⁴, 127·2⁶.
-- **OP4 (mixed).** The smooth-density heuristic passes the pre-registered cumulative rule (ratio drift < 2×); per-decade counts and the fine-scale local density at 2 do not support it.
+- **OP1 (exact).** S reproduced (7, 48, 227 at 1e3, 1e6, 1e9); 319 at 1e10, 459 at 1e11. Growth looks like a small power X^0.16–0.20, not a logarithm (observation). The "ends in 5" skew follows from σ(n)/n ≈ 2.
+- **OP7 (exact).** α = 2..8, odd m ≤ 1e11: 19 solutions, all have even x; Euclid's 28, 496, 8128 reappear as 7·2², 31·2⁴, 127·2⁶.
+- **OP4 (half right).** The local density of σ(n)/n at 2 is scale dependent: 0.038 per unit at window 1e-2, 0.0133 at windows ≤ 1e-5 (settled at 1e10–1e11). With the coarse value the smooth heuristic over-predicts per-decade near misses (88 vs 29 and 42); with the fine value it predicts 31 and fits. It passes the pre-registered cumulative rule (ratio 1.90 → 1.27). Expected failure did not happen.
 - **OP5 (exact).** About 0.410% of odd numbers are abundant.
 - **OP6.** A088012 reproduced; the side expectation "all divisible by 105" failed (159030135, 2586415095); all are divisible by 15.
 - **Mechanism (identity + exact).** σ(mp) − 2mp = σ(m) − p·d(m): near misses are Descartes spoofs with a real prime nearby. Closest odd square to perfect below 2.25e18: (3·7·11·13·22027)².
