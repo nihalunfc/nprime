@@ -14,8 +14,10 @@
   nprime emergence --out emergence/      at what group size does a collective appear (percolation, sync, cascades, Erdos-Kac)
   nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
+  nprime practical --out practical/      phase 7D: N6 in real systems (4G/5G ZC lengths, radar, sonar, codes, diffusers)
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
+  nprime emergence-real --cache DIR --out emergence_real/   test the onset rule on real data (fireflies, neurons)
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
@@ -122,6 +124,9 @@ def main(argv=None):
     pu = sub.add_parser("primeuses", help="phase 7B: where primes do real physical work, vs non-prime alternatives")
     pu.add_argument("--out", default="primeuses")
     pu.add_argument("--quick", action="store_true")
+    pr = sub.add_parser("practical", help="phase 7D: N6 benchmarked in real systems (figures p01-p05; needs 5,000 zeta zeros)")
+    pr.add_argument("--out", default="practical")
+    pr.add_argument("--quick", action="store_true")
     rs = sub.add_parser("resist", help="phase 7C: why the primes resist a single useful formula (figures r01-r11)")
     rs.add_argument("--out", default="resist")
     rs.add_argument("--quick", action="store_true")
@@ -152,6 +157,12 @@ def main(argv=None):
     em.add_argument("--out", default="emergence")
     em.add_argument("--quick", action="store_true", help="small grids (CI, ~15 s)")
     em.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures + analysis only)")
+
+    er = sub.add_parser("emergence-real", help="test the emergence onset rule on public data (fireflies, neurons)")
+    er.add_argument("--cache", default="emergence_data", help="download cache (never commit it)")
+    er.add_argument("--out", default="emergence_real")
+    er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
+    er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
     args = ap.parse_args(argv)
 
@@ -258,6 +269,10 @@ def main(argv=None):
         from .prime_uses import run as run_uses
         r = run_uses(args.out, quick=args.quick)
         print(f"figures n09-n15 and uses.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "practical":
+        from .practical import run as run_practical
+        r = run_practical(args.out, quick=args.quick)
+        print(f"figures p01-p05 and practical.json in {args.out}/  [{r['seconds']} s]")
     elif args.cmd == "resist":
         from .resist import run as run_resist
         r = run_resist(args.out, quick=args.quick)
@@ -311,6 +326,24 @@ def main(argv=None):
         with open(os.path.join(args.out, "results.json"), "w") as f:
             json.dump(ana, f, indent=1)
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
+            print(p)
+
+    elif args.cmd == "emergence-real":
+        import json, os
+        from . import emergence_real as ER
+        from . import emergence_real_figs as ERF
+        os.makedirs(args.out, exist_ok=True)
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = ER.run(args.cache, args.sessions)
+            with open(os.path.join(args.out, "raw.json"), "w") as f:
+                json.dump(res, f)
+        slim = {k: v for k, v in res.items() if k != "firefly_intervals"}
+        with open(os.path.join(args.out, "results.json"), "w") as f:
+            json.dump(slim, f, indent=1)
+        for p in ERF.make_all(res, args.out):
             print(p)
 
     elif args.cmd == "creative":

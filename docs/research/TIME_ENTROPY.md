@@ -56,7 +56,7 @@ using all primes < 10⁸ (`hl_gap_information`; the tail is below 10⁻⁹). A b
 - **Structure ↔ position, movement, time, observation.** Entropy counts phase-space (position × momentum) cells at the observer's resolution, floored by h (E7); chaos moves structure into finer scales over time (E1).
 - **Quantum observation.** Any record-making interaction decoheres (E8); no humans needed, which is why it has always happened. Limits: complementarity, uncertainty, standard/Heisenberg limits; knowledge below them comes from ensembles, weak and interaction-free measurement, and Bell-type exclusions (E9). The single-outcome question is interpretation.
 - **Emergence.** No universal threshold; sharpness grows smoothly with N, fluctuations ~1/√N (E10).
-- **Primes.** Primon gas (model), cat-map recurrence (theorem), gap entropy and D (conjecture-based, new to us).
+- **Primes.** Primon gas (model), cat-map recurrence (theorem), gap entropy and D (conjecture-based; D found first by Kerr 2026).
 
 ## Sources
 

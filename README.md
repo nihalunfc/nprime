@@ -37,6 +37,7 @@ nprime candidates --out candidates/             # Phase 5: N Prime's own candida
 nprime resist --out resist/                     # Phase 7C: why the primes resist a single useful formula (about 3.5 min)
 nprime constants --out constants/               # Phase 6: constants and primes, formula search vs random baseline (about 15 s)
 nprime emergence --out emergence/               # Side study: group size where emergence begins (about 25 min; --quick 15 s)
+nprime emergence-real --cache data/ --out er/   # The onset rule on real data: fireflies, neurons (downloads ~1.2 GB to the cache, ~8 min)
 nprime ramanujan --out ramanujan/               # Phase 7: Ramanujan's open ends + maths without a known use, 56 checks (about 30 s)
 nprime zetaphys --out zetaphys/                 # Phase 6 K5: where zeta values / Euler products over primes enter physics (about 5 s)
 nprime nature --out nature/                     # Phase 7A: primes from natural systems, reverse-engineered, + candidate N6 (about 1 min)
@@ -64,10 +65,12 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.layouts`, `render`, `scenes` | Ulam, Sacks, polar (p, p), hexagonal, grids, wheels; splat or density rendering that scales to billions of points |
 | `nprime.constants` | Phase 6: constants catalogue (CODATA 2022, PDG 2024), proven prime products, QED series, running couplings, formula search with a random-constant null and Holm correction ([write-up](docs/research/CONSTANTS.md)) |
 | `nprime.bench` | Phase 5: N Prime Bench (NPB-1): held-out tasks for generators, counting, the n-th prime and prime constants, formula-track rules, ML baselines, Kaggle package ([write-up](docs/research/BENCH.md)) |
+| `nprime.practical` | Phase 7D: N6 benchmarked in real systems: 4G/5G Zadoff–Chu lengths, cost of a wrong call, radar pulse trains, multi-PRF range (CRT), zeta-chirp sonar ([write-up](docs/research/PRACTICAL.md)) |
 | `nprime.nature`, `nprime.prime_uses` | Phase 7: natural systems reverse-engineered (X1–X6, N6) and prime-built physical systems vs alternatives (X7–X13) ([write-up](docs/research/NATURE.md)) |
 | `nprime.resist` | Phase 7C: why the primes resist a single useful formula: exact formulas and their circularity, addition vs multiplication, polynomial trap, Cramér model, parity problem, test vs factor timings ([write-up](docs/research/RESIST.md)) |
 | `nprime.candidates` | Phase 5: candidate equations N1–N4 (optimised quadratics, damped explicit formula, nth-prime locator, gap-coded prime constant), each scored against the classics ([write-up](docs/research/CANDIDATES.md)) |
 | `nprime.emergence` | Side study: at what group size does a collective behaviour appear (percolation, Kuramoto with four frequency layouts, Watts cascades, Erdős–Kac to 10¹⁸), the twin test and the rule N* ≈ C ε^−(2β+γ) ([write-up](docs/research/EMERGENCE.md)) |
+| `nprime.emergence_real` | The onset rule against real data: firefly groups N = 1 to 20, mouse cortex awake vs asleep (twin test and floor correction), committed-minority tipping, power-grid noise ([write-up](docs/research/EMERGENCE_REAL.md)) |
 | `nprime.ramanujan` | Phase 7: 33 Ramanujan items (proven / open / false / RH-conditional, and whether anyone knows why), 14 structures with no known use (exotic spheres, moonshine, E8…), unexpected finds incl. a measured emergence onset ([write-up](docs/research/RAMANUJAN.md)) |
 | `nprime.zeta_physics` | Phase 6 K5: catalogue of 26 places prime-built numbers enter physics (blackbody, Casimir, Bose–Einstein, BCS, QED, dimers…), each labelled theorem / law / theory / model / analogy and checked three ways ([write-up](docs/research/ZETA_PHYSICS.md)) |
 | `nprime.arrow` | Study T1: time, entropy, structure and observation. 12 experiments (bit-reversible gas, cat-map recurrence set by primes, Jarzynski/Crooks, Ising order and entropy budget, observer resolution, decoherence, measurement limits, emergence with N, primon gas, entropy of prime gaps to 10¹⁸ and the limit D = 0.1004119 bits, = Kerr's κ − ln 2) ([write-up](docs/research/TIME_ENTROPY.md)) |
@@ -77,6 +80,11 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.entropic_next` | Study T1b next steps: closed-form spread of entropic time, quantum history states with records for any cavity, Lyapunov spectrum of an interacting gas, many-body clock with partial records |
 | `nprime.paper_etime` | Figures for the T1b paper, `nprime etime-paper` ([paper](docs/paper/entropic-time/)) |
 | `nprime.export` | PNG, GIF, MP4, WebM, wallpaper presets, watermark and metadata |
+
+## Papers
+
+- [Where formulas for the primes fail](docs/paper/synthesis/) (synthesis of the whole study: fault atlas, taxonomy, N1–N6, natural systems as sieve or resonance, why primes resist a formula). PDF: [main.pdf](docs/paper/synthesis/main.pdf).
+- [Entropy-based time in a minimal cavity universe](docs/paper/entropic-time/) (study T1b).
 
 ## Phase 1 results
 
@@ -112,6 +120,8 @@ A benchmark for finding better prime equations: four tasks with fixed training r
 ## Phase 7: primes from nature, and primes at work
 
 Every natural system modelled (cicada broods, drifting biological clocks, wave interference, crystal Bragg peaks, quantum-chaos spectra) reduces to a sieve or to the Riemann zeros, each with a measured fault line (e.g. a resonance detector needs T* ≈ 4.9·x). A GUE spectrum with the zeros' statistics recovers nothing. Candidate **N6** (Bragg-spectral detector) is exact below 3,061 with 5,000 zeros. Where primes do real work: LPS Ramanujan networks (as good as random, but certified, and girth 8–9 vs 3 for codes), quadratic-residue diffusers, MURA telescope masks, Costas radar arrays and Zadoff–Chu 4G/5G signals (composite sizes fail). N6 adopted. Also flagged: a sharp, predictable emergence threshold in deep sparse networks. Details in [docs/research/NATURE.md](docs/research/NATURE.md).
+
+**Phase 7D: N6 in practical systems** (`nprime practical`, 7 Dec 2026). N6 classifies every prime size fixed in current standards correctly (PRACH 139/571/839/1151, diffusers, MURA, Costas, LPS) from 1,000 zeros on, picks the right uplink Zadoff–Chu length for 96% of 3–275 RB with 5,000 zeros, and fails safe (misses, not false primes), but costs ~100× a Miller–Rabin test. Used directly as a design, neither half beats the standard: prime pulse positions are worse than random, primes are not the best CRT moduli, and zeta-zero chirp banks lose to uniform spacing. Details in [docs/research/PRACTICAL.md](docs/research/PRACTICAL.md).
 
 ## 3D lab and manifold tests
 
