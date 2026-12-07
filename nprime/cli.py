@@ -233,6 +233,8 @@ def main(argv=None):
     rs.add_argument("--quick", action="store_true")
     zp = sub.add_parser("zetaphys", help="phase 6 K5: every place zeta values / Euler products over primes enter physics, each checked")
     zp.add_argument("--out", default="zetaphys")
+    sd = sub.add_parser("selfdensity", help="self numbers: exact carry-series bounds on the density (Kaprekar round 2)")
+    sd.add_argument("--out", default="selfdensity.json")
     kp = sub.add_parser("kaprekar", help="phase 7: Kaprekar's patterns (6174 in every base, self numbers, Kaprekar numbers), exhaustive checks")
     kp.add_argument("--out", default="kaprekar")
     kp.add_argument("--quick", action="store_true")
@@ -594,6 +596,14 @@ def main(argv=None):
         s = run_zp(args.out)
         print(f"{len(s['entries'])} entries, {s['checks_passed']}/{s['checks']} checks pass, primes to 1e8; "
               f"catalogue.json, results.md and figures in {args.out}/  [{s['seconds']} s]")
+    elif args.cmd == "selfdensity":
+        import json as _json
+        from .selfdensity import run as run_sd
+        rows = run_sd()
+        with open(args.out, "w") as fh:
+            _json.dump(rows, fh, indent=1)
+        for r in rows:
+            print(f"base {r['base']}: {r['lower']} <= delta <= {r['upper']}  (formula {r['formula']}, refuted: {r['formula_refuted']})")
     elif args.cmd == "kaprekar":
         from .kaprekar import run as run_kp
         d = run_kp(args.out, quick=args.quick)
