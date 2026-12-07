@@ -29,6 +29,8 @@ jobs:
         run: nprime bosesaha --quick --out /tmp/bs
       - name: Erdős problems (quick ranges)
         run: nprime erdos --quick --out /tmp/erdos
+      - name: Legendre / Oppermann / Andrica study L1 (quick)
+        run: nprime legendre --quick --out /tmp/lg --procs 2
       - name: Mersenne and Fermat heuristics (quick)
         run: |
           nprime mersenne --quick --out /tmp/mf
