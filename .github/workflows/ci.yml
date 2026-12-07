@@ -25,6 +25,8 @@ jobs:
         run: nprime gapentropy --quick --out /tmp/ge
       - name: Erdős problems (quick ranges)
         run: nprime erdos --quick --out /tmp/erdos
+      - name: Harish-Chandra / Selberg (quick, T = 3000)
+        run: nprime harish --quick --out /tmp/hc
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
       - name: learning-onset study S1 (quick grids)

@@ -247,3 +247,28 @@ def all_figures(R, out):
     fig_power(R, os.path.join(out, "zn05_power.jpg"))
     fig_imperfect(R, os.path.join(out, "zn06_imperfect.jpg"))
     fig_widths(R, os.path.join(out, "zn07_widths.jpg"))
+    if "ensdf" in R:
+        fig_ensdf(R, os.path.join(out, "zn08_lowlying.jpg"))
+
+
+def fig_ensdf(R, path):
+    plt = _plt()
+    E = R["ensdf"]
+    fig, axs = plt.subplots(1, len(E), figsize=(16, 5.8), dpi=110, sharey=True)
+    s = np.linspace(0.001, 3.5, 400)
+    for ax, (k, v) in zip(np.atleast_1d(axs), E.items()):
+        ax.bar(MID, _density(v["hist"]), width=np.diff(EDGES) * 0.92, color=INK, alpha=0.28,
+               label=f"{v['nuclei']} nuclei, {v['spacings']:,} spacings")
+        _theory_curves(ax, s)
+        ax.set_xlim(0, 3.5)
+        ax.set_title(k[0].upper() + k[1:], fontsize=13)
+        ax.set_xlabel("spacing s")
+        sim = v["sim"]
+        ax.text(1.6, 0.62, f"⟨r⟩ = {v['r']:.3f}\nPoisson {sim['0']['r'][0]:.3f}\nGOE {sim['1']['r'][0]:.3f}\nGUE {sim['2']['r'][0]:.3f}",
+                color=INK, fontsize=11.5, va="top")
+        ax.legend(loc="upper right", fontsize=9.5)
+    np.atleast_1d(axs)[0].set_ylabel("probability density P(s)")
+    fig.text(0.5, 0.005, "Low-lying levels of even-even nuclei with Z ≥ 50 from ENSDF (as distributed with TALYS): firm J^π only, "
+             "up to each scheme's completeness cut-off; shape class from E(4⁺)/E(2⁺).", ha="center", color=MUTED, fontsize=9.5)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    _finish(fig, path)
