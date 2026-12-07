@@ -23,6 +23,8 @@ jobs:
           node web/constmap/test.cjs /tmp/cm/map-data.json
       - name: gap entropy (quick windows, sieve + BPSW)
         run: nprime gapentropy --quick --out /tmp/ge
+      - name: Bose and Saha study (quick, x to 1e7)
+        run: nprime bosesaha --quick --out /tmp/bs
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
   lab3d:
