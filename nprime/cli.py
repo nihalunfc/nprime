@@ -20,13 +20,16 @@
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
   nprime emergence-real --cache DIR --out emergence_real/   test the onset rule on real data (fireflies, neurons)
+  nprime turing --out turing/            Turing robustness: random-kinetics atlas, noisy onset size, spectral law
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime rtime --out rtime/              study T1c: record time and Loschmidt's paradox
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
   nprime collatz --out collatz/          study C: Collatz (3x+1) as an emergent system: theta family, tree, entropy
+  nprime hodge --out hodge/              study H1: Hodge classes on Fermat varieties, K3s, CM abelian varieties (Clay track)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
 from __future__ import annotations
@@ -139,6 +142,12 @@ def main(argv=None):
     gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
     gp.add_argument("--out", default="docs/paper/gap-entropy")
 
+    mf_ = sub.add_parser("mersenne", help="study U1: Mersenne and Fermat prime heuristics (Wagstaff, sharper per-exponent model, 1/k factor laws, Fermat primes)")
+    mf_.add_argument("--out", default="mersenne")
+    mf_.add_argument("--quick", action="store_true")
+    mp_ = sub.add_parser("mersenne-paper", help="figures and number macros for the U1 paper")
+    mp_.add_argument("--results", default="docs/results/U1_mersenne_fermat.json")
+    mp_.add_argument("--out", default="docs/paper/mersenne-fermat")
     hc = sub.add_parser("harish", help="phase 7H: Harish-Chandra / Selberg: exact prime-geodesic count of the modular surface, explicit formula, bias")
     hc.add_argument("--out", default="harish")
     hc.add_argument("--T", type=int, default=60000)
@@ -219,11 +228,19 @@ def main(argv=None):
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
+    tu = sub.add_parser("turing", help="Turing robustness: when do reaction-diffusion patterns appear robustly")
+    tu.add_argument("--out", default="turing")
+    tu.add_argument("--quick", action="store_true", help="small samples (CI, ~10 s)")
+    tu.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures + analysis only)")
     zn = sub.add_parser("zetanuclear", help="study Z1: Riemann zeros vs real nuclear spectra (GOE/GUE/Poisson, calibrated)")
     zn.add_argument("--cache", default="data/nuclear", help="download cache (never commit it)")
     zn.add_argument("--out", default="zeta_nuclear")
     zn.add_argument("--quick", action="store_true", help="few Monte Carlo repetitions (CI, ~4 min)")
     zn.add_argument("--raw", default=None, help="reuse a results.json from an earlier run (figures only)")
+    hg = sub.add_parser("hodge", help="study H1: Hodge conjecture computations (Fermat, K3, CM abelian)")
+    hg.add_argument("--out", default="hodge")
+    hg.add_argument("--quick", action="store_true")
+    hg.add_argument("--figs", default=None, help="also write figures to this folder")
 
     args = ap.parse_args(argv)
 
@@ -339,6 +356,14 @@ def main(argv=None):
         from .entropic_time import run as run_etime
         R = run_etime(args.out)
         print(f"figures et01-et12 and results.json in {args.out}/  [{R['seconds']} s]")
+    elif args.cmd == "mersenne":
+        from .mersenne import run as run_mf
+        R = run_mf(args.out, quick=args.quick)
+        print(f"U1 done: M6 ratio {R['M6']['ratio']:.4f}, F1 {R['F1']['observed']} vs {R['F1']['expected']:.2f}; mersenne_fermat.json in {args.out}/")
+    elif args.cmd == "mersenne-paper":
+        from .paper_mersenne import run as run_mp
+        run_mp(args.results, args.out)
+        print(f"figures and numbers.tex in {args.out}/")
     elif args.cmd == "gapentropy":
         from .gapentropy import run as run_ge
         R = run_ge(args.out, quick=args.quick)
@@ -458,6 +483,24 @@ def main(argv=None):
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
             print(p)
 
+    elif args.cmd == "turing":
+        import json, os
+        from . import turing as TU
+        from . import turing_figs as TF
+        os.makedirs(args.out, exist_ok=True)
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = TU.compute_all(quick=args.quick)
+            with open(os.path.join(args.out, "raw.json"), "w") as f:
+                json.dump(res, f)
+        ana = TU.analyze(res)
+        with open(os.path.join(args.out, "results.json"), "w") as f:
+            json.dump(ana, f, indent=1)
+        for p in TF.make_all(res, ana, args.out, quick=args.quick):
+            print(p)
+
     elif args.cmd == "zetanuclear":
         import json, os
         from . import nuclear as ZN
@@ -491,6 +534,16 @@ def main(argv=None):
         for p in CZF.make_all(res, args.out):
             print(p)
 
+    elif args.cmd == "hodge":
+        import json
+        from . import hodge_study as HS
+        s = HS.run(args.out, quick=args.quick)
+        print(json.dumps({k: v for k, v in s.items() if k != "k3"}, indent=1)[:4000])
+        if args.figs:
+            from . import hodge_figs as HF
+            HF.make(args.out, args.figs)
+        if s["checks_passed"] != s["checks_total"]:
+            sys.exit(1)
     elif args.cmd == "emergence-real":
         import json, os
         from . import emergence_real as ER
