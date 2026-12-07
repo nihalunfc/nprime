@@ -21,6 +21,7 @@
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
+  nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
@@ -129,6 +130,11 @@ def main(argv=None):
     gp = sub.add_parser("gapentropy-paper", help="figures, number macros and table for the gap-entropy paper")
     gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
     gp.add_argument("--out", default="docs/paper/gap-entropy")
+
+    hc = sub.add_parser("harish", help="phase 7H: Harish-Chandra / Selberg: exact prime-geodesic count of the modular surface, explicit formula, bias")
+    hc.add_argument("--out", default="harish")
+    hc.add_argument("--T", type=int, default=60000)
+    hc.add_argument("--quick", action="store_true")
 
     ar = sub.add_parser("arrow", help="study T1: time, entropy, structure, observation; primon gas; entropy of prime gaps")
     ar.add_argument("--out", default="arrow")
@@ -290,6 +296,10 @@ def main(argv=None):
         from .gapentropy import run as run_ge
         R = run_ge(args.out, quick=args.quick)
         print(f"D = {R['D']['bits']} bits; {len(R['windows'])} windows; gapentropy.json in {args.out}/")
+    elif args.cmd == "harish":
+        from .harish import run as run_hc
+        R = run_hc(args.out, T=args.T, quick=args.quick)
+        print(f"T={R['T']} x_max={R['x_max']:.3g} audit_ok={R['audit_ok']} B={R['B_fit']:.3f}; harish.json in {args.out}/")
     elif args.cmd == "gapentropy-paper":
         from .paper_gapentropy import run as run_gp
         run_gp(args.results, args.out)
