@@ -35,9 +35,10 @@ reading failed or gives nothing testable).
 
 | # | Structure (why "useless") | Reading tested | Result | Label |
 |---|---|---|---|---|
-| E1 | Monster module / j(q) (moonshine), partitions, Ramanujan's mock theta f | Level n\* where the Cardy (black-hole) entropy explains the state count to 5 % | Monster: **n\* = 18**. 24 free bosons with the same central charge c = 24: n\* = 11,239. Partitions: 8,030. Mock theta f behaves as c_eff = 1/4 with n\* = 7,058. The difference is the power-law prefactor n^-3/4 (Monster) vs n^-27/4 (bosons), fitted b = 0.7500 and 6.7456 (theory 3/4, 27/4) | Proven asymptotics; onset levels Empirical (exact to n = 2000, extrapolated beyond) |
+| E1 | Monster module / j(q) (moonshine), partitions, Ramanujan's mock theta f | Level n\* where the Cardy (black-hole) entropy explains the state count to 5 % | Monster: **n\* = 18**. 24 free bosons with the same central charge c = 24: n\* = 11,239. Partitions: 8,030. Mock theta f behaves as c_eff = 1/4 with n\* = 7,058. The difference is the power-law prefactor n^-3/4 (Monster) vs n^-27/4 (bosons), fitted b = 0.7500 and 6.7456 (theory 3/4, 27/4). Every holomorphic c = 24 theory (Leech, E8^3, all 71 of Schellekens' list) has the same counts as j for n ≥ 1, so the early onset belongs to modular invariance with one polar term, not to the Monster alone; the free-boson series is the oscillator count without zero modes, which is not modular invariant | Proven asymptotics; onset levels Empirical (exact to n = 2000, extrapolated beyond) |
 | E2 | Banach–Tarski rotations (two rotations by arccos 1/3 about x and z; free group, used only for the paradox) | Averaging operator on spherical harmonics: is it an optimal (Ramanujan) mixer? | Largest non-trivial |eigenvalue| over degrees 1–40: **0.8652 ≤ sqrt(3)/2 = 0.8660** (also below the bound up to degree 58 in a separate run). Four pairs of random rotations break the bound at 6, 9, 19 and 19 of the 40 degrees. Eigenvalues follow the Kesten–McKay law of the 4-regular tree. Words up to length 9 (39,365) are all distinct. Entropy rate of the walk 0.549 nats/step (exact, (1/2) ln 3) | Empirical (Ramanujan property of this pair not proven here) |
-| E3 | Primes as knots (Mazur–Morishita: the Legendre symbol is a linking number) | The "linking matrix" M[p,q] = (q/p) over the first n primes ≡ 1 (mod 4) (symmetric) or ≡ 3 (mod 4) (antisymmetric): is the link random? | Bulk = Wigner semicircle (KS 0.008 at n = 4000); triangle balance 1e-5; half the pairs linked. **Spectral edge sits 4 % below a random sign matrix**: 1.920 vs 1.996 sqrt(n) (≡ 1 mod 4) and 1.909 vs 1.991 (≡ 3 mod 4); the gap closes only slowly with n | Empirical; **flagged as unexpected** |
+| E3 | Primes as knots (Mazur–Morishita: the Legendre symbol is a linking number) | The "linking matrix" M[p,q] = (q/p) over the first n primes ≡ 1 (mod 4) (symmetric) or ≡ 3 (mod 4) (antisymmetric): is the link random? | Bulk = Wigner semicircle (KS 0.008 at n = 4000); triangle balance 1e-5; half the pairs linked. **Spectral edge sits 4 % below a random sign matrix**: 1.920 vs 1.996 sqrt(n) (≡ 1 mod 4) and 1.909 vs 1.991 (≡ 3 mod 4); the gap closes only slowly with n (1.923 at n = 8000). Control E11: the Jacobi matrix on square-free m ≡ 1 (mod 4) has an even larger deficit (1.877 at n = 8000, after scaling for its zeros), so the effect belongs to quadratic symbols, not to primes | Empirical; **flagged as unexpected** |
+| E10 | Follow-up to E2: other rotation sets | Is the E2 result about arithmetic? | LPS p = 5 (all six generators, proven Ramanujan): max 0.741 ≤ 0.745, 0 breaks (control passes). Pythagorean pair arccos(3/5), also from quaternions (2+i, 2+k of norm 5): **breaks the bound at 5 of 40 degrees**. The Banach–Tarski angle moved by 0.001 rad: 0 breaks to degree 40; by 0.01 rad: 3 breaks. So arithmetic origin alone does not make a pair Ramanujan; the Banach–Tarski pair is an unexplained good case | Empirical |
 | E4 | p-adic numbers (only "use" in physics is speculative p-adic strings) | Entropy of p-adic (Vladimirov) diffusion: what clock does it keep? | S(t) grows as **(1/alpha) ln t for every p** (p = 2, 3, 5, 7; alpha = 1: slopes 0.985–0.989; alpha = 2: 0.500–0.508). Ordinary 1-D diffusion gives 1/2. So p-adic diffusion is a logarithmic entropic clock with spectral dimension 2/alpha, the aging clock of glasses and protein landscapes | Established (spectral dimension); the entropic-clock reading is Speculative |
 | E5 | Octonions (non-associative; no proven use) | How fast does the bracketing order erase the product of n unit octonions? | Coherence over all Catalan bracketings drops about 20 % per extra factor (0.78 at n = 3, 0.16 at n = 11) but stays far above independent bracketings (0.008 at n = 11). Quaternions stay at 1. Bracketing is a partial memory of the order of operations, not a randomiser | Empirical; physical meaning Negative |
 | E6 | Sporadic groups M11, M12 and A8 as networks | Random Cayley graphs (2 generators, 4-regular) vs random 4-regular graphs and the Ramanujan bound 2 sqrt(3) = 3.464 | Group graphs: second eigenvalue **3.41–3.75; 10 of 12 break the bound**. Random regular graphs of the same size: 3.459–3.465. Sporadic groups make expanders, but worse ones than chance | Empirical (consistent with known non-Ramanujan Cayley graphs) |
@@ -51,17 +52,18 @@ invariant one manifolds. Geometric objects go to the sibling geometry thread.
 
 ## The pattern across the experiments
 
-1. **Arithmetic structures are "better than random".** The three objects with
-   number-theoretic origin (Banach–Tarski rotations with entries in Q(sqrt 2) over
-   powers of 3, the Legendre linking matrix, the tau angles) all sit on the
-   *ordered* side of their random null model: no breach of the Ramanujan bound,
-   a spectral edge 4 % inside the random edge, discrepancy decaying faster than
+1. **Arithmetic structures are often "better than random", but not always.** The
+   Banach–Tarski pair, the Legendre (and Jacobi) matrices and the tau angles sit on
+   the *ordered* side of their random null model: no breach of the Ramanujan bound,
+   a spectral edge inside the random edge, discrepancy decaying faster than
    N^-1/2. Random rotations and random Cayley graphs of sporadic groups sit on the
-   *disordered* side. Empirical, three cases; not a theorem.
-2. **Sparse spectra thermalise early.** The Monster module has no weight-one states (the
-   constant term of j − 744 is zero), and it obeys the black-hole
-   entropy formula from level 18, 600 times earlier than 24 free bosons with the
-   same central charge. This is the finite-size face of Hartman–Keller–Stoica (2014).
+   *disordered* side. The Pythagorean pair (E10) is an arithmetic counterexample, so
+   this is a tendency in four of five cases, not a rule.
+2. **Modular invariance makes thermodynamics appear early.** The Monster module obeys
+   the black-hole entropy formula from level 18, 600 times earlier than the 24 free
+   bosons' oscillator count with the same central charge. Every holomorphic c = 24
+   theory shares this (same counts for n ≥ 1); the Monster is the one with no
+   weight-one states. This is the finite-size face of Hartman–Keller–Stoica (2014).
 3. **Hierarchy gives logarithmic time.** The p-adic numbers turn into a clock whose
    entropy ticks with ln t: the same reading of time as the entropic-time model,
    but on a log scale.
@@ -101,6 +103,6 @@ candidate-new measurements, not new theorems.
 
 * E2: decide whether the Banach–Tarski pair is an arithmetic (Hecke) operator, which
   would make the Ramanujan bound a theorem (Deligne); push to degree 100.
-* E3: follow the edge deficit to n = 20,000 and test whether it closes like n^-2/3
-  (random-matrix edge) or stays.
+* E3/E11: follow the edge deficit to n = 20,000 and test whether it closes like n^-2/3
+  (random-matrix edge) or stays; explain why quadratic-symbol matrices are rigid.
 * E9: tau to p = 10^6 (needs a faster tau; Ramanujan–Lehmer recursion modulo primes).

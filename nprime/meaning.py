@@ -600,6 +600,10 @@ def run(out, quick=False):
     R["E7"] = e7_irregular(pmax=1500 if quick else 6000)
     print("E7", round(time.time() - t0), flush=True)
     R["E8"] = e8_goodstein()
+    R["E10"] = e10_rotation_sets(L=6 if quick else 40, Lbt=6 if quick else 58)
+    print("E10", round(time.time() - t0), flush=True)
+    R["E11"] = e11_jacobi_control(sizes=(300,) if quick else (1000, 2000, 4000, 8000))
+    print("E11", round(time.time() - t0), flush=True)
     R["E9"] = e9_sato_tate(N=3000 if quick else 60000)
     print("E9", round(time.time() - t0), flush=True)
     R["checks"] = checks(R)
@@ -617,6 +621,7 @@ def checks(R):
     c["E5_composition"] = R["E5"]["norm_err"] < 1e-12 and R["E5"]["alternative_err"] < 1e-12
     c["E7_first_irregular"] = R["E7"]["first_ok"]
     c["E9_tau"] = R["E9"]["tau_ok"] and R["E9"]["deligne_ok"]
+    c["E10_lps_ramanujan"] = R["E10"]["LPS p = 5 (all 6 generators; proven Ramanujan)"]["breaks"] == 0
     c["E8_goodstein_3"] = R["E8"]["rows"][2]["length"] == 5
     return c
 
@@ -701,3 +706,60 @@ def e9_sato_tate(N=30000):
     return dict(N=N, primes=len(ps), tau_ok=ok, deligne_ok=deligne_ok, Ns=Ns.tolist(), D=D, D_random=Dr,
                 slope=float(sl), slope_random=float(slr), onset_prime=on,
                 theta_hist=np.histogram(th, bins=30, range=(0, math.pi), density=True)[0].tolist())
+
+
+# ----------------------------------------------------------------------------
+# E10  Is the Banach-Tarski result about arithmetic?  Other rotation sets.
+# E11  Is the Legendre edge deficit about primes?  Jacobi matrix on square-free m.
+# ----------------------------------------------------------------------------
+
+
+def _rx(t):
+    c, s = math.cos(t), math.sin(t)
+    return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+
+
+def _rz(t):
+    c, s = math.cos(t), math.sin(t)
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+
+
+def rot_from_quaternion(q):
+    a, b, c, d = np.array(q, float) / np.linalg.norm(q)
+    return np.array([[a * a + b * b - c * c - d * d, 2 * (b * c - a * d), 2 * (b * d + a * c)],
+                     [2 * (b * c + a * d), a * a - b * b + c * c - d * d, 2 * (c * d - a * b)],
+                     [2 * (b * d - a * c), 2 * (c * d + a * b), a * a - b * b - c * c + d * d]])
+
+
+def e10_rotation_sets(L=40, Lbt=58):
+    t13 = math.acos(1 / 3)
+    sets = {
+        "Banach-Tarski arccos(1/3)": [_rx(t13), _rz(t13)],
+        "Pythagorean arccos(3/5) (quaternions 2+i, 2+k, norm 5)": [_rx(math.acos(0.6)), _rz(math.acos(0.6))],
+        "Banach-Tarski angle + 0.001 rad": [_rx(t13 + 1e-3), _rz(t13 + 1e-3)],
+        "Banach-Tarski angle + 0.01 rad": [_rx(t13 + 1e-2), _rz(t13 + 1e-2)],
+        "LPS p = 5 (all 6 generators; proven Ramanujan)": [rot_from_quaternion(q) for q in [(1, 2, 0, 0), (1, 0, 2, 0), (1, 0, 0, 2)]],
+    }
+    out = {}
+    for k, R in sets.items():
+        ls = range(1, (Lbt if k.startswith("Banach-Tarski arccos") else L) + 1)
+        v = [float(np.abs(hecke_spectrum(R, l)).max()) for l in ls]
+        q = 2 * len(R) - 1
+        bound = 2 * math.sqrt(q) / (q + 1)
+        out[k] = dict(values=v, bound=bound, max=max(v), breaks=int(sum(x > bound + 1e-9 for x in v)), degrees=len(v))
+    return out
+
+
+def e11_jacobi_control(sizes=(1000, 2000, 4000, 8000)):
+    from sympy import primerange, factorint
+    P = np.array([p for p in primerange(5, 200000) if p % 4 == 1], dtype=np.int64)
+    Q = np.array([m for m in range(5, 40000, 4) if all(e == 1 for e in factorint(m).values())], dtype=np.int64)
+    rows = []
+    for n in sizes:
+        e = np.linalg.eigvalsh(legendre_matrix(P[:n])) / math.sqrt(n)
+        T = legendre_matrix(Q[:n])
+        dens = float((T != 0).sum() / (n * (n - 1)))
+        f = np.linalg.eigvalsh(T) / math.sqrt(n * dens)
+        rows.append(dict(n=n, prime_edge=float(np.abs(e).max()), squarefree_edge=float(np.abs(f).max()),
+                         squarefree_density=dens))
+    return rows

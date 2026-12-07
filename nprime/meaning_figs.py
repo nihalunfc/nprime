@@ -186,9 +186,39 @@ def m09(R, out):
     _save(fig, out, "m09_sato_tate.png")
 
 
+def m10(R, out):
+    E = R["E10"]
+    fig, ax = plt.subplots(figsize=(8.5, 4.4))
+    cols = [BLUE, ORANGE, GREEN, RED, "#7a5195"]
+    for (k, d), c in zip(E.items(), cols):
+        y = np.array(d["values"]) / d["bound"]
+        ax.plot(range(1, len(y) + 1), y, color=c, lw=1.6, marker=".", label=f"{k}: breaks {d['breaks']}/{d['degrees']}")
+    ax.axhline(1, color="k", ls="--", lw=1)
+    ax.set_xlabel("harmonic degree l")
+    ax.set_ylabel("largest |eigenvalue| / Ramanujan bound")
+    ax.set_title("E10  Which rotation sets mix the sphere optimally?")
+    ax.legend(fontsize=7, loc="lower right")
+    _save(fig, out, "m10_rotation_sets.png")
+
+
+def m11(R, out):
+    rows = R["E11"]
+    n = [r["n"] for r in rows]
+    fig, ax = plt.subplots(figsize=(7, 4))
+    ax.plot(n, [r["prime_edge"] for r in rows], marker="o", color=BLUE, label="Legendre matrix on primes = 1 mod 4")
+    ax.plot(n, [r["squarefree_edge"] for r in rows], marker="s", color=ORANGE, label="Jacobi matrix on square-free m = 1 mod 4")
+    ax.axhline(2, color=GREY, ls=":", label="random sign matrix")
+    ax.set_xscale("log")
+    ax.set_xlabel("n")
+    ax.set_ylabel("spectral edge / sqrt(n x density)")
+    ax.set_title("E11  The edge deficit is a property of quadratic symbols, not of primes")
+    ax.legend(fontsize=7)
+    _save(fig, out, "m11_jacobi_control.png")
+
+
 def build(R, out):
     os.makedirs(out, exist_ok=True)
-    for f in (m01, m02, m03, m04, m05, m06, m07, m08, m09):
+    for f in (m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11):
         f(R, out)
 
 
