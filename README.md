@@ -62,6 +62,7 @@ nprime emergence --out emergence/               # Side study: group size where e
 nprime emergence-real --cache data/ --out er/   # The onset rule on real data: fireflies, neurons (downloads ~1.2 GB to the cache, ~8 min)
 nprime collatz --out collatz/                   # Study C: Collatz (3x+1) as an emergent system (about 5 min; --quick 10 s)
 nprime ramanujan --out ramanujan/               # Phase 7: Ramanujan's open ends + maths without a known use, 56 checks (about 30 s)
+nprime kerala --out kerala/                     # Phase 7: Kerala school, Madhava's corrections at every depth, Euler's product to 1e11 (about 5 min)
 nprime zetaphys --out zetaphys/                 # Phase 6 K5: where zeta values / Euler products over primes enter physics (about 5 s)
 nprime zetanuclear --out zeta_nuclear/          # Study Z1: Riemann zeros vs real nuclear spectra, GOE/GUE/Poisson, calibrated (about 13 min; downloads public data)
 nprime nature --out nature/                     # Phase 7A: primes from natural systems, reverse-engineered, + candidate N6 (about 1 min)

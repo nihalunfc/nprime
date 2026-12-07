@@ -164,6 +164,10 @@ def main(argv=None):
     rj = sub.add_parser("ramanujan", help="phase 7: Ramanujan's open ends and maths without a known use, every checkable item verified")
     rj.add_argument("--out", default="ramanujan")
     rj.add_argument("--quick", action="store_true")
+    kl = sub.add_parser("kerala", help="phase 7: the Kerala school, Madhava's corrections to every order, Euler's prime product (figures k01-k05)")
+    kl.add_argument("--out", default="kerala")
+    kl.add_argument("--quick", action="store_true")
+    kl.add_argument("--upto", type=float, default=None, help="Euler product limit (default 1e11, quick 1e8)")
     ro = sub.add_parser("ramanujan-open", help="phase 7 follow-up: push the six open Ramanujan problems (tau, L(Delta), Robin, Brocard, parity)")
     ro.add_argument("--out", default="ramanujan-open")
     ro.add_argument("--quick", action="store_true")
@@ -371,6 +375,11 @@ def main(argv=None):
         d = run_rj(args.out, quick=args.quick)
         print(f"{len(d['ramanujan'])} Ramanujan items, {len(d['structures'])} structures; "
               f"{d['n_passed']}/{d['n_checks']} checks pass; catalogue.json, results.md, figures in {args.out}/  [{d['seconds']} s]")
+    elif args.cmd == "kerala":
+        from .kerala import run as run_kl
+        d = run_kl(args.out, quick=args.quick, upto=int(args.upto) if args.upto else None)
+        print(f"{len(d['catalogue'])} Kerala items; {d['n_passed']}/{d['n_checks']} checks pass; "
+              f"kerala.json, results.md, figures in {args.out}/  [{d['seconds']} s]")
     elif args.cmd == "ramanujan-open":
         from .ramanujan_open import run as run_ro
         d = run_ro(args.out, quick=args.quick, parts=args.parts.split(',') if args.parts else None)
