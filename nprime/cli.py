@@ -28,6 +28,7 @@
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime pillai --out pillai/            study P8: Pillai's conjecture with data (census, counting law, gaps, occupancy)
   nprime bosesaha --out bosesaha/        study B1: Bose condensation of prime factors into 2, Saha ladder, Fermi sea, NIST tests
   nprime erdos --out erdos/              open Erdős problems #375 #458 #677 #850 by exhaustive computation (--quick for CI)
   nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
@@ -240,6 +241,10 @@ def main(argv=None):
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
+    pl = sub.add_parser("pillai", help="study P8: Pillai's conjecture with data (census, counting law, gap growth, occupancy)")
+    pl.add_argument("--out", default="pillai")
+    pl.add_argument("--quick", action="store_true", help="small bounds (CI, ~20 s)")
+    pl.add_argument("--workers", type=int, default=4)
     mn = sub.add_parser("meaning", help="phase 7M: meanings for maths with no known use (emergence, networks, entropy), figures m01-m09")
     mn.add_argument("--out", default="meaning")
     mn.add_argument("--quick", action="store_true", help="small sizes (CI, ~20 s)")
@@ -538,6 +543,16 @@ def main(argv=None):
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
             print(p)
 
+    elif args.cmd == "pillai":
+        from .pillai import study, summary
+        r = study(args.out, quick=args.quick, workers=args.workers)
+        print(summary(r))
+        for key in ("H5", "H5_holdout", "H5_holdout2", "H5_holdout3"):
+            h = r.get(key)
+            if h:
+                print(f"{key}: c <= {h['C']:,}: worst |obs - independent| {h['worst_abs_error']:.4f}, "
+                      f"worst |obs - local| {h['worst_local_error']:.4f}, var/mean {h['top_var_over_mean']:.3f} "
+                      f"(local model {h['top_var_over_mean_model']:.3f})" + (f", hold-out {'PASS' if h.get('passed_local') else 'FAIL'}" if 'passed_local' in h else ""))
     elif args.cmd == "turing":
         import json, os
         from . import turing as TU
