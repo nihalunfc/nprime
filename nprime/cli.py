@@ -20,6 +20,7 @@
   nprime emergence-real --cache DIR --out emergence_real/   test the onset rule on real data (fireflies, neurons)
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
+  nprime rtime --out rtime/              study T1c: record time and Loschmidt's paradox
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
@@ -120,6 +121,10 @@ def main(argv=None):
     cd.add_argument("--quick", action="store_true")
     et = sub.add_parser("etime", help="study T1b: entropy-based time in a cavity model (tests ET1-ET4, development D1-D6, analytic A1-A2, gas G1, many-body clock Q1)")
     et.add_argument("--out", default="etime")
+    rt = sub.add_parser("rtime", help="study T1c: record time (records define time) and Loschmidt's paradox")
+    rt.add_argument("--out", default="rtime")
+    rp = sub.add_parser("rtime-paper", help="figures for the record-time paper")
+    rp.add_argument("--out", default="docs/paper/record-time/figs")
     ep = sub.add_parser("etime-paper", help="figures for the entropy-based time paper (vector PDFs, journal style)")
     ep.add_argument("--out", default="docs/paper/entropic-time/figs")
 
@@ -151,6 +156,13 @@ def main(argv=None):
     rj = sub.add_parser("ramanujan", help="phase 7: Ramanujan's open ends and maths without a known use, every checkable item verified")
     rj.add_argument("--out", default="ramanujan")
     rj.add_argument("--quick", action="store_true")
+    ro = sub.add_parser("ramanujan-open", help="phase 7 follow-up: push the six open Ramanujan problems (tau, L(Delta), Robin, Brocard, parity)")
+    ro.add_argument("--out", default="ramanujan-open")
+    ro.add_argument("--quick", action="store_true")
+    ro.add_argument("--parts", default=None, help="comma list of tau,L,robin,brocard,parity (default all)")
+    rp = sub.add_parser("ramanujan-paper", help="numbers/tables/figures for docs/paper/ramanujan-open from ramanujan-open JSON")
+    rp.add_argument("--results", default="docs/results/R7_ramanujan_open.json")
+    rp.add_argument("--out", default="docs/paper/ramanujan-open")
     cm = sub.add_parser("constmap", help="phase 6 K6: data + viewer for the interactive constants map")
     cm.add_argument("--results", default="constants/results.json", help="results.json from `nprime constants`")
     cm.add_argument("--out", default="constmap")
@@ -184,6 +196,11 @@ def main(argv=None):
     mn.add_argument("--out", default="meaning")
     mn.add_argument("--quick", action="store_true", help="small sizes (CI, ~20 s)")
     mn.add_argument("--raw", default=None, help="reuse an M_meaning.json (figures only)")
+    zn = sub.add_parser("zetanuclear", help="study Z1: Riemann zeros vs real nuclear spectra (GOE/GUE/Poisson, calibrated)")
+    zn.add_argument("--cache", default="data/nuclear", help="download cache (never commit it)")
+    zn.add_argument("--out", default="zeta_nuclear")
+    zn.add_argument("--quick", action="store_true", help="few Monte Carlo repetitions (CI, ~4 min)")
+    zn.add_argument("--raw", default=None, help="reuse a results.json from an earlier run (figures only)")
 
     args = ap.parse_args(argv)
 
@@ -283,6 +300,14 @@ def main(argv=None):
         r = run_candidates(args.out, quick=args.quick)
         print(f"N1 best A = {r['N1']['best_A']} (+{r['N1']['gain_vs_euler']:.1%} primes vs Euler); "
               f"N4 decodes {r['N4']['decoded_ok']}; figures and candidates.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "rtime-paper":
+        from .record_time import paper_figs
+        paper_figs(args.out)
+        print(f"paper figures in {args.out}/")
+    elif args.cmd == "rtime":
+        from .record_time import run as run_rtime
+        R = run_rtime(args.out)
+        print(f"figures rt01-rt02 and results.json in {args.out}/  [{R['seconds']} s]")
     elif args.cmd == "etime-paper":
         from .paper_etime import run as run_paper
         run_paper(args.out)
@@ -330,6 +355,14 @@ def main(argv=None):
         d = run_rj(args.out, quick=args.quick)
         print(f"{len(d['ramanujan'])} Ramanujan items, {len(d['structures'])} structures; "
               f"{d['n_passed']}/{d['n_checks']} checks pass; catalogue.json, results.md, figures in {args.out}/  [{d['seconds']} s]")
+    elif args.cmd == "ramanujan-open":
+        from .ramanujan_open import run as run_ro
+        d = run_ro(args.out, quick=args.quick, parts=args.parts.split(',') if args.parts else None)
+        import json as _j
+        print(_j.dumps({k: (v if not isinstance(v, dict) else {kk: vv for kk, vv in v.items() if kk in ("seconds", "N", "T")}) for k, v in d.items()}))
+    elif args.cmd == "ramanujan-paper":
+        from .paper_ramanujan import run as run_rp
+        print(run_rp(args.results, args.out))
     elif args.cmd == "constmap":
         from .constmap import run as run_constmap
         d = run_constmap(args.results, args.out)
@@ -371,6 +404,19 @@ def main(argv=None):
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
             print(p)
 
+    elif args.cmd == "zetanuclear":
+        import json, os
+        from . import nuclear as ZN
+        from . import nuclear_figs as ZF
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = ZN.run(cache=args.cache, out=args.out, quick=args.quick)
+        ZF.all_figures(res, os.path.join(args.out, "fig"))
+        with open(os.path.join(args.out, "results.md"), "w") as f:
+            f.write(ZN.markdown(res))
+        print(f"wrote {args.out}/results.json, results.md and figures zn01-zn07")
     elif args.cmd == "emergence-real":
         import json, os
         from . import emergence_real as ER
