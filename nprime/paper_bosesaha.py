@@ -39,6 +39,10 @@ def run(results="bosesaha", out="docs/paper/bose-saha"):
         "numTtwoNeDiff": f"{s['T2_electron_count_prime']['diff']:.3f}",
         "numBenchi": f"{s['T4_benford']['chi2']:.1f}", "numBenp": f"{s['T4_benford']['p']:.2f}",
         "numNenergies": str(s['T4_benford']['n']),
+        "numshellstates": f"{R['shell']['states']:,}".replace(",", "{,}"),
+        "numbetatwo": f"{R['shell']['loglog_fit']['two_term']['beta']:.2f}",
+        "numbetafour": f"{R['shell']['loglog_fit']['with_next_order']['beta']:.2f}",
+        "numBratio": f"{R['shell']['A_at'][-1]['B_ratio']:.2f}",
     }
     with open(os.path.join(out, "numbers.tex"), "w") as fh:
         for k, v in m.items():

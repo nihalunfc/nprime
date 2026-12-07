@@ -48,3 +48,14 @@ def test_fd_fit_recovers():
     f = 1 / ((ps / 4.0) ** 1.3 + 1)
     r = fd_fit(ps, f)
     assert abs(r["P"] - 4.0) < 1e-6 and abs(r["beta"] - 1.3) < 1e-6
+
+
+def test_shell_counts_match_brute():
+    from nprime.bosesaha import shell_counts
+    lnY, A, B = shell_counts(200.0, nb=2000)
+    brute = 0
+    for m in range(1, 200 * 2 ** 14, 2):  # (3/2)^Omega <= 200 forces Omega <= 13
+        om = sum(sympy.factorint(m).values()) if m > 1 else 0
+        if m <= 200 * 2 ** om:
+            brute += 1
+    assert A[-1] == brute

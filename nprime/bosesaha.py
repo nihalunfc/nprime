@@ -352,6 +352,53 @@ def partition_occupancy(n=2000, jmax=200):
     return dict(n=n, beta=beta, p_n_digits=len(str(p[n])), rows=out)
 
 
+# ------------------------------------------------------------------ direct count of the condensate shell
+@njit(cache=True)
+def _enum_shell(logq, LY, nb):
+    """Enumerate every odd m with E(m) = sum nu_p log(p/2) <= LY (depth-first over nondecreasing primes).
+    Returns histograms of E in nb bins: counts (for A) and sum of e^-E (for the log-weighted B)."""
+    H = np.zeros(nb, np.int64); HB = np.zeros(nb)
+    H[0] += 1; HB[0] += 1.0
+    n = logq.shape[0]
+    idx = np.zeros(256, np.int64); en = np.zeros(257)
+    d = 0
+    while True:
+        i = idx[d]
+        E2 = en[d] + logq[i] if i < n else LY + 1.0
+        if E2 <= LY:
+            b = min(int(E2 / LY * nb), nb - 1)
+            H[b] += 1; HB[b] += math.exp(-E2)
+            en[d + 1] = E2; idx[d + 1] = i; d += 1
+        else:
+            if d == 0:
+                break
+            d -= 1; idx[d] += 1
+    return H, HB
+
+
+def shell_counts(Ymax=2e7, nb=4000):
+    """A(Y) = #{m odd : m 2^-Omega(m) <= Y} and B(Y) = sum of 2^Omega(m)/m over the same set, on a log grid.
+    Ymax = 2e7 enumerates 1.66e8 states in about 2 s."""
+    P = _sieve(int(2 * Ymax) + 2); P = P[P > 2]
+    LY = math.log(Ymax)
+    H, HB = _enum_shell(np.log(P / 2.0), LY, nb)
+    lnY = np.linspace(0, LY, nb + 1)[1:]
+    return lnY, np.cumsum(H), np.cumsum(HB)
+
+
+def loglog_fit(lnY, A, Ymin=1e3):
+    """Fit A 4C2/Y - log Y = beta log log Y + c (+ d loglog/log + e/log). Predicted beta = 2 log 2."""
+    m = lnY > math.log(Ymin)
+    L = lnY[m]; R = A[m] * 4 * C2 / np.exp(L) - L; ll = np.log(L)
+    out = {}
+    for name, cols in [("two_term", [ll, np.ones_like(L)]), ("with_next_order", [ll, np.ones_like(L), ll / L, 1 / L])]:
+        X = np.vstack(cols).T
+        co, *_ = np.linalg.lstsq(X, R, rcond=None)
+        out[name] = dict(beta=float(co[0]), coef=[float(c) for c in co], rms=float(np.sqrt(np.mean((X @ co - R) ** 2))))
+    out["predicted_beta"] = 2 * math.log(2)
+    return out
+
+
 # ------------------------------------------------------------------ driver
 def summarise(S, x):
     N = S["N"].astype(float)
@@ -414,6 +461,11 @@ def run(out="bosesaha", xs=(125 * 10**6 * 2**j for j in range(7)), quick=False, 
         R["timing"][str(x)] = round(time.time() - t0, 1)
         R["runs"][str(x)] = summarise(S, x)
         raw[x] = S
+    lnY, A, B = shell_counts(1e5 if quick else 2e7)
+    R["shell"] = dict(Ymax=float(math.exp(lnY[-1])), states=int(A[-1]), loglog_fit=loglog_fit(lnY, A),
+                      A_at=[dict(Y=10.0 ** j, A=int(A[np.searchsorted(lnY, j * math.log(10)) - 1]),
+                                 B_ratio=float(B[np.searchsorted(lnY, j * math.log(10)) - 1] * 8 * C2 / (j * math.log(10)) ** 2))
+                            for j in range(2, 8) if j * math.log(10) <= lnY[-1]])
     R["B4"] = partition_occupancy(400 if quick else 2000, 60 if quick else 200)
     try:
         E = nist_ionisation()
