@@ -1,4 +1,4 @@
-# Phase 7: why the primes resist a single useful formula
+# Phase 7C: why the primes resist a single useful formula
 
 **Nihal Sulaiman, Principal Investigator.** First draft, 7 December 2026. Code: [`nprime/resist.py`](../../nprime/resist.py). Run `nprime resist --out resist/` (about 3.5 minutes on 4 cores; `--quick` about 1 minute). All numbers: [`docs/results/P7_resist.json`](../results/P7_resist.json). Figures: [`docs/figures/resist/`](../figures/resist/).
 

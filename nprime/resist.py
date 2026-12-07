@@ -1,4 +1,4 @@
-"""Phase 7: why the primes resist a single useful formula.
+"""Phase 7C: why the primes resist a single useful formula.
 
 Every figure here is an exact computation that illustrates one proven
 obstacle (or one honest open problem) behind the question "why is there no
