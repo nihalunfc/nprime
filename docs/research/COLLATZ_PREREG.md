@@ -43,3 +43,17 @@ predictions derived from branching random walk theory, and two more tests, fixed
 | C4 how much the low bits know | share of the variance of sigma(n) explained by n mod 2^k (Terras: the first k parities are a function of n mod 2^k): R^2(k) ~ k |mu| / ln n, linear in k with slope ~0.0072 at n ~ 5e8 | slope within 20% |
 | C3' bulk entropy | parity entropy measured only while the orbit is above 2^20 is >= 0.995 bit/step for k <= 12; any deficit on whole orbits comes from the final funnel | holds |
 | A1 3x+b cycles | exploratory: number of cycles of n -> n/2, (3n+b)/2 reached from n < 1e6, b coprime to 6, b < 1000 | report only |
+
+## Addendum B (7 December 2026, 4:05 PM ET), after the full runs, before the resonance run
+
+The full run (F4) showed cycle-rich multipliers: 66 non-trivial cycles at theta = 1.41284, 18 at
+1.2585, 11 at 1.1882 and 1.4060, 8 at 1.5813, against 0 to 3 at most other theta. These sit just
+below 2^(1/2), 2^(1/3), 2^(1/4), 2^(1/2), 2^(2/3). Elementary argument (written now): a cycle of
+T_theta with a odd steps and L halvings needs theta^a < 2^L (each ceiling only adds), and its
+smallest odd member m satisfies m < 1 / (2^(L/a) - theta). For a = L = 1 this is the F2 law.
+
+| Test | Prediction | Pass if |
+|---|---|---|
+| R0 bound | every cycle found in every run obeys theta^a < 2^L and m < 1/(2^(L/a) - theta) | no exception |
+| R1 resonance | for theta = 2^(L/a) - delta, (a, L) in {(2,1), (3,1), (4,1), (3,2), (5,2)}, delta in {0.0005 .. 0.016}: the number of (a, L)-cycles times delta is roughly constant (count ~ C/delta) | log-log slope of count vs delta within 20% of -1 for at least 4 of 5 pairs |
+| R2 | just above 2^(L/a) (theta = 2^(L/a) + delta) there are no (a, L)-cycles | none found |
