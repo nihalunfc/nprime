@@ -37,6 +37,10 @@ jobs:
         run: nprime zetanuclear --quick --cache /tmp/zn_cache --out /tmp/zn
       - name: collatz study (quick sizes)
         run: nprime collatz --quick --out /tmp/cz
+      - name: Hodge census (quick, published-value checks + Normaliz cross-check)
+        run: |
+          pip install PyNormaliz || true
+          nprime hodge --quick --out /tmp/hodge
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10
