@@ -15,10 +15,14 @@
   nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
   nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
+  nprime practical --out practical/      phase 7D: N6 in real systems (4G/5G ZC lengths, radar, sonar, codes, diffusers)
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
+  nprime emergence-real --cache DIR --out emergence_real/   test the onset rule on real data (fireflies, neurons)
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
+  nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
+  nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
 from __future__ import annotations
@@ -104,6 +108,13 @@ def main(argv=None):
     ep = sub.add_parser("etime-paper", help="figures for the entropy-based time paper (vector PDFs, journal style)")
     ep.add_argument("--out", default="docs/paper/entropic-time/figs")
 
+    ge_ = sub.add_parser("gapentropy", help="study T1c: entropy deficit of prime gaps, limit D, three-point model, windows to 10^30 (sieve + BPSW)")
+    ge_.add_argument("--out", default="gapentropy")
+    ge_.add_argument("--quick", action="store_true")
+    gp = sub.add_parser("gapentropy-paper", help="figures, number macros and table for the gap-entropy paper")
+    gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
+    gp.add_argument("--out", default="docs/paper/gap-entropy")
+
     ar = sub.add_parser("arrow", help="study T1: time, entropy, structure, observation; primon gas; entropy of prime gaps")
     ar.add_argument("--out", default="arrow")
     ar.add_argument("--quick", action="store_true")
@@ -114,6 +125,9 @@ def main(argv=None):
     pu = sub.add_parser("primeuses", help="phase 7B: where primes do real physical work, vs non-prime alternatives")
     pu.add_argument("--out", default="primeuses")
     pu.add_argument("--quick", action="store_true")
+    pr = sub.add_parser("practical", help="phase 7D: N6 benchmarked in real systems (figures p01-p05; needs 5,000 zeta zeros)")
+    pr.add_argument("--out", default="practical")
+    pr.add_argument("--quick", action="store_true")
     rs = sub.add_parser("resist", help="phase 7C: why the primes resist a single useful formula (figures r01-r11)")
     rs.add_argument("--out", default="resist")
     rs.add_argument("--quick", action="store_true")
@@ -149,6 +163,11 @@ def main(argv=None):
     on.add_argument("--out", default="onset")
     on.add_argument("--quick", action="store_true", help="tiny grids, 3 epochs (CI)")
     on.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
+    er = sub.add_parser("emergence-real", help="test the emergence onset rule on public data (fireflies, neurons)")
+    er.add_argument("--cache", default="emergence_data", help="download cache (never commit it)")
+    er.add_argument("--out", default="emergence_real")
+    er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
+    er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
     args = ap.parse_args(argv)
 
@@ -234,6 +253,14 @@ def main(argv=None):
         from .entropic_time import run as run_etime
         R = run_etime(args.out)
         print(f"figures et01-et12 and results.json in {args.out}/  [{R['seconds']} s]")
+    elif args.cmd == "gapentropy":
+        from .gapentropy import run as run_ge
+        R = run_ge(args.out, quick=args.quick)
+        print(f"D = {R['D']['bits']} bits; {len(R['windows'])} windows; gapentropy.json in {args.out}/")
+    elif args.cmd == "gapentropy-paper":
+        from .paper_gapentropy import run as run_gp
+        run_gp(args.results, args.out)
+        print(f"figures, numbers.tex and table.tex in {args.out}/")
     elif args.cmd == "arrow":
         from .arrow import run as run_arrow
         R = run_arrow(args.out, quick=args.quick)
@@ -247,6 +274,10 @@ def main(argv=None):
         from .prime_uses import run as run_uses
         r = run_uses(args.out, quick=args.quick)
         print(f"figures n09-n15 and uses.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "practical":
+        from .practical import run as run_practical
+        r = run_practical(args.out, quick=args.quick)
+        print(f"figures p01-p05 and practical.json in {args.out}/  [{r['seconds']} s]")
     elif args.cmd == "resist":
         from .resist import run as run_resist
         r = run_resist(args.out, quick=args.quick)
@@ -314,6 +345,24 @@ def main(argv=None):
         with open(os.path.join(args.out, "results.json"), "w") as f:
             json.dump(ana, f, indent=1)
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
+            print(p)
+
+    elif args.cmd == "emergence-real":
+        import json, os
+        from . import emergence_real as ER
+        from . import emergence_real_figs as ERF
+        os.makedirs(args.out, exist_ok=True)
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = ER.run(args.cache, args.sessions)
+            with open(os.path.join(args.out, "raw.json"), "w") as f:
+                json.dump(res, f)
+        slim = {k: v for k, v in res.items() if k != "firefly_intervals"}
+        with open(os.path.join(args.out, "results.json"), "w") as f:
+            json.dump(slim, f, indent=1)
+        for p in ERF.make_all(res, args.out):
             print(p)
 
     elif args.cmd == "creative":
