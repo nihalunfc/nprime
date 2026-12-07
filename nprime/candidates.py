@@ -219,6 +219,7 @@ def _base_and_T(xs, gammas):
 
 
 def weights(gammas, K, kind):
+    K = min(K, len(gammas))
     g = np.asarray(gammas[:K])
     T = gammas[K] if K < len(gammas) else g[-1] * 1.0005
     if kind == "sharp":
@@ -235,6 +236,7 @@ def n2_pi(xs, gammas, K, kind="sharp", parts=None):
     base, T = parts if parts is not None else _base_and_T(xs, gammas[:K])
     if K == 0:
         return base.copy()
+    K = min(K, T.shape[1])
     return base - T[:, :K] @ weights(gammas, K, kind)
 
 

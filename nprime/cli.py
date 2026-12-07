@@ -96,6 +96,16 @@ def main(argv=None):
     cm = sub.add_parser("constmap", help="phase 6 K6: data + viewer for the interactive constants map")
     cm.add_argument("--results", default="constants/results.json", help="results.json from `nprime constants`")
     cm.add_argument("--out", default="constmap")
+    bn = sub.add_parser("bench", help="phase 5: N Prime Bench (NPB-1), tasks G C N K, every baseline on seeds 0-2")
+    bn.add_argument("--out", default="bench")
+    bn.add_argument("--quick", action="store_true")
+    bn.add_argument("--check", default=None, metavar="EXPR", help="check a formula-track submission and exit")
+    bn.add_argument("--var", default="x", help="variable of --check (x for task C, n for N and G)")
+    bk = sub.add_parser("bench-kaggle", help="phase 5: Kaggle-style package for NPB-1 tasks C and N (hidden solution files)")
+    bk.add_argument("--out", default="kaggle")
+    bk.add_argument("--rows", type=int, default=200)
+    bk.add_argument("--quick", action="store_true")
+    bk.add_argument("--seed", type=int, default=0, help="test-draw seed; keep the real competition seed secret")
     cr = sub.add_parser("creative", help="phase 2b: new ways of seeing the primes (angles, nature, constants)")
     cr.add_argument("--out", default="creative")
     cr.add_argument("--quick", action="store_true")
@@ -186,6 +196,25 @@ def main(argv=None):
         from .constmap import run as run_constmap
         d = run_constmap(args.results, args.out)
         print(f"{len(d['nodes'])} constants, {len(d['edges'])} links -> {args.out}/map-data.json, map.js, map.css")
+    elif args.cmd == "bench":
+        from . import bench as BN
+        if args.check:
+            try:
+                _, _, rep = BN.check_formula(args.check, args.var)
+                print("OK formula track:", rep)
+            except BN.FormulaError as e:
+                print("REJECTED:", e)
+                sys.exit(1)
+        else:
+            r = BN.run(args.out, quick=args.quick)
+            for t in "CNGK":
+                best = sorted(r["tasks"][t]["results"].items(), key=lambda kv: kv[1]["score"] * (-1 if t == "G" else 1))[0]
+                print(f"task {t}: best = {best[0]} ({best[1]['score']:.4g})")
+            print(f"bench.json and figures in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "bench-kaggle":
+        from . import bench as BN
+        BN.kaggle_package(args.out, seed=args.seed, n_test=args.rows, quick=args.quick)
+        print(f"Kaggle package in {args.out}/ (keep solution_*.csv private)")
     elif args.cmd == "creative":
         from . import creative as CR
         CR.build(out=args.out, quick=args.quick, only=args.only)
