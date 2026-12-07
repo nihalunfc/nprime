@@ -21,6 +21,7 @@
   nprime emergence-real --cache DIR --out emergence_real/   test the onset rule on real data (fireflies, neurons)
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
+  nprime rtime --out rtime/              study T1c: record time and Loschmidt's paradox
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
@@ -36,6 +37,15 @@ import time
 
 def _num(s):
     return int(float(s))
+
+
+def _first(doc):
+    t = " ".join((doc or "").split()).split("``")[0]
+    return (t[:92] + "…") if len(t) > 93 else t.rstrip(". ")
+
+
+STILLS = ["ulam", "sacks", "polar", "hex", "wheel", "density", "gaussian", "twins"]
+MOVIES = ["polar-zoom", "sacks-grow", "ulam-grow", "explicit"]
 
 
 def main(argv=None):
@@ -62,18 +72,25 @@ def main(argv=None):
     common.add_argument("--overlay", default=None, help="formula key to overlay (euler, legendre, fung_ruby, euler79)")
 
     r = sub.add_parser("render", parents=[common], help="render a still")
-    r.add_argument("scene", choices=["ulam", "sacks", "polar", "hex", "wheel", "density"])
+    r.add_argument("scene", choices=STILLS)
     r.add_argument("--size", default="2048", help="N or WxH")
 
     w = sub.add_parser("wallpaper", parents=[common], help="render a still at a wallpaper preset")
-    w.add_argument("scene", choices=["ulam", "sacks", "polar", "hex", "wheel", "density"])
-    w.add_argument("--preset", default="4k")
+    w.add_argument("scene", choices=STILLS)
+    w.add_argument("--preset", default="4k", help="4k, 1440p, 1080p, ultrawide, macbook, 8k, iphone, android, ipad, square, instagram, or WxH")
 
     a = sub.add_parser("animate", parents=[common], help="render an animation (.gif, .mp4, .webm)")
-    a.add_argument("scene", choices=["polar-zoom", "explicit"])
+    a.add_argument("scene", choices=MOVIES)
     a.add_argument("--size", default="1280")
     a.add_argument("--frames", type=int, default=240)
     a.add_argument("--fps", type=int, default=30)
+
+    sub.add_parser("list", help="list scenes, animations, wallpaper presets, themes and overlays")
+
+    pk = sub.add_parser("pack", help="render a ready-made pack of stills, wallpapers, GIFs and videos")
+    pk.add_argument("--out", default="nprime-pack")
+    pk.add_argument("--quick", action="store_true", help="small sizes, for a fast test")
+    pk.add_argument("--theme", default="night", choices=["night", "paper", "aurora"])
 
     sub.add_parser("score", help="print the formula fault-analysis table")
 
@@ -105,6 +122,10 @@ def main(argv=None):
     cd.add_argument("--quick", action="store_true")
     et = sub.add_parser("etime", help="study T1b: entropy-based time in a cavity model (tests ET1-ET4, development D1-D6, analytic A1-A2, gas G1, many-body clock Q1)")
     et.add_argument("--out", default="etime")
+    rt = sub.add_parser("rtime", help="study T1c: record time (records define time) and Loschmidt's paradox")
+    rt.add_argument("--out", default="rtime")
+    rp = sub.add_parser("rtime-paper", help="figures for the record-time paper")
+    rp.add_argument("--out", default="docs/paper/record-time/figs")
     ep = sub.add_parser("etime-paper", help="figures for the entropy-based time paper (vector PDFs, journal style)")
     ep.add_argument("--out", default="docs/paper/entropic-time/figs")
 
@@ -136,6 +157,13 @@ def main(argv=None):
     rj = sub.add_parser("ramanujan", help="phase 7: Ramanujan's open ends and maths without a known use, every checkable item verified")
     rj.add_argument("--out", default="ramanujan")
     rj.add_argument("--quick", action="store_true")
+    ro = sub.add_parser("ramanujan-open", help="phase 7 follow-up: push the six open Ramanujan problems (tau, L(Delta), Robin, Brocard, parity)")
+    ro.add_argument("--out", default="ramanujan-open")
+    ro.add_argument("--quick", action="store_true")
+    ro.add_argument("--parts", default=None, help="comma list of tau,L,robin,brocard,parity (default all)")
+    rp = sub.add_parser("ramanujan-paper", help="numbers/tables/figures for docs/paper/ramanujan-open from ramanujan-open JSON")
+    rp.add_argument("--results", default="docs/results/R7_ramanujan_open.json")
+    rp.add_argument("--out", default="docs/paper/ramanujan-open")
     cm = sub.add_parser("constmap", help="phase 6 K6: data + viewer for the interactive constants map")
     cm.add_argument("--results", default="constants/results.json", help="results.json from `nprime constants`")
     cm.add_argument("--out", default="constmap")
@@ -169,6 +197,12 @@ def main(argv=None):
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
+    zn = sub.add_parser("zetanuclear", help="study Z1: Riemann zeros vs real nuclear spectra (GOE/GUE/Poisson, calibrated)")
+    zn.add_argument("--cache", default="data/nuclear", help="download cache (never commit it)")
+    zn.add_argument("--out", default="zeta_nuclear")
+    zn.add_argument("--quick", action="store_true", help="few Monte Carlo repetitions (CI, ~4 min)")
+    zn.add_argument("--raw", default=None, help="reuse a results.json from an earlier run (figures only)")
+
     args = ap.parse_args(argv)
 
     if args.cmd == "count":
@@ -197,14 +231,17 @@ def main(argv=None):
         from .scenes import SCENES
         from .export import save_png, WALLPAPERS
         if args.cmd == "wallpaper":
-            W, H = WALLPAPERS[args.preset]
+            W, H = (WALLPAPERS[args.preset] if args.preset in WALLPAPERS
+                    else map(int, args.preset.lower().split("x")))
         else:
             W, H = (map(int, args.size.lower().split("x")) if "x" in args.size.lower()
                     else (int(args.size), int(args.size)))
         kw = dict(width=W, height=H, theme=args.theme)
         if args.n:
             kw["n"] = args.n
-        if args.overlay and args.scene in ("ulam", "sacks"):
+        if args.overlay:
+            if args.scene not in ("ulam", "sacks"):
+                sys.exit("--overlay works with the ulam and sacks scenes")
             kw["overlay"] = args.overlay
         img = SCENES[args.scene](**kw)
         save_png(img, args.out, academic=args.academic, corner=args.corner,
@@ -216,16 +253,35 @@ def main(argv=None):
         W, H = (map(int, args.size.lower().split("x")) if "x" in args.size.lower()
                 else (int(args.size), int(args.size)))
         kw = dict(width=W, height=H, theme=args.theme)
-        if args.scene == "polar-zoom":
+        if args.scene == "explicit":
+            kw["hold"] = 12 if args.out.endswith(".gif") else args.fps   # one second per step
+        else:
             kw["frames"] = args.frames
             if args.n:
-                kw["end"] = args.n
+                kw["end" if args.scene == "polar-zoom" else "n"] = args.n
         frames = ANIMATIONS[args.scene](**kw)
         if args.out.endswith(".gif"):
             save_gif(list(frames), args.out, fps=min(args.fps, 25), academic=args.academic, corner=args.corner)
         else:
             save_video(frames, args.out, fps=args.fps, academic=args.academic, corner=args.corner)
         print(args.out)
+    elif args.cmd == "list":
+        from .scenes import SCENES, ANIMATIONS
+        from .export import WALLPAPERS
+        from .render import THEMES
+        from .formulas.generators import GENERATORS
+        print("Stills (nprime render / wallpaper):")
+        for k in STILLS:
+            print(f"  {k:11} {_first(SCENES[k].__doc__)}")
+        print("Animations (nprime animate, .gif / .mp4 / .webm):")
+        for k in MOVIES:
+            print(f"  {k:11} {_first(ANIMATIONS[k].__doc__)}")
+        print("Wallpaper presets: " + ", ".join(f"{k} {w}x{h}" for k, (w, h) in WALLPAPERS.items()))
+        print("Themes: " + ", ".join(THEMES))
+        print("Overlays (ulam, sacks): " + ", ".join(k for k in GENERATORS if k in ("euler", "legendre", "fung_ruby", "euler79")))
+    elif args.cmd == "pack":
+        from .pack import build_pack
+        build_pack(args.out, quick=args.quick, theme=args.theme)
     elif args.cmd == "score":
         from . import harness as Hn
         rows = [Hn.score_sieve(10**9)] + [Hn.score_polynomial(k) for k in ("euler", "legendre", "fung_ruby", "euler79")] \
@@ -245,6 +301,14 @@ def main(argv=None):
         r = run_candidates(args.out, quick=args.quick)
         print(f"N1 best A = {r['N1']['best_A']} (+{r['N1']['gain_vs_euler']:.1%} primes vs Euler); "
               f"N4 decodes {r['N4']['decoded_ok']}; figures and candidates.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "rtime-paper":
+        from .record_time import paper_figs
+        paper_figs(args.out)
+        print(f"paper figures in {args.out}/")
+    elif args.cmd == "rtime":
+        from .record_time import run as run_rtime
+        R = run_rtime(args.out)
+        print(f"figures rt01-rt02 and results.json in {args.out}/  [{R['seconds']} s]")
     elif args.cmd == "etime-paper":
         from .paper_etime import run as run_paper
         run_paper(args.out)
@@ -292,6 +356,14 @@ def main(argv=None):
         d = run_rj(args.out, quick=args.quick)
         print(f"{len(d['ramanujan'])} Ramanujan items, {len(d['structures'])} structures; "
               f"{d['n_passed']}/{d['n_checks']} checks pass; catalogue.json, results.md, figures in {args.out}/  [{d['seconds']} s]")
+    elif args.cmd == "ramanujan-open":
+        from .ramanujan_open import run as run_ro
+        d = run_ro(args.out, quick=args.quick, parts=args.parts.split(',') if args.parts else None)
+        import json as _j
+        print(_j.dumps({k: (v if not isinstance(v, dict) else {kk: vv for kk, vv in v.items() if kk in ("seconds", "N", "T")}) for k, v in d.items()}))
+    elif args.cmd == "ramanujan-paper":
+        from .paper_ramanujan import run as run_rp
+        print(run_rp(args.results, args.out))
     elif args.cmd == "constmap":
         from .constmap import run as run_constmap
         d = run_constmap(args.results, args.out)
@@ -347,6 +419,19 @@ def main(argv=None):
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
             print(p)
 
+    elif args.cmd == "zetanuclear":
+        import json, os
+        from . import nuclear as ZN
+        from . import nuclear_figs as ZF
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = ZN.run(cache=args.cache, out=args.out, quick=args.quick)
+        ZF.all_figures(res, os.path.join(args.out, "fig"))
+        with open(os.path.join(args.out, "results.md"), "w") as f:
+            f.write(ZN.markdown(res))
+        print(f"wrote {args.out}/results.json, results.md and figures zn01-zn07")
     elif args.cmd == "emergence-real":
         import json, os
         from . import emergence_real as ER

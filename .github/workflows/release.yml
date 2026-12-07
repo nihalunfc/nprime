@@ -1,0 +1,52 @@
+name: release
+# Publishes a GitHub release when the version in pyproject.toml has no tag yet.
+# Attaches the wheel, the source archive and the render pack (stills,
+# wallpapers, GIFs, MP4s). Nothing large is ever committed to the repo.
+on:
+  push:
+    branches: [main]
+    paths: [pyproject.toml, docs/releases/**]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: version and tag
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(python -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "exists=1" >> "$GITHUB_OUTPUT"; else echo "exists=0" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.v.outputs.exists == '0'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -e .[dev] build
+          pytest -q tests/test_core.py tests/test_export.py
+      - name: build wheel and source archive
+        if: steps.v.outputs.exists == '0'
+        run: python -m build
+      - name: render pack
+        if: steps.v.outputs.exists == '0'
+        run: |
+          nprime pack --out pack
+          cd pack && zip -q -r ../nprime-render-pack-v${{ steps.v.outputs.version }}.zip . && cd ..
+          ls -la pack
+      - name: publish release
+        if: steps.v.outputs.exists == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=${{ steps.v.outputs.version }}
+          NOTES=docs/releases/v$V.md
+          gh release create "v$V" --target "$GITHUB_SHA" --title "N Prime v$V: Prime Atlas" \
+            --notes-file "$NOTES" dist/* pack/*.png pack/*.gif pack/*.mp4 \
+            "nprime-render-pack-v$V.zip"
