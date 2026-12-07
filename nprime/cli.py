@@ -35,6 +35,8 @@
   nprime pillai --out pillai/            study P8: Pillai's conjecture with data (census, counting law, gaps, occupancy)
   nprime bosesaha --out bosesaha/        study B1: Bose condensation of prime factors into 2, Saha ladder, Fermi sea, NIST tests
   nprime erdos --out erdos/              open Erdős problems #375 #458 #677 #850 by exhaustive computation (--quick for CI)
+  nprime legendre --out legendre/        study L1: Legendre, Oppermann, Andrica by three routes (data, models, theorems)
+  nprime legendre-paper --data DIR       figures and numbers for the L1 paper (docs/paper/legendre)
   nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
   nprime collatz --out collatz/          study C: Collatz (3x+1) as an emergent system: theta family, tree, entropy
   nprime clay --out clay/ [--part bsd|sat|ym|hodge]   Clay problems with data: BSD (Cremona tables), P vs NP (3-SAT), Yang-Mills (lattice), Hodge
@@ -161,6 +163,13 @@ def main(argv=None):
     ep = sub.add_parser("etime-paper", help="figures for the entropy-based time paper (vector PDFs, journal style)")
     ep.add_argument("--out", default="docs/paper/entropic-time/figs")
 
+    lg_ = sub.add_parser("legendre", help="study L1: Legendre/Oppermann/Andrica by exact data, sieve models and explicit theorems")
+    lg_.add_argument("--out", default="legendre")
+    lg_.add_argument("--quick", action="store_true")
+    lg_.add_argument("--procs", type=int, default=4)
+    lgp = sub.add_parser("legendre-paper", help="figures/numbers for the L1 paper")
+    lgp.add_argument("--data", default="legendre")
+    lgp.add_argument("--out", default="docs/paper/legendre")
     erd = sub.add_parser("erdos", help="Erdős problems 375 (Grimm), 458 (lcm jumps), 677 (block lcms), 850 (Erdős-Woods)")
     erd.add_argument("--out", default="erdos")
     erd.add_argument("--quick", action="store_true")
@@ -464,6 +473,15 @@ def main(argv=None):
         from .chakravala import run as run_ck
         R = run_ck(out=args.out, upto=int(args.upto), quick=args.quick)
         print(f"{R['n_d']} d; L1 holds for {R['L1_holds']}; pooled C/R = {R['pooled'][-1]['C_over_R']:.7f}; chakravala.json in {args.out}/")
+    elif args.cmd == "legendre":
+        from .legendre import run as run_lg
+        R = run_lg(args.out, quick=args.quick, procs=args.procs)
+        assert R["D1"]["fail_L"] == 0 and R["D1"]["fail_O_left"] == 0 and R["D1"]["fail_O_right"] == 0
+        assert R["D1"]["left_square"] == 0 and not any(R["D1"]["excl_violations"].values())
+        print(f"L1: Legendre/Oppermann hold for n <= {R['N1']}; legendre.json in {args.out}/")
+    elif args.cmd == "legendre-paper":
+        from .legendre_paper import build
+        build(args.data, args.out)
     elif args.cmd == "erdos":
         import json as _j, os as _os
         from .erdos import grimm, lcmgap, lcmblocks, woods
