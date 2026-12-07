@@ -64,7 +64,7 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.layouts`, `render`, `scenes` | Ulam, Sacks, polar (p, p), hexagonal, grids, wheels; splat or density rendering that scales to billions of points |
 | `nprime.constants` | Phase 6: constants catalogue (CODATA 2022, PDG 2024), proven prime products, QED series, running couplings, formula search with a random-constant null and Holm correction ([write-up](docs/research/CONSTANTS.md)) |
 | `nprime.bench` | Phase 5: N Prime Bench (NPB-1): held-out tasks for generators, counting, the n-th prime and prime constants, formula-track rules, ML baselines, Kaggle package ([write-up](docs/research/BENCH.md)) |
-| `nprime.nature`, `nprime.prime_uses` | Phase 7: natural systems reverse-engineered (X1–X6, N6) and prime-built physical systems vs alternatives (X7–X10) ([write-up](docs/research/NATURE.md)) |
+| `nprime.nature`, `nprime.prime_uses` | Phase 7: natural systems reverse-engineered (X1–X6, N6) and prime-built physical systems vs alternatives (X7–X13) ([write-up](docs/research/NATURE.md)) |
 | `nprime.resist` | Phase 7C: why the primes resist a single useful formula: exact formulas and their circularity, addition vs multiplication, polynomial trap, Cramér model, parity problem, test vs factor timings ([write-up](docs/research/RESIST.md)) |
 | `nprime.candidates` | Phase 5: candidate equations N1–N4 (optimised quadratics, damped explicit formula, nth-prime locator, gap-coded prime constant), each scored against the classics ([write-up](docs/research/CANDIDATES.md)) |
 | `nprime.emergence` | Side study: at what group size does a collective behaviour appear (percolation, Kuramoto with four frequency layouts, Watts cascades, Erdős–Kac to 10¹⁸), the twin test and the rule N* ≈ C ε^−(2β+γ) ([write-up](docs/research/EMERGENCE.md)) |
@@ -106,7 +106,7 @@ A benchmark for finding better prime equations: four tasks with fixed training r
 
 ## Phase 7: primes from nature, and primes at work
 
-Every natural system modelled (cicada broods, drifting biological clocks, wave interference, crystal Bragg peaks, quantum-chaos spectra) reduces to a sieve or to the Riemann zeros, each with a measured fault line (e.g. a resonance detector needs T* ≈ 4.9·x). A GUE spectrum with the zeros' statistics recovers nothing. Candidate **N6** (Bragg-spectral detector) is exact below 3,061 with 5,000 zeros. Where primes do real work: LPS Ramanujan networks (as good as random, but certified), quadratic-residue diffusers and MURA telescope masks (composite sizes fail). Also flagged: a sharp, predictable emergence threshold in deep sparse networks. Details in [docs/research/NATURE.md](docs/research/NATURE.md).
+Every natural system modelled (cicada broods, drifting biological clocks, wave interference, crystal Bragg peaks, quantum-chaos spectra) reduces to a sieve or to the Riemann zeros, each with a measured fault line (e.g. a resonance detector needs T* ≈ 4.9·x). A GUE spectrum with the zeros' statistics recovers nothing. Candidate **N6** (Bragg-spectral detector) is exact below 3,061 with 5,000 zeros. Where primes do real work: LPS Ramanujan networks (as good as random, but certified, and girth 8–9 vs 3 for codes), quadratic-residue diffusers, MURA telescope masks, Costas radar arrays and Zadoff–Chu 4G/5G signals (composite sizes fail). N6 adopted. Also flagged: a sharp, predictable emergence threshold in deep sparse networks. Details in [docs/research/NATURE.md](docs/research/NATURE.md).
 
 ## 3D lab and manifold tests
 

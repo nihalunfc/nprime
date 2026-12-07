@@ -48,3 +48,21 @@ def test_gauss_amp_true_factor_is_one():
 def test_bragg_series_small_q_is_rough_detector():
     x4, _, _ = N.x4_bragg(N=2000, Qs=(30,))
     assert x4["rows"]["30"]["first_rough_composite"] == 31 * 31
+
+
+def test_welch_costas_is_costas():
+    for p in (7, 11, 13, 31):
+        assert U.is_costas(U.welch_costas(p))
+    assert not U.is_costas(np.arange(10))
+
+
+def test_zadoff_chu_prime_length_is_ideal():
+    w, k = U.zc_max_cross(31)
+    assert k == 30 and abs(w - 1 / math.sqrt(31)) < 1e-9
+    w, _ = U.zc_max_cross(33)
+    assert w > 1 / math.sqrt(33) + 0.1
+
+
+def test_lps_girth_beats_random():
+    A, _ = U.lps_graph(5, 13)
+    assert U.girth(A) >= 8

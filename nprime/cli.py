@@ -225,7 +225,7 @@ def main(argv=None):
     elif args.cmd == "primeuses":
         from .prime_uses import run as run_uses
         r = run_uses(args.out, quick=args.quick)
-        print(f"figures n09-n12 and uses.json in {args.out}/  [{r['seconds']} s]")
+        print(f"figures n09-n15 and uses.json in {args.out}/  [{r['seconds']} s]")
     elif args.cmd == "resist":
         from .resist import run as run_resist
         r = run_resist(args.out, quick=args.quick)
