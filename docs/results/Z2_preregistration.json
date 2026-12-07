@@ -63,5 +63,16 @@
    "lehmer_ratio_0p2_modelB": 0.9665620484396464
   }
  ],
- "modelB_note": "Model B (added 2026-12-07T20:57:02.908334+00:00 before analysing windows 1e8-1e12): Bogomolny et al. 2006 eq.17 rescaling, delta p(s)=p1(alpha s)/N^2, alpha=1+C/log(T/2pi), C=1.4720. Parameter-free."
+ "modelB_note": "Model B (added 2026-12-07T20:57:02.908334+00:00 before analysing windows 1e8-1e12): Bogomolny et al. 2006 eq.17 rescaling, delta p(s)=p1(alpha s)/N^2, alpha=1+C/log(T/2pi), C=1.4720. Parameter-free.",
+ "addendum_1e13": {
+  "made_utc": "2026-12-07T21:49:08.231820+00:00",
+  "note": "Out-of-sample window n0=1e13 (5e4 zeros), predictions written after the 1e4-1e12 fit and before this window's spacings were analysed.",
+  "n0": 10000000000000.0,
+  "T": 2445999561918.323,
+  "Neff": 6.142358713900298,
+  "deficit_modelA": -0.01117522366603696,
+  "deficit_modelB": -0.009866313267969495,
+  "deficit_fit_c3": -0.009145217107073373,
+  "c3_used": 0.47043862082627863
+ }
 }

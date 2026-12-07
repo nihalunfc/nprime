@@ -9,7 +9,7 @@ from .theory import density, SMAX
 from .stats import (Neff, unfold, H_of, block_boot, ratio_mean, MI, binned_entropy_density, BINS, LAM)
 
 C_BOG = 1.4720          # Bogomolny et al. 2006, alpha = 1 + C / log(T / 2 pi)
-FULL = [(1e4, 5e4), (1e5, 1e5), (1e6, 2e5), (1e7, 2e5), (1e8, 2e5), (1e9, 2e5), (1e10, 2e5), (1e11, 1e5), (1e12, 5e4)]
+FULL = [(1e4, 5e4), (1e5, 1e5), (1e6, 2e5), (1e7, 2e5), (1e8, 2e5), (1e9, 2e5), (1e10, 2e5), (1e11, 1e5), (1e12, 5e4), (1e13, 5e4)]
 QUICK = [(1e5, 2e4), (1e6, 2e4)]
 
 
