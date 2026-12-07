@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\dmin}{d_{\min}}
+
+\title{When does a deep sparse network start to learn?\\[2pt]\large Light cones, a closed-form onset depth, coverage-predicted accuracy\\and the placement of inputs}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A deep network whose every layer is wired by one fixed sparse graph learns nothing until its depth reaches the graph distance from the input neurons to the read-out neurons, and then reaches near-final accuracy in a single layer. The lower bound is the elementary light-cone (``under-reaching'') argument known from graph neural networks; we study what it leaves open. (i)~On 2,184-neuron networks the onset is \emph{exactly} at the distance for every wiring and seed tested, and for scattered inputs on random $k$-regular graphs the distance has a parameter-free closed form in $n$, $k$ and the numbers of input and read-out neurons, which matches 16 of 16 graphs with $512\le n\le 12{,}180$ and $4\le k\le 16$, including four Lubotzky--Phillips--Sarnak Ramanujan graphs. (ii)~The height of the jump is set by the share of input features inside the read-out light cones: a linear model trained only on those features predicts the accuracy curve before the deep network is trained, to within three points on expanders, while on lattices and small-world graphs the network falls up to 24 points short, a direct measurement of over-squashing. (iii)~Input placement is a variable as strong as the wiring: an apparent one-layer disadvantage of a Ramanujan graph disappears when its inputs are scattered, and packing the inputs of a random graph halves the accuracy at onset without moving it. (iv)~Without biases a tanh network cannot learn XOR at any depth (at most 75\% accuracy, by odd symmetry); with biases XOR switches on one layer after the first read-out neuron sees both inputs, and we trace this delay to the initial sensitivity of the meeting neurons. (v)~Above the onset, the trainable depth is closed by the order--chaos transition of mean-field signal propagation, giving a trainable window $[L^*,L_{\max}]$ fixed by the wiring and by the initialisation. All code and numbers are open.
+\end{abstract}
+
+\section{Introduction}
+
+Sparse wiring is the rule in brains and an increasingly common choice in artificial networks, where it is obtained by pruning~\citep{Tanaka2020,Hoang2023,Pal2022}, by sparse training~\citep{Pasande2026}, or by design from expander and Ramanujan graphs~\citep{Prabhu2018,Kepner2019,Biswas2024}. A simple question about any such network is: \emph{how deep must it be before it can learn anything at all?}
+
+In message-passing graph neural networks the answer to a closely related question is folklore: a $k$-layer network cannot use information more than $k$ hops away, a limitation called under-reaching~\citep{Barcelo2020,Alon2021}. Expander graphs were proposed precisely to shorten those distances~\citep{Deac2022}, and narrow paths compress information, a limitation called over-squashing~\citep{Alon2021,Topping2022}. In layered sparse networks, a broken input--output path stops training~\citep{Tanaka2020,Devlin2025,Pasande2026}, and accuracy is known to vary smoothly with the average path length and clustering of the wiring graph~\citep{You2020}. Separately, mean-field theory gives the depth up to which a randomly initialised network remains trainable~\citep{Poole2016,Schoenholz2017}.
+
+This paper started from an observation made while studying where prime-number constructions do physical work: in a 2,184-neuron network wired by the Ramanujan graph $X^{5,13}$ of Lubotzky, Phillips and Sarnak~\citep{LPS1988}, test accuracy on handwritten digits was at chance for one to three layers and 97\% at four, while a random 6-regular graph switched on at three layers. We ask what sets that depth, whether it can be predicted, how high the jump goes, and where trainability ends.
+
+\paragraph{Contributions.} The light-cone bound (Lemma~\ref{lem:cone}) is not new; we state it to fix notation. To the author's knowledge, the following are:
+\begin{enumerate}
+\item The observation that the onset is not merely bounded by but \emph{equal to} the input--read-out distance, in every configuration tested, together with a closed-form, parameter-free prediction of that distance for random regular wiring (Eq.~\eqref{eq:formula}), verified on 16 graphs (Section~\ref{sec:formula}).
+\item A before-training prediction of the post-onset accuracy curve from light-cone coverage, whose shortfall measures over-squashing (Section~\ref{sec:coverage}).
+\item Input placement as a first-order variable, and the resulting correction that the Ramanujan graph's apparent lag was a placement effect (Section~\ref{sec:placement}).
+\item The odd-symmetry obstruction to XOR in bias-free networks (Proposition~\ref{prop:odd}) and an account of the one-layer XOR delay with biases (Section~\ref{sec:xor}).
+\item A two-sided trainable window combining the light cone with the order--chaos transition (Section~\ref{sec:window}).
+\end{enumerate}
+The experiments are small (at most 12,180 neurons, 8$\times$8 images, tabular and synthetic tasks); Section~\ref{sec:limits} lists what this does and does not support.
+
+\section{Setup}\label{sec:setup}
+
+\paragraph{Network.} Let $A$ be the adjacency matrix of an undirected graph on $n$ neurons, $S$ the set of $s$ input neurons and $R$ the set of $m$ read-out neurons. With $x\in\mathbb R^{s}$,
+\begin{equation}
+h_0=\iota_S x,\qquad h_{l+1}=\phi\big(W_l h_l+b_l\big),\quad l=0,\dots,L-1,\qquad \hat y=\mathrm{softmax}\big(V h_L|_R+c\big), \label{eq:net}
+\end{equation}
+where $\iota_S$ places $x$ on $S$ and zeros elsewhere, and $W_l$ has the sparsity pattern of $A+I$ (each neuron listens to its graph neighbours and to itself). Weights are independent with $W_{l,ij}\sim\mathcal N(0,g^2/\deg_i)$, where $\deg_i$ counts the self-link; $b_l=0$ at initialisation and is trained only where stated. The topology is shared by all layers (as in a weight-untied message-passing network) unless stated. We use $\phi=\tanh$, gain $g=1.5$, Adam (learning rate $10^{-2}$, batch 64), cross-entropy, 30 epochs on digits and 20 on synthetic tasks, unless stated.
+
+\paragraph{Graphs.} Random $k$-regular graphs (union of $k/2$ random permutations~\citep{Friedman2008}); LPS graphs $X^{p,q}$~\citep{LPS1988} ($(p+1)$-regular Ramanujan graphs, built by breadth-first search from the identity of $\mathrm{PSL}_2$ or $\mathrm{PGL}_2(\mathbb F_q)$); Watts--Strogatz small-world graphs (ring of degree 6, 10\% of links rewired); ring lattices; a $48\times48$ periodic grid.
+
+\paragraph{Tasks.} The 1,797 $8\times8$ handwritten digits of scikit-learn (1,300 train, 497 test; $s=64$); the 569-sample Wisconsin breast-cancer data ($s=30$); and synthetic tasks on $x=\tanh(z)$, $z\sim\mathcal N(0,I_{64})$ (2,000 train, 1,000 test): a random linear teacher, single-input tasks $y=[x_j>0]$, and $\mathrm{XOR}_{ij}=[x_ix_j>0]$.
+
+\paragraph{Read-out.} Unless stated, $R$ is the set of $m=64$ neurons farthest from $S$ (ties broken by index), as in the original observation. Distances $d(\cdot,\cdot)$ are graph distances; $\dmin=\min_{i\in S,r\in R}d(i,r)$.
+
+\section{The light cone and the onset}\label{sec:cone}
+
+\begin{lemma}[light cone]\label{lem:cone}
+In \eqref{eq:net}, $h_L(v)$ depends on $x$ only through the inputs $\{x_i: d(i,v)\le L\}$. In particular, for $L<\dmin$ the read-out is independent of $x$, with or without biases, and test accuracy equals that of a constant prediction.
+\end{lemma}
+\begin{proof}
+Induction on $L$: $h_{L+1}(v)$ is a function of $h_L(u)$ for $u=v$ and $u\sim v$, and of a bias that does not depend on $x$; $d(i,u)\le L$ for some such $u$ iff $d(i,v)\le L+1$.
+\end{proof}
+
+The lemma gives $L^*\ge\dmin$. Figure~\ref{fig:onset}(a) shows that the onset is in fact \emph{at} $\dmin$: for three seeds and every depth, accuracy is $7.8\%$ (one constant class) for $L<\dmin$ and $97.2\pm0.2\%$ (LPS, $\dmin=4$), $96.4\pm0.4\%$ (random 6-regular, $\dmin=3$) and $85.1\pm2.3\%$ (small-world, $\dmin=7$, rising to 95\% at $L=8$) at $L=\dmin$. For the ring lattice $\dmin=343$. Trained biases change nothing below $\dmin$ (7.8\% at $L=2$) and give 97.0\% at $L=3$ on the random graph. Panel (b) shows the fraction of read-out neurons inside the input light cone: on expanders it goes from 0 to 80--100\% within one layer, so the read-out is flooded as soon as it is touched.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figs/onset.pdf}
+\caption{(a) Test accuracy on 8$\times$8 digits against depth for 2,184-neuron networks with one sparse wiring per network (mean of 3 seeds); dotted lines mark $\dmin$, computed before training. (b) Fraction of read-out neurons whose light cone contains at least one input.}
+\label{fig:onset}
+\end{figure}
+
+\section{A closed form for the onset depth}\label{sec:formula}
+
+For $s$ inputs scattered uniformly on a random $k$-regular graph, the light cone of radius $d$ has, as long as it is tree-like, $B_d=s\big(1+k\frac{(k-1)^d-1}{k-2}\big)$ neurons. Treating overlaps as random, a given neuron is outside it with probability about $e^{-B_d/n}$, so about $n e^{-B_d/n}$ neurons remain unreached. The $m$ farthest neurons are first reached at
+\begin{equation}
+\hat L^*(n,k,s,m)=\min\{d\ge0:\; n\,e^{-B_d/n}<m\}. \label{eq:formula}
+\end{equation}
+Equation~\eqref{eq:formula} has no fitted parameter. Table~\ref{tab:formula} and Figure~\ref{fig:formula} compare it with $\dmin$ measured on the graph and with the trained onset: it is exact on all 12 random graphs ($n\in\{512,2048,8192\}$, $k\in\{4,6,10,16\}$) and on all four LPS graphs with relabelled (scattered) inputs, and the trained onset equals $\dmin$ in all 15 trained cases. The depth grows like $\log(n/s)/\log(k-1)$: doubling $n$ adds a layer only every $\log_2(k-1)$ doublings.
+
+\begin{table}[t]
+\centering\small
+\input{table_formula.tex}
+\caption{Onset depth: Eq.~\eqref{eq:formula}, graph distance $\dmin$, and the first trained depth above chance (digits, $s=m=64$; ``--'' = not trained). Accuracy at $\dmin-1$ is chance in every row.}
+\label{tab:formula}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.52\linewidth]{figs/formula.pdf}
+\caption{Measured $\dmin$ for random $k$-regular graphs (circles) and LPS graphs (stars) against Eq.~\eqref{eq:formula} (crosses).}
+\label{fig:formula}
+\end{figure}
+
+\section{Input placement}\label{sec:placement}
+
+Because the LPS graph is generated by breadth-first search, its neurons $0,\dots,63$ form a ball around the identity. Table~\ref{tab:placement} separates graph from placement. With scattered inputs (labels permuted), the LPS graph switches on at $\dmin=3$ with 95.6\%, like the random graph; the one-layer lag in the original observation was a placement effect. Conversely, packing the inputs of the random graph into a ball leaves $\dmin=3$ but gives only 52.1\% at onset: a ball has a smaller boundary, so at $L=\dmin$ the read-out sees only part of the input field (Section~\ref{sec:coverage}). This is consistent with Friedman's theorem~\citep{Friedman2008} that random regular graphs are nearly Ramanujan, and with the finding that the Ramanujan property alone does not predict sparse-network quality~\citep{Hoang2023}.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llccc}
+\toprule
+graph & inputs & $\dmin$ & acc.\ at $\dmin-1$ & acc.\ at $\dmin$\\
+\midrule
+LPS $X^{5,13}$ & BFS ball (original) & 4 & 7.8\% & 97.2\%\\
+LPS $X^{5,13}$ & scattered & 3 & 7.8\% & 95.6\%\\
+random 6-regular & BFS ball & 3 & 7.8\% & 52.1\%\\
+random 6-regular & scattered (original) & 3 & 7.8\% & 97.0\%\\
+\bottomrule
+\end{tabular}
+\caption{Same wiring, different input placement ($n=2{,}184$, digits).}
+\label{tab:placement}
+\end{table}
+
+\section{How high is the jump? Coverage and over-squashing}\label{sec:coverage}
+
+Let $C(L)=\{i\in S:\min_{r\in R}d(i,r)\le L\}$ be the inputs inside the union of read-out light cones and $c(L)=|C(L)|/s$. A linear read-out of the network can only use features of $x_{C(L)}$; we therefore compare the network with a logistic-regression \emph{probe} trained on $x_{C(L)}$ alone, which costs nothing to compute before the deep network is trained. Figure~\ref{fig:coverage} uses read-out sets that are reached early but only partially covered: the neurons next to the inputs on a ring and on a 2D torus, and random read-outs on the random and small-world graphs. On the random graph, network and probe agree to within 3 points at every depth (76/91/98\% vs 78/94/98\%). On the ring the network trails the probe by up to 21 points (72\% vs 93\% at $L=14$), on the small-world graph by up to 24 points (47\% vs 71\% at $L=2$), and on the torus by up to 8 points. The probe measures what information \emph{has arrived}; the gap measures what the sparse paths fail to deliver, i.e.\ over-squashing~\citep{Alon2021,Topping2022}, with expanders paying almost none.
+
+The sharpness of the jump follows from the growth of $c(L)$: on an expander the cone grows by a factor $k-1$ per layer, so $c$ goes from 0 to 1 within one or two layers of first contact; on a ring it grows by $k/2$ inputs per side per layer and accuracy rises over tens of layers.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figs/coverage.pdf}
+\caption{Accuracy of the sparse network (orange), of a linear probe on the covered inputs only (green), and coverage $c(L)$ (grey bars), for four wiring/read-out combinations ($n\approx2{,}200$, digits).}
+\label{fig:coverage}
+\end{figure}
+
+\section{Which inputs, and interactions}\label{sec:xor}
+
+\paragraph{Task-specific onset.} Lemma~\ref{lem:cone} applies per input: a task that depends only on $x_j$ can switch on no earlier than $\min_r d(j,r)$. On a random 4-regular graph with $n=4{,}096$ (so that inputs sit at different distances), the single-input tasks for $j=0$ and $j=53$ switch on at 5 and 6 layers as predicted, digits and the linear teacher at 5, and breast cancer at 6 (Figure~\ref{fig:tasks}a): five of five at the predicted depth.
+
+\paragraph{XOR without biases.} An interaction needs one neuron that sees both inputs, so for $\mathrm{XOR}_{ij}$ the natural prediction is the joint cone $J_{ij}=\min_r\max(d(i,r),d(j,r))$. Without biases, however, XOR never switches on, even with both inputs wired straight into the read-out (52\%; Figure~\ref{fig:tasks}b). The reason is a symmetry, not the graph.
+
+\begin{proposition}\label{prop:odd}
+Let $\phi$ be odd and all biases $b_l=0$. Then the logit difference of a two-class read-out of \eqref{eq:net} has the form $\Delta(x)=\gamma(x)+\beta$ with $\gamma(-x)=-\gamma(x)$. If the input law is symmetric ($x\overset{d}{=}-x$) and the label is even ($y(-x)=y(x)$), as for $\mathrm{XOR}_{ij}$ with $x=\tanh(z)$, then the accuracy of the network is at most $\tfrac12+\tfrac12\max_y P(y)$, i.e.\ at most $3/4$ for balanced classes.
+\end{proposition}
+\begin{proof}
+$h_L$ is a composition of linear maps and odd $\phi$, hence odd in $x$; so is $Vh_L|_R$, and the read-out bias contributes the constant $\beta$. For a pair $\{x,-x\}$ with common label $y$, the predicted labels are $[\gamma(x)+\beta>0]$ and $[-\gamma(x)+\beta>0]$; both are correct only if $y=[\beta>0]$ (or on the null set $\gamma(x)=\pm\beta$). Pairs of the other class contribute at most one correct prediction out of two.
+\end{proof}
+
+\paragraph{XOR with biases: one layer late.} With trained biases XOR is learned, but one layer after the joint cone: for the pair $(0,10)$, $J=7$ and the onset is 8 (99.0\%); for $(0,1)$, $J=5$ and the onset is 6 (99.4\%). Single-input tasks show no such delay. \input{xor_delay.tex}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.52\linewidth]{figs/xor_delay.pdf}
+\caption{XOR test accuracy against the initial sensitivity of the read-out to both inputs, for ten input pairs $\times$ three seeds, at the joint-cone depth $J$ (red) and at $J+1$ (blue). Random 4-regular graph, $n=4{,}096$, distractor inputs set to zero, trained biases.}
+\label{fig:xordelay}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figs/tasks.pdf}
+\caption{(a) Five tasks on a random 4-regular graph ($n=4{,}096$); accuracy normalised between chance and the best depth, against depth minus the predicted onset. (b) XOR of two inputs, with and without biases; dotted vertical lines mark the joint cone $J$; dash-dotted line: both inputs wired directly to the read-out.}
+\label{fig:tasks}
+\end{figure}
+
+\section{The upper edge: a trainable window}\label{sec:window}
+
+Above $\dmin$ the network does not stay trainable at every depth. Figure~\ref{fig:window} varies the gain $g$ and depth (random 6-regular, $n=2{,}184$, 15 epochs). For tanh, the mean-field slope $\chi_1=g^2\,\mathbb E[\phi'(\sqrt{q^*}z)^2]$ of~\citep{Poole2016,Schoenholz2017} (computed with Gaussian quadrature; with no bias it depends only on $g$, because each row of $W_l$ has variance $g^2$ in total) separates the regimes: at the edge of chaos ($g=1$, $\chi_1=1.00$) accuracy is 96\% at 32 layers; in the ordered phase ($g=0.5$, $\chi_1=0.25$) it is 97\% at 16 and 8\% at 32; in the chaotic phase it falls to 69\%, 22\% and 11\% at 32 layers for $g=2,3,4$. ReLU stays at 90--97\% to 32 layers for $g\in\{1,\sqrt2,2\}$ with Adam. The trainable depths therefore form a window $[L^*,L_{\max}]$ whose lower edge is set by the wiring (Sections~\ref{sec:cone}--\ref{sec:formula}) and whose upper edge is set by the initialisation, as in dense networks.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.55\linewidth]{figs/window.pdf}
+\caption{Test accuracy (\%) against depth and initial gain, random 6-regular graph, $n=2{,}184$, digits. The onset is at $L=3$.}
+\label{fig:window}
+\end{figure}
+
+\paragraph{Fresh wiring per layer.} Drawing a new random 6-regular graph for every layer, as in expander-layered networks~\citep{Prabhu2018,Kepner2019}, moves the first input--read-out path from 3 to 2 layers for the same read-out set, and the onset moves with it (95.2\% at $L=2$): the lemma holds with the layered distance.
+
+\section{Discussion}\label{sec:limits}
+
+\paragraph{What is and is not new.} Lemma~\ref{lem:cone} is the under-reaching bound~\citep{Barcelo2020,Alon2021}; expander wiring as a remedy~\citep{Prabhu2018,Kepner2019,Deac2022}, over-squashing~\citep{Alon2021,Topping2022}, path-connectivity failures in pruned and dropped-out networks~\citep{Tanaka2020,Devlin2025,Pasande2026}, the dependence of accuracy on path length~\citep{You2020} and the order--chaos depth limit~\citep{Poole2016,Schoenholz2017} are established. In the literature we searched we did not find: the equality $L^*=\dmin$ as an empirical law with the closed form~\eqref{eq:formula}; the before-training coverage probe and its use to measure over-squashing; input placement as a controlled variable; or the odd-symmetry bound on XOR and the analysis of the delay. Prior work on Ramanujan sparse networks~\citep{Pal2022,Hoang2023,Biswas2024} studies spectral properties of pruned masks; our placement result suggests that, for onset depth, the location of inputs and outputs on the graph can matter as much as its spectrum.
+
+\paragraph{Limitations.} The experiments use small inputs (64 and 30 features), networks of at most 12,180 neurons, one optimiser, and one topology shared by all layers. Equation~\eqref{eq:formula} is derived for scattered inputs on random regular graphs; for structured placements $\dmin$ must be computed from the graph, which is cheap. Full-size MNIST and CIFAR-10 were not tested; they are the first step to check whether the coverage probe remains predictive when features are spatially correlated over larger fields.
+
+\paragraph{Reproducibility.} \sloppy All results are produced by \texttt{nprime onset} in \url{https://github.com/nihalunfc/nprime} (numpy and numba; about 20 minutes on four CPU cores; results in \texttt{docs/results/S1\_onset.json}); figures by \texttt{docs/paper/onset/make\_figs.py}.
+
+\begin{thebibliography}{99}\small
+\bibitem[Alon and Yahav(2021)]{Alon2021} U.~Alon and E.~Yahav. On the bottleneck of graph neural networks and its practical implications. \emph{ICLR}, 2021. arXiv:2006.05205.
+\bibitem[Barcel\'o et~al.(2020)]{Barcelo2020} P.~Barcel\'o, E.~V.~Kostylev, M.~Monet, J.~P\'erez, J.~Reutter and J.~P.~Silva. The logical expressiveness of graph neural networks. \emph{ICLR}, 2020.
+\bibitem[Biswas et~al.(2024)]{Biswas2024} A.~Biswas, S.~A.~Kalra, P.~Mitra and B.~Basu. Sparse neural architectures and deterministic Ramanujan graphs. \emph{ICML}, 2024.
+\bibitem[Deac et~al.(2022)]{Deac2022} A.~Deac, M.~Lackenby and P.~Veli\v{c}kovi\'c. Expander graph propagation. \emph{NeurIPS}, 2022. arXiv:2210.02997.
+\bibitem[Devlin and Sanders(2025)]{Devlin2025} F.~Devlin and J.~Sanders. Dropout neural network training viewed from a percolation perspective. arXiv:2512.13853, 2025.
+\bibitem[Friedman(2008)]{Friedman2008} J.~Friedman. A proof of Alon's second eigenvalue conjecture and related problems. \emph{Mem.\ Amer.\ Math.\ Soc.}\ 195(910), 2008.
+\bibitem[Hoang et~al.(2023)]{Hoang2023} D.~Hoang, S.~Liu, R.~Marculescu and Z.~Wang. Revisiting pruning at initialization through the lens of Ramanujan graph. \emph{ICLR}, 2023.
+\bibitem[Kepner and Robinett(2019)]{Kepner2019} J.~Kepner and R.~Robinett. RadiX-Net: structured sparse matrices for deep neural networks. \emph{IEEE IPDPS Workshops}, 2019.
+\bibitem[Lubotzky et~al.(1988)]{LPS1988} A.~Lubotzky, R.~Phillips and P.~Sarnak. Ramanujan graphs. \emph{Combinatorica} 8:261--277, 1988.
+\bibitem[Pal et~al.(2022)]{Pal2022} B.~Pal, A.~Biswas, S.~Kolay, P.~Mitra and B.~Basu. A study on the Ramanujan graph property of winning lottery tickets. \emph{ICML}, 2022.
+\bibitem[Pasande et~al.(2026)]{Pasande2026} M.~Pasande, M.~Jaworski, J.~Rook and E.~Mocanu. When sparsity breaks connectivity: functional reachability and guided topology dynamics in extreme sparse training. arXiv:2610.17425, 2026.
+\bibitem[Poole et~al.(2016)]{Poole2016} B.~Poole, S.~Lahiri, M.~Raghu, J.~Sohl-Dickstein and S.~Ganguli. Exponential expressivity in deep neural networks through transient chaos. \emph{NeurIPS}, 2016.
+\bibitem[Prabhu et~al.(2018)]{Prabhu2018} A.~Prabhu, G.~Varma and A.~Namboodiri. Deep expander networks: efficient deep networks from graph theory. \emph{ECCV}, 2018.
+\bibitem[Schoenholz et~al.(2017)]{Schoenholz2017} S.~S.~Schoenholz, J.~Gilmer, S.~Ganguli and J.~Sohl-Dickstein. Deep information propagation. \emph{ICLR}, 2017.
+\bibitem[Tanaka et~al.(2020)]{Tanaka2020} H.~Tanaka, D.~Kunin, D.~L.~K.~Yamins and S.~Ganguli. Pruning neural networks without any data by iteratively conserving synaptic flow. \emph{NeurIPS}, 2020.
+\bibitem[Topping et~al.(2022)]{Topping2022} J.~Topping, F.~Di~Giovanni, B.~P.~Chamberlain, X.~Dong and M.~M.~Bronstein. Understanding over-squashing and bottlenecks on graphs via curvature. \emph{ICLR}, 2022.
+\bibitem[You et~al.(2020)]{You2020} J.~You, J.~Leskovec, K.~He and S.~Xie. Graph structure of neural networks. \emph{ICML}, 2020.
+\end{thebibliography}
+
+\end{document}
