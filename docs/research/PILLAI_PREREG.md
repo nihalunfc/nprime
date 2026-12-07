@@ -35,3 +35,10 @@ Labels used in the results: Proven, Known, Reproduced, Numerical (model test), C
 ## Amendment A1 (before the run, 3:58 PM ET)
 
 The model needs the chance of a hit per base, 2U/(p·a), to be small. With U = 16 and tiny bases (a = 2, 3, …) it is above 1, so H2 events are counted only for iterated bases a ≥ 32 (and max ≥ 10⁶), and the expected count is the exact sum Σ 2U/(p·a) over those bases instead of the ln X form. Pairs left with no range drop out. No count had been run when this was added.
+
+## Amendment A2 (after H1–H4 ran, before H5 was computed, 4:20 PM ET)
+
+The H1 census showed that every c with no solution is ≡ 2 (mod 4) (Reble's remark on OEIS A074981: odd c and multiples of 4 are differences of squares). New test H5, written before it was run:
+
+- **Claim (to be proved in PILLAI.md, elementary):** the pairs of perfect powers, not both squares, with difference ≤ C number O(C^{5/6}); so the c ≡ 2 (mod 4) that are differences of perfect powers have density 0, and the numbers that are *not* differences of perfect powers have natural density exactly 1/4.
+- **H5 (occupancy law).** Census of every c ≤ 10⁶, c ≡ 2 (mod 4), values ≤ 10²¹. In 15 log-spaced bins of c over [10³, 10⁶], with λ = (pairs with difference in the bin) / (number of c ≡ 2 mod 4 in the bin), the share of those c that have at least one solution equals 1 − e^{−λ} (independent placement). Pass if |observed − predicted| ≤ 0.03 in every bin. If it fails, check whether residue classes (mod 3, 5, 7, 8) carry different λ.
