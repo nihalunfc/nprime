@@ -15,6 +15,7 @@
   nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
   nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
+  nprime shapes --out shapes/           phase 7E: physical meaning of unusual shapes (tilings, E8, Leech, polytopes, knots, exotic spheres)
   nprime practical --out practical/      phase 7D: N6 in real systems (4G/5G ZC lengths, radar, sonar, codes, diffusers)
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
@@ -165,6 +166,10 @@ def main(argv=None):
     pr = sub.add_parser("practical", help="phase 7D: N6 benchmarked in real systems (figures p01-p05; needs 5,000 zeta zeros)")
     pr.add_argument("--out", default="practical")
     pr.add_argument("--quick", action="store_true")
+    sh = sub.add_parser("shapes", help="phase 7E: physical meaning of unusual shapes (hat/Penrose tilings, E8/Leech, 4D polytopes, knots, exotic spheres)")
+    sh.add_argument("--out", default="shapes")
+    sh.add_argument("--part", choices=["all", "tiling", "e8", "poly"], default="all")
+    sh.add_argument("--quick", action="store_true")
     rs = sub.add_parser("resist", help="phase 7C: why the primes resist a single useful formula (figures r01-r11)")
     rs.add_argument("--out", default="resist")
     rs.add_argument("--quick", action="store_true")
@@ -385,6 +390,19 @@ def main(argv=None):
         from .prime_uses import run as run_uses
         r = run_uses(args.out, quick=args.quick)
         print(f"figures n09-n15 and uses.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "shapes":
+        import time as _t
+        t0 = _t.time()
+        if args.part in ("all", "tiling"):
+            from .shapes_tiling import run as run_t
+            run_t(args.out, quick=args.quick)
+        if args.part in ("all", "e8"):
+            from .shapes_e8 import run as run_e
+            run_e(args.out, quick=args.quick)
+        if args.part in ("all", "poly"):
+            from .shapes_poly import run as run_p
+            run_p(args.out, quick=args.quick)
+        print(f"figures t01-t08, e01-e08, k01-k08 and shapes_*.json in {args.out}/  [{_t.time()-t0:.0f} s]")
     elif args.cmd == "practical":
         from .practical import run as run_practical
         r = run_practical(args.out, quick=args.quick)

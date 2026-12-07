@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\theoremstyle{definition}
+\newtheorem{observation}{Observation}
+\newcommand{\st}[1]{\textsc{#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.12}
+
+\title{What unusual shapes do physically:\\a computational audit of the hat monotile, the Penrose tiling,\\$E_8$, the Leech lattice, four-dimensional polytopes,\\random knots and exotic spheres}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 (v1.0, draft)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Several geometric objects are famous for a mathematical property: the 2023 hat tile covers the plane only aperiodically, $E_8$ and the Leech lattice are the densest sphere packings in 8 and 24 dimensions, the 600-cell is the most symmetric arrangement of 120 points on the 3-sphere, and there are 28 smooth structures on the 7-sphere. We ask, object by object, whether the property does measurable physical work, and answer with open computations checked against theorems and, where available, measured data. (i)~A metatile-substitution generator produces hat patches of up to 54{,}289 tiles that pass congruence and overlap checks and reproduce the hat:anti-hat ratio $\varphi^4$ to $3\times10^{-5}$. Point scatterers at tile centroids give Bragg peaks whose intensity per atom grows linearly with sample size, as for a crystal and the Penrose tiling and unlike a random gas; no two-dimensional lattice indexes more than 25\% of the strong peaks, in line with the rank-4 Fourier module proved by Baake, G\"ahler, Maz\'a\v{c} and Sadun. The number variance in discs grows like the window perimeter (exponent $0.89$ for the hat, $1.00$ for Penrose, $2.42$ for a random gas), so the hat point pattern is hyperuniform within our resolution, which we did not find measured before. (ii)~The vertex tight-binding model on Penrose rhombi has a local zero-mode density $0.0980$--$0.0983$, matching the exact $81-50\tau=0.0983$; a one-orbital-per-tile model of the hat has no zero modes, nearly extended states and GOE-like level spacings ($\langle r\rangle=0.527$), so flat bands on the hat depend on where the orbitals sit. (iii)~Exact diagonalisation of the critical Ising chain in a longitudinal field to $L=20$ gives $m_2/m_1=1.600$--$1.611$ (the $E_8$ value is $\varphi$), and the terahertz masses of CoNb$_2$O$_6$ fit the $E_8$ Perron--Frobenius vector with RMS $0.046$ against $\ge0.27$ for every other Dynkin diagram tested. $E_8$ quantizes with normalised second moment $0.071681\pm0.000008$ and 240 repelling points on $S^7$ assemble into the $E_8$ roots from 38 of 40 random starts. (iv)~We reproduce the non-universal optimality of the 24-cell (energy $5064.95<5065.5$ for $(1+t)^8$), the 600-cell as the attractor of Coulomb and Riesz descent, Frank's icosahedral cluster, and the knotting length $N_0=246$ of equilateral random polygons. (v)~The Kervaire--Milnor orders $|bP_{4k}|$ factor as a power of 2, a Mersenne number and the irregular primes dividing $B_{2k}$; we found no measured physical role for exotic spheres. Every claim is labelled \st{Proven}, \st{Empirical}, \st{Negative} or \st{Speculative}, and all code is open.
+\end{abstract}
+
+\noindent\textbf{Suggested arXiv categories:} cond-mat.stat-mech (primary); math-ph, math.MG, cond-mat.dis-nn. \quad\textbf{Keywords:} aperiodic monotile, quasicrystal diffraction, hyperuniformity, $E_8$, lattice quantization, universal optimality, random knots, exotic spheres.
+
+\section{Introduction}
+Shapes with unusual mathematical properties are often described as ``physically meaningful'' without a test. This paper makes such statements concrete. For each object we name one physical role, build a model small enough to compute exactly or to high precision, and compare with a theorem (to check the code) and, where possible, with measured data (to check the physics). Status labels: \st{Proven} (a cited theorem; we only verify it numerically), \st{Empirical} (measured here on the stated sizes), \st{Negative} (we looked and found a weak or absent effect), \st{Speculative} (proposed in the literature, untested). The study is part of the open N~Prime project~\citep{nprime}; one command, \texttt{nprime shapes}, regenerates every number (about 13 minutes on four cores).
+
+\section{The hat and the Penrose tiling as matter}
+
+\paragraph{Generation.} We port the H/T/P/F metatile substitution of Smith, Myers, Kaplan and Goodman-Strauss~\citep{Smith2023}, following Kaplan's reference implementation. Each patch is checked: every tile has area $2\sqrt3$ in kite-grid units, reflected tiles have the opposite orientation, the union area equals the summed area (no overlaps), and the ratio of unreflected to reflected tiles is $7.33, 6.68, 6.86, 6.850, 6.8543$ for substitution levels 1--5 against $\varphi^4=6.8541$ (\st{Proven}, checked). Penrose rhombus tilings come from de Bruijn's pentagrid with offsets summing to zero.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/fig1_tilings.pdf}
+\caption{(a) A hat patch; red tiles are reflected. (b,c) Diffraction intensity of unit scatterers at hat centroids and at Penrose vertices (Gaussian-tapered windows, unit density). Both show sharp spots; the hat has 6-fold, Penrose 10-fold symmetry.}\label{fig:tilings}
+\end{figure}
+
+\paragraph{Diffraction (Fig.~\ref{fig:tilings}).} We place a unit scatterer at each tile centroid, rescale to unit density and evaluate $|S(\mathbf k)|^2=|\sum_j w_j e^{i\mathbf k\cdot\mathbf r_j}|^2/\sum_j w_j^2$ directly on a $321^2$ grid with a Gaussian taper $w_j$. Along a sequence of growing discs, the brightest spot grows as $N_{\rm eff}^{1.00}$ for the triangular lattice, the hat and Penrose, and as $N_{\rm eff}^{0.28}$ for a Poisson gas of the same density (Fig.~\ref{fig:order}a; \st{Empirical}). Bragg peaks are expected: the hat is pure point diffractive with a rank-4 Fourier module~\citep{BGMS2025}. As a direct check we try every pair of the 14 strongest spots (and their halves and thirds) as a basis of a 2D reciprocal lattice: at most 25\% of the 40 strongest hat spots and 15\% of the Penrose spots fit any one of them, against 100\% for the crystal. A molecular solid with hat-shaped units would thus be a 6-fold quasicrystal, a symmetry not yet seen in any real quasicrystal (\st{Speculative} as a material).
+
+\paragraph{Hyperuniformity.} We count points in $10^4$ random discs per radius (Fig.~\ref{fig:order}b). The variance grows as $R^{\beta}$ with $\beta=0.89$ (hat), $1.00$ (Penrose), $1.10$ (lattice) and $2.42$ (Poisson, whose true value is 2; the excess is window-overlap noise at large $R$). For the three ordered sets $\sigma^2_N(R)/R$ stays bounded between 0.25 and 0.7 with no trend (slopes $-0.008$, $-0.0003$ and $+0.003$ per unit $R$). The hat centroids are therefore hyperuniform of class~I within our resolution (\st{Empirical}). We did not find a previous measurement for the hat. Because the hat's window in the cut-and-project description has a fractal boundary of dimension $\log(2+\sqrt3)/(2\log\tau)\approx1.368$~\citep{BGMS2025}, a weak anomaly in the exponent is possible; our data cannot detect one.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/fig2_order.pdf}
+\caption{(a) Intensity per atom at the brightest spot vs effective sample size (fitted slopes in brackets): slope 1 means Bragg peaks. (b) Number variance in discs: perimeter scaling ($\beta\approx1$) for the ordered sets, area scaling for the random gas. (c) Zero-energy states of the Penrose vertex model: counting all sites overestimates because the cut edge adds dangling sites; the local density away from the edge matches $81-50\tau$.}\label{fig:order}
+\end{figure}
+
+\paragraph{Electrons.} On Penrose rhombi (sites at vertices, unit hopping along edges) the exact zero-mode fraction is $81-50\tau\approx0.0983$~\citep{DayRoberts2020}. Counting null eigenvectors of finite discs gives $0.100$--$0.104$, rising with size; the local density of zero modes within $0.8R$ of the centre gives $0.0980, 0.0983, 0.0979$ for 1{,}556 to 6{,}196 sites (Fig.~\ref{fig:order}c; \st{Empirical} check of \st{Proven}). For the hat we use one orbital per tile, with hopping between tiles that share an edge (a molecular crystal). This graph has degree 4--6 in the bulk (mean 5.4), no zero modes, eigenstates with correlation dimension $D_2=1.82$ (triangular lattice $1.95$, Anderson-disordered lattice $0.94$, same sizes) and a level-spacing ratio $\langle r\rangle=0.527$, close to the GOE value $0.531$. Schirmann et al.~\citep{Schirmann2024} placed orbitals on tile vertices and found a macroscopic number of zero modes; the two results together show that zero modes on the hat come from the vertex graph and are not a property of the tile shape (\st{Empirical}, \st{Negative} for flat bands in the tile model).
+
+\paragraph{Configurational entropy.} The number of distinct graph neighbourhoods of radius $d$ (positions and the 24 orientation classes) is 114, 294, 636, 1{,}062, 1{,}546, 2{,}080 for $d=1,\dots,6$. The count at $d=1$ is the same for 2{,}320 and 25{,}761 sampled centres (finite local complexity) and the growth is polynomial ($\approx d^{1.8}$), so the hat has zero entropy per tile, like a crystal and unlike a random tiling (\st{Empirical}).
+
+\section{$E_8$ and the Leech lattice}
+
+\paragraph{$E_8$ masses in a magnet.} Zamolodchikov~\citep{Zamolodchikov1989} showed that the critical transverse-field Ising chain perturbed by a small longitudinal field $h_z$ has eight stable particles whose masses form the Perron--Frobenius eigenvector of the $E_8$ Dynkin diagram: $m_n/m_1=1,\ \varphi,\ 1.989,\ 2.405,\ 2.956,\ 3.218,\ 3.891,\ 4.783$. Among $A_6$--$A_{10}$, $D_6$--$D_{10}$, $E_6$, $E_7$, $E_8$ only $E_8$ has $m_2/m_1=\varphi$ (\st{Proven}). We diagonalise $H=-\sum Z_iZ_{i+1}-\sum X_i-h_z\sum Z_i$ in the zero-momentum sector (validated against full diagonalisation at $L=8$ to $10^{-14}$) for $L=12$--$20$ (Fig.~\ref{fig:e8}a). Where the finite-size drift between $L=18$ and $20$ is below $0.3\%$ ($h_z\ge0.15$), $m_2/m_1=1.600$--$1.611$, within 1\% of $\varphi$, and $m_1\propto h_z^{0.530}$ (theory $8/15$). At $h_z\le0.1$ a flipped-magnetisation state drops below $m_2$ on these lengths, and a linear extrapolation to $h_z\to0$ (1.632) is not reliable (\st{Empirical}).
+
+The terahertz peaks of CoNb$_2$O$_6$ at 4.75~T labelled $m_1$--$m_6$ by Amelin et al.~\citep{Amelin2020} (0.16, 0.26, 0.32, 0.40, 0.47, 0.51~THz) fit the $E_8$ ratios with RMS $0.046$ ($\chi^2=1.4$ for 5 ratios with $\pm0.005$~THz reading error); the next best diagrams are $D_8$ (RMS $0.267$), $E_7$ ($0.366$) and $E_6$ ($0.675$) (Fig.~\ref{fig:e8}b; \st{Empirical}). The first observation of $m_2/m_1\approx\varphi$ is Coldea et al.~\citep{Coldea2010}; $E_8$ spectra were also reported in BaCo$_2$V$_2$O$_8$~\citep{Zhang2020,Zou2021}, whose values we could not read as numbers and did not use.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/fig3_e8.pdf}
+\caption{(a) $m_2/m_1$ from exact diagonalisation (dashed: $\varphi$). (b) Measured CoNb$_2$O$_6$ mass ratios~\citep{Amelin2020} against the Perron--Frobenius vectors of $E_8$, $E_7$, $D_8$. (c) Normalised second moment of lattice quantizers (Monte Carlo, $4\times10^6$ samples).}\label{fig:e8}
+\end{figure}
+
+\paragraph{$E_8$ as a quantizer.} With the Conway--Sloane nearest-point decoders~\citep{ConwaySloane} we estimate the normalised second moment $G$: $0.083332(13)$ for $\mathbb Z^8$, $0.076597(14)$ for $D_4$, $0.075921(10)$ for $D_8$ and $0.071681(8)$ for $E_8$, all within $0.5\sigma$ of the published values $1/12$, $0.0766032$ and $0.0716821$ (Fig.~\ref{fig:e8}c). On an additive white Gaussian noise channel at equal volume per point the $E_8$ gain over $\mathbb Z^8$ is $1.47$, $1.77$ and $2.01$~dB at symbol error rates $10^{-2}$, $10^{-3}$, $10^{-4}$, below the nominal $3.01$~dB because $E_8$ has 240 nearest neighbours (\st{Empirical} check of \st{Proven}). This is the property exploited by QuIP\#~\citep{QuIPsharp}, which compresses large language model weights with $E_8$-based codebooks.
+
+\paragraph{Self-assembly on $S^7$.} 240 points with Riesz $s=6$ repulsion, relaxed by L-BFGS from 40 random starts, reach the $E_8$ root energy in 38 cases, with the full $E_8$ angle set (56 contacts per point). The $E_8$ roots are universally optimal~\citep{CohnKumar2007,CKMRV2022}, so the minimum is known; what is measured is the basin: 2 of 40 starts (5\%) end in a stable trap $2.0\times10^{-3}$ above $E_8$ with minimal angle $45.9^\circ$ that survives a $10^{-3}$ kick (\st{Empirical}).
+
+\paragraph{Leech lattice.} From the extended Golay code (weight enumerator $1, 759, 2576, 759, 1$) we build $97{,}152+98{,}304+1{,}104=196{,}560$ distinct minimal vectors of norm 32; for 3{,}000 sampled vectors the inner products with all others take only the values $0,\pm8,\pm16,\pm32$ with identical distribution (\st{Proven}, checked). The Golay code was flown on Voyager; Leech's appearance in bosonic string theory and moonshine is mathematics with no experiment (\st{Speculative} as physics).
+
+\section{Polytopes, clusters, knots and exotic spheres}
+
+\paragraph{600-cell and 24-cell.} 120 points on $S^3$ relaxed under Coulomb and Riesz $s=2,4$ energies reach the 600-cell from 12 of 12 random starts (universally optimal~\citep{CohnKumar2007}); for the Gaussian $e^{-3r^2}$ all 12 starts end in the same other minimum $1.57\times10^{-4}$ above, although the 600-cell is still locally stable there (\st{Empirical}). For 24 points we reproduce Cohn, Conway, Elkies and Kumar~\citep{CCEK2007}: the 24-cell ($D_4$ roots) is beaten for $(1+t)^k$ with $k=8$--$13$ and for $e^{6t}$, with energy $5064.95$ against $5065.5$ for $k=8$, the values in their paper; it wins for Riesz $s=1,2,4,8$ and Gaussians $a\le2$ and $a\ge4$ (Fig.~\ref{fig:poly}a).
+
+\paragraph{Icosahedral order.} Frank~\citep{Frank1952} argued that icosahedral clusters frustrate crystallisation. The relaxed Lennard-Jones 13-atom icosahedron has energy $-44.326801$; the fcc cuboctahedron ($-40.884$) and hcp anticuboctahedron ($-40.921$) both relax into the icosahedron after a $0.02\sigma$ kick. In a 256-atom one-component LJ liquid (Metropolis, density 0.95, $T=2.0\to0.5$) the share of 5-fold (1551) bonds rises from 0.15 to 0.19--0.25 while crystal-like (1421/1422) bonds stay near 0.08, but the trend is noisy and complete icosahedra stay below 1\% (\st{Negative}/weak). The 600-cell is the unfrustrated icosahedral packing on curved space~\citep{Nelson1983}.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/fig4_poly_knots.pdf}
+\caption{(a) Relative energy gap between the 24-cell and the best descent minimum for each potential; red: the 24-cell is beaten. (b) Probability that a random closed polygon has knot determinant 1, with fits $Ce^{-N/N_0}$.}\label{fig:poly}
+\end{figure}
+
+\paragraph{Random knots.} Knot types are identified by the determinant $|\Delta(-1)|$ of the colouring matrix of a random projection (validated on unknot, trefoil, figure-eight). Equilateral random polygons (crankshaft moves) remain determinant-1 with probability $1.06\,e^{-N/245.5}$ (through the origin: $N_0=259.9$), against $246.5$ and $259.3$ in the literature~\citep{Xiong2021}; Gaussian polygons give $N_0=291$ (Fig.~\ref{fig:poly}b). Beads of radius $0.25$ at the vertices of 100-segment polygons cut the knotting probability from 0.28 to 0.006, the same direction as DNA, whose knotting falls when low salt widens its effective diameter~\citep{Rybenkov1993} (\st{Empirical}; the DNA comparison is qualitative).
+
+\paragraph{Exotic spheres and primes.} The group of homotopy spheres bounding parallelisable manifolds has order $|bP_{4k}|=a_k\,2^{2k-2}(2^{2k-1}-1)\,\mathrm{num}(B_{2k}/4k)$, $a_k=1$ for even $k$ and $2$ for odd $k$~\citep{KervaireMilnor1963}. Table~\ref{tab:bp} lists exact values. For $2\le k\le20$ the odd part is a Mersenne number times exactly the primes of $\mathrm{num}(B_{2k})$ that do not divide $k$, and each of those is irregular. $|bP_{4k}|$ is a perfect number for $k=2,4$ and twice one for $k=3,7$, exactly when $2^{2k-1}-1$ is prime and the Bernoulli part is 1. These are restatements of known theorems, collected in one place (\st{Proven}). The proposed physical roles (gravitational anomalies~\citep{Witten1985}, exotic smoothness in gravity) make no measurement we could find (\st{Speculative}).
+
+\begin{table}[t]\centering\small
+\begin{tabular}{rrrll}\toprule
+$k$ & dim & $|bP_{4k}|$ & Mersenne part & Bernoulli (irregular) part\\\midrule
+2 & 7 & 28 & $7$ (prime) & 1\\
+3 & 11 & 992 & $31$ (prime) & 1\\
+4 & 15 & 8128 & $127$ (prime) & 1\\
+5 & 19 & 261632 & $511=7\cdot73$ & 1\\
+6 & 23 & 1448424448 & $2047=23\cdot89$ & 691\\
+7 & 27 & 67100672 & $8191$ (prime) & 1\\
+8 & 31 & 1941802827776 & $32767=7\cdot31\cdot151$ & 3617\\
+9 & 35 & 753623571759104 & $131071$ (prime) & 43867\\
+10 & 39 & 23998307331473408 & $524287$ (prime) & $283\cdot617$\\
+11 & 43 & 341653284209033216 & $2097151=7^2\cdot127\cdot337$ & $131\cdot593$\\
+12 & 47 & 8316321134799694594048 & $8388607=47\cdot178481$ & $103\cdot2294797$\\\bottomrule
+\end{tabular}
+\caption{Orders of $bP_{4k}$ (Kervaire--Milnor), exact. The rest of the factor is a power of 2.}\label{tab:bp}
+\end{table}
+
+\section{Discussion}
+Three kinds of answer came out. \emph{The property does physical work, measurably}: $E_8$ fixes the mass spectrum of a real magnet; $E_8$ is the best known 8-dimensional quantizer and is used for this today; aperiodic order (hat, Penrose) produces Bragg diffraction and hyperuniform density fluctuations; thickness controls knotting. \emph{The property is reached by simple physics}: repelling particles assemble $E_8$ on $S^7$ and the 600-cell on $S^3$ from most random starts, and the LJ$_{13}$ icosahedron is the only stable 13-atom cluster we found, but traps exist (5\% for $E_8$, all starts for one Gaussian on $S^3$), and the 24-cell is not universally optimal. \emph{No measurable role was found}: exotic spheres, the Leech lattice as physics, and flat bands of the hat in a tile-orbital model. The new measurements are the hyperuniformity of the hat centroids, the tile-orbital spectrum of the hat, the $E_8$ basin statistics and the Gaussian trap on $S^3$; all other numbers reproduce published theorems or data. A material test of the hat would be a molecular monolayer with hat-shaped units, whose diffraction should need four indices with 6-fold symmetry.
+
+\paragraph{Limitations.} Finite patches (up to $1.7\times10^4$ scatterers, 6{,}196 sites); exact diagonalisation only to $L=20$; the liquid simulation is short and one-component; the DNA comparison is qualitative; hyperuniformity exponents carry an uncertainty of about $\pm0.1$.
+
+\paragraph{Data and code.} \url{https://github.com/nihalunfc/nprime}: \texttt{nprime shapes}, modules \texttt{hatgen}, \texttt{shapes\_tiling}, \texttt{shapes\_e8}, \texttt{shapes\_poly}; results in \texttt{docs/results/shapes/}; this paper's figures by \texttt{docs/paper/shapes/make\_figs.py}. Code MIT, text and figures CC BY 4.0. Parts of the code and text were drafted with the help of an AI assistant (Claude, Anthropic); all numbers were produced by the open code.
+
+\begin{thebibliography}{99}\small
+\bibitem{nprime} N.~V. Sulaiman, \emph{N Prime: open code and results}, \url{https://github.com/nihalunfc/nprime} (2026).
+\bibitem{Smith2023} D.~Smith, J.~S. Myers, C.~S. Kaplan, C.~Goodman-Strauss, An aperiodic monotile, \emph{Combinatorial Theory} 4 (2024); arXiv:2303.10798.
+\bibitem{BGMS2025} M.~Baake, F.~G\"ahler, J.~Maz\'a\v{c}, L.~Sadun, Diffraction of the Hat and Spectre tilings and some of their relatives, arXiv:2502.03268.
+\bibitem{DayRoberts2020} E.~Day-Roberts, R.~M. Fernandes, A.~Kamenev, Nature of protected zero-energy states in Penrose quasicrystals, \emph{Phys. Rev. B} (2020); arXiv:2004.12291.
+\bibitem{Schirmann2024} J.~Schirmann, S.~Franca, F.~Flicker, A.~G. Grushin, Physical properties of an aperiodic monotile with graphene-like features, chirality, and zero modes, \emph{Phys. Rev. Lett.} 132, 086402 (2024).
+\bibitem{Zamolodchikov1989} A.~B. Zamolodchikov, Integrals of motion and S-matrix of the (scaled) $T=T_c$ Ising model with magnetic field, \emph{Int. J. Mod. Phys. A} 4, 4235 (1989).
+\bibitem{Coldea2010} R.~Coldea et al., Quantum criticality in an Ising chain: experimental evidence for emergent $E_8$ symmetry, \emph{Science} 327, 177 (2010).
+\bibitem{Amelin2020} K.~Amelin, J.~Engelmayer, J.~Viirok, U.~Nagel, T.~R\~o\~om, T.~Lorenz, Z.~Wang, Experimental observation of quantum many-body excitations of $E_8$ symmetry in the Ising chain ferromagnet CoNb$_2$O$_6$, \emph{Phys. Rev. B} 102, 104431 (2020); arXiv:2006.12956.
+\bibitem{Zhang2020} Z.~Zhang et al., \emph{Phys. Rev. B} 101, 220411(R) (2020); arXiv:2005.13772.
+\bibitem{Zou2021} H.~Zou et al., $E_8$ spectra of quasi-one-dimensional antiferromagnet BaCo$_2$V$_2$O$_8$ under transverse field, \emph{Phys. Rev. Lett.} 127, 077201 (2021); arXiv:2005.13302.
+\bibitem{ConwaySloane} J.~H. Conway, N.~J.~A. Sloane, \emph{Sphere Packings, Lattices and Groups}, 3rd ed., Springer (1999).
+\bibitem{QuIPsharp} A.~Tseng, J.~Chee, Q.~Sun, V.~Kuleshov, C.~De~Sa, QuIP\#: even better LLM quantization with Hadamard incoherence and lattice codebooks, arXiv:2402.04396 (2024).
+\bibitem{CohnKumar2007} H.~Cohn, A.~Kumar, Universally optimal distribution of points on spheres, \emph{J. Amer. Math. Soc.} 20, 99 (2007).
+\bibitem{CKMRV2022} H.~Cohn, A.~Kumar, S.~D. Miller, D.~Radchenko, M.~Viazovska, Universal optimality of the $E_8$ and Leech lattices and interpolation formulas, \emph{Ann. Math.} 196 (2022).
+\bibitem{CCEK2007} H.~Cohn, J.~H. Conway, N.~D. Elkies, A.~Kumar, The $D_4$ root system is not universally optimal, \emph{Experiment. Math.} 16 (2007); arXiv:math/0607447.
+\bibitem{Frank1952} F.~C. Frank, Supercooling of liquids, \emph{Proc. R. Soc. A} 215, 43 (1952).
+\bibitem{Nelson1983} D.~R. Nelson, Order, frustration, and defects in liquids and glasses, \emph{Phys. Rev. B} 28, 5515 (1983).
+\bibitem{Xiong2021} A.~Xiong, A.~J. Taylor, M.~R. Dennis, S.~G. Whittington, Knot probabilities in equilateral random polygons, \emph{J. Phys. A} (2021), doi:10.1088/1751-8121/ac1fc2; arXiv:2108.07197.
+\bibitem{Rybenkov1993} V.~V. Rybenkov, N.~R. Cozzarelli, A.~V. Vologodskii, Probability of DNA knotting and the effective diameter of the DNA double helix, \emph{PNAS} 90, 5307 (1993).
+\bibitem{KervaireMilnor1963} M.~A. Kervaire, J.~W. Milnor, Groups of homotopy spheres I, \emph{Ann. Math.} 77, 504 (1963).
+\bibitem{Witten1985} E.~Witten, Global gravitational anomalies, \emph{Commun. Math. Phys.} 100, 197 (1985).
+\end{thebibliography}
+\end{document}
