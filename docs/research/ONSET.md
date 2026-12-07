@@ -2,7 +2,7 @@
 
 Side study of N Prime. Nihal Vellaramkallingal Sulaiman, Independent Researcher. First run 7 December 2026.
 
-Code: `nprime onset --out DIR` (nprime/onset.py, nprime/onset_figs.py; ~19 min on 4 cores; `--quick` ~1 min;
+Code: `nprime onset --out DIR` (nprime/onset.py, nprime/onset_figs.py; ~19 min on 4 cores plus ~40 min for O9; `--quick` ~1 min;
 `--raw raw.json` = figures only). Numbers: [docs/results/S1_onset.json](../results/S1_onset.json).
 Figures: docs/figures/onset s01–s07. Tests: tests/test_onset.py.
 
@@ -39,6 +39,7 @@ Labels: **Proven** (a short argument given here), **Measured** (computed here; c
 | R8 | XOR of two inputs | Without biases, XOR stays at chance at every depth, even with both inputs wired straight into the read-out (52%). A bias-free tanh network and a linear read-out of it are odd functions, f(−x) = −f(x), while XOR(x_i, x_j) = sign(x_i x_j) is even, so no depth can fit it. With biases it switches on one layer after the first read-out neuron can see both inputs: pair (0, 10) joint cone 7 → onset 8 (99%); pair (0, 1) joint cone 5 → onset 6 (99%). | Proven (no-bias), Measured (onset) |
 | R9 | Fresh wiring per layer | A new random 6-regular graph in every layer (the layered sparse MLP of X-Nets / RadiX-Nets) reaches the same read-out one layer sooner (first path at 2 layers; tied graph 3), and the onset moves with it: 95.2% at 2 layers. The law applies with the layered distance. | Measured |
 | R10 | Upper edge of the window | Above onset the window closes where mean-field signal propagation predicts (Poole et al. 2016; Schoenholz et al. 2017). tanh gain 1 (χ₁ = 1.00, edge of chaos): 96% at 32 layers. Ordered (gain 0.5, χ₁ = 0.25): 97% at 16, 8% at 32. Chaotic: gain 2 → 69%, gain 3 → 22%, gain 4 → 11% at 32 layers. ReLU stays at 90–97% to 32 layers at all three gains with Adam. | Measured, consistent with established theory |
+| R11 | Why XOR is one layer late (O9) | 10 input pairs × 3 seeds, distractor inputs zeroed. At the joint-cone depth J, 10 of 30 runs succeed (>90%); at J+1, 24 of 30. The number of read-out neurons seeing both inputs (1 to 12) does not predict success. The initial sensitivity of the read-out to both inputs does (AUC 0.80 over 60 runs; 23 of 31 runs above 10⁻⁴ succeed, 3 of 16 below 10⁻⁵). Median sensitivity rises ~28× from J to J+1. At J the two signals arrive only along shortest paths, as products of J random weights and tanh′ factors; at J+1 every walk that pauses once at a self-link also arrives (J+1 per shortest path) and the signals add. Mainly an optimisation bottleneck: pair (0, 10) reaches 95.8% at J with 150 epochs, 98.5% with distractors removed. | Measured |
 
 So the trainable depth of a sparse network is a window [L*, L_max]: L* is set by the wiring (light cone, R2–R3),
 L_max by the initialisation (signal propagation, R10). For the X8 network the window runs from 3 layers to at least 32 at gain 1;
@@ -53,8 +54,8 @@ at gain 3 accuracy is already down to 84% at 16 layers.
    onset depth: the read-out is reached by only a part of the input field.
 3. **XOR is impossible for any bias-free tanh network (R8)**, independent of wiring. The X8 setting had no biases,
    so it could learn digits but would never have learned an interaction with that symmetry.
-4. **XOR needs one layer more than contact (R8).** At the joint-cone depth 22 of 64 read-out neurons already see
-   both inputs, yet accuracy is 50%; one layer later it is 99%. Not explained yet.
+4. **XOR needs one layer more than contact (R8, explained in R11).** At the joint-cone depth 22 of 64 read-out
+   neurons already see both inputs, yet accuracy is 50%; one layer later it is 99%.
 
 ## Literature and what is new
 
@@ -100,7 +101,7 @@ follow-up.
 ## Next
 
 - MNIST and CIFAR-10 at 28×28 / 32×32 on nihal's machine or a GPU, to check R3 and R5 at scale.
-- Explain the XOR delay (R8, flag 4).
+- Paper: docs/paper/onset (arXiv-ready, cs.LG).
 - A placement rule: which input layout minimises L* for a given graph (links R4 to the H-E1 layout question in
   [EMERGENCE.md](EMERGENCE.md)).
 - Pruned real networks: compute L* layer by layer from the pruned mask and compare with layer collapse.

@@ -565,7 +565,7 @@ def study(quick=False):
     QUICK["on"] = quick
     out = {}
     for key, fn in (("O1", o1_replicate), ("O6", o6_layered), ("O7", o7_tasks), ("O4", o4_coverage),
-                    ("O3", o3_size_degree), ("O5", o5_window), ("O8", o8_xor)):
+                    ("O3", o3_size_degree), ("O5", o5_window), ("O8", o8_xor), ("O9", o9_xor_delay)):
         t = time.time()
         out[key] = fn(quick)
         out[key]["seconds"] = round(time.time() - t, 1)
@@ -617,3 +617,69 @@ def o8_xor(quick=False):
     res["direct"] = {"no bias": run(H, 1, tk, out, epochs=40), "bias": run(H, 1, tk, out, epochs=40, bias=True)}
     print(f"  O8 direct wiring, 1 layer: {res['direct']}", flush=True)
     return res
+
+
+def _xor_sensitivity(net, a, b, X, out, e=0.3):
+    """Finite-difference sensitivity of the read-out states to inputs a and b at initialisation:
+    max over read-out neurons of mean|dh/da| * mean|dh/db|."""
+    def h(da, db):
+        Z = X.copy()
+        Z[:, a] += da
+        Z[:, b] += db
+        return net.forward(Z)[0][-1][out]
+    h00, ha, hb = h(0, 0), h(e, 0), h(0, e)
+    sa = np.abs(ha - h00).mean(1)
+    sb = np.abs(hb - h00).mean(1)
+    return float((sa * sb).max())
+
+
+def o9_xor_delay(quick=False):
+    """Why does XOR (with biases) switch on one layer after the joint cone? Ten input pairs on the O7 graph,
+    chosen by how many read-out neurons see both inputs at the joint-cone depth J (k = 1, 2-5, >= 10).
+    Distractor inputs are zeroed (clean task), so only the geometry of the two inputs matters.
+    Three seeds at depth J and at J+1; sensitivity of the read-out to each input at initialisation."""
+    n = 4096
+    G = random_regular(n, 4, 21)
+    inp = np.arange(64)
+    out = readout_set(G, inp)
+    D = distances_from(G, inp)[:, out]
+    Dall = distances_from(G, inp)
+    DR = set_distance(G, out)
+    rng = np.random.default_rng(5)
+    pairs = {}
+    for a in range(64):
+        for b in range(a + 1, 64):
+            Jv = np.max(D[[a, b]], axis=0)
+            J = int(Jv.min())
+            pairs[(a, b)] = (J, int((Jv == J).sum()))
+    sel = []
+    for lo, hi, m in ((1, 1, 4), (2, 5, 4), (10, 99, 2)):
+        c = [p for p, (J, k) in pairs.items() if lo <= k <= hi]
+        rng.shuffle(c)
+        sel += c[:m]
+    if quick:
+        sel = sel[:1]
+    seeds = (0,) if quick else (0, 1, 2)
+    rows = []
+    for a, b in sel:
+        J, k = pairs[(a, b)]
+        tk = list(task(f"xor{a}_{b}"))
+        for i in (0, 2):
+            Z = np.zeros_like(tk[i])
+            Z[:, [a, b]] = tk[i][:, [a, b]]
+            tk[i] = Z
+        tk = tuple(tk)
+        meet = np.maximum(Dall[a], Dall[b])
+        row = dict(a=a, b=b, J=J, k=k, k_next=int((np.max(D[[a, b]], axis=0) <= J + 1).sum()),
+                   meeting_nodes=int((meet + DR <= J).sum()))
+        for L in (J, J + 1):
+            accs, ss = [], []
+            for s in seeds:
+                net = SparseNet([G] * L, inp, out, 2, bias=True, seed=s)
+                ss.append(_xor_sensitivity(net, a, b, tk[0][:200], out))
+                accs.append(run(G, L, tk, out, bias=True, epochs=40, seed=s))
+            row[f"L{L - J}"] = dict(acc=accs, sens=ss)
+        rows.append(row)
+        print(f"  O9 xor{a}_{b} J={J} k={k}: at J " + " ".join(f"{x:.2f}" for x in row["L0"]["acc"]) +
+              " | at J+1 " + " ".join(f"{x:.2f}" for x in row["L1"]["acc"]), flush=True)
+    return dict(rows=rows)
