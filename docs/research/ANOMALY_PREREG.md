@@ -84,3 +84,24 @@ Zeta-zero statistics against GUE: the Odlyzko tables cannot be downloaded from
 the cloud session and computing enough high zeros does not fit the time
 available. Known finite-height corrections (Bogomolny et al. 2006) were
 already reproduced in study 7D.
+
+## Amendment 1 (before any discovery or held-out window was inspected)
+
+A sanity run on [10^9, 10^9 + 2 * 10^8), which is outside both window sets,
+showed that the counting code is exact (identical to a brute-force count) and
+that the unnormalised first-cumulant model does not sum to the prime count:
+sum_g S(0,g)/L^2 exp(-A(g)/L) exceeds 1/L by a factor of about 1 + log(L)/L,
+which is the same order as the Lemke Oliver-Soundararajan effect itself. The
+Tier 2 predictions are therefore defined as conditional (shape) predictions,
+with the observed block totals as normalisers:
+
+* T2-gaps: pred_b(g) = n_b * P(g), with P(g) the model normalised over all
+  g <= 1600, n_b the number of consecutive pairs starting in block b.
+* T2-residues: pred_b(a, b) = n_b(a) * P(b | a), with the conditioned model
+  normalised over g for each starting residue a.
+* T2-lag1: pred_b(g1, g2) = n_b(g1) * n_b(g2) / n_b * R(g1, g2), where
+  R = [S(0,g1,g1+g2) exp(-A3/L) / L^3] * (1/L) / ([S(0,g1) exp(-A(g1)/L) / L^2]
+  [S(0,g2) exp(-A(g2)/L) / L^2]) is the model's correlation ratio (normalising
+  constants cancel to first order).
+
+Tier 1 is unchanged. The decision rule is unchanged.
