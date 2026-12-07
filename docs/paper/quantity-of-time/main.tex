@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem*{status}{Status}
+
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\NT}{N_T}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+
+\input{numbers.tex}
+\input{table.tex}
+
+\title{How much time is there?\\[4pt]\large Counting distinguishable instants in clocks, emergent systems and the primes}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Entropy counts distinguishable states. I propose that the quantity of time be counted the same way, as the number of instants a system can tell apart, $\NT=e^{I(t;X_t)}$, where $I$ is the information that the system's state $X_t$ carries about a uniformly chosen moment $t$ of its history (for a Page--Wootters history state, $e^{E}$, with $E$ the clock--universe entanglement). This turns ``how much time has passed'' into a computable number and gives a single scale on which my earlier entropic-time model, record-based time, emergence onsets and the primes can be compared. Four laws follow. (i) A system with no memory, or one in equilibrium, has $\NT=O(1)$ for ever; an unbiased counter tells exactly $\EqLimit$ instants apart however long it runs. (ii) A clock that only counts a fluctuating current has $\NT\simeq\sqrt{J^2T/4\pi D}\le\sqrt{\Sigma/4\pi\kB}$, where $\Sigma$ is the entropy produced: time grows as the square root of entropy. (iii) A clock that keeps records has $\NT=1+Np$ (quantum) or $(N{+}1)e^{-h(p)/p}$ (classical): time grows linearly with entropy, and the entropic-time law $S=\kB n\ln x$ is exactly $\NT-1=S/\kB\ln x$. (iv) The primes are a deterministic record clock with $\NT/\pi(N)\to e^{\gamma-1}$ (under Hardy--Littlewood), measured to $10^{30}$. Emergence is the same count at its first step: a phenomenon appears when one alternative becomes distinguishable, about one nat of relative entropy. This gives the onset rule $N^*\propto\varepsilon^{-(2\beta+\gamma)}$ (Curie--Weiss, exactly: $\CWkl$, with the twin test and the one-nat test equal up to a constant; percolation: $\PercSNR$), shows that the arrow of time is a $\SigmaArrow$-nat event at every bias while a counting clock needs about $\SigmaTwo$ nats to tell two instants apart (direction comes before duration), and shows that the arithmetic of the primes becomes visible within about two gaps (single gaps need about 64) through residue memory worth $\ln\frac{q}{q-1}$ nats per gap for each small prime $q$, against the single-gap entropy deficit $D=0.0696$ nats found by Kerr. All results are computed exactly or verified by a second independent method; each is labelled proven, conditional, numerical or speculative.
+\end{abstract}
+
+\section{The question}
+
+Physics measures entropy with a count: $S=\kB\ln W$, the logarithm of the number of distinguishable microstates~\citep{Boltzmann1877,Shannon1948}. Time is measured with a clock, and a clock reading has no comparable count behind it. The question ``how much time is there?'' therefore has no standard answer, even in principle. In 2021 I proposed a minimal universe, one particle in a closed cavity with $x+1$ places, in which time is identified with change and the entropy of the particle's history grows as $S=\kB n\ln x$ after $n$ changes~\citep{Sulaiman2026a}. Elapsed time is then accumulated history entropy, $\tau=S/\kB\ln x$. A companion study defined \emph{record time}, the number of distinguishable instants of a Page--Wootters history state, and found that it grows as $1+Np$ when each tick leaves a record with probability $p$~\citep{Sulaiman2026b}. Separately, my studies of emergence found that a new collective phase becomes visible at a size $N^*\propto\varepsilon^{-(2\beta+\gamma)}$ at distance $\varepsilon$ from threshold~\citep{Sulaiman2026c}, and my studies of the primes measured how much order the prime gaps carry~\citep{Kerr2026,Sulaiman2026e}.
+
+This letter puts these results on one scale. I define the quantity of time as a count of distinguishable instants (Sec.~\ref{sec:def}), derive how that count grows with entropy for each kind of memory a system can have (Sec.~\ref{sec:laws}), treat emergence as the first step of the same count (Sec.~\ref{sec:emergence}), and apply both to the primes (Sec.~\ref{sec:primes}). Proofs, the numerical methods and all tables are in the Supplement.
+
+\section{Definition}\label{sec:def}
+
+\begin{definition}[Quantity of time]
+Let a system's accessible state at time $t$ be $X_t$, and let $t$ be uniform over a history $[0,T]$ (or over ticks $0,\dots,N$). The number of distinguishable instants in the history is
+\begin{equation}
+\NT=e^{I(t;X_t)},\label{eq:NT}
+\end{equation}
+with $I$ the mutual information in nats. For a closed quantum universe in the Page--Wootters form $\ket\Psi=\sum_t\ket t_C\ket{\psi_t}/\sqrt{N+1}$, the corresponding count is $e^E$, $E=S(\rho_C)$; by Holevo's bound $\NT\le e^E$ for every measurement on the universe.
+\end{definition}
+
+$\NT$ runs from 1 (nothing tells any moment from any other) to the number of moments. It is the time-analogue of $W$: entropy is the logarithm of the number of states that can be told apart, and $\ln\NT$ is the logarithm of the number of moments that can be told apart. The two are linked because telling moments apart requires the state to change in a way that is remembered, and remembering costs entropy. The rest of the letter measures that exchange rate.
+
+\section{Four laws for the quantity of time}\label{sec:laws}
+
+\paragraph{(L0) No memory: time stops.} If $X_t$ takes at most $d$ values, $\NT\le d$. If $X_t$ relaxes to equilibrium, $I(t;X_t)\to0$ as $T\to\infty$ because almost every moment is in equilibrium. In my cavity, read from the particle's position alone, $\NT$ falls from 2 after one change to $1.0003$ after $10^4$ (Fig.~\ref{fig:quantity}a). An unbiased counter, the net displacement of a walk with equal forward and backward rates, does better but only by a constant: its law is scale-free, so $\NT$ approaches a universal value $\EqLimit$ however long it runs (exact sum at activity $10^5$: $1.14208$; continuum integral: $1.14218$). \lab{Proven; constant numerical}
+
+\paragraph{(L1) Counting: time grows as the square root of entropy.} Let the clock keep one integer, a current $K_t$ of a Markov jump process with mean $Jt$ and variance $2Dt$ (for example a driven ring with rates $a$ forward, $b$ back: $J=a-b$, $2D=a+b$).
+
+\begin{proposition}\label{prop:counter}
+As $T\to\infty$,
+\begin{equation}
+\NT=\sqrt{\frac{J^2T}{4\pi D}}\,\bigl(1+o(1)\bigr)\ \le\ \sqrt{\frac{\Sigma}{4\pi\kB}},\qquad \NT\le\sqrt{\frac{A}{2\pi}},\label{eq:sqrt}
+\end{equation}
+where $\Sigma$ is the entropy produced and $A$ the number of jumps (activity) over the history.
+\end{proposition}
+
+The equality is the Bayesian asymptotics of mutual information for a locally asymptotically normal family~\citep{ClarkeBarron1990}, $I=H(t)+\E\ln\sqrt{\mathcal I(t)}-\frac12\ln2\pi e$, with Fisher information $\mathcal I(t)=J^2/2Dt$. The two bounds are the thermodynamic~\citep{BaratoSeifert2015,Gingrich2016} and kinetic~\citep{DiTerlizzi2019} uncertainty relations, $J^2/D\le\sigma/\kB$ and $J^2/D\le2a$. Exact computation (the law of $K_t$ by FFT of its characteristic function, $2000$ moments) agrees with Eq.~\eqref{eq:sqrt} to $1\%$ at $A=10^5$ for every bias, and an independent Monte Carlo estimate (direct convolution, sampled histories) agrees with the exact values within its error (Fig.~\ref{fig:quantity}b; Table~S1). \lab{Asymptotic theorem; bounds proven (TUR, KUR); verified}
+
+\paragraph{(L2) Records: time grows linearly with entropy.} Let each tick $k\le t$ write a record that differs from a blank state with probability $p$, and let later registers stay blank. Then
+\begin{equation}
+\NT\to(N+1)\,e^{-h(p)/p}\ \ \text{(classical)},\qquad e^{E}\simeq1+Np\ \ \text{(quantum)},\label{eq:records}
+\end{equation}
+with $h(p)$ the binary entropy. The classical law is exact in the limit: the posterior of $t$ is geometric beyond the last written register (Supplement~S2). The quantum law follows from Szeg\H{o}'s theorem for the Kac--Murdock--Szeg\H{o} Gram matrix $G_{kl}=(1-p)^{|k-l|/2}$~\citep{Sulaiman2026b,GrenanderSzego1958}; exact diagonalisation gives $e^E=100.83$ against $1+Np=101$ at $N=1000$, $p=0.1$. My cavity is the case $p=1$: each change writes the new place, so every tick is distinguishable and
+\begin{equation}
+\NT-1=n=\frac{S}{\kB\ln x}.\label{eq:etime}
+\end{equation}
+The entropic-time law is therefore not only a definition of elapsed time; it is the record law at full strength, and the elapsed entropic time is exactly the number of distinguishable instants after the first. \lab{Proven}
+
+\begin{corollary}[Exchange rate between time and entropy]
+For an entropy budget $S\gg1$, records give $\NT\propto S$, a counter gives $\NT\le\sqrt{S/4\pi\kB}$, and a memoryless or equilibrium system gives $\NT=O(1)$. Time is quadratically more plentiful in a universe that keeps records than in one that only counts. With $10^3$ nats, my cavity ($x=26$) distinguishes 308 instants and the best counter about 9.
+\end{corollary}
+
+\paragraph{(L3) Deterministic records: the primes.} Sec.~\ref{sec:primes}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_quantity.pdf}
+\caption{(a) Distinguishable instants against entropy. Blue: the entropic-time cavity with records ($x=26$), $\NT=1+S/\kB\ln x$. Grey: the same cavity read from the position alone, $\NT\to1$. Coloured: counters of a driven ring at bias $u=(a-b)/(a+b)$, against entropy produced; dashed: the bound $\sqrt{\Sigma/4\pi\kB}$. (b) Exact $\NT$ divided by the asymptotic law $u\sqrt{A/2\pi}$.}
+\label{fig:quantity}
+\end{figure}
+
+\section{Emergence is the first distinguishable alternative}\label{sec:emergence}
+
+The definition above counts how many moments a history can tell apart. Emergence asks the smallest version of the same question: when can a system tell one alternative from another, ordered from disordered, forward from backward, arithmetic from chance? By Stein's lemma, $n$ independent observations distinguish two laws with error $e^{-n\,\mathrm{KL}}$, so an alternative emerges when the accumulated relative entropy reaches order one nat.
+
+\paragraph{Onset of a phase.} Let an order parameter have mean $m\propto\varepsilon^{\beta}$ above threshold and fluctuations of variance $\chi/N$, $\chi\propto\varepsilon^{-\gamma}$. The relative entropy between twin systems at $\pm\varepsilon$ is then of order $Nm^2/\chi\propto N\varepsilon^{2\beta+\gamma}$, and fixing it at one nat gives
+\begin{equation}
+N^*\propto\varepsilon^{-(2\beta+\gamma)},\label{eq:onset}
+\end{equation}
+the onset rule my earlier twin test found empirically~\citep{Sulaiman2026c}. I test the identification two ways. In the Curie--Weiss model the law of the magnetisation is exact for every $N$ (here to $N=10^7$). For $\varepsilon\le0.012$ the size at which the twin ratio of $\langle|m|\rangle$ reaches 4 scales with exponent $\CWfour$, and the size at which the relative entropy between the twins reaches one nat with $\CWkl$; the local slope tends to $\CWlocal$ as $\varepsilon\to0$, against $2\beta+\gamma=2$. More to the point, the two criteria agree up to a constant: $N^*_{\rm KL}/N^*_{\rm twin}=\KLratio$ to three digits over a decade of $\varepsilon$ (Fig.~\ref{fig:emergence}a). The twin test is a one-nat test. For Erd\H{o}s--R\'enyi percolation I reuse the raw simulations of Ref.~\citep{Sulaiman2026c} (up to $10^7$ nodes) with a different statistic, the size at which the twin signal-to-noise ratio reaches 1: exponent $\PercSNR$ against 3, where the twin ratio gave $2.91(5)$. Earlier studies found the same rule in Kuramoto synchronisation ($2.05$ vs.\ 2), Turing patterns ($1.55$ vs.\ a no-fit spectral 1.55) and SU(2) deconfinement ($1.78$--$1.88$ vs.\ $1.89$)~\citep{Sulaiman2026c,Sulaiman2026f,Sulaiman2026g}. \lab{Heuristic derivation; numerical confirmation in five systems}
+
+\paragraph{Onset of the arrow of time.} For a ring walk that steps forward with probability $\frac12+\varepsilon$, the relative entropy between the forward and the reversed film is the entropy produced~\citep{Kawai2007}, $\sigma=2\varepsilon\ln\frac{1+2\varepsilon}{1-2\varepsilon}\approx8\varepsilon^2$ per step, so the arrow is the case $\beta=1$, $\gamma=0$ of Eq.~\eqref{eq:onset}. The exact optimal test (a binomial sum) reaches 90\% when $n\sigma=3.27$--$3.32$ for $\varepsilon$ from $0.01$ to $0.1$, against the Gaussian value $2\,\Phi^{-1}(0.9)^2=3.285$ (Fig.~\ref{fig:arrow}b). The arrow of time is a $\SigmaArrow$-nat event, whatever the bias; the mean decision time of a sequential test has the same $1/\sigma$ form~\citep{Roldan2015}.
+
+\paragraph{Direction before duration.} The same counter that reveals the arrow tells moments apart only much later. For a weakly driven counter the sign of $K_t$ gives the direction with probability $\Phi(\sqrt{\Sigma/2})$, 90\% at $\Sigma=\SigmaArrow$ nats, while $\NT$ reaches 2 only at $\Sigma\approx\SigmaTwo$ nats (exact, bias $0.02$--$0.1$; Fig.~\ref{fig:arrow}a). A clock knows which way time runs about nine times sooner, in entropy, than it knows that two moments differ. \lab{Numerical, exact sums; the arrow threshold is known physics, the comparison is new}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_arrow.pdf}
+\caption{(a) A weakly driven counter: probability that its sign gives the direction of time (orange) and half its number of distinguishable instants (blue), against entropy produced. (b) Entropy produced when the optimal test identifies the forward film with 90\% probability, for a ring walk with forward probability $\frac12+\varepsilon$.}
+\label{fig:arrow}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig3_emergence.pdf}
+\caption{Onset of emergence as one distinguishable alternative. (a) Curie--Weiss, exact laws: sizes at which the twin ratio of $\langle|m|\rangle$ reaches 4 or 2, and at which the relative entropy between twins reaches one nat. (b) Erd\H{o}s--R\'enyi percolation (raw data of Ref.~\citep{Sulaiman2026c}): size at which the twin signal-to-noise ratio reaches 1. (c) Onset exponents measured in this project against $2\beta+\gamma$.}
+\label{fig:emergence}
+\end{figure}
+
+\section{The primes as a clock}\label{sec:primes}
+
+\paragraph{A deterministic record clock.} Read the integers as ticks and the primes as records. A moment $t$ chosen uniformly in $[2,N]$ is known, from the primes up to $t$, to lie in one gap $[p_k,p_{k+1})$; because the primes are determined by arithmetic, knowing the count $\pi(t)$ is as good as knowing the list. Hence, exactly,
+\begin{equation}
+\ln\NT=\ln(N-2)-\frac{1}{N-2}\sum_{\text{cells}}g\ln g,\qquad \frac{\NT}{\pi(N)}\approx e^{-\E[S\ln S]},\quad S=g/\bar g.\label{eq:primeclock}
+\end{equation}
+Gallagher's theorem~\citep{Gallagher1976} makes the normalised gaps exponential under the Hardy--Littlewood conjecture, so $\E[S\ln S]\to1-\gamma$ and
+\begin{equation}
+\NT\sim e^{\gamma-1}\pi(N)=0.655\,\pi(N).
+\end{equation}
+\lab{Exact identity; limit conditional on Hardy--Littlewood} The convergence is slow: $\NT/\pi(N)=\ClockRatio$ at $N=\ClockN$, and in exact windows of $10^9$ integers at $10^{18}$--$10^{30}$~\citep{Sulaiman2026e} $\E[S\ln S]$ rises to $\ESlnSthirty$, tracking the first-order Hardy--Littlewood (Gallagher) gap law, $\GalThirty$ at $10^{30}$, which accounts for most of the distance from the geometric law (Fig.~\ref{fig:primes}a). The primes keep time better than any random record clock of the same density, which gives $\pi(N)/e$ (Eq.~\eqref{eq:records} with $p\to0$), by the factor $e^{\gamma}=1.78$: what helps is that the next record's position is fixed by arithmetic. A counter of random events with the same density would distinguish only $\sqrt{\pi(N)/2\pi}$ moments.
+
+\paragraph{Where the order of the primes lives.} The entropy deficit of a single prime gap, relative to the maximum-entropy (geometric) law of the same mean, tends to $D=0.069600\ldots$ nats, a limit first published by Kerr~\citep{Kerr2026} and proved for the Gallagher model in Ref.~\citep{Sulaiman2026e}. A deficit against the maximum-entropy law with the same mean is a relative entropy, so $D$ is the rate at which single gaps distinguish the primes from chance. It is only a small part of the order the primes carry. For each odd prime $q$, consecutive primes have residues mod $q$ that are asymptotically independent and uniform on the $q-1$ units (a consequence of Hardy--Littlewood; the Lemke Oliver--Soundararajan bias is $O(1/\ln x)$~\citep{LemkeOliver2016}), whereas a geometric gap sequence visits all $q$ residues. The relative-entropy rate of the residue sequence is therefore
+\begin{equation}
+r_q=\ln\frac{q}{q-1}\ \text{nats per gap},\qquad \sum_{3\le q\le Q}r_q=\ln\Bigl(\frac{e^{\gamma}}{2}\ln Q\Bigr)+o(1),\label{eq:budget}
+\end{equation}
+the second by Mertens' theorem. Only the single-gap part of $r_q$, of order $q^{-3}$, enters $D$; the rest is memory between consecutive gaps. In exact windows at $10^{18}$ the residue rates for $q=3,5,7,11,13$ sum to $\SumEighteen$ nats per gap against a single-gap deficit of $\DmargEighteen$ (Fig.~\ref{fig:primes}b; Table~S4). Second-order conditional entropies differ from first-order ones by at most $0.0024$ nats at $10^{18}$, so the memory is first-order to good accuracy. A likelihood-ratio test that uses residues mod 3, 5 and 7 tells a block of real prime gaps from a random sequence with accuracy $0.91$ ($10^9$) and $0.90$ ($10^{18}$) from two gaps, and $0.98$ from four; a test that uses single gaps alone needs about 64 gaps for 90\% (Fig.~\ref{fig:primes}c). In this sense the arithmetic of the primes emerges within two gaps, and the order per gap, summed over all $q$ in Eq.~\eqref{eq:budget}, has no finite limit. \lab{Rates conditional on Hardy--Littlewood; Mertens sum proven; measured to $10^{18}$}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig4_primes.pdf}
+\caption{(a) The primes as a clock: $\E[S\ln S]$ for all primes up to $N$ (blue) and in exact windows of $10^9$ integers at $10^{18}$--$10^{30}$ (green), with the first-order Hardy--Littlewood law (orange), the geometric law (dotted) and the limit $1-\gamma$; $\NT/\pi(N)\approx e^{-\E[S\ln S]}$. (b) Relative-entropy rate of the residues of consecutive primes mod $q$ (points), their limits $\ln\frac q{q-1}$ (dotted), and the single-gap deficit (black). (c) Accuracy of telling blocks of real prime gaps from a geometric gap sequence of the same mean, with single gaps only or with residues mod 3, 5, 7.}
+\label{fig:primes}
+\end{figure}
+
+\section{Discussion}
+
+\paragraph{What the count says.} The quantity of time is not fixed by the dynamics alone; it is fixed by memory. A universe whose state relaxes and forgets has a finite amount of time however long it lasts. A universe that only counts has time growing as the square root of the entropy it produces. A universe that keeps records, as my cavity does, has time growing in proportion to entropy, one instant per record, and in that case the entropic-time law $\tau=S/\kB\ln x$ is the count itself. Direction is cheaper than duration: a few nats reveal the arrow, tens are needed to separate two moments.
+
+\paragraph{A cosmological remark.} For a de Sitter horizon the Gibbons--Hawking entropy is $S_{\rm dS}=3\pi/\Lambda L_P^2=10^{\logS}$~\citep{GibbonsHawking1977}, using the value of $\Lambda L_P^2$ from my fits to DESI, Pantheon+ and Planck data~\citep{Sulaiman2026h}. The number of Planck times in a de Sitter Hubble time is exactly $\sqrt{S_{\rm dS}/\pi}\approx1.0\times10^{61}$, the square-root relation of law L1, and the number of records the horizon could hold, one per bit, is $S_{\rm dS}/\ln2\approx4.6\times10^{122}$, the linear relation of L2. The first is the holographic scaling of area with time squared, not evidence for either law, and I state it only as an observation. \lab{Speculative}
+
+\paragraph{What is new and what is not.} Known ingredients: Boltzmann's count, the Page--Wootters construction~\citep{PageWootters1983}, the Clarke--Barron asymptotics, the uncertainty relations, bounds on the precision of time estimates from stochastic clocks~\citep{Erker2017,Pearson2021,Meier2023,Prech2025}, the entropy-production form of the arrow~\citep{Kawai2007,Roldan2015}, Gallagher's theorem, Mertens' theorem and Kerr's $D$. New, as far as I have found: counting time as $e^{I(t;X_t)}$ and the resulting hierarchy (L0--L2) with its explicit constants $\EqLimit$, $1/\sqrt{4\pi}$ and $e^{-h(p)/p}$; the reading of the entropic-time law as the record law; the direction-before-duration comparison; the identification of the onset rule with one nat of twin relative entropy, tested exactly; the primes as a record clock with limit $e^{\gamma-1}$; and the residue budget showing that single-gap entropy sees only a vanishing fraction of the primes' order.
+
+\paragraph{Limitations.} Law L1 is asymptotic and assumes a single current with Gaussian fluctuations; L2 assumes registers that are blank until written. The onset derivation is Gaussian and heuristic; the confirmations are numerical. The prime limits are conditional on the Hardy--Littlewood conjecture. The prime windows are exact below $2^{64}$ and use the strong BPSW test above it.
+
+\section*{Data and code}
+Everything in this letter is produced by \texttt{nprime quantity} and \texttt{nprime quantity-paper} in \url{https://github.com/nihalunfc/nprime} (MIT licence); results in \texttt{docs/results/Q1\_quantity\_of\_time.json}. An accessible account is at \url{https://nihalsulaiman.com/n-prime/quantity-of-time/}.
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
+
+\bibliographystyle{unsrtnat}
+\begin{thebibliography}{99}\small
+\bibitem{Boltzmann1877} L.~Boltzmann, \"Uber die Beziehung zwischen dem zweiten Hauptsatze der mechanischen W\"armetheorie und der Wahrscheinlichkeitsrechnung, Wiener Berichte \textbf{76}, 373 (1877).
+\bibitem{Shannon1948} C.~E.~Shannon, A mathematical theory of communication, Bell Syst.\ Tech.\ J.\ \textbf{27}, 379 (1948).
+\bibitem{Sulaiman2026a} N.~V.~Sulaiman, Entropy-based time in a minimal cavity universe: history entropy, direction, records and the cost of ticking, preprint (2026), \url{https://nihalsulaiman.com/n-prime/entropic-time/}.
+\bibitem{Sulaiman2026b} N.~V.~Sulaiman, Record time: elapsed time as the expected number of records, and what it says about Loschmidt's paradox, preprint (2026), \url{https://nihalsulaiman.com/n-prime/record-time/}.
+\bibitem{Sulaiman2026c} N.~V.~Sulaiman, How large must a crowd be? A twin test for the onset of emergence, a floor correction, and the role of how differences are laid out, preprint (2026), \url{https://nihalsulaiman.com/n-prime/emergence/}.
+\bibitem{Kerr2026} J.~C.~Kerr, The entropy deficit of prime gaps, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24866488}{doi:10.5281/zenodo.24866488}.
+\bibitem{Sulaiman2026e} N.~V.~Sulaiman, The entropy deficit of prime gaps: the even-gap limit, a three-point correction, and exact counts to $10^{30}$, preprint (2026), \url{https://nihalsulaiman.com/n-prime/gap-entropy/}.
+\bibitem{Sulaiman2026f} N.~V.~Sulaiman, How sharply does a Turing pattern switch on? Onset-size laws under noise and frozen heterogeneity, preprint (2026), \url{https://nihalsulaiman.com/n-prime/turing/}.
+\bibitem{Sulaiman2026g} N.~V.~Sulaiman, The Yang--Mills mass gap on small lattices: a reproducible SU(2) measurement, a fault map of analytic approximations, and the volume at which deconfinement switches on, preprint (2026), \url{https://nihalsulaiman.com/n-prime/yang-mills/}.
+\bibitem{Sulaiman2026h} N.~V.~Sulaiman, Einstein's constant, Boltzmann's entropy and the cosmic horizon: six dark-energy models against DESI DR2, Pantheon+ and Planck, preprint (2026), \url{https://nihalsulaiman.com/n-prime/cosmology/}.
+\bibitem{GrenanderSzego1958} U.~Grenander and G.~Szeg\H{o}, \emph{Toeplitz Forms and Their Applications} (University of California Press, 1958).
+\bibitem{ClarkeBarron1990} B.~S.~Clarke and A.~R.~Barron, Information-theoretic asymptotics of Bayes methods, IEEE Trans.\ Inf.\ Theory \textbf{36}, 453 (1990).
+\bibitem{BaratoSeifert2015} A.~C.~Barato and U.~Seifert, Thermodynamic uncertainty relation for biomolecular processes, Phys.\ Rev.\ Lett.\ \textbf{114}, 158101 (2015).
+\bibitem{Gingrich2016} T.~R.~Gingrich, J.~M.~Horowitz, N.~Perunov and J.~L.~England, Dissipation bounds all steady-state current fluctuations, Phys.\ Rev.\ Lett.\ \textbf{116}, 120601 (2016).
+\bibitem{DiTerlizzi2019} I.~Di Terlizzi and M.~Baiesi, Kinetic uncertainty relation, J.\ Phys.\ A \textbf{52}, 02LT03 (2019).
+\bibitem{Kawai2007} R.~Kawai, J.~M.~R.~Parrondo and C.~Van den Broeck, Dissipation: the phase-space perspective, Phys.\ Rev.\ Lett.\ \textbf{98}, 080602 (2007).
+\bibitem{Roldan2015} \'E.~Rold\'an, I.~Neri, M.~D\"orpinghaus, H.~Meyr and F.~J\"ulicher, Decision making in the arrow of time, Phys.\ Rev.\ Lett.\ \textbf{115}, 250602 (2015).
+\bibitem{Gallagher1976} P.~X.~Gallagher, On the distribution of primes in short intervals, Mathematika \textbf{23}, 4 (1976).
+\bibitem{LemkeOliver2016} R.~J.~Lemke Oliver and K.~Soundararajan, Unexpected biases in the distribution of consecutive primes, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{113}, E4446 (2016).
+\bibitem{GibbonsHawking1977} G.~W.~Gibbons and S.~W.~Hawking, Cosmological event horizons, thermodynamics, and particle creation, Phys.\ Rev.\ D \textbf{15}, 2738 (1977).
+\bibitem{PageWootters1983} D.~N.~Page and W.~K.~Wootters, Evolution without evolution: dynamics described by stationary observables, Phys.\ Rev.\ D \textbf{27}, 2885 (1983).
+\bibitem{Erker2017} P.~Erker, M.~T.~Mitchison, R.~Silva, M.~P.~Woods, N.~Brunner and M.~Huber, Autonomous quantum clocks: does thermodynamics limit our ability to measure time?, Phys.\ Rev.\ X \textbf{7}, 031022 (2017).
+\bibitem{Pearson2021} A.~N.~Pearson, Y.~Guryanova, P.~Erker, E.~A.~Laird, G.~A.~D.~Briggs, M.~Huber and N.~Ares, Measuring the thermodynamic cost of timekeeping, Phys.\ Rev.\ X \textbf{11}, 021029 (2021).
+\bibitem{Meier2023} F.~Meier, E.~Schwarzhans, P.~Erker and M.~Huber, Fundamental accuracy--resolution trade-off for timekeeping devices, Phys.\ Rev.\ Lett.\ \textbf{131}, 220201 (2023).
+\bibitem{Prech2025} K.~Prech, G.~T.~Landi, F.~Meier, N.~Nurgalieva, P.~P.~Potts, R.~Silva and M.~T.~Mitchison, Optimal time estimation and the clock uncertainty relation for stochastic processes, Phys.\ Rev.\ X (2025), arXiv:2406.19450.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+\begin{center}\Large Supplementary Material\end{center}
+
+\section{Law L0: no memory and the unbiased counter}
+If $X_t$ takes $d$ values, $I(t;X_t)\le H(X_t)\le\ln d$. If the law $p_t$ of $X_t$ converges to $\pi$, then $I(t;X_t)=\frac1T\int_0^T D(p_t\Vert\bar p)\,dt\le\frac1T\int_0^T D(p_t\Vert\pi)\,dt\to0$, because $\bar p=\frac1T\int p_t$ minimises the average divergence. For the cavity with $x+1$ places, the probability of being at the start after $k$ changes is $\frac1{x+1}+\frac{x}{x+1}(-\frac1x)^k$, and $\NT$ is computed exactly from it (Table~S2).
+
+For the unbiased counter, $K_t$ has mean 0 and variance $At/T$; in the continuum limit $K_t\sim\mathcal N(0,t)$ with $t$ uniform on $[0,1]$, and the mutual information does not depend on $T$. Numerical integration gives $e^{I}=1.14218$; the exact lattice law at $A=10^2,\dots,10^5$ gives $1.1411$, $1.1420$, $1.14207$, $1.14208$.
+
+\section{Laws L1 and L2: derivations}
+\paragraph{Counters.} With $t$ uniform on $[0,T]$ and $K_t$ asymptotically $\mathcal N(Jt,2Dt)$, the Fisher information about $t$ is $\mathcal I(t)=J^2/2Dt+1/2t^2$. Under local asymptotic normality~\citep{ClarkeBarron1990}, $I(t;K_t)=H(t)+\E_t\ln\sqrt{\mathcal I(t)}-\frac12\ln(2\pi e)+o(1)$. With $H(t)=\ln T$ and $\E\ln t=\ln T-1$ this is $\frac12\ln(J^2T/4\pi D)+o(1)$. The bounds use $2D/J^2\ge2\kB/\sigma$ (TUR) and $2D/J^2\ge1/a$ with $a$ the activity rate (KUR). For the ring, $J=a-b$, $2D=a+b$, $\sigma=(a-b)\ln(a/b)$, so $\NT\simeq u\sqrt{A/2\pi}$ with $u=(a-b)/(a+b)$, and the ratio to the TUR bound is $\sqrt{2u/\ln\frac{1+u}{1-u}}\le1$, with equality as $u\to0$.
+
+\paragraph{Exact computation.} The law of $K_t$ is the inverse FFT of $\exp[at(e^{i\theta}-1)+bt(e^{-i\theta}-1)]$ on a grid wide enough to hold $\pm9$ standard deviations; $I$ is computed from 2000 equally spaced moments. A second method samples 3000 histories, computes the law of $K_t$ by direct convolution of two Poisson laws on a grid of 400 moments, and averages $\ln p(K|t)-\ln p(K)$.
+
+\begin{table}[h]\centering\small
+\caption{Counters: exact $\NT$, asymptotic law, TUR and KUR bounds. Monte Carlo: \MCline}
+\TableCounters
+\end{table}
+
+\paragraph{Records.} Let $L$ be the last written register ($L=0$ if none). Given $L=l\ge1$, $t\in\{l,\dots,N\}$ with weight $(1-p)^{t-l}$, a truncated geometric law with entropy $\to h(p)/p$. Hence $I=\ln(N+1)-\E H(t|L)\to\ln(N+1)-h(p)/p$. For $p=1$ every register up to $t$ is written and $I=\ln(N+1)$.
+
+\begin{table}[h]\centering\small
+\caption{Records: exact classical $\NT$ and its limit; quantum $e^E$ and $1+Np$; the cavity.}
+\TableRecords
+\end{table}
+
+\section{Emergence}
+\paragraph{Curie--Weiss.} $P_N(M)\propto\binom{N}{(N+M)/2}\exp(KM^2/2N)$, $K=1\pm\varepsilon$, computed exactly for $N$ from 10 to $10^7$ (90 sizes, 16 values of $\varepsilon$ from $0.001$ to $0.2$). $N^*$ is found by log-linear interpolation; exponents are fitted for $\varepsilon\le0.012$. Results: twin ratio 4: $\CWfour$; twin ratio 2: \CWtwo; relative entropy 1 nat: $\CWkl$. Over all $\varepsilon\le0.15$ the fitted exponents fall to about 1.95 because $m^2=3\varepsilon(1+O(\varepsilon))$; the local slope between neighbouring $\varepsilon$ rises monotonically to $\CWlocal$ at the smallest $\varepsilon$. The ratio $N^*_{\rm KL}/N^*_{\rm twin}$ is $0.235$ for $\varepsilon\le0.02$ and $0.250$ at $\varepsilon=0.2$.
+\paragraph{Percolation.} The raw means and standard deviations of the largest-cluster fraction of Ref.~\citep{Sulaiman2026c} (sizes $10^2$--$10^7$, up to 3000 graphs per point). Signal-to-noise $(\mu_+-\mu_-)^2/(s_+^2+s_-^2)=1$ gives exponent $\PercSNR$.
+\paragraph{Arrow.} $P(\text{correct})=\sum_{2k>n}\binom nk p^k(1-p)^{n-k}+\frac12\binom n{n/2}(p(1-p))^{n/2}$, $p=\frac12+\varepsilon$.
+
+\begin{table}[h]\centering\small
+\caption{The arrow of time: smallest $n$ with 90\% correct, and $n\sigma$.}
+\TableArrow
+\end{table}
+
+\section{Primes}
+\paragraph{Windows.} All primes in $[x,x+3\times10^8)$ for $x=10^9,10^{12}$ (exact segmented sieve) and $10^{15},10^{18}$ (sieve to $2^{20}$, then the strong BPSW test). The residue rate is the relative entropy rate of the first-order Markov estimate of $(p_n\bmod q)$ against the residue walk of the geometric reference with the same mean (computed exactly from the reference law of $g\bmod q$). Second-order conditional entropies agree with first-order ones to within $0.025$ nats for $q\le13$ (at most $0.0024$ nats at $10^{18}$).
+
+\begin{table}[h]\centering\small
+\caption{Order per gap (nats). $D_1$: single-gap deficit. $r_q$: residue rate mod $q$; limit $\ln\frac q{q-1}$.}
+\TableBudget
+\end{table}
+
+\paragraph{Detection test.} Half of each window fits a model (empirical gap law, and first-order residue chains mod 3, 5, 7 with half-count smoothing); the other half supplies test blocks of $n$ consecutive gaps. Reference blocks are drawn from the geometric law with the same mean. The test statistic is the log-likelihood ratio; accuracy is the mean of the two correct-classification rates over 2000 blocks each.
+
+\begin{table}[h]\centering\small
+\caption{Accuracy of telling real prime-gap blocks from random ones.}
+\TableLLR
+\end{table}
+
+\begin{table}[h]\centering\small
+\caption{The primes as a clock. $\NT$ from Eq.~(\ref{eq:primeclock}), exact for all primes to $N$; $\E[S\ln S]$ in windows, with the geometric and first-order Hardy--Littlewood laws of the same mean.}
+\TableClock
+\end{table}
+
+\end{document}

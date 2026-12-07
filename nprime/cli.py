@@ -75,6 +75,13 @@ def main(argv=None):
     ym.add_argument("--out", default="yangmills")
     ym.add_argument("--quick", action="store_true", help="tiny lattices, ~30 s (CI check, not physics)")
     ym.add_argument("--analyse-only", action="store_true", help="skip the Monte Carlo, analyse what is in --cache")
+    # study Q1, flagship paper (registered near the top to keep merges with other studies conflict-free)
+    qt = sub.add_parser("quantity", help="study Q1: the quantity of time (distinguishable instants), emergence onset as one nat, primes as a clock")
+    qt.add_argument("--out", default="quantity")
+    qt.add_argument("--quick", action="store_true", help="small sizes, about 1 minute (CI check)")
+    qp = sub.add_parser("quantity-paper", help="figures, numbers.tex and table.tex for the Q1 paper from its results.json")
+    qp.add_argument("--results", default="docs/results/Q1_quantity_of_time.json")
+    qp.add_argument("--out", default="docs/paper/quantity-of-time")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -334,6 +341,14 @@ def main(argv=None):
     if args.cmd == "yangmills":
         from .yangmills_runs import run_all
         run_all(args.cache, args.out, quick=args.quick, analyse_only=args.analyse_only)
+        return
+    if args.cmd == "quantity":
+        from .quantity import run as _qrun
+        _qrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "quantity-paper":
+        from .paper_quantity import make as _qmake
+        print(_qmake(args.results, args.out))
         return
     if args.cmd == "count":
         from .sieve import prime_pi

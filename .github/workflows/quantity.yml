@@ -1,0 +1,20 @@
+name: quantity-of-time
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  q1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_quantity.py
+      - name: Study Q1 quick run and paper inputs
+        run: |
+          nprime quantity --quick --out /tmp/q1
+          nprime quantity-paper --results /tmp/q1/results.json --out /tmp/q1p
