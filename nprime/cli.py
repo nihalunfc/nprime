@@ -15,6 +15,7 @@
   nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
   nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
+  nprime shapes --out shapes/           phase 7E: physical meaning of unusual shapes (tilings, E8, Leech, polytopes, knots, exotic spheres)
   nprime practical --out practical/      phase 7D: N6 in real systems (4G/5G ZC lengths, radar, sonar, codes, diffusers)
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
@@ -23,9 +24,12 @@
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime rtime --out rtime/              study T1c: record time and Loschmidt's paradox
+  nprime chakravala --out chakravala/    phase 7E: chakravala vs continued fractions, log2(phi) law, Bhaskara midpoint
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime bosesaha --out bosesaha/        study B1: Bose condensation of prime factors into 2, Saha ladder, Fermi sea, NIST tests
+  nprime erdos --out erdos/              open Erdős problems #375 #458 #677 #850 by exhaustive computation (--quick for CI)
   nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
   nprime collatz --out collatz/          study C: Collatz (3x+1) as an emergent system: theta family, tree, entropy
   nprime hodge --out hodge/              study H1: Hodge classes on Fermat varieties, K3s, CM abelian varieties (Clay track)
@@ -57,6 +61,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="nprime", description="N Prime: a visual atlas of the primes")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
+    # study Y1 (registered first to keep merges with other studies conflict-free)
+    ym = sub.add_parser("yangmills", help="study Y1: SU(2) lattice Yang-Mills, mass gap, string tension, deconfinement onset")
+    ym.add_argument("--cache", default="ym_cache", help="where raw Monte Carlo files go (never commit them)")
+    ym.add_argument("--out", default="yangmills")
+    ym.add_argument("--quick", action="store_true", help="tiny lattices, ~30 s (CI check, not physics)")
+    ym.add_argument("--analyse-only", action="store_true", help="skip the Monte Carlo, analyse what is in --cache")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -134,9 +144,17 @@ def main(argv=None):
     ep = sub.add_parser("etime-paper", help="figures for the entropy-based time paper (vector PDFs, journal style)")
     ep.add_argument("--out", default="docs/paper/entropic-time/figs")
 
+    erd = sub.add_parser("erdos", help="Erdős problems 375 (Grimm), 458 (lcm jumps), 677 (block lcms), 850 (Erdős-Woods)")
+    erd.add_argument("--out", default="erdos")
+    erd.add_argument("--quick", action="store_true")
     ge_ = sub.add_parser("gapentropy", help="study T1c: entropy deficit of prime gaps, limit D, three-point model, windows to 10^30 (sieve + BPSW)")
     ge_.add_argument("--out", default="gapentropy")
     ge_.add_argument("--quick", action="store_true")
+    bs_ = sub.add_parser("bosesaha", help="study B1: Bose and Saha counting in the integers (condensation into 2, Saha ladder, Fermi sea, NIST)")
+    bs_.add_argument("--out", default="bosesaha")
+    bs_.add_argument("--cache", default=None, help="directory for the per-x histogram .npz files")
+    bs_.add_argument("--upto", type=_num, default=10**10, help="largest x (runs x = 1.25e8 * 2^j up to it, and x itself)")
+    bs_.add_argument("--quick", action="store_true")
     gp = sub.add_parser("gapentropy-paper", help="figures, number macros and table for the gap-entropy paper")
     gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
     gp.add_argument("--out", default="docs/paper/gap-entropy")
@@ -165,6 +183,10 @@ def main(argv=None):
     pr = sub.add_parser("practical", help="phase 7D: N6 benchmarked in real systems (figures p01-p05; needs 5,000 zeta zeros)")
     pr.add_argument("--out", default="practical")
     pr.add_argument("--quick", action="store_true")
+    sh = sub.add_parser("shapes", help="phase 7E: physical meaning of unusual shapes (hat/Penrose tilings, E8/Leech, 4D polytopes, knots, exotic spheres)")
+    sh.add_argument("--out", default="shapes")
+    sh.add_argument("--part", choices=["all", "tiling", "e8", "poly"], default="all")
+    sh.add_argument("--quick", action="store_true")
     rs = sub.add_parser("resist", help="phase 7C: why the primes resist a single useful formula (figures r01-r11)")
     rs.add_argument("--out", default="resist")
     rs.add_argument("--quick", action="store_true")
@@ -224,6 +246,10 @@ def main(argv=None):
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
+    mn = sub.add_parser("meaning", help="phase 7M: meanings for maths with no known use (emergence, networks, entropy), figures m01-m09")
+    mn.add_argument("--out", default="meaning")
+    mn.add_argument("--quick", action="store_true", help="small sizes (CI, ~20 s)")
+    mn.add_argument("--raw", default=None, help="reuse an M_meaning.json (figures only)")
     tu = sub.add_parser("turing", help="Turing robustness: when do reaction-diffusion patterns appear robustly")
     tu.add_argument("--out", default="turing")
     tu.add_argument("--quick", action="store_true", help="small samples (CI, ~10 s)")
@@ -233,11 +259,10 @@ def main(argv=None):
     zn.add_argument("--out", default="zeta_nuclear")
     zn.add_argument("--quick", action="store_true", help="few Monte Carlo repetitions (CI, ~4 min)")
     zn.add_argument("--raw", default=None, help="reuse a results.json from an earlier run (figures only)")
-    ym = sub.add_parser("yangmills", help="study Y1: SU(2) lattice Yang-Mills, mass gap, string tension, deconfinement onset")
-    ym.add_argument("--cache", default="ym_cache", help="where raw Monte Carlo files go (never commit them)")
-    ym.add_argument("--out", default="yangmills")
-    ym.add_argument("--quick", action="store_true", help="tiny lattices, ~30 s (CI check, not physics)")
-    ym.add_argument("--analyse-only", action="store_true", help="skip the Monte Carlo, analyse what is in --cache")
+    ck = sub.add_parser("chakravala", help="phase 7E: why Bhaskara's chakravala is efficient (exact scan vs continued fractions)")
+    ck.add_argument("--out", default="chakravala")
+    ck.add_argument("--upto", type=float, default=1e7)
+    ck.add_argument("--quick", action="store_true", help="d up to 10^5 (CI)")
     hg = sub.add_parser("hodge", help="study H1: Hodge conjecture computations (Fermat, K3, CM abelian)")
     hg.add_argument("--out", default="hodge")
     hg.add_argument("--quick", action="store_true")
@@ -245,6 +270,10 @@ def main(argv=None):
 
     args = ap.parse_args(argv)
 
+    if args.cmd == "yangmills":
+        from .yangmills_runs import run_all
+        run_all(args.cache, args.out, quick=args.quick, analyse_only=args.analyse_only)
+        return
     if args.cmd == "count":
         from .sieve import prime_pi
         t = time.perf_counter()
@@ -357,6 +386,24 @@ def main(argv=None):
         from .entropic_time import run as run_etime
         R = run_etime(args.out)
         print(f"figures et01-et12 and results.json in {args.out}/  [{R['seconds']} s]")
+    elif args.cmd == "chakravala":
+        from .chakravala import run as run_ck
+        R = run_ck(out=args.out, upto=int(args.upto), quick=args.quick)
+        print(f"{R['n_d']} d; L1 holds for {R['L1_holds']}; pooled C/R = {R['pooled'][-1]['C_over_R']:.7f}; chakravala.json in {args.out}/")
+    elif args.cmd == "erdos":
+        import json as _j, os as _os
+        from .erdos import grimm, lcmgap, lcmblocks, woods
+        _os.makedirs(args.out, exist_ok=True)
+        q = args.quick
+        R = dict(grimm=grimm.verify(1, 10**8 if q else 10**10),
+                 lcmgap=lcmgap.run(10**8 if q else 10**12, 10**15 if q else 10**21),
+                 lcmblocks=lcmblocks.search(10**12 if q else 10**21),
+                 woods_pairs=woods.search(1, 10**7 if q else 10**9, 2),
+                 woods_triples=woods.search(1, 10**7 if q else 10**9, 3))
+        assert R["grimm"]["failures"] == 0 and not R["lcmgap"]["failures"] and not R["woods_triples"]["hits"]
+        with open(_os.path.join(args.out, "erdos.json"), "w") as f:
+            _j.dump(R, f, indent=1, default=str)
+        print(f"Grimm ok to {R['grimm']['hi']:.3g}; #458 ok; #677 {len(R['lcmblocks']['hits'])} coincidences; erdos.json in {args.out}/")
     elif args.cmd == "mersenne":
         from .mersenne import run as run_mf
         R = run_mf(args.out, quick=args.quick)
@@ -369,6 +416,14 @@ def main(argv=None):
         from .gapentropy import run as run_ge
         R = run_ge(args.out, quick=args.quick)
         print(f"D = {R['D']['bits']} bits; {len(R['windows'])} windows; gapentropy.json in {args.out}/")
+    elif args.cmd == "bosesaha":
+        from .bosesaha import run as run_bs
+        xs = [125 * 10**6 * 2**j for j in range(40) if 125 * 10**6 * 2**j <= args.upto]
+        if args.upto not in xs:
+            xs.append(args.upto)
+        R = run_bs(args.out, xs=xs, quick=args.quick, cache=args.cache)
+        X = max(R["runs"], key=int); r = R["runs"][X]
+        print(f"x = {X}: transition at k = 2 log log x = {r['two_L']:.2f}; c = {r['c_fit']:.3f}; figures in {args.out}/")
     elif args.cmd == "harish":
         from .harish import run as run_hc
         R = run_hc(args.out, T=args.T, quick=args.quick)
@@ -390,6 +445,19 @@ def main(argv=None):
         from .prime_uses import run as run_uses
         r = run_uses(args.out, quick=args.quick)
         print(f"figures n09-n15 and uses.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "shapes":
+        import time as _t
+        t0 = _t.time()
+        if args.part in ("all", "tiling"):
+            from .shapes_tiling import run as run_t
+            run_t(args.out, quick=args.quick)
+        if args.part in ("all", "e8"):
+            from .shapes_e8 import run as run_e
+            run_e(args.out, quick=args.quick)
+        if args.part in ("all", "poly"):
+            from .shapes_poly import run as run_p
+            run_p(args.out, quick=args.quick)
+        print(f"figures t01-t08, e01-e08, k01-k08 and shapes_*.json in {args.out}/  [{_t.time()-t0:.0f} s]")
     elif args.cmd == "practical":
         from .practical import run as run_practical
         r = run_practical(args.out, quick=args.quick)
@@ -511,9 +579,6 @@ def main(argv=None):
         with open(os.path.join(args.out, "results.md"), "w") as f:
             f.write(ZN.markdown(res))
         print(f"wrote {args.out}/results.json, results.md and figures zn01-zn08")
-    elif args.cmd == "yangmills":
-        from .yangmills_runs import run_all
-        run_all(args.cache, args.out, quick=args.quick, analyse_only=args.analyse_only)
     elif args.cmd == "collatz":
         import json, os
         from . import collatz as CZ
@@ -585,6 +650,15 @@ def main(argv=None):
     elif args.cmd == "atlas":
         from .atlas import build
         build(args.out, quick=args.quick)
+    elif args.cmd == "meaning":
+        import json
+        from . import meaning as MN, meaning_figs as MF
+        R = json.load(open(args.raw)) if args.raw else MN.run(args.out, quick=args.quick)
+        MF.build(R, args.out)
+        bad = [k for k, ok in R["checks"].items() if not ok]
+        print("checks:", "ALL OK" if not bad else f"FAILED {bad}")
+        if bad:
+            raise SystemExit(1)
     elif args.cmd == "gallery":
         from .explained import build as build_gallery
         build_gallery(args.out)
