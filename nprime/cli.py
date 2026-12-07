@@ -192,6 +192,9 @@ def main(argv=None):
     mf_ = sub.add_parser("mersenne", help="study U1: Mersenne and Fermat prime heuristics (Wagstaff, sharper per-exponent model, 1/k factor laws, Fermat primes)")
     mf_.add_argument("--out", default="mersenne")
     mf_.add_argument("--quick", action="store_true")
+    m2_ = sub.add_parser("mersenne-round2", help="study U1 round 2: re-test of the p = 1 mod 8 lead on Wagstaff and repunit primes")
+    m2_.add_argument("--out", default="mersenne2")
+    m2_.add_argument("--quick", action="store_true")
     mp_ = sub.add_parser("mersenne-paper", help="figures and number macros for the U1 paper")
     mp_.add_argument("--results", default="docs/results/U1_mersenne_fermat.json")
     mp_.add_argument("--out", default="docs/paper/mersenne-fermat")
@@ -482,6 +485,10 @@ def main(argv=None):
         from .mersenne import run as run_mf
         R = run_mf(args.out, quick=args.quick)
         print(f"U1 done: M6 ratio {R['M6']['ratio']:.4f}, F1 {R['F1']['observed']} vs {R['F1']['expected']:.2f}; mersenne_fermat.json in {args.out}/")
+    elif args.cmd == "mersenne-round2":
+        from .mersenne_round2 import run as run_m2
+        R = run_m2(args.out, quick=args.quick)
+        print(f"R1 p={R['R1']['p_1mod8']:.3f}  R2 p={R['R2']['p_1mod8']:.3f}  R3 p={R['R3']['p_v2']:.3f}; round2.json in {args.out}/")
     elif args.cmd == "mersenne-paper":
         from .paper_mersenne import run as run_mp
         run_mp(args.results, args.out)
