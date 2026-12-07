@@ -62,37 +62,40 @@ See `docs/results/H1_hodge.json` → `hilbert` and figure h06. Values computed (
 <!-- atom-table -->
 | d | A(d) | atoms | d | A(d) | atoms |
 |---|---|---|---|---|---|
-| 3 | 2 | 1 | 30 | 18 | 8559 |
-| 4 | 2 | 2 | 31 | 2 | 15 |
-| 5 | 2 | 2 | 32 | 18 | 420 |
-| 6 | 6 | 7 | 33 | 10 | 122 |
-| 7 | 2 | 3 | 34 | 10 | 433 |
-| 8 | 6 | 8 | 35 | 16 | 147 |
-| 9 | 4 | 6 | 36 | 26 | 27620 |
-| 10 | 6 | 17 | 37 | 2 | 18 |
-| 11 | 2 | 5 | 38 | 22 | 1351 |
-| 12 | 10 | 56 | 39 | 10 | 175 |
-| 13 | 2 | 6 | 40 | 34 | 24660 |
-| 14 | 6 | 41 | 41 | 2 | 20 |
-| 15 | 6 | 25 | 42 | 22 | 45655 |
-| 16 | 10 | 40 | 43 | 2 | 21 |
-| 17 | 2 | 8 | 44 | 34 | 20400 |
-| 18 | 14 | 353 | 45 | 22 | 3598 |
-| 19 | 2 | 9 | 46 | 22 | 2337 |
-| 20 | 10 | 248 | 47 | 2 | 23 |
-| 21 | 6 | 40 | 49 | 8 | 30 |
-| 22 | 14 | 211 | 51 | 18 | 667 |
-| 23 | 2 | 11 | 53 | 2 | 26 |
-| 24 | 18 | 1328 | 55 | 26 | 1039 |
-| 25 | 6 | 16 | 57 | 18 | 1198 |
-| 26 | 14 | 301 | 64 | 34 | 19152 |
+| 3 | 2 | 1 | 33 | 10 | 122 |
+| 4 | 2 | 2 | 34 | 10 | 433 |
+| 5 | 2 | 2 | 35 | 16 | 147 |
+| 6 | 6 | 7 | 36 | 26 | 27620 |
+| 7 | 2 | 3 | 37 | 2 | 18 |
+| 8 | 6 | 8 | 38 | 22 | 1351 |
+| 9 | 4 | 6 | 39 | 10 | 175 |
+| 10 | 6 | 17 | 40 | 34 | 24660 |
+| 11 | 2 | 5 | 41 | 2 | 20 |
+| 12 | 10 | 56 | 42 | 22 | 45655 |
+| 13 | 2 | 6 | 43 | 2 | 21 |
+| 14 | 6 | 41 | 44 | 34 | 20400 |
+| 15 | 6 | 25 | 45 | 22 | 3598 |
+| 16 | 10 | 40 | 46 | 22 | 2337 |
+| 17 | 2 | 8 | 47 | 2 | 23 |
+| 18 | 14 | 353 | 49 | 8 | 30 |
+| 19 | 2 | 9 | 51 | 18 | 667 |
+| 20 | 10 | 248 | 52 | 34 | 79748 |
+| 21 | 6 | 40 | 53 | 2 | 26 |
+| 22 | 14 | 211 | 55 | 26 | 1039 |
+| 23 | 2 | 11 | 57 | 18 | 1198 |
+| 24 | 18 | 1328 | 64 | 34 | 19152 |
+| 25 | 6 | 16 | 65 | 30 | 3840 |
+| 26 | 14 | 301 | 77 | 40 | 4128 |
 | 27 | 10 | 35 | 81 | 28 | 1564 |
-| 28 | 14 | 684 | 121 | 12 | 70 |
-| 29 | 2 | 14 | 125 | 26 | 210 |
+| 28 | 14 | 684 | 85 | 46 | 26418 |
+| 29 | 2 | 14 | 91 | 50 | 13739 |
+| 30 | 18 | 8559 | 121 | 12 | 70 |
+| 31 | 2 | 15 | 125 | 26 | 210 |
+| 32 | 18 | 420 | 169 | 14 | 96 |
 <!-- /atom-table -->
 
 - A(d) = 2 for every prime.
-- Prime powers: A(9) = 4, A(25) = 6, A(49) = 8, A(27) = 10, A(8) = 6, A(16) = 10, A(32) = 18. Observation: A(p^k) = p^{k−1} + 1 for odd p and A(2^k) = 2^{k−1} + 2 for k ≥ 3. **The rule was read off these seven values and then predicted before computing four more: A(64) = 34, A(81) = 28, A(121) = 12, A(125) = 26. All four were confirmed** (`prime_power_predictions` in the JSON).
+- Prime powers: A(9) = 4, A(25) = 6, A(49) = 8, A(27) = 10, A(8) = 6, A(16) = 10, A(32) = 18. Observation: A(p^k) = p^{k−1} + 1 for odd p and A(2^k) = 2^{k−1} + 2 for k ≥ 3. **The rule was read off these seven values and then predicted before computing five more: A(64) = 34, A(81) = 28, A(121) = 12, A(125) = 26, A(169) = 14. All five were confirmed** (`prime_power_predictions` in the JSON).
 - Two or more primes: A grows fast and irregularly: A(12) = 10, A(18) = 14, A(24) = 18, A(30) = 18, A(36) = 26, A(40) = 34, A(44) = 34.
 - **The degrees where the Hodge conjecture is still open below 65 (44, 51, 52, per Miranda–Movasati–Rufino–Villaflor 2026) are not distinguished by A(d).** A(44) = 34 and A(52) = 34, but A(40) = 34 and A(64) = 34 too; A(51) = 18 = A(57); the conjecture is proven for d = 40, 57 and 64. So atoms alone reduce X_44^n (all n) only to dimension ≤ 32, far weaker than the published reductions (to sixfolds) that use Aoki's standard cycles and lifts. **Negative result: the monoid structure of Hodge characters alone does not see where the conjecture is hard.**
 
