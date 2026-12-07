@@ -35,8 +35,8 @@ jobs:
         run: nprime chakravala --quick --out /tmp/ck
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
-      - name: cosmology study C1 (BAO+CMB only, short chains)
-        run: nprime cosmo --quick --steps 600 --out /tmp/co
+      - name: Pillai study (quick bounds)
+        run: nprime pillai --quick --out /tmp/pillai
       - name: meanings for maths with no known use (quick)
         run: nprime meaning --quick --out /tmp/mn
       - name: Turing robustness (quick)
@@ -53,6 +53,8 @@ jobs:
         run: |
           pip install PyNormaliz || true
           nprime hodge --quick --out /tmp/hodge
+      - name: odd perfect numbers (quick check, Toth counts, Descartes and Voight spoofs)
+        run: nprime opn --quick --out /tmp/opn
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -63,3 +65,15 @@ jobs:
           node-version: "22"
       - run: node web/lab3d/test.mjs
       - run: cd web/lab3d && npm install --no-save three@0.187.0 esbuild@0.28.2 && node build.mjs dist && ls -la dist
+  cosmo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_cosmo.py
+      - name: cosmology study C1 (BAO+CMB only, short chains)
+        run: nprime cosmo --quick --steps 600 --out /tmp/co
