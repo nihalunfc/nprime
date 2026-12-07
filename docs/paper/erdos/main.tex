@@ -20,7 +20,7 @@
 
 \title{Four Erd\H{o}s problems by exhaustive computation:\\ Grimm's conjecture past $10^{12}$, prime powers inside prime gaps,\\ and coincidences of block least common multiples}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026}
+\date{December 2026 \quad (v1.2)}
 
 \begin{document}
 \maketitle
@@ -55,7 +55,7 @@ All code is in the open repository \texttt{nihalunfc/nprime} (module \texttt{npr
 \paragraph{Implementation.} A segmented sieve marks primes; a logarithmic sieve over primes $\le2048$ (above every gap below $4\times10^{18}$) flags candidates for smoothness with a threshold that can only over-flag, and flagged numbers are factored exactly. The float sieve therefore never decides the answer. On $[1,3\times10^5)$ the counts of runs and of $k$-smooth members agree with a brute-force check using \texttt{sympy}; on $[1,10^9)$ the number of runs equals $\pi(10^9)=50{,}847{,}534$.
 
 \begin{theorem}[computation]
-Grimm's conjecture holds for every $n<2.5\times10^{10}$ and every $n\in[10^{12},\GrimmHi)$. With Laishram and Shorey's bound and the 2026 run to $10^{12}$~\citep{Brock2026}, which we replicate on $[1,2.5\times10^{10}]$, it holds for all $n<\GrimmHi$.
+Grimm's conjecture holds for every $n<2.5\times10^{10}$ and every $n\in[10^{12},\GrimmHi)$. Together with the 2026 run to $10^{12}$~\citep{Brock2026}, which is unrefereed and which we replicate only on $[1,2.5\times10^{10}]$, it would hold for all $n<\GrimmHi$; the gap $[2.5\times10^{10},10^{12})$ rests on that run alone.
 \end{theorem}
 
 \begin{table}[h]\centering\small
