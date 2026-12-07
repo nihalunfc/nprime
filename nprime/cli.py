@@ -26,6 +26,7 @@
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
   nprime collatz --out collatz/          study C: Collatz (3x+1) as an emergent system: theta family, tree, entropy
+  nprime hodge --out hodge/              study H1: Hodge classes on Fermat varieties, K3s, CM abelian varieties (Clay track)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
 from __future__ import annotations
@@ -220,6 +221,10 @@ def main(argv=None):
     zn.add_argument("--out", default="zeta_nuclear")
     zn.add_argument("--quick", action="store_true", help="few Monte Carlo repetitions (CI, ~4 min)")
     zn.add_argument("--raw", default=None, help="reuse a results.json from an earlier run (figures only)")
+    hg = sub.add_parser("hodge", help="study H1: Hodge conjecture computations (Fermat, K3, CM abelian)")
+    hg.add_argument("--out", default="hodge")
+    hg.add_argument("--quick", action="store_true")
+    hg.add_argument("--figs", default=None, help="also write figures to this folder")
 
     args = ap.parse_args(argv)
 
@@ -483,6 +488,16 @@ def main(argv=None):
         for p in CZF.make_all(res, args.out):
             print(p)
 
+    elif args.cmd == "hodge":
+        import json
+        from . import hodge_study as HS
+        s = HS.run(args.out, quick=args.quick)
+        print(json.dumps({k: v for k, v in s.items() if k != "k3"}, indent=1)[:4000])
+        if args.figs:
+            from . import hodge_figs as HF
+            HF.make(args.out, args.figs)
+        if s["checks_passed"] != s["checks_total"]:
+            sys.exit(1)
     elif args.cmd == "emergence-real":
         import json, os
         from . import emergence_real as ER
