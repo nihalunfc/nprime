@@ -22,6 +22,8 @@
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime anomaly --out DIR               study A1: pre-registered search for deviations from Hardy-Littlewood (16 windows to 3e18)
+  nprime anomaly-paper --data DIR        figures/tables for the A1 paper (docs/paper/anomaly)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
 """
 from __future__ import annotations
@@ -129,6 +131,13 @@ def main(argv=None):
     gp = sub.add_parser("gapentropy-paper", help="figures, number macros and table for the gap-entropy paper")
     gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
     gp.add_argument("--out", default="docs/paper/gap-entropy")
+
+    an_ = sub.add_parser("anomaly", help="study A1: pre-registered anomaly search (docs/research/ANOMALY_PREREG.md); ~10 min windows + ~6 min analysis on 4 cores")
+    an_.add_argument("--out", default="anomaly")
+    an_.add_argument("--quick", action="store_true", help="two small windows only (CI check)")
+    anp = sub.add_parser("anomaly-paper", help="figures and tables for the A1 paper")
+    anp.add_argument("--data", default="anomaly")
+    anp.add_argument("--out", default="docs/paper/anomaly")
 
     ar = sub.add_parser("arrow", help="study T1: time, entropy, structure, observation; primon gas; entropy of prime gaps")
     ar.add_argument("--out", default="arrow")
@@ -294,6 +303,24 @@ def main(argv=None):
         from .paper_gapentropy import run as run_gp
         run_gp(args.results, args.out)
         print(f"figures, numbers.tex and table.tex in {args.out}/")
+    elif args.cmd == "anomaly":
+        from . import anomaly as A, anomaly_explore as AX
+        import json as _json
+        if args.quick:
+            obs = A.window_counts(10**10, 4 * 10**7, blk=10**7)
+            rows = A.test_table(obs, A.predictions(obs))
+            t1 = [r for r in rows if r["test"].startswith("T1")]
+            print(f"quick: {len(rows)} tests computed (4 blocks only: a smoke test, not a statistical test)")
+            g = AX.moments((0, 30))
+            print(f"quick: interior sums for g=30: {g[0]:.4f}, {g[1]:.4f}")
+        else:
+            A.run(args.out)
+            print(_json.dumps(A.analyse(args.out, "docs/results/A1_anomaly_search.json"), indent=1))
+            print(_json.dumps(A.analyse(args.out, "docs/results/A1x_higher_order.json", predict=AX.predictions_x1), indent=1))
+    elif args.cmd == "anomaly-paper":
+        from .anomaly_figs import make
+        make(args.data, args.out)
+        print(f"figures in {args.out}/figs, tables in docs/results/A1_tables.json")
     elif args.cmd == "arrow":
         from .arrow import run as run_arrow
         R = run_arrow(args.out, quick=args.quick)
