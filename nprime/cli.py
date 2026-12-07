@@ -27,6 +27,7 @@
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime erdos --out erdos/              open Erdős problems #375 #458 #677 #850 by exhaustive computation (--quick for CI)
   nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
   nprime collatz --out collatz/          study C: Collatz (3x+1) as an emergent system: theta family, tree, entropy
   nprime hodge --out hodge/              study H1: Hodge classes on Fermat varieties, K3s, CM abelian varieties (Clay track)
@@ -135,6 +136,9 @@ def main(argv=None):
     ep = sub.add_parser("etime-paper", help="figures for the entropy-based time paper (vector PDFs, journal style)")
     ep.add_argument("--out", default="docs/paper/entropic-time/figs")
 
+    erd = sub.add_parser("erdos", help="Erdős problems 375 (Grimm), 458 (lcm jumps), 677 (block lcms), 850 (Erdős-Woods)")
+    erd.add_argument("--out", default="erdos")
+    erd.add_argument("--quick", action="store_true")
     ge_ = sub.add_parser("gapentropy", help="study T1c: entropy deficit of prime gaps, limit D, three-point model, windows to 10^30 (sieve + BPSW)")
     ge_.add_argument("--out", default="gapentropy")
     ge_.add_argument("--quick", action="store_true")
@@ -361,6 +365,20 @@ def main(argv=None):
         from .entropic_time import run as run_etime
         R = run_etime(args.out)
         print(f"figures et01-et12 and results.json in {args.out}/  [{R['seconds']} s]")
+    elif args.cmd == "erdos":
+        import json as _j, os as _os
+        from .erdos import grimm, lcmgap, lcmblocks, woods
+        _os.makedirs(args.out, exist_ok=True)
+        q = args.quick
+        R = dict(grimm=grimm.verify(1, 10**8 if q else 10**10),
+                 lcmgap=lcmgap.run(10**8 if q else 10**12, 10**15 if q else 10**21),
+                 lcmblocks=lcmblocks.search(10**12 if q else 10**21),
+                 woods_pairs=woods.search(1, 10**7 if q else 10**9, 2),
+                 woods_triples=woods.search(1, 10**7 if q else 10**9, 3))
+        assert R["grimm"]["failures"] == 0 and not R["lcmgap"]["failures"] and not R["woods_triples"]["hits"]
+        with open(_os.path.join(args.out, "erdos.json"), "w") as f:
+            _j.dump(R, f, indent=1, default=str)
+        print(f"Grimm ok to {R['grimm']['hi']:.3g}; #458 ok; #677 {len(R['lcmblocks']['hits'])} coincidences; erdos.json in {args.out}/")
     elif args.cmd == "mersenne":
         from .mersenne import run as run_mf
         R = run_mf(args.out, quick=args.quick)
