@@ -34,10 +34,9 @@ jobs:
       - name: chakravala study (quick, d up to 10^5)
         run: nprime chakravala --quick --out /tmp/ck
       - name: emergence study (quick grids)
-        run: |
-          nprime emergence --quick --out /tmp/em
-          nprime he1 --quick --out /tmp/h1
-          nprime emergence-paper --he1 /tmp/h1/raw.json --out /tmp/ep
+        run: nprime emergence --quick --out /tmp/em
+      - name: Navier-Stokes blow-up probe (quick grids)
+        run: nprime navier --quick --out /tmp/ns --procs 2
       - name: Pillai study (quick bounds)
         run: nprime pillai --quick --out /tmp/pillai
       - name: meanings for maths with no known use (quick)
@@ -50,6 +49,8 @@ jobs:
         run: nprime onset --quick --out /tmp/onset
       - name: zeta zeros vs nuclear spectra (quick Monte Carlo, public data)
         run: nprime zetanuclear --quick --cache /tmp/zn_cache --out /tmp/zn
+      - name: Yang-Mills lattice study (tiny lattices)
+        run: nprime yangmills --quick --cache /tmp/ymc --out /tmp/ym
       - name: collatz study (quick sizes)
         run: nprime collatz --quick --out /tmp/cz
       - name: Hodge census (quick, published-value checks + Normaliz cross-check)
