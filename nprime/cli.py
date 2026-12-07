@@ -180,6 +180,12 @@ def main(argv=None):
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
+    sp = sub.add_parser("satphase", help="study C1 (Clay / P vs NP): the SAT phase transition, solution-space geometry, solver cost near the threshold, and factoring as SAT")
+    sp.add_argument("--out", default="satphase")
+    sp.add_argument("--quick", action="store_true", help="small grids (CI, ~30 s)")
+    sp.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures + analysis only)")
+    sp.add_argument("--no-figs", action="store_true", help="compute only, skip figures")
+
     args = ap.parse_args(argv)
 
     if args.cmd == "count":
@@ -410,6 +416,26 @@ def main(argv=None):
     elif args.cmd == "gallery":
         from .explained import build as build_gallery
         build_gallery(args.out)
+    elif args.cmd == "satphase":
+        import json, os
+        from . import satphase_run as SR
+        os.makedirs(args.out, exist_ok=True)
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = SR.compute_all(quick=args.quick)
+            with open(os.path.join(args.out, "raw.json"), "w") as f:
+                json.dump(res, f)
+        ana = SR.analyze(res)
+        with open(os.path.join(args.out, "results.json"), "w") as f:
+            json.dump(ana, f, indent=1)
+        for line in SR.summary_lines(ana):
+            print(" -", line)
+        if not args.no_figs:
+            from . import satphase_figs as SF
+            for p in SF.make_all(res, ana, args.out):
+                print(p)
 
 
 if __name__ == "__main__":

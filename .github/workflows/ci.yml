@@ -25,6 +25,8 @@ jobs:
         run: nprime gapentropy --quick --out /tmp/ge
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: SAT phase transition (quick grids, P vs NP study C1)
+        run: nprime satphase --quick --no-figs --out /tmp/sp
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10
