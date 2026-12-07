@@ -24,7 +24,10 @@ jobs:
       - name: gap entropy (quick windows, sieve + BPSW)
         run: nprime gapentropy --quick --out /tmp/ge
       - name: emergence study (quick grids)
-        run: nprime emergence --quick --out /tmp/em
+        run: |
+          nprime emergence --quick --out /tmp/em
+          nprime he1 --quick --out /tmp/h1
+          nprime emergence-paper --he1 /tmp/h1/raw.json --out /tmp/ep
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -158,6 +158,15 @@ def main(argv=None):
     em.add_argument("--quick", action="store_true", help="small grids (CI, ~15 s)")
     em.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures + analysis only)")
 
+    h1 = sub.add_parser("he1", help="controlled test of H-E1: onset size vs layout of heterogeneity at fixed spread")
+    h1.add_argument("--out", default="he1")
+    h1.add_argument("--quick", action="store_true", help="small grids (CI, ~15 s)")
+    h1.add_argument("--raw", default=None, help="reuse a raw.json (analysis + figures only)")
+    pe = sub.add_parser("emergence-paper", help="numbers, table and figures for the emergence paper")
+    pe.add_argument("--he1", default="docs/results/he1/raw.json")
+    pe.add_argument("--real", default=None, help="raw.json of emergence-real (needs the firefly intervals)")
+    pe.add_argument("--out", default="docs/paper/emergence")
+
     er = sub.add_parser("emergence-real", help="test the emergence onset rule on public data (fireflies, neurons)")
     er.add_argument("--cache", default="emergence_data", help="download cache (never commit it)")
     er.add_argument("--out", default="emergence_real")
@@ -328,6 +337,24 @@ def main(argv=None):
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
             print(p)
 
+    elif args.cmd == "he1":
+        import json, os
+        from . import emergence_he1 as H
+        os.makedirs(args.out, exist_ok=True)
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = H.compute(quick=args.quick)
+            with open(os.path.join(args.out, "raw.json"), "w") as f:
+                json.dump(res, f)
+        with open(os.path.join(args.out, "results.json"), "w") as f:
+            json.dump(H.analyze(res), f, indent=1)
+        print(os.path.join(args.out, "results.json"))
+    elif args.cmd == "emergence-paper":
+        from . import paper_emergence as PE
+        for p in PE.build(args.he1, args.real, args.out):
+            print(p)
     elif args.cmd == "emergence-real":
         import json, os
         from . import emergence_real as ER
