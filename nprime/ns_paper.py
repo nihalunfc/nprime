@@ -50,7 +50,7 @@ def write(results_dir, paper=PAPER):
     m = {
         "HLgamma": _f(hinv["gamma"], 1), "HLcw": _f(hinv["c_w"]), "HLcl": _f(hinv["c_l"]), "HLT": _f(hinv["T"], 3),
         "HLq": _f(q, 3), "HLqpredA": _f(ha["q_predicted"], 3), "HLqpredB": _f(qB, 3), "HLrtwo": _f(ha["r2"], 4),
-        "HLqth": _f(ha["q_theta"], 2), "HLdecades": f"{math.log10(max(nus) / min(nus)):.0f}",
+        "HLqth": _f(ha["q_theta"], 2), "HLdecades": f"{math.log10(max(nus) / min(nus)):.1f}",
         "HLfactor": _f(10 ** q, 2), "HLnumin": f"10^{{{math.log10(min(nus)):.1f}}}".replace(".0}", "}"),
         "HLnuthousand": f"{{{nu1000:.0f}}}", "HLell": _f(ha["ell_exponent"], 2),
         "HLellpredA": _f(hinv["gamma"] / (2 * hinv["gamma"] - 1), 2), "HLellpredB": _f(2.92 / (2 * 2.92 - 1), 2),

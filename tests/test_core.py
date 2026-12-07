@@ -283,3 +283,14 @@ def test_record_time():
     assert np.allclose(abs(G), R.gram_from_overlaps(np.full(5, math.cos(0.6))))
     L2 = R.l2_quantum(n=3, eps_list=(0.3,))
     assert abs(L2["rows"][0]["echo_fidelity"] - 0.7 ** 3) < 1e-9   # Loschmidt echo = (1 - p)^n
+
+
+def test_record_time_entropy_and_dilution():
+    import math
+    from nprime import record_time as R
+    rows = R.l2_quantum(n=3, eps_list=(0.5, 1.0))["rows"]
+    for r in rows:   # pure universe: records' von Neumann entropy = particle entropy <= ln 4 <= Shannon entropy of read-out
+        assert r["erasure_heat_kT_min"] <= math.log(4) + 1e-9 <= r["erasure_heat_kT_classical_records"] + math.log(4)
+        assert r["erasure_heat_kT_min"] <= r["erasure_heat_kT_classical_records"] + 1e-9
+    T = [r["record_time"] for r in R.r5_dilution(n=4, idle=(0, 3))["rows"]]
+    assert abs(T[0] - 4) < 1e-9 and T[1] < T[0]   # record-free ticks dilute T
