@@ -124,6 +124,10 @@ def main(argv=None):
     co.add_argument("--quick", action="store_true", help="BAO+CMB only, short chains (no 33 MB download)")
     co.add_argument("--steps", type=int, default=None)
     co.add_argument("--figs-only", action="store_true", help="redo the entropy ledger and figures from saved results")
+    cp_ = sub.add_parser("cosmo-paper", help="vector figures and LaTeX tables for the C1 paper (docs/paper/cosmology)")
+    cp_.add_argument("--results", default="docs/results/C1_cosmology.json")
+    cp_.add_argument("--chains", default="cosmo/chains.npz", help="chains.npz written by nprime cosmo")
+    cp_.add_argument("--out", default="docs/paper/cosmology/figs")
     et = sub.add_parser("etime", help="study T1b: entropy-based time in a cavity model (tests ET1-ET4, development D1-D6, analytic A1-A2, gas G1, many-body clock Q1)")
     et.add_argument("--out", default="etime")
     ep = sub.add_parser("etime-paper", help="figures for the entropy-based time paper (vector PDFs, journal style)")
@@ -298,6 +302,9 @@ def main(argv=None):
         for p in CF.make_all(args.out):
             print(p)
         print(f"cosmo.json in {args.out}/")
+    elif args.cmd == "cosmo-paper":
+        from . import cosmo_figs as CF
+        print(CF.paper_figs(args.results, args.chains, args.out))
     elif args.cmd == "etime":
         from .entropic_time import run as run_etime
         R = run_etime(args.out)

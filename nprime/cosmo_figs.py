@@ -251,3 +251,58 @@ def tables(R):
     ptex.append(r"\bottomrule\end{tabular}")
     return dict(md_dchi2="\n".join(md), tex_dchi2="\n".join(tex), md_h0="\n".join(h0md), tex_h0="\n".join(h0tex),
                 md_params="\n".join(pmd), tex_params="\n".join(ptex))
+
+
+def paper_figs(results, chains_path, out="docs/paper/cosmology/figs"):
+    """Light, vector figures for the paper."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 9, "font.family": "serif", "axes.spines.top": False,
+                         "axes.spines.right": False, "legend.frameon": False})
+    os.makedirs(out, exist_ok=True)
+    R = json.load(open(results))
+    ch = dict(np.load(chains_path))
+    col = {"lcdm": "k", "wcdm": "#00a888", "w0wa": "#e76624", "hde": "#338ced", "thde": "#8a5cc7", "lscdm": "#eb6263"}
+    # fig 1: w0-wa
+    fig, ax = plt.subplots(figsize=(3.4, 3.0))
+    for combo, c in (("BAO+CMB", "#338ced"), ("BAO+CMB+SN", "#e76624")):
+        s = ch[f"{combo}|w0wa"]
+        ax.scatter(s[:, 3], s[:, 4], s=1, color=c, alpha=0.2, lw=0, rasterized=True)
+        ax.plot([], [], "o", color=c, ms=3, label=f"{combo} ($\\Delta\\chi^2={R['fits'][combo]['w0wa']['dchi2_vs_lcdm']:.1f}$)")
+    ax.plot(-1, 0, "k*", ms=9, label=r"$\Lambda$")
+    w = np.linspace(-1.6, 0.2, 10); ax.plot(w, -1 - w, "k--", lw=0.7)
+    ax.set_xlim(-1.4, -0.2); ax.set_ylim(-3.2, 1.0); ax.set_xlabel("$w_0$"); ax.set_ylabel("$w_a$")
+    ax.legend(loc="lower left", fontsize=7); fig.tight_layout(); fig.savefig(os.path.join(out, "fig1_w0wa.pdf")); plt.close(fig)
+    # fig 2: H0
+    fig, ax = plt.subplots(figsize=(3.4, 3.2))
+    for i, m in enumerate(ORDER):
+        for j, (combo, c) in enumerate((("SN+SH0ES", "#eb6263"), ("BAO+CMB", "#338ced"), ("BAO+CMB+SN", "#e76624"))):
+            h = R["fits"][combo][m]["H0"]
+            ax.errorbar(h["median"], i * 4 + j, xerr=h["sd"], fmt="o", color=c, ms=3, capsize=1.5, lw=1,
+                        label=combo if i == 0 else None)
+    ax.set_yticks([i * 4 + 1 for i in range(len(ORDER))]); ax.set_yticklabels([TEXN[m] for m in ORDER])
+    ax.invert_yaxis(); ax.set_xlabel(r"$H_0$ [km s$^{-1}$ Mpc$^{-1}$]"); ax.legend(fontsize=7, loc="lower left")
+    fig.tight_layout(); fig.savefig(os.path.join(out, "fig2_h0.pdf")); plt.close(fig)
+    # fig 3: entropy clock and q
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.0, 2.8))
+    cl = {"LCDM": "k", "HDE": "#338ced", "w0wa (CPL continued)": "#e76624", "w0wa (w frozen at w0)": "#e5b53b",
+          "wCDM": "#00a888", "Tsallis/Barrow HDE": "#8a5cc7"}
+    lab = {"LCDM": r"$\Lambda$CDM", "HDE": "HDE", "w0wa (CPL continued)": r"$w_0w_a$ (CPL continued)",
+           "w0wa (w frozen at w0)": r"$w_0w_a$ ($w=w_0$ after today)", "wCDM": "$w$CDM", "Tsallis/Barrow HDE": "THDE"}
+    for k, f in R["entropy"]["futures"].items():
+        c = f["curve"]
+        a, t, S, q = map(np.array, (c["a"], c["t"], c["S"], c["q"]))
+        ok = S > 0
+        ax.plot(t[ok], np.log10(S[ok]), color=cl[k], lw=1.1, label=lab[k], ls="--" if k == "Tsallis/Barrow HDE" else "-")
+        bx.plot(a, q, color=cl[k], lw=1.1, ls="--" if k == "Tsallis/Barrow HDE" else "-")
+    ax.axhline(R["entropy"]["log10_S_dS"], color="0.5", lw=0.6, ls=":")
+    ax.set_xlim(0, 100); ax.set_ylim(120, 124.5); ax.set_xlabel("cosmic time [Gyr]"); ax.set_ylabel(r"$\log_{10} S_H/k_B$")
+    ax.legend(fontsize=6.5, loc="lower right")
+    bx.axhline(-1, color="0.5", lw=0.6, ls=":"); bx.axvline(1, color="0.5", lw=0.6, ls=":")
+    bx.set_xscale("log"); bx.set_ylim(-1.6, 1.0); bx.set_xlabel("scale factor $a$"); bx.set_ylabel("deceleration $q$")
+    fig.tight_layout(); fig.savefig(os.path.join(out, "fig3_clock.pdf")); plt.close(fig)
+    T = tables(R)
+    for k in ("tex_dchi2", "tex_h0", "tex_params"):
+        open(os.path.join(out, "..", k[4:] + ".tex"), "w").write(T[k] + "\n")
+    return out

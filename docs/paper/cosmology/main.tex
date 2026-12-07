@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\title{Einstein's constant, Boltzmann's entropy and the cosmic horizon:\\ six dark-energy models against DESI DR2, Pantheon+ and Planck}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We fit six flat dark-energy models to the Pantheon+SH0ES supernova compilation with its full covariance, the DESI DR2 baryon acoustic oscillation (BAO) measurements and the Planck 2018 distance priors, in seven data combinations, and follow each fitted history into the future to ask what it implies for the entropy of the cosmic horizon. The models are $\Lambda$CDM, constant-$w$, the CPL form $w_0w_a$, holographic dark energy (HDE) with the future event horizon, a Tsallis/Barrow horizon-entropy model with the Hubble cutoff (THDE), and a sign-switching cosmological constant. (i)~Evolving dark energy is preferred at about $2.2\sigma$ ($\Delta\chi^2=-7.3$ for BAO+CMB+SN, $w_0=-0.85\pm0.06$, $w_a=-0.56\pm0.21$), only when BAO enter. (ii)~HDE is excluded ($\Delta\chi^2=+47$) and its best fit is phantom, so the apparent-horizon entropy decreases in its future and it ends in a Big Rip $47^{+8}_{-6}$\,Gyr from now. (iii)~THDE returns $\delta=1.99\pm0.05$, the value at which it reduces to $\Lambda$; Barrow's range $\delta\le1.5$ is excluded at more than $10\sigma$ for this cutoff. (iv)~The Hubble tension between SH0ES and BAO+CMB+SN stays at $4.7$--$5.1\sigma$ in all six models. (v)~In every fit the generalised second law holds in the past, including the $w_0w_a$ fit whose dark energy is phantom above $z\approx0.4$. (vi)~Inside $\Lambda$CDM the horizon has already reached a fraction $S_H/S_{\rm dS}=\Omega_\Lambda=0.697$ of its maximum entropy $10^{122.50}k_B$. (vii)~Whether the universe approaches a finite-entropy de Sitter state, the setting of the Boltzmann-brain problem, differs between the fits: $\Lambda$CDM and THDE do, the DESI-preferred $w_0w_a$ fits do not (99.7\% of posterior samples under two extrapolations), and HDE rips. The answer rests on extrapolating $w(a)$ beyond the data. (viii)~With the measured $\Lambda L_P^2=(2.981\pm0.044)\times10^{-122}$, Padmanabhan's CosMIn relation with $\mu=1$ requires an inflation scale $V^{1/4}=1.12\times10^{15}$\,GeV, i.e.\ a tensor-to-scalar ratio $r\approx1.5\times10^{-6}$; a detection of $r\gtrsim10^{-3}$ would rule it out. We also record approaches that cannot be tested with distance data. Code and numbers are open.
+\end{abstract}
+
+\section{Introduction}
+
+Einstein introduced the cosmological constant $\Lambda$ in 1917, and a century later it is the simplest description of the accelerating expansion~\citep{Riess1998,Perlmutter1999}. Two puzzles remain. Its value, $\Lambda L_P^2\sim10^{-122}$ in Planck units, is far below any field-theory estimate~\citep{Weinberg1989}, and the DESI BAO data now hint that dark energy may evolve~\citep{DESI2024,DESI2025}. At the same time the Hubble constant inferred from Cepheid-calibrated supernovae~\citep{Riess2022} disagrees with that inferred from the CMB and BAO.
+
+Boltzmann's side of the story is entropy. The horizon of an accelerating universe carries Bekenstein--Hawking entropy~\citep{Bekenstein1973,GibbonsHawking1977}; the very low entropy of the early universe (the past hypothesis) demands explanation~\citep{Penrose1989}; and an eternal de Sitter future with finite entropy invites Boltzmann brains~\citep{DKS2002,AlbrechtSorbo2004,Page2006,Carroll2017}. Horizon entropy has also motivated dark-energy models: holographic dark energy (HDE)~\citep{CKN1999,Li2004} and its generalisations with non-additive horizon entropy~\citep{Tavayef2018,Saridakis2020}, and thermodynamic parameterisations tested on DESI DR2~\citep{Chaudhary2026}.
+
+This paper puts both sides on one footing. We fit six models to current public distance data in seven combinations and then read each fitted history as an entropy history: does the horizon entropy grow, does it approach a maximum, and how soon does any model end? The analysis is part of a broader study of entropy and time~\citep{NPrime}, in which time is counted by irreversible records; the cosmic horizon is the largest such record.
+
+\section{Data and method}
+
+\paragraph{Supernovae.} Pantheon+SH0ES~\citep{Brout2022,Scolnic2022}: 1701 light curves with the STAT+SYS covariance. Uncalibrated fits use the 1590 Hubble-flow supernovae with $z_{\rm HD}>0.01$, with the absolute magnitude marginalised analytically. SH0ES fits add the 77 Cepheid-host calibrators with their Cepheid distances and fit $M_B$, following~\citet{Brout2022}. Luminosity distances are $d_L=(1+z_{\rm hel})D_M(z_{\rm HD})$.
+
+\paragraph{BAO.} DESI DR2~\citep{DESI2025}: $D_V/r_d$ at $z=0.295$ and $D_M/r_d$, $D_H/r_d$ at six redshifts, with their covariance. The drag-epoch sound horizon uses the calibrated form $r_d=147.05\,(\omega_b/0.02236)^{-0.13}(\omega_{cb}/0.1432)^{-0.23}(N_{\rm eff}/3.04)^{-0.1}$\,Mpc~\citep{DESI2024}.
+
+\paragraph{CMB.} Planck 2018 TT,TE,EE+lowE distance priors $R=1.7502\pm0.0046$, $l_A=301.471\pm0.090$, $\omega_b=0.02236\pm0.00015$ with their correlations~\citep{ChenHuangWang2019}, $n_s$ marginalised. The decoupling redshift uses the Hu--Sugiyama fit~\citep{HuSugiyama1996} rescaled by $0.998$ so that the Planck best fit gives $z_*=1089.92$; our code then returns $r_s(z_*)=144.44$\,Mpc against Planck's $144.43$, and a CMB-only $\Lambda$CDM fit gives $\Omega_m=0.316$, $h=0.674$.
+
+\paragraph{BBN.} For fits without the CMB, $\omega_b=0.02218\pm0.00055$ as in~\citet{DESI2025}.
+
+\paragraph{Models.} All flat, with photons, $N_{\rm eff}=3.044$ and one $0.06$\,eV neutrino. $\Lambda$CDM; $w$CDM; $w_0w_a$CDM with $w=w_0+w_a(1-a)$; HDE~\citep{Li2004} with $\rho_{\rm de}=3c^2M_p^2/L_{\rm eh}^2$, integrated as $d\Omega_{\rm de}/d\ln a=3\Omega_{\rm de}(w_{\rm tot}-w_{\rm de})$, $w_{\rm de}=-\tfrac13-\tfrac{2}{3c}\sqrt{\Omega_{\rm de}}$; THDE with horizon entropy $S\propto A^\delta$ and the Hubble cutoff, so $\rho_{\rm de}\propto H^{4-2\delta}$ and $E^2=\Omega_ma^{-3}+\Omega_ra^{-4}+\Omega_{\rm de}E^{4-2\delta}$ ($\delta=2$ is $\Lambda$; Barrow's entropy has $\delta=1+\Delta/2\le1.5$~\citep{Saridakis2020}); and $\Lambda_s$CDM, where $\Lambda$ changes sign at $z_\dagger$~\citep{Akarsu2021}.
+
+\paragraph{Sampling.} For each model and data set we minimise $\chi^2$ from several starts, then run an adaptive Metropolis chain~\citep{Haario2001} of 12\,000 steps (30\% burn-in, acceptance 0.16--0.36). Model comparison uses $\Delta\chi^2$ and $\Delta{\rm AIC}=\Delta\chi^2+2\Delta k$.
+
+\paragraph{Entropy.} The apparent-horizon entropy is $S_H=\pi(c/H)^2/L_P^2$ (in units of $k_B$). Since $\dot S_H=2S_HH(1+q)$, the generalised second law for the horizon~\citep{PavonRadicella2013} is $q\ge-1$. For 300 posterior samples per model we compute $q(a)$ and $S_H(t)$ for $10^{-3}\le a\le10^3$ and classify the future as de Sitter ($q\to-1$), unbounded ($q>-1$: $H\to0$, $S_H\to\infty$) or phantom ($q<-1$, Big Rip time from $a=10^{12}$). Two extrapolations of $w_0w_a$ are used: CPL continued, and $w$ frozen at $w_0$ after today.
+
+\section{Results}
+
+\subsection{Is Einstein's constant constant?}
+
+Table~\ref{tab:dchi2} lists $\Delta\chi^2$ and $\Delta$AIC for every model and data set; Table~\ref{tab:params} gives the posteriors for BAO+CMB+SN. Figure~\ref{fig:w0wa} shows the $w_0w_a$ plane.
+
+\begin{table}[t]\centering\small
+\caption{$\Delta\chi^2$ relative to $\Lambda$CDM (with $\Delta$AIC in brackets); the $\Lambda$CDM column gives its $\chi^2$.}\label{tab:dchi2}
+\resizebox{\textwidth}{!}{\input{dchi2.tex}}
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Posterior medians and standard deviations for BAO+CMB+SN.}\label{tab:params}
+\resizebox{\textwidth}{!}{\input{params.tex}}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.48\textwidth]{figs/fig1_w0wa.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{figs/fig2_h0.pdf}
+\caption{Left: posterior samples of $(w_0,w_a)$; the star is $\Lambda$ and the dashed line $w_0+w_a=-1$. Right: $H_0$ for each model from SH0ES-calibrated supernovae (red), BAO+CMB (blue) and BAO+CMB+SN (orange).}\label{fig:w0wa}\label{fig:h0}
+\end{figure}
+
+Three results stand out. First, $w_0w_a$ improves $\chi^2$ by 7--9 whenever DESI BAO are combined with the CMB, about $2.2\sigma$ for two parameters, in agreement with~\citet{DESI2025}, whose full CMB likelihood gives $2.8\sigma$. Without BAO (CMB+SN) the gain is $0.9$. BIC still prefers $\Lambda$CDM ($\Delta{\rm BIC}=+7.5$). Second, HDE fits BAO+BBN+SN well but cannot fit BAO and the CMB together ($\Delta\chi^2=+22$, $+47$ with supernovae), and its best fit needs $\omega_b=0.0228$, $3.3\sigma$ above Planck. Third, THDE gives $\delta=1.991\pm0.047$: the data choose the value where the model is $\Lambda$, and Barrow's $\delta\le1.5$ lies more than $10\sigma$ away. $\Lambda_s$CDM finds $z_\dagger=3.0\pm0.4$ with $\Delta\chi^2=-3.9$.
+
+\subsection{The Hubble tension}
+
+\begin{table}[t]\centering\small
+\caption{$H_0$ [km\,s$^{-1}$\,Mpc$^{-1}$]. $^a$Gaussian tension between SN+SH0ES and BAO+CMB+SN.}\label{tab:h0}
+\resizebox{\textwidth}{!}{\input{h0.tex}}
+\end{table}
+
+SH0ES-calibrated supernovae give $H_0=73.2$--$73.7$ in every model (Table~\ref{tab:h0}, Figure~\ref{fig:h0}), because the supernova Hubble diagram below $z\approx0.15$ hardly depends on dark energy. BAO+CMB+SN give $67.6$--$68.6$. The tension stays at $4.7$--$5.1\sigma$ in all six models. HDE reaches $H_0=72.7\pm1.3$ from BAO+CMB alone, but only with a poor fit, and supernovae bring it back to $67.9$. None of these late-time models changes $r_d$, which is what the BAO+CMB value of $H_0$ depends on.
+
+\subsection{Boltzmann's ledger}
+
+The $\Lambda$CDM fit gives $\Lambda=1.141\times10^{-52}$\,m$^{-2}$, $\Lambda L_P^2=(2.981\pm0.044)\times10^{-122}$ and a vacuum density $10^{-122.9}$ of the Planck density. The horizon entropy today is $S_H=2.20\times10^{122}$ and the de Sitter maximum is $S_{\rm dS}=3.16\times10^{122}$. Because $S\propto H^{-2}$ and $H_\infty^2=H_0^2\Omega_\Lambda$,
+\begin{equation}
+\frac{S_H(t_0)}{S_{\rm dS}}=\Omega_\Lambda=0.697,
+\end{equation}
+so in $\Lambda$CDM the horizon has used 70\% of its entropy budget. All matter and radiation inside it carry $3.1\times10^{104}$, mostly in supermassive black holes~\citep{EganLineweaver2010}, eighteen orders of magnitude less. A fluctuation from equilibrium to the present state has odds of order $e^{-S_{\rm dS}}=10^{-1.37\times10^{122}}$, Penrose's estimate recomputed with these data. Today the horizon entropy grows at $\dot S_H=2S_HH_0(1+q_0)=4.4\times10^{104}\,k_B\,{\rm s}^{-1}$ ($q_0=-0.545$).
+
+\subsection{The second law and the fitted futures}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/fig3_clock.pdf}
+\caption{Left: apparent-horizon entropy against cosmic time for the best fits (BAO+CMB+SN); the dotted line is $S_{\rm dS}$ for $\Lambda$CDM. Right: deceleration parameter; $q<-1$ means the horizon entropy decreases.}\label{fig:clock}
+\end{figure}
+
+For $z>0$ every one of the 1800 samples satisfies $q\ge-1$, so the generalised second law holds along all fitted histories. This includes $w_0w_a$, whose dark-energy component is phantom ($w<-1$) above $z\approx0.37$: matter keeps the total fluid non-phantom. The futures differ (Figure~\ref{fig:clock}). $\Lambda$CDM and THDE approach the de Sitter maximum in 100\% of samples. $w_0w_a$ fits grow without bound in 99.7\% of samples under both extrapolations. $w$CDM samples split (75\% unbounded, 7\% de Sitter, 17\% phantom). HDE is phantom in all samples ($q\to-1.39$): its horizon entropy peaks a few billion years from now, then decreases, and it reaches a Big Rip $47^{+8}_{-6}$\,Gyr from now. The model built on the horizon-entropy bound is therefore the one model whose fit violates the second law for the apparent horizon, in addition to being excluded by the data.
+
+\subsection{Boltzmann brains}
+
+Boltzmann brains require a long-lived state with finite entropy and non-zero temperature $T=H/2\pi$, i.e.\ eternal de Sitter space. The $\Lambda$CDM and THDE fits have one. The DESI-preferred $w_0w_a$ fits do not: $H\to0$, so $T\to0$ and the rate of thermal fluctuations, of order $e^{-E/T}$ per horizon volume, vanishes. The HDE fit rips long before any fluctuation. The present data therefore lean, at the $2.2\sigma$ level of the $w_0w_a$ preference, towards a future without the Boltzmann-brain problem. We stress that this conclusion rests entirely on extrapolating $w(a)$ beyond $z=0$, where there are no data; in our view it is a statement about models, not a measurement.
+
+\subsection{The value of $\Lambda$}
+
+The holographic bound $\rho\lesssim M_p^2/L^2$~\citep{CKN1999} with $L=c/H_0$ reproduces the order of magnitude of $\rho_\Lambda$, which restates the coincidence $\rho_\Lambda\sim\rho_{\rm crit}$. CosMIn~\citep{Padmanabhan2014} predicts $\Lambda L_P^2=\beta^{-2}C\,e^{-24\pi^2\mu}$ with $\mu=1$, $\beta^{-1}=H_{\rm inf}L_P$, and quoted $3.39\times10^{-122}$ for inflation at $1.16\times10^{15}$\,GeV. With $\Lambda\propto H_{\rm inf}^2\propto V$ at fixed $C$, our measured value requires $V^{1/4}=1.12\times10^{15}$\,GeV, and with $A_s=2.1\times10^{-9}$ a tensor-to-scalar ratio $r=2V/(3\pi^2A_sM_p^4)\approx1.5\times10^{-6}$. That is far below the reach of planned CMB experiments, so a detection of primordial tensor modes at $r\gtrsim10^{-3}$ would rule out CosMIn with $\mu=1$ unless its order-one prefactor changes.
+
+\section{Approaches that cannot be tested with distances}
+
+(1)~Padmanabhan's emergence law $dV/dt=L_P^2(N_{\rm sur}-N_{\rm bulk})$~\citep{Padmanabhan2012} reproduces the Friedmann acceleration equation exactly, so distance data cannot separate it from $\Lambda$CDM. (2)~A ``relaxation to maximum entropy'' clock $dX/dt=\Gamma(X_\infty-X)$ with $X=H^{-2}$ is not a new model: matter plus $\Lambda$ satisfies it exactly with $\Gamma=3H_\infty^2/H$. (3)~No late-time model in our set reduces the Hubble tension below $4.7\sigma$. We report these as negative results.
+
+\section{Discussion}
+
+The two sides of the title meet at the horizon. Einstein's $\Lambda$ fixes the horizon's final entropy, and the current data neither confirm nor rule out that it is constant: the $2.2\sigma$ preference for evolving dark energy is real in these fits and depends on DESI BAO. Entropy-motivated dark energy does not help. HDE fails, and THDE succeeds only by turning back into $\Lambda$. The second law is satisfied in the past by every fit, so it does not yet discriminate between them. The future does, but only by extrapolation: whether Boltzmann's equilibrium and its brains ever arrive depends on the behaviour of $w(a)$ outside the data.
+
+\paragraph{Limitations.} Compressed CMB instead of the full Planck likelihood; a fitting formula for $r_d$; flat models only; no growth or lensing data; HDE and THDE perturbations are not modelled; chains of 12\,000 steps.
+
+\paragraph{Code and data.} \texttt{nprime cosmo} reproduces every number (about 10 minutes on four cores); \texttt{nprime cosmo-paper} produces the figures and tables. Code (MIT): \url{https://github.com/nihalunfc/nprime}; write-up \texttt{docs/research/COSMOLOGY.md}; numbers \texttt{docs/results/C1\_cosmology.json}. Pantheon+ is downloaded at run time from its public release.
+
+\paragraph{Acknowledgements.} The analysis code and the first draft of this text were prepared with the help of Claude (Anthropic), under the author's direction; the author checked the results and is responsible for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem[Akarsu et al.(2021)]{Akarsu2021} \"O.~Akarsu, S.~Kumar, E.~\"Ozülker, J.~A.~Vazquez, Relaxing cosmological tensions with a sign switching cosmological constant, Phys.\ Rev.\ D 104, 123512 (2021).
+\bibitem[Albrecht \& Sorbo(2004)]{AlbrechtSorbo2004} A.~Albrecht, L.~Sorbo, Can the universe afford inflation?, Phys.\ Rev.\ D 70, 063528 (2004).
+\bibitem[Bekenstein(1973)]{Bekenstein1973} J.~D.~Bekenstein, Black holes and entropy, Phys.\ Rev.\ D 7, 2333 (1973).
+\bibitem[Brout et al.(2022)]{Brout2022} D.~Brout et al., The Pantheon+ analysis: cosmological constraints, Astrophys.\ J.\ 938, 110 (2022).
+\bibitem[Carroll(2017)]{Carroll2017} S.~M.~Carroll, Why Boltzmann brains are bad, arXiv:1702.00850.
+\bibitem[Chaudhary et al.(2026)]{Chaudhary2026} H.~Chaudhary et al., Thermodynamic parameterizations of dark energy in light of DESI DR2 BAO, arXiv:2611.23340.
+\bibitem[Chen et al.(2019)]{ChenHuangWang2019} L.~Chen, Q.-G.~Huang, K.~Wang, Distance priors from Planck final release, JCAP 02, 028 (2019).
+\bibitem[Cohen et al.(1999)]{CKN1999} A.~G.~Cohen, D.~B.~Kaplan, A.~E.~Nelson, Effective field theory, black holes, and the cosmological constant, Phys.\ Rev.\ Lett.\ 82, 4971 (1999).
+\bibitem[DESI(2024)]{DESI2024} DESI Collaboration, DESI 2024 VI: cosmological constraints from the measurements of baryon acoustic oscillations, arXiv:2404.03002.
+\bibitem[DESI(2025)]{DESI2025} DESI Collaboration, DESI DR2 results II: measurements of baryon acoustic oscillations and cosmological constraints, arXiv:2503.14738.
+\bibitem[Dyson et al.(2002)]{DKS2002} L.~Dyson, M.~Kleban, L.~Susskind, Disturbing implications of a cosmological constant, JHEP 10, 011 (2002).
+\bibitem[Egan \& Lineweaver(2010)]{EganLineweaver2010} C.~A.~Egan, C.~H.~Lineweaver, A larger estimate of the entropy of the universe, Astrophys.\ J.\ 710, 1825 (2010).
+\bibitem[Gibbons \& Hawking(1977)]{GibbonsHawking1977} G.~W.~Gibbons, S.~W.~Hawking, Cosmological event horizons, thermodynamics, and particle creation, Phys.\ Rev.\ D 15, 2738 (1977).
+\bibitem[Haario et al.(2001)]{Haario2001} H.~Haario, E.~Saksman, J.~Tamminen, An adaptive Metropolis algorithm, Bernoulli 7, 223 (2001).
+\bibitem[Hu \& Sugiyama(1996)]{HuSugiyama1996} W.~Hu, N.~Sugiyama, Small-scale cosmological perturbations: an analytic approach, Astrophys.\ J.\ 471, 542 (1996).
+\bibitem[Li(2004)]{Li2004} M.~Li, A model of holographic dark energy, Phys.\ Lett.\ B 603, 1 (2004).
+\bibitem[N Prime(2026)]{NPrime} N.~V.~Sulaiman, N Prime research notes: entropy-based time and related studies, \url{https://nihalsulaiman.com/n-prime/} (2026).
+\bibitem[Padmanabhan(2012)]{Padmanabhan2012} T.~Padmanabhan, Emergence and expansion of cosmic space as due to the quest for holographic equipartition, arXiv:1206.4916.
+\bibitem[Padmanabhan \& Padmanabhan(2014)]{Padmanabhan2014} H.~Padmanabhan, T.~Padmanabhan, CosMIn: the solution to the cosmological constant problem, Int.\ J.\ Mod.\ Phys.\ D 22, 1342001 (2013), arXiv:1302.3226.
+\bibitem[Page(2006)]{Page2006} D.~N.~Page, Is our universe likely to decay within 20 billion years?, arXiv:hep-th/0610079.
+\bibitem[Pav\'on \& Radicella(2013)]{PavonRadicella2013} D.~Pav\'on, N.~Radicella, Does the entropy of the Universe tend to a maximum?, Gen.\ Rel.\ Grav.\ 45, 63 (2013).
+\bibitem[Penrose(1989)]{Penrose1989} R.~Penrose, The Emperor's New Mind, Oxford University Press (1989).
+\bibitem[Perlmutter et al.(1999)]{Perlmutter1999} S.~Perlmutter et al., Measurements of $\Omega$ and $\Lambda$ from 42 high-redshift supernovae, Astrophys.\ J.\ 517, 565 (1999).
+\bibitem[Riess et al.(1998)]{Riess1998} A.~G.~Riess et al., Observational evidence from supernovae for an accelerating universe and a cosmological constant, Astron.\ J.\ 116, 1009 (1998).
+\bibitem[Riess et al.(2022)]{Riess2022} A.~G.~Riess et al., A comprehensive measurement of the local value of the Hubble constant, Astrophys.\ J.\ Lett.\ 934, L7 (2022).
+\bibitem[Saridakis(2020)]{Saridakis2020} E.~N.~Saridakis, Barrow holographic dark energy, Phys.\ Rev.\ D 102, 123525 (2020).
+\bibitem[Scolnic et al.(2022)]{Scolnic2022} D.~Scolnic et al., The Pantheon+ analysis: the full data set and light-curve release, Astrophys.\ J.\ 938, 113 (2022).
+\bibitem[Tavayef et al.(2018)]{Tavayef2018} M.~Tavayef, A.~Sheykhi, K.~Bamba, H.~Moradpour, Tsallis holographic dark energy, Phys.\ Lett.\ B 781, 195 (2018).
+\bibitem[Weinberg(1989)]{Weinberg1989} S.~Weinberg, The cosmological constant problem, Rev.\ Mod.\ Phys.\ 61, 1 (1989).
+\end{thebibliography}
+\end{document}
