@@ -36,3 +36,11 @@ T6. Over x log-uniform in [10^4, 10^11] (grid of 400 points per decade), Z(x) = 
     and variance in [0.6 V, 1.4 V].
 T7. P(x) > pi/4 (eps < 0) for at least 97% of the grid points in [10^4, 10^11].
 T8. The corrected product P(x) exp(c(x)) has smaller |log error| than P(x) at least 80% of grid points.
+
+## Addendum (added after exploratory runs at lambda = 0.5, 1, 2, 3, 5, 10 with k <= 800; before the runs below)
+
+X4. Rate function. For p = lambda k, -(1/k) log|R(p) - f_k(p)| -> Phi(lambda) = int_0^lambda arcsinh(2/u) du
+    = 2 arcsinh(lambda/2) + lambda arcsinh(2/lambda). Phi'(lambda) = arcsinh(2/lambda), and at fixed work N = n + k the
+    exponent (1-theta) Phi(2 theta/(1-theta)) is maximised exactly at lambda = 2 (n = k), giving rate log(3+2 sqrt2) per unit work.
+T9. For lambda in {0.25, 1.5, 4, 7, 20}, the slope [log|e(k1)| - log|e(k2)|]/(k2 - k1) with k1 = 1000, k2 = 2000 equals
+    Phi(lambda) to within 1e-5 (absolute).
