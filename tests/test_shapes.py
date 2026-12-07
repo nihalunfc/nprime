@@ -37,3 +37,12 @@ def test_e8_roots_decode_to_themselves():
     R = e8_roots()
     assert len(R) == 240
     assert np.allclose(dec_E8(R), R)
+
+
+def test_hat_hyperuniform_small():
+    from nprime.shapes_hu import hat_points, inscribed_disc, to_unit_density, variance_curve
+    pts = hat_points(4)
+    c, R = inscribed_disc(pts)
+    P, Ru = to_unit_density(pts, c, R)
+    r = variance_curve(P, Ru, np.geomspace(2, Ru / 4, 8), 1500, np.random.default_rng(0), nboot=10, fitmin=3)
+    assert r["beta"] < 1.5
