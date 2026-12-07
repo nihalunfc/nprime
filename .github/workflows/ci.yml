@@ -25,6 +25,8 @@ jobs:
         run: nprime gapentropy --quick --out /tmp/ge
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: Turing robustness (quick)
+        run: nprime turing --quick --out /tmp/tu
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10

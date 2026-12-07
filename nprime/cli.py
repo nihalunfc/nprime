@@ -18,6 +18,7 @@
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
   nprime emergence-real --cache DIR --out emergence_real/   test the onset rule on real data (fireflies, neurons)
+  nprime turing --out turing/            Turing robustness: random-kinetics atlas, noisy onset size, spectral law
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
@@ -179,6 +180,11 @@ def main(argv=None):
     er.add_argument("--out", default="emergence_real")
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
+
+    tu = sub.add_parser("turing", help="Turing robustness: when do reaction-diffusion patterns appear robustly")
+    tu.add_argument("--out", default="turing")
+    tu.add_argument("--quick", action="store_true", help="small samples (CI, ~10 s)")
+    tu.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures + analysis only)")
 
     args = ap.parse_args(argv)
 
@@ -364,6 +370,24 @@ def main(argv=None):
         with open(os.path.join(args.out, "results.json"), "w") as f:
             json.dump(ana, f, indent=1)
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
+            print(p)
+
+    elif args.cmd == "turing":
+        import json, os
+        from . import turing as TU
+        from . import turing_figs as TF
+        os.makedirs(args.out, exist_ok=True)
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = TU.compute_all(quick=args.quick)
+            with open(os.path.join(args.out, "raw.json"), "w") as f:
+                json.dump(res, f)
+        ana = TU.analyze(res)
+        with open(os.path.join(args.out, "results.json"), "w") as f:
+            json.dump(ana, f, indent=1)
+        for p in TF.make_all(res, ana, args.out, quick=args.quick):
             print(p)
 
     elif args.cmd == "emergence-real":
