@@ -1,6 +1,6 @@
 # Study U1: Mersenne and Fermat prime heuristics — pre-registration
 
-Written 2026-12-07 20:58 UTC, before any of the tests below were run. Committed as is; results go in
+Written 2026-12-07 20:48 UTC (commit time), before any of the tests below were run. Committed as is; results go in
 `MERSENNE_FERMAT.md`, never into this file.
 
 No proof is claimed or attempted. Whether there are infinitely many Mersenne primes, and whether any
