@@ -15,10 +15,12 @@
   nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
   nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
+  nprime shapes --out shapes/           phase 7E: physical meaning of unusual shapes (tilings, E8, Leech, polytopes, knots, exotic spheres)
   nprime practical --out practical/      phase 7D: N6 in real systems (4G/5G ZC lengths, radar, sonar, codes, diffusers)
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
   nprime emergence-real --cache DIR --out emergence_real/   test the onset rule on real data (fireflies, neurons)
+  nprime turing --out turing/            Turing robustness: random-kinetics atlas, noisy onset size, spectral law
   nprime etime --out etime/              study T1b: emergence of entropy-based time (cavity model)
   nprime etime-paper                     figures for the T1b paper (docs/paper/entropic-time/figs)
   nprime rtime --out rtime/              study T1c: record time and Loschmidt's paradox
@@ -27,6 +29,7 @@
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
   nprime anomaly --out DIR               study A1: pre-registered search for deviations from Hardy-Littlewood (16 windows to 3e18)
   nprime anomaly-paper --data DIR        figures/tables for the A1 paper (docs/paper/anomaly)
+  nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
   nprime collatz --out collatz/          study C: Collatz (3x+1) as an emergent system: theta family, tree, entropy
   nprime hodge --out hodge/              study H1: Hodge classes on Fermat varieties, K3s, CM abelian varieties (Clay track)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
@@ -147,6 +150,12 @@ def main(argv=None):
     anp = sub.add_parser("anomaly-paper", help="figures and tables for the A1 paper")
     anp.add_argument("--data", default="anomaly")
     anp.add_argument("--out", default="docs/paper/anomaly")
+    mf_ = sub.add_parser("mersenne", help="study U1: Mersenne and Fermat prime heuristics (Wagstaff, sharper per-exponent model, 1/k factor laws, Fermat primes)")
+    mf_.add_argument("--out", default="mersenne")
+    mf_.add_argument("--quick", action="store_true")
+    mp_ = sub.add_parser("mersenne-paper", help="figures and number macros for the U1 paper")
+    mp_.add_argument("--results", default="docs/results/U1_mersenne_fermat.json")
+    mp_.add_argument("--out", default="docs/paper/mersenne-fermat")
     hc = sub.add_parser("harish", help="phase 7H: Harish-Chandra / Selberg: exact prime-geodesic count of the modular surface, explicit formula, bias")
     hc.add_argument("--out", default="harish")
     hc.add_argument("--T", type=int, default=60000)
@@ -165,6 +174,10 @@ def main(argv=None):
     pr = sub.add_parser("practical", help="phase 7D: N6 benchmarked in real systems (figures p01-p05; needs 5,000 zeta zeros)")
     pr.add_argument("--out", default="practical")
     pr.add_argument("--quick", action="store_true")
+    sh = sub.add_parser("shapes", help="phase 7E: physical meaning of unusual shapes (hat/Penrose tilings, E8/Leech, 4D polytopes, knots, exotic spheres)")
+    sh.add_argument("--out", default="shapes")
+    sh.add_argument("--part", choices=["all", "tiling", "e8", "poly"], default="all")
+    sh.add_argument("--quick", action="store_true")
     rs = sub.add_parser("resist", help="phase 7C: why the primes resist a single useful formula (figures r01-r11)")
     rs.add_argument("--out", default="resist")
     rs.add_argument("--quick", action="store_true")
@@ -224,6 +237,10 @@ def main(argv=None):
     er.add_argument("--sessions", type=int, default=None, help="use only the first k neuron sessions")
     er.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
 
+    tu = sub.add_parser("turing", help="Turing robustness: when do reaction-diffusion patterns appear robustly")
+    tu.add_argument("--out", default="turing")
+    tu.add_argument("--quick", action="store_true", help="small samples (CI, ~10 s)")
+    tu.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures + analysis only)")
     zn = sub.add_parser("zetanuclear", help="study Z1: Riemann zeros vs real nuclear spectra (GOE/GUE/Poisson, calibrated)")
     zn.add_argument("--cache", default="data/nuclear", help="download cache (never commit it)")
     zn.add_argument("--out", default="zeta_nuclear")
@@ -348,6 +365,14 @@ def main(argv=None):
         from .entropic_time import run as run_etime
         R = run_etime(args.out)
         print(f"figures et01-et12 and results.json in {args.out}/  [{R['seconds']} s]")
+    elif args.cmd == "mersenne":
+        from .mersenne import run as run_mf
+        R = run_mf(args.out, quick=args.quick)
+        print(f"U1 done: M6 ratio {R['M6']['ratio']:.4f}, F1 {R['F1']['observed']} vs {R['F1']['expected']:.2f}; mersenne_fermat.json in {args.out}/")
+    elif args.cmd == "mersenne-paper":
+        from .paper_mersenne import run as run_mp
+        run_mp(args.results, args.out)
+        print(f"figures and numbers.tex in {args.out}/")
     elif args.cmd == "gapentropy":
         from .gapentropy import run as run_ge
         R = run_ge(args.out, quick=args.quick)
@@ -391,6 +416,19 @@ def main(argv=None):
         from .prime_uses import run as run_uses
         r = run_uses(args.out, quick=args.quick)
         print(f"figures n09-n15 and uses.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "shapes":
+        import time as _t
+        t0 = _t.time()
+        if args.part in ("all", "tiling"):
+            from .shapes_tiling import run as run_t
+            run_t(args.out, quick=args.quick)
+        if args.part in ("all", "e8"):
+            from .shapes_e8 import run as run_e
+            run_e(args.out, quick=args.quick)
+        if args.part in ("all", "poly"):
+            from .shapes_poly import run as run_p
+            run_p(args.out, quick=args.quick)
+        print(f"figures t01-t08, e01-e08, k01-k08 and shapes_*.json in {args.out}/  [{_t.time()-t0:.0f} s]")
     elif args.cmd == "practical":
         from .practical import run as run_practical
         r = run_practical(args.out, quick=args.quick)
@@ -479,6 +517,24 @@ def main(argv=None):
         with open(os.path.join(args.out, "results.json"), "w") as f:
             json.dump(ana, f, indent=1)
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
+            print(p)
+
+    elif args.cmd == "turing":
+        import json, os
+        from . import turing as TU
+        from . import turing_figs as TF
+        os.makedirs(args.out, exist_ok=True)
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = TU.compute_all(quick=args.quick)
+            with open(os.path.join(args.out, "raw.json"), "w") as f:
+                json.dump(res, f)
+        ana = TU.analyze(res)
+        with open(os.path.join(args.out, "results.json"), "w") as f:
+            json.dump(ana, f, indent=1)
+        for p in TF.make_all(res, ana, args.out, quick=args.quick):
             print(p)
 
     elif args.cmd == "zetanuclear":

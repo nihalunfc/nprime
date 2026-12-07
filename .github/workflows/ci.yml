@@ -25,10 +25,14 @@ jobs:
         run: nprime gapentropy --quick --out /tmp/ge
       - name: anomaly search (quick window)
         run: nprime anomaly --quick
+      - name: Mersenne and Fermat heuristics (quick)
+        run: nprime mersenne --quick --out /tmp/mf
       - name: Harish-Chandra / Selberg (quick, T = 3000)
         run: nprime harish --quick --out /tmp/hc
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: Turing robustness (quick)
+        run: nprime turing --quick --out /tmp/tu
       - name: Kerala school (quick)
         run: nprime kerala --quick --out /tmp/kl
       - name: learning-onset study S1 (quick grids)
