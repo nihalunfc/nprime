@@ -45,7 +45,9 @@ for n, v in T["T3_bragg_scaling"]["sets"].items():
     ax[0].loglog(v["N"], v["I"], "o-", ms=3, color=C[n], label=f"{n} ({v['slope']:.2f})")
 ax[0].set_xlabel("$N_{\\rm eff}$"); ax[0].set_ylabel("brightest spot $|S|^2/N$"); ax[0].legend(fontsize=7)
 ax[0].set_title("(a) Bragg scaling", fontsize=9)
-for n, v in T["T5_hyperuniformity"]["sets"].items():
+HU = json.load(open(R + "shapes_hu.json"))["sets"]
+for key, n in (("hat L7 centroid", "hat"), ("Penrose", "Penrose"), ("lattice", "lattice"), ("random gas", "random gas")):
+    v = HU[key]
     ax[1].loglog(v["R"], v["var"], "o-", ms=3, color=C[n], label=f"{n} ($\\beta$={v['beta']:.2f})")
 ax[1].set_xlabel("window radius $R$"); ax[1].set_ylabel("$\\sigma^2_N(R)$"); ax[1].legend(fontsize=7)
 ax[1].set_title("(b) number variance", fontsize=9)
