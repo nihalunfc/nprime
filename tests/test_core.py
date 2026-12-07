@@ -206,3 +206,24 @@ def test_bench_rules_and_scoring():
     import numpy as np
     B._ZEROS = np.array([14.134725141734693, 21.022039638771555, 25.010857580145688, 30.424876125859513])
     assert B.nth_prime_exact(10**6) == 15485863
+
+
+def test_arrow_exact_reversal_and_theorems():
+    from nprime import arrow as A
+    import numpy as np
+    # exactly reversible integer dynamics returns bit for bit
+    Xp, X = A.gas_init(L=8.0)
+    out = np.zeros((10,) + X.shape, np.int64)
+    a, b = A._run_gas(Xp, X, 8.0, 1e-4, 200, 20, out)
+    a2, b2 = A._run_gas(b, a, 8.0, 1e-4, 200, 20, out)
+    assert (a2 == X).all() and (b2 == Xp).all()
+    # cat-map period theorem (Wall 1960) and known values
+    assert A.cat_period(101) == 25 and A.cat_period(199) == 11 and A.cat_period(257) == 258
+    R, _ = A.e3_periods(400)
+    assert R["theorem_violations"] == 0
+    # Hardy-Littlewood gap-information constant
+    D = A.hl_gap_information(10**6)
+    assert abs(D["bits"] - 0.1004119) < 2e-6
+    # Sackur-Tetrode for argon vs CODATA 154.846
+    R7, _ = A.e7_observer(dict(fwd=out, L=8.0))
+    assert abs(R7["argon_sackur_tetrode_J_per_molK"] - 154.846) < 0.01

@@ -34,9 +34,13 @@ nprime creative --out creative/                 # phase 2b: new angles, time, na
 nprime gallery --out gallery/                   # the explained web gallery: labelled, colour-coded figures (about 20 s)
 nprime bench --out bench/                       # Phase 5: N Prime Bench, tasks G C N K, every baseline (about 4 min)
 nprime candidates --out candidates/             # Phase 5: N Prime's own candidate equations N1-N4 (about 6 min)
+nprime resist --out resist/                     # Phase 7C: why the primes resist a single useful formula (about 3.5 min)
 nprime constants --out constants/               # Phase 6: constants and primes, formula search vs random baseline (about 15 s)
 nprime emergence --out emergence/               # Side study: group size where emergence begins (about 25 min; --quick 15 s)
+nprime ramanujan --out ramanujan/               # Phase 7: Ramanujan's open ends + maths without a known use, 56 checks (about 30 s)
 nprime zetaphys --out zetaphys/                 # Phase 6 K5: where zeta values / Euler products over primes enter physics (about 5 s)
+nprime nature --out nature/                     # Phase 7A: primes from natural systems, reverse-engineered, + candidate N6 (about 1 min)
+nprime primeuses --out uses/                    # Phase 7B: where primes do physical work: networks, neural wiring, diffusers, telescopes (about 4 min)
 ```
 
 ```python
@@ -60,9 +64,13 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 | `nprime.layouts`, `render`, `scenes` | Ulam, Sacks, polar (p, p), hexagonal, grids, wheels; splat or density rendering that scales to billions of points |
 | `nprime.constants` | Phase 6: constants catalogue (CODATA 2022, PDG 2024), proven prime products, QED series, running couplings, formula search with a random-constant null and Holm correction ([write-up](docs/research/CONSTANTS.md)) |
 | `nprime.bench` | Phase 5: N Prime Bench (NPB-1): held-out tasks for generators, counting, the n-th prime and prime constants, formula-track rules, ML baselines, Kaggle package ([write-up](docs/research/BENCH.md)) |
+| `nprime.nature`, `nprime.prime_uses` | Phase 7: natural systems reverse-engineered (X1–X6, N6) and prime-built physical systems vs alternatives (X7–X10) ([write-up](docs/research/NATURE.md)) |
+| `nprime.resist` | Phase 7C: why the primes resist a single useful formula: exact formulas and their circularity, addition vs multiplication, polynomial trap, Cramér model, parity problem, test vs factor timings ([write-up](docs/research/RESIST.md)) |
 | `nprime.candidates` | Phase 5: candidate equations N1–N4 (optimised quadratics, damped explicit formula, nth-prime locator, gap-coded prime constant), each scored against the classics ([write-up](docs/research/CANDIDATES.md)) |
 | `nprime.emergence` | Side study: at what group size does a collective behaviour appear (percolation, Kuramoto with four frequency layouts, Watts cascades, Erdős–Kac to 10¹⁸), the twin test and the rule N* ≈ C ε^−(2β+γ) ([write-up](docs/research/EMERGENCE.md)) |
+| `nprime.ramanujan` | Phase 7: 33 Ramanujan items (proven / open / false / RH-conditional, and whether anyone knows why), 14 structures with no known use (exotic spheres, moonshine, E8…), unexpected finds incl. a measured emergence onset ([write-up](docs/research/RAMANUJAN.md)) |
 | `nprime.zeta_physics` | Phase 6 K5: catalogue of 26 places prime-built numbers enter physics (blackbody, Casimir, Bose–Einstein, BCS, QED, dimers…), each labelled theorem / law / theory / model / analogy and checked three ways ([write-up](docs/research/ZETA_PHYSICS.md)) |
+| `nprime.arrow` | Study T1: time, entropy, structure and observation. 12 experiments (bit-reversible gas, cat-map recurrence set by primes, Jarzynski/Crooks, Ising order and entropy budget, observer resolution, decoherence, measurement limits, emergence with N, primon gas, entropy of prime gaps to 10¹⁸ and the constant D = 0.1004119 bits) ([write-up](docs/research/TIME_ENTROPY.md)) |
 | `nprime.export` | PNG, GIF, MP4, WebM, wallpaper presets, watermark and metadata |
 
 ## Phase 1 results
@@ -95,6 +103,10 @@ Four candidates designed from the faults above, scored on the same harness. Labe
 ## N Prime Bench (NPB-1)
 
 A benchmark for finding better prime equations: four tasks with fixed training ranges and much larger held-out test ranges, leakage guards (fresh test draws, a formula grammar capped at about 400 bits), and baselines from the classics, N1–N4 and machine learning. Pure ML fails to extrapolate (gradient boosting and neural nets miss by 10³–10⁵ RH units at 10⁹–10¹²); the zeta zeros (N2, N3) lead tasks C and N. A theory-guided search found **N5 = n² + n + 231,112,550,010,887**, 19% more primes than N1 on held-out n. Details in [docs/research/BENCH.md](docs/research/BENCH.md).
+
+## Phase 7: primes from nature, and primes at work
+
+Every natural system modelled (cicada broods, drifting biological clocks, wave interference, crystal Bragg peaks, quantum-chaos spectra) reduces to a sieve or to the Riemann zeros, each with a measured fault line (e.g. a resonance detector needs T* ≈ 4.9·x). A GUE spectrum with the zeros' statistics recovers nothing. Candidate **N6** (Bragg-spectral detector) is exact below 3,061 with 5,000 zeros. Where primes do real work: LPS Ramanujan networks (as good as random, but certified), quadratic-residue diffusers and MURA telescope masks (composite sizes fail). Also flagged: a sharp, predictable emergence threshold in deep sparse networks. Details in [docs/research/NATURE.md](docs/research/NATURE.md).
 
 ## 3D lab and manifold tests
 
