@@ -12,6 +12,7 @@
   nprime atlas3 --out atlas/ --upto 1e13 phase 2b: past 10^12 (full pass, exact pi to 10^16, windows to 10^18)
   nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
   nprime emergence --out emergence/      at what group size does a collective appear (percolation, sync, cascades, Erdos-Kac)
+  nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
   nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
   nprime practical --out practical/      phase 7D: N6 in real systems (4G/5G ZC lengths, radar, sonar, codes, diffusers)
@@ -186,6 +187,10 @@ def main(argv=None):
     em.add_argument("--quick", action="store_true", help="small grids (CI, ~15 s)")
     em.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures + analysis only)")
 
+    on = sub.add_parser("onset", help="study S1: when a deep sparse network starts to learn (light-cone law)")
+    on.add_argument("--out", default="onset")
+    on.add_argument("--quick", action="store_true", help="tiny grids, 3 epochs (CI)")
+    on.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures only)")
     er = sub.add_parser("emergence-real", help="test the emergence onset rule on public data (fireflies, neurons)")
     er.add_argument("--cache", default="emergence_data", help="download cache (never commit it)")
     er.add_argument("--out", default="emergence_real")
@@ -382,6 +387,20 @@ def main(argv=None):
         from . import bench as BN
         BN.kaggle_package(args.out, seed=args.seed, n_test=args.rows, quick=args.quick)
         print(f"Kaggle package in {args.out}/ (keep solution_*.csv private)")
+    elif args.cmd == "onset":
+        import json, os
+        from . import onset as ON
+        from . import onset_figs as OF
+        os.makedirs(args.out, exist_ok=True)
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = ON.study(quick=args.quick)
+            with open(os.path.join(args.out, "raw.json"), "w") as f:
+                json.dump(res, f, indent=1)
+        for p in OF.make_all(res, args.out):
+            print(p)
     elif args.cmd == "emergence":
         import json, os
         from . import emergence as EM
