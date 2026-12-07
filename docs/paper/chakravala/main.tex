@@ -23,13 +23,13 @@
 
 \title{Why the chakravala is fast: the $\log_2\varphi$ step law, Bhaskara's half-cycle stop for primes, and an exhaustive benchmark against continued fractions}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026}
+\date{Version 1.1, 7 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The chakravala (cyclic) method of Jayadeva and Bh\=askara~II (1150) solves Pell's equation $x^2-dy^2=1$ in visibly fewer steps than the regular continued fraction (RCF). We measure this exactly for every non-square $d\le\NumUpto$ ($\NumD$ values) and separate what the speed is made of. (i)~The step identity $C(d)=R(d)-S(d)$, where $S$ counts the partial quotients equal to~$1$ that the nearest-square choice skips, holds for every $d$; it is the known Ayyangar--Matthews--Robertson accounting, here checked exhaustively. (ii)~Pooled over $d\le X$ the chakravala needs $\NumRatio$ of the RCF steps at $X=\NumUpto$, against $\log_2\varphi=0.6942419\ldots$ ($\varphi$ the golden ratio), the limit conjectured by Matthews, Robertson and White; we explain it as the ratio of the L\'evy constants $\pi^2/(12\ln 2)$ and $\pi^2/(12\ln\varphi)$ and note that the ratio converges far faster than either constant. Each single $d$ lies in $[\tfrac12,1]$, with both bounds sharp and characterised. (iii)~The second half of the speed is Bh\=askara's own stopping rule: compose as soon as $k\in\{-1,\pm2,\pm4\}$. We prove that these values can occur only at four positions fixed by the fundamental unit $\varepsilon$, namely $\sqrt\varepsilon$, $\sqrt{2\varepsilon}$, $2\sqrt\varepsilon$ and $2\varepsilon^{1/6}$ or $2\varepsilon^{1/3}$. For every prime $p\not\equiv5\pmod 8$, $p>7$, the rule therefore fires exactly at the middle of the cycle; this holds for all $\NumPone+\NumPthree+\NumPseven$ such primes in range. For $p\equiv5\pmod8$ it fires at about one sixth of the cycle in a fraction $\NumPfiveEarly$ of cases (unit index~3; Bh\=askara's showcase $d=61$ is one of them) and at the middle otherwise. With the rule, the method costs $\NumBrP$ of the RCF for primes and $\NumBrC$ for composites. (iv)~We test every variant of the step (tie rule, start, ceiling and random choices, anti-backtracking) and every stop rule, and the RCF with the same shortcuts; the nearest-square step is the best variant tested, and the $\log_2\varphi$ advantage survives every shortcut. (v)~A negative result: a Gauss-measure model with palindromic doubling predicts the scatter of $S$ at fixed period length wrongly, and the scatter approaches the plain Gauss value $\sigma=\NumSigmaSd$ instead, which we cannot yet explain. Code is open.
+The chakravala (cyclic) method of Jayadeva and Bh\=askara~II (1150) solves Pell's equation $x^2-dy^2=1$ in visibly fewer steps than the regular continued fraction (RCF). We measure this exactly for every non-square $d\le\NumUpto$ ($\NumD$ values) and separate what the speed is made of. (i)~The step identity $C(d)=R(d)-S(d)$, where $S$ counts the partial quotients equal to~$1$ that the nearest-square choice skips, holds for every $d$; it is the known Ayyangar--Matthews--Robertson accounting, here checked exhaustively. (ii)~Pooled over $d\le X$ the chakravala needs $\NumRatio$ of the RCF steps at $X=\NumUpto$, against $\log_2\varphi=0.6942419\ldots$ ($\varphi$ the golden ratio), the limit conjectured by Matthews, Robertson and White; we explain it as the ratio of the L\'evy constants $\pi^2/(12\ln 2)$ and $\pi^2/(12\ln\varphi)$ and note that the ratio converges far faster than either constant. Each single $d$ lies in $[\tfrac12,1]$, with both bounds sharp and characterised. (iii)~The second half of the speed is Bh\=askara's own stopping rule: compose as soon as $k\in\{-1,\pm2,\pm4\}$. We prove that these values can occur only at four positions fixed by the fundamental unit $\varepsilon$, namely $\sqrt\varepsilon$, $\sqrt{2\varepsilon}$, $2\sqrt\varepsilon$ and $2\varepsilon^{1/6}$ or $2\varepsilon^{1/3}$. For every prime $p\not\equiv5\pmod 8$, $p>7$, the rule therefore cannot fire before the middle of the cycle. A mirror symmetry of the cycle, $\alpha\mapsto\varepsilon|\sigma(\alpha)|$, then shows that it fires exactly at the middle for $p\equiv3\pmod4$; the proof assumes one symmetry condition, which we verified for every $d\le200\,000$. The law holds for all $\NumPone+\NumPthree+\NumPseven$ such primes in range. For $p\equiv5\pmod8$ it fires at about one sixth of the cycle in a fraction $\NumPfiveEarly$ of cases (unit index~3; Bh\=askara's showcase $d=61$ is one of them) and at the middle otherwise. With the rule, the method costs $\NumBrP$ of the RCF for primes and $\NumBrC$ for composites. (iv)~We test every variant of the step (tie rule, start, ceiling and random choices, anti-backtracking) and every stop rule, and the RCF with the same shortcuts; the nearest-square step is the best variant tested, and the $\log_2\varphi$ advantage survives every shortcut. (v)~A negative result: a Gauss-measure model with palindromic doubling overestimates the scatter of $S$ at fixed period length. The doubling holds, but the half-periods are more regular than random digits. We identify a cap effect from the size of the regulator and a start effect (the first partial quotient is $1$ with probability $1/2$, not $0.415$), and part of the reduction remains unexplained. Code is open.
 \end{abstract}
 
 \section{Introduction}
@@ -38,7 +38,7 @@ Brahmagupta (628) found the composition law that turns two solutions of $x^2-dy^
 
 This paper asks the plain question ``why is the chakravala so efficient?'' and answers it with exact counts for every $d$ up to $\NumUpto$. We label each claim as \emph{known}, \emph{conjectured} or \emph{new here} (new as far as we could find). The speed has two independent sources: the nearest-square step, which saves the factor $\log_2\varphi$ (Sections~\ref{sec:L1}--\ref{sec:L2}); and Bh\=askara's stopping rule, which halves the remaining work for most primes (Section~\ref{sec:L3}). Section~\ref{sec:variants} tests every alternative we could construct, and Section~\ref{sec:negative} reports what did not work.
 
-\paragraph{Contributions.} (1)~An exhaustive check of the step identity and the $\log_2\varphi$ limit to $\NumUpto$, with a heuristic derivation (known identity, conjectured limit; extended data). (2)~Sharp per-$d$ bounds $\tfrac12\le C/R\le1$ with the extremal period patterns (elementary; we did not find it stated). (3)~A position theorem for Bh\=askara's stopping values and its consequence for primes (new here as stated; the ingredients are classical). (4)~A full benchmark of step and stop variants including the RCF with the same shortcuts (new here). (5)~A generalised Bh\=askara stop, valid for every $d$ (new here as a rule; it is the chakravala form of the midpoint criteria of~\citep{MRW2010}). (6)~Negative results on fluctuations.
+\paragraph{Contributions.} (1)~An exhaustive check of the step identity and the $\log_2\varphi$ limit to $\NumUpto$, with a heuristic derivation (known identity, conjectured limit; extended data). (2)~Sharp per-$d$ bounds $\tfrac12\le C/R\le1$ with the extremal period patterns (elementary; we did not find it stated). (3)~A position theorem for Bh\=askara's stopping values and its consequence for primes (new here as stated; the ingredients are classical). (4)~A full benchmark of step and stop variants including the RCF with the same shortcuts (new here). (5)~A mirror symmetry of the cycle that proves the exact-middle stop for $p\equiv3\pmod4$, given one condition checked for all $d\le200\,000$ (Section~\ref{sec:mirror}). (6)~A generalised Bh\=askara stop, valid for every $d$ (new here as a rule; it is the chakravala form of the midpoint criteria of~\citep{MRW2010}). (7)~Negative results on fluctuations, with two effects identified.
 
 \section{The method and the counts}\label{sec:def}
 
@@ -117,7 +117,7 @@ B(p)=\frac{C(p)-2}{2}\qquad\text{for all }\NumPone+\NumPthree+\NumPseven\text{ p
 \]
 \end{corollary}
 
-That the element is visited, and at the exact middle, follows from the symmetry of the NSCF period~\citep{MRW2010}; we did not write out that step in full and state it as verified rather than proved. Figure~\ref{fig:bhaskara} shows the stopping position for every prime.
+Section~\ref{sec:mirror} shows why the element is visited and why it sits exactly at the middle. Figure~\ref{fig:bhaskara} shows the stopping position for every prime.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\textwidth]{figs/k03_bhaskara.png}
@@ -129,6 +129,55 @@ That the element is visited, and at the exact middle, follows from the symmetry 
 \paragraph{Cost.} With the rule, the chakravala needs $\NumBpP$ of its own full cycle for primes and $\NumBpC$ for composites, which is $\NumBrP$ and $\NumBrC$ of the RCF. For composite $d$ the norm at the middle of the cycle is usually a divisor of $d$ outside $\{-1,\pm2,\pm4\}$, so the rule does not fire and the whole cycle is run.
 
 \paragraph{A generalised stop (new here as a rule).} Theorem~\ref{thm:pos} suggests composing at any $k$ for which $\alpha^2/|k|\in\mathbb{Z}[\sqrt d]$: the result then has norm $1$ and is a power of $\varepsilon$. We ran this for every $d\le\NumGenUpto$. It always returned the fundamental solution, stopped within one step of the middle for $\NumGenMid\%$ of $d$, and cost $\NumGenPure$ of the full cycle, or $\NumGenAll$ of the RCF. This is the chakravala form of the midpoint criteria of~\citep{MRW2010}. It extends Bh\=askara's halving from primes to every $d$, at the price of one divisibility test per step.
+
+\section{Why the stop is exactly in the middle}\label{sec:mirror}
+
+Put $\alpha_{-1}=1$ in front of the cycle, so the cycle is $\alpha_{-1}<\alpha_0<\dots<\alpha_{C-1}=\varepsilon$, and define the \emph{mirror}
+\[
+\iota(\alpha)=\varepsilon\,|\sigma(\alpha)|=\frac{\varepsilon\,|N(\alpha)|}{\alpha},\qquad \sigma(a+b\sqrt d)=a-b\sqrt d .
+\]
+It preserves $|N|$ and primitivity, reverses order, and $\iota(1)=\varepsilon$, $\iota(\varepsilon)=1$. Its fixed points are the $\alpha$ with $\alpha^2=\varepsilon|N(\alpha)|$.
+
+\begin{lemma}[A bound]\label{lem:bound}
+Every triple has $|k_j|<\sqrt d$.
+\end{lemma}
+\begin{proof}
+For $j=0$: $|a_0^2-d|\le s<\sqrt d$ for the nearest integer $a_0$. Step: let $K=|k_j|<\sqrt d$, so $K\le s$ and the admissible neighbours $m_1\le s<\sqrt d<m_2=m_1+K$ are positive. Write $u=\sqrt d-m_1\in(0,K)$, $v=K-u$. If both $d-m_1^2=u(2\sqrt d-u)$ and $m_2^2-d=v(2\sqrt d+v)$ were $\ge K\sqrt d$, the first would force $u>K/2$, and adding the two gives $2K\sqrt d+v^2-u^2\ge2K\sqrt d$, so $v\ge u$, a contradiction. Hence $|m^2-d|<K\sqrt d$ and $|k_{j+1}|=|m^2-d|/K<\sqrt d$.
+\end{proof}
+
+\begin{lemma}[Mirror step]\label{lem:mirror}
+If $\alpha_{j+1}=\alpha_j(m+\sqrt d)/|k_j|$ is a chakravala step, then $\iota(\alpha_j)=\iota(\alpha_{j+1})(m+\sqrt d)/|k_{j+1}|$, and the congruence condition holds for the reversed sequence: the multiplier that leads into $\iota(\alpha_{j+1})$ in reverse is $m_{j+2}$, and $m\equiv-m_{j+2}\pmod{|k_{j+1}|}$.
+\end{lemma}
+\begin{proof}
+$\sigma(\alpha_{j+1})=\sigma(\alpha_j)(m-\sqrt d)/|k_j|$ and $(m-\sqrt d)(m+\sqrt d)=m^2-d=k_jk_{j+1}$, so $|\sigma(\alpha_j)|=|\sigma(\alpha_{j+1})|\,(m+\sqrt d)/|k_{j+1}|$; multiply by $\varepsilon$. The congruence is the forward one, $m_{j+2}\equiv-m\pmod{|k_{j+1}|}$, read backwards.
+\end{proof}
+
+The reversed, mirrored sequence is therefore a chakravala run provided each $m=m_{j+1}$ is also the nearest-square choice in its class modulo $|k_{j+1}|$ (the forward rule only guarantees it modulo $|k_j|$). We call this the \emph{mirror condition}. It is the chakravala form of the symmetry of the NSCF period described by Matthews, Robertson and White~\citep{MRW2010}. We checked it directly: it holds, with no strict violation, at every step of every cycle for all non-square $d\le200\,000$; equality occurs exactly at ties.
+
+\begin{lemma}[Ties re-merge]\label{lem:ties}
+At a tie, $d-m_1^2=m_2^2-d$, the two choices give the same $|k'|=(m_1+m_2)/2$, and the two branches meet again after one more step at $\alpha(m_1+\sqrt d)(m_2+\sqrt d)/(K|k'|)$.
+\end{lemma}
+\begin{proof}
+$2(d-m_1^2)=m_2^2-m_1^2=K(m_1+m_2)$ gives $|k'|=(m_1+m_2)/2$, so $m_1+m_2\equiv0\pmod{|k'|}$: after choosing $m_1$ the admissible class contains $m_2$ and vice versa, and the product $(m_1+\sqrt d)(m_2+\sqrt d)$ is symmetric. (That the nearest-square choice in the next step is indeed $m_2$, respectively $m_1$, we verified at all $12\,956$ ties with $d<200\,000$.)
+\end{proof}
+
+So a tie changes one element of the cycle and no positions. All runs, and hence the forward run and its mirror image, share every element that is not created at a tie, at the same index.
+
+\begin{theorem}[Middle of the cycle]\label{thm:mid}
+Assume the mirror condition. Then $\iota(\alpha_j)=\alpha_{C-2-j}$ for every index $j$ not created at a tie. If $C$ is even and the middle index is not created at a tie, the middle element $\beta=\alpha_{(C-2)/2}$ is fixed by $\iota$, so $\beta^2=\varepsilon|N(\beta)|$. For a prime $p$ this forces $N(\beta)\in\{\pm1,\pm2\}$, and Bh\=askara's rule fires exactly at the middle unless case~(4) of Theorem~\ref{thm:pos} fires earlier.
+\end{theorem}
+\begin{proof}
+The first claim is Lemmas~\ref{lem:mirror} and~\ref{lem:ties}. As the middle index is shared by all runs, $\iota(\beta)=\beta$. Write $\beta=a+b\sqrt p$ with $\gcd(a,b)=1$ and $k=a^2-pb^2$, $|k|<\sqrt p$ (Lemma~\ref{lem:bound}). Since $\beta^2/|k|=\varepsilon\in\mathbb{Z}[\sqrt p]$, $k$ divides $a^2+pb^2$ and $2ab$, hence $2a^2$ and $2pb^2$. An odd prime $q\mid k$ would divide $a$ and so not $b$, hence $q=p>|k|$, which is impossible. If $4\mid k$ then $a$ is even, $b$ is odd, and $k\equiv-p\not\equiv0\pmod4$. So $|k|\in\{1,2\}$, and by Theorem~\ref{thm:pos} no stopping value with $|k|\le2$ occurs earlier.
+\end{proof}
+
+\begin{corollary}\label{cor:p3}
+Assume the mirror condition. For every prime $p\equiv3\pmod4$, Bh\=askara's rule fires exactly at index $(C-2)/2$.
+\end{corollary}
+\begin{proof}
+A tie needs $m_1^2+m_2^2=2p$ with $m_1,m_2$ odd, so $2p\equiv2\pmod8$ and $p\equiv1\pmod4$: there are no ties. If $C$ were odd, the two middle elements $\beta_l<\beta_r=\beta_l(m+\sqrt p)/|k_l|$ would satisfy $\iota(\beta_l)=\beta_r$, that is $\beta_l^2(m+\sqrt p)=\varepsilon k_l^2$. Taking norms gives $m^2-p=k_l^2$, so $p=(m-|k_l|)(m+|k_l|)$ and $|k_l|=(p-1)/2$, against $|k_l|<\sqrt p$ (Lemma~\ref{lem:bound}) for $p>5$. So $C$ is even and Theorem~\ref{thm:mid} applies; $p\equiv3\pmod4$ also excludes case~(4).
+\end{proof}
+
+For $p\equiv1\pmod8$ the parity argument works the same way whenever the middle positions are not created at ties. Ties do occur for these primes, and the law then needs one more fact: no tie sits at the middle. That holds for all $\NumPone$ such primes up to $\NumUpto$ (every one stops exactly at the middle), but we have not proved it. In summary, the exact-middle law is proved for $p\equiv3\pmod 4$ assuming only the mirror condition. For $p\equiv1\pmod8$ it also needs the observed absence of a tie at the middle. The mirror condition holds without exception for $d\le200\,000$. Every prime up to $\NumUpto$ satisfies the law.
 
 \section{Every variant, and the RCF with the same shortcuts (new here)}\label{sec:variants}
 
@@ -143,7 +192,9 @@ The findings are these. (a)~The tie rule never matters. (b)~Starting at $\lfloor
 
 \section{What did not work}\label{sec:negative}
 
-\paragraph{Fluctuations.} At a fixed RCF period length $\ell$, how much does $S$ scatter? For Gauss-typical digits the saving count has asymptotic variance $\sigma^2\ell$ with $\sigma^2=\NumSigma$ (estimated from $\NumSigmaDigits$ million digits of random rationals with summed autocovariances). The periods of $\sqrt d$ are palindromes: $q_1\dots q_{\ell-1}$ reads the same backwards. If each half were Gauss-typical, $S$ would be twice a half-sum and its standard deviation would be $\sqrt2\,\sigma\sqrt\ell\approx0.40\sqrt\ell$. The data for $d\le\NumUpto$ disagree: the scatter divided by $\sqrt\ell$ falls from $\NumFlFirst$ at $\ell\approx20$ to $\NumFlLast$ at $\ell\approx\NumFlLastL$, down to the un-doubled value $\sigma=\NumSigmaSd$ and not toward $0.40$. The mean offset $S-(1-\log_2\varphi)\ell$ also drifts upward with $\ell$. We have no explanation yet. The natural suspect is that fixing $\ell$ also fixes the regulator to within the fluctuations of the per-step growth, and that this conditioning removes most of the doubled variance.
+\paragraph{Fluctuations.} At a fixed RCF period length $\ell$, how much does $S$ scatter? For Gauss-typical digits the saving count has asymptotic variance $\sigma^2\ell$ with $\sigma^2=\NumSigma$ (estimated from $\NumSigmaDigits$ million digits of random rationals, autocovariances summed). The periods of $\sqrt d$ are palindromes, so $S$ is twice the saving of the half-period plus a central term. If each half were Gauss-typical, the standard deviation of $S$ would be $\sqrt2\,\sigma\sqrt\ell\approx0.40\sqrt\ell$. The data for $d\le\NumUpto$ disagree: the scatter divided by $\sqrt\ell$ falls from $\NumFlFirst$ at $\ell\approx20$ to $\NumFlLast$ at $\ell\approx\NumFlLastL$.
+
+A second look locates the discrepancy. The doubling itself holds: the half-periods carry the whole effect. For $d<4\times10^5$ the half-period saving has standard deviation $0.25$, $0.24$, $0.23$ and $0.22$ times $\sqrt{\ell/2}$ at $\ell\approx60,120,240,480$, against $\sigma=\NumSigmaSd$ for random digits. The half-periods are \emph{more regular} than random digits, increasingly so as $\ell$ grows. Two effects can be measured. (a)~A \emph{cap effect}. At fixed $\ell\in[100,140)$ and $d<10^6$, the quarter of $d$ with the largest $\ell/\sqrt d$, whose period is long for its size, shows $0.237$, against $0.260$ for the quarter with the smallest. The regulator cannot exceed about $\sqrt d\ln d$, and $S$ and $\ln\varepsilon$ are correlated at fixed $\ell$ (correlation $-0.5$ to $-0.7$; ones add little growth). Adding $\ln\varepsilon$ as a regressor lowers the half-period scatter further, to $0.16$--$0.22$. (b)~A \emph{start effect}. Right after the large quotient $2s$ the next complete quotient is close to uniformly distributed, not Gauss-distributed. So $q_1=1$ with probability $1/2$ instead of $\log_2(4/3)=0.415$ (observed $0.4996$ for $d\in[10^6,1.2\times10^6]$), relaxing as $0.390, 0.426, 0.412,\dots$. This explains why the mean offset $S-(1-\log_2\varphi)\ell$ is not zero and drifts with $\ell$. Neither effect accounts for the full reduction below $\sigma$ in the typical quarter ($0.26$ against $0.284$). That part remains unexplained. A natural suspect is that a period is a closed orbit of the Gauss map, not a random stretch of one.
 
 \paragraph{No closed form.} Beyond the families $d=n^2\pm1$, $n^2\pm2$, $n^2\pm4$, where the cycle is short and explicit, we have no closed form for $C(d)$ in terms of $d$, and we do not expect one: $C(d)$ is proportional to the regulator to within the fluctuations above, and the regulator has no known closed form.
 

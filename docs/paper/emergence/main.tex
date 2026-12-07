@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{hypothesis}{Hypothesis}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Nst}{N^{*}}
+\newcommand{\nub}{\bar\nu}
+\newcommand{\eps}{\varepsilon}
+
+\input{numbers.tex}
+
+\title{How large must a crowd be?\\ A twin test for the onset of emergence, a floor correction,\\ and the role of how differences are laid out}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Collective behaviour appears only in large enough groups, but there is no common operational answer to \emph{how} large. We define the onset size $\Nst_f(\eps)$ by a twin test: the smallest group size at which a system a distance $\eps$ above its threshold is $f$ times more ordered than an identical system the same distance below it. For continuous (mean-field) transitions, finite-size scaling gives $\Nst\simeq C\eps^{-(2\beta+\gamma)}$, and we measure $\nub=2.91\pm0.05$ for Erd\H{o}s--R\'enyi percolation (prediction 3) and $2.05\pm0.05$ for the Kuramoto model with random frequencies (prediction 2). Discontinuous transitions behave differently: in Watts cascades the onset is set by a critical seed share that does not depend on $N$ from $10^3$ to $10^6$. We then make three additions. (i)~A \emph{floor correction}: if the disordered side keeps a residual order $\rho_d$, then $\Nst_f\approx(f^2-1)/(\rho_o-f^2\rho_d)$, and no onset exists when $\rho_o<f^2\rho_d$. (ii)~A controlled test of the hypothesis that the onset size depends on how the members' differences are laid out at fixed spread. Thirteen frequency layouts of the Kuramoto model with identical sample variance, from i.i.d.\ draws to evenly spaced quantiles, give onset exponents from \heNuMin{} to \heNuMax{}. Across layouts $\nub$ tracks the inverse star-discrepancy exponent $1/\delta_D$ (Pearson $r=\heCorrD$; $0.98$ for the ten constructed layouts), and $\nub\approx1/\delta_D$ holds to within \heErrD{} on average. Near the threshold ($\eps=\heEpsRef$) evenly spread populations need up to \heGainMax{} times fewer members than random ones. The decay of the disordered twin does not follow $N^{-\delta_D}$, so the mechanism is open, and $\{\sqrt n\}$, whose discrepancy exponent equals that of random draws, needs a smaller exponent ($1.45$): local evenness matters as well as global discrepancy. Prime-based layouts ($\{\sqrt p\}$, $\{p\varphi\}$) behave almost like random draws. (iii)~Tests on public data: the beat of groups of 1--20 fireflies sharpens as $N^{-1.15}$ (95\% CI $-1.55$ to $-0.85$), faster than mean-field noise, because density raises the coupling with $N$; in 14 recordings of mouse cortex, sleep is $3.9\times$ more correlated than wakefulness, yet the $4\times$ twin test is never passed, as the floor correction predicts; a committed-minority experiment and power-grid data agree with the size-independence of the critical share and with $N^{-1/2}$ noise followed by a floor. Code is open.
+\end{abstract}
+
+\section{Introduction}
+
+A single firefly cannot flash in step, one node cannot form a giant cluster, and one person cannot start a convention. Such behaviours \emph{emerge}: they exist only in groups, and only beyond some size. Phase-transition theory explains the infinite-size limit~\citep{Stanley1971,Goldenfeld1992}, and finite-size scaling explains how a finite system approaches it~\citep{Fisher1972,Privman1990}. Neither gives a simple operational answer to the practical question ``how many members are needed for the behaviour to show up a given distance from the threshold?'' that can be applied in the same way to percolation, synchronisation, social contagion and measured data.
+
+This paper proposes such an answer, the \emph{twin test} (Section~\ref{sec:twin}), and studies it in four directions. Section~\ref{sec:sim} measures it in three standard models and in one arithmetic example. Section~\ref{sec:floor} derives what happens when the disordered state keeps some order, which is the normal situation in data. Section~\ref{sec:he1} tests, under controlled conditions, whether the \emph{layout} of the members' heterogeneity matters beyond its spread. Section~\ref{sec:data} applies the test to public recordings of fireflies, neurons, people and power grids.
+
+Throughout, results are labelled as \emph{established} (standard theory reproduced), \emph{measured} (computed here), \emph{derived} (a short argument given here) or \emph{hypothesis}.
+
+\section{The twin test and the onset rule}\label{sec:twin}
+
+\begin{definition}[Twin test]
+Let $\Phi_N(x)$ be the mean order parameter of a system of $N$ members at control parameter $x$, with threshold $x_c$ in the limit $N\to\infty$. For a factor $f>1$ and a distance $\eps>0$, the onset size is
+\[
+\Nst_f(\eps)=\min\{N:\ \Phi_N(x_c(1+\eps))\ \ge\ f\,\Phi_N(x_c(1-\eps))\}.
+\]
+\end{definition}
+
+The test compares two systems that differ only in the sign of $\eps$, so it needs no knowledge of the infinite-size limit and can be applied to recordings. We use $f=4$ for models and report $f=2$ where noted.
+
+\paragraph{Continuous transitions (established).} Above the threshold $\Phi_\infty\simeq a\,\eps^{\beta}$. Below it, the order parameter of a finite system is set by fluctuations: $\Phi_N^2\simeq \chi/N$ with susceptibility $\chi\simeq b\,\eps^{-\gamma}$. In mean-field systems above the upper critical dimension, the twin condition $a^2\eps^{2\beta}\ge f^2 b\,\eps^{-\gamma}/N$ gives
+\begin{equation}
+\Nst_f(\eps)\simeq \frac{f^2 b}{a^2}\,\eps^{-(2\beta+\gamma)},\qquad \nub=2\beta+\gamma,\label{eq:rule}
+\end{equation}
+which is the mean-field hyperscaling (Ginzburg) combination~\citep{Botet1982,Privman1990}. For percolation on random graphs $\beta=\gamma=1$, so $\nub=3$; the critical window of width $N^{-1/3}$~\citep{Bollobas1984,Luczak1990} is the same statement. For the Kuramoto model with random frequencies $\beta=1/2$, $\gamma=1$, so $\nub=2$ away from the critical point; at criticality sample-to-sample disorder gives $5/2$~\citep{Hong2007}.
+
+\paragraph{Discontinuous transitions.} When the ordered state is reached by a jump from a bistable regime, the relevant quantity is not $N$ but the size of the push that starts the jump, a critical seed share $\rho^*$~\citep{Watts2002,Centola2018}.
+
+\section{Simulations}\label{sec:sim}
+
+All runs are seeded and reproducible with \texttt{nprime emergence} (Section~\ref{sec:code}).
+
+\paragraph{Percolation (measured).} Largest-component share on $G(N,c/N)$ for $N=10^2$ to $10^7$: the twin test gives $\nub=2.91\pm0.05$ for $\eps\le0.1$ (9 points; prediction 3), with $\Nst\approx1.9\times10^3$ at $\eps=0.1$ and $1.4\times10^6$ at $\eps=0.01$.
+
+\paragraph{Kuramoto, random frequencies (measured).} Mean-field Kuramoto with Gaussian frequencies of unit variance, $K_c=2\sqrt{2\pi}/\pi$, $N=50$ to $12\,800$, time-averaged $r$: $\nub=2.05\pm0.05$ (prediction 2) for $\eps$ from $0.05$ to $0.5$. Starting from scattered or fully aligned phases gives the same $r$ to within $0.005$ for $N=2000$ at 21 couplings: continuous emergence forgets its initial state.
+
+\paragraph{Watts cascades (measured).} Threshold $\phi=0.18$ on random graphs with $N=10^3$ to $10^6$. A single seed produces global cascades only for mean degree $z\approx1.5$ to $5.5$, the same window for $N=10^5$ and $10^6$. Outside it a critical seed share is needed: $0.7\%$, $2.2\%$ and $3.2\%$ at $z=8$, $11$ and $14$, identical for every $N$ tested. Larger $N$ only sharpens the switch.
+
+\paragraph{An arithmetic example (proven law, measured approach).} By the Erd\H{o}s--Kac theorem~\citep{ErdosKac1940} the number of distinct prime factors $\omega(n)$ near $x$ becomes Gaussian with mean and variance $\log\log x$, and the Kolmogorov distance decays like $(\log\log x)^{-1/2}$~\citep{RenyiTuran1958}. In exact windows of $2\times10^6$ integers at $10^3,\dots,10^{18}$ the distance falls only from $0.17$ to $0.124$. With the proven rate and a fitted constant ($0.24$), the distance reaches $5\%$ only near $x\approx10^{10^{10}}$. This is an emergent law that is guaranteed to appear, at a scale no physical count can reach.
+
+\section{A floor correction}\label{sec:floor}
+
+The derivation of \eqref{eq:rule} assumes that the disordered twin becomes perfectly disordered as $N\to\infty$. In measured systems this is rarely true: some residual correlation remains. Let the squared order parameter of an exchangeable population be
+\begin{equation}
+\Phi_N^2=\rho+\frac{1-\rho}{N},\label{eq:chi}
+\end{equation}
+the exact mean of the Golomb synchrony $\chi^2(N)$ over random subsets~\citep{Golomb2001,Golomb2007}, with $\rho$ the variance-weighted mean pairwise correlation.
+
+\begin{proposition}[Floor correction, derived]\label{prop:floor}
+If the ordered and disordered twins follow \eqref{eq:chi} with $\rho_o$ and $\rho_d$, then
+\[
+\Nst_f=\frac{f^2(1-\rho_d)-(1-\rho_o)}{\rho_o-f^2\rho_d}\ \approx\ \frac{f^2-1}{\rho_o-f^2\rho_d}\quad\text{if }\rho_o>f^2\rho_d,
+\]
+and $\Nst_f=\infty$ otherwise. The ratio $\Phi_N(\text{ordered})/\Phi_N(\text{disordered})$ increases with $N$ towards the ceiling $\sqrt{\rho_o/\rho_d}$.
+\end{proposition}
+\begin{proof}
+Solve $\rho_o+(1-\rho_o)/N=f^2(\rho_d+(1-\rho_d)/N)$ for $N$. The ratio of the two sides is monotone in $N$, with limit $\rho_o/\rho_d$.
+\end{proof}
+
+\begin{corollary}
+Near a continuous transition, $\rho_o\simeq a^2\eps^{2\beta}$. With a floor $\rho_d>0$, the power law \eqref{eq:rule} holds only for $\eps\gg\eps_{\rm floor}=(f^2\rho_d/a^2)^{1/(2\beta)}$, and $\Nst_f$ diverges as $\eps\downarrow\eps_{\rm floor}$.
+\end{corollary}
+
+The algebra is elementary. The point is that a floor decides whether an onset exists at all, and that it bounds how close to a threshold any finite group can show the transition. Section~\ref{sec:neurons} shows the effect in cortical recordings.
+
+\section{Does the layout of differences matter? A controlled test}\label{sec:he1}
+
+In the Kuramoto model the members differ by their natural frequencies. The simulations above suggested that the same Gaussian spread, laid out in different ways, gives different onset exponents: about $2.0$ for random draws, $1.74$ for frequencies built from $\{\sqrt{p}\}$, $1.33$ for golden-ratio spacing and $1.26$ for evenly spaced quantiles (literature: $5/4$~\citep{Hong2015,OttinoLoffler2016}). This led to the following hypothesis.
+
+\begin{hypothesis}[H-E1]
+In a population of heterogeneous oscillators, the onset size is set by the \emph{discrepancy} of the layout of the heterogeneity, not only by its spread.
+\end{hypothesis}
+
+\paragraph{Design.} The layout is the only variable. For each layout we generate numbers $u_1,\dots,u_N\in(0,1)$, map them through the Gaussian quantile function, and rescale the result to sample mean $0$ and sample standard deviation \emph{exactly} $1$, so that every population has the same spread. Thirteen layouts are used:
+(a)~i.i.d.\ uniform;
+(b)--(e)~block-jittered with block size $b=N^{\alpha}$ for $\alpha=0.75,0.5,0.25,0$, where each of $N/b$ equal cells receives $b$ i.i.d.\ points. This family moves the star discrepancy exponent continuously, $D^*_N\sim N^{-(1-\alpha/2)}$;
+(f)~evenly spaced quantiles $(i-\tfrac12)/N$;
+(g),(h)~Weyl sequences $\{i\varphi\}$, $\{i\sqrt2\}$;
+(i),(j)~van der Corput sequences in bases 2 and 3 (the one-dimensional Sobol and Halton sequences);
+(k)--(m)~$\{\sqrt n\}$, $\{\sqrt{p_n}\}$ and $\{p_n\varphi\}$.
+Deterministic sequences receive one random rotation mod 1 per sample. Couplings are $K=K_c(1\pm\eps)$ for 8 values of $\eps$ from $0.02$ to $0.5$, $N=12$ to $6400$, $200$ time units of transient and $100$ of averaging. For each layout we measure the discrepancy exponent $\delta_D$ ($D^*_N\sim N^{-\delta_D}$, $N=64$ to $65\,536$), the decay exponent $\delta_r$ of the disordered twin ($\Phi_N(x_c(1-\eps))\sim N^{-\delta_r}$ at $\eps=\heEpsRef$, $N\ge400$), and $\nub$ from the $2\times$ twin test (fit over all $\eps$ where $\Nst$ lies inside the $N$ range).
+
+\paragraph{Prediction (derived, conditional).} Suppose that the layout changes only how fast the disordered twin loses its order, $\Phi_N\simeq A\,\eps^{-\gamma/2}N^{-\delta}$ instead of $N^{-1/2}$. The twin condition then gives
+\begin{equation}
+\Nst\sim\eps^{-(2\beta+\gamma)/(2\delta)},\qquad \nub=\frac{2\beta+\gamma}{2\delta}\ \ (=1/\delta\ \text{for Kuramoto}).\label{eq:gen}
+\end{equation}
+For random layouts $\delta=1/2$ and \eqref{eq:gen} reduces to \eqref{eq:rule}. H-E1 in its strong form is the claim that $\delta$ can be replaced by the discrepancy exponent $\delta_D$, so that the layout alone predicts $\nub=1/\delta_D$.
+
+\input{he1_table.tex}
+
+\paragraph{Results (measured).} Table~\ref{tab:he1} and Fig.~\ref{fig:he1}. The block-jittered family is the cleanest test, because it changes only the discrepancy: as $\alpha$ goes from $1$ (random) through $0.75$, $0.5$, $0.25$ to $0$ (stratified), $\delta_D$ rises from $0.48$ to $1.00$ and $\nub$ falls from $1.95$ to $1.86$, $1.49$, $1.28$ and $1.16$, close to $1/\delta_D$ at every step. Over all 13 layouts the Pearson correlation between $1/\delta_D$ and $\nub$ is \heCorrD{} (Spearman between $\delta_D$ and $\nub$: \heSpearman{}), and the mean absolute difference between $\nub$ and $1/\delta_D$ is \heErrD{}. For the ten constructed layouts (random, block-jittered, stratified, evenly spaced, Weyl, van der Corput) the correlation is $0.98$, with a largest difference of $0.21$. All low-discrepancy layouts ($\delta_D\ge0.9$) sit at $\nub=1.15$ to $1.25$ rather than $1/\delta_D\approx1$, in line with the published $5/4$ for evenly spaced frequencies~\citep{Hong2015,OttinoLoffler2016}. Near the threshold the effect on the size is large: at $\eps=\heEpsRef$ evenly spaced populations need $5.0\times$ fewer members than random ones, and Weyl, van der Corput and stratified layouts $3.6$ to $4.6\times$ fewer.
+
+Two findings qualify H-E1. First, the mechanism assumed in \eqref{eq:gen} is not what the data show. The measured decay exponent $\delta_r$ of the disordered twin is not $\delta_D$ (correlation \heCorrDR{}). It is smaller for even layouts, probably because their central frequencies lie close together and form partially locked clusters below the threshold (a hypothesis we did not test). The relation $\nub\approx1/\delta_D$ is therefore empirical. Second, $\{\sqrt n\}$ has the discrepancy exponent of random draws ($0.50$) but $\nub=1.45$ and needs $2.2\times$ fewer members than random at $\eps=\heEpsRef$. Its values are locally almost evenly spaced (consecutive terms differ by about $1/(2\sqrt n)$) but globally uneven. So local evenness, which the star discrepancy does not see, also lowers the onset size. The two prime-based layouts behave much like random draws ($\nub=1.84$ and $1.73$), as their discrepancy exponents suggest.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_he1.pdf}
+\caption{Controlled test of H-E1. Left: onset exponent $\nub$ (twin test, $2\times$) against the inverse discrepancy exponent $1/\delta_D$ of 13 layouts with identical spread; the dashed line is $\nub=1/\delta_D$ (Eq.~\ref{eq:gen} with $\delta=\delta_D$). Colours: red random, orange block-jittered and stratified, blue evenly spaced, green Weyl and van der Corput, yellow number-theoretic. Right: onset size at $\eps=\heEpsRef$ relative to i.i.d.\ random frequencies.}
+\label{fig:he1}
+\end{figure}
+
+\section{Real data}\label{sec:data}
+
+\subsection{Fireflies}
+Sarfati et al.~\citep{Sarfati2023} recorded \emph{Photinus carolinus} fireflies in a tent in groups of $N=1,5,10,15,20$ and published the collective inter-burst intervals (87 to 344 per group) and the single-firefly inter-flash distribution. We measure how sharp the collective beat is by the interquartile range divided by the median, and compare it with the baseline in which the earliest of $N$ independent single-firefly intervals sets the beat~\citep{Sarfati2023}.
+
+Up to $N=10$ the data match the baseline to within 2\% (spread $0.94$ and $0.87$ against $0.96$ and $0.88$). From $10$ to $20$ fireflies the spread falls $4.8\times$ (to $0.18$), against $1.2\times$ for the baseline; it first drops below $0.5$ at $N=15$. Over $N=5$--$20$ the spread scales as $N^{-1.15}$ (bootstrap 95\% CI $-1.55$ to $-0.85$), which excludes the mean-field $N^{-1/2}$. Sarfati et al.\ fitted a coupling that rises with $N$ ($0.16$ at $N=5,10$; $0.30$ at $N=20$). In a fixed volume, adding fireflies also raises the density, so $N$ and $\eps$ move together, and the onset is the first $N$ with $N\ge C\,\eps(N)^{-\nub}$. A rising $\eps(N)$ makes the switch steeper than any power law at fixed $\eps$ (Fig.~\ref{fig:data}a). This is a measured result; the explanation is a hypothesis.
+
+\subsection{Neurons}\label{sec:neurons}
+DANDI:000987~\citep{Skromne2024} contains 14 sessions from mouse retrosplenial cortex (30 to 70 units with rates above $0.1$\,Hz in both states), each with wake exploration and slow-wave sleep. We take sleep as the ordered twin and wake as the disordered twin, bin spikes at 50\,ms (20 and 100\,ms agree), and compute $\chi(N)$ over random subsets.
+
+The median $\rho$ is $0.020$ awake (range $0.005$--$0.066$) and $0.090$ asleep ($0.042$--$0.133$), so sleep is $3.9\times$ more correlated. Because $\rho_{\rm wake}>0$, Proposition~\ref{prop:floor} applies. The ceiling $\sqrt{\rho_o/\rho_d}$ lies between $1.15$ and $3.74$ in every session, so the $4\times$ twin test is never passed at any $N$. The $2\times$ test is passed in 6 of 14 sessions, at $\Nst_2=37$ to $230$ neurons (median 73); only one session recorded enough units to observe it directly ($\Nst_2=48$ of 50). The number of recorded units is not the size of the interacting network, so these data cannot measure $\nub$ itself (Fig.~\ref{fig:data}b).
+
+\subsection{People}
+Centola et al.~\citep{Centola2018} seeded committed minorities into 10 online groups of 20 to 30 people playing a naming game. The largest minority that failed held 21\% of the group and the smallest that succeeded held 25\%. Their fitted model shows no dependence of the critical share on $N$ from 20 to $10^5$. This supports the size-independence of $\rho^*$ for discontinuous emergence. The value of $\rho^*$ is about ten times our Watts values ($0.7$--$3.2\%$), so it is set by the adoption rule and the interaction structure, and is not universal.
+
+\subsection{Power grids}
+Rydin Gorj\~ao et al.~\citep{Gorjao2020} found that the amplitude of grid-frequency fluctuations across synchronous areas falls roughly as $N^{-1/2}$ (with $N$ the population served) over about four orders of magnitude and then saturates. This is the mean-field fluctuation term of a synchronised (ordered) population, followed by a floor of the kind in Section~\ref{sec:floor}. We did not re-analyse the raw series.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_data.pdf}
+\caption{(a)~Fireflies: spread of the collective beat (IQR/median) against $N$, with the earliest-firefly baseline and the mean-field slope $-1/2$. (b)~Mouse cortex: ratio of sleep to wake synchrony against the number of sampled units for 14 sessions; dotted lines extrapolate Eq.~\eqref{eq:chi}, which levels off at $\sqrt{\rho_o/\rho_d}$, below the $4\times$ line in every session.}
+\label{fig:data}
+\end{figure}
+
+\section{Discussion}
+
+The twin test turns the question ``how large must a group be?'' into a measurement that can be made the same way in models and data. In mean-field models it reproduces $\nub=2\beta+\gamma$. Three refinements follow from this study. First, the disordered side of a real system usually keeps some order, and Proposition~\ref{prop:floor} then decides whether an onset exists at all. Second, the heterogeneity enters through more than its variance. At fixed spread, the layout of the differences changes the onset exponent itself, from about $2$ for random draws to about $5/4$ for evenly spread ones. The global discrepancy exponent predicts most of this ($\nub\approx1/\delta_D$), but the mechanism and the role of local evenness remain open. Third, in natural groups the size and the distance to the threshold are often coupled, as in the firefly tent, which makes onsets sharper than any fixed-$\eps$ law.
+
+\paragraph{Limitations.} The controlled test of H-E1 is a simulation of one model with all-to-all coupling. A laboratory test would use coupled electrochemical or electronic oscillators whose natural frequencies can be set by hand~\citep{Kiss2002}. The neuron analysis samples a large network and cannot vary its size. The grid and adoption results rest on published analyses. None of the results here is claimed as a new law of nature; Proposition~\ref{prop:floor} and Eq.~\eqref{eq:gen} are short derivations that organise the measurements.
+
+\section{Code and data availability}\label{sec:code}
+All code is in the N~Prime repository~\citep{NPrime} (MIT licence): \texttt{nprime emergence} (simulations, about 25 minutes on 4 cores), \texttt{nprime he1} (Section~\ref{sec:he1}, about 65 minutes on 4 cores), and \texttt{nprime emergence-real} (Section~\ref{sec:data}). The last command downloads the firefly data from \url{https://github.com/owingit/emergent_periodicity} and the cortical recordings from the DANDI archive; no third-party data are redistributed. The numbers in this paper are in \texttt{docs/results/emergence*/} of the repository.
+
+\begin{thebibliography}{99}\small
+\bibitem{Bollobas1984} B.~Bollob\'as, The evolution of random graphs, \emph{Trans. Amer. Math. Soc.} \textbf{286}, 257--274 (1984).
+\bibitem{Botet1982} R.~Botet, R.~Jullien, P.~Pfeuty, Size scaling for infinitely coordinated systems, \emph{Phys. Rev. Lett.} \textbf{49}, 478--481 (1982).
+\bibitem{Centola2018} D.~Centola, J.~Becker, D.~Brackbill, A.~Baronchelli, Experimental evidence for tipping points in social convention, \emph{Science} \textbf{360}, 1116--1119 (2018).
+\bibitem{ErdosKac1940} P.~Erd\H{o}s, M.~Kac, The Gaussian law of errors in the theory of additive number theoretic functions, \emph{Amer. J. Math.} \textbf{62}, 738--742 (1940).
+\bibitem{Fisher1972} M.~E.~Fisher, M.~N.~Barber, Scaling theory for finite-size effects in the critical region, \emph{Phys. Rev. Lett.} \textbf{28}, 1516--1519 (1972).
+\bibitem{Goldenfeld1992} N.~Goldenfeld, \emph{Lectures on Phase Transitions and the Renormalization Group} (Addison-Wesley, 1992).
+\bibitem{Golomb2001} D.~Golomb, D.~Hansel, G.~Mato, Mechanisms of synchrony of neural activity in large networks, in \emph{Handbook of Biological Physics} vol.~4 (Elsevier, 2001).
+\bibitem{Golomb2007} D.~Golomb, Neuronal synchrony measures, \emph{Scholarpedia} \textbf{2}(1), 1347 (2007).
+\bibitem{Gorjao2020} L.~Rydin Gorj\~ao et al., Open database analysis of scaling and spatio-temporal properties of power grid frequencies, \emph{Nat. Commun.} \textbf{11}, 6362 (2020).
+\bibitem{Hong2007} H.~Hong, H.~Chat\'e, H.~Park, L.-H.~Tang, Entrainment transition in populations of random frequency oscillators, \emph{Phys. Rev. Lett.} \textbf{99}, 184101 (2007).
+\bibitem{Hong2015} H.~Hong, H.~Chat\'e, L.-H.~Tang, H.~Park, Finite-size scaling, dynamic fluctuations, and hyperscaling relation in the Kuramoto model, \emph{Phys. Rev. E} \textbf{92}, 022122 (2015).
+\bibitem{Kiss2002} I.~Z.~Kiss, Y.~Zhai, J.~L.~Hudson, Emerging coherence in a population of chemical oscillators, \emph{Science} \textbf{296}, 1676--1678 (2002).
+\bibitem{Luczak1990} T.~{\L}uczak, Component behavior near the critical point of the random graph process, \emph{Random Struct. Alg.} \textbf{1}, 287--310 (1990).
+\bibitem{NPrime} N.~V.~Sulaiman, N~Prime: code and results, \url{https://github.com/nihalunfc/nprime} (2026).
+\bibitem{OttinoLoffler2016} B.~Ottino-L\"offler, S.~H.~Strogatz, Kuramoto model with uniformly spaced frequencies: finite-$N$ asymptotics of the locking threshold, \emph{Phys. Rev. E} \textbf{93}, 062220 (2016).
+\bibitem{Privman1990} V.~Privman (ed.), \emph{Finite Size Scaling and Numerical Simulation of Statistical Systems} (World Scientific, 1990).
+\bibitem{RenyiTuran1958} A.~R\'enyi, P.~Tur\'an, On a theorem of Erd\H{o}s--Kac, \emph{Acta Arith.} \textbf{4}, 71--84 (1958).
+\bibitem{Sarfati2023} R.~Sarfati, K.~Joshi, O.~Martin, J.~C.~Hayes, S.~Iyer-Biswas, O.~Peleg, Emergent periodicity in the collective synchronous flashing of fireflies, \emph{eLife} \textbf{12}, e78908 (2023).
+\bibitem{Skromne2024} S.~Skromne Carrasco et al., Hyperpolarization-activated currents drive neuronal activation sequences in sleep, \emph{Curr. Biol.} (2024), doi:10.1016/j.cub.2024.05.048; data: DANDI:000987.
+\bibitem{Stanley1971} H.~E.~Stanley, \emph{Introduction to Phase Transitions and Critical Phenomena} (Oxford University Press, 1971).
+\bibitem{Watts2002} D.~J.~Watts, A simple model of global cascades on random networks, \emph{Proc. Natl. Acad. Sci. USA} \textbf{99}, 5766--5771 (2002).
+\end{thebibliography}
+
+\end{document}

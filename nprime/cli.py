@@ -40,7 +40,8 @@
   nprime clay --out clay/ [--part bsd|sat|ym|hodge]   Clay problems with data: BSD (Cremona tables), P vs NP (3-SAT), Yang-Mills (lattice), Hodge
   nprime hodge --out hodge/              study H1: Hodge classes on Fermat varieties, K3s, CM abelian varieties (Clay track)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
-  nprime cosmo --out cosmo/              study C1: Einstein's Lambda, Boltzmann's entropy, Hubble tension (Pantheon+, DESI DR2, Planck)
+  nprime anomaly --out DIR               study A1: pre-registered search for deviations from Hardy-Littlewood (16 windows to 3e18)
+  nprime anomaly-paper --data DIR        figures/tables for the A1 paper (docs/paper/anomaly)
 """
 from __future__ import annotations
 
@@ -182,6 +183,12 @@ def main(argv=None):
     gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
     gp.add_argument("--out", default="docs/paper/gap-entropy")
 
+    an_ = sub.add_parser("anomaly", help="study A1: pre-registered anomaly search (docs/research/ANOMALY_PREREG.md); ~10 min windows + ~6 min analysis on 4 cores")
+    an_.add_argument("--out", default="anomaly")
+    an_.add_argument("--quick", action="store_true", help="two small windows only (CI check)")
+    anp = sub.add_parser("anomaly-paper", help="figures and tables for the A1 paper")
+    anp.add_argument("--data", default="anomaly")
+    anp.add_argument("--out", default="docs/paper/anomaly")
     mf_ = sub.add_parser("mersenne", help="study U1: Mersenne and Fermat prime heuristics (Wagstaff, sharper per-exponent model, 1/k factor laws, Fermat primes)")
     mf_.add_argument("--out", default="mersenne")
     mf_.add_argument("--quick", action="store_true")
@@ -277,6 +284,14 @@ def main(argv=None):
     cz.add_argument("--out", default="collatz")
     cz.add_argument("--quick", action="store_true", help="small sizes (seconds), for CI")
     cz.add_argument("--raw", default=None, help="rebuild figures from a saved raw.json")
+    h1 = sub.add_parser("he1", help="controlled test of H-E1: onset size vs layout of heterogeneity at fixed spread")
+    h1.add_argument("--out", default="he1")
+    h1.add_argument("--quick", action="store_true", help="small grids (CI, ~15 s)")
+    h1.add_argument("--raw", default=None, help="reuse a raw.json (analysis + figures only)")
+    pe = sub.add_parser("emergence-paper", help="numbers, table and figures for the emergence paper")
+    pe.add_argument("--he1", default="docs/results/he1/raw.json")
+    pe.add_argument("--real", default=None, help="raw.json of emergence-real (needs the firefly intervals)")
+    pe.add_argument("--out", default="docs/paper/emergence")
     er = sub.add_parser("emergence-real", help="test the emergence onset rule on public data (fireflies, neurons)")
     er.add_argument("--cache", default="emergence_data", help="download cache (never commit it)")
     er.add_argument("--out", default="emergence_real")
@@ -494,6 +509,24 @@ def main(argv=None):
         from .paper_gapentropy import run as run_gp
         run_gp(args.results, args.out)
         print(f"figures, numbers.tex and table.tex in {args.out}/")
+    elif args.cmd == "anomaly":
+        from . import anomaly as A, anomaly_explore as AX
+        import json as _json
+        if args.quick:
+            obs = A.window_counts(10**10, 4 * 10**7, blk=10**7)
+            rows = A.test_table(obs, A.predictions(obs))
+            t1 = [r for r in rows if r["test"].startswith("T1")]
+            print(f"quick: {len(rows)} tests computed (4 blocks only: a smoke test, not a statistical test)")
+            g = AX.moments((0, 30))
+            print(f"quick: interior sums for g=30: {g[0]:.4f}, {g[1]:.4f}")
+        else:
+            A.run(args.out)
+            print(_json.dumps(A.analyse(args.out, "docs/results/A1_anomaly_search.json"), indent=1))
+            print(_json.dumps(A.analyse(args.out, "docs/results/A1x_higher_order.json", predict=AX.predictions_x1), indent=1))
+    elif args.cmd == "anomaly-paper":
+        from .anomaly_figs import make
+        make(args.data, args.out)
+        print(f"figures in {args.out}/figs, tables in docs/results/A1_tables.json")
     elif args.cmd == "arrow":
         from .arrow import run as run_arrow
         R = run_arrow(args.out, quick=args.quick)
@@ -711,6 +744,24 @@ def main(argv=None):
             HF.make(args.out, args.figs)
         if s["checks_passed"] != s["checks_total"]:
             sys.exit(1)
+    elif args.cmd == "he1":
+        import json, os
+        from . import emergence_he1 as H
+        os.makedirs(args.out, exist_ok=True)
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = H.compute(quick=args.quick)
+            with open(os.path.join(args.out, "raw.json"), "w") as f:
+                json.dump(res, f)
+        with open(os.path.join(args.out, "results.json"), "w") as f:
+            json.dump(H.analyze(res), f, indent=1)
+        print(os.path.join(args.out, "results.json"))
+    elif args.cmd == "emergence-paper":
+        from . import paper_emergence as PE
+        for p in PE.build(args.he1, args.real, args.out):
+            print(p)
     elif args.cmd == "emergence-real":
         import json, os
         from . import emergence_real as ER
