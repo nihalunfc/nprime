@@ -41,9 +41,9 @@ For each window we compute the Shannon entropy *H* of the gap distribution and c
 
 D = Σ_{p ≥ 3} [ (1/(p−1)) log₂(p/(p−1)) + ((p−2)/(p−1)) log₂(p(p−2)/(p−1)²) ] = **0.100411881 bits** (0.069600212 nats)
 
-using all primes < 10⁸ (`hl_gap_information`; the tail is below 10⁻⁹). A brute-force average of s log₂ s over even g ≤ 2 × 10⁷ gives 0.10041, agreeing. Terms decay like 1/(2p²).
+using all primes < 10⁸ (`hl_gap_information`; the tail is below 10⁻⁹). A brute-force average of s log₂ s over even g ≤ 2 × 10⁷ gives 0.10041, agreeing. Terms decay like 1/(2p³).
 
-**Status.** Known: the same constant was found first by J. C. Kerr, "The entropy deficit of prime gaps", Zenodo, 5 Dec 2026 (doi:10.5281/zenodo.24866487); his κ − ln 2 equals D to 13 digits. This computation is an independent rediscovery and a numerical check to 10¹⁸. Convergence of the real deficit to D depends on the Hardy–Littlewood conjecture.
+**Status (updated 7 Dec 2026).** The same limit was published two days earlier by J. C. Kerr, "The entropy deficit of prime gaps" (Zenodo, 5 Dec 2026, [doi:10.5281/zenodo.24866488](https://doi.org/10.5281/zenodo.24866488)), in the all-integer normalisation: his κ = 0.762747 nats equals D + ln 2 exactly. Credit for the quantity goes to Kerr. The follow-up study T1c ([GAP_ENTROPY.md](GAP_ENTROPY.md), [paper](../paper/gap-entropy/)) proves the limit for the Hardy–Littlewood model, gives a conditional theorem for the primes, explains the slow approach and extends the data to 10³⁰.
 
 **Unexpected.** The measured deficit is flat at 0.0828–0.0833 bits from 10⁶ to 10¹² while the HL prediction rises, then grows to 0.0851 at 10¹⁸ with the HL residual falling from 0.0127 to 0.0024. Consistent with slow (≈ 1/ln x) convergence to D, not a proof.
 

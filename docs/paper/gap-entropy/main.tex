@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{hypothesis}{Hypothesis}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\Sg}{\mathfrak{S}}
+\newcommand{\even}{2\mathbb{N}}
+
+\input{numbers.tex}
+
+\title{The entropy deficit of prime gaps: the even-gap limit,\\ a three-point correction, and exact counts to $10^{30}$}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Gaps between consecutive primes carry less Shannon entropy than a geometric (maximum-entropy) law with the same mean. Kerr~\citep{Kerr2026} measured this shortfall from $10^6$ to $10^{16}$ in a normalisation over all positive integers and conjectured the limit $\kappa=0.762747\ldots$ nats, which he identified with the mean of $\Sg\log\Sg$ for the Hardy--Littlewood singular series $\Sg$. We study the same phenomenon with the reference law restricted to even gaps, where the shortfall measures only arithmetic structure beyond parity, and obtain the following. (i)~The limit in this normalisation is $D=\kappa-\ln 2=\sum_{p\ge3}\E[f_p\ln f_p]$, a sum of independent local contributions, which we evaluate to 30 digits: $D=0.06960021192197154441178479256\ldots$ nats $=0.10041188058464925568715031413\ldots$ bits. (ii)~We prove that the deficit of the Gallagher--Hardy--Littlewood model $P_L(g)\propto\Sg(g)e^{-g/L}$ tends to $D$ as $L\to\infty$, and that the deficit of the primes tends to $D$ under an explicit hypothesis on the gap distribution. (iii)~The model approaches $D$ slowly, with $D-\Delta_1(L)\approx(\numfitA\ln L\numfitB)/L$; at $x=10^{30}$ the deficit is still 12\% below $D$, and in the first-order model it stays more than 1\% below $D$ up to $x\approx10^{1400}$. (iv)~We count every gap in ten windows of $10^9$ integers at $10^{18},\dots,10^{30}$ (\numtotalgaps~million gaps; small-prime sieve plus strong BPSW). The first-order model misses the data by 9 to 24 standard errors. A parameter-free refinement in which the probability of no prime inside a gap is taken from the three-point singular series fits all ten windows ($\chi^2=\numchiref$ for 10 points). Its key ingredient is $A(g)=\sum_{0<m<g}\Sg(0,m,g)/\Sg(0,g)=g-\ln g+O(1)$. (v)~In Kerr's normalisation the deficit does not approach $\kappa$ from above as the data to $10^{16}$ suggest: it crosses $\kappa$ between $10^{23}$ and $10^{24}$, and the model predicts a minimum near $x\approx10^{\numkerrminx}$ before it rises back to $\kappa$. Code and data are open.
+\end{abstract}
+
+\section{Introduction}
+
+Cram\'er's model treats the integers near $x$ as independently prime with probability $1/\ln x$, which makes the gaps approximately geometric~\citep{Cramer1936,Granville1995}. The Hardy--Littlewood prime $k$-tuple conjecture~\citep{HardyLittlewood1923} corrects this: the frequency of a gap $g$ is weighted by the singular series $\Sg(g)$, which vanishes for odd $g$ and favours gaps divisible by small odd primes~\citep{Gallagher1976,OdlyzkoRubinsteinWolf1999}. Information theory gives a single number for how much structure this adds: the Kullback--Leibler divergence between the gap distribution and the geometric law with the same mean. Because the geometric law maximises entropy at fixed mean, this divergence equals the entropy shortfall, the \emph{deficit}.
+
+Entropy has been applied to primes before. Kontoyiannis~\citep{Kontoyiannis2007} derived Chebyshev-type estimates from information-theoretic arguments, and Ortiz Tapia and St{\o}leum~\citep{OrtizTapia2016} compared entropies built from gap conjectures and bounds with those of uniform random gaps. The deficit itself, with its Hardy--Littlewood limit, was introduced by Kerr~\citep{Kerr2026} on 5 December 2026, two days before the author's first public note on it (7 December 2026~\citep{NPrime}). Kerr uses the geometric law on all positive integers, measures the deficit in eleven ranges from $10^6$ to $10^{16}$ (falling from $0.7888$ to $0.7656$ nats), proves that the conjectured limit
+\begin{equation}
+\kappa=\ln(2C_2)+\sum_{p\ge3}\frac{1}{p-1}\ln\frac{p-1}{p-2}=0.762747\ldots\ \text{nats}\label{eq:kappa}
+\end{equation}
+is the mean of $\Sg\ln\Sg$, and leaves the limit as a conjecture. Here $C_2=\prod_{p\ge3}(1-(p-1)^{-2})$ is the twin prime constant~\citep{Wrench1961}. The present author reached the same limit independently, in a different normalisation and by a different route, in a broader study of entropy and time (study~T1 of the N~Prime project~\citep{NPrime}). This paper reports that route and what it adds.
+
+\paragraph{Contributions.} (1)~The even-gap normalisation, in which the parity contribution $\ln2$ is removed and the limit $D=\kappa-\ln2$ splits into independent contributions of the odd primes (Theorem~\ref{thm:D}), giving 30 digits. (2)~A proof that the Gallagher--Hardy--Littlewood model converges to $D$ (Theorem~\ref{thm:model}), and a conditional limit theorem for the primes (Theorem~\ref{thm:conditional}). (3)~The rate of approach of the model, which explains why the limit is invisible at any computable height (Section~\ref{sec:rate}). (4)~Exact gap counts to $10^{30}$, an order of magnitude in $\ln x$ beyond earlier data, and a parameter-free three-point model that fits them (Sections~\ref{sec:threepoint}--\ref{sec:data}). (5)~The observation that in the all-integer normalisation the approach to $\kappa$ is not monotone (Section~\ref{sec:kerr}).
+
+\section{The deficit and its two normalisations}\label{sec:def}
+
+Let $\pi$ be a probability law on the even gaps $\even=\{2,4,6,\dots\}$ with mean $\mu>2$, and let
+\begin{equation}
+Q_\mu(g)=\frac{2}{\mu}\Bigl(1-\frac2\mu\Bigr)^{g/2-1},\qquad g\in\even, \label{eq:Q}
+\end{equation}
+be the geometric law on $\even$ with mean $\mu$. It maximises the entropy among laws on $\even$ with mean $\mu$.
+
+\begin{definition}
+The (even-gap) \emph{deficit} of $\pi$ is $\Delta(\pi)=H(Q_\mu)-H(\pi)$, with $H$ the Shannon entropy in nats (divide by $\ln2$ for bits).
+\end{definition}
+
+\begin{lemma}\label{lem:kl}
+$\Delta(\pi)=\KL(\pi\,\|\,Q_\mu)$. If $\Delta_{\rm all}(\pi)$ denotes the deficit relative to the geometric law on $\{1,2,\dots\}$ with mean $\mu$ (Kerr's normalisation), then
+\begin{equation}
+\Delta_{\rm all}(\pi)=\Delta(\pi)+h(\mu)-h(\mu/2)=\Delta(\pi)+\ln 2+\frac{1}{2\mu}+O(\mu^{-2}),\label{eq:norm}
+\end{equation}
+where $h(m)=m\ln m-(m-1)\ln(m-1)$ is the entropy of the geometric law on $\{1,2,\dots\}$ with mean $m$.
+\end{lemma}
+
+\begin{proof}
+$\ln Q_\mu(g)$ is affine in $g$, so $\E_\pi\ln Q_\mu=\E_{Q_\mu}\ln Q_\mu=-H(Q_\mu)$, and $\KL(\pi\|Q_\mu)=-H(\pi)-\E_\pi\ln Q_\mu$. The same argument with the all-integer geometric law gives $\Delta_{\rm all}=H_{\rm all}(\mu)-H(\pi)$. The law~\eqref{eq:Q} is the image of the geometric law on $\{1,2,\dots\}$ with mean $\mu/2$ under $n\mapsto2n$, so $H(Q_\mu)=h(\mu/2)$. Finally $h(m)=\ln m+1-1/(2m)+O(m^{-2})$.
+\end{proof}
+
+Since the prime gaps (beyond $2\to3$) are even, $\Delta_{\rm all}$ contains a contribution $\ln2$ that only records parity, and a further $1/(2\mu)\approx1/(2\ln x)$ that comes from comparing two geometric laws. The even-gap deficit $\Delta$ is free of both.
+
+\section{The constant}\label{sec:D}
+
+For an odd prime $p$ put
+\begin{equation}
+a_p=\frac{p}{p-1},\qquad b_p=\frac{p(p-2)}{(p-1)^2},\qquad f_p(g)=\begin{cases}a_p,&p\mid g,\\ b_p,&p\nmid g,\end{cases}\qquad s(g)=\prod_{p\ge3}f_p(g).
+\end{equation}
+Then $s(g)=C_2\prod_{p\mid g,\,p\ge3}\frac{p-1}{p-2}=\tfrac12\Sg(g)$ for even $g$, where $\Sg(g)=2C_2\prod_{p\mid g,p\ge3}\frac{p-1}{p-2}$ is the Hardy--Littlewood singular series for the pair $\{0,g\}$. The constants are chosen so that $\frac1pa_p+\frac{p-1}pb_p=1$.
+
+Let $\nu$ be the product probability measure under which the indicators $\xi_p=\mathbf 1[p\mid g]$, $p\ge3$, are independent with $\nu(\xi_p=1)=1/p$. This is the limit of the uniform measure on even $g\le X$ for every finite set of primes.
+
+\begin{theorem}\label{thm:D}
+Under $\nu$, $s\in L^2$, $\E_\nu s=1$, and
+\begin{equation}
+D:=\E_\nu[s\ln s]=\sum_{p\ge3}t_p,\qquad t_p=\E_\nu[f_p\ln f_p]=\frac{1}{p-1}\ln\frac{p}{p-1}+\frac{p-2}{p-1}\ln\frac{p(p-2)}{(p-1)^2}.\label{eq:D}
+\end{equation}
+Moreover $D=\ln C_2+\sum_{p\ge3}\frac{1}{p-1}\ln\frac{p-1}{p-2}=\kappa-\ln2$, and
+\begin{equation}
+t_p=\frac{1}{2p^3}+\frac{4}{3p^4}+\frac{31}{12p^5}+\frac{89}{20p^6}+\frac{437}{60p^7}+O(p^{-8}).\label{eq:tseries}
+\end{equation}
+Numerically,
+\begin{align*}
+D&=0.069600211921971544411784792564\ldots\ \text{nats}\\
+&=0.100411880584649255687150314131\ldots\ \text{bits}.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Each $f_p$ has mean $1$ and $\E f_p^2=1+\mathrm{Var}f_p$ with $\mathrm{Var}f_p=\frac{1}{p}(a_p-1)^2+\frac{p-1}{p}(b_p-1)^2=O(p^{-3})$, so $\E s^2=\prod_p(1+\mathrm{Var}f_p)<\infty$ and the product martingale $\prod_{p\le y}f_p$ converges in $L^2$, giving $\E s=1$. Since $\ln s=\sum_p\ln f_p$,
+\[
+\E[s\ln s]=\sum_p\E\Bigl[f_p\ln f_p\prod_{q\ne p}f_q\Bigr]=\sum_p\E[f_p\ln f_p]\prod_{q\ne p}\E f_q=\sum_pt_p,
+\]
+where exchanging sum and expectation is justified by $\sum_p\E|f_p\ln f_p|\cdot\E\prod_{q\neq p}f_q=\sum_p\E|f_p\ln f_p|<\infty$ (each term is $O(p^{-2})$) and Fubini. For the closed form write $\frac{p-2}{p-1}\ln b_p=\ln b_p-\frac{1}{p-1}\ln b_p$; the first terms sum to $\ln C_2$, and $\frac{1}{p-1}(\ln a_p-\ln b_p)=\frac1{p-1}\ln\frac{p-1}{p-2}$. Comparing with~\eqref{eq:kappa} gives $D=\kappa-\ln2$. The expansion~\eqref{eq:tseries} is the Taylor series of $t_p$ in $u=1/p$, which converges for $|u|<\frac12$. For the numerical value we sum $t_p$ exactly over $3\le p\le10^5$ and add $\sum_{k=3}^{40}c_k\bigl(P(k)-\sum_{p\le10^5}p^{-k}\bigr)$, where $c_k$ are the Taylor coefficients and $P(k)=\sum_pp^{-k}$ is the prime zeta function (34-digit arithmetic, mpmath). Changing the cut to $10^4$ and the order to 60 leaves all 30 digits unchanged. An independent evaluation of~\eqref{eq:kappa} truncated at $10^6$ agrees to $2\times10^{-14}$, the size of its tail.
+\end{proof}
+
+\begin{remark}
+Kerr's identity ``$\kappa$ is the mean of $\Sg\ln\Sg$'' is the same statement in the other normalisation: averaged over all integers, $\Sg$ vanishes on odd $d$ and equals $2s$ on even $d$, so the mean of $\Sg\ln\Sg$ is $\E_\nu[s\ln(2s)]=\ln2+D$. The form~\eqref{eq:D} makes visible that $D$ is a sum of independent local terms: the prime $3$ alone contributes $t_3=0.0589$ nats (85\%), the primes below 100 contribute 99.99\%, and $t_p\sim1/(2p^3)$.
+\end{remark}
+
+\section{The Hardy--Littlewood model converges to \texorpdfstring{$D$}{D}}\label{sec:model}
+
+For $L>0$ let $r=e^{-2/L}$ and let $w_L(g)=(1-r)r^{g/2-1}$ on $\even$ (the geometric law $Q_{\mu}$ with $\mu=2/(1-r)\sim L$). The first-order (Gallagher) model of the gaps at scale $L$ is
+\begin{equation}
+P_L(g)=\frac{s(g)\,w_L(g)}{Z_L},\qquad Z_L=\E_{w_L}[s].\label{eq:PL}
+\end{equation}
+
+\begin{lemma}\label{lem:div}
+For every odd squarefree $d$, $w_L(d\mid g)\le 1/d$ and $w_L(d\mid g)\to1/d$ as $L\to\infty$. For the size-biased law $w_L'(g)\propto g\,w_L(g)$ there is an absolute constant $C$ with $w'_L(d\mid g)\le C/d$, and $w'_L(d\mid g)\to 1/d$.
+\end{lemma}
+
+\begin{proof}
+Write $g=2m$. Since $d$ is odd, $d\mid g$ iff $d\mid m$, and $w_L(d\mid m)=\sum_{j\ge1}(1-r)r^{dj-1}=\frac{(1-r)r^{d-1}}{1-r^d}=\frac{r^{d-1}}{1+r+\dots+r^{d-1}}\le\frac1d$. For $w'_L$, $w'_L(d\mid m)=\frac{d(1-r)^2r^{d-1}}{(1-r^d)^2}$. With $\varepsilon=1-r$: if $d\varepsilon\le1$, then $1-r^d\ge d\varepsilon r^{d-1}$ and $r^{d-1}\ge e^{-2}$ for $L\ge4$, giving the bound $e^2/d$; if $d\varepsilon>1$, then $1-r^d\ge1-e^{-1}$ and $d\varepsilon^2e^{-(d-1)\varepsilon}\le\frac{4e^{-2}e^{\varepsilon}}{d}$. The limits are clear as $r\to1$.
+\end{proof}
+
+\begin{lemma}\label{lem:moment}
+Let $c_p\ge0$ with $\sum_pc_p/p<\infty$, and let $\rho$ be $w_L$, $w'_L$ or $\nu$. Then, with $C$ from Lemma~\ref{lem:div} (and $C=1$ for $w_L$, $\nu$), for every odd prime $q$,
+\[
+\E_\rho\prod_{p\mid g}(1+c_p)\le\prod_p\Bigl(1+\frac{Cc_p}{p}\Bigr),\qquad
+\E_\rho\Bigl[\mathbf 1_{q\mid g}\prod_{p\mid g}(1+c_p)\Bigr]\le\frac{C(1+c_q)}{q}\prod_{p\ne q}\Bigl(1+\frac{Cc_p}{p}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Expand $\prod_{p\mid g}(1+c_p)=\sum_{d\mid g}\prod_{p\mid d}c_p$ over odd squarefree $d$, take expectations and use $\rho(d\mid g)\le C/d$ (Lemma~\ref{lem:div}); the second bound is the same with $d$ replaced by $\mathrm{lcm}(d,q)$.
+\end{proof}
+
+\begin{theorem}\label{thm:model}
+As $L\to\infty$, $Z_L\to1$, $\E_{w_L}[s\ln s]\to D$, and $\Delta(P_L)\to D$.
+\end{theorem}
+
+\begin{proof}
+\emph{Domination.} $C_2\le s(g)\le U(g):=\prod_{p\mid g}a_p$. As $s\ge C_2>e^{-1}$ we have $|s\ln s|\le s^2+1\le U^2+1$, and $U^2=\prod_{p\mid g}(1+c_p)$ with $c_p=a_p^2-1=O(1/p)$, so by Lemma~\ref{lem:moment} $\E_\rho U^2\le K$ uniformly in $L$ for each $\rho\in\{w_L,w'_L,\nu\}$.
+
+\emph{Truncation.} Let $s_y=\prod_{3\le p\le y}f_p$ and $\tau_y=s/s_y=\prod_{p>y}f_p$. Then $\beta_y\le\tau_y\le V_y$ with $\beta_y=\prod_{p>y}b_p\to1$ and $V_y=\prod_{p>y,\,p\mid g}a_p$, and $V_y-1\le V_y\sum_{p>y,\,p\mid g}(a_p-1)$. Hence
+\[
+\E_\rho\bigl[U^2|\tau_y-1|\bigr]\le(1-\beta_y)K+\sum_{p>y}\frac{1}{p-1}\E_\rho\bigl[\mathbf 1_{p\mid g}U^2V_y\bigr]\le(1-\beta_y)K+K'\sum_{p>y}\frac{1}{p^2}=:\eta_y,
+\]
+by the second bound of Lemma~\ref{lem:moment} applied to $U^2V_y\le\prod_{p|g}(1+c'_p)$ with $c'_p=O(1/p)$. Since $s\ln s-s_y\ln s_y=s_y\ln s_y\,(\tau_y-1)+s\ln\tau_y$ and $|\ln\tau_y|\le|\tau_y-1|/\beta_y$, both $|s-s_y|$ and $|s\ln s-s_y\ln s_y|$ are bounded by a constant times $U^2|\tau_y-1|$, so their $\rho$-expectations are $O(\eta_y)$, uniformly in $L$, and $\eta_y\to0$ as $y\to\infty$.
+
+\emph{Periodic part.} $s_y$ depends on $g$ only through $m=g/2$ modulo $M_y=\prod_{3\le p\le y}p$. For any function $\phi$ of period $M$ in $m$, the weights $(1-r)r^{m-1}$ change by a factor between $r^{M}$ and $1$ within a period, so $\E_{w_L}\phi\to\frac1M\sum_{m\bmod M}\phi(m)=\E_\nu\phi$ as $r\to1$; similarly for $w'_L$. Applying this to $\phi=s_y$ and $\phi=s_y\ln s_y$ and letting first $L\to\infty$ and then $y\to\infty$ gives $\E_{w_L}s\to\E_\nu s=1$, $\E_{w_L}[s\ln s]\to D$, and $\E_{w'_L}s\to1$.
+
+\emph{Deficit.} Directly from~\eqref{eq:PL}, $\KL(P_L\|w_L)=\E_{w_L}[s\ln s]/Z_L-\ln Z_L\to D$. Let $\mu_L$ be the mean of $P_L$ and $Q=Q_{\mu_L}$. Because $\ln(Q/w_L)$ is affine in $g$ and $Q$ and $P_L$ have the same mean, $\E_{P_L}\ln(Q/w_L)=\E_Q\ln(Q/w_L)$, which is the Pythagorean identity~\citep{Csiszar1975}
+\[
+\KL(P_L\|w_L)=\KL(P_L\|Q)+\KL(Q\|w_L)=\Delta(P_L)+\KL(Q_{\mu_L}\|Q_{\mu_w}).
+\]
+Finally $\mu_L/\mu_w=\E_{w'_L}[s]/\E_{w_L}[s]\to1$, and the divergence between two geometric laws on $\even$ whose means have ratio tending to $1$ tends to $0$. Hence $\Delta(P_L)\to D$.
+\end{proof}
+
+\section{The primes}\label{sec:primes}
+
+Nothing about the limit for the actual primes is unconditional: it implies, for example, that gaps of every size divisible by small primes occur with the predicted frequency, which includes the twin prime conjecture. We isolate what is needed.
+
+\begin{hypothesis}[H]\label{hyp}
+Let $\pi_x$ be the law of the gaps between consecutive primes in a window $[x,x+W(x))$ with $W(x)\to\infty$. There are $L_x\to\infty$ and constants $c,C>0$ such that (a) for every fixed $T$, $\sup_{g\le TL_x}|\pi_x(g)/P_{L_x}(g)-1|\to0$, and (b) $\pi_x(g)\le C e^{-cg/L_x}/L_x$ for all $g$.
+\end{hypothesis}
+
+\begin{theorem}\label{thm:conditional}
+Under Hypothesis~\ref{hyp}, $\Delta(\pi_x)\to D$.
+\end{theorem}
+
+\begin{proof}[Proof (sketch)]
+By (a) and (b) the means of $\pi_x$ and $P_{L_x}$ have ratio tending to $1$, so the two reference laws $Q$ differ by a divergence tending to $0$. Split $\KL(\pi_x\|Q)$ at $g=TL_x$. On $g\le TL_x$, $\ln(\pi_x/Q)=\ln(P_{L_x}/Q)+o(1)$ uniformly. On the tail, (b) and $Q(g)\ge c'e^{-g/L_x(1+o(1))}/L_x$ give $\ln(\pi_x/Q)\le C''+g/L_x$, so the positive part of the tail contribution is $O((T+1)e^{-cT})$, and the log-sum inequality bounds the negative part by $Q(g>TL_x)/e$. The same split applies to $P_{L_x}$. Letting $x\to\infty$ and then $T\to\infty$ gives $\Delta(\pi_x)-\Delta(P_{L_x})\to0$, and Theorem~\ref{thm:model} completes the proof.
+\end{proof}
+
+\begin{conjecture}\label{conj}
+Hypothesis~\ref{hyp} holds with $L_x=\ln x$ for windows with $W(x)\ge x^{\theta}$, $\theta>0$. Consequently the even-gap deficit of the primes tends to $D=0.1004118806\ldots$ bits, and the all-integer deficit tends to $\kappa=D+\ln2$.
+\end{conjecture}
+
+Gallagher~\citep{Gallagher1976} showed that the uniform Hardy--Littlewood conjecture implies Poisson statistics for the number of primes in intervals of length $\lambda\ln x$. Part (a) is the corresponding statement for consecutive gaps weighted by the singular series, the standard form used in computations of gap frequencies~\citep{OdlyzkoRubinsteinWolf1999}. The next section shows that its corrections are of relative size $(\ln g)/L$ and vanish in the limit, but are large at every height that can be computed.
+
+\section{How slowly the limit is approached}\label{sec:rate}
+
+The first-order deficit $\Delta_1(L)=\Delta(P_L)$ can be evaluated exactly at any $L$: we use $s$ built from all primes below $10^7$ and gaps up to $60L$. It increases monotonically in $L$ over $10\le L\le10^6$, and for $10^3\le L\le10^6$ (Fig.~\ref{fig:approach}a)
+\begin{equation}
+D-\Delta_1(L)\approx\frac{\numfitA\ln L\numfitB}{L}\ \text{nats}.\label{eq:rate}
+\end{equation}
+The logarithm is consistent with the known average of the singular series, $\sum_{h\le H}(\Sg(h)-1)=-\frac12\ln H+O(1)$~\citep{MontgomerySoundararajan2004}, which makes $Z_L-1$ of order $(\ln L)/L$; we do not attempt to prove~\eqref{eq:rate}. The consequence is practical: at $x=10^{30}$ ($L\approx69$) the model is still 13\% below $D$, and it stays more than 1\% below $D$ until $L\approx3300$, that is $x\approx10^{1400}$. No computation will see the limit directly; it has to be inferred from a model of the approach.
+
+\section{A three-point model}\label{sec:threepoint}
+
+In the first-order model the probability that no prime lies strictly between two primes $n$ and $n+g$ is $e^{-g/L}$. The Hardy--Littlewood conjecture predicts instead, to first order in $1/L$,
+\begin{equation}
+\Pr(\text{no prime in }(n,n+g)\mid n,n+g\text{ prime})\approx\exp\Bigl(-\frac{A(g)}{L}\Bigr),\qquad A(g)=\sum_{0<m<g}\frac{\Sg(\{0,m,g\})}{\Sg(\{0,g\})},\label{eq:A}
+\end{equation}
+where $\Sg(\mathcal H)=\prod_p(1-\nu_p(\mathcal H)/p)(1-1/p)^{-|\mathcal H|}$ and $\nu_p(\mathcal H)$ is the number of residue classes mod $p$ occupied by $\mathcal H$. Keeping only the first cumulant of the inclusion--exclusion is an approximation, which the data below test. We evaluate $A(g)$ exactly for $g\le2400$ (all primes up to $g$ explicitly, the product over larger primes in closed form). Odd $m$ contribute $0$. Numerically (Fig.~\ref{fig:threepoint}a)
+\begin{equation}
+A(g)=g-\ln g+O(1),\qquad\text{least squares on }20\le g\le2400:\ A(g)-g\approx\numtpint\numtpslope\ln g,
+\end{equation}
+with residue-class fluctuations of order one. Fitted separately on each class of $g$ mod $6$ ($g\ge100$) the slope is $-1.00$, $-1.00$ and $-0.97$. A heuristic reading is that the pair-correlation deficit $-\frac12\ln H$ of~\citep{MontgomerySoundararajan2004} is felt once at each end of the gap: given two primes, the expected number of primes between them is $(g-\ln g)/L$ rather than $g/L$, so wide gaps are slightly more likely and the law is no longer exponential.
+
+The \emph{three-point model} for the gaps in a window $[x,x+W)$ is
+\begin{equation}
+P_3(g)\propto\int_x^{x+W}\frac{s(g)}{\ln^2t}\exp\Bigl(-\frac{A(g)}{\ln t}\Bigr)dt,\label{eq:P3}
+\end{equation}
+which we evaluate by midpoint quadrature. It has no fitted parameter. Its mean gap is too large by about 3 (8\% at $10^{18}$), which reflects the cumulants we neglect, but the deficit is insensitive to the mean by construction. Fitting the decay rate to the observed mean instead makes the prediction worse, because the strength of the $\ln g$ tilt in~\eqref{eq:P3} is set by the local density $1/\ln t$.
+
+\section{Computations to \texorpdfstring{$10^{30}$}{10\textasciicircum 30}}\label{sec:data}
+
+\paragraph{Windows.} For $k=4,\dots,18$ we use every prime in $[10^k,10^k+\min(10^k,10^9))$ from an exact segmented sieve (study~T1 of~\citep{NPrime}). For $k=18,19,\dots,24,26,28,30$ we use $[10^k,10^k+10^9)$: odd integers are sieved by all primes below $2^{20}$, and each survivor is tested with the strong Baillie--PSW test~\citep{BaillieWagstaff1980,PomeranceSelfridgeWagstaff1980} (gmpy2). BPSW has no false positive below $2^{64}$~\citep{Feitsma2009}, and none is known at any size. At $10^{18}$ the two methods give the same number of gaps ($24{,}127{,}084$) and the same deficit, and on test windows of $10^7$ at $10^{12}$ and $10^{18}$ the two gap histograms are identical. The new windows contain \numtotalgaps~million gaps and took about 25 minutes on four cores.
+
+\paragraph{Uncertainties.} For each window we report the plug-in deficit and the delta-method standard error $\sqrt{\mathrm{Var}_\pi[\ln(\pi/Q)]/N}$, about $1.0$--$1.3\times10^{-4}$ bits. This treats gaps as independent. Consecutive gaps are weakly correlated~\citep{LemkeOliverSoundararajan2016}, so the true errors are somewhat larger. With fewer than 1200 distinct gap values and more than $10^7$ gaps, the plug-in bias is below $10^{-5}$ bits.
+
+\paragraph{Pre-registration.} The three-point model has no parameters. It was formulated using the data up to $10^{18}$ only. Its predictions for all ten new windows were computed and stored (with time stamp) before any of those windows had been counted, and they were not changed afterwards.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_deficit.pdf}
+\caption{(a)~Even-gap deficit of the primes in windows at $10^4,\dots,10^{30}$ (dots: exact sieve; squares: sieve + BPSW, $\pm2$ standard errors), with the first-order Hardy--Littlewood model (dashed), the parameter-free three-point model (solid) and the limit $D$ (dotted). (b)~Residuals at $10^{18},\dots,10^{30}$.}
+\label{fig:deficit}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{table.tex}
+\caption{Deficits per window. Rows $10^4$--$10^{17}$ are from study T1 (four decimals). ``first-order'': model~\eqref{eq:PL} with $L$ fitted to the observed mean. ``three-point'': model~\eqref{eq:P3}, no fit. $\Delta_{\rm all}$: the same data in Kerr's normalisation via~\eqref{eq:norm}; $\kappa=0.762747$.}
+\label{tab:data}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:data} and Fig.~\ref{fig:deficit} show three regimes. Below $10^9$ the deficit falls from $0.107$ bits to a plateau of $0.0828$--$0.0833$ bits, which persists to about $10^{12}$. Beyond that it rises slowly, reaching $\numdefthirty$ bits at $10^{30}$, 12\% below $D$. The first-order model lies below the data at every height, by $(1.1$--$2.5)\times10^{-3}$ bits at $10^{18}$--$10^{30}$, that is 9 to 24 standard errors per window ($\chi^2=\numchifirst$ over the ten new windows). The three-point model agrees with all ten new windows within $2.2\times10^{-4}$ bits ($\chi^2=\numchiref$ for 10 points with no free parameter, using the optimistic independent-gap errors). At smaller heights it underestimates the data, by $0.027$ bits at $10^4$, $0.002$ bits at $10^9$ and $3\times10^{-4}$ bits at $10^{17}$, so it is an asymptotic description. Fig.~\ref{fig:threepoint}b shows where the improvement comes from: relative to an exponential envelope with the same mean, the primes near $10^{30}$ are depleted at small gaps and in the tail beyond about $250$, and the three-point model reproduces both features.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_approach.pdf}
+\caption{(a)~Distance of the first-order model from $D$ as a function of $L$, with the fit~\eqref{eq:rate}. The shaded band is the range of $\ln x$ covered by the data. (b)~All-integer (Kerr) deficit minus $\kappa$: data and first-order model. The data cross $\kappa$ between $10^{23}$ and $10^{24}$; the model has a minimum at $L\approx\numkerrmin$.}
+\label{fig:approach}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig3_threepoint.pdf}
+\caption{(a)~$A(g)-g$ from the three-point singular series~\eqref{eq:A}, with a fit $a+b\ln g$. (b)~Gap frequencies near $10^{30}$ divided by the first-order model with the same mean (dots), and the same ratio for the three-point model (line).}
+\label{fig:threepoint}
+\end{figure}
+
+\section{The approach in Kerr's normalisation is not monotone}\label{sec:kerr}
+
+Converted with Lemma~\ref{lem:kl}, our windows at $10^6$ and $10^{16}$ give $\Delta_{\rm all}=0.7888$ and $0.7656$ nats, the values Kerr reports at the ends of his range~\citep{Kerr2026}. That is an independent check of both computations. Kerr's deficit decreases monotonically from $10^6$ to $10^{16}$ toward $\kappa$, which suggests that $\kappa$ is approached from above. The data beyond $10^{16}$ show otherwise (Table~\ref{tab:data}, last column; Fig.~\ref{fig:approach}b). $\Delta_{\rm all}$ is $0.76276$ at $10^{23}$ and $0.76242$ at $10^{24}$, crossing $\kappa=0.762747$. At $10^{30}$ it is $0.76163$, about 12 standard errors below $\kappa$. The reason is~\eqref{eq:norm}: $\Delta_{\rm all}-\kappa=-(D-\Delta)+\frac1{2\mu}+O(\mu^{-2})$. The even-gap shortfall $D-\Delta$ decays like $(\ln L)/L$, more slowly than the $1/(2\mu)$ normalisation term, so it eventually dominates. In the first-order model $\Delta_{\rm all}-\kappa$ reaches a minimum of about $-\numkerrmindepth\times10^{-3}$ nats at $L\approx\numkerrmin$ ($x\approx10^{\numkerrminx}$) and then rises back to $0$ from below. In the even-gap normalisation the measured deficit is non-decreasing over the whole computed range beyond $10^{9}$, and in the first-order model for all $L\ge10$. This is one reason to prefer it.
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What is proved and what is not.} Theorem~\ref{thm:D} (the value and structure of $D$) and Theorem~\ref{thm:model} (the limit for the Hardy--Littlewood model) are unconditional. That the primes attain $D$ is Conjecture~\ref{conj}; Theorem~\ref{thm:conditional} reduces it to an explicit hypothesis on the gap law. The rate~\eqref{eq:rate}, the form $A(g)=g-\ln g+O(1)$ and the three-point model are numerical findings.
+
+\paragraph{Relation to prior work.} The limiting value and its identification with the singular series are due to Kerr~\citep{Kerr2026} in the all-integer normalisation. Our contribution is the even-gap normalisation and the local decomposition~\eqref{eq:D}, the convergence proof for the model, the conditional theorem, the analysis of the rate, the three-point model with its pre-registered test, the data from $10^{18}$ to $10^{30}$, and the non-monotone approach to $\kappa$.
+
+\paragraph{Interpretation.} $D$ answers the question ``how much does a prime gap tell you beyond its size?'' Once the mean is fixed, a gap carries about $0.1$ bits of arithmetic order, 85\% of it from the prime $3$ alone. The slow, logarithmic approach is not a numerical accident. It reflects the same $-\frac12\ln H$ in the averages of the singular series that governs the variance of primes in short intervals~\citep{MontgomerySoundararajan2004}, and the same local repulsion that produces the biases between consecutive primes~\citep{LemkeOliverSoundararajan2016}.
+
+\paragraph{Open questions.} Prove~\eqref{eq:rate} with its constants, and decide whether the leading coefficient is exactly $\frac12$. Include the second cumulant in~\eqref{eq:A}, and test whether the remaining offset below $10^{13}$ and the mean-gap offset both disappear. Determine the joint (Markov) deficit of consecutive gaps, which should exceed $D$ by the mutual information that the Lemke Oliver--Soundararajan correlations carry.
+
+\section*{Code and data availability}
+\sloppy
+All code is in the open repository \url{https://github.com/nihalunfc/nprime}: \texttt{nprime/gapentropy.py} (constant, models, windows; \texttt{nprime gapentropy}) and \texttt{nprime/paper\_gapentropy.py} (figures, tables; \texttt{nprime gapentropy-paper}). The results, including every gap histogram, the three-point function $A(g)$ and the time-stamped predictions, are in \texttt{docs/results/T1c\_gap\_entropy.json}. Licence: MIT (code), CC~BY~4.0 (text and figures).
+
+\section*{Acknowledgements}
+The author thanks J.~C.~Kerr for making his preprint and code openly available. Computations, literature search and drafting were assisted by an AI system (Claude, Anthropic); the author is responsible for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{Kerr2026} J.~C.~Kerr, The entropy deficit of prime gaps, preprint, Zenodo (5 December 2026), \href{https://doi.org/10.5281/zenodo.24866488}{doi:10.5281/zenodo.24866488}.
+\bibitem{HardyLittlewood1923} G.~H.~Hardy and J.~E.~Littlewood, Some problems of `Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math.\ \textbf{44}, 1--70 (1923).
+\bibitem{Cramer1936} H.~Cram\'er, On the order of magnitude of the difference between consecutive prime numbers, Acta Arith.\ \textbf{2}, 23--46 (1936).
+\bibitem{Granville1995} A.~Granville, Harald Cram\'er and the distribution of prime numbers, Scand.\ Actuar.\ J.\ \textbf{1995}, 12--28 (1995).
+\bibitem{Gallagher1976} P.~X.~Gallagher, On the distribution of primes in short intervals, Mathematika \textbf{23}, 4--9 (1976).
+\bibitem{OdlyzkoRubinsteinWolf1999} A.~Odlyzko, M.~Rubinstein and M.~Wolf, Jumping champions, Experiment.\ Math.\ \textbf{8}, 107--118 (1999).
+\bibitem{MontgomerySoundararajan2004} H.~L.~Montgomery and K.~Soundararajan, Primes in short intervals, Commun.\ Math.\ Phys.\ \textbf{252}, 589--617 (2004).
+\bibitem{LemkeOliverSoundararajan2016} R.~J.~Lemke Oliver and K.~Soundararajan, Unexpected biases in the distribution of consecutive primes, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{113}, E4446--E4454 (2016).
+\bibitem{Wrench1961} J.~W.~Wrench, Jr., Evaluation of Artin's constant and the twin-prime constant, Math.\ Comp.\ \textbf{15}, 396--398 (1961).
+\bibitem{Kontoyiannis2007} I.~Kontoyiannis, Some information-theoretic computations related to the distribution of prime numbers, arXiv:0710.4076 (2007).
+\bibitem{OrtizTapia2016} A.~Ortiz Tapia and H.~H.~St{\o}leum, Studies of entropy measures concerning the gaps of prime numbers, arXiv:1606.08293 (2016).
+\bibitem{Csiszar1975} I.~Csisz\'ar, $I$-divergence geometry of probability distributions and minimization problems, Ann.\ Probab.\ \textbf{3}, 146--158 (1975).
+\bibitem{BaillieWagstaff1980} R.~Baillie and S.~S.~Wagstaff, Jr., Lucas pseudoprimes, Math.\ Comp.\ \textbf{35}, 1391--1417 (1980).
+\bibitem{PomeranceSelfridgeWagstaff1980} C.~Pomerance, J.~L.~Selfridge and S.~S.~Wagstaff, Jr., The pseudoprimes to $25\cdot10^9$, Math.\ Comp.\ \textbf{35}, 1003--1026 (1980).
+\bibitem{Feitsma2009} J.~Feitsma, The pseudoprimes below $2^{64}$, computation (2009); see also W.~Galway and J.~Feitsma, tables of base-2 pseudoprimes.
+\bibitem{NPrime} N.~V.~Sulaiman, N~Prime: a visual and numerical study of prime-number formulas, \url{https://nihalsulaiman.com/n-prime/} and \url{https://github.com/nihalunfc/nprime} (2026). Study T1: \url{https://nihalsulaiman.com/n-prime/time-entropy/}.
+\end{thebibliography}
+
+\end{document}
