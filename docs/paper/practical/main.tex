@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\NRB}{N_{\mathrm{RB}}}
+\newcommand{\pmin}{p_{\min}}
+
+\title{Prime sizes in real signal-processing systems:\\ a spectral (zeta-zero) primality detector, its fail-safe errors,\\ and what a composite size costs}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Many deployed systems need a length that is prime: the Zadoff--Chu sequences of LTE and 5G NR (random-access lengths 139, 571, 839 and 1151, and reference-signal lengths chosen as the largest prime below the allocation), Schroeder quadratic-residue diffusers, modified uniformly redundant arrays (MURA) for coded-aperture imaging, Welch--Costas frequency-hopping arrays, and Reed--Solomon codes over prime fields. We evaluate a primality detector, N6, built from two classical halves: a sieve by the primes up to $Q$ and a Gaussian-tapered sum over the first $K$ nontrivial zeros of the Riemann zeta function (Riemann's explicit formula). We report four findings. (i)~With $Q=31$ and $K\geq1{,}000$ zeros, N6 classifies every prime size fixed in these standards correctly; with $K=5{,}000$ it picks the correct LTE/NR Zadoff--Chu length for 96\% of allocations from 3 to 275 resource blocks. Its exact range obeys $X\approx c\,T\ln X$ with $c=0.0705\pm0.0005$ over five values of $K$, where $T$ is the height of the last zero. (ii)~Past its exact range N6 fails \emph{safe}: errors are almost all missed primes, which turn ``largest prime below $M$'' into a smaller but still valid prime; with 5{,}000 zeros it never returns a composite below 3{,}500. The reason is an asymmetry: near the edge of the range the normalised score of a prime averages about 0.7 and that of a surviving composite about $-0.3$, so composites sit much farther from the threshold $\tfrac12$; the only systematic false primes are squares $p^2$, whose score tends to exactly $\tfrac12$ and which a neighbouring prime can lift over it. (iii)~The detector is not competitive. It costs about $100\times$ a Miller--Rabin test, and the zero table it needs is about twelve times longer than the list of primes it can certify. (iv)~We quantify what a composite size costs each system: the worst Zadoff--Chu cross-correlation rises from $1/\sqrt N$ to $1/\sqrt{\pmin(N)}$, diffusers lose 83--94\% of their diffusion, MURA side-lobes rise from 0 to 0.57--0.94 of the peak, and Reed--Solomon decoding over $\mathbb{Z}/N$ fails for every erasure pattern tested. Used directly as designs, the two halves do not beat standard practice: pulse trains at prime positions are worse than random ones, primes are not the best moduli for multi-PRF range resolution (only pairwise coprimality matters, and coprime sets fail under $\pm1$-bin noise while common-factor ``robust CRT'' sets survive), and chirps tuned to zeta zeros are hyperbolic-FM chirps, Doppler-tolerant for any rate. Most of these system facts are known; our contribution is a single, reproducible benchmark, the fail-safe analysis and the exact-range law of the spectral detector. Code and data are open.
+\end{abstract}
+
+\section{Introduction}
+
+Engineers rarely need to \emph{find} primes, but many designs need a \emph{size} that is prime. In LTE and 5G NR the random-access preambles are Zadoff--Chu (ZC) sequences of prime length 839 or 139~\citep{TS36211,TS38211,Chu1972,FrankZadoff1962}, with 571 and 1151 added in NR Release~16, and the uplink reference signals use a ZC length equal to the largest prime below the number of allocated subcarriers~\citep[\S5.5.1.1]{TS36211}. Acoustic quadratic-residue diffusers use $s_n=n^2\bmod p$~\citep{Schroeder1979}; coded-aperture cameras use MURA masks of prime side~\citep{GottesmanFenimore1989}; Welch--Costas arrays for frequency-hopping radar are built from a primitive root mod $p$~\citep{GolombTaylor1984}; Reed--Solomon codes need a field~\citep{ReedSolomon1960}; and Ramanujan graphs of Lubotzky, Phillips and Sarnak need two primes~\citep{LPS1988}. In every case the reason is algebraic: the design needs $\mathbb{Z}/p$ to be a field, or a Gauss sum of modulus exactly $\sqrt p$.
+
+This paper asks a narrow question that came out of a broader computational study of prime formulas~\citep{NPrime,NPrimeSynthesis}. That study adopted a detector, N6, that combines a small-prime sieve with a truncated, smoothed explicit formula, and found it exact up to a range that grows with the number of zeta zeros. Could such a detector do useful work in a real system, and what happens when it is wrong? We test it against Miller--Rabin~\citep{Miller1976,Rabin1980} on the prime sizes of current standards, measure the cost of a wrong call in each system, and test whether either half of N6, used directly as a design, beats standard practice.
+
+The answer is mostly negative, and we report it as such. The positive findings are modest but, as far as we could find, not written down before for this kind of detector: an empirical exact-range law, a mechanism that makes its errors one-sided (safe for ``largest prime below $M$'' rules), and one table that puts the cost of a composite size in five systems side by side.
+
+\paragraph{What is known.} The idea that zeta zeros ``hear'' the primes through the explicit formula is classical (Riemann, von Mangoldt) and well illustrated in~\citep{MazurStein2016}; with a smooth test function it is the Guinand--Weil explicit formula~\citep{Weil1952}. The ideal correlation of prime-length ZC sequences ($1/\sqrt N$) and its loss for composite lengths are known~\citep{Sarwate1979,Popovic1992}. The Erd\H{o}s--Tur\'an construction gives Golomb rulers from a prime~\citep{ErdosTuran1941}. Robust Chinese-remainder reconstruction with a common factor is established in radar and frequency estimation~\citep{LiLiangXia2009,WangXia2010,XiaWang2007}. Hyperbolic-FM chirps are Doppler-invariant~\citep{Kroszczynski1969,YangSarkar2006}. The zero spacings at moderate height are slightly more rigid than GUE~\citep{Bogomolny2006}, and prime pair correlations follow the Hardy--Littlewood singular series~\citep{HardyLittlewood1923}. We use these results and do not claim them.
+
+\section{The detector}\label{sec:n6}
+
+Let $0<\gamma_1<\gamma_2<\dots$ be the ordinates of the nontrivial zeta zeros, $T=\gamma_K$, and $w(\gamma)=e^{-4\gamma^2/T^2}$. Differentiating the explicit formula $\psi(x)=x-\sum_\rho x^\rho/\rho-\dots$ and tapering the sum gives the smoothed prime-power density
+\begin{equation}\label{eq:psi}
+\psi_T'(x)=1-\frac{2}{\sqrt x}\sum_{k\leq K}w(\gamma_k)\cos(\gamma_k\ln x).
+\end{equation}
+
+\begin{definition}[N6]
+For $n\geq2$ let $S_T(n)=\bigl(\psi_T'(n)-1\bigr)\,\dfrac{4\sqrt\pi\,n}{T\ln n}$. N6 calls $n$ prime when $n$ has no prime factor $\leq Q$ (or $n\leq Q$ is prime) and $S_T(n)>\tfrac12$.
+\end{definition}
+
+The normalisation follows from the Guinand--Weil formula with a Gaussian test function. In the variable $u=\ln x$, the taper $w$ is the Fourier transform of $g_T(u)=\frac{T}{4\sqrt\pi}e^{-T^2u^2/16}$, so, up to the smoothed main term (which cancels the ``$-1$'') and terms from the trivial zeros,
+\begin{equation}\label{eq:weil}
+\psi_T'(x)-1\approx\sum_{m\geq2}\frac{\Lambda(m)}{\sqrt{mx}}\,g_T(\ln x-\ln m)-\overline{(\cdot)},
+\end{equation}
+where $\Lambda$ is von Mangoldt's function and $\overline{(\cdot)}$ the local mean. Each prime power $m$ is a bump of height $\Lambda(m)\,T/(4\sqrt\pi\,m)$ and width $\approx2\sqrt2\,m/T$ in $x$. Hence for fixed $n$ and $T\to\infty$,
+\begin{equation}\label{eq:limit}
+S_T(n)\to\frac{\Lambda(n)}{\ln n}=\begin{cases}1/k,& n=p^k,\\0,&\text{otherwise.}\end{cases}
+\end{equation}
+The sieve half removes every $n$ with a factor $\leq Q$ exactly and at no cost; below $Q'^2$, with $Q'$ the first prime after $Q$, it is already a complete primality test. The spectral half is needed only above $Q'^2$ ($37^2=1369$ for $Q=31$).
+
+\paragraph{Why errors are one-sided.} In the limit~\eqref{eq:limit} a prime scores 1, a composite with no factor $\leq Q$ (a \emph{rough} composite) scores 0, and $p^k$ scores $1/k$. At finite $T$ each bump has width $\approx2\sqrt2\,n/T$, so a score also picks up leakage from prime powers a few units away, and the subtraction of the global mean density pulls every score down, because the immediate neighbours of an odd $n$ are even and carry no prime power. Table~\ref{tab:scores} shows the result near the edge of the exact range: primes average $S\approx0.59$--$0.71$ and rough composites $-0.29$ to $-0.45$, with similar spreads. A rough composite therefore sits about 0.8 below the threshold and a prime only about 0.2 above it. As the spread grows with $n/T$, primes fall below $\tfrac12$ long before composites rise above it. Squares are the exception: their limiting score is already $\tfrac12$. The two systematic false primes, $1369=37^2$ and $2209=47^2$, each lie two units from a prime (1367 and 2207) whose bump lifts them over the threshold: $S(1369)=0.68$ and $S(2209)=1.06$ at $K=1{,}000$, $S(2209)=0.75$ at $K=2{,}000$, and both fall to $0.27$ and $0.34$ at $K=5{,}000$.
+
+\begin{table}[htb]\centering\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$K$ & $n$ window & primes: mean $S$ (sd) & missed & rough composites: mean $S$ (sd) & accepted\\\midrule
+1{,}000 & 425--637 & 0.64 (0.09) & 0\% & --- & ---\\
+1{,}000 & 638--850 & 0.59 (0.18) & 58\% & --- & ---\\
+5{,}000 & 1{,}634--2{,}450 & 0.71 (0.09) & 0\% & $-0.29$ (0.09) & 0\%\\
+5{,}000 & 2{,}451--3{,}267 & 0.66 (0.18) & 9\% & $-0.30$ (0.19) & 0\%\\
+5{,}000 & 3{,}268--4{,}357 & 0.70 (0.29) & 38\% & $-0.45$ (0.23) & 0\%\\\bottomrule
+\end{tabular}
+\caption{The score $S_T(n)$ in windows at $0.3$--$0.8\,T$ ($Q=31$). Below $37^2=1369$ the sieve leaves no rough composites. Squares of primes are excluded from the composite columns.}\label{tab:scores}
+\end{table}
+
+\section{Systems that need a prime size}\label{sec:systems}
+
+Table~\ref{tab:systems} lists the designs we test, the prime sizes they use, and what primality buys. All are implemented in the open code~\citep{NPrime} and checked against their defining property (for example, ZC autocorrelation is ideal and the cross-correlation of two prime-length roots is exactly $1/\sqrt N$).
+
+\begin{table}[htb]\centering\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule
+system & prime sizes tested & what primality gives\\\midrule
+LTE/NR PRACH (ZC) & 139, 571, 839, 1151 & $N-1$ roots, cross-correlation $1/\sqrt N$\\
+LTE/NR reference signals (ZC) & largest prime $<12\NRB$, $\NRB\leq275$ & same, at every bandwidth\\
+Schroeder QRD diffuser & 7--31 & flat $|{\rm DFT}|$ (Gauss sum)\\
+MURA coded aperture & 5--61 & zero side-lobes of the decoded PSF\\
+Welch--Costas array & $p=11$--61 & primitive root, distinct difference vectors\\
+LPS Ramanujan graph & $p,q\equiv1\pmod4$, up to 73 & quaternion arithmetic mod $q$\\
+Reed--Solomon over $\mathbb{Z}/N$ & 29--647 & every Vandermonde minor invertible\\\bottomrule
+\end{tabular}
+\caption{Prime sizes in the systems studied. 571 and 1151 are the NR Release~16 PRACH lengths; the reference-signal rule is from TS~36.211 \S5.5.1.1 and the corresponding NR low-PAPR sequences. We test every $\NRB$ from 3 to 275, a superset of the allocations the standards allow.}\label{tab:systems}
+\end{table}
+
+\section{N6 as a size oracle}\label{sec:oracle}
+
+We computed the first 5{,}000 zeros with \texttt{mpmath}~\citep{mpmath} (checked against Odlyzko's table for the first ten~\citep{Odlyzko}) and ran N6 with $Q=31$ for $K\in\{250,500,1000,2000,5000\}$ on every $n\leq3{,}500$, on every fixed size in Table~\ref{tab:systems}, and on the ZC rule for every $\NRB\in[3,275]$ (Table~\ref{tab:oracle}, Figure~\ref{fig:oracle}).
+
+\begin{table}[htb]\centering\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$K$ & $T$ & first wrong call $X$ & $X/(T\ln X)$ & false primes & missed primes & ZC length correct\\\midrule
+250 & 471 & 173 & 0.0713 & 4 & 268 & 30\% (to 17 RB)\\
+500 & 811 & 331 & 0.0703 & 6 & 247 & 34\% (to 27 RB)\\
+1{,}000 & 1{,}419 & 653 & 0.0710 & 2 & 204 & 44\% (to 56 RB)\\
+2{,}000 & 2{,}515 & 1{,}259 & 0.0701 & 1 & 147 & 60\% (to 104 RB)\\
+5{,}000 & 5{,}448 & 3{,}061 & 0.0700 & 0 & 18 & 96\% (to 255 RB)\\\bottomrule
+\end{tabular}
+\caption{N6 ($Q=31$) on $2\leq n\leq3{,}500$. ``To $r$ RB'': the ZC length is right for every $\NRB\leq r$.}\label{tab:oracle}
+\end{table}
+
+\paragraph{Fixed sizes.} Every size in Table~\ref{tab:systems} other than 571, 839 and 1151 is below $37^2$ and is decided by the sieve alone. The three large PRACH lengths are classified correctly from $K=1{,}000$ on.
+
+\paragraph{Exact-range law.} The first wrong call $X$ satisfies $X/(T\ln X)=0.0705\pm0.0005$ across a twelvefold range of $T$ (Table~\ref{tab:oracle}), an empirical law for which we have no derivation of the constant. Since $K\approx(T/2\pi)\ln(T/2\pi e)$, covering the full NR range $12\times275=3{,}300$ needs $T\approx5{,}800$, about 5{,}400--6{,}000 zeros. This is roughly twelve times the number of primes below 3{,}300 (463): a plain table of the primes would be shorter than the zero table N6 needs.
+
+\paragraph{Fail-safe errors.} Past $X$ the errors are almost all misses (Table~\ref{tab:oracle}). A miss makes ``largest prime below $M$'' return a smaller prime, still a valid ZC length (one fewer usable subcarrier and a slightly different root set, not a broken sequence). Among the wrong ZC picks, 83\% were still prime at $K=250$, 97--98\% for $K=500$--2{,}000, and 100\% at $K=5{,}000$. At $K\geq1{,}000$ the only false primes below 3{,}500 are $37^2=1369$ and $47^2=2209$, the squares discussed in Section~\ref{sec:n6}; at $K=250$ products of two primes above $Q$ also appear ($2279=43\cdot53$, $2701=37\cdot73$, $3337=47\cdot71$). A practical consequence: N6 with a strict threshold above $\tfrac12$, or with an explicit square test, removes the systematic false primes. Simpler still, raising $Q$ to 53 makes the sieve alone exact up to $59^2=3481>3{,}300$, covering every NR allocation with 16 trial divisions and no zeros at all.
+
+\paragraph{Cost.} One N6 decision with 5{,}000 zeros takes 96\,$\mu$s vectorised (160\,$\mu$s alone), against 0.84\,$\mu$s for deterministic Miller--Rabin and 1.4\,$\mu$s for trial division, in the same Python process. A rerun on a second machine reproduced every non-timing number in this paper exactly, with timings of 121\,$\mu$s and 1.13\,$\mu$s (ratio 107). N6 costs $2K$ floating-point operations per call, and $K$ grows almost linearly with the range, while Miller--Rabin costs $O(\log^3 n)$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/fig1_oracle.pdf}
+\caption{N6 as a size oracle. (a) First wrong call against the zero height $T$; orange lines mark the PRACH lengths and the largest NR allocation. (b) False and missed primes below 3{,}500 (symmetric log scale). (c) Share of $\NRB=3,\dots,275$ with the correct Zadoff--Chu length, and share of wrong picks that are still prime.}\label{fig:oracle}
+\end{figure}
+
+\section{What a composite size costs}\label{sec:cost}
+
+We compared each system at a prime size and at a nearby composite (Table~\ref{tab:cost}, Figure~\ref{fig:cost}). The small composites are hypothetical, since N6 with $Q\geq7$ never accepts them; 611, 649, 1369 and 2209 are composites that N6 did accept at small $K$ or small $Q$.
+
+\begin{table}[htb]\centering\footnotesize
+\begin{tabular}{@{}lccccc@{}}\toprule
+prime vs composite & ZC worst cross & QRD diffusion & MURA side-lobe/peak & Costas overlap & RS erasures lost\\\midrule
+29 vs $25=5^2$ & 0.186 vs 0.447 & 1.00 vs 0.17 & 0 vs 0.94 & 1 vs 4 & 0 vs 100\%\\
+31 vs $35=5\cdot7$ & 0.180 vs 0.447 & 1.00 vs 0.12 & 0 vs 0.57 & 1 vs 22 & 0 vs 100\%\\
+59 vs $55=5\cdot11$ & 0.130 vs 0.447 & 1.00 vs 0.07 & 0 vs 0.60 & 1 vs 34 & 0 vs 100\%\\
+61 vs $65=5\cdot13$ & 0.128 vs 0.447 & 1.00 vs 0.06 & 0 vs 0.61 & 1 vs 52 & 0 vs 100\%\\
+613 vs $611=13\cdot47$ & 0.040 vs 0.277 & & & & 0 vs 100\%\\
+647 vs $649=11\cdot59$ & 0.039 vs 0.302 & & & & 0 vs 100\%\\
+1367 vs $1369=37^2$ & 0.027 vs 0.164 & & & & \\
+2207 vs $2209=47^2$ & 0.021 vs 0.146 & & & & \\\bottomrule
+\end{tabular}
+\caption{The cost of a composite size. ZC: worst periodic cross-correlation over all pairs of admissible roots (ideal $1/\sqrt N$). QRD: worst normalised diffusion. MURA: largest decoded side-lobe relative to the peak. Costas: largest number of coinciding difference vectors (1 is ideal). RS: share of 400 random erasure patterns with $k\approx N/3$ data symbols that cannot be decoded.}\label{tab:cost}
+\end{table}
+
+\paragraph{Zadoff--Chu.} For all composite lengths we tested, the worst cross-correlation was exactly $\pmin(N)^{-1/2}$, where $\pmin(N)$ is the smallest prime factor. This is what the standard Gauss-sum evaluation of ZC correlations predicts~\citep{Popovic1992}: for odd $N$ and roots $u\neq v$ coprime to $N$, the largest periodic cross-correlation is $\sqrt{\gcd(u-v,N)/N}$ (we checked this identity numerically on all pairs with $u$ among the first six admissible roots, for $N=25$, 35, 55, 65 and 611), and $\gcd(u-v,N)$ can be as large as $N/\pmin$. A single false prime therefore makes a PRACH root set behave as if its length were the smallest factor: for $1369=37^2$ the interference between cells rises six-fold, from 0.027 to 0.164.
+
+\paragraph{Reed--Solomon over $\mathbb{Z}/N$.} With $N$ composite, almost any $k$ evaluation points contain two that are congruent modulo a factor of $N$, so a Vandermonde minor is singular and the erasures cannot be recovered. All 400 random patterns failed for every composite tested, none for any prime.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/fig2_wrong_call.pdf}
+\caption{Cost of a wrong call. (a) Worst ZC cross-correlation for prime lengths (on the $1/\sqrt N$ line) and composite lengths (on $1/\sqrt{\pmin(N)}$, crosses). (b) Quality of four designs at a composite size, each normalised so that the prime size scores 1 (MURA: side-lobe, prime scores 0); Reed--Solomon decodes nothing, so its bars are zero.}\label{fig:cost}
+\end{figure}
+
+\section{Using the two halves directly}\label{sec:direct}
+
+N6's output is a set of positions (the primes), its sieve half is Chinese-remainder arithmetic, and its spectral half is a bank of tones $\cos(\gamma\ln t)$. Each maps onto a real design problem; Figure~\ref{fig:direct} summarises the results.
+
+\paragraph{Radar pulse positions.} The range side-lobe of a pulse train is the largest number of pulse pairs sharing one delay; 1 is ideal (a Golomb ruler). For $p=7,\dots,31$ the Erd\H{o}s--Tur\'an ruler $2pk+(k^2\bmod p)$, which needs $p$ prime~\citep{ErdosTuran1941}, was always ideal. Placing $p$ pulses at the first $p$ primes of a window of the same span gave side-lobes of 4 to 12, against 1.9 to 3.4 for random positions (mean of 200 draws) and up to 29 for uniform spacing. With a pulse at every prime in $[10^5,10^5+L)$ the gap to random widens with $L$, up to 3.6 times (945 against 261 for the 2{,}567 primes with $L=30{,}000$), and its worst delays are multiples of 6 rich in small primes (60, 210, 360, 420, 2310): the Hardy--Littlewood singular series made visible~\citep{HardyLittlewood1923}. The prime \emph{size} gives an ideal code; the prime \emph{positions} give a poor one.
+
+\paragraph{Multi-PRF range resolution.} A pulse-Doppler radar measures range modulo several pulse-repetition counts $m_i$ and recovers it by the Chinese remainder theorem up to ${\rm lcm}(m_i)$, the arithmetic of the sieve half. In 4{,}000 trials per set (Table~\ref{tab:crt}), only pairwise coprimality mattered, not primality: for a fixed budget $m_1+m_2+m_3=S$ the largest unambiguous range came from (near-)consecutive integers ($9,10,11\to990$; $29,30,31\to26{,}970$; $39,40,41\to63{,}960$), never from three primes. Exact CRT is also fragile: with $\pm1$ bin of measurement error every pairwise-coprime set, prime or not, gave 0\% correct ranges, while sets of the form $M\times$(coprime) recovered 79--99.9\%. This is the robust-CRT design~\citep{LiLiangXia2009,WangXia2010}; primes are a natural choice for its coprime parts, which is the honest place for N6's sieve half.
+
+\begin{table}[htb]\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}\toprule
+moduli & sum & unambiguous range & correct with $\pm1$-bin noise\\\midrule
+primes 7, 11, 13 & 31 & 1{,}001 & 0\%\\
+coprime 8, 9, 11 & 28 & 792 & 0\%\\
+primes 29, 31, 37 & 97 & 33{,}263 & 0\%\\
+coprime 27, 32, 35 & 94 & 30{,}240 & 0\%\\
+non-coprime 30, 32, 36 & 98 & 1{,}440 & 93\%\\
+$6\times(3,5,7)=18,30,42$ & 90 & 630 & 99.9\%\\
+$4\times(7,11,13)=28,44,52$ & 124 & 4{,}004 & 79\%\\\bottomrule
+\end{tabular}
+\caption{Multi-PRF ranging. Every set is exact without noise; the last column is the share of 4{,}000 random ranges recovered uniquely and correctly when each residue has $\pm1$ bin of error.}\label{tab:crt}
+\end{table}
+
+\paragraph{Zeta-zero chirps.} Each term $x^{i\gamma}=e^{i\gamma\ln x}$ of~\eqref{eq:psi}, read as a function of time, is a hyperbolic-FM chirp with instantaneous frequency $\gamma/(2\pi t)$, the Doppler-invariant waveform of bats and active sonar~\citep{Kroszczynski1969,YangSarkar2006}. For $\gamma_{1000}=1{,}419.4$ (band 113--226\,Hz over 1\,s, sound speed 1{,}500\,m/s) the matched-filter peak stayed at 0.97 at 15\,m/s and 0.93 at 37\,m/s closing speed, against 0.58 and 0.37 for a linear FM chirp in the same band. This is the HFM property; the value of $\gamma$ plays no role. For a multi-user bank in which user $k$ gets chirp rate $\gamma_k$, a Doppler shift only translates log-time, so the cross-talk between two users is $|{\rm sinc}(\Delta\gamma\,U/2)|$ at every speed. With the same mean spacing, rates taken from consecutive (unfolded) zeta zeros gave mean worst cross-talk 0.62, 0.82 and 0.92 for 8, 32 and 128 users, against 0.69, 0.86, 0.95 for GUE spectra and 0.93, 1.00, 1.00 for Poisson spectra. Uniform spacing is exactly orthogonal (0). The zeros beat random spectra because they repel, but they are not a useful channel plan. In passing: the share of normalised spacings below $\frac14$ was 0.98\% for zeros 500--5{,}000 against 1.7\% for GUE, the known finite-height excess rigidity of the zeros~\citep{Bogomolny2006}.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/fig3_direct.pdf}
+\caption{The two halves used directly. (a) Worst range side-lobe of pulse trains with $p$ pulses. (b) Multi-PRF ranging under $\pm1$-bin noise: pairwise-coprime sets (red) fail, common-factor sets (green) survive. (c) Worst cross-talk in a multi-user hyperbolic-FM bank whose chirp rates follow the zeta zeros, GUE, Poisson or uniform spacing (same mean spacing, 60 draws).}\label{fig:direct}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Recommendation.} For choosing prime sizes, use Miller--Rabin, or for the sizes in current standards, trial division by the primes up to 53. N6, and any detector built from a truncated explicit formula, costs about a hundred times more, needs a table longer than the list of primes it certifies, and its exact range grows only like $T\ln T$. Its errors are one-sided, which is a pleasant property but not a reason to deploy it.
+
+\paragraph{What the systems need.} Every benefit we measured came from the prime \emph{size}: a field, a cyclic group of units, a Gauss sum of modulus $\sqrt p$. Prime \emph{positions} made worse codes than random ones, and prime \emph{moduli} were beaten by consecutive integers and by robust common-factor sets. This is consistent with the folklore of the field, but we have not seen it measured across these systems in one place.
+
+\paragraph{Novelty and limitations.} The system facts in Sections~\ref{sec:cost} and~\ref{sec:direct} are known or follow from known results, which we have cited; the numbers are a reproducible benchmark rather than new theory. The exact-range law $X\approx0.0705\,T\ln X$ and the fail-safe mechanism (Table~\ref{tab:scores}) are, to our knowledge, new for this detector, but the law is empirical (five values of $K$, one $Q$) and the mechanism is a measured description with a qualitative explanation, not a proof. Timings are from Python on one machine and favour neither method unfairly, but optimised C would change the constants, not the scaling. The ZC test uses all $\NRB$ from 3 to 275, a superset of the allowed allocations. The radar, sonar and CRT experiments are idealised (integer bins, no clutter, a single target).
+
+\paragraph{Open question.} A ``lighter'' N6 that uses only the zeros near a window of interest (a local explicit formula) might reduce the per-call cost for embedded use. We have not tested it.
+
+\section*{Code and data availability}
+\sloppy
+All code is in the open repository \url{https://github.com/nihalunfc/nprime}: \texttt{nprime/practical.py} (\texttt{nprime practical --out DIR}; 21\,s on four cores once 5{,}000 zeta zeros are cached) and the system implementations in \texttt{nprime/prime\_uses.py}. Every number in this paper is in \texttt{docs/results/P7D\_practical.json}; the figures are redrawn from it by \texttt{docs/paper/practical/make\_figs.py}, and Table~\ref{tab:scores} is produced by \texttt{docs/paper/practical/score\_check.py}. A plain-language version is at \url{https://nihalsulaiman.com/n-prime/practical/}. Licence: MIT (code), CC~BY~4.0 (text and figures).
+
+\section*{Acknowledgements}
+Computations, literature search and drafting were assisted by an AI system (Claude, Anthropic); the author is responsible for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{TS36211} 3GPP TS 36.211, Evolved Universal Terrestrial Radio Access (E-UTRA); Physical channels and modulation, \S5.5.1.1 and \S5.7.2.
+\bibitem{TS38211} 3GPP TS 38.211, NR; Physical channels and modulation, \S5.2.2 and \S6.3.3.1 (Release 16 and later).
+\bibitem{FrankZadoff1962} R.~L.~Frank and S.~A.~Zadoff, Phase shift pulse codes with good periodic correlation properties, IRE Trans.\ Inf.\ Theory \textbf{8}, 381--382 (1962).
+\bibitem{Chu1972} D.~C.~Chu, Polyphase codes with good periodic correlation properties, IEEE Trans.\ Inf.\ Theory \textbf{18}, 531--532 (1972).
+\bibitem{Sarwate1979} D.~V.~Sarwate, Bounds on crosscorrelation and autocorrelation of sequences, IEEE Trans.\ Inf.\ Theory \textbf{25}, 720--724 (1979).
+\bibitem{Popovic1992} B.~M.~Popovi\'c, Generalized chirp-like polyphase sequences with optimum correlation properties, IEEE Trans.\ Inf.\ Theory \textbf{38}, 1406--1409 (1992).
+\bibitem{Schroeder1979} M.~R.~Schroeder, Binaural dissimilarity and optimum ceilings for concert halls: more lateral sound diffusion, J.\ Acoust.\ Soc.\ Am.\ \textbf{65}, 958--963 (1979).
+\bibitem{GottesmanFenimore1989} S.~R.~Gottesman and E.~E.~Fenimore, New family of binary arrays for coded aperture imaging, Appl.\ Opt.\ \textbf{28}, 4344--4352 (1989).
+\bibitem{GolombTaylor1984} S.~W.~Golomb and H.~Taylor, Constructions and properties of Costas arrays, Proc.\ IEEE \textbf{72}, 1143--1163 (1984).
+\bibitem{ReedSolomon1960} I.~S.~Reed and G.~Solomon, Polynomial codes over certain finite fields, J.\ SIAM \textbf{8}, 300--304 (1960).
+\bibitem{LPS1988} A.~Lubotzky, R.~Phillips and P.~Sarnak, Ramanujan graphs, Combinatorica \textbf{8}, 261--277 (1988).
+\bibitem{ErdosTuran1941} P.~Erd\H{o}s and P.~Tur\'an, On a problem of Sidon in additive number theory, and on some related problems, J.\ London Math.\ Soc.\ \textbf{16}, 212--215 (1941).
+\bibitem{Miller1976} G.~L.~Miller, Riemann's hypothesis and tests for primality, J.\ Comput.\ System Sci.\ \textbf{13}, 300--317 (1976).
+\bibitem{Rabin1980} M.~O.~Rabin, Probabilistic algorithm for testing primality, J.\ Number Theory \textbf{12}, 128--138 (1980).
+\bibitem{Weil1952} A.~Weil, Sur les ``formules explicites'' de la th\'eorie des nombres premiers, Comm.\ S\'em.\ Math.\ Univ.\ Lund, tome suppl.\ (1952), 252--265.
+\bibitem{MazurStein2016} B.~Mazur and W.~Stein, \emph{Prime Numbers and the Riemann Hypothesis}, Cambridge University Press (2016).
+\bibitem{HardyLittlewood1923} G.~H.~Hardy and J.~E.~Littlewood, Some problems of `Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math.\ \textbf{44}, 1--70 (1923).
+\bibitem{Bogomolny2006} E.~Bogomolny, O.~Bohigas, P.~Leboeuf and A.~G.~Monastra, On the spacing distribution of the Riemann zeros: corrections to the asymptotic result, J.\ Phys.\ A \textbf{39}, 10743--10754 (2006).
+\bibitem{XiaWang2007} X.-G.~Xia and G.~Wang, Phase unwrapping and a robust Chinese remainder theorem, IEEE Signal Process.\ Lett.\ \textbf{14}, 247--250 (2007).
+\bibitem{LiLiangXia2009} X.~Li, H.~Liang and X.-G.~Xia, A robust Chinese remainder theorem with its applications in frequency estimation from undersampled waveforms, IEEE Trans.\ Signal Process.\ \textbf{57}, 4314--4322 (2009).
+\bibitem{WangXia2010} W.~Wang and X.-G.~Xia, A closed-form robust Chinese remainder theorem and its performance analysis, IEEE Trans.\ Signal Process.\ \textbf{58}, 5655--5666 (2010).
+\bibitem{Kroszczynski1969} J.~J.~Kroszczy\'nski, Pulse compression by means of linear-period modulation, Proc.\ IEE \textbf{116}, 1121--1128 (1969).
+\bibitem{YangSarkar2006} J.~Yang and T.~K.~Sarkar, Doppler-invariant property of hyperbolic frequency modulated waveforms, Microw.\ Opt.\ Technol.\ Lett.\ \textbf{48}, 1174--1179 (2006).
+\bibitem{mpmath} The mpmath development team, mpmath: a Python library for arbitrary-precision floating-point arithmetic, \url{https://mpmath.org}.
+\bibitem{Odlyzko} A.~M.~Odlyzko, Tables of zeros of the Riemann zeta function, \url{https://www-users.cse.umn.edu/~odlyzko/zeta_tables/}.
+\bibitem{NPrime} N.~V.~Sulaiman, N~Prime: a visual and numerical study of prime-number formulas, \url{https://nihalsulaiman.com/n-prime/} and \url{https://github.com/nihalunfc/nprime} (2026).
+\bibitem{NPrimeSynthesis} N.~V.~Sulaiman, Where formulas for the primes fail: a computational fault atlas, two natural mechanisms, and the limits of a useful formula, draft v1.1 (2026), \url{https://nihalsulaiman.com/n-prime/paper/}.
+\end{thebibliography}
+
+\end{document}

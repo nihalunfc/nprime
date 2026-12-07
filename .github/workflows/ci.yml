@@ -6,7 +6,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,6 +27,8 @@ jobs:
         run: nprime emergence --quick --out /tmp/em
       - name: Kerala school (quick)
         run: nprime kerala --quick --out /tmp/kl
+      - name: zeta zeros vs nuclear spectra (quick Monte Carlo, public data)
+        run: nprime zetanuclear --quick --cache /tmp/zn_cache --out /tmp/zn
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10
