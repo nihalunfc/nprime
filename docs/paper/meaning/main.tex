@@ -16,7 +16,7 @@
 
 \title{Meaning for mathematics without a known use:\\ emergence onset, spectral gaps and entropy clocks in nine structures}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 (draft v1.1)}
+\date{December 2026 (draft v1.2)}
 
 \begin{document}
 \maketitle
@@ -47,10 +47,10 @@ Series & $c$ & $b$ (fit) & $n^\ast(10\%)$ & $n^\ast(5\%)$\\\midrule
 $p(n)$ & 1 & 1.0000 & 1599 & 8030$^\dagger$\\
 $1/\eta^{4}$ & 4 & 1.7499 & 992 & 5184$^\dagger$\\
 $1/\eta^{24}$ (24 free bosons) & 24 & 6.7456 & 2082$^\dagger$ & 11239$^\dagger$\\
-$j-744$ (Monster module) & 24 & 0.7500 & 10 & \textbf{18}\\
+$j-744$ (Monster module) & 24 & 0.7500 & 1 & \textbf{18}\\
 mock theta $f$ & $\tfrac14$ & 0.5000 & 1361 & 7058$^\dagger$\\\bottomrule
 \end{tabular}
-\caption{Thermal onset levels. $^\dagger$ beyond $n=2000$, extrapolated from the fitted asymptotic; where both are available the exact and extrapolated values agree to within 0.4\%.}\label{tab:e1}
+\caption{Thermal onset levels. $^\dagger$ beyond $n=2000$, extrapolated from the fitted asymptotic; where both are available the exact and extrapolated values agree to within 0.4\%. Onsets are read from $n=10$ upward, except for $j$, which is within 10\% of the Cardy entropy at every level from $n=1$.}\label{tab:e1}
 \end{table}
 
 \begin{observation}[Empirical; asymptotics Proven]
@@ -115,13 +115,13 @@ The exponent is the spectral dimension $2/\alpha$ of $p$-adic diffusion~\citep{K
 
 \textbf{E5 Octonions.} For $n$ random unit octonions we computed the product under every one of the $C_{n-1}$ bracketings and the coherence $R=\|\text{mean}\|$. $R$ drops about 20\% per extra factor ($0.78$ at $n=3$, $0.16$ at $n=11$) but stays far above the value $C_{n-1}^{-1/2}$ for independent bracketings ($0.008$ at $n=11$); quaternions give $R=1$. Non-associativity is a partial memory of the grouping, not a randomiser~\citep{Baez2002}. No physical meaning survives (\emph{Negative}).
 
-\textbf{E6 Sporadic groups as networks.} Random generating pairs of $M_{11}$ ($|G|=7920$), $A_8$ ($20160$) and $M_{12}$ ($95040$) give 4-regular Cayley graphs with second eigenvalue $3.41$--$3.75$; 10 of 12 break the Ramanujan bound $2\sqrt3=3.464$, while random 4-regular graphs of the same size give $3.459$--$3.465$, as Friedman's theorem predicts~\citep{Friedman2008}. Finite simple groups give expanders~\citep{BGGT2015,Lubotzky1994}, but with these generators worse ones than chance: large multiplicities of irreducible representations push extreme eigenvalues out (\emph{Empirical}).
+\textbf{E6 Sporadic groups as networks.} Random generating pairs of $M_{11}$ ($|G|=7920$), $A_8$ ($20160$) and $M_{12}$ ($95040$) give 4-regular Cayley graphs with second eigenvalue $3.41$--$3.75$; 10 of 12 break the Ramanujan bound $2\sqrt3=3.464$, while random 4-regular graphs of the same size give $3.459$--$3.465$, as Friedman's theorem predicts~\citep{Friedman2008}. Finite simple groups give expanders~\citep{BGGT2015,Lubotzky1994}, but with these generators worse ones than chance (\emph{Empirical}, 12 graphs). A likely reason, which we did not test, is that a Cayley graph splits into blocks, one per irreducible representation, and the blocks of small dimension are too small for their eigenvalues to settle inside the Kesten--McKay interval.
 
 \textbf{E7 Irregular primes.} The orders of the groups of exotic spheres contain numerators of Bernoulli numbers~\citep{KervaireMilnor1963}, whose prime factors are the irregular primes. For the 781 primes in $[5,6000]$ the irregular share is $0.3944$ against Siegel's $1-e^{-1/2}=0.3935$~\citep{Siegel1964}, and the entropy of the irregularity index is $1.334$ bits against $1.336$ for Poisson$(\frac12)$: a maximum-entropy process, as known to $2^{31}$~\citep{BuhlerHarvey2011,HartHarveyOng2017} (\emph{Established}).
 
 \textbf{E8 Goodstein.} Goodstein's theorem cannot be proved in Peano arithmetic~\citep{Goodstein1944,KirbyParis1982}; the sequence from 4 ends after $3\cdot2^{402653211}-2\approx10^{1.2\times10^8}$ steps. We found no physical clock that this time scale measures (\emph{Negative}).
 
-\textbf{E9 Sato--Tate for Ramanujan's $\tau$.} We computed $\tau(n)$ exactly to $n=60{,}000$ (four 31-bit moduli and the Chinese remainder theorem; Deligne's bound holds at all 6{,}057 primes). The angles $\theta_p$ with $\tau(p)=2p^{11/2}\cos\theta_p$ follow the Sato--Tate law~\citep{BLGHT2011}. The Kolmogorov discrepancy falls below 5\% from $p\approx2297$ and decays as $N^{-0.548}$, against $N^{-0.503}$ for independent samples from the same law (40 replicas). A rate $N^{-1/2+o(1)}$ is equivalent to the Riemann hypothesis for all symmetric-power $L$-functions of $\Delta$~\citep{AkiyamaTanigawa1999,RouseThorner2017}; the measured rate is consistent with it (\emph{Empirical}).
+\textbf{E9 Sato--Tate for Ramanujan's $\tau$.} We computed $\tau(n)$ exactly to $n=60{,}000$ (four 31-bit moduli and the Chinese remainder theorem; Deligne's bound holds at all 6{,}057 primes). The angles $\theta_p$ with $\tau(p)=2p^{11/2}\cos\theta_p$ follow the Sato--Tate law~\citep{BLGHT2011}. The Kolmogorov discrepancy falls below 5\% from $p\approx2297$ and decays as $N^{-0.548}$, against $N^{-0.503}$ for independent samples from the same law (40 replicas). A rate $N^{-1/2+o(1)}$ would imply the Riemann hypothesis for all symmetric-power $L$-functions of $\Delta$~\citep{AkiyamaTanigawa1999}; the converse is not known, since even under that hypothesis the proven bounds are much weaker~\citep{RouseThorner2017}. The fitted exponent comes from one sequence over $N\le6{,}057$ without an error bar, and a slope steeper than $-\tfrac12$ cannot persist if the conjectured rate is right, so it should be read as pre-asymptotic (\emph{Empirical}).
 
 \begin{figure}[t]\centering
 \includegraphics[width=0.49\linewidth]{figs/m04_padic_clock.png}\hfill
@@ -132,7 +132,7 @@ The exponent is the spectral dimension $2/\alpha$ of $p$-adic diffusion~\citep{K
 
 \section{A pattern, and what is not claimed}
 
-Five structures have arithmetic origin: the Banach--Tarski pair (entries in $\mathbb Z[\sqrt2,\frac13]$), the Pythagorean pair, the Legendre linking matrix, the Jacobi matrix, and the $\tau$ angles. Four of the five sit on the \emph{ordered} side of their random null model: no eigenvalue outside the Ramanujan interval, a spectral edge inside the random edge, a discrepancy decaying faster than independent sampling. The Pythagorean pair does not, so this is a tendency, not a rule. Generic choices (random rotations, random generators of sporadic groups) sit on the \emph{disordered} side. And the most structured state count (the Monster module) reaches its thermodynamic limit first.
+Five structures have arithmetic origin: the Banach--Tarski pair (entries in $\mathbb Z[\sqrt2,\frac13]$), the Pythagorean pair, the Legendre linking matrix, the Jacobi matrix, and the $\tau$ angles. Four of the five sit on the \emph{ordered} side of their random null model: no eigenvalue outside the Ramanujan interval, a spectral edge inside the random edge, a discrepancy decaying faster than independent sampling over the range computed. The Pythagorean pair does not, so this is a tendency, not a rule. Generic choices (random rotations, random generators of sporadic groups) sit on the \emph{disordered} side. And the most structured state count (the Monster module) reaches its thermodynamic limit first.
 
 \begin{question}
 Is there a common reason why objects of arithmetic origin are ``super-random'', i.e.\ closer to their limit law than independent samples? For the LPS rotations and for Sato--Tate the reason is known or conjectured to be a Ramanujan--Petersson bound (Deligne; symmetric-power GRH). For the Legendre matrix of primes we know of none.
