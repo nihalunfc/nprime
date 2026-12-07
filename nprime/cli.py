@@ -29,13 +29,19 @@
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime rzeros --out rzeros/            study Z2: entropy and fine statistics of Riemann zero spacings, 10^4..10^13
+  nprime rzeros-paper                    figures/tables for the Z2 paper (docs/paper/zero-entropy)
+  nprime navier --out navier/            Navier-Stokes blow-up probe (1D CLM family, Hou-Luo wall model, 3D Taylor-Green)
   nprime pillai --out pillai/            study P8: Pillai's conjecture with data (census, counting law, gaps, occupancy)
   nprime bosesaha --out bosesaha/        study B1: Bose condensation of prime factors into 2, Saha ladder, Fermi sea, NIST tests
   nprime erdos --out erdos/              open Erdős problems #375 #458 #677 #850 by exhaustive computation (--quick for CI)
   nprime mersenne --out mersenne/        study U1: Mersenne and Fermat prime heuristics tested (M1-M6, F1-F2)
   nprime collatz --out collatz/          study C: Collatz (3x+1) as an emergent system: theta family, tree, entropy
+  nprime clay --out clay/ [--part bsd|sat|ym|hodge]   Clay problems with data: BSD (Cremona tables), P vs NP (3-SAT), Yang-Mills (lattice), Hodge
   nprime hodge --out hodge/              study H1: Hodge classes on Fermat varieties, K3s, CM abelian varieties (Clay track)
   nprime arrow --out arrow/              study T1: time, entropy, structure and observation (12 experiments)
+  nprime anomaly --out DIR               study A1: pre-registered search for deviations from Hardy-Littlewood (16 windows to 3e18)
+  nprime anomaly-paper --data DIR        figures/tables for the A1 paper (docs/paper/anomaly)
 """
 from __future__ import annotations
 
@@ -152,6 +158,13 @@ def main(argv=None):
     ge_ = sub.add_parser("gapentropy", help="study T1c: entropy deficit of prime gaps, limit D, three-point model, windows to 10^30 (sieve + BPSW)")
     ge_.add_argument("--out", default="gapentropy")
     ge_.add_argument("--quick", action="store_true")
+    rz = sub.add_parser("rzeros", help="study Z2: spacing entropy, Lehmer pairs, gap ratio, MI of Riemann zeros at 10^4..10^12 vs GUE and Bogomolny's CUE(N_eff)")
+    rz.add_argument("--out", default="rzeros")
+    rz.add_argument("--cache", default=None, help="directory for recomputed zero windows (never committed)")
+    rz.add_argument("--quick", action="store_true")
+    rzp = sub.add_parser("rzeros-paper", help="figures, number macros and table for the Z2 paper")
+    rzp.add_argument("--results", default="docs/results/Z2_zero_entropy.json")
+    rzp.add_argument("--out", default="docs/paper/zero-entropy")
     bs_ = sub.add_parser("bosesaha", help="study B1: Bose and Saha counting in the integers (condensation into 2, Saha ladder, Fermi sea, NIST)")
     bs_.add_argument("--out", default="bosesaha")
     bs_.add_argument("--cache", default=None, help="directory for the per-x histogram .npz files")
@@ -161,6 +174,12 @@ def main(argv=None):
     gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
     gp.add_argument("--out", default="docs/paper/gap-entropy")
 
+    an_ = sub.add_parser("anomaly", help="study A1: pre-registered anomaly search (docs/research/ANOMALY_PREREG.md); ~10 min windows + ~6 min analysis on 4 cores")
+    an_.add_argument("--out", default="anomaly")
+    an_.add_argument("--quick", action="store_true", help="two small windows only (CI check)")
+    anp = sub.add_parser("anomaly-paper", help="figures and tables for the A1 paper")
+    anp.add_argument("--data", default="anomaly")
+    anp.add_argument("--out", default="docs/paper/anomaly")
     mf_ = sub.add_parser("mersenne", help="study U1: Mersenne and Fermat prime heuristics (Wagstaff, sharper per-exponent model, 1/k factor laws, Fermat primes)")
     mf_.add_argument("--out", default="mersenne")
     mf_.add_argument("--quick", action="store_true")
@@ -185,6 +204,11 @@ def main(argv=None):
     pr = sub.add_parser("practical", help="phase 7D: N6 benchmarked in real systems (figures p01-p05; needs 5,000 zeta zeros)")
     pr.add_argument("--out", default="practical")
     pr.add_argument("--quick", action="store_true")
+    cl = sub.add_parser("clay", help="Clay problems with data: BSD on Cremona's tables, random 3-SAT, lattice Yang-Mills, Fermat Hodge classes")
+    cl.add_argument("--out", default="clay")
+    cl.add_argument("--part", choices=["all", "bsd", "sat", "ym", "hodge"], default="all")
+    cl.add_argument("--data", default=None, help="cache folder for Cremona's allbsd files (downloaded if missing)")
+    cl.add_argument("--quick", action="store_true")
     op = sub.add_parser("opn", help="odd perfect numbers: near-misses, Descartes-type spoofs, abundancy near 2 (tests OP1-OP7)")
     op.add_argument("--out", default="opn")
     op.add_argument("--quick", action="store_true", help="odd n to 1e7, odd squares to 1e10 (CI)")
@@ -237,6 +261,12 @@ def main(argv=None):
     em.add_argument("--quick", action="store_true", help="small grids (CI, ~15 s)")
     em.add_argument("--raw", default=None, help="reuse a raw.json from an earlier run (figures + analysis only)")
 
+    nv = sub.add_parser("navier", help="Navier-Stokes blow-up probe: model blow-ups with and without viscosity")
+    nv.add_argument("--out", default="navier")
+    nv.add_argument("--quick", action="store_true", help="small grids (CI, about a minute)")
+    nv.add_argument("--procs", type=int, default=4)
+    nv.add_argument("--figs-only", action="store_true", help="redo analysis + figures from out/raw")
+
     on = sub.add_parser("onset", help="study S1: when a deep sparse network starts to learn (light-cone law)")
     on.add_argument("--out", default="onset")
     on.add_argument("--quick", action="store_true", help="tiny grids, 3 epochs (CI)")
@@ -245,6 +275,14 @@ def main(argv=None):
     cz.add_argument("--out", default="collatz")
     cz.add_argument("--quick", action="store_true", help="small sizes (seconds), for CI")
     cz.add_argument("--raw", default=None, help="rebuild figures from a saved raw.json")
+    h1 = sub.add_parser("he1", help="controlled test of H-E1: onset size vs layout of heterogeneity at fixed spread")
+    h1.add_argument("--out", default="he1")
+    h1.add_argument("--quick", action="store_true", help="small grids (CI, ~15 s)")
+    h1.add_argument("--raw", default=None, help="reuse a raw.json (analysis + figures only)")
+    pe = sub.add_parser("emergence-paper", help="numbers, table and figures for the emergence paper")
+    pe.add_argument("--he1", default="docs/results/he1/raw.json")
+    pe.add_argument("--real", default=None, help="raw.json of emergence-real (needs the firefly intervals)")
+    pe.add_argument("--out", default="docs/paper/emergence")
     er = sub.add_parser("emergence-real", help="test the emergence onset rule on public data (fireflies, neurons)")
     er.add_argument("--cache", default="emergence_data", help="download cache (never commit it)")
     er.add_argument("--out", default="emergence_real")
@@ -425,6 +463,14 @@ def main(argv=None):
         from .gapentropy import run as run_ge
         R = run_ge(args.out, quick=args.quick)
         print(f"D = {R['D']['bits']} bits; {len(R['windows'])} windows; gapentropy.json in {args.out}/")
+    elif args.cmd == "rzeros":
+        from .rzeros.study import run as run_rz
+        R = run_rz(args.out, quick=args.quick, cache=args.cache)
+        print(f"kappa = {R['constants']['kappa']:.5f}; {len(R['windows'])} windows; rzeros.json in {args.out}/")
+    elif args.cmd == "rzeros-paper":
+        from .rzeros.paper import run as run_rzp
+        run_rzp(args.results, args.out)
+        print(f"figures, numbers.tex and table.tex in {args.out}/")
     elif args.cmd == "bosesaha":
         from .bosesaha import run as run_bs
         xs = [125 * 10**6 * 2**j for j in range(40) if 125 * 10**6 * 2**j <= args.upto]
@@ -441,6 +487,24 @@ def main(argv=None):
         from .paper_gapentropy import run as run_gp
         run_gp(args.results, args.out)
         print(f"figures, numbers.tex and table.tex in {args.out}/")
+    elif args.cmd == "anomaly":
+        from . import anomaly as A, anomaly_explore as AX
+        import json as _json
+        if args.quick:
+            obs = A.window_counts(10**10, 4 * 10**7, blk=10**7)
+            rows = A.test_table(obs, A.predictions(obs))
+            t1 = [r for r in rows if r["test"].startswith("T1")]
+            print(f"quick: {len(rows)} tests computed (4 blocks only: a smoke test, not a statistical test)")
+            g = AX.moments((0, 30))
+            print(f"quick: interior sums for g=30: {g[0]:.4f}, {g[1]:.4f}")
+        else:
+            A.run(args.out)
+            print(_json.dumps(A.analyse(args.out, "docs/results/A1_anomaly_search.json"), indent=1))
+            print(_json.dumps(A.analyse(args.out, "docs/results/A1x_higher_order.json", predict=AX.predictions_x1), indent=1))
+    elif args.cmd == "anomaly-paper":
+        from .anomaly_figs import make
+        make(args.data, args.out)
+        print(f"figures in {args.out}/figs, tables in docs/results/A1_tables.json")
     elif args.cmd == "arrow":
         from .arrow import run as run_arrow
         R = run_arrow(args.out, quick=args.quick)
@@ -471,6 +535,18 @@ def main(argv=None):
         from .practical import run as run_practical
         r = run_practical(args.out, quick=args.quick)
         print(f"figures p01-p05 and practical.json in {args.out}/  [{r['seconds']} s]")
+    elif args.cmd == "clay":
+        import os as _os
+        parts = ["bsd", "sat", "ym", "hodge"] if args.part == "all" else [args.part]
+        for part in parts:
+            sub_out = _os.path.join(args.out, part)
+            if part == "bsd":
+                from .clay_bsd import run as run_part
+                r = run_part(sub_out, quick=args.quick, data=args.data)
+            else:
+                mod = __import__(f"nprime.clay_{part}", fromlist=["run"])
+                r = mod.run(sub_out, quick=args.quick)
+            print(f"clay {part}: {sub_out}/  [{r['seconds']} s]")
     elif args.cmd == "opn":
         from .opn_figs import run as run_opn
         run_opn(args.out, quick=args.quick)
@@ -561,6 +637,20 @@ def main(argv=None):
         for p in EF.make_all(res, ana, args.out, quick=args.quick):
             print(p)
 
+    elif args.cmd == "navier":
+        import json, os
+        from . import ns_study as NS
+        from . import ns_figs as NF
+        if args.figs_only:
+            plan = NS._plan(args.quick)
+            R = NS.analyse(os.path.join(args.out, "raw"), plan); R["plan"] = plan; R["quick"] = args.quick
+            with open(os.path.join(args.out, "results.json"), "w") as f:
+                json.dump(R, f, indent=1, default=str)
+        else:
+            NS.run_all(args.out, quick=args.quick, procs=args.procs)
+        for p in NF.make_all(args.out):
+            print(p)
+
     elif args.cmd == "pillai":
         from .pillai import study, summary
         r = study(args.out, quick=args.quick, workers=args.workers)
@@ -632,6 +722,24 @@ def main(argv=None):
             HF.make(args.out, args.figs)
         if s["checks_passed"] != s["checks_total"]:
             sys.exit(1)
+    elif args.cmd == "he1":
+        import json, os
+        from . import emergence_he1 as H
+        os.makedirs(args.out, exist_ok=True)
+        if args.raw:
+            with open(args.raw) as f:
+                res = json.load(f)
+        else:
+            res = H.compute(quick=args.quick)
+            with open(os.path.join(args.out, "raw.json"), "w") as f:
+                json.dump(res, f)
+        with open(os.path.join(args.out, "results.json"), "w") as f:
+            json.dump(H.analyze(res), f, indent=1)
+        print(os.path.join(args.out, "results.json"))
+    elif args.cmd == "emergence-paper":
+        from . import paper_emergence as PE
+        for p in PE.build(args.he1, args.real, args.out):
+            print(p)
     elif args.cmd == "emergence-real":
         import json, os
         from . import emergence_real as ER

@@ -11,9 +11,13 @@ from . import yangmills as y
 from . import yangmills_analysis as an
 
 # Production setup used for the published numbers (about 1.5 h on 4 cores).
+# Published run: beta=2.3 6000, 2.4 5000, 2.5 13000 measurements (four independent chains of
+# 4000/3500/3000/2500 merged by the analysis; files spec*_b2.5_L16x16.npz).
 SPECTRUM = [(2.3, 10, 12, 6000), (2.4, 12, 16, 5000), (2.5, 16, 16, 4000)]
 NT2_L = [4, 6, 8, 10, 12, 16]
 NT2_EPS = [-0.16, -0.08, -0.04, -0.02, 0.0, 0.02, 0.04, 0.08, 0.16]
+# plus an extended scan (poly_nt2_ext.npz): eps = +-0.01, 0.03, 0.06, 0.12 for L = 4..16 and
+# eps = +-0.01, 0.02, 0.04, 0.08 at L = 20, 1500 measurements each.
 NT4 = dict(L=[8, 12, 16], beta=[2.26, 2.28, 2.29, 2.30, 2.31, 2.32, 2.34])
 
 

@@ -288,6 +288,18 @@ def continuum(spec):
             m = float((w * yv).sum() / w.sum())
             res["constant"] = dict(value=m, err=float(1 / math.sqrt(w.sum())),
                                    chi2=float((w * (yv - m) ** 2).sum()), n=len(pts))
+        # control: the same linear fit applied to Teper's published points at the same couplings
+        tp = [(t[0] ** 2, (t[2] if kind == "0++" else t[4]) / t[0],
+               ((t[2] if kind == "0++" else t[4]) / t[0]) * math.hypot((t[3] if kind == "0++" else t[5]) / (t[2] if kind == "0++" else t[4]), t[1] / t[0]))
+              for t in TEPER.values()]
+        x = np.array([p[0] for p in tp]); yv = np.array([p[1] for p in tp]); w = 1 / np.array([p[2] for p in tp]) ** 2
+        A = np.stack([np.ones_like(x), x], 1)
+        cov = np.linalg.inv(A.T @ (A * w[:, None]))
+        c = cov @ A.T @ (w * yv)
+        res["control_teper_linear_a2"] = dict(value=float(c[0]), err=float(math.sqrt(cov[0, 0])))
+        if pts:
+            f = min(pts, key=lambda p: p["a2sigma"])
+            res["finest"] = dict(beta=f["beta"], value=f["ratio"], err=f["dratio"])
         out[kind] = res
     return out
 
@@ -565,6 +577,10 @@ def paper_tables(res, out):
             M[f"cont{nm}Chi"] = f"{c['constant']['chi2']:.1f}"
         if "linear_a2" in c:
             M[f"cont{nm}Lin"] = _f(c["linear_a2"]["value"], c["linear_a2"]["err"])
+        if "control_teper_linear_a2" in c:
+            M[f"cont{nm}Ctrl"] = _f(c["control_teper_linear_a2"]["value"], c["control_teper_linear_a2"]["err"])
+        if "finest" in c:
+            M[f"cont{nm}Fine"] = _f(c["finest"]["value"], c["finest"]["err"])
     for s in spec:
         tag = {2.3: "A", 2.4: "B", 2.5: "C"}.get(round(s["beta"], 2))
         if not tag:

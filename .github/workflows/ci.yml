@@ -23,6 +23,8 @@ jobs:
           node web/constmap/test.cjs /tmp/cm/map-data.json
       - name: gap entropy (quick windows, sieve + BPSW)
         run: nprime gapentropy --quick --out /tmp/ge
+      - name: Riemann zero spacing entropy (quick windows)
+        run: pip install python-flint && nprime rzeros --quick --out /tmp/rz
       - name: Bose and Saha study (quick, x to 1e7)
         run: nprime bosesaha --quick --out /tmp/bs
       - name: Erdős problems (quick ranges)
@@ -35,6 +37,8 @@ jobs:
         run: nprime chakravala --quick --out /tmp/ck
       - name: emergence study (quick grids)
         run: nprime emergence --quick --out /tmp/em
+      - name: Navier-Stokes blow-up probe (quick grids)
+        run: nprime navier --quick --out /tmp/ns --procs 2
       - name: Pillai study (quick bounds)
         run: nprime pillai --quick --out /tmp/pillai
       - name: meanings for maths with no known use (quick)
@@ -57,6 +61,8 @@ jobs:
           nprime hodge --quick --out /tmp/hodge
       - name: odd perfect numbers (quick check, Toth counts, Descartes and Voight spoofs)
         run: nprime opn --quick --out /tmp/opn
+      - name: anomaly search (quick window)
+        run: nprime anomaly --quick
   lab3d:
     runs-on: ubuntu-latest
     timeout-minutes: 10

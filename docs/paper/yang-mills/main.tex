@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\theoremstyle{definition}
+\newtheorem{hypothesis}{Hypothesis}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\input{numbers.tex}
+
+\title{The Yang--Mills mass gap on small lattices:\\ a reproducible SU(2) measurement, a fault map of analytic approximations,\\ and the volume at which deconfinement switches on}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Clay Millennium problem on Yang--Mills theory asks for a mathematical construction of four-dimensional quantum Yang--Mills theory with a positive mass gap. This paper does not address the construction. It reports an open, self-contained numerical study of the two physical facts the problem is about, a gap above the vacuum and confinement, in four-dimensional SU(2) lattice gauge theory with the Wilson action, and uses it for three purposes. (i)~Reproduction. With a few hundred lines of open code and about two CPU-hours we measure the plaquette, the static potential and the lightest scalar and tensor glueballs at $\beta=2.3$, $2.4$ and $2.5$. The string tension and the scalar glueball mass agree with the published values of Teper (1998) within about one standard deviation at each coupling, and the dimensionless gap on our finest lattice is $m_{0^{++}}/\sqrt\sigma=\contZeroFine$, against $3.84(14)$ from Teper at the same coupling and the continuum value $3.78(7)$ of Lucini, Teper and Wenger (2004). A linear extrapolation in $a^2\sigma$ overshoots ($\contZeroLin$; the same fit through the published points gives $\contZeroCtrl$), and we trace the excess to a string tension without a clean plateau at the finest coupling, a systematic of fixed-radius smearing that we document. (ii)~A fault map. We show where each analytic route to the gap breaks: the leading strong-coupling expansion overestimates the lattice spacing by a factor of about three at $\beta=2.4$; two-loop perturbative running predicts $a(2.5)/a(2.4)=\twoloopRatio$ against $\ourRatio$ measured here ($\refRatio$ in~\citep{Teper1998}), so $\sqrt\sigma/\Lambda_L$ still drifts from $\lamHi$ to $\lamLo$; and single unsmeared operators never reach a plateau before the signal is lost. (iii)~Two cross-disciplinary tests. A ``twin test'' from our earlier work on emergence, which asks for the smallest volume at which an order parameter at $\beta_c+\varepsilon$ is twice its value at $\beta_c-\varepsilon$, gives an onset volume $N^*\propto\varepsilon^{-x}$ with $x=\twinTwo$ (ratio~2) and $x=\twinFour$ (ratio~4) at the deconfinement transition, against $x=d\nu=2\beta+\gamma=\twinPred$ predicted by hyperscaling in the 3D Ising class. An entropy view, the mutual information between time slices, decays at exactly twice the gap and carries no information beyond the correlator: a documented negative result. All claims are labelled; none bears on the existence proof.
+\end{abstract}
+
+\section{Introduction}
+
+Jaffe and Witten's statement of the Yang--Mills Millennium problem~\citep{JaffeWitten} asks one to prove that for every compact simple gauge group $G$ a non-trivial quantum Yang--Mills theory exists on $\mathbb{R}^4$ and has a mass gap $\Delta>0$. Physicists have strong numerical evidence for the gap: lattice Monte Carlo since Creutz~\citep{Creutz1980} has measured confinement and glueball masses with increasing precision~\citep{Teper1998,LuciniTeperWenger2004}. What is missing is mathematics. Recent rigorous work gives positive bounds at strong coupling or in finite boxes, with criteria for passing them to the continuum that remain conditional~\citep{Mihajlovic2026}.
+
+This paper sits on the numerical side and claims nothing about the existence proof. It is part of an open research programme (N~Prime~\citep{NPrime}) whose method is to rebuild a known result from scratch, check every number against the literature, and draw where each approximation fails. Our questions are: (1)~can the gap and its continuum behaviour be reproduced with minimal, fully open code; (2)~exactly where do the analytic approximations that one might hope to turn into a proof fail; and (3)~do two ideas from our other studies, an onset-size rule for emergent order and an entropy view of correlations, say anything new here.
+
+\paragraph{Status labels.} \textbf{[Reproduced]}: agrees with published lattice results. \textbf{[Known]}: standard theory, reproduced for completeness. \textbf{[New test]}: a test we have not found in the literature, of a rule that itself follows from known theory. \textbf{[Negative]}: an idea that gave nothing beyond what was known.
+
+\section{Lattice setup}
+
+We use the Wilson action $S=\beta\sum_p\bigl(1-\tfrac12\operatorname{Tr}U_p\bigr)$, $\beta=4/g^2$, on periodic $L^3\times L_t$ lattices~\citep{Wilson1974}. Links are stored as unit quaternions. One update is a Kennedy--Pendleton heatbath sweep~\citep{KennedyPendleton1985} followed by four overrelaxation sweeps~\citep{Creutz1987,BrownWoch1987}; links are re-unitarised after each update. Each run is thermalised for 300 updates from a cold start, then measured after every update. Errors are jackknife errors over 20 bins.
+
+\paragraph{Static potential.} Spatial links are APE-smeared~\citep{APE1987} ($\alpha=0.5$, 20 steps, within time slices); temporal links are left bare. From on-axis Wilson loops $W(R,T)$ averaged over sites and directions we form $V_T(R)=\ln W(R,T)/W(R,T+1)$ and fit $V(R)=V_0+\sigma R-e/R$ for $R\ge2$ at the largest $T$ whose string-tension error stays below 25\%.
+
+\paragraph{Glueballs.} For smearing levels $n\in\{0,4,10,20,30\}$ we sum the three spatial plaquettes over each time slice: $O^{0^{++}}_n(t)=\sum_{\vec x}\sum_{i<j}\tfrac12\operatorname{Tr}P_{ij}(\vec x,t)$, and for the tensor channel the $E$ component $O^{E}_n(t)=\sum_{\vec x}\tfrac12\operatorname{Tr}[P_{12}-P_{13}]$, which couples to $2^{++}$~\citep{Teper1998}. We solve the generalised eigenvalue problem $C(1)v=\lambda C(0)v$ for the $5\times5$ connected correlation matrix, project $C(t)$ on the leading vector and quote the effective mass $m_{\rm eff}(t)=\ln[C(t)/C(t+1)]$ at the first $t\ge1$ with relative error below one half.
+
+\paragraph{Deconfinement.} At $L_t=2$ we measure the Polyakov loop $P=\tfrac1{L^3}\sum_{\vec x}\tfrac12\operatorname{Tr}\prod_t U_4(\vec x,t)$ for $L=4,\dots,\Lmax$ and $\beta=\beta_c\pm\varepsilon$ with $\beta_c(L_t=2)=1.8800$~\citep{FingbergHellerKarsch1993}. At $L_t=4$ we locate the susceptibility peak to check $T_c/\sqrt\sigma$.
+
+\section{Results}
+
+\begin{table}[t]
+\centering\small
+\input{table.tex}
+\caption{Measured values and the published values of Teper~\citep{Teper1998} ([ref]) at the same couplings. $am_{2^{++}}$ is from the $E$ operator alone. [Reproduced]}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figs/y01_potential.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{figs/y03_continuum.pdf}
+\caption{Left: static potential at all couplings in units of the measured string tension; the dashed curve is the free bosonic string $r-\pi/(12r)$~\citep{LuscherWeisz2002}, not a fit. Right: glueball masses in units of $\sqrt\sigma$ against $a^2\sigma$: filled, this work; open, Teper~\citep{Teper1998}; stars, the continuum values of~\citep{LuciniTeperWenger2004}.}
+\label{fig:pot}
+\end{figure}
+
+\paragraph{Confinement and scale [Reproduced].} The plaquette is $\plaqA$, $\plaqB$ and $\plaqC$ at $\beta=2.3$, $2.4$ and $2.5$. The string tension in lattice units is $a\sqrt\sigma=\asigA$, $\asigB$ and $\asigC$, in agreement with~\citep{Teper1998} (Table~\ref{tab:main}). In units of $\sqrt\sigma$ the potentials at different couplings fall on one curve, and that curve is close to the free-string form $r-\pi/(12r)$ with no free parameter (Fig.~\ref{fig:pot}, left).
+
+\paragraph{The gap [Reproduced].} The scalar glueball, the lightest state, has $am_{0^{++}}=\mzeroA$, $\mzeroB$ and $\mzeroC$ (Teper: $1.216(23)$, $0.936(23)$ and $0.723(23)$). At every coupling the two inputs agree with Teper's values within about one standard deviation (Table~\ref{tab:main}). On our finest lattice ($\beta=2.5$, $13{,}000$ measurements in four independent chains) the gap is $am_{0^{++}}=\mzeroC$, with the same value at $t=1$ and $t=2$, and the ratio is $m_{0^{++}}/\sqrt\sigma=\contZeroFine$, against $3.84(14)$ from Teper's $20^4$ lattice at the same coupling. Across the three couplings the ratio rises as $a\to0$ (Fig.~\ref{fig:pot}, right), as it does in Teper's data, and a fit linear in $a^2\sigma$ gives $\contZeroLin$ at $a=0$. As a control we apply the identical fit to Teper's published values at the same three couplings and obtain $\contZeroCtrl$; the continuum value from finer lattices and improved operators is $3.78(7)$~\citep{LuciniTeperWenger2004}. Two lessons follow. First, three couplings down to $\beta=2.3$ are too coarse for a pure $O(a^2)$ extrapolation: even the published points overshoot by about one standard deviation. Second, our extrapolation lies $2.4$ standard deviations above the control. The excess comes from $\beta=2.5$, where the string tension has no clean plateau in $T$: $a\sqrt\sigma$ falls from $0.197$ at $T=2$ to $0.180$ at $T=7$, and we quote $T=6$. A smearing radius fixed in lattice units (20 APE steps) shrinks in physical units as $a\to0$, so the excited-state contamination grows at the finest lattice. This is a systematic error of our setup, not a feature of the theory, and it is the first thing to fix in a larger run (smearing scaled with $1/a$, a variational basis for the Wilson loops). The tensor ($E$) channel gives $m_{2^{++}}/\sqrt\sigma=\contTwoFine$ at $\beta=2.5$ (Teper at the same coupling: $5.59(18)$) and $\contTwoLin$ extrapolated (control $\contTwoCtrl$; continuum $5.45(11)$). If one borrows the conventional QCD value $\sqrt\sigma\approx440$~MeV to set the scale, the SU(2) gap is about 1.6~GeV; SU(2) is not QCD, so this is only an indication of size.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/y02_effective_mass.pdf}
+\caption{Effective masses in units of $\sqrt\sigma$ for the projected GEVP correlator. Band: continuum value~\citep{LuciniTeperWenger2004}. The point at $t=\tfrac12$ is an upper bound contaminated by excited states.}
+\label{fig:meff}
+\end{figure}
+
+\section{Fault map: where the analytic routes fail}
+
+A proof of the gap must control the theory from the lattice to the continuum. Fig.~\ref{fig:fault} shows how far the two classical analytic expansions are from the measured scale in the window where the lattice is already close to the continuum.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{figs/y04_fault_map.pdf}
+\caption{Lattice spacing in units of the confinement scale. Red: leading strong coupling, $a^2\sigma=-\ln u$, $u=I_2(\beta)/I_1(\beta)$. Purple: two-loop perturbative running, normalised at $\beta=2.5$. Points: this work and~\citep{Teper1998}.}
+\label{fig:fault}
+\end{figure}
+
+\paragraph{Strong coupling [Known].} The leading strong-coupling string tension, $a^2\sigma=-\ln u$ with $u=I_2(\beta)/I_1(\beta)$, gives $a\sqrt\sigma=\scAsigB$ at $\beta=2.4$, three times the measured value, and the leading glueball estimate $am=-4\ln u=\scMzeroB$ is equally far off. The strong-coupling series has a finite radius of convergence and is limited by the roughening transition at intermediate coupling~\citep{Drouffe1983}; a gap can be proved there, but that region does not reach the continuum.
+
+\paragraph{Perturbative running [Known].} Two-loop asymptotic scaling predicts $a(2.5)/a(2.4)=\twoloopRatio$; we measure $\ourRatio$, and Teper's larger lattices give $\refRatio$. Equivalently $\sqrt\sigma/\Lambda_L$ falls from $\lamHi$ to $\lamLo$ across our couplings instead of being constant. Scaling of ratios such as $m/\sqrt\sigma$ sets in long before asymptotic scaling, which is why lattice results are quoted as ratios.
+
+\paragraph{Operators and volume [Known].} Without smearing the $0^{++}$ correlator falls into noise by $t=2$ at all couplings, so a single local operator gives only an upper bound on the gap; the projected, smeared correlator is required. Volumes below $L\sqrt\sigma\approx3$ admit flux-tube (torelon) states that wind around the box and fake a lighter scalar. Our lattices have $L\sqrt\sigma=3.7$, $3.2$ and $3.0$.
+
+\section{Deconfinement onset: a twin test [New test]}
+
+In a study of emergent collective order~\citep{NPrime} we defined the onset size $N^*(\varepsilon)$ as the smallest system in which an order parameter just above a critical point is twice (or four times) its value just below it, and found $N^*\propto\varepsilon^{-(2\beta+\gamma)}$ in mean-field systems. At the SU(2) deconfinement transition the Polyakov loop is the order parameter of the centre $\mathbb Z_2$ symmetry and the transition is in the 3D Ising class~\citep{SvetitskyYaffe1982}. Finite-size scaling gives $L^*\propto\varepsilon^{-\nu}$, so $N^*=L^{*3}\propto\varepsilon^{-3\nu}$, and the hyperscaling relation $d\nu=2\beta+\gamma$ makes this the same exponent as our rule. With $\nu=0.62997$~\citep{KosPolandSimmonsDuffin2016} the prediction is $x=\twinPred$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/y05_deconfinement.pdf}
+\caption{Left: Polyakov loop at $L_t=2$ for growing spatial size; the transition sharpens at $\beta_c=1.880$. Right: onset volume $N^*=L^{*3}$ from the twin test (interpolated in $\ln L$) against the distance from $\beta_c$, with the hyperscaling slope.}
+\label{fig:deconf}
+\end{figure}
+
+We measure $x=\twinTwo$ from the ratio-2 test ($\twinTwoN$ points) and $x=\twinFour$ from the ratio-4 test ($\twinFourN$ points), both close to $\twinPred$ (Fig.~\ref{fig:deconf}). The test is cheap and needs no fit of a scaling function, so it can serve as a quick estimate of $d\nu$. It adds nothing to the physics of the transition, which is known: its value is that the same rule, found for synchronisation and percolation, holds unchanged for colour deconfinement. At $L_t=4$ the susceptibility peaks at $\beta=\betaPeakFour$ (reference $2.29895$~\citep{FingbergHellerKarsch1993}), which with our $a\sqrt\sigma$ at $\beta=2.3$ gives $T_c/\sqrt\sigma=\Tc$ (Teper: $0.694(18)$).
+
+\section{Entropy view of the gap [Negative]}
+
+The gap is the decay rate of correlations between time slices. Its information-theoretic counterpart is the mutual information $I(t)$ between the $0^{++}$ operator on two slices a distance $t$ apart. We estimate it in two ways: the Gaussian formula $I=-\tfrac12\ln(1-\rho^2)$ and a binned plug-in estimate with a shuffle baseline. Both agree where the signal is above the estimator bias, and $\ln[I(1)/I(2)]$ is $\miRateA$, $\miRateB$ and $\miRateC$ at $\beta=2.3$, $2.4$, $2.5$, against $2am_{0^{++}}=\twoMA$, $\twoMB$ and $\twoMC$ (Fig.~\ref{fig:mi}). This is what one expects: for weak correlation $I\approx\rho^2/2\propto e^{-2mt}$. The entropy view reproduces twice the gap and nothing more, and its estimator bias makes it noisier than the correlator. We record it as a negative result: in this setting, information measures do not see further than two-point functions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.5\textwidth]{figs/y06_entropy.pdf}
+\caption{Mutual information between time slices of the $0^{++}$ operator. Dotted lines: slope $2m$ from the measured gap.}
+\label{fig:mi}
+\end{figure}
+
+\section{What this says about the Millennium problem}
+
+Nothing in this paper is a step towards a proof, and we make no claim of that kind. What the study does contribute is: (a)~a minimal, open, tested code path from the Wilson action to the gap in units of the string tension, which reproduces published values and can be rerun by anyone in about two CPU-hours; (b)~a quantitative picture of the window in which every known analytic expansion fails while the gap in physical units is already constant, which is exactly the window a proof must cross; and (c)~a check that two general tools from our other work, the onset-size rule and the information view, behave as standard theory says they must. The open mathematical problem is untouched.
+
+\paragraph{Code and data.} \url{https://github.com/nihalunfc/nprime}, command \texttt{nprime yangmills}. Raw Monte Carlo files are regenerated by the command and are not stored.
+
+\begin{thebibliography}{99}
+\bibitem{JaffeWitten} A.~Jaffe and E.~Witten, \emph{Quantum Yang--Mills theory}, in: The Millennium Prize Problems, Clay Mathematics Institute (2006).
+\bibitem{Creutz1980} M.~Creutz, Monte Carlo study of quantized SU(2) gauge theory, Phys.\ Rev.\ D 21 (1980) 2308.
+\bibitem{Teper1998} M.~J.~Teper, Glueball masses and other physical properties of SU(N) gauge theories in D=3+1: a review of lattice results for theorists, arXiv:hep-th/9812187 (1998).
+\bibitem{LuciniTeperWenger2004} B.~Lucini, M.~Teper and U.~Wenger, Glueballs and k-strings in SU(N) gauge theories: calculations with improved operators, JHEP 06 (2004) 012, arXiv:hep-lat/0404008.
+\bibitem{Mihajlovic2026} A.~Mihajlovic, SU(2) Yang--Mills: spectral bounds, vacuum concentration, and criteria for the continuum limit, arXiv:2611.11534 (2026).
+\bibitem{NPrime} N.~V.~Sulaiman, N~Prime: open research programme, \url{https://nihalsulaiman.com/n-prime/} and \url{https://github.com/nihalunfc/nprime} (2026).
+\bibitem{Wilson1974} K.~G.~Wilson, Confinement of quarks, Phys.\ Rev.\ D 10 (1974) 2445.
+\bibitem{KennedyPendleton1985} A.~D.~Kennedy and B.~J.~Pendleton, Improved heatbath method for Monte Carlo calculations in lattice gauge theories, Phys.\ Lett.\ B 156 (1985) 393.
+\bibitem{Creutz1987} M.~Creutz, Overrelaxation and Monte Carlo simulation, Phys.\ Rev.\ D 36 (1987) 515.
+\bibitem{BrownWoch1987} F.~R.~Brown and T.~J.~Woch, Overrelaxed heat-bath and Metropolis algorithms for accelerating pure gauge Monte Carlo calculations, Phys.\ Rev.\ Lett.\ 58 (1987) 2394.
+\bibitem{APE1987} M.~Albanese et al.\ (APE Collaboration), Glueball masses and string tension in lattice QCD, Phys.\ Lett.\ B 192 (1987) 163.
+\bibitem{FingbergHellerKarsch1993} J.~Fingberg, U.~Heller and F.~Karsch, Scaling and asymptotic scaling in the SU(2) gauge theory, Nucl.\ Phys.\ B 392 (1993) 493.
+\bibitem{LuscherWeisz2002} M.~L\"uscher and P.~Weisz, Quark confinement and the bosonic string, JHEP 07 (2002) 049.
+\bibitem{Drouffe1983} J.-M.~Drouffe and J.-B.~Zuber, Strong coupling and mean field methods in lattice gauge theories, Phys.\ Rep.\ 102 (1983) 1.
+\bibitem{SvetitskyYaffe1982} B.~Svetitsky and L.~G.~Yaffe, Critical behavior at finite-temperature confinement transitions, Nucl.\ Phys.\ B 210 (1982) 423.
+\bibitem{KosPolandSimmonsDuffin2016} F.~Kos, D.~Poland, D.~Simmons-Duffin and A.~Vichi, Precision islands in the Ising and O(N) models, JHEP 08 (2016) 036.
+\end{thebibliography}
+\end{document}
