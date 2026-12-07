@@ -37,3 +37,9 @@ Every x with 0 < |x³ − y²| = k < √x gives an abc hit (k, y², x³) (after 
 - **H6 (Robert–Stewart–Tenenbaum, descriptive).** For every hit with c ≤ 10^9, ρ = ln(c/k) / (4√(3 ln k / ln ln k)). Report the maximum and where it occurs.
 
 Labels: Proven, Known, Reproduced, Numerical (model test), Candidate-new, Unexpected. A failed test is reported as failed.
+
+## Amendment A1 (6:28 PM ET, after the first model run, before the size-aware model was run)
+
+First outputs: Method 1 reproduced OEIS A216370 exactly for c < 10^n, n ≤ 7 (H1 on track). The Method 2 model as fixed above **over-predicts the hit count by a factor 10–17 at every decade 10^2..10^9, so H2 as registered fails**; this stays in the results as a failed test. A check on 4 million random coprime pairs with c ≤ 10^6 shows the model law of D is right in the bulk (P(D > t) within 1% for t ≤ 4) and too heavy in the tail (×1.5 at t = 12). Diagnosis, written before any new count: the model lets one number carry a powerful part larger than itself (e.g. 2^40 dividing a number near 10^6), and abc hits live exactly in that tail.
+
+Added test **H2′ (size-aware model)**: give each of a, b, c its own prime powers (share p^{1−v}/(p+1) of P(p^v divides one of them)), track each number's powerful part m(n) = Π_{v_p ≥ 2} p^{v_p}, and require m(n) ≤ n (condition the law on it). Everything else unchanged; no parameter fitted. Same bands as H2: ratio in [2/3, 3/2] for 10^4..10^18 and drift < ×1.5 from 10^6 to 10^18. H4 is evaluated with the size-aware model.
