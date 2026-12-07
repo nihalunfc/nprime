@@ -456,3 +456,17 @@ def hodge_monoid_hilbert(d):
     longest = [[a + 1 for a in range(N) for _ in range(h[a])] for h in Hb if sum(h) == max(lens)]
     return {"d": d, "atoms": int(len(Hb)), "by_length": {int(k): int(v) for k, v in sorted(lens.items())},
             "A": int(max(lens)), "longest_examples": longest[:6]}
+
+
+# ---------------------------------------------------------------- the coset law
+def coset_characters(p, m):
+    """The explicit Hodge characters alpha_x = {x, x+s, ..., x+(p-1)s, -p x}, s = m/p, x mod s != 0
+    (Proposition in docs/paper/hodge): Hodge classes of X_m^{p-1} not from linear subspaces."""
+    s = m // p
+    return [sorted([(x + k * s) % m for k in range(p)] + [(-p * x) % m]) for x in range(1, s)]
+
+
+def coset_law(p, m):
+    """(p+1)! (m-p)/p if p | m else 0: predicted number of non-linear Hodge classes on X_m^{p-1}
+    when every prime factor of m is >= p."""
+    return factorial(p + 1) * (m - p) // p if m % p == 0 else 0
