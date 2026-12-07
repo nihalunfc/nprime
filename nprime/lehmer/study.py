@@ -116,12 +116,14 @@ def bounds(quick=False, three_y=None):
     return out
 
 
-def run(out_dir: str, quick: bool = False, X: int | None = None):
+def run(out_dir: str, quick: bool = False, X: int | None = None, carm=None, extended=None):
     os.makedirs(out_dir, exist_ok=True)
     t0 = time.time()
     X = X or (10 ** 9 if quick else 10 ** 12)
     R = {"bounds": bounds(quick)}
-    nm, S = near_miss(X)
+    nm, S = near_miss(X, carm)
+    if extended is not None:
+        R["extended"] = extended
     R["near_miss"] = nm
     R["seconds"] = round(time.time() - t0, 1)
     with open(os.path.join(out_dir, "lehmer.json"), "w") as f:
