@@ -1,0 +1,1381 @@
+{
+ "labels": "Proven = theorem from literature; Empirical = our simulation; Speculative = interpretation",
+ "s3_N120": {
+  "label": "Empirical (optimality itself is Proven: Cohn-Kumar 2007)",
+  "rows": [
+   {
+    "potential": "Coulomb 1/r",
+    "kind": "riesz",
+    "par": 1.0,
+    "E_600cell": 5796.576455702707,
+    "E_min": 5796.576455702436,
+    "rel_gaps": [
+     -4.4560180871831333e-14,
+     -4.550159314377143e-14,
+     -4.518778905312473e-14,
+     -4.4246376781184636e-14,
+     -4.518778905312473e-14,
+     -4.518778905312473e-14,
+     -4.675680950635823e-14,
+     -4.612920132506483e-14,
+     -4.4560180871831333e-14,
+     -4.4560180871831333e-14,
+     -4.565849518909478e-14,
+     -4.581539723441813e-14
+    ],
+    "hits": 12,
+    "starts": 12,
+    "found_lower": 0
+   },
+   {
+    "potential": "Riesz 1/r^2",
+    "kind": "riesz",
+    "par": 2.0,
+    "E_600cell": 5395.000000000858,
+    "E_min": 5395.000000000007,
+    "rel_gaps": [
+     -1.5661178460554514e-13,
+     -1.5627462252889164e-13,
+     -1.5627462252889164e-13,
+     -1.576232708355056e-13,
+     -1.576232708355056e-13,
+     -1.5661178460554514e-13,
+     -1.576232708355056e-13,
+     -1.5694894668219863e-13,
+     -1.5627462252889164e-13,
+     -1.5324016383901026e-13,
+     -1.5458881214562422e-13,
+     -1.576232708355056e-13
+    ],
+    "hits": 12,
+    "starts": 12,
+    "found_lower": 0
+   },
+   {
+    "potential": "Riesz 1/r^4",
+    "kind": "riesz",
+    "par": 4.0,
+    "E_600cell": 7259.083333337503,
+    "E_min": 7259.083333333338,
+    "rel_gaps": [
+     -5.722020415334228e-13,
+     -5.733296566798649e-13,
+     -5.724526226770766e-13,
+     -5.727032038207304e-13,
+     -5.727032038207304e-13,
+     -5.738308189671724e-13,
+     -5.723273321052497e-13,
+     -5.728284943925573e-13,
+     -5.714502981024614e-13,
+     -5.727032038207304e-13,
+     -5.729537849643842e-13,
+     -5.733296566798649e-13
+    ],
+    "hits": 12,
+    "starts": 12,
+    "found_lower": 0
+   },
+   {
+    "potential": "Gauss e^{-r^2}",
+    "kind": "gauss",
+    "par": 1.0,
+    "E_600cell": 1489.938884776977,
+    "E_min": 1489.9389368634188,
+    "rel_gaps": [
+     4.0705528776821224e-08,
+     4.091714498041594e-08,
+     3.899431434997619e-08,
+     3.49587774474015e-08,
+     4.162381365692567e-08,
+     3.822390914976483e-08,
+     3.712818510471996e-08,
+     4.062989798563065e-08,
+     3.767278723328459e-08,
+     3.9837537659425265e-08,
+     4.419724321509786e-08,
+     3.9324130494855875e-08
+    ],
+    "hits": 0,
+    "starts": 12,
+    "found_lower": 0
+   },
+   {
+    "potential": "Gauss e^{-3r^2}",
+    "kind": "gauss",
+    "par": 3.0,
+    "E_600cell": 304.96067212535246,
+    "E_min": 305.0086826617479,
+    "rel_gaps": [
+     0.0001667572795566807,
+     0.00017229533995978622,
+     0.00016072607247453498,
+     0.00016058870648294176,
+     0.00016180312700241135,
+     0.0001659965980559916,
+     0.0001618289510832871,
+     0.00016322341218012883,
+     0.00016348680744819672,
+     0.00016196178721275878,
+     0.00015743189461399695,
+     0.00015931875550542301
+    ],
+    "hits": 0,
+    "starts": 12,
+    "found_lower": 0
+   },
+   {
+    "potential": "Gauss e^{-8r^2}",
+    "kind": "gauss",
+    "par": 8.0,
+    "E_600cell": 34.31779679866058,
+    "E_min": 34.31779679861904,
+    "rel_gaps": [
+     -1.2081244281165518e-12,
+     -1.2099878591110761e-12,
+     -1.2087455717813931e-12,
+     -1.2087455717813931e-12,
+     -1.210401954887637e-12,
+     -1.209159667557954e-12,
+     -1.2083314760048322e-12,
+     -1.209573763334515e-12,
+     -1.210401954887637e-12,
+     0.019022255060266693,
+     -1.2099878591110761e-12,
+     -1.2101949069993565e-12
+    ],
+    "hits": 11,
+    "starts": 12,
+    "found_lower": 0
+   }
+  ],
+  "perturbed_600cell_relgap": {
+   "1.0": [
+    1.0649460007552981e-11,
+    8.917839253430208e-12,
+    2.633293550961975e-11
+   ],
+   "3.0": [
+    -3.9870082950660017e-13,
+    -3.849075329271292e-13,
+    -3.985144336068776e-13
+   ]
+  }
+ },
+ "s3_N24": {
+  "label": "Empirical (non-universality is Proven: Cohn-Conway-Elkies-Kumar 2007)",
+  "rows": [
+   {
+    "potential": "Riesz s=1",
+    "kind": "riesz",
+    "par": 1,
+    "E_24cell": 208.3373140876355,
+    "E_best": 208.3373140876356,
+    "rel_gap": 5.456863942951407e-16,
+    "beats": false
+   },
+   {
+    "potential": "Riesz s=2",
+    "kind": "riesz",
+    "par": 2,
+    "E_24cell": 167.0,
+    "E_best": 167.00000000000006,
+    "rel_gap": 3.4037975365753304e-16,
+    "beats": false
+   },
+   {
+    "potential": "Riesz s=4",
+    "kind": "riesz",
+    "par": 4,
+    "E_24cell": 125.41666666666663,
+    "E_best": 125.41666666666667,
+    "rel_gap": 3.399274217589849e-16,
+    "beats": false
+   },
+   {
+    "potential": "Riesz s=8",
+    "kind": "riesz",
+    "par": 8,
+    "E_24cell": 101.7320601851851,
+    "E_best": 101.73206018518519,
+    "rel_gap": 8.381342925327772e-16,
+    "beats": false
+   },
+   {
+    "potential": "Gauss a=1",
+    "kind": "gauss",
+    "par": 1,
+    "E_24cell": 50.05991297547432,
+    "E_best": 50.059912975474504,
+    "rel_gap": 3.690400168856379e-15,
+    "beats": false
+   },
+   {
+    "potential": "Gauss a=2",
+    "kind": "gauss",
+    "par": 2,
+    "E_24cell": 14.552898951198474,
+    "E_best": 14.55289895119849,
+    "rel_gap": 1.0985585489333491e-15,
+    "beats": false
+   },
+   {
+    "potential": "Gauss a=3",
+    "kind": "gauss",
+    "par": 3,
+    "E_24cell": 4.9699497917754725,
+    "E_best": 4.969733399926418,
+    "rel_gap": -4.354004730845122e-05,
+    "beats": true
+   },
+   {
+    "potential": "Gauss a=4",
+    "kind": "gauss",
+    "par": 4,
+    "E_24cell": 1.783045837335477,
+    "E_best": 1.7830458373354783,
+    "rel_gap": 7.471864164418136e-16,
+    "beats": false
+   },
+   {
+    "potential": "Gauss a=6",
+    "kind": "gauss",
+    "par": 6,
+    "E_24cell": 0.23840405478048127,
+    "E_best": 0.23840405478048166,
+    "rel_gap": 1.6299137989771247e-15,
+    "beats": false
+   },
+   {
+    "potential": "Gauss a=8",
+    "kind": "gauss",
+    "par": 8,
+    "E_24cell": 0.032212518435502,
+    "E_best": 0.03221251843550213,
+    "rel_gap": 4.09278723233683e-15,
+    "beats": false
+   },
+   {
+    "potential": "Gauss a=12",
+    "kind": "gauss",
+    "par": 12,
+    "E_24cell": 0.0005898471040386452,
+    "E_best": 0.0005898471040387164,
+    "rel_gap": 1.2076363899148804e-13,
+    "beats": false
+   },
+   {
+    "potential": "(4-r^2)^3",
+    "kind": "poly",
+    "par": 3,
+    "E_24cell": 3264.0,
+    "E_best": 3264.0000000000014,
+    "rel_gap": 4.179663151530001e-16,
+    "beats": false
+   },
+   {
+    "potential": "(4-r^2)^5",
+    "kind": "poly",
+    "par": 5,
+    "E_24cell": 25728.0,
+    "E_best": 25728.00000000003,
+    "rel_gap": 1.1312123156379704e-15,
+    "beats": false
+   },
+   {
+    "potential": "(4-r^2)^7",
+    "kind": "poly",
+    "par": 7,
+    "E_24cell": 219264.0,
+    "E_best": 219264.00000000017,
+    "rel_gap": 7.964051679272577e-16,
+    "beats": false
+   },
+   {
+    "potential": "(4-r^2)^8",
+    "kind": "poly",
+    "par": 8,
+    "E_24cell": 648384.0,
+    "E_best": 648314.0227710381,
+    "rel_gap": -0.0001079255949589826,
+    "beats": true
+   },
+   {
+    "potential": "(4-r^2)^9",
+    "kind": "poly",
+    "par": 9,
+    "E_24cell": 1926528.0,
+    "E_best": 1924534.7666372347,
+    "rel_gap": -0.0010346246526213396,
+    "beats": true
+   },
+   {
+    "potential": "(4-r^2)^10",
+    "kind": "poly",
+    "par": 10,
+    "E_24cell": 5742528.0,
+    "E_best": 5731488.920277533,
+    "rel_gap": -0.0019223379881590265,
+    "beats": true
+   },
+   {
+    "potential": "(4-r^2)^11",
+    "kind": "poly",
+    "par": 11,
+    "E_24cell": 17153664.0,
+    "E_best": 17111264.813998185,
+    "rel_gap": -0.002471727672980822,
+    "beats": true
+   },
+   {
+    "potential": "(4-r^2)^12",
+    "kind": "poly",
+    "par": 12,
+    "E_24cell": 51313344.0,
+    "E_best": 51188596.473820195,
+    "rel_gap": -0.002431093287933162,
+    "beats": true
+   },
+   {
+    "potential": "(4-r^2)^13",
+    "kind": "poly",
+    "par": 13,
+    "E_24cell": 153644928.0,
+    "E_best": 153398140.92893416,
+    "rel_gap": -0.0016062168421585846,
+    "beats": true
+   },
+   {
+    "potential": "(4-r^2)^15",
+    "kind": "poly",
+    "par": 15,
+    "E_24cell": 1379854464.0,
+    "E_best": 1379854464.0,
+    "rel_gap": 0.0,
+    "beats": false
+   }
+  ],
+  "note": "regenerated separately with extended potential list (k=8,10,12, Gauss a=3) after main run"
+ },
+ "lj13": {
+  "icosahedron": {
+   "E_rigid_best_scale": -44.326765801382855,
+   "E_relaxed": -44.32680141953402,
+   "E_kicked_relaxed": -44.32680125412068,
+   "nn": 1.0819999999999999
+  },
+  "fcc cuboctahedron": {
+   "E_rigid_best_scale": -40.88444937045672,
+   "E_relaxed": -40.8844936758893,
+   "E_kicked_relaxed": -44.32680140520068,
+   "nn": 1.111
+  },
+  "hcp anticuboctahedron": {
+   "E_rigid_best_scale": -40.905370385235415,
+   "E_relaxed": -40.92145238849159,
+   "E_kicked_relaxed": -44.32680140573412,
+   "nn": 1.111
+  },
+  "literature_global_min": -44.326801
+ },
+ "lj_liquid": {
+  "label": "Empirical",
+  "N": 256,
+  "rho": 0.95,
+  "sweeps_eq": 1500,
+  "sweeps_prod": 2500,
+  "rows": [
+   {
+    "T": 2.0,
+    "E_per_atom": -4.651527590237002,
+    "frac_1551_bonds": 0.14704026165265593,
+    "frac_fcc_hcp_bonds": 0.07768244453121889,
+    "frac_full_icosahedra": 0.00078125,
+    "mean_W6": -0.028057817684671183,
+    "frac_W6_ico": 0.015625
+   },
+   {
+    "T": 1.5,
+    "E_per_atom": -5.1540833669380675,
+    "frac_1551_bonds": 0.1622530538628708,
+    "frac_fcc_hcp_bonds": 0.07886680967153949,
+    "frac_full_icosahedra": 0.0015625,
+    "mean_W6": -0.03313048283086022,
+    "frac_W6_ico": 0.03125
+   },
+   {
+    "T": 1.2,
+    "E_per_atom": -5.4873660196931695,
+    "frac_1551_bonds": 0.1816673837680425,
+    "frac_fcc_hcp_bonds": 0.0814073087286341,
+    "frac_full_icosahedra": 0.003125,
+    "mean_W6": -0.0381796407626719,
+    "frac_W6_ico": 0.028125
+   },
+   {
+    "T": 1.0,
+    "E_per_atom": -5.757454630327075,
+    "frac_1551_bonds": 0.18697048018370283,
+    "frac_fcc_hcp_bonds": 0.09165948769060839,
+    "frac_full_icosahedra": 0.00078125,
+    "mean_W6": -0.03754579931043525,
+    "frac_W6_ico": 0.025
+   },
+   {
+    "T": 0.8,
+    "E_per_atom": -6.057431313073036,
+    "frac_1551_bonds": 0.24967345782342712,
+    "frac_fcc_hcp_bonds": 0.07554899910110495,
+    "frac_full_icosahedra": 0.00703125,
+    "mean_W6": -0.05465838632089841,
+    "frac_W6_ico": 0.078125
+   },
+   {
+    "T": 0.7,
+    "E_per_atom": -6.199118683575915,
+    "frac_1551_bonds": 0.18751369338540252,
+    "frac_fcc_hcp_bonds": 0.08926899194094857,
+    "frac_full_icosahedra": 0.00234375,
+    "mean_W6": -0.031598023617417564,
+    "frac_W6_ico": 0.021875
+   },
+   {
+    "T": 0.6,
+    "E_per_atom": -6.334554433576999,
+    "frac_1551_bonds": 0.19716886185149712,
+    "frac_fcc_hcp_bonds": 0.08839418911436744,
+    "frac_full_icosahedra": 0.003125,
+    "mean_W6": -0.0291177353450765,
+    "frac_W6_ico": 0.01875
+   },
+   {
+    "T": 0.5,
+    "E_per_atom": -6.501025932054132,
+    "frac_1551_bonds": 0.2185440032220412,
+    "frac_fcc_hcp_bonds": 0.08092088904177067,
+    "frac_full_icosahedra": 0.009375,
+    "mean_W6": -0.030193356629684986,
+    "frac_W6_ico": 0.028125
+   }
+  ],
+  "W6_ideal_icosahedron": -0.16975389495836773,
+  "W6_ideal_fcc": -0.013160600730646926
+ },
+ "knots": {
+  "label": "Empirical",
+  "validation_dets": {
+   "trefoil": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "figure_eight": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "unknot": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "samples_per_N": 2000,
+  "results": {
+   "gaussian": {
+    "20": {
+     "n": 2000,
+     "p_det1": 0.979,
+     "p3": 0.017,
+     "p5": 0.003,
+     "p7": 0.001,
+     "p_other": 0.0
+    },
+    "40": {
+     "n": 2000,
+     "p_det1": 0.928,
+     "p3": 0.0545,
+     "p5": 0.0115,
+     "p7": 0.003,
+     "p_other": 0.003
+    },
+    "60": {
+     "n": 2000,
+     "p_det1": 0.8665,
+     "p3": 0.099,
+     "p5": 0.018,
+     "p7": 0.004,
+     "p_other": 0.0125
+    },
+    "100": {
+     "n": 2000,
+     "p_det1": 0.7545,
+     "p3": 0.1485,
+     "p5": 0.0415,
+     "p7": 0.0135,
+     "p_other": 0.042
+    },
+    "150": {
+     "n": 2000,
+     "p_det1": 0.656,
+     "p3": 0.1825,
+     "p5": 0.047,
+     "p7": 0.0265,
+     "p_other": 0.088
+    },
+    "200": {
+     "n": 2000,
+     "p_det1": 0.5225,
+     "p3": 0.2345,
+     "p5": 0.052,
+     "p7": 0.026,
+     "p_other": 0.165
+    },
+    "300": {
+     "n": 2000,
+     "p_det1": 0.379,
+     "p3": 0.2385,
+     "p5": 0.0715,
+     "p7": 0.0315,
+     "p_other": 0.2795
+    },
+    "400": {
+     "n": 2000,
+     "p_det1": 0.2685,
+     "p3": 0.226,
+     "p5": 0.0605,
+     "p7": 0.0285,
+     "p_other": 0.4165
+    }
+   },
+   "equilateral": {
+    "20": {
+     "n": 2000,
+     "p_det1": 0.9765,
+     "p3": 0.0185,
+     "p5": 0.0025,
+     "p7": 0.001,
+     "p_other": 0.0015
+    },
+    "40": {
+     "n": 2000,
+     "p_det1": 0.9035,
+     "p3": 0.0725,
+     "p5": 0.011,
+     "p7": 0.0055,
+     "p_other": 0.0075
+    },
+    "60": {
+     "n": 2000,
+     "p_det1": 0.832,
+     "p3": 0.111,
+     "p5": 0.0295,
+     "p7": 0.009,
+     "p_other": 0.0185
+    },
+    "100": {
+     "n": 2000,
+     "p_det1": 0.7075,
+     "p3": 0.1735,
+     "p5": 0.043,
+     "p7": 0.0135,
+     "p_other": 0.0625
+    },
+    "150": {
+     "n": 2000,
+     "p_det1": 0.5695,
+     "p3": 0.2215,
+     "p5": 0.0525,
+     "p7": 0.023,
+     "p_other": 0.1335
+    },
+    "200": {
+     "n": 2000,
+     "p_det1": 0.4715,
+     "p3": 0.227,
+     "p5": 0.055,
+     "p7": 0.0355,
+     "p_other": 0.211
+    },
+    "300": {
+     "n": 2000,
+     "p_det1": 0.309,
+     "p3": 0.2315,
+     "p5": 0.055,
+     "p7": 0.033,
+     "p_other": 0.3715
+    },
+    "400": {
+     "n": 2000,
+     "p_det1": 0.2095,
+     "p3": 0.2005,
+     "p5": 0.062,
+     "p7": 0.026,
+     "p_other": 0.502
+    }
+   }
+  },
+  "fits": {
+   "gaussian": {
+    "N0_through_origin": 312.3947579213309,
+    "N0_free": 290.8871890062223,
+    "C_free": 1.0630537268086964
+   },
+   "equilateral": {
+    "N0_through_origin": 259.87595172919197,
+    "N0_free": 245.50514133057374,
+    "C_free": 1.05991760013821
+   }
+  },
+  "thickness": [
+   {
+    "bead_radius": 0.0,
+    "p_knot": 0.27666666666666667,
+    "n": 1500,
+    "N": 100
+   },
+   {
+    "bead_radius": 0.05,
+    "p_knot": 0.2806666666666667,
+    "n": 1500,
+    "N": 100
+   },
+   {
+    "bead_radius": 0.1,
+    "p_knot": 0.24133333333333334,
+    "n": 1500,
+    "N": 100
+   },
+   {
+    "bead_radius": 0.15,
+    "p_knot": 0.12133333333333333,
+    "n": 1500,
+    "N": 100
+   },
+   {
+    "bead_radius": 0.2,
+    "p_knot": 0.044,
+    "n": 1500,
+    "N": 100
+   },
+   {
+    "bead_radius": 0.25,
+    "p_knot": 0.006,
+    "n": 1500,
+    "N": 100
+   }
+  ],
+  "literature": {
+   "N0_equilateral": "259.3 +- 0.2 (pure exp 246.5), arXiv:2108.07197",
+   "DNA": "Rybenkov et al. PNAS 1993 https://pmc.ncbi.nlm.nih.gov/articles/PMC46705 ; knotting reaches ~4% at high salt, falls sharply at low Na+"
+  }
+ },
+ "exotic": {
+  "label": "Proven (Kervaire-Milnor 1963 formula; exact arithmetic here)",
+  "rows": [
+   {
+    "k": 2,
+    "dim": 7,
+    "a_k": 1,
+    "bP": 28,
+    "bP_brief_formula": 28,
+    "factor": {
+     "2": 2,
+     "7": 1
+    },
+    "mersenne": 7,
+    "mersenne_prime": true,
+    "mersenne_factor": {
+     "7": 1
+    },
+    "bernoulli_part": 1,
+    "bernoulli_part_factor": {},
+    "B2k_numerator_factor": {},
+    "bernoulli_primes_irregular": {},
+    "equals_perfect": true,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 3,
+    "dim": 11,
+    "a_k": 2,
+    "bP": 992,
+    "bP_brief_formula": 1984,
+    "factor": {
+     "2": 5,
+     "31": 1
+    },
+    "mersenne": 31,
+    "mersenne_prime": true,
+    "mersenne_factor": {
+     "31": 1
+    },
+    "bernoulli_part": 1,
+    "bernoulli_part_factor": {},
+    "B2k_numerator_factor": {},
+    "bernoulli_primes_irregular": {},
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [],
+    "equals_twice_perfect": true
+   },
+   {
+    "k": 4,
+    "dim": 15,
+    "a_k": 1,
+    "bP": 8128,
+    "bP_brief_formula": 8128,
+    "factor": {
+     "2": 6,
+     "127": 1
+    },
+    "mersenne": 127,
+    "mersenne_prime": true,
+    "mersenne_factor": {
+     "127": 1
+    },
+    "bernoulli_part": 1,
+    "bernoulli_part_factor": {},
+    "B2k_numerator_factor": {},
+    "bernoulli_primes_irregular": {},
+    "equals_perfect": true,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 5,
+    "dim": 19,
+    "a_k": 2,
+    "bP": 261632,
+    "bP_brief_formula": 523264,
+    "factor": {
+     "2": 9,
+     "7": 1,
+     "73": 1
+    },
+    "mersenne": 511,
+    "mersenne_prime": false,
+    "mersenne_factor": {
+     "7": 1,
+     "73": 1
+    },
+    "bernoulli_part": 1,
+    "bernoulli_part_factor": {},
+    "B2k_numerator_factor": {
+     "5": 1
+    },
+    "bernoulli_primes_irregular": {},
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [
+     5
+    ],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 6,
+    "dim": 23,
+    "a_k": 1,
+    "bP": 1448424448,
+    "bP_brief_formula": 1448424448,
+    "factor": {
+     "2": 10,
+     "23": 1,
+     "89": 1,
+     "691": 1
+    },
+    "mersenne": 2047,
+    "mersenne_prime": false,
+    "mersenne_factor": {
+     "23": 1,
+     "89": 1
+    },
+    "bernoulli_part": 691,
+    "bernoulli_part_factor": {
+     "691": 1
+    },
+    "B2k_numerator_factor": {
+     "691": 1
+    },
+    "bernoulli_primes_irregular": {
+     "691": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 7,
+    "dim": 27,
+    "a_k": 2,
+    "bP": 67100672,
+    "bP_brief_formula": 134201344,
+    "factor": {
+     "2": 13,
+     "8191": 1
+    },
+    "mersenne": 8191,
+    "mersenne_prime": true,
+    "mersenne_factor": {
+     "8191": 1
+    },
+    "bernoulli_part": 1,
+    "bernoulli_part_factor": {},
+    "B2k_numerator_factor": {
+     "7": 1
+    },
+    "bernoulli_primes_irregular": {},
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [
+     7
+    ],
+    "equals_twice_perfect": true
+   },
+   {
+    "k": 8,
+    "dim": 31,
+    "a_k": 1,
+    "bP": 1941802827776,
+    "bP_brief_formula": 1941802827776,
+    "factor": {
+     "2": 14,
+     "7": 1,
+     "31": 1,
+     "151": 1,
+     "3617": 1
+    },
+    "mersenne": 32767,
+    "mersenne_prime": false,
+    "mersenne_factor": {
+     "7": 1,
+     "31": 1,
+     "151": 1
+    },
+    "bernoulli_part": 3617,
+    "bernoulli_part_factor": {
+     "3617": 1
+    },
+    "B2k_numerator_factor": {
+     "3617": 1
+    },
+    "bernoulli_primes_irregular": {
+     "3617": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 9,
+    "dim": 35,
+    "a_k": 2,
+    "bP": 753623571759104,
+    "bP_brief_formula": 1507247143518208,
+    "factor": {
+     "2": 17,
+     "131071": 1,
+     "43867": 1
+    },
+    "mersenne": 131071,
+    "mersenne_prime": true,
+    "mersenne_factor": {
+     "131071": 1
+    },
+    "bernoulli_part": 43867,
+    "bernoulli_part_factor": {
+     "43867": 1
+    },
+    "B2k_numerator_factor": {
+     "43867": 1
+    },
+    "bernoulli_primes_irregular": {
+     "43867": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 10,
+    "dim": 39,
+    "a_k": 1,
+    "bP": 23998307331473408,
+    "bP_brief_formula": 23998307331473408,
+    "factor": {
+     "2": 18,
+     "283": 1,
+     "617": 1,
+     "524287": 1
+    },
+    "mersenne": 524287,
+    "mersenne_prime": true,
+    "mersenne_factor": {
+     "524287": 1
+    },
+    "bernoulli_part": 174611,
+    "bernoulli_part_factor": {
+     "283": 1,
+     "617": 1
+    },
+    "B2k_numerator_factor": {
+     "283": 1,
+     "617": 1
+    },
+    "bernoulli_primes_irregular": {
+     "283": true,
+     "617": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 11,
+    "dim": 43,
+    "a_k": 2,
+    "bP": 341653284209033216,
+    "bP_brief_formula": 683306568418066432,
+    "factor": {
+     "2": 21,
+     "7": 2,
+     "127": 1,
+     "131": 1,
+     "337": 1,
+     "593": 1
+    },
+    "mersenne": 2097151,
+    "mersenne_prime": false,
+    "mersenne_factor": {
+     "7": 2,
+     "127": 1,
+     "337": 1
+    },
+    "bernoulli_part": 77683,
+    "bernoulli_part_factor": {
+     "131": 1,
+     "593": 1
+    },
+    "B2k_numerator_factor": {
+     "11": 1,
+     "131": 1,
+     "593": 1
+    },
+    "bernoulli_primes_irregular": {
+     "131": true,
+     "593": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [
+     11
+    ],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 12,
+    "dim": 47,
+    "a_k": 1,
+    "bP": 8316321134799694594048,
+    "bP_brief_formula": 8316321134799694594048,
+    "factor": {
+     "2": 22,
+     "47": 1,
+     "103": 1,
+     "178481": 1,
+     "2294797": 1
+    },
+    "mersenne": 8388607,
+    "mersenne_prime": false,
+    "mersenne_factor": {
+     "47": 1,
+     "178481": 1
+    },
+    "bernoulli_part": 236364091,
+    "bernoulli_part_factor": {
+     "103": 1,
+     "2294797": 1
+    },
+    "B2k_numerator_factor": {
+     "103": 1,
+     "2294797": 1
+    },
+    "bernoulli_primes_irregular": {
+     "103": true,
+     "2294797": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 13,
+    "dim": 51,
+    "a_k": 2,
+    "bP": 740764429532373450752,
+    "bP_brief_formula": 1481528859064746901504,
+    "factor": {
+     "2": 25,
+     "31": 1,
+     "601": 1,
+     "1801": 1,
+     "657931": 1
+    },
+    "mersenne": 33554431,
+    "mersenne_prime": false,
+    "mersenne_factor": {
+     "31": 1,
+     "601": 1,
+     "1801": 1
+    },
+    "bernoulli_part": 657931,
+    "bernoulli_part_factor": {
+     "657931": 1
+    },
+    "B2k_numerator_factor": {
+     "13": 1,
+     "657931": 1
+    },
+    "bernoulli_primes_irregular": {
+     "657931": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [
+     13
+    ],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 14,
+    "dim": 55,
+    "a_k": 1,
+    "bP": 30559446583872811817762816,
+    "bP_brief_formula": 30559446583872811817762816,
+    "factor": {
+     "2": 26,
+     "7": 1,
+     "73": 1,
+     "9349": 1,
+     "262657": 1,
+     "362903": 1
+    },
+    "mersenne": 134217727,
+    "mersenne_prime": false,
+    "mersenne_factor": {
+     "7": 1,
+     "73": 1,
+     "262657": 1
+    },
+    "bernoulli_part": 3392780147,
+    "bernoulli_part_factor": {
+     "9349": 1,
+     "362903": 1
+    },
+    "B2k_numerator_factor": {
+     "7": 1,
+     "9349": 1,
+     "362903": 1
+    },
+    "bernoulli_primes_irregular": {
+     "9349": true,
+     "362903": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [
+     7
+    ],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 15,
+    "dim": 59,
+    "a_k": 2,
+    "bP": 496669433444154134078771167232,
+    "bP_brief_formula": 993338866888308268157542334464,
+    "factor": {
+     "2": 29,
+     "233": 1,
+     "1103": 1,
+     "1721": 1,
+     "2089": 1,
+     "1001259881": 1
+    },
+    "mersenne": 536870911,
+    "mersenne_prime": false,
+    "mersenne_factor": {
+     "233": 1,
+     "1103": 1,
+     "2089": 1
+    },
+    "bernoulli_part": 1723168255201,
+    "bernoulli_part_factor": {
+     "1721": 1,
+     "1001259881": 1
+    },
+    "B2k_numerator_factor": {
+     "5": 1,
+     "1721": 1,
+     "1001259881": 1
+    },
+    "bernoulli_primes_irregular": {
+     "1721": true,
+     "1001259881": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [
+     5
+    ],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 16,
+    "dim": 63,
+    "a_k": 1,
+    "bP": 17776484020396435145889494859776,
+    "bP_brief_formula": 17776484020396435145889494859776,
+    "factor": {
+     "2": 30,
+     "37": 1,
+     "683": 1,
+     "305065927": 1,
+     "2147483647": 1
+    },
+    "mersenne": 2147483647,
+    "mersenne_prime": true,
+    "mersenne_factor": {
+     "2147483647": 1
+    },
+    "bernoulli_part": 7709321041217,
+    "bernoulli_part_factor": {
+     "37": 1,
+     "683": 1,
+     "305065927": 1
+    },
+    "B2k_numerator_factor": {
+     "37": 1,
+     "683": 1,
+     "305065927": 1
+    },
+    "bernoulli_primes_irregular": {
+     "37": true,
+     "683": true,
+     "305065927": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 17,
+    "dim": 67,
+    "a_k": 2,
+    "bP": 11188223110510348416175908585472,
+    "bP_brief_formula": 22376446221020696832351817170944,
+    "factor": {
+     "2": 33,
+     "7": 1,
+     "23": 1,
+     "89": 1,
+     "599479": 1,
+     "151628697551": 1
+    },
+    "mersenne": 8589934591,
+    "mersenne_prime": false,
+    "mersenne_factor": {
+     "7": 1,
+     "23": 1,
+     "89": 1,
+     "599479": 1
+    },
+    "bernoulli_part": 151628697551,
+    "bernoulli_part_factor": {
+     "151628697551": 1
+    },
+    "B2k_numerator_factor": {
+     "17": 1,
+     "151628697551": 1
+    },
+    "bernoulli_primes_irregular": {
+     "151628697551": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [
+     17
+    ],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 18,
+    "dim": 71,
+    "a_k": 1,
+    "bP": 15533794545767004108805113857645366738944,
+    "bP_brief_formula": 15533794545767004108805113857645366738944,
+    "factor": {
+     "2": 34,
+     "31": 1,
+     "71": 1,
+     "127": 1,
+     "122921": 1,
+     "26315271553053477373": 1
+    },
+    "mersenne": 34359738367,
+    "mersenne_prime": false,
+    "mersenne_factor": {
+     "31": 1,
+     "71": 1,
+     "127": 1,
+     "122921": 1
+    },
+    "bernoulli_part": 26315271553053477373,
+    "bernoulli_part_factor": {
+     "26315271553053477373": 1
+    },
+    "B2k_numerator_factor": {
+     "26315271553053477373": 1
+    },
+    "bernoulli_primes_irregular": {
+     "26315271553053477373": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 19,
+    "dim": 75,
+    "a_k": 2,
+    "bP": 2912948432344580092475101407956959232,
+    "bP_brief_formula": 5825896864689160184950202815913918464,
+    "factor": {
+     "2": 37,
+     "223": 1,
+     "616318177": 1,
+     "154210205991661": 1
+    },
+    "mersenne": 137438953471,
+    "mersenne_prime": false,
+    "mersenne_factor": {
+     "223": 1,
+     "616318177": 1
+    },
+    "bernoulli_part": 154210205991661,
+    "bernoulli_part_factor": {
+     "154210205991661": 1
+    },
+    "B2k_numerator_factor": {
+     "19": 1,
+     "154210205991661": 1
+    },
+    "bernoulli_primes_irregular": {
+     "154210205991661": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [
+     19
+    ],
+    "equals_twice_perfect": false
+   },
+   {
+    "k": 20,
+    "dim": 79,
+    "a_k": 1,
+    "bP": 39453704930620141537157137811281906109513728,
+    "bP_brief_formula": 39453704930620141537157137811281906109513728,
+    "factor": {
+     "2": 38,
+     "7": 1,
+     "79": 1,
+     "8191": 1,
+     "121369": 1,
+     "137616929": 1,
+     "1897170067619": 1
+    },
+    "mersenne": 549755813887,
+    "mersenne_prime": false,
+    "mersenne_factor": {
+     "7": 1,
+     "79": 1,
+     "8191": 1,
+     "121369": 1
+    },
+    "bernoulli_part": 261082718496449122051,
+    "bernoulli_part_factor": {
+     "137616929": 1,
+     "1897170067619": 1
+    },
+    "B2k_numerator_factor": {
+     "137616929": 1,
+     "1897170067619": 1
+    },
+    "bernoulli_primes_irregular": {
+     "137616929": true,
+     "1897170067619": true
+    },
+    "equals_perfect": false,
+    "bernoulli_primes_equal_numB2k_primes_not_dividing_k": true,
+    "primes_of_numB2k_cancelled_by_k": [],
+    "equals_twice_perfect": false
+   }
+  ],
+  "theta_table": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": null,
+   "5": 1,
+   "6": 1,
+   "7": 28,
+   "8": 2,
+   "9": 8,
+   "10": 6,
+   "11": 992,
+   "12": 1,
+   "13": 3,
+   "14": 2,
+   "15": 16256,
+   "16": 2,
+   "17": 16,
+   "18": 16,
+   "19": 523264,
+   "20": 24
+  },
+  "checks": {
+   "dim7": true,
+   "dim11": true,
+   "dim15": true,
+   "dim19": true,
+   "brief_formula_dim11": 1984
+  }
+ },
+ "figures": [
+  "k01_600cell_ground_state.jpg",
+  "k02_24cell_not_universal.jpg",
+  "k03_lj13_icosahedron.jpg",
+  "k04_lj_liquid_icosahedral_order.jpg",
+  "k05_unknot_probability.jpg",
+  "k06_knot_types_thickness.jpg",
+  "k07_exotic_sphere_counts.jpg",
+  "k08_exotic_sphere_primes.jpg"
+ ],
+ "runtime_s": 620.990962266922
+}
