@@ -151,6 +151,10 @@ def main(argv=None):
     rj = sub.add_parser("ramanujan", help="phase 7: Ramanujan's open ends and maths without a known use, every checkable item verified")
     rj.add_argument("--out", default="ramanujan")
     rj.add_argument("--quick", action="store_true")
+    kl = sub.add_parser("kerala", help="phase 7: the Kerala school, Madhava's corrections to every order, Euler's prime product (figures k01-k05)")
+    kl.add_argument("--out", default="kerala")
+    kl.add_argument("--quick", action="store_true")
+    kl.add_argument("--upto", type=float, default=None, help="Euler product limit (default 1e11, quick 1e8)")
     cm = sub.add_parser("constmap", help="phase 6 K6: data + viewer for the interactive constants map")
     cm.add_argument("--results", default="constants/results.json", help="results.json from `nprime constants`")
     cm.add_argument("--out", default="constmap")
@@ -325,6 +329,11 @@ def main(argv=None):
         d = run_rj(args.out, quick=args.quick)
         print(f"{len(d['ramanujan'])} Ramanujan items, {len(d['structures'])} structures; "
               f"{d['n_passed']}/{d['n_checks']} checks pass; catalogue.json, results.md, figures in {args.out}/  [{d['seconds']} s]")
+    elif args.cmd == "kerala":
+        from .kerala import run as run_kl
+        d = run_kl(args.out, quick=args.quick, upto=int(args.upto) if args.upto else None)
+        print(f"{len(d['catalogue'])} Kerala items; {d['n_passed']}/{d['n_checks']} checks pass; "
+              f"kerala.json, results.md, figures in {args.out}/  [{d['seconds']} s]")
     elif args.cmd == "constmap":
         from .constmap import run as run_constmap
         d = run_constmap(args.results, args.out)

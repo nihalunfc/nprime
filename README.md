@@ -61,6 +61,7 @@ nprime constants --out constants/               # Phase 6: constants and primes,
 nprime emergence --out emergence/               # Side study: group size where emergence begins (about 25 min; --quick 15 s)
 nprime emergence-real --cache data/ --out er/   # The onset rule on real data: fireflies, neurons (downloads ~1.2 GB to the cache, ~8 min)
 nprime ramanujan --out ramanujan/               # Phase 7: Ramanujan's open ends + maths without a known use, 56 checks (about 30 s)
+nprime kerala --out kerala/                     # Phase 7: Kerala school, Madhava's corrections at every depth, Euler's product to 1e11 (about 5 min)
 nprime zetaphys --out zetaphys/                 # Phase 6 K5: where zeta values / Euler products over primes enter physics (about 5 s)
 nprime nature --out nature/                     # Phase 7A: primes from natural systems, reverse-engineered, + candidate N6 (about 1 min)
 nprime primeuses --out uses/                    # Phase 7B: where primes do physical work: networks, neural wiring, diffusers, telescopes (about 4 min)
