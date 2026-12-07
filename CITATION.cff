@@ -1,12 +1,54 @@
 cff-version: 1.2.0
-message: "If you use N Prime or its figures, please cite it as below."
+message: "If you use N Prime or its figures, please cite it as below. For a specific result, cite the paper it comes from (see references)."
 title: "N Prime: A Visual Atlas of the Primes"
 authors:
   - family-names: Sulaiman
-    given-names: Nihal
+    given-names: Nihal Vellaramkallingal
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0006-6065-5369"
 version: 0.1.0
 date-released: 2026-12-06
-url: "https://nihalsulaiman.com"
+url: "https://nihalsulaiman.com/n-prime/"
 repository-code: "https://github.com/nihalunfc/nprime"
 license: MIT
 keywords: [prime numbers, visualization, Ulam spiral, Riemann zeta, random matrix theory, number theory]
+references:
+  - type: article
+    title: "Where formulas for the primes fail: a computational fault atlas, two natural mechanisms, and the limits of a useful formula"
+    authors:
+      - family-names: Sulaiman
+        given-names: Nihal Vellaramkallingal
+        affiliation: Independent Researcher
+        orcid: "https://orcid.org/0009-0006-6065-5369"
+    year: 2026
+    version: "1.1"
+    doi: "10.5281/zenodo.24951174"
+    publisher:
+      name: Zenodo
+    license: CC-BY-4.0
+  - type: article
+    title: "Entropy-based time in a minimal cavity universe: history entropy, direction, records and the cost of ticking"
+    authors:
+      - family-names: Sulaiman
+        given-names: Nihal Vellaramkallingal
+        affiliation: Independent Researcher
+        orcid: "https://orcid.org/0009-0006-6065-5369"
+    year: 2026
+    version: "1.1"
+    doi: "10.5281/zenodo.24951172"
+    publisher:
+      name: Zenodo
+    license: CC-BY-4.0
+  - type: article
+    title: "The entropy deficit of prime gaps: the even-gap limit, a three-point correction, and exact counts to 10^30"
+    authors:
+      - family-names: Sulaiman
+        given-names: Nihal Vellaramkallingal
+        affiliation: Independent Researcher
+        orcid: "https://orcid.org/0009-0006-6065-5369"
+    year: 2026
+    version: "1.0"
+    doi: "10.5281/zenodo.24951176"
+    publisher:
+      name: Zenodo
+    license: CC-BY-4.0

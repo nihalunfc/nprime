@@ -1,5 +1,7 @@
 # Paper: The entropy deficit of prime gaps (even-gap limit, three-point correction, counts to 10^30)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24951176.svg)](https://doi.org/10.5281/zenodo.24951176) Published preprint on Zenodo: https://doi.org/10.5281/zenodo.24951176
+
 Nihal Vellaramkallingal Sulaiman (Independent Researcher). Companion to J. C. Kerr, "The entropy deficit of prime gaps" (Zenodo, 5 Dec 2026, doi:10.5281/zenodo.24866488), who first published the limit.
 
 - `main.tex` – the paper (plain `article` class, references inline; `pdflatex main.tex` twice).

@@ -1,5 +1,7 @@
 # Paper: Where formulas for the primes fail (N Prime synthesis)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24951174.svg)](https://doi.org/10.5281/zenodo.24951174) Published preprint on Zenodo: https://doi.org/10.5281/zenodo.24951174
+
 Nihal Vellaramkallingal Sulaiman (Independent Researcher). Source for the arXiv submission.
 
 - `main.tex` – the paper (plain `article` class, references inline, compiles with `pdflatex main.tex` twice).

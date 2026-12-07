@@ -83,8 +83,15 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 
 ## Papers
 
-- [Where formulas for the primes fail](docs/paper/synthesis/) (synthesis of the whole study: fault atlas, taxonomy, N1–N6, natural systems as sieve or resonance, why primes resist a formula). PDF: [main.pdf](docs/paper/synthesis/main.pdf).
-- [Entropy-based time in a minimal cavity universe](docs/paper/entropic-time/) (study T1b).
+Preprints by Nihal Vellaramkallingal Sulaiman (Independent Researcher, ORCID [0009-0006-6065-5369](https://orcid.org/0009-0006-6065-5369)), archived on Zenodo under CC BY 4.0. Each folder holds the LaTeX source; the code here regenerates every figure and number.
+
+| Paper | Version | DOI |
+|---|---|---|
+| [Where formulas for the primes fail: a computational fault atlas, two natural mechanisms, and the limits of a useful formula](docs/paper/synthesis/) | 1.1 | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24951174.svg)](https://doi.org/10.5281/zenodo.24951174) |
+| [Entropy-based time in a minimal cavity universe: history entropy, direction, records and the cost of ticking](docs/paper/entropic-time/) | 1.1 | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24951172.svg)](https://doi.org/10.5281/zenodo.24951172) |
+| [The entropy deficit of prime gaps: the even-gap limit, a three-point correction, and exact counts to 10^30](docs/paper/gap-entropy/) | 1.0 | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24951176.svg)](https://doi.org/10.5281/zenodo.24951176) |
+
+All papers with citations: [nihalsulaiman.com/publications](https://nihalsulaiman.com/publications/).
 
 ## Phase 1 results
 
@@ -161,7 +168,7 @@ Prime datasets are regenerated locally and never committed. See [docs/DATA.md](d
 
 ## Cite
 
-See [CITATION.cff](CITATION.cff). Sulaiman, N. (2026). *N Prime: A Visual Atlas of the Primes*. https://nihalsulaiman.com
+For the code, see [CITATION.cff](CITATION.cff): Sulaiman, N. V. (2026). *N Prime: A Visual Atlas of the Primes*. https://github.com/nihalunfc/nprime. For a result, cite the paper it comes from (DOIs above).
 
 ## Seeing primes (phase 2b)
 
