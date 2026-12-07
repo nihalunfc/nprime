@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\title{How sharply does a Turing pattern switch on?\\ Onset-size laws under noise and frozen heterogeneity,\\ a robustness law for random kinetics, and subcritical onset on networks}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{7 December 2026 (draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The robustness problem of Turing patterns asks why reaction--diffusion patterning is reliable in biology although linear theory confines it to a thin region of parameter space. We study the problem through the sharpness of the onset rather than the size of the Turing space. Using a twin test (the pattern amplitude a distance $\varepsilon$ above threshold must exceed the amplitude the same distance below it by a factor $f$), we measure the copy number $\Omega^\ast$ needed to resolve the onset of a Brusselator under intrinsic noise and the largest frozen cell-to-cell spread $h^\ast$ of a rate constant that still allows it. A Brazovskii-type sum over the Laplacian spectrum predicts $\Omega^\ast\propto\varepsilon^{-(2\beta+\gamma_{\mathrm{eff}})}$ with $\beta=1/2$ and $\gamma_{\mathrm{eff}}=1/2$ when many modes lie in the unstable band, crossing over to $\gamma=1$ for an isolated mode, and $h^\ast\propto\varepsilon^{5/4}$ to $\varepsilon^{3/2}$ because frozen disorder couples through the square of the susceptibility. Chemical Langevin simulations on rings of 32 and 256 sites give $\Omega^\ast\propto\varepsilon^{-1.62}$ and $\varepsilon^{-1.55}$, and the spectral prediction, which uses no fitted constant, reproduces all 14 points within 10\%; frozen disorder gives $h^\ast\propto\varepsilon^{1.52}$ and $\varepsilon^{1.44}$, within 20\% of the static-response prediction. A pattern 10\% past threshold is thus resolved with a few hundred molecules per site but only if the cells differ by less than about 3--4\%. On an Erd\H{o}s--R\'enyi network the same kinetics are subcritical: a patterned state coexists with the uniform one down to 5\% below the linear threshold, and the twin test fails. For random two- and three-species kinetics we replicate the known scarcity of Turing instabilities at small diffusion ratio, find that intrinsic noise adds noise-driven structure-factor peaks only where deterministic patterns already exist, and give a closed-form delta-method law for the share of patterning kinetics that survive 10\% parameter jitter (correlation 0.85--0.97 with simulation). The law shows that at small diffusion ratios fragility comes mainly from the kinetic stability conditions, not from the diffusive threshold. All code and numbers are open.
+\end{abstract}
+
+\section{Introduction}
+
+Turing's mechanism~\cite{Turing1952,GiererMeinhardt1972} is the leading explanation for periodic patterns in development, from digit spacing~\cite{Raspopovic2014} to skin pigmentation~\cite{KondoMiura2010}. Its weakness, known as the robustness problem~\cite{Maini2012}, is quantitative: two-species models need an inhibitor that diffuses much faster than the activator and kinetics tuned into a narrow region. Atlases of small networks confirm that Turing instabilities are common in topology but rare and fragile in parameter space~\cite{Scholes2019,Marcon2016,Diego2018,Vittadello2021}; random-matrix studies quantify the diffusive threshold~\cite{HaasGoldstein2021} and an optimal network size~\cite{Shaberi2024}. Proposed rescues include intrinsic noise~\cite{ButlerGoldenfeld2009,ButlerGoldenfeld2011,Biancalani2010,Karig2018}, strongly enhanced by non-normal kinetics~\cite{Biancalani2017}, immobile species~\cite{Marcon2016}, domain growth~\cite{Crampin1999,Woolley2011}, spatial heterogeneity~\cite{Page2005,Krause2020} and network structure~\cite{NakaoMikhailov2010,Asllani2014}.
+
+Most of this work asks \emph{whether} a pattern can form. We ask \emph{how sharply} it switches on: how many molecules per cell, and how much cell-to-cell uniformity, are needed before a pattern just above threshold is distinguishable from the fluctuations just below it. In a companion study of emergence~\cite{SulaimanEmergence} we found that the group size needed to resolve a continuous transition grows as $N^\ast\propto\varepsilon^{-(2\beta+\gamma)}$ in mean-field systems; here the copy number $\Omega$ plays the role of $N$. Turing instabilities differ from ordinary critical points because the critical modes form a shell $|k|=k_c$, which changes the fluctuation exponent~\cite{Brazovskii1975,SwiftHohenberg1977}.
+
+\paragraph{Contributions.} (i) Onset-size laws for Turing patterns under intrinsic noise and under frozen heterogeneity, with exponents $3/2\to2$ and $5/2\to3$ (in units of $1/h^2$), derived from the Laplacian spectrum and confirmed by simulation without fitted constants. (ii) A closed-form robustness law for two-species kinetics under parameter jitter, which identifies kinetic stability as the binding constraint at small diffusion ratio. (iii) A measurement of subcritical, hysteretic onset on a random network, which breaks the onset law. (iv) Replications of atlas results and a negative result for white-noise rescue of random kinetics. Status labels follow the companion studies: \emph{Established}, \emph{Replicated}, \emph{Measured}, \emph{Candidate-new}.
+
+\section{Models and methods}
+
+\paragraph{Random kinetics.} Jacobian entries are log-uniform in $[0.1,10]$ with random signs; $n=2$ species with $D=\mathrm{diag}(1,d)$, or $n=3$ with $D=\mathrm{diag}(1,d,0)$ (one immobile species). For each $q=k^2$ on a grid $q\in\{0\}\cup[10^{-4},10^3]$ we compute the leading growth rate of $A_q=J-qD$ and, where all modes are stable, the stationary covariance $C_q$ from $A_qC_q+C_qA_q^{\!\top}+I=0$ (white noise). A kinetic set is \emph{Turing (type I)} if $A_0$ is stable and a bounded band of $q>0$ is unstable; \emph{type II} if the instability persists at the largest $q$ (wavelength set by the grid); \emph{noise-patterned} if every mode is stable and $S(q)=(C_q)_{uu}$ has an interior maximum at least $c$ times $S(0)$, $c\in\{2,10\}$. We draw $6\times10^4$ sets per $d$ for $n=2$ and $1.2\times10^4$ for $n=3$.
+
+\paragraph{Jitter and margin law.} Each patterning set is perturbed $60$ times (two species) by independent log-normal factors $e^{\sigma\xi}$, $\sigma=0.1$, on all entries and on $d$. For two species the Turing condition is explicit: with $J=\bigl(\begin{smallmatrix}a&b\\c&e\end{smallmatrix}\bigr)$, instability requires $ad+e>0$ and $(ad+e)^2>4d\det J$, whose boundary is $d_c=\bigl(2\det J-ae+2\sqrt{\det J(\det J-ae)}\bigr)/a^2$ for $a>0$. With the margins $m=\ln(d/d_c)$, $\det J$ and $-\mathrm{tr}\,J$ and their gradients with respect to the logarithms of the jittered parameters, the first-order estimate of the survival probability is
+\begin{equation}
+P_{\mathrm{keep}}\approx\Phi\left(\frac{m}{\sigma|\nabla m|}\right)\,\Phi\left(\frac{\det J}{\sigma|\nabla\det J|}\right)\,\Phi\left(\frac{-\mathrm{tr}\,J}{\sigma|\nabla\mathrm{tr}\,J|}\right).
+\label{eq:law}
+\end{equation}
+
+\paragraph{Brusselator under noise.} $\dot u=a-(b+1)u+u^2v+D_u\Delta u$, $\dot v=bu-u^2v+D_v\Delta v$ with $a=1.5$, $D_u=1$, $D_v=10$, on a graph with Laplacian $\Delta$ (rings of 32 and 256 sites, unit spacing; the giant component, 296 nodes, of an Erd\H{o}s--R\'enyi graph with mean degree 4). The threshold is computed exactly from the spectrum $\{q_i\}$ of $-\Delta$: $b_c=\min_{q_i>0}(1+D_uq_i)(a^2+D_vq_i)/(D_vq_i)$ (infinite line: $b_c=(1+a\sqrt{D_u/D_v})^2=2.1737$). Intrinsic noise enters as a chemical Langevin term with the linear-noise covariance $B=\bigl(\begin{smallmatrix}2a+2ab&-2ab\\-2ab&2ab\end{smallmatrix}\bigr)$ of the four reactions, scaled by $1/\Omega$ (molecules per site at unit concentration); the drift is fully nonlinear. Euler--Maruyama with $\Delta t\le0.01$; burn-in $\min(2000,20/\varepsilon)$ and measurement $\min(2000,30/\varepsilon)$ time units. The order parameter is the time-averaged spatial variance of $u$. For each $\varepsilon\in\{0.02,\dots,0.3\}$ (7 values), 25 values of $\Omega\in[10,10^7]$ and two seeds we run $b=b_c(1\pm\varepsilon)$.
+
+\paragraph{Twin test.} $\Omega^\ast(\varepsilon)$ is the smallest $\Omega$ (log-interpolated) with $\sqrt{\mathrm{Var}_+/\mathrm{Var}_-}\ge f$, $f=4$ (also $f=2$). For frozen heterogeneity the kinetics are deterministic with $b_i=b(1+h\xi_i)$, $\xi_i\sim\mathcal N(0,1)$ frozen; $u^\ast=a$ does not depend on $b$, so any variance of $u$ is a pattern. $h^\ast(\varepsilon)$ is the largest $h$ with amplitude ratio $\ge f$ (14 values of $h$, 4 disorder draws).
+
+\section{Theory: the onset size from the spectrum}
+
+Above threshold the pattern amplitude of a supercritical Turing bifurcation obeys $A^2\simeq\varepsilon/g$ ($\beta=1/2$, Established). Below threshold the linear-noise variance is a spectral sum,
+\begin{equation}
+\mathrm{Var}_-(\varepsilon)=\frac{1}{N\Omega}\sum_{q_i>0}(C_{q_i})_{uu},\qquad A_{q}C_{q}+C_{q}A_{q}^{\!\top}+B=0 .
+\label{eq:var}
+\end{equation}
+Near threshold the critical modes have $\sigma(q)\simeq-\kappa\varepsilon-\xi^2(\sqrt q-k_c)^2$ and $(C_q)_{uu}\propto1/|\sigma(q)|$. If the mode spacing is small compared with the band width $\sqrt{\kappa\varepsilon}/\xi$, the sum becomes an integral over a shell, $\propto\varepsilon^{-1/2}$, as in Brazovskii's analysis~\cite{Brazovskii1975}: $\gamma_{\mathrm{eff}}=1/2$. If one mode is isolated, $\gamma=1$. The twin condition $A^2(\varepsilon)=f^2\,\mathrm{Var}_-(\varepsilon)$ gives
+\begin{equation}
+\Omega^\ast(\varepsilon)=f^2\,\frac{\Omega\,\mathrm{Var}_-(\varepsilon)}{A^2(\varepsilon)}\;\propto\;\varepsilon^{-(2\beta+\gamma_{\mathrm{eff}})}=\varepsilon^{-3/2}\ \text{(many modes)}\ \to\ \varepsilon^{-2}\ \text{(one mode)}.
+\label{eq:omega}
+\end{equation}
+For frozen disorder the response is static, $x_q=-A_q^{-1}F\,\hat\xi_q h$ with $F=\partial_b(\text{drift})$, so the variance involves the \emph{square} of the susceptibility, $\sum_q|(A_q^{-1}F)_u|^2\propto\varepsilon^{-3/2}$ (many modes) or $\varepsilon^{-2}$ (one mode), and
+\begin{equation}
+h^\ast\propto\varepsilon^{5/4}\ \text{to}\ \varepsilon^{3/2},\qquad\text{i.e.}\quad N^\ast\equiv h^{\ast-2}\propto\varepsilon^{-5/2}\ \text{to}\ \varepsilon^{-3}.
+\label{eq:h}
+\end{equation}
+Equations~\eqref{eq:var}--\eqref{eq:h} use only the spectrum of the domain and the measured $A^2(\varepsilon)$; nothing is fitted.
+
+\section{Results}
+
+\subsection{Random kinetics: replication and a negative result}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{rcccccc}\toprule
+& \multicolumn{3}{c}{two species} & \multicolumn{3}{c}{three species, one immobile}\\
+$d$ & Turing & noise peak $\ge2\times$ & $\ge10\times$ & type I & noise peak $\ge2\times$ & type II\\\midrule
+1 & 0 & 0 & 0 & 0.57\% & 0.16\% & 13.8\%\\
+2 & 0.01\% & 0.01\% & 0 & 0.71\% & 0.08\% & 14.8\%\\
+5 & 0.35\% & 0.10\% & 0.007\% & 1.18\% & 0.08\% & 15.0\%\\
+10 & 0.98\% & 0.32\% & 0.04\% & 2.19\% & 0.32\% & 14.7\%\\
+20 & 2.08\% & 0.94\% & 0.13\% & & & \\
+50 & 4.15\% & 2.29\% & 0.31\% & & & \\
+100 & 5.87\% & 2.84\% & 0.41\% & 5.85\% & 2.64\% & 15.5\%\\\bottomrule
+\end{tabular}
+\caption{Shares of stable random kinetics that pattern. Noise-peak columns count only sets without a deterministic instability.}
+\label{tab:atlas}
+\end{table}
+
+Table~\ref{tab:atlas} and Fig.~\ref{fig:atlas} reproduce the absence of two-species Turing instabilities at $d=1$ and their slow growth with $d$~\cite{HaasGoldstein2021}, and the equal-diffusivity patterns allowed by an immobile species~\cite{Marcon2016}, most of which are type II~\cite{Shaberi2024} (Replicated). Noise-driven peaks with contrast $\ge2$ add 30--55\% to the deterministic share where $d\ge10$, those with contrast $\ge10$ add 2--8\%, and at $d\le2$ they add essentially nothing for two species. Noise-patterned sets are strongly non-normal (median Henrici departure 0.81--0.90 against 0.53--0.57 for non-patterning sets), consistent with~\cite{Biancalani2017}. \emph{Negative:} white intrinsic noise does not rescue random kinetics at small $d$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/t01_atlas.png}
+\caption{Share of stable random kinetics with a deterministic Turing instability (blue) or a noise-driven structure-factor peak only (orange), against the diffusion ratio.}
+\label{fig:atlas}
+\end{figure}
+
+\subsection{Robustness under jitter}
+
+Under 10\% jitter the share of two-species Turing sets that remain Turing is 46\%, 66\%, 75\%, 83\% and 85\% at $d=5,10,20,50,100$; noise-patterned sets keep their peak only 6--36\% of the time. Law~\eqref{eq:law} predicts the per-set survival with mean absolute error 0.067, 0.053, 0.045, 0.032, 0.027 and correlation 0.85, 0.93, 0.96, 0.97, 0.97 (Fig.~\ref{fig:law}). The diffusive margin alone systematically over-predicts survival: at small $d$ jitter destroys patterns mainly by changing the sign of $\det J$ or $\mathrm{tr}\,J$, because Turing kinetics must lie close to the boundary of kinetic stability. The law is an elementary first-order estimate; the identification of the binding constraint is the Measured result.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/t03_margin_law.png}
+\caption{Predicted against measured survival under 10\% jitter, one point per kinetic set. Left: law~\eqref{eq:law}. Right: the diffusive margin alone.}
+\label{fig:law}
+\end{figure}
+
+\subsection{Onset size under intrinsic noise}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lcccc}\toprule
+domain & $\nu$ (sim., $f=4$) & $\nu$ ($f=2$) & $\nu$ (spectral, no fit) & $\Omega^\ast$ at $\varepsilon=0.02$ / $0.12$\\\midrule
+ring, 256 sites & 1.55 & 1.56 & 1.55 & 3{,}500 / 230\\
+ring, 32 sites & 1.62 & 1.61 & 1.63 & 4{,}200 / 240\\
+ER network, 296 nodes & 3.76 & 5.8 & 0.99 & 280{,}000 / 57\\\bottomrule
+\end{tabular}
+\caption{Fitted exponents $\Omega^\ast\propto\varepsilon^{-\nu}$ over $0.02\le\varepsilon\le0.3$.}
+\label{tab:omega}
+\end{table}
+
+On both rings the linear-noise variance~\eqref{eq:var} agrees with simulation within 1--7\% at every $\varepsilon$, and the spectral prediction~\eqref{eq:omega} reproduces every simulated $\Omega^\ast$ within 10\% (Table~\ref{tab:omega}, Fig.~\ref{fig:omega}). The local exponent $\gamma_{\mathrm{eff}}(\varepsilon)=-d\ln(\Omega\mathrm{Var}_-)/d\ln\varepsilon$ computed from the spectrum is $0.50\pm0.01$ for the 256-site ring over $0.002<\varepsilon<0.05$ and rises to 0.9 for the 32-site ring at $\varepsilon=10^{-3}$, the predicted crossover to a single mode (Fig.~\ref{fig:gamma}); at larger $\varepsilon$ the band leaves the quadratic regime and $\gamma_{\mathrm{eff}}$ rises again. The measured $\nu=1.55$--$1.62$ is therefore $2\beta+\gamma_{\mathrm{eff}}$ evaluated over the fitted range (Candidate-new).
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.8\linewidth]{figs/t05_onset_size.png}
+\caption{Onset copy number from the twin test (dots) and the spectral prediction~\eqref{eq:omega} (lines, no fitted constant).}
+\label{fig:omega}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.75\linewidth]{figs/t06_gamma_crossover.png}
+\caption{Effective susceptibility exponent from the spectral sum~\eqref{eq:var}.}
+\label{fig:gamma}
+\end{figure}
+
+\subsection{Frozen heterogeneity}
+
+Frozen spread in $b$ gives $h^\ast\propto\varepsilon^{1.52}$ (32 sites) and $\varepsilon^{1.44}$ (256 sites), with static-response predictions $\varepsilon^{1.42}$ and $\varepsilon^{1.35}$ that lie within 20\% of every simulated point (Fig.~\ref{fig:h}). Values: $h^\ast=0.26\%,\,3.7\%,\,16\%$ (32 sites) and $0.36\%,\,4.2\%,\,18\%$ (256 sites) at $\varepsilon=0.02,\,0.12,\,0.3$. The exponents lie between the limits of Eq.~\eqref{eq:h}; the static sum converges to its many-mode limit more slowly than the noise sum, so the 256-site ring has not reached $5/4$ in this range (Candidate-new). In onset-size language $N^\ast\propto\varepsilon^{-2.9}$ to $\varepsilon^{-3.0}$: frozen differences between cells blur the onset far more strongly than intrinsic noise.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.8\linewidth]{figs/t08_heterogeneity.png}
+\caption{Largest tolerable frozen spread $h^\ast$ (dots) and the static-response prediction (lines).}
+\label{fig:h}
+\end{figure}
+
+\subsection{Subcritical onset on a random network}
+
+On the Erd\H{o}s--R\'enyi network the simulated variance below threshold exceeds Eq.~\eqref{eq:var} by up to 800 times at $\varepsilon=0.02$, while the two agree for $\varepsilon\ge0.08$. Deterministic runs explain this (Fig.~\ref{fig:hyst}): started from a large random state, the network settles into a patterned state at $1\%$, $2\%$, $3.5\%$ and $5\%$ below threshold (final variance $0.36$, $0.31$, $0.20$, $0.12$; 251, 252, 223 and 155 of 296 nodes displaced by more than 0.1), but returns to the uniform state at $7\%$ and beyond; started near the uniform state it stays uniform. On the 256-site ring no patterned state survives below threshold from either start. The network onset is subcritical and hysteretic, as found for network Turing patterns by Nakao and Mikhailov~\cite{NakaoMikhailov2010} (Replicated; the 5--7\% window is Measured). Noise nucleates the patterned branch below threshold, so the twin test and Eq.~\eqref{eq:omega} do not apply.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.75\linewidth]{figs/t10_hysteresis.png}
+\caption{Final pattern variance below the linear threshold from a large (solid) and a tiny (dashed) initial perturbation.}
+\label{fig:hyst}
+\end{figure}
+
+\section{Discussion}
+
+The robustness problem has two faces. The first, the size of Turing space, is not solved by intrinsic noise for random kinetics: noise-driven patterns appear where deterministic ones already exist, and require strong non-normality~\cite{Biancalani2017}. The second face, the sharpness of the onset, obeys simple scaling laws. Intrinsic noise blurs the onset mildly ($\Omega^\ast\propto\varepsilon^{-3/2}$; a few hundred molecules per site resolve a pattern 10\% past threshold), while frozen heterogeneity blurs it strongly ($h^\ast\propto\varepsilon^{5/4\ldots3/2}$). Both laws follow from the onset rule $N^\ast\propto\varepsilon^{-(2\beta+\gamma)}$ of the companion emergence study~\cite{SulaimanEmergence} once $\gamma$ is replaced by the shell exponent $1/2$ or, for frozen disorder, by the exponent of the squared susceptibility.
+
+A tissue is closer to a network of cells than to a uniform line. The subcritical onset we measure on a random network suggests (Hypothesis) that patterns can be more robust than linear theory implies: once formed, they persist below the threshold at which they could form, and noise supplies the nucleation. Testing this needs real data: pattern contrast against distance from threshold in synthetic stochastic Turing colonies~\cite{Karig2018}, and the dependence of the bistable window on degree heterogeneity.
+
+\paragraph{Limitations.} One kinetic model (Brusselator) for the onset laws; one-dimensional rings and one network realisation; white noise for the atlas; no growing domains; no comparison with experimental images yet. The margin law is first-order and two-species only.
+
+\paragraph{Code and data.} \texttt{nprime turing} in \url{https://github.com/nihalunfc/nprime} regenerates every number and figure (about 25 minutes on four cores); write-up \texttt{docs/research/TURING.md}, numbers \texttt{docs/results/T2\_turing.json}. Plain-language page: \url{https://nihalsulaiman.com/n-prime/turing/}.
+
+\begin{thebibliography}{99}\small
+\bibitem{Turing1952} A.~M. Turing, The chemical basis of morphogenesis, \emph{Phil. Trans. R. Soc. Lond. B} 237, 37 (1952).
+\bibitem{GiererMeinhardt1972} A.~Gierer and H.~Meinhardt, A theory of biological pattern formation, \emph{Kybernetik} 12, 30 (1972).
+\bibitem{Brazovskii1975} S.~A. Brazovskii, Phase transition of an isotropic system to a nonuniform state, \emph{Sov. Phys. JETP} 41, 85 (1975).
+\bibitem{SwiftHohenberg1977} J.~Swift and P.~C. Hohenberg, Hydrodynamic fluctuations at the convective instability, \emph{Phys. Rev. A} 15, 319 (1977).
+\bibitem{Crampin1999} E.~J. Crampin, E.~A. Gaffney and P.~K. Maini, Reaction and diffusion on growing domains: scenarios for robust pattern formation, \emph{Bull. Math. Biol.} 61, 1093 (1999).
+\bibitem{Page2005} K.~M. Page, P.~K. Maini and N.~A.~M. Monk, Complex pattern formation in reaction--diffusion systems with spatially varying parameters, \emph{Physica D} 202, 95 (2005).
+\bibitem{ButlerGoldenfeld2009} T.~Butler and N.~Goldenfeld, Robust ecological pattern formation induced by demographic noise, \emph{Phys. Rev. E} 80, 030902 (2009).
+\bibitem{ButlerGoldenfeld2011} T.~Butler and N.~Goldenfeld, Fluctuation-driven Turing patterns, \emph{Phys. Rev. E} 84, 011112 (2011).
+\bibitem{Biancalani2010} T.~Biancalani, D.~Fanelli and F.~Di~Patti, Stochastic Turing patterns in the Brusselator model, \emph{Phys. Rev. E} 81, 046215 (2010).
+\bibitem{NakaoMikhailov2010} H.~Nakao and A.~S. Mikhailov, Turing patterns in network-organized activator--inhibitor systems, \emph{Nature Phys.} 6, 544 (2010).
+\bibitem{KondoMiura2010} S.~Kondo and T.~Miura, Reaction--diffusion model as a framework for understanding biological pattern formation, \emph{Science} 329, 1616 (2010).
+\bibitem{Woolley2011} T.~E. Woolley, R.~E. Baker, E.~A. Gaffney and P.~K. Maini, Stochastic reaction and diffusion on growing domains: understanding the breakdown of robust pattern formation, \emph{Phys. Rev. E} 84, 046216 (2011).
+\bibitem{Maini2012} P.~K. Maini, T.~E. Woolley, R.~E. Baker, E.~A. Gaffney and S.~S. Lee, Turing's model for biological pattern formation and the robustness problem, \emph{Interface Focus} 2, 487 (2012).
+\bibitem{Asllani2014} M.~Asllani, J.~D. Challenger, F.~S. Pavone, L.~Sacconi and D.~Fanelli, The theory of pattern formation on directed networks, \emph{Nat. Commun.} 5, 4517 (2014).
+\bibitem{Raspopovic2014} J.~Raspopovic, L.~Marcon, L.~Russo and J.~Sharpe, Digit patterning is controlled by a Bmp-Sox9-Wnt Turing network modulated by morphogen gradients, \emph{Science} 345, 566 (2014).
+\bibitem{Marcon2016} L.~Marcon, X.~Diego, J.~Sharpe and P.~M\"uller, High-throughput mathematical analysis identifies Turing networks for patterning with equally diffusing signals, \emph{eLife} 5, e14022 (2016).
+\bibitem{Biancalani2017} T.~Biancalani, F.~Jafarpour and N.~Goldenfeld, Giant amplification of noise in fluctuation-induced pattern formation, \emph{Phys. Rev. Lett.} 118, 018101 (2017).
+\bibitem{Karig2018} D.~Karig, K.~M. Martini, T.~Lu, N.~A. DeLateur, N.~Goldenfeld and R.~Weiss, Stochastic Turing patterns in a synthetic bacterial population, \emph{Proc. Natl. Acad. Sci. USA} 115, 6572 (2018).
+\bibitem{Diego2018} X.~Diego, L.~Marcon, P.~M\"uller and J.~Sharpe, Key features of Turing systems are determined purely by network topology, \emph{Phys. Rev. X} 8, 021071 (2018).
+\bibitem{Scholes2019} N.~S. Scholes, D.~Schnoerr, M.~Isalan and M.~P.~H. Stumpf, A comprehensive network atlas reveals that Turing patterns are common but not robust, \emph{Cell Systems} 9, 243 (2019).
+\bibitem{Krause2020} A.~L. Krause, V.~Klika, T.~E. Woolley and E.~A. Gaffney, From one pattern into another: analysis of Turing patterns in heterogeneous domains via WKBJ, \emph{J. R. Soc. Interface} 17, 20190621 (2020).
+\bibitem{HaasGoldstein2021} P.~A. Haas and R.~E. Goldstein, Turing's diffusive threshold in random reaction--diffusion systems, \emph{Phys. Rev. Lett.} 126, 238101 (2021).
+\bibitem{Vittadello2021} S.~T. Vittadello, T.~Leyshon, D.~Schnoerr and M.~P.~H. Stumpf, Turing pattern design principles and their robustness, \emph{Phil. Trans. R. Soc. A} 379, 20200272 (2021).
+\bibitem{Shaberi2024} H.~S. Ahmad Shaberi, A.~Kappassov, A.~Matas-Gil and R.~G. Endres, Optimal network sizes for most robust Turing patterns, arXiv:2410.11513 (2024).
+\bibitem{SulaimanEmergence} N.~V. Sulaiman, When does a crowd become more than its members? Onset size of emergence, N~Prime study (2026), \url{https://nihalsulaiman.com/n-prime/emergence/}.
+\end{thebibliography}
+\end{document}

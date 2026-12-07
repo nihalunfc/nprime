@@ -16,6 +16,7 @@ dependencies = ["numpy>=1.26", "numba>=0.59", "pillow>=10", "matplotlib>=3.8", "
 dev = ["pytest>=8"]
 tda = ["ripser>=0.6"]
 turb = ["h5py>=3.10", "requests>=2.31"]
+hodge = ["PyNormaliz>=2.17"]
 [project.scripts]
 nprime = "nprime.cli:main"
 [project.urls]

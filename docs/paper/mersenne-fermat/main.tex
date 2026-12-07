@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{heuristic}{Heuristic}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\input{numbers.tex}
+
+\title{Testing the Mersenne and Fermat prime heuristics:\\ a sharper per-exponent model, two factor laws,\\ and the divisor structure of $p-1$}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two classical open problems, whether there are infinitely many Mersenne primes $2^p-1$ and whether any Fermat number $2^{2^m}+1$ beyond $F_4=65537$ is prime, are governed in practice by probabilistic heuristics. We test these heuristics against all current data in a study whose tests and decision rules were fixed and published before any computation. (i)~The Lenstra--Pomerance--Wagstaff law, under which $\log_2 p$ over Mersenne prime exponents is a Poisson process of rate $e^\gamma\approx1.78$, fits: the 39 exponents in the completely verified range $[500,84{,}267{,}107)$ give a rate of \numrate{} (95\% interval \numrateLo--\numrateHi), the spacings are consistent with exponential ($p=\numksP$), and the same law fits Wagstaff primes $(2^p+1)/3$ from our own scan. (ii)~We confirm the two $1/k$ factor laws on complete censuses: \nummsixObs{} prime divisors $q=2kp+1<2^{32}$ of $M_p$ for \nummsixNp{} exponents against \nummsixExp{} predicted (ratio \nummsixRatio), and \numfoneObs{} Fermat divisors $k\cdot2^n+1$ ($k<8192$, $n\le600$) against \numfoneExp{} predicted, with $n-m-2$ geometric of ratio $1/2$ as predicted. (iii)~We write down the exact per-exponent form of the sieve argument behind Wagstaff's mod-4 rule, conditioning on which numbers $2kp+1$, $k\le1000$, are prime. On today's 40 large exponents it carries no information beyond Euler's $k=1$ theorem, and we show the data cannot yet distinguish it. (iv)~We replicate the recently reported excess of divisors of $p-1$ among Mersenne exponents (mean percentile \numpctObs{} against \numpctNull, $p=\numpctP$), show that the sieve does not explain it, and find in exploratory analysis that it is carried by the power of $2$ dividing $p-1$. (v)~For Fermat primes, the sieve heuristic conditioned on known factor searches gives an expected \numftwoSieve{} new Fermat primes, \numftwoRatio{} times the Boklan--Conway bound; both are negligible. Code and data are open.
+\end{abstract}
+
+\section{Introduction}
+
+Since Euclid, Mersenne primes $M_p=2^p-1$ have been tied to even perfect numbers, and since Gauss, Fermat primes $F_m=2^{2^m}+1$ to ruler-and-compass constructions. Fifty-two Mersenne primes are known, the largest $M_{136279841}$, found by the Great Internet Mersenne Prime Search (GIMPS) in October 2024~\citep{GIMPS}; only five Fermat primes are known, $F_0,\dots,F_4$, and $F_5,\dots,F_{32}$ are known to be composite~\citep{Keller,KLS2001}. Whether either list is infinite or complete is open, and no current method gives a proof either way.
+
+What exists is a body of heuristics. Gillies~\citep{Gillies1964}, then Lenstra, Pomerance and Wagstaff~\citep{Pomerance1981,Wagstaff1983}, argued that the number of Mersenne primes with exponent $p\le x$ grows like $(e^\gamma/\ln2)\ln x$, so that there are infinitely many. Wagstaff~\citep{Wagstaff1983} refined the argument with the residue of $p$ mod $4$. For Fermat numbers, the analogous argument predicts finitely many primes, and Boklan and Conway~\citep{BoklanConway2017} bounded the expected number of new ones by about $10^{-9}$. Underneath both lie factor laws: a prime $q=2kp+1$ with $q\equiv\pm1\pmod8$ divides $M_p$ with probability $1/k$, and a prime $k\cdot2^n+1$ divides some Fermat number with probability $1/k$~\citep{DubnerKeller1995}. Recently, Dom\'inguez~\citep{Dominguez2026} reported that Mersenne exponents have more divisors of $p-1$ than nearby primes, and Wagstaff returned to Mersenne conjectures~\citep{Wagstaff2025}.
+
+This paper puts these statements through one pre-registered battery of tests. The pre-registration~\citep{NPrimeU1} was committed before any test ran and states every test and its decision rule; deviations are reported in Section~\ref{sec:deviations}. We claim no proof. We report which heuristics the data support, one sharper heuristic that the data cannot yet support, one replicated anomaly, and what it is made of.
+
+\section{Data and computation}
+
+\paragraph{Mersenne.} The 52 known exponents~\citep{GIMPS}. On 7 December 2026 GIMPS reported every exponent below $84{,}267{,}107$ tested and verified, and every exponent below $143{,}161{,}703$ tested at least once; the list is complete below the first bound. Our Lucas--Lehmer run reproduces the list for $p\le5000$. Primes up to $1.44\times10^8$ come from a segmented sieve.
+
+\paragraph{Fermat.} Status from Keller's tables~\citep{Keller}: $F_5$--$F_{32}$ composite; $F_{33}$ the smallest of unknown character; prime factors known for $m=36,\dots,39,42,43$; and, in the 2001 version of the tables, every odd $k<1.1\times10^{12}$ tested for $k\cdot2^n+1$ with $n\le44$. Later searches went further; we use the 2001 limit as a conservative floor, and our estimate depends on it only through $\log_2$ of the search bound.
+
+\paragraph{Own computations.} Complete trial division of $M_p$ by every $q=2kp+1<2^{32}$ for the \nummsixNp{} primes $p\in[1000,100000)$ (Numba, small-prime sieve on $k$, exact modular exponentiation); a complete census of primes $k\cdot2^n+1$, $k$ odd $<8192$, $3\le n\le600$ (\numfonePrimes{} primes; sieve by primes below 3000, then GMP primality tests), each tested for $2^{2^j}\equiv-1$; and a PRP scan of $(2^p+1)/3$ for every odd prime $p<12{,}500$, which returns exactly the known Wagstaff exponents up to $12391$. Everything runs in about three minutes on four cores (\texttt{nprime mersenne}~\citep{NPrimeCode}).
+
+\section{Models}
+
+\begin{heuristic}[W0, Lenstra--Pomerance--Wagstaff]
+$\Pr(M_p\text{ prime})\approx e^\gamma\log_2(2p)/p$. Summed over primes $p$, the exponents form, in the variable $\log_2p$, a Poisson process of rate $e^\gamma$.
+\end{heuristic}
+
+\begin{heuristic}[W4, Wagstaff 1983]
+$\Pr(M_p\text{ prime})\approx e^\gamma\log_2(ap)/p$ with $a=2$ if $p\equiv3\pmod4$ and $a=6$ if $p\equiv1\pmod4$.
+\end{heuristic}
+
+Both rest on the same sieve. Every prime divisor of $M_p$ has the form $q=2kp+1$ with $q\equiv\pm1\pmod8$. If $q$ is such a prime, $2$ is a quadratic residue mod $q$, its order divides $(q-1)/2=kp$, and treating $2$ as a random element of the subgroup of order $kp$ gives
+\begin{equation}
+\Pr(q\mid M_p)=\frac{\#\{x: x^p=1\}}{kp}=\frac1k.\label{eq:onek}
+\end{equation}
+For $k=1$ this is a theorem: if $p\equiv3\pmod4$ and $2p+1$ is prime, then $2p+1$ divides $M_p$ (Euler). W4's constant $a$ averages that theorem over $p$.
+
+\begin{heuristic}[$S_K$, this paper]
+\[
+\Pr(M_p\text{ prime})\ \propto\ \prod_{\substack{k\le K\\ q=2kp+1\text{ prime}\\ q\equiv\pm1\ (8)}}\Bigl(1-\frac1k\Bigr),
+\]
+normalised to the W0 mean among primes of the same size. $S_K$ uses only the primality of the numbers $2kp+1$, never any divisibility of $M_p$; it is what the sieve argument says for one particular $p$, before averaging. We take $K=1000$.
+\end{heuristic}
+
+For Fermat numbers, a prime $p=k\cdot2^n+1$ ($k$ odd, $n\ge3$) has $2$ as a quadratic residue, and the same argument in the cyclic group of order $k2^{n-1}$ gives
+\begin{equation}
+\Pr\bigl(p\mid F_m\bigr)=\frac{2^{m+1-n}}{k}\quad(m\le n-2),\qquad \Pr\bigl(p\mid\text{some }F_m\bigr)=\frac1k,\label{eq:fermatlaw}
+\end{equation}
+so $n-m-2$ is geometric with ratio $1/2$. The divisor weight $2^{m+1}/(p-1)$ on primes $p\equiv1\pmod{2^{m+2}}$ matches the weight $1/p$ of a random integer, and Mertens' theorem then gives
+\begin{equation}
+\Pr(F_m\text{ prime}\mid\text{no factor below }B)\approx\frac{e^\gamma\log_2B}{2^m},\qquad B\ge2^{m+2}.\label{eq:fermatprime}
+\end{equation}
+
+\section{Results}
+
+\subsection{The rate of Mersenne primes (M1, M2, M3)}
+
+In the completely verified range $[500,84{,}267{,}107)$ there are \numnBig{} exponents. Summing W4 over every prime in the range gives \numeWfour{} expected ($p=\numpWfour$), and the maximum-likelihood rate is \numrate{} per doubling of $p$, with 95\% interval \numrateLo--\numrateHi{} containing $e^\gamma=1.78$ (Figure~\ref{fig:staircase}). The spacings of $\log_2p$ are consistent with exponential (Lilliefors-type Kolmogorov--Smirnov by Monte Carlo, $p=\numksP$; Figure~\ref{fig:spacings}), and the counts per octave are, if anything, slightly under-dispersed (index \numdisp, $p=\numdispP$). Of the \numnOdd{} exponents, \numnOne{} are $\equiv1\pmod4$ against \numeOne{} predicted by W4 ($p=\numpOne$): an excess, not significant. The same rate fits Wagstaff primes: \numwagN{} exponents in $[100,12500)$ against \numwagE{} expected, rate \numwagRate{} (interval \numwagLo--\numwagHi, $p=\numwagP$).
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.8\linewidth]{figs/u01_staircase.pdf}
+\caption{Mersenne prime exponents $p\ge521$ against the Lenstra--Pomerance--Wagstaff law. The late cluster ($2^{24}$--$2^{26.3}$) stays inside the 95\% band.}\label{fig:staircase}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.48\linewidth]{figs/u02_spacings.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{figs/u05_fermat_excess.pdf}
+\caption{Left: spacings of $\log_2p$ against the exponential law. Right: for Fermat divisors $k\cdot2^n+1\mid F_m$ in our census, $n-m-2$ against the geometric law~\eqref{eq:fermatlaw}.}\label{fig:spacings}
+\end{figure}
+
+\subsection{The two factor laws (M6, F1)}
+
+For the \nummsixNp{} exponents $p\in[1000,100000)$ we found every prime divisor $q=2kp+1<2^{32}$ of $M_p$: \nummsixObs{} divisors against $\sum1/k=\nummsixExp$ over the eligible primes $q$ (ratio \nummsixRatio, $z=\nummsixZ$). Every decade of $k$ agrees within $\nummsixMaxZ\sigma$, and no divisor lies in the excluded classes $\pm3\pmod8$ (Figure~\ref{fig:laws}). \nummsixFrac\% of these $M_p$ have a divisor below $2^{32}$.
+
+The Fermat census found \numfoneObs{} divisors against \numfoneExp{} expected ($p=\numfoneP$), uniformly across $k$, and the distribution of $n-m-2$ matches the geometric law ($\chi^2=\numfoneChi$, $p=\numfoneChiP$; Figure~\ref{fig:spacings}). It recovers, among others, $641=5\cdot2^7+1\mid F_5$, $7\cdot2^{14}+1\mid F_{12}$, $13\cdot2^{20}+1\mid F_{18}$ and $5\cdot2^{39}+1\mid F_{36}$. As far as we know, the $1/k$ law of Dubner and Keller has not previously been checked against a complete census in this form; the Mersenne law~\eqref{eq:onek} is standard~\citep{Wagstaff1983,CrandallPomerance2005}.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.9\linewidth]{figs/u04_factor_laws.pdf}
+\caption{Observed over predicted divisor counts by range of $k$, with 95\% Poisson intervals. Left: $q=2kp+1\mid M_p$. Right: $k\cdot2^n+1\mid F_m$.}\label{fig:laws}
+\end{figure}
+
+\subsection{A sharper per-exponent heuristic (M4)}
+
+For each of the 40 exponents $p\ge521$ we drew up to 400 random primes within $\pm20\%$ of $p$ and computed $S_K$ for all of them. The pre-registered statistic, the summed log-likelihood gain of $S_K$ over W4 on the true exponents, is $1.65$ nats, with Monte Carlo $p=0.048$ if W4 is true. This meets the pre-registered rule, but the decomposition shows why: the whole gain is Euler's $k=1$ theorem, which $S_K$ applies exactly and W4 only on average. The part due to $k=2,\dots,1000$ is \numgainObs{} nats, against \numgainNull{}$\pm$\numgainNullSd{} if those $k$ carry no information and \numgainAlt{} if $S_K$ were the truth ($p=\numgainP$; Figure~\ref{fig:sharper}, left). The two hypotheses differ by about one standard deviation for 40 exponents, so roughly four times as many would be needed to separate them at three standard deviations. $S_K$ is a correct consequence of~\eqref{eq:onek}; on present data it is neither supported nor refuted beyond $k=1$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.95\linewidth]{figs/u03_sharper.pdf}
+\caption{Left: log-likelihood gain from $k=2,\dots,1000$ in $S_K$ on the 40 exponents (red) against simulations in which only Euler's rule matters (grey) and in which $S_K$ is true (green). Right: the mean percentile of $\log\tau(p-1)/\log\log p$; $S_K$ predicts essentially no shift.}\label{fig:sharper}
+\end{figure}
+
+\subsection{The divisors of $p-1$ (M5)}
+
+Dom\'inguez~\citep{Dominguez2026} reported that $S(p)=\log\tau(p-1)/\log\log p$ is larger for Mersenne exponents than for nearby primes. In our matched design (pools within $\pm20\%$, exponents $p\ge521$) the mean percentile of $S(p)$ is \numpctObs{} against \numpctNull{}$\pm$\numpctNullSd{} ($p=\numpctP$), and a matched conditional logit gives $\beta=\numbetaBW\pm\numseBW$ ($p=\numpBW$). The enrichment replicates; since the exponents are the same ones, this is a re-analysis rather than independent confirmation.
+
+We had pre-registered the prediction that the sieve would explain it: a $p$ with many small primes dividing $p-1$ forces some candidates $2kp+1$ to be composite. The prediction failed. $S_K$ predicts a mean percentile of \numpctAlt{}, almost no shift; among random primes $S(p)$ and $\log S_K$ are weakly anti-correlated (Spearman $\rho=\numrho$); and with $S_K$ as offset the effect is unchanged ($\beta=\numbetaBS\pm\numseBS$, $p=\numpBS$).
+
+\paragraph{Exploratory decomposition (not pre-registered).} Splitting $\tau(p-1)$ into its parts (Figure~\ref{fig:residues}), the signal sits in the $2$-adic valuation $v_2(p-1)$ ($\beta=\numbetaVtwo\pm\numseVtwo$ per unit, $p=\numpVtwo$), not in the factor $3$ ($\beta=\numbetaThree$, $p=\numpThree$); with $v_2$ in the model, $S(p)$ drops to $\beta=\numbetaSgivenV\pm\numseSgivenV$. In residue terms, \numobsOneEight{} of the 40 exponents are $\equiv1\pmod8$ against \numexpOneEight{} expected (four-class $\chi^2$ $p=\numpEight$, not significant once the five moduli we looked at are accounted for). No heuristic we know predicts this: the condition $q\equiv\pm1\pmod8$ depends only on $p\bmod4$, and $p\equiv1$ and $p\equiv5\pmod8$ give the same candidate set to first order. We record it as a lead for future exponents, not a finding.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.95\linewidth]{figs/u07_residues.pdf}
+\caption{Left: exponents $p\ge521$ by $p\bmod8$ against the heuristic with Euler's rule applied exactly. Right: conditional-logit coefficients for parts of the divisor structure of $p-1$, one at a time (exploratory).}\label{fig:residues}
+\end{figure}
+
+\subsection{Fermat primes (F2)}
+
+With no search at all, \eqref{eq:fermatprime} gives an expected \numftwoPrior{} Fermat primes among $F_5,\dots,F_{32}$, so the fact that all 28 are composite had probability about \numftwoAllComp{}: unremarkable. For $m\ge33$, excluding the $F_m$ with a known factor and using Keller's 2001 search floor for $m\le42$ and only Lucas' bound $2^{m+2}$ beyond, the expected number of new Fermat primes is \numftwoSieve{}, dominated by $F_{33}$ ($1.6\times10^{-8}$). Boklan and Conway's bound $4/2^m$ summed over the same $m$ gives \numftwoBC{}, a factor \numftwoRatio{} smaller (Figure~\ref{fig:fermat}). The two estimates condition on different facts: Boklan and Conway on the congruence $F_m\equiv1\pmod{2^{2m}}$ that a prime $F_m$ must satisfy among primes $\equiv1\pmod{2^{m+2}}$; \eqref{eq:fermatprime} on the absence of small factors, which raises the probability by $e^\gamma\log_2B$. Both say the same thing in practice: a sixth Fermat prime is not to be expected.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.8\linewidth]{figs/u06_fermat_primes.pdf}
+\caption{Heuristic probability that $F_m$ is prime. Shaded: known composite.}\label{fig:fermat}
+\end{figure}
+
+\subsection{Predictions}
+
+Under W0, the expected number of Mersenne primes with exponent between $143.2$ million (the current tested-once bound) and $200$ million is $0.86$ (a $\numpredTwoE$ chance of at least one), and below $10^9$ it is \numpredBillion. Each new exponent, and each advance of the verified bound, makes M3, M4 and the mod-8 lead testable afresh.
+
+\section{Deviations from the pre-registration}\label{sec:deviations}
+
+The pre-registration described the M1 window $[521,84{,}267{,}107)$ as containing 51 exponents; 51 is the count from $p=2$, and the window contains 39. We report both windows in the data file; the conclusions are the same. For M4 we added the decomposition into $k=1$ and $k\ge2$ and a null in which Euler's rule is applied exactly, because the pre-registered W4 null gives positive probability to exponents that Euler's theorem excludes. Section~4.4's decomposition, the residue tables, the Wagstaff-prime test and the predictions were added after the pre-registration and are labelled as exploratory.
+
+\section{Conclusion}
+
+The classical Mersenne heuristic fits every known exponent, and the factor laws beneath both the Mersenne and Fermat heuristics hold on complete censuses. The sieve argument, written out exactly for each exponent, adds nothing measurable beyond Euler's theorem on present data, and it does not explain the divisor-richness of $p-1$, which replicates and appears to sit in the power of $2$ dividing $p-1$. The heuristic case that there are infinitely many Mersenne primes and no more Fermat primes is unchanged by these tests; none of this is evidence of a proof.
+
+\paragraph{Data and code.}\sloppy\ Repository \url{https://github.com/nihalunfc/nprime}: module \texttt{nprime/mersenne.py}, results file \texttt{docs/results/} \texttt{U1\_mersenne\_fermat.json}, pre-registration \texttt{docs/research/} \texttt{MERSENNE\_FERMAT\_PREREG.md}. Write-up: \url{https://nihalsulaiman.com/n-prime/mersenne-fermat/}.
+
+\begin{thebibliography}{99}
+\bibitem[Baillie and Wagstaff(1980)]{BPSW} R.~Baillie and S.~S.~Wagstaff, Jr., Lucas pseudoprimes, \emph{Math.\ Comp.}\ 35 (1980) 1391--1417.
+\bibitem[Boklan and Conway(2017)]{BoklanConway2017} K.~D.~Boklan and J.~H.~Conway, Expect at most one billionth of a new Fermat prime!, \emph{Math.\ Intelligencer} 39(1) (2017) 3--5; arXiv:1605.01371.
+\bibitem[Crandall and Pomerance(2005)]{CrandallPomerance2005} R.~Crandall and C.~Pomerance, \emph{Prime Numbers: A Computational Perspective}, 2nd ed., Springer, 2005.
+\bibitem[Dom\'inguez(2026)]{Dominguez2026} J.~Dom\'inguez, Divisor structure of $p-1$ in Mersenne prime exponents, arXiv:2603.08994, 2026.
+\bibitem[Dubner and Keller(1995)]{DubnerKeller1995} H.~Dubner and W.~Keller, Factors of generalized Fermat numbers, \emph{Math.\ Comp.}\ 64 (1995) 397--405.
+\bibitem[Gillies(1964)]{Gillies1964} D.~B.~Gillies, Three new Mersenne primes and a statistical theory, \emph{Math.\ Comp.}\ 18 (1964) 93--97.
+\bibitem[GIMPS(2026)]{GIMPS} Great Internet Mersenne Prime Search, \url{https://www.mersenne.org}, milestones read 7 December 2026.
+\bibitem[Keller(1983)]{Keller1983} W.~Keller, Factors of Fermat numbers and large primes of the form $k\cdot2^n+1$, \emph{Math.\ Comp.}\ 41 (1983) 661--673.
+\bibitem[Keller()]{Keller} W.~Keller, Prime factors $k\cdot2^n+1$ of Fermat numbers $F_m$ and complete factoring status, \url{http://www.prothsearch.com/fermat.html}.
+\bibitem[K\v{r}\'i\v{z}ek et~al.(2001)]{KLS2001} M.~K\v{r}\'i\v{z}ek, F.~Luca and L.~Somer, \emph{17 Lectures on Fermat Numbers}, Springer, 2001.
+\bibitem[Pomerance(1981)]{Pomerance1981} C.~Pomerance, Recent developments in primality testing, \emph{Math.\ Intelligencer} 3 (1981) 97--105.
+\bibitem[Wagstaff(1983)]{Wagstaff1983} S.~S.~Wagstaff, Jr., Divisors of Mersenne numbers, \emph{Math.\ Comp.}\ 40 (1983) 385--397.
+\bibitem[Wagstaff(2025)]{Wagstaff2025} S.~S.~Wagstaff, Jr., Two Mersenne prime conjectures, \emph{J.\ Integer Seq.}\ 28 (2025), Article 25.7.2.
+\bibitem[N Prime(2026a)]{NPrimeU1} N.~V.~Sulaiman, Study U1 pre-registration, \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/MERSENNE_FERMAT_PREREG.md}, 7 December 2026.
+\bibitem[N Prime(2026b)]{NPrimeCode} N.~V.~Sulaiman, N Prime: code and data, \url{https://github.com/nihalunfc/nprime}, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -121,6 +121,8 @@ nihal asked to keep anything new and unexpected, even if it has nothing to do wi
    layer. The threshold is computable before training (3 hops for random wiring, 4 for the prime
    graph, 7 for small-world, 348 for local wiring; small-world duly switches on at 8 layers). A sharp onset at a size set by the wiring
    diameter is a concrete, testable instance of "at what scale does a new behaviour appear".
+   Follow-up study: [ONSET.md](ONSET.md) (closed-form onset depth; the prime graph's one-layer lag is due to
+   input placement, not to the graph).
 2. **A universal error plateau in drifting clock sieves.** Whatever the jitter σ, once the clock
    sieve breaks, the share of wrong calls settles at about 12–15%. We have no explanation yet.
 3. **Stability and robustness are different things.** The scale-free network has the best spectral
