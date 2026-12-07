@@ -39,6 +39,9 @@ probability ½: drift μ(θ) = ½ ln(θ/2), which changes sign at **θ_c = 2**.
 | R0 cycle bound | 1,378 cycles, 0 violations of θ^a < 2^L and m < 1/(2^(L/a) − θ) | pass | Proven (elementary) |
 | R1 cycle resonances | count of (a, L)-cycles ∝ δ^−1 below 2^(L/a): slopes −0.99, −1.09, −0.80, −1.04, −0.90 | pass (4 of 5) | Measured, candidate-new |
 | R2 just above 2^(L/a) | 0 cycles of that type | pass | Proven (by R0) |
+| R3 loop law, 17 resonances below 2 (12 new, fixed in advance) | slopes −0.94 to −1.12, all 17 within 15% of −1 | pass | Measured |
+| R4 loop law, 4 resonances above 2 | slopes −0.96 to −1.00, 4 of 4 | pass | Measured |
+| R5 bound and one-sidedness, addendum C | 144,589 loops, 0 violations, 0 loops just above any resonance | pass | Proven (code check) |
 | G1 traffic through node m ∝ N/m, single nodes | slope −0.71 | **fail** | Measured |
 | G1′ same, bin averages | slope −1.053 (needed within 5%) | **fail (marginal)** | Measured |
 | G3 highway tail exponent κ = 2 | 1.65 on m in [10³, 10⁵] | **fail** | Model; follow-up drifts to 1.95–2.1 at m ~ 10⁵–10⁶ |
@@ -97,6 +100,17 @@ unproven beyond the upper bound.
 ![Cycles against θ](../figures/collatz/k05_cycles.jpg)
 
 ![Resonance law](../figures/collatz/k09_resonance.jpg)
+
+**More tests (addendum C, fixed before measuring).** All 17 resonances 2^(L/a) with 1 ≤ L < a ≤ 7 (12 never
+measured before) and four above the tipping point (2^(4/3), 2^(3/2), 2^(5/3), 4), each at δ from 10⁻⁵ to
+10⁻² on both sides, with every start below 10⁶. Because the theorem puts every such loop's smallest odd member
+below 1/δ, these counts are complete, not samples. All 21 fitted exponents lie between 0.94 and 1.12 (pass bar:
+within 15% of 1 for 80% of pairs; met 21 of 21), including the four above θ = 2, where most orbits escape:
+loops are still born at the resonances there. 144,589 loops were classified, none breaks the bound, and none
+appears just above a resonance. The constant C(a, L) = count × δ falls quickly with the loop length a
+(0.5 for a = 1, about 0.09 for a = 2, 0.0006 to 0.005 for a = 7) and, for fixed a, grows with L. Its form is open.
+
+![21 resonances](../figures/collatz/k10_resonances.jpg)
 
 ### 4. Entropy and information (C3, C4)
 
