@@ -1,0 +1,33 @@
+# Study P8: Pillai's conjecture with data — pre-registration
+
+Written and committed **before any count was run** (2026-12-07, 3:45 PM ET). Results go in [PILLAI.md](PILLAI.md); nothing in this file is edited after the run.
+
+Subject: S. S. Pillai (1901–1950). Pillai's conjecture: for every c ≥ 1, a^x − b^y = c has finitely many solutions in integers a, b ≥ 2, x, y ≥ 2; equivalently, gaps between consecutive perfect powers tend to infinity. Quantitative form (Lang, Waldschmidt's survey arXiv:0908.4031, Conj. 3.1): |a^x − b^y| ≥ κ(ε) max(a^x, b^y)^{1−1/x−1/y−ε}. Also Pillai's formula for Waring's g(k).
+
+## Literature checked
+
+- Elkies, *Rational points near curves and small nonzero |x³ − y²| via lattice reduction* (arXiv:math/0005139): heuristic "(δ + o(1)) log X cases of 0 < |x³ − y²| < δ√x with x < X"; complete search x < 3·10¹⁸.
+- Aanderaa, Kristensen, Ruud (Math. Comp. 2018; arXiv:1401.4345): Hall-ratio records, no general-exponent heuristic.
+- Waldschmidt, *Perfect powers: Pillai's works and their developments* (arXiv:0908.4031): conjectures and data; no probabilistic count for general exponents.
+- Bennett–Siksek (arXiv:2110.05553): prime power gaps, x² ± q^α = yⁿ.
+
+None of these states the counting law H2 below for general exponent pairs. It is the natural extension of Elkies' (3,2) heuristic; we test it, we do not claim the heuristic is new.
+
+## Model (fixed now)
+
+For distinct primes p, q and a perfect power A = a^p, the q-th powers near A are spaced q·A^{1−1/q}. Treat A's position between them as uniform. Write e = 1 − 1/p − 1/q and u = |a^p − b^q| / max(a^p, b^q)^e (the Pillai-normalised gap). Then the expected number of pairs with 0 < u ≤ U and max ≤ X is
+
+  **N_{p,q}(X; U) ≈ (2U / (pq)) · ln X + O(1).**
+
+(For (p, q) = (3, 2) this is Elkies' δ log x, since ln X = 3 ln x.) Any pair of distinct perfect powers is a^p vs b^q with p, q prime, and p = q gives gaps ≥ about p·X^{1−1/p}, so this covers every small gap.
+
+## Tests
+
+Search: every pair of primes p < q ≤ 67; iterate the larger-exponent side, compare with the floor and ceiling neighbours on the other side, exact integer arithmetic (Python big ints). Bounds: (2,3) to 10²¹, other pairs to 10⁴⁰ or a 10⁷-term budget, whichever is smaller. Events counted for max ≥ X₀ = 10⁶ only.
+
+- **H1 (census, descriptive).** All c ≤ 10⁴ written as a difference of two perfect powers ≤ 10²¹ (a, b ≥ 2). List the c with none; largest solution per c. Model estimate of solutions missed beyond 10²¹ for c ≤ C: about 2C/√(10⁷) (from the (2,3) pairs). No pass/fail.
+- **H2 (counting law, main test).** For each pair with expected count ≥ 20 at U = 16: observed/expected in [0.85, 1.15] and two-sided Poisson p > 0.01. Pooled over all pairs: observed/expected in [0.95, 1.05]. Within events, u is uniform on [0, U] (KS p > 0.01). Pass if all three hold.
+- **H3 (Pillai gap growth).** m_k = smallest gap between consecutive perfect powers in [2^k, 2^{k+1}). Prediction: slope of ln m_k on ln 2^k over 30 ≤ k < 70 in [0.14, 0.19] (model: 1/6); and m_k / (2^k)^{1/6}, taken over (2,3) pairs, follows an exponential law with rate (ln 2)/3 (KS p > 0.01).
+- **H4 (Pillai's Waring formula, reproduction).** g(k) = 2^k + ⌊(3/2)^k⌋ − 2 holds when 2^k{(3/2)^k} + ⌊(3/2)^k⌋ ≤ 2^k. Check every k ≤ 10⁴ exactly. Known verified far beyond (Kubina–Wunderlich 1990); this is a reproduction, not new.
+
+Labels used in the results: Proven, Known, Reproduced, Numerical (model test), Candidate-new, Unexpected.
