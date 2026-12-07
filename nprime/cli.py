@@ -135,6 +135,13 @@ def main(argv=None):
     rj = sub.add_parser("ramanujan", help="phase 7: Ramanujan's open ends and maths without a known use, every checkable item verified")
     rj.add_argument("--out", default="ramanujan")
     rj.add_argument("--quick", action="store_true")
+    ro = sub.add_parser("ramanujan-open", help="phase 7 follow-up: push the six open Ramanujan problems (tau, L(Delta), Robin, Brocard, parity)")
+    ro.add_argument("--out", default="ramanujan-open")
+    ro.add_argument("--quick", action="store_true")
+    ro.add_argument("--parts", default=None, help="comma list of tau,L,robin,brocard,parity (default all)")
+    rp = sub.add_parser("ramanujan-paper", help="numbers/tables/figures for docs/paper/ramanujan-open from ramanujan-open JSON")
+    rp.add_argument("--results", default="docs/results/R7_ramanujan_open.json")
+    rp.add_argument("--out", default="docs/paper/ramanujan-open")
     cm = sub.add_parser("constmap", help="phase 6 K6: data + viewer for the interactive constants map")
     cm.add_argument("--results", default="constants/results.json", help="results.json from `nprime constants`")
     cm.add_argument("--out", default="constmap")
@@ -287,6 +294,14 @@ def main(argv=None):
         d = run_rj(args.out, quick=args.quick)
         print(f"{len(d['ramanujan'])} Ramanujan items, {len(d['structures'])} structures; "
               f"{d['n_passed']}/{d['n_checks']} checks pass; catalogue.json, results.md, figures in {args.out}/  [{d['seconds']} s]")
+    elif args.cmd == "ramanujan-open":
+        from .ramanujan_open import run as run_ro
+        d = run_ro(args.out, quick=args.quick, parts=args.parts.split(',') if args.parts else None)
+        import json as _j
+        print(_j.dumps({k: (v if not isinstance(v, dict) else {kk: vv for kk, vv in v.items() if kk in ("seconds", "N", "T")}) for k, v in d.items()}))
+    elif args.cmd == "ramanujan-paper":
+        from .paper_ramanujan import run as run_rp
+        print(run_rp(args.results, args.out))
     elif args.cmd == "constmap":
         from .constmap import run as run_constmap
         d = run_constmap(args.results, args.out)
