@@ -30,13 +30,25 @@ The 52 known Mersenne prime exponents (GIMPS; latest 136,279,841, October 2024).
 | W1 | does the same rate fit Wagstaff primes (2^p+1)/3? | own PRP scan of every odd prime p < 12,500 (finds exactly the known list 3 … 12391): 16 exponents in [100, 12500) vs 13.4 expected, rate 2.30 (CI 1.31–3.73), p = 0.55 |
 | P | predictions (rate e^γ per doubling) | expected 0.86 new Mersenne primes between 143.2M and 200M (58% chance of at least one), 5.0 below 10^9, 5.9 between 10^9 and 10^10 |
 
+## Round 2: the mod-8 lead re-tested on fresh data
+
+Pre-registration: [MERSENNE_FERMAT_PREREG2.md](MERSENNE_FERMAT_PREREG2.md), committed 23:02 UTC before the fresh data were generated. Code: `nprime/mersenne_round2.py` (`nprime mersenne-round2`, 35 s on 4 cores). Results: `docs/results/U1b_round2.json`.
+
+| id | data | ≡ 1 (mod 8): observed vs expected | p | mean v2(p−1) vs expected | p |
+|---|---|---|---|---|---|
+| R1 | 29 Wagstaff-prime exponents p ≥ 100 (OEIS A000978, complete below 10^7) | 7 vs 6.2 | 0.43 | 1.69 vs 1.91 | 0.82 |
+| R2 | 34 repunit-prime exponents, bases 3, 5, 6, 7, 10, 11, 12, own PRP scan to ~10^4 bits | 6 vs 7.1 | 0.74 | 1.85 vs 1.88 | 0.55 |
+| R3 | both pooled (63) | 13 vs 13.3 | 0.58 | 1.78 vs 1.89 | 0.77 |
+
+**The lead does not replicate.** The round-1 excess of Mersenne exponents ≡ 1 (mod 8) is most simply a chance fluctuation. Descriptive only (not tested, no correction): 13 of the 29 Wagstaff exponents are ≡ 7 (mod 8) against 7.5 expected, a mirror image with p + 1 in place of p − 1. It would need its own pre-registered test on future Wagstaff primes.
+
 ## What this adds
 
 1. A sharper per-exponent heuristic, written down and tested. It is the exact form of the sieve argument behind Wagstaff's mod-4 rule. On today's data it adds nothing measurable beyond Euler's k = 1 theorem, and a power calculation shows why: the expected gain is about one nat against a spread of about one nat, so roughly four times as many exponents would be needed.
-2. An independent replication of the τ(p−1) enrichment, a test of the natural sieve explanation (which fails), and a decomposition that puts the signal in the power of 2 dividing p − 1, i.e. an excess of exponents ≡ 1 (mod 8). No heuristic we know predicts that: the q ≡ ±1 (mod 8) condition depends on p mod 4 only. With 40 exponents and several moduli tried, it is a lead, not a finding.
+2. An independent replication of the τ(p−1) enrichment, a test of the natural sieve explanation (which fails), and an exploratory decomposition that put the signal in the power of 2 dividing p − 1 (an excess of exponents ≡ 1 mod 8). A pre-registered re-test on 63 fresh exponents (Wagstaff and repunit primes) did not replicate it.
 3. Both 1/k factor laws confirmed on complete censuses (6,374 Mersenne and 53 Fermat divisors), with the geometric law for n − m − 2 confirmed for Fermat divisors.
 4. A side-by-side of the two ways to estimate the chance of a sixth Fermat prime. Both are negligible, but they differ by a factor of about 34 because they condition on different facts: Boklan and Conway on the congruence F_m ≡ 1 (mod 2^{2m}), the sieve estimate on the absence of small factors.
 
 ## Next
 
-Re-run M3, M4 and M5b on each new Mersenne prime (each one adds about 2.5% to the sample); test the mod-8 lead on the Wagstaff-prime exponents and on the Lucas-sequence analogues; replace Keller's 2001 search floor with current FermatSearch limits (the estimate depends only on log2 B).
+Re-run M3, M4 and M5b on each new Mersenne prime (each one adds about 2.5% to the sample); pre-register the Wagstaff ≡ 7 (mod 8) observation for future Wagstaff primes; replace Keller's 2001 search floor with current FermatSearch limits (the estimate depends only on log2 B).

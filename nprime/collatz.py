@@ -728,6 +728,19 @@ def summary(R):
                          passed=sum(f["above"] for f in X["fits"]) == 0)
     if "G_followup" in R:
         out["G_followup"] = R["G_followup"]
+    if "RESC" in R:
+        X = R["RESC"]
+        fb = [f for f in X["fits"] if not f["above_c"] and f["points"] >= 3]
+        fa = [f for f in X["fits"] if f["above_c"] and f["points"] >= 3]
+        okb = [abs(f["slope"] + 1) < 0.15 for f in fb]
+        oka = [abs(f["slope"] + 1) < 0.15 for f in fa]
+        out["R3"] = dict(pairs=len(fb), within_15pct=int(sum(okb)), passed=sum(okb) >= 0.8 * len(fb),
+                         slopes=[(f["a"], f["L"], f["slope"]) for f in fb])
+        out["R4"] = dict(pairs=len(fa), within_15pct=int(sum(oka)), passed=sum(oka) >= 3,
+                         slopes=[(f["a"], f["L"], f["slope"]) for f in fa])
+        out["R5"] = dict(cycles_above=int(sum(f["above"] for f in X["fits"])), checked=X["checked"],
+                         violations=X["violations"], passed=sum(f["above"] for f in X["fits"]) == 0 and X["violations"] == 0)
+        out["R6"] = dict(C=[(f["a"], f["L"], f["C"]) for f in X["fits"]])
     return out
 
 
@@ -807,3 +820,43 @@ def bound_check_family(R):
             n += 1
             v += not bound_ok(a, L, mo, r["theta"])
     return n, v
+
+
+def run_resonance_c(quick=False, log=print):
+    """Addendum C: 21 resonances fixed in advance, delta 1e-5 .. 1e-2, complete counts (n < 1e6)."""
+    from math import gcd
+    t0 = time.time()
+    q = 1 << 20
+    N = 10**5 if quick else 10**6
+    below = [(a, L) for a in range(2, 8) for L in range(1, a) if gcd(a, L) == 1]
+    above = [(3, 4), (2, 3), (3, 5), (1, 2)]
+    deltas = [1e-3, 3e-3, 1e-2] if quick else [1e-5, 3e-5, 1e-4, 3e-4, 1e-3, 3e-3, 1e-2]
+    rows = []
+    viol = checked = 0
+    for a0, L0 in below + above:
+        star = 2.0 ** (L0 / a0)
+        for sgn in (-1, 1):
+            for d in deltas:
+                p = int(round((star + sgn * d) * q)) | 1
+                th = p / q
+                label, dist, first, mins, lens, nc = theta_fates(N, p, q, 10**12, 200000)
+                cnt = 0
+                for m in mins.tolist():
+                    a, L, mo = cycle_type(int(m), p, q)
+                    checked += 1
+                    if not bound_ok(a, L, mo, th):
+                        viol += 1
+                    if a * L0 == L * a0:
+                        cnt += 1
+                rows.append(dict(a=a0, L=L0, star=star, above_c=star > 2, side=sgn, delta=star - th if sgn < 0 else th - star,
+                                 theta=th, cycles=int(nc), resonant=cnt, complete=bool(1.0 / abs(star - th) < N)))
+    fits = []
+    for a0, L0 in below + above:
+        rr = [r for r in rows if r["a"] == a0 and r["L"] == L0 and r["side"] == -1 and r["resonant"] >= 5]
+        sl = float(np.polyfit(np.log([r["delta"] for r in rr]), np.log([r["resonant"] for r in rr]), 1)[0]) if len(rr) >= 3 else float("nan")
+        C = [r["resonant"] * r["delta"] for r in rr]
+        fits.append(dict(a=a0, L=L0, star=2.0 ** (L0 / a0), above_c=2.0 ** (L0 / a0) > 2, points=len(rr), slope=sl,
+                         C=float(np.median(C)) if C else float("nan"),
+                         above=int(sum(r["resonant"] for r in rows if r["a"] == a0 and r["L"] == L0 and r["side"] == 1))))
+    log(f"resonance C {time.time()-t0:.0f} s")
+    return dict(N=N, q=q, rows=rows, fits=fits, checked=checked, violations=viol)

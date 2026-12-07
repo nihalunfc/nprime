@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `nprime shapes --part hu`: hat-tiling hyperuniformity on patches up to 2.55 million tiles with bootstrap error bars (figures t09-t10, `docs/results/shapes/shapes_hu.json`); shapes paper v1.1.
 - Clay track, four problems with data: `nprime clay [--part bsd|sat|ym|hodge]` (BSD on Cremona's tables with own point counts, random 3-SAT and factoring-as-SAT, SU(2)/U(1) lattice gauge, Fermat Hodge counts). Write-ups docs/research/CLAY_*.md, figures docs/figures/clay_*/, results docs/results/clay_*.json, paper draft docs/paper/clay/.
 - Study P8, Pillai's conjecture with data: `nprime pillai` (pre-registered tests, census, counting law, gap growth, occupancy with hold-outs), paper draft in `docs/paper/pillai/`.
 - Study P8 v1.1: hold-out window at c ~ 1e10 (`occupancy_window`), residual figure p05, paper v1.1.

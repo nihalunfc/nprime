@@ -192,6 +192,9 @@ def main(argv=None):
     mf_ = sub.add_parser("mersenne", help="study U1: Mersenne and Fermat prime heuristics (Wagstaff, sharper per-exponent model, 1/k factor laws, Fermat primes)")
     mf_.add_argument("--out", default="mersenne")
     mf_.add_argument("--quick", action="store_true")
+    m2_ = sub.add_parser("mersenne-round2", help="study U1 round 2: re-test of the p = 1 mod 8 lead on Wagstaff and repunit primes")
+    m2_.add_argument("--out", default="mersenne2")
+    m2_.add_argument("--quick", action="store_true")
     mp_ = sub.add_parser("mersenne-paper", help="figures and number macros for the U1 paper")
     mp_.add_argument("--results", default="docs/results/U1_mersenne_fermat.json")
     mp_.add_argument("--out", default="docs/paper/mersenne-fermat")
@@ -223,13 +226,15 @@ def main(argv=None):
     op.add_argument("--quick", action="store_true", help="odd n to 1e7, odd squares to 1e10 (CI)")
     sh = sub.add_parser("shapes", help="phase 7E: physical meaning of unusual shapes (hat/Penrose tilings, E8/Leech, 4D polytopes, knots, exotic spheres)")
     sh.add_argument("--out", default="shapes")
-    sh.add_argument("--part", choices=["all", "tiling", "e8", "poly"], default="all")
+    sh.add_argument("--part", choices=["all", "tiling", "hu", "e8", "poly"], default="all")
     sh.add_argument("--quick", action="store_true")
     rs = sub.add_parser("resist", help="phase 7C: why the primes resist a single useful formula (figures r01-r11)")
     rs.add_argument("--out", default="resist")
     rs.add_argument("--quick", action="store_true")
     zp = sub.add_parser("zetaphys", help="phase 6 K5: every place zeta values / Euler products over primes enter physics, each checked")
     zp.add_argument("--out", default="zetaphys")
+    sd = sub.add_parser("selfdensity", help="self numbers: exact carry-series bounds on the density (Kaprekar round 2)")
+    sd.add_argument("--out", default="selfdensity.json")
     kp = sub.add_parser("kaprekar", help="phase 7: Kaprekar's patterns (6174 in every base, self numbers, Kaprekar numbers), exhaustive checks")
     kp.add_argument("--out", default="kaprekar")
     kp.add_argument("--quick", action="store_true")
@@ -482,6 +487,10 @@ def main(argv=None):
         from .mersenne import run as run_mf
         R = run_mf(args.out, quick=args.quick)
         print(f"U1 done: M6 ratio {R['M6']['ratio']:.4f}, F1 {R['F1']['observed']} vs {R['F1']['expected']:.2f}; mersenne_fermat.json in {args.out}/")
+    elif args.cmd == "mersenne-round2":
+        from .mersenne_round2 import run as run_m2
+        R = run_m2(args.out, quick=args.quick)
+        print(f"R1 p={R['R1']['p_1mod8']:.3f}  R2 p={R['R2']['p_1mod8']:.3f}  R3 p={R['R3']['p_v2']:.3f}; round2.json in {args.out}/")
     elif args.cmd == "mersenne-paper":
         from .paper_mersenne import run as run_mp
         run_mp(args.results, args.out)
@@ -551,13 +560,16 @@ def main(argv=None):
         if args.part in ("all", "tiling"):
             from .shapes_tiling import run as run_t
             run_t(args.out, quick=args.quick)
+        if args.part in ("all", "hu"):
+            from .shapes_hu import run as run_h
+            run_h(args.out, quick=args.quick)
         if args.part in ("all", "e8"):
             from .shapes_e8 import run as run_e
             run_e(args.out, quick=args.quick)
         if args.part in ("all", "poly"):
             from .shapes_poly import run as run_p
             run_p(args.out, quick=args.quick)
-        print(f"figures t01-t08, e01-e08, k01-k08 and shapes_*.json in {args.out}/  [{_t.time()-t0:.0f} s]")
+        print(f"figures t01-t10, e01-e08, k01-k08 and shapes_*.json in {args.out}/  [{_t.time()-t0:.0f} s]")
     elif args.cmd == "practical":
         from .practical import run as run_practical
         r = run_practical(args.out, quick=args.quick)
@@ -587,6 +599,14 @@ def main(argv=None):
         s = run_zp(args.out)
         print(f"{len(s['entries'])} entries, {s['checks_passed']}/{s['checks']} checks pass, primes to 1e8; "
               f"catalogue.json, results.md and figures in {args.out}/  [{s['seconds']} s]")
+    elif args.cmd == "selfdensity":
+        import json as _json
+        from .selfdensity import run as run_sd
+        rows = run_sd()
+        with open(args.out, "w") as fh:
+            _json.dump(rows, fh, indent=1)
+        for r in rows:
+            print(f"base {r['base']}: {r['lower']} <= delta <= {r['upper']}  (formula {r['formula']}, refuted: {r['formula_refuted']})")
     elif args.cmd == "kaprekar":
         from .kaprekar import run as run_kp
         d = run_kp(args.out, quick=args.quick)
@@ -732,6 +752,7 @@ def main(argv=None):
             res.update(CZ.run_extras(quick=args.quick))
             res["RES"] = CZ.run_resonance(quick=args.quick)
             res["R0_family"] = CZ.bound_check_family(res)
+            res["RESC"] = CZ.run_resonance_c(quick=args.quick)
             with open(os.path.join(args.out, "raw.json"), "w") as f:
                 json.dump(res, f)
         with open(os.path.join(args.out, "summary.json"), "w") as f:

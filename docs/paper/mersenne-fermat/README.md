@@ -7,5 +7,5 @@ Nihal Vellaramkallingal Sulaiman (Independent Researcher). Study U1 of N Prime.
 - `main.pdf` – compiled copy.
 - The computation: `nprime mersenne --out DIR` (about 3 minutes on 4 cores; `--quick` for a 10-second check).
 
-arXiv bundle: `tar czf mersenne-fermat-arxiv.tar.gz main.tex numbers.tex figs/*.pdf`.
+Version 1.1 adds round 2 (section 4.5). arXiv bundle: `tar czf mersenne-fermat-arxiv.tar.gz main.tex numbers.tex figs/*.pdf`.
 Suggested categories: primary math.NT.

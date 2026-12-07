@@ -31,3 +31,23 @@ def test_hl_close_to_counts():
     HL = C2 * singular_factor(1_000_000)[n] * hl_integral(2.0 * n)
     r = (G[n] / HL).mean()
     assert abs(r - 1) < 0.005
+
+
+def test_hl_theory_local_algebra_and_sub_poisson():
+    import numpy as np
+    from nprime.goldbach_theory import predicted_fano, q_table
+    ells = [3, 5, 7, 11, 13]
+    M = int(np.prod(ells)); m = np.arange(M)
+    S = np.ones(M)
+    for l in ells:
+        S = np.where(m % l == 0, S * (l - 1) / (l - 2), S)
+    p, pp = 19, 79
+    w = np.ones(M)
+    for l in ells:
+        w *= ((m - p) % l != 0) * ((m - pp) % l != 0) * (l / (l - 1)) ** 2
+    C = np.prod([l * (l - 2) / (l - 1) ** 2 for l in ells])
+    Q = np.prod([l / (l - 1) if (pp - p) % l == 0 else 1 - 1 / ((l - 1) * (l - 2)) for l in ells])
+    assert abs((w / S).mean() - C * Q) < 1e-12
+    F1 = predicted_fano(1e7, 1_000)["F_pred"]
+    F2 = predicted_fano(1e7, 100_000)["F_pred"]
+    assert 0.5 < F2 < F1 < 1.0
