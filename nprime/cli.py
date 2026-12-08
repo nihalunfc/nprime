@@ -15,6 +15,7 @@
   nprime emergence-theory --out g1/      study G1: general theory of emergence (one nat beyond the parts, hierarchies)
   nprime emergence-hierarchy --out g2/   study G3: hierarchy theorem, oscillator threshold, level budget, mouse brain
   nprime brain-onset --cache DIR         study G4: does brain-wide order switch on abruptly under anaesthesia?
+  nprime sleep-time --cache D --g4cache D  study G5: emergence in sleep, and the brain's time count
   nprime emergent-gravity --out g2/      study G2: does gravity pass the emergence test (tensor networks, SYK, causal sets, RG)
   nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
   nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
@@ -425,6 +426,14 @@ def main(argv=None):
     bop = sub.add_parser("brain-onset-figs", help="figures and numbers for study G4")
     bop.add_argument("--results", default="docs/results/G4_brain_onset.json")
     bop.add_argument("--out", default="docs/results/brain_onset")
+    stp = sub.add_parser("sleep-time", help="study G5: emergence in natural sleep and the brain's time count N_T")
+    stp.add_argument("--cache", required=True, help="folder for sleep units/states (.npz; DANDI:000061, 001695)")
+    stp.add_argument("--g4cache", required=True, help="folder of study G4 (.npz; DANDI:000458)")
+    stp.add_argument("--out", default="sleep_time")
+    stp.add_argument("--workers", type=int, default=4)
+    stf = sub.add_parser("sleep-time-figs", help="figures and summary for study G5")
+    stf.add_argument("--results", default="docs/results/G5_sleep_time.json")
+    stf.add_argument("--out", default="docs/results/sleep_time")
     eg = sub.add_parser("emergent-gravity", help="study G2: gravity, spacetime and constants under the one-nat test")
     eg.add_argument("--out", default="emergent_gravity")
     eg.add_argument("--quick", action="store_true", help="small sizes (about a minute), for CI")
@@ -1079,6 +1088,13 @@ def main(argv=None):
     elif args.cmd == "brain-onset-figs":
         from . import brain_onset_figs as BOF
         BOF.build(args.results, args.out)
+    elif args.cmd == "sleep-time":
+        from . import sleep_time as STM
+        STM.run(args.cache, args.g4cache, args.out, workers=args.workers)
+        print(args.out + "/results.json")
+    elif args.cmd == "sleep-time-figs":
+        from . import sleep_time_figs as STF
+        STF.build(args.results, args.out)
     elif args.cmd == "emergent-gravity":
         from . import emergent_gravity as EG
         EG.run(args.out, quick=args.quick, cache=args.cache)
