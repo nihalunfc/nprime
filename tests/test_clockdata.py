@@ -58,3 +58,10 @@ def test_tur_holds_for_model_counter():
     kf, kb = 100.0, 5.0
     r = (kf + kb) / (kf - kb)
     assert r * math.log(kf / kb) >= 2
+
+
+def test_gaussian_counter_two_instants():
+    # the paper's counter reaches N_T = 2 at about 29 nats; N_T -> sqrt(q / 4 pi) for large q
+    q2 = C.q_for_two_instants()
+    assert 28.5 < q2 < 29.7
+    assert abs(C.nt_counter_q(1024.0) / math.sqrt(1024 / (4 * math.pi)) - 1) < 0.05

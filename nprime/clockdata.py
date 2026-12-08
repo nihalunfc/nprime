@@ -185,6 +185,28 @@ def analyse_clock(c, x=None):
     return out
 
 
+def nt_counter_q(q, grid=1500):
+    """Exact N_T of a Gaussian counter X_t ~ N(J t, 2 D t), t uniform on [0, T], as a function of
+    q = J^2 T / D alone (numerical integral; tends to sqrt(q / 4 pi) for large q, 1 at q = 0)."""
+    t = (np.arange(grid) + 0.5) / grid
+    s = np.sqrt(2 * t / q)
+    X = np.linspace(-8 * s.max() - 0.01, 1 + 8 * s.max(), 20000)
+    dx = X[1] - X[0]
+    px = np.zeros_like(X)
+    hc = 0.0
+    for ti, si in zip(t, s):
+        px += np.exp(-0.5 * ((X - ti) / si) ** 2) / (si * math.sqrt(2 * math.pi)) / grid
+        hc += 0.5 * math.log(2 * math.pi * math.e * si * si) / grid
+    m = px > 1e-300
+    return math.exp(-np.sum(px[m] * np.log(px[m])) * dx - hc)
+
+
+def q_for_two_instants():
+    """q = J^2 T / D at which a Gaussian counter first tells two instants apart (N_T = 2)."""
+    from scipy.optimize import brentq
+    return brentq(lambda q: nt_counter_q(q) - 2.0, 5.0, 200.0, xtol=1e-3)
+
+
 # ----------------------------------------------------------------------------- kinesin
 def kinesin_traces(zpath=None):
     """List of (condition, pairs) with pairs = array [[dwell_s, next_step_nm], ...] per trace."""
@@ -244,6 +266,7 @@ def motor_estimates(traces, step=8.0):
 
 def analyse_kinesin(traces, boot=1000, seed=7, dmu=(20.0, 25.0)):
     rng = np.random.default_rng(seed)
+    q2 = q_for_two_instants()
     conds = sorted({c for c, _ in traces})
     rows = []
     for cond in conds:
@@ -258,9 +281,12 @@ def analyse_kinesin(traces, boot=1000, seed=7, dmu=(20.0, 25.0)):
         e.update(condition=cond, n_traces=len(tr), r_ci=[float(np.percentile(bs[:, 0], 2.5)), float(np.percentile(bs[:, 0], 97.5))],
                  r_iid_ci=[float(np.percentile(bs[:, 1], 2.5)), float(np.percentile(bs[:, 1], 97.5))],
                  mean_run_s=float(e["T"] / len(tr)))
-        n_atp = e["v"] * e["mean_run_s"] / 8.0
-        e["NT_mean_run"] = math.sqrt(n_atp / (2 * math.pi * e["r"]))
+        n_atp = e["v"] * e["mean_run_s"] / 8.0              # q = v^2 T / D = 2 n_ATP / r
+        e["ATP_mean_run"] = n_atp
+        e["NT_mean_run"] = nt_counter_q(2 * n_atp / e["r"])
         e["NT_per_sqrt_s"] = math.sqrt(e["v"] / 8.0 / (2 * math.pi * e["r"]))
+        e["ATP_for_two_instants"] = e["r"] * q2 / 2          # ATP hydrolysed before N_T = 2
+        e["kT_for_two_instants"] = [e["ATP_for_two_instants"] * d for d in dmu]
         e["dmu_min_TUR"] = 2.0 / e["r"]                      # k_B T per ATP the TUR demands
         e["eta"] = [2.0 / (e["r"] * d) for d in dmu]         # 4 pi N_T^2 / Sigma for dmu = 20, 25 k_B T
         e["atp"] = "ATPgammaS" not in cond and "ATPyS" not in cond
@@ -283,9 +309,10 @@ def run(out="clocks", quick=False, log=print, skip_kinesin=False):
         for e in rows:
             log(f"kinesin {e['condition']:<18} traces {e['n_traces']:4d} steps {e['n_steps']:5d} v {e['v']:6.1f} nm/s "
                 f"r {e['r']:.2f} [{e['r_ci'][0]:.2f},{e['r_ci'][1]:.2f}] r_iid {e['r_iid']:.2f}  dmu_min {e['dmu_min_TUR']:.2f} kT  "
-                f"N_T(run) {e['NT_mean_run']:.2f}")
+                f"N_T(run) {e['NT_mean_run']:.2f}  ATP for N_T=2 {e['ATP_for_two_instants']:.0f}")
         atp = [e for e in rows if e["atp"]]
-        res["kinesin"] = dict(conditions=rows, n_traces=sum(e["n_traces"] for e in rows),
+        res["kinesin"] = dict(q_two_instants=q_for_two_instants(),
+                              ATP_two_range=[min(e["ATP_for_two_instants"] for e in atp), max(e["ATP_for_two_instants"] for e in atp)],conditions=rows, n_traces=sum(e["n_traces"] for e in rows),
                               n_steps=sum(e["n_steps"] for e in rows),
                               r_range=[min(e["r"] for e in atp), max(e["r"] for e in atp)],
                               dmu_min_max=max(e["dmu_min_TUR"] for e in atp),
@@ -331,4 +358,5 @@ def figures(res, out):
         ax[1].set_title("Kinesin-1 (MINFLUX, Wolff et al. 2023)")
     fig.tight_layout()
     fig.savefig(os.path.join(out, "q1_real_clocks.png"), dpi=160)
+    fig.savefig(os.path.join(out, "fig5_real_clocks.pdf"))
     plt.close(fig)
