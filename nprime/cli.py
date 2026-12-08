@@ -14,6 +14,7 @@
   nprime emergence --out emergence/      at what group size does a collective appear (percolation, sync, cascades, Erdos-Kac)
   nprime emergence-theory --out g1/      study G1: general theory of emergence (one nat beyond the parts, hierarchies)
   nprime emergence-hierarchy --out g2/   study G3: hierarchy theorem, oscillator threshold, level budget, mouse brain
+  nprime brain-onset --cache DIR         study G4: does brain-wide order switch on abruptly under anaesthesia?
   nprime emergent-gravity --out g2/      study G2: does gravity pass the emergence test (tensor networks, SYK, causal sets, RG)
   nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
   nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
@@ -417,6 +418,13 @@ def main(argv=None):
     ghp = sub.add_parser("emergence-hierarchy-paper", help="numbers, tables and figures for the G3 sections of the G1 paper")
     ghp.add_argument("--results", default="docs/results/G3_emergence_hierarchy.json")
     ghp.add_argument("--out", default="docs/paper/emergence-theory")
+    bo = sub.add_parser("brain-onset", help="study G4: pre-registered test of abrupt brain-wide order under anaesthesia (DANDI:000458)")
+    bo.add_argument("--cache", required=True, help="folder for the cached units/epochs (.npz, about 1.5 GB; fetched over HTTP range reads)")
+    bo.add_argument("--out", default="brain_onset")
+    bo.add_argument("--workers", type=int, default=4)
+    bop = sub.add_parser("brain-onset-figs", help="figures and numbers for study G4")
+    bop.add_argument("--results", default="docs/results/G4_brain_onset.json")
+    bop.add_argument("--out", default="docs/results/brain_onset")
     eg = sub.add_parser("emergent-gravity", help="study G2: gravity, spacetime and constants under the one-nat test")
     eg.add_argument("--out", default="emergent_gravity")
     eg.add_argument("--quick", action="store_true", help="small sizes (about a minute), for CI")
@@ -1064,6 +1072,13 @@ def main(argv=None):
     elif args.cmd == "emergence-hierarchy-paper":
         from . import paper_emergence_hierarchy as GHP
         GHP.build(args.results, args.out)
+    elif args.cmd == "brain-onset":
+        from . import brain_onset as BO
+        BO.run(args.cache, args.out, workers=args.workers)
+        print(args.out + "/results.json")
+    elif args.cmd == "brain-onset-figs":
+        from . import brain_onset_figs as BOF
+        BOF.build(args.results, args.out)
     elif args.cmd == "emergent-gravity":
         from . import emergent_gravity as EG
         EG.run(args.out, quick=args.quick, cache=args.cache)

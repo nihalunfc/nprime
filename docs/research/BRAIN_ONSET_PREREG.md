@@ -48,3 +48,12 @@ Overall verdict: the prediction is **supported** if P2, P4, P5 and P6 pass; **pa
 Order of area onsets (cortex vs thalamus vs hippocampus); recovery epoch where present (hysteresis: does order fall at the same place it rose?).
 
 Labels in the results: Pre-registered (pass/fail), Exploratory, Known (prior physiology), Unexpected.
+
+## Amendment A1 (after the first full run, 3:23 PM ET): two implementation fixes, no change of rule
+
+The first run showed two faults in the code, not in the plan. Both are fixed and every number in the results comes from the second run; the first run's verdict table is kept in the results file for comparison.
+
+1. **Dead time.** The awake segment was coded as starting at t = 0, but spike sorting starts 4–57 s later, so the first bins of every session were empty in every neuron. Empty bins are perfectly "correlated" zeros and made some 20 s windows undefined (variance 0). The awake segment now starts 1 s after the first recorded spike, as "stimulus-free time before induction" intended.
+2. **Eligibility for P4.** The code took |b| > 3 SD, and an undefined awake SD (from fault 1) made three sessions eligible by accident. The rule as written is "amplitude b exceeds 3 × the awake SD": a rise. The code now uses the signed b and ignores undefined windows. For P5, "every area with a valid fit" is read as every area whose fitted change, up or down, exceeds 3 awake SD.
+
+Under the first run the overall verdict was "partly supported" (P1, P3, P4 pass; P2, P5, P6 fail).
