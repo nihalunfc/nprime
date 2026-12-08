@@ -15,17 +15,13 @@ for d in (2, 5, 20):
 out['random_ticks'] = a
 
 # (b) Haar random d-level clock, phase reading: E <f ln f> = ln d - Q_d
-th = np.linspace(0, 2*np.pi, 512, endpoint=False)
 b = {}
 for d in (4, 16):
-    E = np.exp(1j*np.outer(th, np.arange(d)))/math.sqrt(d)   # unit vectors e_theta
-    vals = []
-    for _ in range(4000):
-        psi = rng.normal(size=d)+1j*rng.normal(size=d); psi /= np.linalg.norm(psi)
-        f = d*np.abs(E.conj()@psi)**2
-        f = f/f.mean()
-        vals.append(np.mean(f*np.log(np.where(f > 0, f, 1))))
-    vals = np.array(vals)
+    th = np.linspace(0, 2*np.pi, 2048, endpoint=False)
+    E = np.exp(1j*np.outer(th, np.arange(d)))/math.sqrt(d)
+    psi = rng.normal(size=(40000, d))+1j*rng.normal(size=(40000, d)); psi /= np.linalg.norm(psi, axis=1)[:, None]
+    f = d*np.abs(psi@E.conj().T)**2
+    vals = np.mean(f*np.log(np.where(f > 0, f, 1)), 1)
     b[d] = dict(mc=float(vals.mean()), se=float(vals.std()/math.sqrt(len(vals))), exact=math.log(d)-(H(d)-1))
 out['haar_clock'] = b
 
@@ -99,6 +95,20 @@ for _ in range(400):
     if I > Dpi+1e-12: viol += 1
     ratios.append(I/Dpi if Dpi > 0 else 1)
 out['free_energy_price'] = dict(violations=viol, median_ratio=float(np.median(ratios)), max_ratio=float(np.max(ratios)))
+
+# (g) quantum record law: e^E for KMS Gram r^|k-l|
+def eE(N, p):
+    r = math.sqrt(1-p); k = np.arange(N+1)
+    G = r**np.abs(k[:, None]-k[None, :])
+    lam = np.linalg.eigvalsh(G)/(N+1); lam = lam[lam > 1e-15]
+    return math.exp(-np.sum(lam*np.log(lam)))
+out['record_law'] = dict(N1000_p01=eE(1000, 0.1), law=1+1000*0.1,
+                         dephasing={str(gt): eE(3000, 1-math.exp(-2*gt/3000))-1 for gt in (0.1, 1, 5, 20)})
+# (h) resonator ratio and circadian counts (closed forms)
+Q, w, E_, T_, kB = 50.0, 2.0, 3.0, 1.5, 1.0
+Dphi = w*kB*T_/(4*Q*E_); sig = w*E_/(Q*T_)
+out['resonator_ratio_over_2Q'] = math.sqrt((w**2/Dphi)/(sig/kB))/(2*Q)
+out['circadian_counter'] = {str(T): math.sqrt(math.pi*T*166) for T in (1, 10)}
 
 json.dump(out, open(__file__.replace('.py', '.json'), 'w'), indent=1, default=float)
 print(json.dumps(out, indent=1, default=float))
