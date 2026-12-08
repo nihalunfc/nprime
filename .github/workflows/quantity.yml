@@ -20,7 +20,7 @@ jobs:
           nprime quantity-paper --results /tmp/q1/results.json --out /tmp/q1p
           nprime time-second-law --quick --out /tmp/q1b2
       - run: pytest -q tests/test_quantum_clock.py
-      - name: Study Q1b (quantum clocks) quick run
+      - name: Study Q1c (quantum clocks) quick run
         run: nprime qclock --quick --out /tmp/q1bq
       - name: Study Q1b (prime clock rate) quick run and paper inputs
         run: |

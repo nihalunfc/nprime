@@ -95,7 +95,7 @@ def main(argv=None):
     qc.add_argument("--out", default="clocks")
     qc.add_argument("--quick", action="store_true", help="fewer bootstrap samples")
     qc.add_argument("--skip-kinesin", action="store_true", help="clocks only (no Zenodo download)")
-    qq = sub.add_parser("qclock", help="study Q1b: quantity of time for quantum clocks (ceiling, ideal clock, Page-Wootters deficit)")
+    qq = sub.add_parser("qclock", help="study Q1c: quantity of time for quantum clocks (ceiling, ideal clock, Page-Wootters deficit)")
     qq.add_argument("--out", default="qclock")
     qq.add_argument("--quick", action="store_true", help="small sizes (CI check)")
     oc = sub.add_parser("optclock", help="study Q1 (optimal clock): are the primes the optimal clock? comparison sequences, time-entropy frontier, e^(gamma-1) universality")
