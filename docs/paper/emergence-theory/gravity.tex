@@ -1,0 +1,83 @@
+% Section added in draft v1.1 (study G2). Numbers: gravity_numbers.tex (nprime emergent-gravity-paper).
+\section{Does gravity pass the test?}\label{sec:gravity}
+
+Table~\ref{tab:fund} in v1.0 left gravity and spacetime ``open'' because the parts of our universe's gravity are not known. The test can still be run where the parts \emph{are} known: in models in which geometry or gravity is built from microscopic degrees of freedom. This section runs it in four such models and in the renormalisation-group flow of the Standard Model, and asks three questions each time: does the gravitational variable carry at least one nat beyond the shuffled parts, at what size or temperature does it switch on, and is its grade bounded, $\sqrt N$, or $N$. The labels \lab{proven}, \lab{exact}, \lab{derived}, \lab{measured}, \lab{model} and \lab{speculative} apply as before; \lab{model} means the statement holds inside the model and says nothing yet about nature.
+
+\subsection{Random tensor networks: geometry is an ordered phase}
+
+\paragraph{Set-up.} A random tensor network (RTN) places a complex Gaussian tensor on every vertex of a graph and contracts bonds of dimension $D$; dangling legs form the boundary~\citep{Hayden2016}. The parts are the boundary legs, the macro variable is the entanglement pattern, and for a pure state the collective information of two boundary regions is their mutual information $I(A{:}B)=2S(A)$. The Ryu--Takayanagi (RT) formula states that in the large-$D$ limit $S(A)=|\gamma_A|\ln D$, with $\gamma_A$ the minimal cut: entanglement \emph{is} area~\citep{Ryu2006}. For the second R\'enyi entropy averaged over the tensors (the ``annealed'' average), $S_2(A)$ equals the free energy cost of a domain wall in an Ising model on the graph whose spins mark ``swap'' or ``identity'' on each vertex and whose domain walls cost $\ln D$ per cut bond~\citep{Hayden2016,Vasseur2019}. \lab{exact} I checked the mapping by sampling $2\times10^4$ networks on four small strips and enumerating the Ising model: the largest difference is $\GTwoMapDiff$ nats, within sampling error.
+
+\paragraph{The area coefficient in closed form.} \lab{derived} On a square lattice the domain-wall cost $\ln D$ is an Ising coupling $K=\tfrac12\ln D$, and the RT ``area'' coefficient is Onsager's interface tension $\tau=2K+\ln\tanh K$. Hence
+\begin{equation}
+S_2(A)\simeq\tau(D)\,|\gamma_A|-\ln(\text{wall positions})+O(1),\qquad \tau(D)=\ln\frac{D(D-1)}{D+1},
+\end{equation}
+which tends to the RT value $\ln D$ as $D\to\infty$ and vanishes at
+\begin{equation}
+D_c=1+\sqrt2=\GTwoDc,\qquad \ln D_c=\GTwoLnDc\ \text{nat per bond}.
+\end{equation}
+The threshold is the $Q=2$ Potts critical point in the mapping of Vasseur et al.~\citep{Vasseur2019}, and the closed form for $\tau(D)$ follows in one line from Onsager's solution~\citep{Onsager1944}. \lab{exact} An exact transfer matrix over $2^{W}$ column states (strips $W\times3W$, $W\le16$) reproduces it: fitted $\tau=\GTwoTauFitFour$ against $\GTwoTauOnsFour$ at $D=4$, $\GTwoTauFitThree$ against $\GTwoTauOnsThree$ at $D=3$, with a $\GTwoLnWcoef\,\ln W$ term from the wall's positional entropy. Below $D_c$ the two ends of a long strip decouple ($S_2\to0$): there is entanglement but no geometry.
+
+\paragraph{An emergent Newton constant.} \lab{derived, model} Reading $S=|\gamma|/4G$ as in RT, the network's Newton constant in lattice units is
+\begin{equation}
+G_{\rm eff}=\frac{a}{4\tau(D)}\;\xrightarrow{D\downarrow D_c}\;\frac{a}{8\ln(D/D_c)},
+\end{equation}
+since $d\tau/d\ln D=2$ at $D_c$. Gravity in this model is not put in: it is the stiffness of the entanglement pattern, and it becomes infinitely weak (no geometry) exactly where the ordered phase ends.
+
+\paragraph{Onset and grade.} \lab{exact} The boundary-to-boundary information reaches one nat ($I_2=2S_2\ge1$) at $W^*\simeq\GTwoWstarTau/\tau$ (mean of $W^*\tau$ over the exact onsets with $W^*\ge3$; the log--log slope of $W^*$ against $\tau$ is $\GTwoOnsetExp$). With $\tau\simeq2\eps$, $\eps=\ln(D/D_c)$, the onset counted in tensors is $N^*=3W^{*2}\propto\eps^{-2}$: the exponent is $\nu d=2$ of the two-dimensional Ising model, as the onset rule of the flagship paper predicts for a thermal transition~\citep{SulaimanOnsetThm}. The grade is new: $C\propto|\gamma|$, the \emph{area} of the region, so $C\propto N^{(d-1)/d}$ in $d$ dimensions. Geometry is emergent in the ordered phase but sub-extensive; I call this the \emph{holographic grade}. In two dimensions it coincides numerically with the critical $\sqrt N$, but it arises deep in an ordered phase, not at a critical point.
+
+\paragraph{Quenched networks.} \lab{measured} The physical quantity is the average of the entropy, not of the purity. Direct sampling of networks (up to $6\times32$) gives larger entropies than the annealed model at every size (at $D=3$, $W=L=4$: $\GTwoQuenchedFour$ against $\GTwoAnnealedFour$ nats), so the quenched threshold lies below $1+\sqrt2$, in line with the conjecture $1<D_c<2$ of~\citep{Vasseur2019}. The annealed model is therefore a conservative bound: real random networks acquire geometry at smaller bond dimension.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/g2_tensor.pdf}
+\caption{Random tensor networks. Left: the area coefficient (nats per bond) is Onsager's tension $\tau=\ln[D(D-1)/(D+1)]$, zero below $D_c=1+\sqrt2$ and approaching the min-cut value $\ln D$; dots are exact transfer-matrix fits. Middle: R\'enyi-2 entropy of one end of a $W\times3W$ network grows with the boundary (area law) above $D_c$ and is zero below. Right: the one-nat onset size scales as $W^*\approx2/\tau$, so $N^*\propto\eps^{-2}$.}\label{fig:g2tensor}
+\end{figure}
+
+\subsection{SYK and Jackiw--Teitelboim gravity: an extensive gravitational sector}
+
+The Sachdev--Ye--Kitaev model of $N$ Majoranas with random four-body couplings has a low-energy sector described by the Schwarzian action, the boundary dynamics of Jackiw--Teitelboim (JT) gravity in two-dimensional anti-de Sitter space~\citep{Kitaev2015,Maldacena2016}. Its entropy is $S/N=s_0+c\,T/J+\dots$; the zero-temperature part $s_0$ is the extremal ground entropy, and the linear term is the gravitational (Schwarzian) sector. \lab{measured} Solving the large-$N$ Schwinger--Dyson equations ($2^{15}$ Matsubara points, $\beta J\le100$) gives $s_0=\GTwoSzero$ (Kitaev's exact value 0.2324), $c=\GTwoSlopeC$ and $E_0/N=\GTwoEzero\,J$.
+
+\paragraph{When gravity switches on.} \lab{derived} The gravitational sector carries $cNT/J$ nats, so it passes the one-nat test when
+\begin{equation}
+\beta J\le cN .
+\end{equation}
+Below that temperature the Schwarzian is strongly coupled, its one-loop term $-\tfrac32\ln(\beta J/N)$ competes with the classical one, and the semiclassical geometry dissolves into quantum gravity. The grade is \emph{extensive}: the gravitational information at fixed $T$ grows as $N$, the statement $1/G_N\propto N$ in information units. \lab{measured, partial} Exact diagonalisation for $N=\GTwoEDNmin$ to $\GTwoEDNmax$ (200 to 4 disorder samples) shows the finite-$N$ entropy deficit against large $N$ steepening with $N$, its slope in $\ln\beta$ reaching $\GTwoEDslopeMin$ at $N=\GTwoEDNmin$ and $\GTwoEDslopeMax$ at $N=\GTwoEDNmax$, toward the one-loop $-\tfrac32$ but not yet at it: the window $1\ll\beta J\ll N$ is narrow at these sizes. This is consistent with, not a proof of, the Schwarzian regime.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figs/g2_syk.pdf}
+\caption{SYK ($q=4$). Left: entropy per Majorana, large $N$ against exact diagonalisation; the dashed line is the low-temperature form $s_0+cT/J$. Right: the gravitational sector carries one nat at $\beta J=cN$; above that line (shaded) it is below one nat and quantum.}\label{fig:g2syk}
+\end{figure}
+
+\subsection{Jacobson's equation of state: the one-nat patch}
+
+Jacobson derived Einstein's equation from $\delta Q=T\,dS$ on every local Rindler horizon, with $S=\eta A$~\citep{Jacobson1995}; Newton's constant is then an output, $G=1/(4\hbar\eta)$ (with $c=k_{\rm B}=1$). \lab{derived, model} In the tensor network $\eta=\tau(D)/a$, so the two derivations agree: gravity exists exactly when the entanglement of the micro-state is in its ordered phase, and its strength is set by how stiff that order is. \lab{speculative} Applied to nature with the measured $G$, a horizon patch carries $A/4\ell_{\rm P}^2$ nats, so it passes the one-nat test when $A\ge4\ell_{\rm P}^2$. On this reading the Planck scale is where gravity stops being emergent, the counterpart of the $\beta J=cN$ line in SYK. The reading needs the micro-parts of our spacetime, which no one has.
+
+\subsection{Causal sets: dimension is cheap, manifoldness costs a few dozen elements}
+
+In causal set theory spacetime is a partial order on discrete elements, and a manifold appears when the order is a Poisson sprinkling into a Lorentzian manifold~\citep{Bombelli1987}. \lab{measured} I sprinkled points into causal diamonds of dimension 2, 3 and 4. The ordering fraction (Myrheim--Meyer~\citep{Myrheim1978,Meyer1988}) tells dimension 2 from 3 by one nat at $N=\GTwoCsDimN$ elements and 3 from 4 at $N=\GTwoCsDimFourN$. Against a shuffled null (transitive-percolation orders tuned to the same ordering fraction~\citep{Rideout1999}), the fraction of relations that are links separates a 2D sprinkling at $N=\GTwoCsManTwo$ and a 4D one at $N=\GTwoCsManFour$ (Gaussian estimate of the twin information). The twin information grows linearly in $N$, but the content it certifies, a dimension, is a bounded amount of information. The caveat is the one causal set theory knows well: sprinklings are a vanishing fraction of all orders, which are dominated by three-layer Kleitman--Rothschild orders~\citep{Kleitman1975}; the test shows that a sprinkled order is recognisably a spacetime almost at once, not why nature would pick one.
+
+\subsection{Dimensionless constants: output of the flow, or input?}
+
+The v1.0 table called dimensionless constants untestable because they have no parts. They do have a flow. If a low-energy value is an output of renormalisation, it should be insensitive to its value at the highest scale, as critical exponents are at a fixed point. Define the information a flow \emph{forgets} about a coupling $x$ between $M_{\rm Pl}$ and $m_t$ as
+\begin{equation}
+F=-\,\mathbb E\,\ln\left|\frac{d\ln x_{\rm IR}}{d\ln x_{\rm UV}}\right|,
+\end{equation}
+over a log-uniform prior on $x_{\rm UV}$ (the other couplings on their measured trajectories). A value is an \emph{output} of the flow if $F\ge1$ nat, an input if $F\approx0$, and an amplifier if $F<0$. \lab{measured, one loop} With the one-loop Standard Model equations from the measured values at $m_t$:
+\begin{itemize}\itemsep0pt
+\item top Yukawa $y_t$: $F=\GTwoFyt$ nats; the Pendleton--Ross infrared quasi-fixed point~\citep{Pendleton1981,Hill1981} would put $m_t$ near $\GTwoMtQFP$~GeV, and the measured 173~GeV is attracted toward it but below it;
+\item Higgs quartic $\lambda$: $F=\GTwoFlam$ nats; the boundary condition $\lambda(M_{\rm Pl})=0$ gives $m_H\approx\GTwoMHzero$~GeV at one loop, and 126~GeV at two loops, the asymptotic-safety prediction of Shaposhnikov and Wetterich~\citep{Shaposhnikov2010}; the measured trajectory reaches $\lambda(M_{\rm Pl})=\GTwoLamUV$ at one loop;
+\item hypercharge $g_1$: $F=\GTwoFgOne$ nats, from the triviality bound of an infrared-free coupling;
+\item $g_2$: $F=\GTwoFgTwo$; strong coupling $g_3$: $F=\GTwoFgThree$, amplified; the QCD scale $\Lambda=\mu\,e^{-2\pi/b_0\alpha_s(\mu)}$ amplifies the Planck-scale value of $\alpha_s$ by a factor $\GTwoQCDfac$ ($\GTwoQCDamp$ nats), so the proton-to-electron mass ratio is a magnifier of ultraviolet information, not an output.
+\end{itemize}
+The fine-structure constant combines $g_1$ (forgets) and $g_2$ (amplifies) and is in between. \lab{model} Within the Standard Model up to the Planck scale, the Higgs and top couplings, and partly hypercharge, behave as emergent outputs of the flow; the strong coupling and the mass scales it sets behave as inputs that the flow magnifies. The verdict depends on the prior range and on the absence of new physics below $M_{\rm Pl}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figs/g2_causal_constants.pdf}
+\caption{Left: causal sets; twin information between sprinkled dimensions (solid) and between sprinkled and shuffled orders (dashed), one nat marked. Right: nats of Planck-scale information each Standard Model coupling forgets on the way to $m_t$ (one loop); one nat marked; bars below zero amplify.}\label{fig:g2cc}
+\end{figure}
+
+\subsection{Verdict}
+
+In every model where the micro-parts are specified, gravity and geometry pass the test, and the test says something the models did not: geometry is an \emph{ordered phase} of entanglement that switches on at a definite information per bond (here $\ln(1+\sqrt2)$ nat in the annealed square-lattice model), with an onset exponent equal to the finite-size scaling exponent and with Newton's constant diverging at the threshold; its grade is the \emph{area} of a region, sub-extensive, a grade the general theory did not list; and in SYK the gravitational sector is extensive, alive at $\beta J\le cN$. Whether \emph{our} gravity is emergent is still not decidable by this test, because it needs the parts; what the test adds is the form any such answer must take (an ordered phase, a nat threshold per micro-link, and a Planck patch of $4\ell_{\rm P}^2$ as the one-nat scale). Dimensionful $c,\hbar,G$ stay outside the test; $G/a^2$ in lattice units is an output in the models. Some dimensionless constants are partly outputs of the flow and some are not.

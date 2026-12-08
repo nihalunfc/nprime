@@ -13,6 +13,7 @@
   nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
   nprime emergence --out emergence/      at what group size does a collective appear (percolation, sync, cascades, Erdos-Kac)
   nprime emergence-theory --out g1/      study G1: general theory of emergence (one nat beyond the parts, hierarchies)
+  nprime emergent-gravity --out g2/      study G2: does gravity pass the emergence test (tensor networks, SYK, causal sets, RG)
   nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
   nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
@@ -397,6 +398,13 @@ def main(argv=None):
     gp = sub.add_parser("emergence-theory-paper", help="numbers and figures for the G1 paper")
     gp.add_argument("--results", default="docs/results/G1_emergence_theory.json")
     gp.add_argument("--out", default="docs/paper/emergence-theory")
+    eg = sub.add_parser("emergent-gravity", help="study G2: gravity, spacetime and constants under the one-nat test")
+    eg.add_argument("--out", default="emergent_gravity")
+    eg.add_argument("--quick", action="store_true", help="small sizes (about a minute), for CI")
+    eg.add_argument("--cache", default=None, help="cache for SYK spectra (never commit it)")
+    egp = sub.add_parser("emergent-gravity-paper", help="numbers and figures for the G2 section of the G1 paper")
+    egp.add_argument("--results", default="docs/results/G2_emergent_gravity.json")
+    egp.add_argument("--out", default="docs/paper/emergence-theory")
     er = sub.add_parser("emergence-real", help="test the emergence onset rule on public data (fireflies, neurons)")
     er.add_argument("--cache", default="emergence_data", help="download cache (never commit it)")
     er.add_argument("--out", default="emergence_real")
@@ -1018,6 +1026,14 @@ def main(argv=None):
         from . import emergence_theory as GT
         GT.run(args.out, quick=args.quick)
         print(args.out + "/results.json")
+    elif args.cmd == "emergent-gravity":
+        from . import emergent_gravity as EG
+        EG.run(args.out, quick=args.quick, cache=args.cache)
+        print(args.out + "/results.json")
+    elif args.cmd == "emergent-gravity-paper":
+        from . import paper_emergent_gravity as EGP
+        EGP.build(args.results, args.out)
+        print(args.out)
     elif args.cmd == "emergence-theory-paper":
         from . import paper_emergence_theory as GP
         GP.build(args.results, args.out)
