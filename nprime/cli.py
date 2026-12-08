@@ -125,6 +125,14 @@ def main(argv=None):
     op = sub.add_parser("onset-theorem-paper", help="figure 5 and numbers_onset.tex for the Q1 paper supplement")
     op.add_argument("--results", default="docs/results/Q1_onset_theorem.json")
     op.add_argument("--out", default="docs/paper/quantity-of-time")
+    # study T3, origin of time (motion vs entropy), companion to Q1
+    og = sub.add_parser("origin", help="study T3: does motion make time? order, duration, direction, Janus point, local vs global time")
+    og.add_argument("--out", default="origin")
+    og.add_argument("--quick", action="store_true", help="small sizes, a few seconds (CI check)")
+    ogp = sub.add_parser("origin-paper", help="figures and numbers.tex for the T3 paper from its results")
+    ogp.add_argument("--results", default="docs/results/T3_origin_of_time.json")
+    ogp.add_argument("--series", default="origin/series.npz")
+    ogp.add_argument("--out", default="docs/paper/origin-of-time")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -475,6 +483,13 @@ def main(argv=None):
     if args.cmd == "onset-theorem-paper":
         from .onset_theorem_figs import make as _otmake
         print(_otmake(args.results, args.out))
+    if args.cmd == "origin":
+        from .origin import run as _orun
+        _orun(args.out, quick=args.quick)
+        return
+    if args.cmd == "origin-paper":
+        from .paper_origin import make as _omake
+        print(_omake(args.results, args.series, args.out))
         return
     if args.cmd == "count":
         from .sieve import prime_pi

@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{hypothesis}{Hypothesis}
+
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\NT}{N_T}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+
+\input{numbers.tex}
+
+\title{Does motion make time, or does time make motion?\\[4pt]\large Order, duration and direction without a clock, the relativity of entropy, and what the Big Bang leaves open}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v1.0; companion to ``How much time is there?'')}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+It is often said that time began with the Big Bang. But for the Big Bang to happen, conditions had to be met, and meeting conditions seems to need change, and change seems to need time. I try to answer this question precisely, without assuming a background clock. I split ``time'' into three things a clock provides: an \emph{order} of states, a \emph{duration} between them, and a \emph{direction}. I then ask which of the three motion supplies and which entropy supplies. Motion alone supplies order and duration but not direction. Shuffled snapshots of a moving system can be put back in order from the snapshots alone (Kendall $|\tau|=\GasTauMotion$ for a relaxing gas; a closed loop for periodic motion). Newtonian duration can be rebuilt from the change of configuration alone (Jacobi's ephemeris time, error $\JacErr$ in a zero-energy 8-body system). Entropy, through records, supplies the direction and the count of distinguishable instants. Entropy alone cannot order a system in equilibrium ($\tau=\GasTauEntLate$). In the entropic-time measure the past is always finite: it starts at the entropy minimum, however long the motion has run (Theorem~\ref{thm:finite}). A zero-energy gravitating system has exactly one such minimum, the Janus point (Lagrange--Jacobi, proven), and structure grows away from it in both directions ($\EnsBoth$ of $\EnsRuns$ runs). Local time counts are subadditive. Many local clocks agree because they record the same instants, a single global time can exist with no local time at all, and entropy is relative to the observer's resolution and horizon in the same way that time is relative to a worldline. The hypothesis that a one-way entropy increase produced the Big Bang fails in its direct form, because the Big Bang is the lowest-entropy state we know of. A refined form survives and matches the Janus-point and Carroll--Chen class of models: motion is prior, and the Big Bang is where the arrow of time, and with it the counted quantity of time, begins. I label every statement as proven, established, model or speculative, and I list what can be tested.
+\end{abstract}
+
+\section{The question}
+
+The standard statement is that time, like space, came into being with the Big Bang. The question I want to answer is a simple one. If the Big Bang ``happened'', something must have been the case for it to happen, so some condition must have been met. A condition being met is a change. A change is a motion, and motion seems to need time. So either time existed before the Big Bang, perhaps a different version of it, or the statement ``time began with the Big Bang'' hides something. My proposal, from the entropic-time model~\citep{Sulaiman2026a} and its development into a count of distinguishable instants~\citep{Sulaiman2026q}, is that time is a consequence of entropy. On this view, a one-way growth of entropy is what turns change into time.
+
+To make the question answerable I need to say what ``time'' has to provide, and to test each part on systems where nothing else is hidden. Sec.~\ref{sec:three} splits time into order, duration and direction. Sec.~\ref{sec:motion} shows what motion supplies and Sec.~\ref{sec:entropy} what entropy supplies. Sec.~\ref{sec:janus} treats the Janus point, Sec.~\ref{sec:finite} proves that entropic time has a finite past, Sec.~\ref{sec:local} covers local and global time, and Sec.~\ref{sec:rel} the relativity of entropy. Sec.~\ref{sec:bb} compares the proposals about the Big Bang, and Sec.~\ref{sec:answer} gives the answer and the tests. Labels: \lab{Proven} is a mathematical theorem, \lab{Established} is accepted physics with experimental support, \lab{Model} is a result inside a stated model, and \lab{Speculative} is an interpretation without a test.
+
+\section{What the Big Bang theory says about time}\label{sec:bbsays}
+
+The hot Big Bang model is very well tested from about one second onward: light-element abundances, the cosmic microwave background (CMB) and the expansion history. Its statement about the \emph{beginning} is a statement about general relativity (GR). The singularity theorems of Penrose and Hawking~\citep{HawkingPenrose1970} show that, under GR and energy conditions, past-directed timelike geodesics end after a finite proper time. The Borde--Guth--Vilenkin theorem~\citep{BGV2003} removes the energy conditions: any spacetime whose expansion rate averages to a positive value along a past geodesic is past-incomplete, and this includes eternal inflation. \lab{Proven, within GR}
+
+So ``time began with the Big Bang'' means that \emph{the clock of GR, proper time along worldlines, cannot be extended further back}. It does not say that nothing preceded it. The theory also contains no event called ``the Big Bang happening'' that takes place inside a time. The Big Bang is a boundary of the spacetime, not an occurrence within it. The objection in Sec.~1, that conditions must be met, therefore points at a real gap. At the boundary, GR stops being a valid description. Near the Planck time, $5.4\times10^{-44}$\,s, quantum gravity is needed, and no tested theory of it exists. Every statement about ``before'' below is therefore at best a model. \lab{Established}
+
+\section{Three things a clock provides}\label{sec:three}
+
+\begin{definition}[Order, duration, direction]\label{def:three}
+Let $\mathcal X$ be the set of states that a system passes through, given \emph{without} time labels.
+(i) An \emph{order} is a betweenness relation on $\mathcal X$: which states lie between which. It is an unoriented line, or a loop if the motion repeats.
+(ii) A \emph{duration} is a measure of length along that order.
+(iii) A \emph{direction} is an orientation of the order: which end is the past.
+The \emph{quantity of time} $\NT=e^{I(t;X_t)}$ of~\citep{Sulaiman2026q} counts the instants that the states can tell apart, and it needs (i) and enough memory for (iii).
+\end{definition}
+
+A clock reading supplies all three at once, which is why ``time'' feels like one thing. The question ``does motion make time, or does time make motion?'' becomes three questions. Does motion supply order? Duration? Direction?
+
+\section{Motion supplies order and duration}\label{sec:motion}
+
+\paragraph{Order from snapshots.} I take $\GasSnaps$ snapshots of $\GasK$ Brownian particles that are released from one corner of a box, shuffle them, and put them back in order using \emph{only the snapshots}. I start at an extreme snapshot and step each time to the nearest unvisited one, with no timestamps and no entropy. The recovered order matches the true order with Kendall $|\tau|=\GasTauMotion$ (Fig.~\ref{fig:order}a). The direction comes out at random, because nothing in the procedure prefers one end. For $\PerOsc$ oscillators with commensurate frequencies, the same procedure returns a closed loop: the last snapshot is as close to the first as neighbouring snapshots are to each other (closure ratio $\PerClosure$, against $\GasClosure$ for the gas). Cyclic order is recovered with $|\tau|=\PerTauLoop$, while any attempt to read it as a line fails ($|\tau|=\PerTauLine$). A periodic motion has a ``between'' but no ``before''. \lab{Model; numerical}
+
+\paragraph{Duration from change.} For a Newtonian system with fixed energy $E$ and potential $V$, the solutions are geodesics of Jacobi's metric $ds^2=2(E-V)\sum_im_i\,dq_i^2$, and the Newtonian time is recovered from the path itself:
+\begin{equation}
+dt=\sqrt{\frac{\sum_i m_i\,dq_i^2}{2\,(E-V(q))}}.\label{eq:jacobi}
+\end{equation}
+This is Jacobi's principle. Astronomers used it as \emph{ephemeris time}, the time read off the motions of the solar system, and Barbour made it the basis of a timeless mechanics~\citep{Barbour1994,Barbour1999}. \lab{Proven} I integrated a zero-energy, zero-momentum, zero-angular-momentum 8-body gravitating system, discarded the time stamps, and rebuilt the time from Eq.~\eqref{eq:jacobi} along the $\JacSamples$ stored configurations. The rebuilt time matches the integrator's time to a relative error of $\JacErr$, the size of the sampling error (Fig.~\ref{fig:janus}c). In classical mechanics, \emph{duration is a measure of change}: Mach's ``time is an abstraction at which we arrive by means of the changes of things'' is literally true. \lab{Proven; verified numerically}
+
+\paragraph{But no direction.} Newton's equations are time-reversal invariant: if $q(t)$ is a solution, so is $q(-t)$. Order and duration are symmetric under this reversal, and direction is not. Motion therefore supplies everything a clock does except the arrow. \lab{Proven}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/o1_order.pdf}
+\caption{Order without a clock. (a) Shuffled snapshots of a relaxing gas, put back in order by motion alone (blue, $|\tau|=\GasTauMotion$) and by coarse-grained entropy alone (orange, $\tau=\GasTauEnt$). (b) Entropy orders only the approach to equilibrium. After that ($\tau=\GasTauEntLate$) it carries no information about order. (c) A periodic motion is recovered as a loop (colour = recovered position, angle = true phase), which has no ends and so no before or after.}\label{fig:order}
+\end{figure}
+
+\section{Entropy supplies direction, and the count of instants}\label{sec:entropy}
+
+\paragraph{Entropy orders only out of equilibrium.} Ranking the gas snapshots by coarse-grained entropy gives $\tau=\GasTauEnt$ overall and $\tau=\GasTauEntLate$ once the gas has equilibrated (Fig.~\ref{fig:order}b). Entropy cannot supply order in equilibrium, and in equilibrium the quantity of time $\NT$ stays $O(1)$ (law L0 of~\citep{Sulaiman2026q}). What entropy does supply is the \emph{orientation} of the line that motion gives. The low-entropy end of the recovered line is the past in every run. \lab{Model; numerical}
+
+\paragraph{Records give a partial order with a direction.} Call a mark a \emph{record} if, once written, it is never erased. Let $R(x)$ be the set of records present in state $x$. Then $s\le t$ implies $R(x_s)\subseteq R(x_t)$. Inclusion is a partial order, it is oriented, and every clock consistent with the records is a linear extension of it.
+
+\begin{proposition}[Records order and orient]\label{prop:records}
+Inclusion of record sets is a partial order on states that needs no clock. It is total exactly when every step writes a new record. Keeping a record against thermal noise, or overwriting one, costs at least $\kB T\ln2$ of heat per bit (Landauer~\citep{Landauer1961,Berut2012}). Without entropy production, records cannot persist and the order loses its orientation. When a history segment of entropy production $\Sigma$ is shown, the probability of reading its direction wrongly is $1/(1+e^{\Sigma/\kB})$~\citep{FengCrooks2008,Roldan2015}.
+\end{proposition}
+\lab{Proven (order); Established (Landauer, fluctuation theorem)}
+
+This is the precise form of ``time is a consequence of entropy''. The \emph{direction} of time, and the \emph{number of instants that can be told apart}, both come from records, and records come from entropy production. In the entropic-time model each change writes a new place, so $\NT-1=S/\kB\ln x$ exactly~\citep{Sulaiman2026a,Sulaiman2026q}. Duration does not come from entropy: a reversible motion has as much duration as an irreversible one.
+
+\section{One point, two arrows: the Janus point}\label{sec:janus}
+
+\begin{proposition}[Lagrange--Jacobi]\label{prop:lj}
+For $N$ point masses under Newtonian gravity with total energy $E\ge0$, centre of mass at rest, and moment of inertia $I=\sum m_ir_i^2$,
+\begin{equation}
+\ddot I=4E-2V>0 .
+\end{equation}
+$I(t)$ is therefore strictly convex. It has at most one minimum, and a solution that exists for all time has exactly one. \lab{Proven}
+\end{proposition}
+
+Barbour, Koslowski and Mercati called this minimum the \emph{Janus point}~\citep{BKM2014,Barbour2020}. Their scale-invariant shape complexity $C_S=\ell_{\rm rms}/\ell_{\rm mhl}$ measures clustering. In generic solutions it is low at the Janus point and grows in \emph{both} directions as bound pairs and clusters form. An observer on either side finds structure, records and an arrow pointing away from the Janus point, and sees the Janus point as their own past. In my 8-body run the identity $\ddot I=4E-2V$ holds to a median relative error of $\LJerr$, $I(t)$ is convex throughout, and $C_S$ rises from $\CSJanus$ at the Janus point to $\CSPast$ and $\CSFut$ at the two ends (Fig.~\ref{fig:janus}). Over $\EnsRuns$ independent zero-energy runs, all $\EnsInterior$ have their minimum inside the run. In $\EnsBoth$ of them complexity grows on both sides, with median growth factors $\EnsGrowPast$ (past side) and $\EnsGrowFut$ (future side), and the median number of bound pairs rises from $\EnsPairsJ$ at the Janus point to $\EnsPairsEnds$ at the ends. The Janus point can be found from shuffled configurations alone: motion orders them ($|\tau|=\SerTau$), and the minimum of $I$ along the recovered line lies within $\JanusLocErr$ time units of the true one. \lab{Proven (convexity); Model, numerical (two arrows)}
+
+The point for the question in Sec.~1 is that \emph{the motion passes through the Janus point without needing an arrow there}. Before and after are defined on each side by growth of structure, and both point away. Nothing has to ``happen'' at the Janus point for the two halves to exist. It is a turning point of size and complexity, not an event that conditions must cause.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/o2_janus.pdf}
+\caption{A zero-energy 8-body gravitating system. (a) Its size $I$ has one minimum, the Janus point (Proposition~\ref{prop:lj}). (b) Shape complexity, a measure of clustering and so of records, grows away from it on both sides. The spikes are close passages. (c) Newtonian duration rebuilt from the configurations alone with Jacobi's formula~\eqref{eq:jacobi}.}\label{fig:janus}
+\end{figure}
+
+\section{In entropic time, the past is finite}\label{sec:finite}
+
+\begin{theorem}[Finite entropic past]\label{thm:finite}
+Let time be counted by the entropic-time law, $\tau=(S-S_*)/\kB\ln x$, or by records, $\NT-1$, along a motion on which $S$ is non-decreasing and bounded below, with $S_*=\inf S$. Then the entropic time elapsed before any moment $t$ is
+\begin{equation}
+\tau(t)=\frac{S(t)-S_*}{\kB\ln x}<\infty ,
+\end{equation}
+even if the motion parameter extends to $-\infty$. Entropic time begins at the infimum of entropy. If $S$ has an interior minimum with $S$ increasing on both sides (a Janus point), entropic time begins at that minimum and runs away from it on both sides.
+\end{theorem}
+\begin{proof}
+$S$ is monotone and bounded below, so its infimum is a finite limit, and $\tau$ is a difference of finite quantities. In the two-sided case apply the same argument on each side.
+\end{proof}
+\lab{Proven, given the entropic-time definition}
+
+For the question in Sec.~1, this says that \emph{in entropic time the beginning of time is wherever entropy is lowest}. Motion may extend further back as a parameter, as in the toy universes $S=1+e^{t}$ and $S=1+1/(1+t^2)$ ($t<0$), each of which has an entropic past of one unit at $t=0$ for an infinite parameter past. But that motion adds no countable time, because it leaves no records. The puzzle ``movement before the Big Bang implies time before the Big Bang'' then has a definite answer. It implies \emph{motion} before, which needs no time, and it implies \emph{time} before only if entropy was lower before. With the observed numbers, the entropy of the observable universe today is $\approx3.1\times10^{104}\kB$, dominated by supermassive black holes. The cosmic event horizon allows $\approx2.6\times10^{122}\kB$~\citep{EganLineweaver2010}, and the radiation at the start of the hot Big Bang carried only about $10^{88}$--$10^{90}\kB$. Today's universe has used about $\SnowSmax$ of its entropy capacity. The Big Bang is the lowest-entropy state we have evidence of, so on Theorem~\ref{thm:finite} it is the natural origin of entropic time. Penrose put the probability of a start this special at about $10^{-10^{123}}$~\citep{Penrose1989}. Why the start had such low entropy, the \emph{past hypothesis}~\citep{Albert2000}, is not explained by any established theory.
+
+\section{Local and global time}\label{sec:local}
+
+Entropy is defined subsystem by subsystem, and the entropy of the whole universe increases. How do local and global time fit together? With the count $\NT=e^{I(t;X)}$ the answer is exact.
+
+\begin{proposition}[Composition of time counts]\label{prop:compose}
+Let $A$ and $B$ be parts of a system, with $t$ uniform over a history of $N+1$ instants.
+(a) Always $\max(\NT^A,\NT^B)\le\NT^{AB}\le N+1$. Coarse-graining never increases $\NT$ (data processing).
+(b) If $A$ and $B$ are independent given $t$, then $\NT^{AB}\le\NT^A\,\NT^B$. Time counts are submultiplicative, while the entropies of their records add.
+(c) Without that independence, $\NT^{AB}$ can exceed the product. In particular a global time can exist with no local time at all.
+\end{proposition}
+\begin{proof}
+(a) Chain rule and data processing, and $I\le H(t)=\ln(N+1)$. (b) $I(t;AB)=H(AB)-H(A|t)-H(B|t)\le H(A)+H(B)-H(A|t)-H(B|t)$. (c) Take two fair bits $A,B$ with $A\oplus B$ equal to the parity of the tick. Then $\NT^A=\NT^B=1$ and $\NT^{AB}=2$. The quantum version is $(\ket{00}+e^{i\phi t}\ket{11})/\sqrt2$: each qubit's state is $\mathbb 1/2$ at all times (largest change in my computation $\BellLocal$), while the global states have Holevo quantity $\chi=\BellChi=\ln2$, so $e^\chi=2$ instants can be told apart globally.
+\end{proof}
+\lab{Proven; computed exactly}
+
+For $M$ record clocks that each write with probability $p=\LGp$ per tick over $N=\LGN$ ticks, the global count is exactly that of one clock with $p_{\rm eff}=1-(1-p)^M$, because the union of independent records is again a record (checked by Monte Carlo: $\MCnt$ against exact $\MCex$ at $M=4$). One clock tells $\LGlocal$ instants apart. Eight clocks together tell $\LGglobalEight$ apart, not $\LGprodEight$, and 64 clocks tell $\LGglobalSixtyFour$ apart, against a product of $\LGprodSixtyFour$ and a ceiling of $N+1$ (Fig.~\ref{fig:local}a). The record entropy grows in proportion to $M$, but the time count saturates. \emph{Local times agree because they are redundant records of the same instants. Entropy adds; time agrees.} This is how local and global time fit together. The global time is not a sum of local times. It is what the local records have in common. \lab{Model; exact}
+
+A region can lower its own entropy, as living things and refrigerators do, while the total rises. Its records still have to be paid for: each permanent bit consumes either a blank register (a store of low entropy) or $\kB\ln 2$ of exported entropy. Every local clock in the universe is therefore drawing on one shared budget of low entropy, and that budget traces back to the low-entropy start of Sec.~\ref{sec:finite}. \lab{Established (Landauer); interpretation Model}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/o3_local_global.pdf}
+\caption{(a) $M$ local record clocks: the global count of instants (blue, exact) grows far more slowly than the product of the local counts (grey) and is capped by the number of instants. (b) One relaxing gas seen by three observers with different resolution. They assign different entropies and entropy changes ($\ObsTwo$, $\ObsFour$, $\ObsSixteen$ nats) but agree on the direction.}\label{fig:local}
+\end{figure}
+
+\section{Is there a relativity of entropy?}\label{sec:rel}
+
+Time is relative: the proper time between two events depends on the worldline. Is entropy relative too? The answer splits into three parts.
+
+\paragraph{The amount is invariant, the rate is relative.} Entropy is a count of states, $S=\kB\ln W$. A count is the same in every frame, so entropy is a Lorentz scalar (Planck 1908~\citep{Planck1908}). \lab{Established} How temperature transforms is still disputed: Planck and Einstein had $T/\gamma$, Ott $\gamma T$, Landsberg an invariant $T$. \lab{Open} The time count $\NT$ is also a count and so also invariant. What is relative is the \emph{rate}: entropy produced and records written per unit coordinate time scale with $d\tau/dt$, exactly as clock ticks do. Two twins carrying identical record clocks finish with record entropies and $\NT$ in the ratio of their proper times. With $\gamma=2$ the travelling twin's clock has written 500 ticks' worth of records against 1000. In a gravitational field, Tolman and Ehrenfest showed that $T\sqrt{g_{00}}$ is constant in equilibrium~\citep{TolmanEhrenfest1930}, and every irreversible process at height $h$ runs faster by $gh/c^2=\GravPerM$ per metre. Optical clocks have measured this down to millimetre separations~\citep{Chou2010,Bothwell2022}. \lab{Established} In the language of this paper, \emph{entropy and time are relative in the same way}: their counts along a worldline are invariant, and only their rates in someone else's coordinates are relative.
+
+\paragraph{Entropy depends on what the observer can distinguish.} The same gas, seen at resolutions of 4, 16 and 256 cells, has three different entropies and three different entropy changes ($\ObsTwo$, $\ObsFour$, $\ObsSixteen$ nats). All three observers see the same direction (Fig.~\ref{fig:local}b). Jaynes called thermodynamic entropy ``anthropomorphic'' for this reason~\citep{Jaynes1965}: it is relative to the chosen macroscopic description. $\NT$ inherits this through the observer's accessible variables $X$. \lab{Established; numerical example}
+
+\paragraph{At horizons, entropy depends on the worldline.} An accelerated observer finds the Minkowski vacuum thermal at temperature $\hbar a/2\pi c\kB$ (Unruh~\citep{Unruh1976}) and assigns it the entanglement entropy across their horizon~\citep{Bombelli1986,Srednicki1993}. An inertial observer assigns zero, because the global state is pure. De Sitter space gives each observer their own horizon entropy~\citep{GibbonsHawking1977}. The generalised second law~\citep{Bekenstein1973} holds for the entropy outside a horizon plus a quarter of its area, and which horizon is used depends on the observer. \lab{Established} This is the strongest sense in which entropy is relative. It parallels the Bell-phase example of Proposition~\ref{prop:compose}(c): one observer sees a pure, unchanging whole, and another sees a mixed part that changes.
+
+\section{Before the Big Bang: the proposals and the hypothesis}\label{sec:bb}
+
+I state the hypothesis in three precise forms.
+
+\begin{hypothesis}[H1, one-way entropy through the Big Bang]
+Entropy increased monotonically before the Big Bang, and this increase produced the Big Bang.
+\end{hypothesis}
+\begin{hypothesis}[H2, the Big Bang as the entropy minimum]
+The Big Bang is the global minimum of entropy. Entropic time (direction and count) begins there. Motion, a path through configurations, may continue on the other side, with its own arrow pointing away.
+\end{hypothesis}
+\begin{hypothesis}[H3, no fundamental time]
+There is no time at the fundamental level, only a timeless state or a timeless path of configurations. Order and duration are derived from motion (Sec.~\ref{sec:motion}), direction and count from records (Sec.~\ref{sec:entropy}).
+\end{hypothesis}
+
+\paragraph{H1 fails in its direct form.} If entropy rose \emph{into} the Big Bang, the pre-Big Bang state had even lower entropy than the Big Bang, which is already the lowest-entropy state we know of (Sec.~\ref{sec:finite}). The beginning of entropic time then moves earlier, to that state, and the question repeats. By Theorem~\ref{thm:finite} the regress converges: entropic time still has a finite past, so H1 does not escape a beginning, it only moves it. H1 can survive only if entropy is reset, as in Penrose's conformal cyclic cosmology, where black holes evaporate and the conformal rescaling ``forgets'' the scale of the previous aeon. That reset needs information loss, which is itself unsettled. \lab{Model (the logic); Speculative (the reset)}
+
+\paragraph{H2 is consistent with the data and matches a known class of models}: the Janus point~\citep{BKM2014,Barbour2020} and Carroll--Chen~\citep{CarrollChen2004}, where entropy is minimal at one moment and increases in both directions. It resolves the puzzle of Sec.~1 without a prior time. The motion passes through the minimum, no condition needs to be caused there, and observers on each side call the minimum their past. \lab{Model; not currently testable}
+
+\paragraph{H3 is the Wheeler--DeWitt position}: $\hat H\Psi=0$, with no time variable~\citep{DeWitt1967}. Time reappears as a correlation between a clock subsystem and the rest~\citep{PageWootters1983}, and this has been illustrated with entangled photons: an internal observer sees evolution, an external one sees a static state~\citep{Moreva2014}. H2 and H3 are compatible, and together they give the reading supported by this paper. \lab{Established (the formalism and the laboratory illustration); Speculative (as cosmology)}
+
+\begin{table}[t]\centering\small
+\caption{Proposals for the beginning, compared on the three parts of time.}\label{tab:proposals}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+Proposal & What is ``before'' & Entropy at the start & Test, status\\
+\midrule
+GR + singularity theorems~\citep{HawkingPenrose1970,BGV2003} & Nothing in GR: proper time ends (boundary, not event) & Not addressed & Proven within GR; breaks down at Planck scale\\
+No-boundary (Hartle--Hawking)~\citep{HartleHawking1983} & No before: time becomes imaginary, like ``south of the South Pole'' & Low (argued) & Inflation predictions; contested~\citep{Feldbrugge2017}\\
+Conformal cyclic (Penrose)~\citep{Penrose2010} & A previous aeon & Reset via black-hole evaporation & Hawking points claimed~\citep{An2020}, not confirmed~\citep{JowScott2020}\\
+Carroll--Chen~\citep{CarrollChen2004} & A de Sitter background spawning universes & Minimum; increases both ways & No test known\\
+Janus point~\citep{BKM2014,Barbour2020} & The other branch, with its own arrow & Complexity minimum; increases both ways & Model universes only (this paper reproduces it)\\
+Bounces (LQC, ekpyrotic)~\citep{Ashtekar2011,Steinhardt2002} & A contracting phase & Entropy build-up across cycles is a known problem & CMB tensor modes, low-$\ell$ features\\
+Wheeler--DeWitt, Page--Wootters~\citep{DeWitt1967,PageWootters1983} & No time at all; time is a clock correlation & Not addressed & Lab illustration~\citep{Moreva2014}\\
+\midrule
+H1 (one-way entropy) & An earlier lower-entropy phase & Lower than at the Big Bang & Fails unless reset (then = CCC)\\
+H2 (minimum, two arrows) & Motion continues; the arrow starts at the minimum & Global minimum & Consistent; not testable now\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/o4_readings.pdf}
+\caption{Three readings of the Big Bang in entropic time (schematic). (a) H1: entropy rising through the Big Bang. (b) The past hypothesis: the Big Bang is the start of the entropy record. (c) H2, Janus point: a minimum with arrows running away on both sides.}\label{fig:readings}
+\end{figure}
+
+\section{The answer, what can be tested, and what cannot}\label{sec:answer}
+
+\paragraph{Does motion cause time, or time motion?} Neither, once time is split into its parts. \emph{Motion is prior to time and supplies its order and its duration}: both can be read off the changes alone, with no clock (Sec.~\ref{sec:motion}). \emph{Entropy, through records, supplies the direction and the count of distinguishable instants} (Sec.~\ref{sec:entropy}). Time as we experience it, ordered, measured and pointing one way, is motion plus records. The two are not entangled as cause and effect. Time is how motion looks once it leaves records.
+
+\paragraph{The Big Bang.} ``Conditions had to be met, so there was motion, so there was time'' is right about \emph{motion} and wrong about \emph{time with a direction}. Motion needs no prior time. Countable, directed time needs records, and in entropic time it starts at the entropy minimum (Theorem~\ref{thm:finite}). If the Big Bang is that minimum, as all the evidence indicates, then entropic time begins there. Whatever motion led into it would have its own arrow pointing away from the Big Bang (H2). The hypothesis that entropy caused the Big Bang holds in this refined sense. Entropy does not push the universe into the Big Bang. The Big Bang is where entropy's one-way growth starts, and with it the physical time that came later.
+
+\paragraph{Testable now.}
+(T1) Time costs entropy. A clock's precision is bounded by the entropy it produces. Pearson et al.\ measured accuracy rising linearly with entropy per tick in a nanomechanical clock~\citep{Pearson2021}, consistent with law L1 of~\citep{Sulaiman2026q}. \lab{Tested}
+(T2) Global time without local time. In a two-photon Page--Wootters set-up~\citep{Moreva2014}, Proposition~\ref{prop:compose}(c) predicts exactly $\NT=1$ for each photon and $e^{\chi}$ for the pair. \lab{Testable}
+(T3) The arrow can be misread from a history segment with probability $1/(1+e^{\Sigma/\kB})$, testable with colloids or molecular motors. \lab{Testable}
+(T4) Entropy production rates shift with height by $gh/c^2$, exactly like clocks. This is the equivalence principle, already tested by clocks~\citep{Bothwell2022}. A direct test on irreversible processes, such as decay counts or chemical clocks, would test that entropy and time are relative in the same way. \lab{Testable}
+(T5) Conformal cyclic cosmology predicts Hawking points in the CMB, and their status is contested~\citep{An2020,JowScott2020}. \lab{Under test}
+
+\paragraph{What cannot be settled here.} Whether anything lies on the other side of the Big Bang: no tested theory reaches there. Whether entropy is even defined for the whole universe including gravity: there is no agreed gravitational entropy outside horizons, and Penrose's Weyl-curvature hypothesis is a proposal~\citep{Penrose1989,Clifton2013}. Why the start had low entropy: the past hypothesis is assumed, not derived. The two-arrow picture (H2) is consistent with everything known, but it cannot be distinguished from the past hypothesis with a true beginning by any current observation.
+
+\section*{Data and code}
+Everything is computed by \texttt{nprime origin} (\texttt{nprime/origin.py}, about 20\,s on one core) and the figures by \texttt{nprime origin-paper}, in \url{https://github.com/nihalunfc/nprime}. The results are in \texttt{docs/results/T3\_origin\_of\_time.json}. No external data are used. The cosmic entropy figures are quoted from~\citep{EganLineweaver2010}.
+
+\section*{Acknowledgements}
+Computations, drafting and checking were assisted by Claude (Anthropic). All responsibility for the content is mine.
+
+\begin{thebibliography}{99}\small
+\bibitem{Sulaiman2026a} N.~V.~Sulaiman, Entropy-based time in a minimal cavity universe: history entropy, direction, records and the cost of ticking, preprint (2026), \url{https://nihalsulaiman.com/n-prime/entropic-time/}.
+\bibitem{Sulaiman2026q} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, preprint (2026), \url{https://nihalsulaiman.com/n-prime/quantity-of-time/}.
+\bibitem{HawkingPenrose1970} S.~W.~Hawking and R.~Penrose, The singularities of gravitational collapse and cosmology, Proc.\ R.\ Soc.\ A \textbf{314}, 529 (1970).
+\bibitem{BGV2003} A.~Borde, A.~H.~Guth and A.~Vilenkin, Inflationary spacetimes are incomplete in past directions, Phys.\ Rev.\ Lett.\ \textbf{90}, 151301 (2003).
+\bibitem{Barbour1994} J.~B.~Barbour, The timelessness of quantum gravity: I. The evidence from the classical theory, Class.\ Quantum Grav.\ \textbf{11}, 2853 (1994).
+\bibitem{Barbour1999} J.~Barbour, \emph{The End of Time} (Oxford University Press, 1999).
+\bibitem{Landauer1961} R.~Landauer, Irreversibility and heat generation in the computing process, IBM J.\ Res.\ Dev.\ \textbf{5}, 183 (1961).
+\bibitem{Berut2012} A.~B\'erut \emph{et al.}, Experimental verification of Landauer's principle linking information and thermodynamics, Nature \textbf{483}, 187 (2012).
+\bibitem{FengCrooks2008} E.~H.~Feng and G.~E.~Crooks, Length of time's arrow, Phys.\ Rev.\ Lett.\ \textbf{101}, 090602 (2008).
+\bibitem{Roldan2015} \'E.~Rold\'an, I.~Neri, M.~D\"orpinghaus, H.~Meyr and F.~J\"ulicher, Decision making in the arrow of time, Phys.\ Rev.\ Lett.\ \textbf{115}, 250602 (2015).
+\bibitem{BKM2014} J.~Barbour, T.~Koslowski and F.~Mercati, Identification of a gravitational arrow of time, Phys.\ Rev.\ Lett.\ \textbf{113}, 181101 (2014).
+\bibitem{Barbour2020} J.~Barbour, \emph{The Janus Point: A New Theory of Time} (Basic Books, 2020).
+\bibitem{EganLineweaver2010} C.~A.~Egan and C.~H.~Lineweaver, A larger estimate of the entropy of the universe, Astrophys.\ J.\ \textbf{710}, 1825 (2010).
+\bibitem{Penrose1989} R.~Penrose, \emph{The Emperor's New Mind} (Oxford University Press, 1989), ch.~7.
+\bibitem{Albert2000} D.~Z.~Albert, \emph{Time and Chance} (Harvard University Press, 2000).
+\bibitem{Planck1908} M.~Planck, Zur Dynamik bewegter Systeme, Ann.\ Phys.\ \textbf{331}, 1 (1908).
+\bibitem{TolmanEhrenfest1930} R.~C.~Tolman and P.~Ehrenfest, Temperature equilibrium in a static gravitational field, Phys.\ Rev.\ \textbf{36}, 1791 (1930).
+\bibitem{Chou2010} C.~W.~Chou, D.~B.~Hume, T.~Rosenband and D.~J.~Wineland, Optical clocks and relativity, Science \textbf{329}, 1630 (2010).
+\bibitem{Bothwell2022} T.~Bothwell \emph{et al.}, Resolving the gravitational redshift across a millimetre-scale atomic sample, Nature \textbf{602}, 420 (2022).
+\bibitem{Jaynes1965} E.~T.~Jaynes, Gibbs vs Boltzmann entropies, Am.\ J.\ Phys.\ \textbf{33}, 391 (1965).
+\bibitem{Unruh1976} W.~G.~Unruh, Notes on black-hole evaporation, Phys.\ Rev.\ D \textbf{14}, 870 (1976).
+\bibitem{Bombelli1986} L.~Bombelli, R.~K.~Koul, J.~Lee and R.~D.~Sorkin, Quantum source of entropy for black holes, Phys.\ Rev.\ D \textbf{34}, 373 (1986).
+\bibitem{Srednicki1993} M.~Srednicki, Entropy and area, Phys.\ Rev.\ Lett.\ \textbf{71}, 666 (1993).
+\bibitem{GibbonsHawking1977} G.~W.~Gibbons and S.~W.~Hawking, Cosmological event horizons, thermodynamics, and particle creation, Phys.\ Rev.\ D \textbf{15}, 2738 (1977).
+\bibitem{Bekenstein1973} J.~D.~Bekenstein, Black holes and entropy, Phys.\ Rev.\ D \textbf{7}, 2333 (1973).
+\bibitem{CarrollChen2004} S.~M.~Carroll and J.~Chen, Spontaneous inflation and the origin of the arrow of time, arXiv:hep-th/0410270 (2004).
+\bibitem{DeWitt1967} B.~S.~DeWitt, Quantum theory of gravity. I. The canonical theory, Phys.\ Rev.\ \textbf{160}, 1113 (1967).
+\bibitem{PageWootters1983} D.~N.~Page and W.~K.~Wootters, Evolution without evolution: dynamics described by stationary observables, Phys.\ Rev.\ D \textbf{27}, 2885 (1983).
+\bibitem{Moreva2014} E.~Moreva, G.~Brida, M.~Gramegna, V.~Giovannetti, L.~Maccone and M.~Genovese, Time from quantum entanglement: an experimental illustration, Phys.\ Rev.\ A \textbf{89}, 052122 (2014).
+\bibitem{HartleHawking1983} J.~B.~Hartle and S.~W.~Hawking, Wave function of the Universe, Phys.\ Rev.\ D \textbf{28}, 2960 (1983).
+\bibitem{Feldbrugge2017} J.~Feldbrugge, J.-L.~Lehners and N.~Turok, No smooth beginning for spacetime, Phys.\ Rev.\ Lett.\ \textbf{119}, 171301 (2017).
+\bibitem{Penrose2010} R.~Penrose, \emph{Cycles of Time} (Bodley Head, 2010).
+\bibitem{An2020} D.~An, K.~A.~Meissner, P.~Nurowski and R.~Penrose, Apparent evidence for Hawking points in the CMB sky, Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{495}, 3403 (2020).
+\bibitem{JowScott2020} D.~L.~Jow and D.~Scott, Re-evaluating evidence for Hawking points in the CMB, JCAP \textbf{03}, 021 (2020).
+\bibitem{Ashtekar2011} A.~Ashtekar and P.~Singh, Loop quantum cosmology: a status report, Class.\ Quantum Grav.\ \textbf{28}, 213001 (2011).
+\bibitem{Steinhardt2002} P.~J.~Steinhardt and N.~Turok, A cyclic model of the universe, Science \textbf{296}, 1436 (2002).
+\bibitem{Pearson2021} A.~N.~Pearson, Y.~Guryanova, P.~Erker, E.~A.~Laird, G.~A.~D.~Briggs, M.~Huber and N.~Ares, Measuring the thermodynamic cost of timekeeping, Phys.\ Rev.\ X \textbf{11}, 021029 (2021).
+\bibitem{Clifton2013} T.~Clifton, G.~F.~R.~Ellis and R.~Tavakol, A gravitational entropy proposal, Class.\ Quantum Grav.\ \textbf{30}, 125009 (2013).
+\end{thebibliography}
+
+\end{document}

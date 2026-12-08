@@ -50,4 +50,41 @@ def test_hl_theory_local_algebra_and_sub_poisson():
     assert abs((w / S).mean() - C * Q) < 1e-12
     F1 = predicted_fano(1e7, 1_000)["F_pred"]
     F2 = predicted_fano(1e7, 100_000)["F_pred"]
-    assert 0.5 < F2 < F1 < 1.0
+    assert 0.3 < F2 < F1 < 1.0
+
+
+def test_parity_factor_is_the_missing_two():
+    from nprime.goldbach_theory import predicted_fano, predicted_fano_sieved
+    for X, y in ((1e8, 1_000), (1e10, 20_000)):
+        new = predicted_fano(X, y)["F_pred"]
+        old = predicted_fano(X, y, parity=False)["F_pred"]
+        assert abs((1 - new) - 2 * (1 - old)) < 1e-9          # exactly twice the deficit
+        assert abs(new - predicted_fano_sieved(X, y)) < 2e-3  # independent derivation agrees
+
+
+def test_sieved_model_matches_monte_carlo():
+    import math
+    import scipy.fft as sf
+    from nprime.goldbach import _odd_chunk
+    from nprime.goldbach_theory import predicted_fano_sieved
+    from nprime.sieve import simple_sieve, primes_between
+    X, W, y, z = 10**8, 1 << 18, 2_000, 13
+    base = simple_sieve(100)
+    ky = (y - 1) // 2 + 1
+    A = _odd_chunk(0, ky, base)
+    s0 = X // 2 - ky
+    q = 2.0 * (s0 + np.arange(W + ky - 1)) + 1
+    w = 2.0 / np.log(q)
+    for l in primes_between(3, z + 1):
+        w = np.where(q % l == 0, 0.0, w * l / (l - 1))
+    nh = X // 2 + np.arange(W)
+    S = np.ones(W)
+    for l in primes_between(3, z + 1):
+        S[nh % l == 0] *= (l - 1) / (l - 2)
+    rng = np.random.default_rng(7)
+    draw = (rng.random(w.size) < w).astype(float)
+    nfft = sf.next_fast_len(W + 2 * ky, real=True)
+    G = np.rint(sf.irfft(sf.rfft(A, nfft) * sf.rfft(draw, nfft), nfft)[ky - 1: ky - 1 + W])
+    mu = (G / S).mean() * S
+    F_mc = float(np.mean((G - mu) ** 2 / mu))
+    assert abs(F_mc - predicted_fano_sieved(X, y, z)) < 0.03
