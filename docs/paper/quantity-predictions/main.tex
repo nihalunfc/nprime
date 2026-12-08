@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\NT}{N_T}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+\newcommand{\pred}[1]{\paragraph{#1}}
+
+\title{Ten ways to break the quantity of time\\[4pt]\large Falsifiable predictions of $N_T=e^{I(t;X_t)}$, with checks against published numbers and machine-checked core laws}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (companion note to ``How much time is there?'', draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The flagship paper of this project counts the quantity of time as the number of instants a system can tell apart, $\NT=e^{I(t;X_t)}$, and derives how that count grows with entropy for systems with no memory, with a counter, and with records~\citep{Q1}. A proposal of this kind is only useful if it can be wrong. This note lists ten numerical predictions, each with a value, an uncertainty, the measurement that would refute it, the published numbers that already bear on it, and a label: \emph{proven} (mathematics, so the test is of the model's fit to a real system), \emph{inherited} (a consequence of established physics restated as a count), \emph{new} (follows from the count and is not, as far as I have found, in the literature) or \emph{speculative}. Three results are new here. A thermally limited resonator clock beats the classical counter ceiling $\sqrt{\Sigma/4\pi\kB}$ by exactly $2Q$, confirmed by Langevin simulation (ratio $99.3$ for $2Q=100$). A circadian clock read from its phase alone forgets which day it is: its count over ten days is about 7, against about 72 with a cycle counter. A forecast of the prime clock $\NT/\pi(N)$, registered before computing beyond $4\times10^9$, was then checked at $10^{10}$ ($0.71941$ against $0.7191\pm0.0004$) and $10^{11}$ ($0.71442$ against $0.7140\pm0.0006$). The core laws (finite memory bounds $\NT$, records give $\NT=n+1=1+S/\kB\ln x$, the counter ceiling, the $2Q$ identity, a linear lower bound on the quantum record count, and the Planck--Hubble identity) are machine-checked in Lean~4.
+\end{abstract}
+
+\section{How to use this list}
+
+Each prediction says what to measure. Most need only a time series of a clock's reading $X_t$ and the entropy it produced. Choose $t$ uniformly over the history, estimate $I(t;X_t)$ (for example by binning $t$ and $X_t$, or from the exact law where one is known), and compare $e^{I}$ with the value below. When a prediction is labelled \emph{proven}, a disagreement does not refute mathematics; it shows that the system is not described by the model the law assumes, and that is still informative. When it is labelled \emph{inherited}, a disagreement refutes established physics as well, so the bar for a claimed violation is high. Table~\ref{tab:summary} summarises; Sec.~\ref{sec:list} gives details; Sec.~\ref{sec:lean} lists what is machine-checked.
+
+\begin{table}[t]\centering\small
+\caption{Summary. Values are $\NT$ unless stated; uncertainty ranges come from the spread of published inputs.}
+\label{tab:summary}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+& Prediction & Value & Label\\
+\midrule
+P1 & Free diffusion read from displacement, any duration & $1.142$ & proven\\
+P2 & Entropy for 90\% arrow of time, fixed sample / sequential & $3.285$ / $1.758$ nats & inherited\\
+P3 & Entropy for half a bit about time vs.\ about direction & $8.0/2.1\approx4$ & new\\
+P4 & Kinesin, one $\sim$1\,\textmu m run at saturating ATP & $7.5$ ($6.3$--$9.5$); ceiling $14$ & inherited + new\\
+P5 & Cyanobacterial clock, phase only, 10 days & $7$ ($5.6$--$9.7$); 72 with counter & new\\
+P6 & Resonator clock beats counter ceiling by & $2Q/\sqrt F$ & new\\
+P7 & Page--Wootters clock with record strength $p$ & table~\ref{tab:pw}; $\approx1+Np$ & proven\\
+P8 & One-nat onset exponent $2\beta+\gamma$ & $=d\nu$: 1.890 (3D Ising), \dots & new + inherited\\
+P9 & Prime clock $\NT/\pi(N)$ at $10^{12}$ & $0.7096\pm0.0009$ & forecast\\
+P10 & Planck times per Hubble time; counter ceiling & $\sqrt{S_{\rm dS}/\pi}$; exactly half & speculative\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The predictions}\label{sec:list}
+
+\pred{P1. Free and anomalous diffusion: a universal count.}
+A particle diffusing freely, read from its displacement, has $\NT=1.142$ (continuum value $1.14218$) whatever the duration and the diffusion constant, because its law is scale-free~\citep{Q1}. For anomalous diffusion with mean square displacement $\propto t^{\alpha}$ and Gaussian displacements the count is again universal and depends only on $\alpha$:
+\begin{center}\small
+\begin{tabular}{lccccccc}
+\toprule
+$\alpha$ & 0.25 & 0.5 & 0.75 & 1 & 1.25 & 1.5 & 2\\
+$\NT$ & 1.013 & 1.045 & 1.090 & 1.142 & 1.201 & 1.265 & 1.405\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Refuted by:} single-particle tracking data with Gaussian displacements and measured $\alpha$ giving $\NT$ outside this curve by more than the estimator error. \emph{Data that already bear on it:} any public tracking set (bead in water, membrane proteins with $\alpha<1$); none has been analysed this way. A confined particle (equilibrium) must instead give $\NT\to1$. \lab{Proven; calibration test of the estimator and of Gaussianity}
+
+\pred{P2. The arrow of time costs about three nats.}
+For a weakly driven system, the optimal fixed-sample test identifies the direction of a film with 90\% probability once the entropy produced reaches $2\,\Phi^{-1}(0.9)^2=3.285$ nats, independent of the bias (exact binomial sums give $3.27$--$3.32$ for biases $0.01$--$0.1$~\citep{Q1}). A sequential test (SPRT) with 10\% error needs on average $(1-2\alpha)\ln\frac{1-\alpha}{\alpha}=1.758$ nats~\citep{Roldan2015}. \emph{Refuted by:} a colloidal or molecular system with independently measured entropy production whose fixed-sample threshold falls outside $3.2$--$3.4$ nats in the weak-drive regime. \emph{Data:} Ref.~\citep{Roldan2015} derived the sequential statistics; hair-bundle fluctuations~\citep{RoldanHair2021} give entropy-production estimates that can be turned into thresholds. \lab{Inherited}
+
+\pred{P3. Direction before duration.}
+A weakly driven counter learns which way time runs before it learns where in time it is. Compared on equal terms, it holds half a bit about its direction at $\Sigma=2.1$ nats and half a bit about the time at $\Sigma=8.0$ nats, a ratio of about 4; it is 90\% sure of the direction at $3.3$ nats but reaches $\NT=2$ (one bit about the time) only at about $29$ nats (exact sums, bias $0.02$--$0.1$~\citep{Q1}). \emph{Refuted by:} a weakly driven Markov counter that gains half a bit about the time with less than about 6 nats, or a matched-information ratio below 3. \emph{Test:} any trajectory set used for P2; the count and the direction information are computed from the same data. \lab{New}
+
+\pred{P4. Molecular motors: a kinesin run tells about seven instants apart.}
+A stepping motor is a counter. With $n$ mean steps in the window and randomness parameter $r$ (dwell-time variance over mean squared), law L1 gives $\NT\simeq\sqrt{n/2\pi r}$; the exact value for a four-substep model with the same $r$ is about $0.37$ higher at these sizes, the additive excess of the counter law~\citep{Q1}. For kinesin-1 at saturating ATP and low load, $r\simeq0.39$~\citep{Block,FisherKolomeisky2001} and a run of about 1\,\textmu m holds $\sim125$ steps of 8\,nm:
+\[
+\NT=7.5\quad(6.3\text{--}9.5\ \text{for } n=100\text{--}175,\ r=0.33\text{--}0.45).
+\]
+With about $20\,\kB T$ of free energy per ATP, the counter ceiling is $\sqrt{n\cdot20/4\pi}=14$, so kinesin reaches $(\NT/\text{ceiling})^2=2/(r\cdot20)\approx0.26$ of what its entropy allows. \emph{Refuted by:} an estimate of $I(t;K_t)$ taken directly from optical-trap step records that differs from the value predicted from the same records' $r$ and $n$; or any motor whose count exceeds $\sqrt{n\Delta G/4\pi\kB T}$ (this would also violate the thermodynamic uncertainty relation). \emph{Data:} Hwang and Hyeon~\citep{HwangHyeon2018} analysed kinesin's precision--cost product and found it near the bound at intermediate loads and ``semi-optimised'' at cellular conditions, in line with a fraction well below 1 such as the 0.26 above. \lab{Ceiling inherited (TUR); the count and its value are new}
+
+\pred{P5. Circadian clocks and living cells: phase alone forgets the days.}
+A free-running oscillator with period one day and phase diffusion such that $\langle\cos\delta\phi\rangle=e^{-t/\tau_c}$ is a counter if a cycle counter is available, $\NT=\sqrt{\pi T\tau_c}$ (law L1), but read from its phase alone it is a finite-memory system (law L0) and its count falls as the history grows. Single cyanobacteria keep phase coherent for several months~\citep{Mihalcescu2004}; taking $\tau_c=166$ days (range 100--300):
+\begin{center}\small
+\begin{tabular}{lcccccc}
+\toprule
+history (days) & 1 & 3 & 10 & 30 & 100 & 1000\\
+\midrule
+phase only & 22.8 & 13.2 & 7.2 & 4.2 & 2.3 & 1.1\\
+with a day counter & 22.8 & 39.6 & 72 & 125 & 228 & 722\\
+\bottomrule
+\end{tabular}
+\end{center}
+A cell that keeps time with KaiABC alone can therefore tell times of day apart to about an hour but cannot tell which day it is; any reliable day count must come from elsewhere (growth, division, external cues). \emph{Refuted by:} single-cell reporter lineages~\citep{Mihalcescu2004,Teng2013} in which $I(t;\text{reporter state})$ over a 10-day history in constant conditions exceeds about $\ln 10$ without an external cue. \emph{Cost:} KaiC hydrolyses about 15 ATP per molecule per day~\citep{Terauchi2007}; with an assumed $\sim10^4$ KaiC per cell (order of magnitude only), the counter ceiling is $\approx490\sqrt{T/\text{day}}$ against the achieved $23\sqrt{T/\text{day}}$, about 5\%. For a whole bacterium ($\sim2.7\times10^{10}$ ATP per division for a 1\,\textmu m$^3$ cell~\citep{LynchMarinov2015}, $\Sigma\approx5\times10^{11}\kB$), the counter ceiling is about $2\times10^5$ instants per cycle and the record ceiling about $8\times10^{11}$; cell-cycle timing uses a tiny fraction of either. \lab{Phase-only law new; ceilings inherited; copy number assumed}
+
+\pred{P6. Resonator clocks beat the counter ceiling by exactly $2Q$.}
+For a self-sustained resonator of frequency $\omega$, quality factor $Q$ and stored energy $E$, coupled to a bath at temperature $T$, the fluctuation--dissipation theorem gives phase diffusion $D_\phi=\omega\kB T/4QE$ and entropy production $\sigma=\omega E/QT$. Then
+\[
+\frac{\NT}{\sqrt{\Sigma/4\pi\kB}}=\sqrt{\frac{\omega^2/D_\phi}{\sigma/\kB}}=2Q,
+\]
+and an amplifier with noise figure $F$ lowers this to $2Q/\sqrt F$. A Langevin simulation with $Q=50$ gives $D_\phi$ within 1.4\% of the formula and a ratio of $99.3$ against $100$. The identity is machine-checked (Sec.~\ref{sec:lean}). At $Q=1/2$ (critical damping) the ratio is 1, recovering the overdamped counter. This is why mechanical and atomic clocks are not limited by $\sqrt{\Sigma/4\pi\kB}$: an optical lattice clock with $4.8\times10^{-17}/\sqrt\tau$ instability~\citep{Oelker2019} distinguishes $\approx2.4\times10^{18}$ instants in a day, about $6\times10^{4}$ times the counter ceiling even if its whole 1\,kW wall power is counted as entropy at 300\,K. \emph{Refuted by:} a thermally limited linear resonator (quartz $Q\sim10^5$--$10^6$, cryogenic sapphire $Q\sim10^9$) whose measured phase diffusion, $Q$ and resonator dissipation give a ratio other than $2Q/\sqrt F$; or any classical resonator exceeding $2Q$. \emph{Related:} Pietzonka showed that pendulum clocks break the thermodynamic uncertainty relation~\citep{Pietzonka2022}; Pearson et al.\ measured accuracy linear in entropy per tick for an incoherent nanomechanical clock~\citep{Pearson2021}. \lab{New in this form; derived from FDT and checked numerically}
+
+\pred{P7. Page--Wootters clocks with partial records.}
+For a history state of $N+1$ ticks in which each tick leaves a record with overlap $\langle r_k|r_l\rangle=(1-p)^{|k-l|/2}$, the clock--universe entanglement gives the count $e^{E}$ in Table~\ref{tab:pw}; it equals $1+Np$ to within $0.03$ even for one tick. The Rényi-2 count is at least $(N+1)p/(2-p)$ for every $N$ (machine-checked), so $e^{E}$ grows at least linearly in $N$ whenever $p>0$. \emph{Refuted by:} a photonic or trapped-ion Page--Wootters experiment~\citep{Moreva2014} with independently calibrated record overlap whose reduced clock state, by tomography, has entropy outside these values. \lab{Proven (quantum mechanics); a test of the record model}
+
+\begin{table}[h]\centering\small
+\caption{Exact $e^{E}$ for a Page--Wootters clock with record strength $p$ (and $1+Np$).}\label{tab:pw}
+\begin{tabular}{lcccc}
+\toprule
+$N$ & $p=0.25$ & $0.5$ & $0.75$ & $1$\\
+\midrule
+1 & 1.279 (1.25) & 1.517 (1.5) & 1.755 (1.75) & 2\\
+3 & 1.769 (1.75) & 2.501 (2.5) & 3.249 (3.25) & 4\\
+7 & 2.731 (2.75) & 4.480 (4.5) & 6.244 (6.25) & 8\\
+15 & 4.689 (4.75) & 8.466 (8.5) & 12.241 (12.25) & 16\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\pred{P8. Emergence at one nat: onset exponents.}
+A collective phase emerges when twin systems at $\pm\varepsilon$ from threshold differ by one nat of relative entropy, at a size $N^*\propto\varepsilon^{-(2\beta+\gamma)}$~\citep{Q1}. By the Rushbrooke and hyperscaling relations, $2\beta+\gamma=2-\alpha=d\nu$ below the upper critical dimension, so the one-nat onset size is the correlation volume. Predicted exponents: mean field (Curie--Weiss, Kuramoto) 2; Erdős--Rényi percolation (in nodes) 3; 2D Ising 2; 3D Ising 1.890; 3D XY 2.015; 3D Heisenberg 2.134; 2D percolation $8/3$; 3D percolation 2.629. \emph{Already tested:} Curie--Weiss $1.991$, percolation $3.12(3)$, Kuramoto $2.05$, SU(2) deconfinement $1.78$--$1.88$ against $1.89$ in this project~\citep{Q1}; finite-size scaling in general is consistent with onset at $L\sim\xi$. What is new is the prefactor: the criterion is a fixed one nat, not a fitted threshold. \emph{Refuted by:} a system with known exponents in which the size at which twin relative entropy reaches one nat scales with an exponent different from $d\nu$ beyond corrections to scaling. \lab{Exponent inherited; one-nat criterion new}
+
+\pred{P9. The primes as a clock: a registered forecast.}
+Reading the integers as ticks and the primes as records, $\NT/\pi(N)\to e^{\gamma-1}=0.6552$ under the Hardy--Littlewood conjecture, slowly~\citep{Q1}. From the exact values to $4\times10^9$ I fitted four forms (fixed limit with $b/L^\theta$, $b/L+c/L^2$, $b\ln L/L+c/L$, and a free limit with $b/L$, $L=\ln N$) and registered, at 05:23~UTC on 8 December 2026 and before computing any larger case, the forecast below, with uncertainty the spread of the four forms plus $2\times10^{-4}$. I then computed the exact values at $10^{10}$ and $10^{11}$ ($\pi(10^{11})=4{,}118{,}054{,}813$):
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+$N$ & $10^{10}$ & $10^{11}$ & $10^{12}$ & $10^{15}$ & $10^{18}$\\
+\midrule
+forecast & $0.7191(4)$ & $0.7140(6)$ & $0.7096(9)$ & $0.7000(14)$ & $0.6934(19)$\\
+exact & $0.71941$ & $0.71442$ & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both checks fall inside the forecast, at its upper edge: convergence is a little slower than all four forms assume, so the $10^{12}$ value is more likely in the upper half of its range. Anyone with a fast sieve can test $10^{12}$ and $10^{13}$ in minutes. \emph{Refuted by:} the exact value at $10^{12}$ outside $0.7087$--$0.7105$. \lab{Forecast; limit conditional on Hardy--Littlewood}
+
+\pred{P10. Cosmology.}
+With the Gibbons--Hawking entropy $S_{\rm dS}=3\pi/\Lambda L_P^2=10^{122.5}$~\citep{GibbonsHawking1977,Q1}, the number of Planck times in a de Sitter Hubble time is exactly $\sqrt{S_{\rm dS}/\pi}=1.0\times10^{61}$ (machine-checked identity), and the counter ceiling $\sqrt{S_{\rm dS}/4\pi}$ is exactly half of that. With the present entropy of the observable universe, $3.1\times10^{104}\kB$, dominated by supermassive black holes~\citep{EganLineweaver2010}, a counter could tell at most $5.0\times10^{51}$ instants apart in the $8.1\times10^{60}$ Planck times since the Big Bang, a finest interval of $8.8\times10^{-35}$\,s (about $1.6\times10^{9}$ Planck times), whereas a record-keeping universe could hold $4.5\times10^{104}$ records, far more than there are Planck times. In this reading the universe has entropy enough to record its history at Planck resolution, but not enough to count it. There is no measurement that could refute this now. \lab{Speculative}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_predictions.pdf}
+\caption{(a) P1: count of a Gaussian diffusing particle read from its displacement, against the diffusion exponent. (b) P5: circadian clock read from its phase alone (points) and with a cycle counter (dashed), for three phase-coherence times. (c) P9: the primes as a clock; exact values to $4\times10^9$ (blue), the forecast registered before larger cases were computed (orange), and the exact values computed afterwards (green stars).}
+\label{fig:pred}
+\end{figure}
+
+\section{What is machine-checked}\label{sec:lean}
+
+The file \texttt{lean/NPrimeProofs/QuantityOfTime.lean} in the repository restates the following in Lean~4 and checks it against Mathlib, with no axioms beyond Lean's standard three. For $t$ uniform on $m$ ticks and a deterministic read-out $f$, $\NT$ is defined as $\exp H(f(t))$, which equals $e^{I(t;X_t)}$ because $H(X_t\mid t)=0$.
+\begin{itemize}\itemsep0pt
+\item Law L0: $\NT\le$ the number of values the read-out takes (Jensen's inequality for $-x\ln x$).
+\item Law L2 at full strength: an injective read-out has $\NT=m$; reading the record of a history up to tick $t$ gives $\NT=n+1$.
+\item Entropic time is the record count: in the cavity with $x+1$ places, $\NT-1=S/(k\ln x)$ with $S=k\ln W$ and $W=x^n$ (building on the existing formalisation of $S=kn\ln x$).
+\item Law L1 ceiling: $J^2/D\le\sigma/k\Rightarrow\sqrt{J^2T/4\pi D}\le\sqrt{\sigma T/4\pi k}$.
+\item P6: $(\omega^2/D_\phi)/\sigma=4Q^2$.
+\item P7: $\sum_{k,l\le N}q^{|k-l|}\le(N+1)\frac{1+q}{1-q}$, hence the Rényi-2 record count is at least $(N+1)\frac{1-q}{1+q}$.
+\item P10: $t_H/t_P=\sqrt{S_{\rm dS}/\pi}$.
+\end{itemize}
+Not formalised: the asymptotic L1 equality (Clarke--Barron), the classical record limit $(N+1)e^{-h(p)/p}$, Szegő's theorem behind $1+Np$, and the prime limit.
+
+\section*{Data and code}
+All numbers come from \texttt{python -m nprime.quantity\_predictions --out DIR [--primes 1e10,1e11]} in \url{https://github.com/nihalunfc/nprime} (MIT licence), with tests in \texttt{tests/test\_quantity\_predictions.py}; results in \texttt{docs/results/Q1b\_predictions.json}. An accessible account is at \url{https://nihalsulaiman.com/n-prime/time-predictions/}.
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{Q1} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, preprint (2026), \url{https://nihalsulaiman.com/n-prime/quantity-of-time/}.
+\bibitem{Roldan2015} \'E.~Rold\'an, I.~Neri, M.~D\"orpinghaus, H.~Meyr and F.~J\"ulicher, Decision making in the arrow of time, Phys.\ Rev.\ Lett.\ \textbf{115}, 250602 (2015).
+\bibitem{RoldanHair2021} \'E.~Rold\'an, J.~Barral, P.~Martin, J.~M.~R.~Parrondo and F.~J\"ulicher, Quantifying entropy production in active fluctuations of the hair-cell bundle from time irreversibility and uncertainty relations, New J.\ Phys.\ \textbf{23}, 083013 (2021).
+\bibitem{Block} M.~J.~Schnitzer and S.~M.~Block, Kinesin hydrolyses one ATP per 8-nm step, Nature \textbf{388}, 386 (1997); K.~Visscher, M.~J.~Schnitzer and S.~M.~Block, Single kinesin molecules studied with a molecular force clamp, Nature \textbf{400}, 184 (1999).
+\bibitem{FisherKolomeisky2001} M.~E.~Fisher and A.~B.~Kolomeisky, Simple mechanochemistry describes the dynamics of kinesin molecules, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{98}, 7748 (2001).
+\bibitem{HwangHyeon2018} W.~Hwang and C.~Hyeon, Energetic costs, precision, and transport efficiency of molecular motors, J.\ Phys.\ Chem.\ Lett.\ \textbf{9}, 513 (2018), arXiv:1710.03499.
+\bibitem{Mihalcescu2004} I.~Mihalcescu, W.~Hsing and S.~Leibler, Resilient circadian oscillator revealed in individual cyanobacteria, Nature \textbf{430}, 81 (2004).
+\bibitem{Teng2013} S.-W.~Teng, S.~Mukherji, J.~R.~Moffitt, S.~de Buyl and E.~K.~O'Shea, Robust circadian oscillations in growing cyanobacteria require transcriptional feedback, Science \textbf{340}, 737 (2013).
+\bibitem{Terauchi2007} K.~Terauchi, Y.~Kitayama, T.~Nishiwaki, K.~Miwa, Y.~Murayama, T.~Oyama and T.~Kondo, ATPase activity of KaiC determines the basic timing for circadian clock of cyanobacteria, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{104}, 16377 (2007).
+\bibitem{LynchMarinov2015} M.~Lynch and G.~K.~Marinov, The bioenergetic costs of a gene, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{112}, 15690 (2015).
+\bibitem{Oelker2019} E.~Oelker et al., Demonstration of $4.8\times10^{-17}$ stability at 1\,s for two independent optical clocks, Nat.\ Photonics \textbf{13}, 714 (2019).
+\bibitem{Pietzonka2022} P.~Pietzonka, Classical pendulum clocks break the thermodynamic uncertainty relation, Phys.\ Rev.\ Lett.\ \textbf{128}, 130606 (2022).
+\bibitem{Pearson2021} A.~N.~Pearson et al., Measuring the thermodynamic cost of timekeeping, Phys.\ Rev.\ X \textbf{11}, 021029 (2021).
+\bibitem{Moreva2014} E.~Moreva, G.~Brida, M.~Gramegna, V.~Giovannetti, L.~Maccone and M.~Genovese, Time from quantum entanglement: an experimental illustration, Phys.\ Rev.\ A \textbf{89}, 052122 (2014).
+\bibitem{GibbonsHawking1977} G.~W.~Gibbons and S.~W.~Hawking, Cosmological event horizons, thermodynamics, and particle creation, Phys.\ Rev.\ D \textbf{15}, 2738 (1977).
+\bibitem{EganLineweaver2010} C.~A.~Egan and C.~H.~Lineweaver, A larger estimate of the entropy of the universe, Astrophys.\ J.\ \textbf{710}, 1825 (2010).
+\end{thebibliography}
+\end{document}
