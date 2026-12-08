@@ -7,3 +7,4 @@ import NPrimeProofs.Hodge
 import NPrimeProofs.Kaprekar
 import NPrimeProofs.Erdos458Lcm
 import NPrimeProofs.OnsetOneNat
+import NPrimeProofs.QuantityOfTime

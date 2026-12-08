@@ -47,3 +47,13 @@ import NPrimeProofs
 #print axioms NPrime.OnsetOneNat.kl_nonneg
 #print axioms NPrime.OnsetOneNat.mean_monotone
 #print axioms NPrime.OnsetOneNat.scaling_onset
+#print axioms NPrime.QuantityOfTime.NT_le_card_image
+#print axioms NPrime.QuantityOfTime.NT_le_card
+#print axioms NPrime.QuantityOfTime.NT_of_injective
+#print axioms NPrime.QuantityOfTime.record_clock_count
+#print axioms NPrime.QuantityOfTime.entropic_time_is_record_count
+#print axioms NPrime.QuantityOfTime.counter_le_ceiling
+#print axioms NPrime.QuantityOfTime.resonator_ratio
+#print axioms NPrime.QuantityOfTime.gram_sum_le
+#print axioms NPrime.QuantityOfTime.quantum_record_lower
+#print axioms NPrime.QuantityOfTime.hubble_over_planck
