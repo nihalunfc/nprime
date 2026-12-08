@@ -23,7 +23,7 @@
 
 \title{Integers with many prime factors are a Bose--Einstein condensate:\\ the ground level $2$, the occupation law $2/(p-2)$, a Saha ladder,\\ and a null test on ionisation energies}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 (v1.1)}
+\date{December 2026 \quad (v1.2)}
 
 \begin{document}
 \maketitle
@@ -212,6 +212,11 @@ No prime-indexed structure survives. We record the near miss at prime electron c
 The primon gas is usually discussed at the level of its partition function. Taken at fixed particle number, it predicts a sharp, testable phenomenon: integers with unusually many prime factors are condensates of $2$s over a thermal cloud whose shape is fixed (fugacity $2$, occupations $2/(p-2)$) and whose size depends only on $x/2^k$. The arithmetic behind this was known; the exact bijection makes the physical picture rigorous and gives one-parameter scaling for free. Two by-products may be useful elsewhere: the $\log\log$ term in $N_k(x)$, which comes from the pole order $2^s$ varying with $s$, and the twin-prime constant as the normalisation of the condensate. The same argument applies to any multiplicative system with a unique cheapest irreducible (rough numbers condense into their smallest allowed prime; monic polynomials over $\mathbb{F}_q$ have $q$ degenerate linear ground states, so their condensate is shared out by Bose's own stars-and-bars count). Saha's ionisation data, by contrast, carry no arithmetic signal once shell structure is accounted for.
 
 \paragraph{Reproducibility.} Every number and figure is produced by \texttt{nprime bosesaha} (exact segmented factorisation, about $\numtimeX$\,s at $x=\numX$ on four cores) in the open repository \url{https://github.com/nihalunfc/nprime}; the module is \texttt{nprime/bosesaha.py}, and the tests check the counts against direct factorisation and Lemma~\ref{lem:bij} by enumeration.
+
+\paragraph{Verification.} This paper was checked in two independent verification passes, which reran the computations and reproduced its numbers; the record is \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-physics.md} (summary at \url{https://nihalsulaiman.com/n-prime/verification-physics/}).
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}
 \bibitem[Auluck and Kothari(1946)]{AuluckKothari1946} F.~C. Auluck and D.~S. Kothari, Statistical mechanics and the partitions of numbers, \emph{Proc. Cambridge Philos. Soc.} 42 (1946) 272--277.

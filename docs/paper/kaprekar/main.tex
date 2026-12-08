@@ -19,7 +19,7 @@
 
 \title{Kaprekar's routine and self numbers in every base:\\ where the primes enter, an even-base decomposition,\\ new unique-cycle families,\\ and the self-number density as a carry series}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (draft v1.1)}
+\date{December 2026 \quad (v1.2)}
 
 \begin{document}
 \maketitle
@@ -132,7 +132,7 @@ We found it on bases $8,10,12,16$ and then tested it on $14,18,20,22,24,30$ (and
 \begin{table}[h]\centering\small
 \begin{tabular}{rllll}\toprule
 $b$ & role & measured to $10^9$ & $\phi_b$ & difference\\\midrule
-\input{selftable.tex}
+\csname @@input\endcsname selftable.tex
 \bottomrule\end{tabular}
 \caption{Share of self numbers below $10^9$ against $\phi_b$.}\label{tab:self}
 \end{table}
@@ -172,6 +172,11 @@ The bound $\delta_b\le P$ also shows the excess is positive in every even base, 
 Primes enter Kaprekar's routine in one place: the projective order of 2 modulo the odd part of the base (or of the base plus one). A single long cycle needs that number to be a prime for which 2 or $-2$ is a primitive root, which is an Artin-type event with density $\frac32A$ under GRH. Everything else we tested is either a 2-adic correction (even bases), an arithmetic family in the base (five and seven digits), or blind to primes (self primes). The self-number density is an exact carry series. Its two-digit part sums to the rational $\phi_b$, which explains the near-rational values, and primes play no role there either.
 
 \paragraph{Data and code.} \texttt{nprime kaprekar --out DIR} reproduces every number and figure (about 10 minutes on 4 cores). Write-up and pre-registration: \texttt{docs/research/KAPREKAR.md}. Page: \url{https://nihalsulaiman.com/n-prime/kaprekar/}.
+
+\paragraph{Verification.} This paper was checked in two independent verification passes, which reran the computations and reproduced its numbers; the record is \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-group-a.md} (summary at \url{https://nihalsulaiman.com/n-prime/verification/}).
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}\small
 \bibitem{K49} D.~R. Kaprekar, Another solitaire game, \emph{Scripta Math.} 15 (1949) 244--245.

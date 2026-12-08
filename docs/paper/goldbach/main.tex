@@ -19,7 +19,7 @@
 
 \title{Goldbach partition counts are sub-Poissonian:\\ fluctuations, neighbour correlations and minimal primes\\ for every even number up to $4\cdot10^{8}$ and exact windows at $10^{9}$ and $10^{10}$}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026\\[2pt]\small Draft v1.2}
+\date{December 2026 \quad (v1.3)}
 
 \begin{document}
 \maketitle
@@ -190,6 +190,11 @@ The picture from $10^5$ to $10^{10}$ is consistent: the Hardy--Littlewood formul
 \paragraph{Limitations.} The derivation of Section~\ref{sec:theory} is conditional on the Hardy--Littlewood conjecture and uses only its one- and two-point local densities; we have not bounded the error terms. Full counts reach $10^{10}$ and partial counts $10^{14}$, which is small on the scale of $\ln x$. The full-sum Fano factor ($y=n$) has not been predicted, because the estimator's trend removal matters there (Section~\ref{sec:oos}). The law \eqref{eq:law} was found after the registered tests and is fitted on three heights. The Fano estimator is calibrated by comparison with random models rather than absolutely. The literature search, although broad, may have missed numerical work on the variance of Goldbach counts; we would be glad to credit it.
 
 \paragraph{Data and code.} \url{https://github.com/nihalunfc/nprime} (module \texttt{nprime/goldbach.py}, study notes \texttt{docs/research/GOLDBACH.md}, results \texttt{docs/results/GB1\_goldbach.json}). No tables are stored; every number regenerates in about 40 minutes on 4 cores.
+
+\paragraph{Verification.} This paper was checked in two independent verification passes, which reran the computations and reproduced its numbers; the record is \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-group-b.md} (summary at \url{https://nihalsulaiman.com/n-prime/verification-b/}).
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}\small
 \bibitem{Bahboui2026} B.~Bahboui, BOUSSOLE-Pmin: predicting the first Goldbach prime pair from the boundary of very large even integers, Preprints.org 202609.2653 (2026).

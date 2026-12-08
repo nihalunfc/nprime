@@ -14,7 +14,7 @@
 
 \title{Ranking intermittency models with a dissipation-range bridge test:\\ public and independent DNS, the Sabra shell model to $\mathrm{Re}=10^9$,\\ and an entropy--flatness relation}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 \\ \small Draft v1.1}
+\date{December 2026 \quad (v1.2)}
 
 \begin{document}
 \maketitle
@@ -101,6 +101,11 @@ In Sabra, successive log-multipliers $w_n=\ln(|u_{n+1}|/|u_n|)$ are anti-correla
 The results are modest and specific. A one-command pipeline reproduces anomalous exponents from a public data set and an independent solver to $0.003$. Inertial fits at $p\le8$ do not separate the leading models and do not identify the codimension of singular structures; the bridge to the dissipation range ranks them in the shell model: log-Poisson and the $p$-model agree with the measured growth, K62 is disfavoured at about $2\sigma$, and SL, which already misfits the Sabra exponents, fails. Whether this ranking holds in Navier--Stokes turbulence requires gradient statistics over a wide range of $\Rel\gtrsim 200$, e.g.\ from the Johns Hopkins database or the BLASTNet forced-HIT sets at $\Rel=390$ and $650$. The entropy--flatness relation is a cheap additional constraint on PDF models; testing it on high-Reynolds-number experimental records is the natural next step. Limitations: moderate $\Rel$; both DNS have $k_{\max}\eta\approx1.0$, adequate for inertial exponents but marginal for derivative moments, which are biased low at this resolution, so the DNS flatness values and the DNS bridge slope $0.19$ should be read as lower estimates; snapshot errors are lower bounds; the Sabra gradient is a proxy; our DNS series uses one forcing scheme.
 
 \paragraph{Data and code.} \url{https://github.com/nihalunfc/nprime} (\texttt{nprime turbulence}; write-up \texttt{docs/research/TURBULENCE.md}; all numbers in \texttt{docs/results/turbulence/results.json}). Public DNS: \url{https://data.openei.org/submissions/8763}.
+
+\paragraph{Verification.} This paper was checked in two independent verification passes, which reran the computations and reproduced its numbers; the record is \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-physics.md} (summary at \url{https://nihalsulaiman.com/n-prime/verification-physics/}).
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}\small
 \bibitem{K41} A.~N. Kolmogorov, The local structure of turbulence in incompressible viscous fluid for very large Reynolds numbers, Dokl. Akad. Nauk SSSR 30, 301 (1941).

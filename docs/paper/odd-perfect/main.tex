@@ -23,7 +23,7 @@
 
 \title{Odd perfect numbers through their near misses:\\ Descartes-type spoofs up to $2.25\times10^{18}$,\\ the abundancy index near 2, and a heuristic put to the test}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 (draft v0.2)}
+\date{December 2026 \quad (v0.3)}
 
 \begin{document}
 \maketitle
@@ -160,6 +160,11 @@ OP7 $\alpha=2..8$ & as expected & $\nAlphaHits$ solutions, all with even $x$\\\b
 \paragraph{What did not work.} We expected the smooth heuristic to fail our own cumulative criterion and the fine-scale density not to settle; neither happened. We found no new spoof shape. Our square search does not reach Descartes-type spoofs with more than one composite base, which are known to come in infinite families~\cite{BYU}.
 
 \paragraph{Reproducibility.} \texttt{nprime opn -{}-out DIR} in \url{https://github.com/nihalunfc/nprime} reruns everything (about 35 minutes to $\nN$ on four cores; \texttt{-{}-quick} for a check). The pre-registration is \texttt{docs/research/OPN\_PREREG.md}.
+
+\paragraph{Verification.} This paper was checked in two independent verification passes, which reran the computations and reproduced its numbers; the record is \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-group-b.md} (summary at \url{https://nihalsulaiman.com/n-prime/verification-b/}).
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}\small
 \bibitem{BYU} BYU Computational Number Theory Group (N.~Andersen, S.~Durham, M.~J.~Griffin, J.~Hales, P.~Jenkins, R.~Keck, H.~Ko, G.~Molnar, E.~Moss, P.~P.~Nielsen, K.~Niendorf, V.~Tombs, M.~Warnick, D.~Wu), \emph{Odd, spoof perfect factorizations}, J.\ Number Theory 234 (2022) 31--47; arXiv:2006.10697.

@@ -20,7 +20,7 @@
 
 \title{Four Erd\H{o}s problems by exhaustive computation:\\ Grimm's conjecture past $10^{12}$, prime powers inside prime gaps,\\ and coincidences of block least common multiples}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (v1.2)}
+\date{December 2026 \quad (v1.3)}
 
 \begin{document}
 \maketitle
@@ -185,6 +185,11 @@ We record the approaches that produced no new result, since they bound what this
 \texttt{nprime.erdos.grimm}, \texttt{lcmgap}, \texttt{lcmblocks}, \texttt{woods} and \texttt{figs}; tests in \texttt{tests/test\_erdos.py}; all numbers in \texttt{docs/results/erdos.json}. Hardware: one 4-core cloud container. Grimm runs at about $2\times10^8$ integers per second near $10^{12}$.
 
 \bibliographystyle{plainnat}
+\paragraph{Verification.} This paper was checked in two independent verification passes, which reran the computations and reproduced its numbers; the record is \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-group-b.md} (summary at \url{https://nihalsulaiman.com/n-prime/verification-b/}).
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
+
 \begin{thebibliography}{99}
 \bibitem[Brock(2026)]{Brock2026} thebrockchain, \emph{Grimm's conjecture verification to $10^{12}$}, GitHub repository \url{https://github.com/thebrockchain/grimm-conjecture-verification}, 2026.
 \bibitem[Balasubramanian et al.(1989)]{BSW1991} R.~Balasubramanian, T.~N.~Shorey and M.~Waldschmidt, On the maximal length of two sequences of consecutive integers with the same prime divisors, \emph{Acta Math.\ Hungar.} 54 (1989), 225--236.

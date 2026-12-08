@@ -7,3 +7,5 @@ LaTeX source `main.tex` (pdflatex, inline bibliography); `numbers.tex` and `figs
     nprime origin-paper --results origin/results.json --series origin/series.npz --out docs/paper/origin-of-time
 
 Committed results: `docs/results/T3_origin_of_time.json`. Suggested arXiv categories: gr-qc or physics.hist-ph (primary), cond-mat.stat-mech, quant-ph. Status: Draft.
+
+**v2.0 (8 Dec 2026):** now also contains Section "Density is not order" (formerly `../singularity/` v0.1): `nprime singularity --out DIR --paper figs` (figures sg01-sg06).

@@ -8,3 +8,5 @@ Nihal Vellaramkallingal Sulaiman (Independent Researcher, ORCID 0009-0006-6065-5
 
 arXiv bundle: `tar czf clay-arxiv.tar.gz main.tex figs/*.png`. Suggested categories: math.NT primary; cs.CC, hep-lat, math.AG cross-lists.
 This paper does not prove or disprove any Millennium problem.
+
+> **Superseded (8 Dec 2026).** The Birch--Swinnerton-Dyer part is now `docs/paper/bsd/` (v2.0); the P vs NP, Yang--Mills and Hodge parts are covered by `p-vs-np/`, `yang-mills/` (controls section) and `hodge/`. Kept for the record.

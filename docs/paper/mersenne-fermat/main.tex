@@ -18,7 +18,7 @@
 
 \title{Testing the Mersenne and Fermat prime heuristics:\\ a sharper per-exponent model, two factor laws,\\ and the divisor structure of $p-1$}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (v1.2)}
+\date{December 2026 \quad (v1.3)}
 
 \begin{document}
 \maketitle
@@ -168,6 +168,11 @@ The pre-registration described the M1 window $[521,84{,}267{,}107)$ as containin
 The classical Mersenne heuristic fits every known exponent, and the factor laws beneath both the Mersenne and Fermat heuristics hold on complete censuses. The sieve argument, written out exactly for each exponent, adds nothing measurable beyond Euler's theorem on present data, and it does not explain the divisor-richness of $p-1$, which replicates; the exploratory lead that it sits in the power of $2$ dividing $p-1$ did not survive a pre-registered re-test on Wagstaff and repunit primes. The heuristic case that there are infinitely many Mersenne primes and no more Fermat primes is unchanged by these tests; none of this is evidence of a proof.
 
 \paragraph{Data and code.}\sloppy\ Repository \url{https://github.com/nihalunfc/nprime}: module \texttt{nprime/mersenne.py}, results file \texttt{docs/results/} \texttt{U1\_mersenne\_fermat.json}, pre-registrations \texttt{docs/research/} \texttt{MERSENNE\_FERMAT\_PREREG.md} and \texttt{MERSENNE\_FERMAT\_PREREG2.md}; round 2: \texttt{nprime mersenne-round2}. Write-up: \url{https://nihalsulaiman.com/n-prime/mersenne-fermat/}.
+
+\paragraph{Verification.} This paper was checked in two independent verification passes, which reran the computations and reproduced its numbers; the record is \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-group-b.md} (summary at \url{https://nihalsulaiman.com/n-prime/verification-b/}).
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}
 \bibitem[Baillie and Wagstaff(1980)]{BPSW} R.~Baillie and S.~S.~Wagstaff, Jr., Lucas pseudoprimes, \emph{Math.\ Comp.}\ 35 (1980) 1391--1417.

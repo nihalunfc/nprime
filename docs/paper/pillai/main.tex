@@ -19,7 +19,7 @@
 
 \title{Differences of perfect powers in data:\\ a counting law for Pillai's equation across exponent pairs,\\ and the arithmetic clustering of $c=a^x-b^y$}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{7 December 2026 \quad (v1.2, draft)}
+\date{December 2026 \quad (v1.3)}
 
 \begin{document}
 \maketitle
@@ -150,6 +150,11 @@ H6 same rule, window at $10^{10}$ & both bins $<3\sigma$ & \textbf{pass}\\\botto
 What is new here is modest and empirical. The counting law~\eqref{eq:law} is the obvious extension of Elkies' heuristic, and the data support it across sixteen exponent pairs; we did not find it written down in the sources we checked. The density statement (Conjecture~\ref{conj:density}) and the explicit pair count~\eqref{eq:pairs} give a picture of A074981 at scale. The clustering of represented $c$ by the local densities of $y^2=x^3+c$ with a growing cutoff is the unexpected result; the cutoff $c^{1/6}$ is a fitted rule that passed two hold-outs, not a theorem. Nothing here bears directly on the truth of Pillai's conjecture: finitely many solutions for each $c$ cannot be confirmed by finite search, and the model itself predicts about $2C/\sqrt{10^7}$ solutions with $|c|\le C$ hiding beyond the search bound for $(2,3)$ (0.06 for $C\le100$, 6 for $C\le10^4$).
 
 \paragraph{Data and code.}\sloppy\ \url{https://github.com/nihalunfc/nprime}, \texttt{nprime pillai -{}-out DIR} (about 7 minutes on four cores; \texttt{-{}-quick} for a 20-second check). Results: \texttt{docs/results/P8\_pillai.json}.
+
+\paragraph{Verification.} This paper was checked in two independent verification passes, which reran the computations and reproduced its numbers; the record is \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-group-a.md} (summary at \url{https://nihalsulaiman.com/n-prime/verification/}).
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}\small
 \bibitem[Aanderaa et al.(2018)]{Aanderaa2018} S.~Aanderaa, L.~Kristensen, H.-K.~Ruud, Search for good examples of Hall's conjecture, \emph{Math.\ Comp.} 87 (2018) 2903--2914; arXiv:1401.4345.

@@ -9,3 +9,5 @@ Nihal Vellaramkallingal Sulaiman (Independent Researcher, ORCID 0009-0006-6065-5
 All numbers: `nprime shapes --out shapes/` (about 13 minutes on 4 cores). Write-up: `docs/research/SHAPES.md`.
 
 arXiv bundle: `tar czf shapes-arxiv.tar.gz main.tex figs/*.pdf`. Suggested categories: cond-mat.stat-mech (primary); math-ph, math.MG, cond-mat.dis-nn.
+
+> **Superseded (8 Dec 2026).** Merged into `docs/paper/meaning/` ("Mathematics without a known use, put to physical tests", v2.0). Kept for the record.
