@@ -1,0 +1,4 @@
+Q=5..53, k0=4, cyclic subsets=2760, y=1e+08, finished T: 1565
+bound = 951980 (complete: True), best T = []
+certified: product over N=951980 terms >= 4.000000233208353 > 4; over N-1 terms <= 3.999999960923212; last prime 14690483
+smallest unfinished |T|+count: 2712971

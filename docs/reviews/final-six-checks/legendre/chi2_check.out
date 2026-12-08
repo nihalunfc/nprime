@@ -1,0 +1,16 @@
+1e9 | M2: chi2    49.5 bins 19 chi2/dof   2.75 | M1: chi2  2536.1 bins 20 chi2/dof 133.48 | M0: chi2  2089.0 bins 20 chi2/dof 109.95
+     share delta+=1 mod 3: 0.4991; delta+ mod 3 distribution by n mod 3: {0: [0.0, 0.476, 0.524], 1: [0.489, 0.511, 0.0], 2: [0.489, 0.511, 0.0]}
+1e10 | M2: chi2    51.5 bins 20 chi2/dof   2.71 | M1: chi2  1771.1 bins 20 chi2/dof  93.21 | M0: chi2  2221.0 bins 20 chi2/dof 116.90
+     share delta+=1 mod 3: 0.4990; delta+ mod 3 distribution by n mod 3: {0: [0.0, 0.478, 0.522], 1: [0.49, 0.51, 0.0], 2: [0.491, 0.509, 0.0]}
+1e11 | M2: chi2    38.5 bins 20 chi2/dof   2.03 | M1: chi2  1152.6 bins 20 chi2/dof  60.66 | M0: chi2  1142.4 bins 20 chi2/dof  60.12
+     share delta+=1 mod 3: 0.4992; delta+ mod 3 distribution by n mod 3: {0: [0.0, 0.481, 0.519], 1: [0.493, 0.507, 0.0], 2: [0.491, 0.509, 0.0]}
+1e12 | M2: chi2    33.6 bins 20 chi2/dof   1.77 | M1: chi2   727.8 bins 20 chi2/dof  38.31 | M0: chi2  1070.7 bins 20 chi2/dof  56.35
+     share delta+=1 mod 3: 0.4991; delta+ mod 3 distribution by n mod 3: {0: [0.0, 0.481, 0.519], 1: [0.492, 0.508, 0.0], 2: [0.491, 0.509, 0.0]}
+1e13 | M2: chi2    27.4 bins 20 chi2/dof   1.44 | M1: chi2   515.1 bins 20 chi2/dof  27.11 | M0: chi2   647.3 bins 20 chi2/dof  34.07
+     share delta+=1 mod 3: 0.4980; delta+ mod 3 distribution by n mod 3: {0: [0.0, 0.481, 0.519], 1: [0.493, 0.507, 0.0], 2: [0.494, 0.506, 0.0]}
+1e14 | M2: chi2    23.7 bins 20 chi2/dof   1.25 | M1: chi2   588.8 bins 20 chi2/dof  30.99 | M0: chi2   844.2 bins 20 chi2/dof  44.43
+     share delta+=1 mod 3: 0.4999; delta+ mod 3 distribution by n mod 3: {0: [0.0, 0.485, 0.515], 1: [0.493, 0.507, 0.0], 2: [0.492, 0.508, 0.0]}
+1e15 | M2: chi2    51.2 bins 20 chi2/dof   2.70 | M1: chi2   778.2 bins 20 chi2/dof  40.96 | M0: chi2   651.2 bins 20 chi2/dof  34.27
+     share delta+=1 mod 3: 0.4991; delta+ mod 3 distribution by n mod 3: {0: [0.0, 0.484, 0.516], 1: [0.493, 0.507, 0.0], 2: [0.494, 0.506, 0.0]}
+1e16 | M2: chi2    33.0 bins 19 chi2/dof   1.83 | M1: chi2   950.7 bins 20 chi2/dof  50.04 | M0: chi2   721.3 bins 20 chi2/dof  37.96
+     share delta+=1 mod 3: 0.4994; delta+ mod 3 distribution by n mod 3: {0: [0.0, 0.486, 0.514], 1: [0.494, 0.506, 0.0], 2: [0.494, 0.506, 0.0]}

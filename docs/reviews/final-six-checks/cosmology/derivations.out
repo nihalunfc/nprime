@@ -1,0 +1,9 @@
+1 replicator Omega_i' = Omega_i (f_i - fbar): True
+  fbar == 1 - 2q: True
+2 Shahshahani gradient of sum f_i x_i is x_i (f_i - fbar): True
+3 dq/dlna = -(9/2)Var(w) + (3/2) Om_de w_de': True
+4 ln(S_dS/S_H) = -ln Omega_de: True
+5 inflection Omega_L = [1/3] ; q there = [0]
+  S_ddot = 0 at H^2 = [sqrt(3)*H_L] -> Omega_L = HL^2/H^2 = 1/3
+6 Fisher-Rao speed^2 = 9 Var(w): True
+  geodesic vertex->vertex with ds^2 = sum dx^2/x: y=2 sqrt(x) maps simplex to sphere radius 2, angle pi/2 -> length pi

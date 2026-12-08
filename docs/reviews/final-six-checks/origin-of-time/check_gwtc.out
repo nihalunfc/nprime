@@ -1,0 +1,11 @@
+events with m2 >= 3 and a final mass: 167 (paper 167); catalogues: ['GWTC-1-confident', 'GWTC-2.1-confident', 'GWTC-3-confident', 'GWTC-4.0']
+(a) Rezzolla fit, catalogue medians: ratio > 1 in 167; median 1.519 (paper 1.51); min 1.215 at GW200208_222617 (paper 1.13; study JSON 1.163)
+(b) non-spinning fit: ratio > 1 in 167; median 1.541; min 1.258
+if chi_f were 1 (smallest final area): ratio > 1 in 0 of 167
+median radiated fraction 0.0435 (paper 4.4%)
+GW150914: ratio 1.566 (paper 1.57)
+  smallest: GW200208_222617 1.215 radiated 0.036
+  smallest: GW190403_051519 1.225 radiated 0.027
+  smallest: GW191113_071753 1.258 radiated 0.026
+  smallest: GW200322_091133 1.314 radiated 0.026
+  smallest: GW190412 1.338 radiated 0.03

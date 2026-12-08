@@ -1,0 +1,27 @@
+water: S/k = 2.812e+26, per nucleon 0.467 (paper 0.47), D = 4.72 (paper 4.7), radiation term 1.48e+31 vs S_BH 2.65e+16
+NS: mean density 3.846e+17 kg/m^3, C = 0.172, S_BH = 2.056e+77
+  T = 1e+09 K: s = 6.154e-03 k_B/baryon, D = 22.30   (paper 6.2e-3/22.3, 6.2e-4/23.3, 6.2e-6/25.3)
+  T = 1e+08 K: s = 6.154e-04 k_B/baryon, D = 23.30   (paper 6.2e-3/22.3, 6.2e-4/23.3, 6.2e-6/25.3)
+  T = 1e+06 K: s = 6.154e-06 k_B/baryon, D = 25.30   (paper 6.2e-3/22.3, 6.2e-4/23.3, 6.2e-6/25.3)
+  proto-NS s = 1: D = 20.09 (paper 20.1)
+BH 10 Msun: S/baryon 8.76e+20, D = 0.000, rho_mean 1.84e+17
+BH GW150914 rem: S/baryon 4.76e+21, D = 0.065, rho_mean 4.63e+15
+BH Sgr A*: S/baryon 3.76e+26, D = 0.000, rho_mean 9.98e+05
+BH M87*: S/baryon 5.69e+29, D = 0.000, rho_mean 0.436
+Kerr chi=0.69 keeps fraction 0.8619 -> order 1-f = 0.138 (paper 14%)
+Bekenstein bound at horizon / S_BH = 1.000000
+universe: s0 = 2891.3 per cm^3, S_rad = 1.031e+90 (paper 1.0e90), photons only 5.28e+89, per baryon 1.150e+10 (paper 1.15e10)
+  S_BH(baryons) = 5.97e+122 (paper 6e122)
+  de Sitter (asymptotic) horizon R = 17.53 Gly, S_dS = 3.307e+122 (paper 3.3e122); Egan-Lineweaver present event horizon 2.6e122
+  D early = 32.51 (paper 32.5); D now = 18.03 (paper 18.0); vs E-L 2.6e122: 32.40, 17.92
+  zeta_rms = sqrt(A_s) = 4.58e-05 (paper 4.6e-5)
+J0030 Riley: C median 0.156 (16-84: 0.134-0.180), P(C>1/3) = 0.0e+00, rho/2.7e17 = 1.14
+J0740 Salmi: C median 0.248 (16-84: 0.236-0.265), P(C>1/3) = 2.2e-04, rho/2.7e17 = 1.90
+J0437 Choudhury: C median 0.184 (16-84: 0.169-0.196), P(C>1/3) = 0.0e+00, rho/2.7e17 = 1.69
+J1231 Salmi: C median 0.122 (16-84: 0.117-0.128), P(C>1/3) = 0.0e+00, rho/2.7e17 = 0.92
+Sgr A* Keck: theta_g = 4.904 uas, shadow 6 sqrt3 theta_g = 51.0 uas
+Sgr A* VLTI: theta_g = 5.124 uas, shadow 6 sqrt3 theta_g = 53.3 uas
+M87*: theta_g = 3.819 uas, shadow 6 sqrt3 theta_g = 39.7 uas
+LQC rho_c / rho_Pl = sqrt3/(32 pi^2 gamma^3) = 0.4094 (paper 0.41)
+Gauss map Lyapunov pi^2/(6 ln 2) = 2.3731 (paper 2.3731)
+ln(Hubble length / Planck length) = 140.3 (paper ~140); ln(140)/0.62 = 7.97 epochs

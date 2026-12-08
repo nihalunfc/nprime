@@ -1,0 +1,4 @@
+y=1e+08: cyclic subsets 3888, primes 2 mod 3 in (113,y]: 2880921
+bound = 1,769,842  best T = [5, 17, 23, 29, 53, 83, 89, 113]
+smallest remaining log-margin to the target over all T: 0.1743 at T = [5, 17, 23, 29, 53, 83, 89, 113] (must be > 0: no T finished)
+  density factor of that T: 0.6143; Mertens growth of its log-sum from y to 4e11 ~ (d/2) ln(ln 4e11 / ln y) = 0.1142

@@ -1,0 +1,6 @@
+seed 7, 2000 per side: Jacobi max rel error 1.28e-04; t_Janus 0.0060; C_S at Janus 0.348, ends 0.979 1.042
+seed 7, 4000 per side: Jacobi max rel error 3.20e-05; t_Janus 0.0060; C_S at Janus 0.348, ends 0.979 1.042
+seed 7, 8000 per side: Jacobi max rel error 8.01e-06; t_Janus 0.0060; C_S at Janus 0.348, ends 0.979 1.042
+seed 77, 2000 per side: Jacobi max rel error 4.78e-04; t_Janus -0.4742; C_S at Janus 0.456, ends 3.249 1.026
+seed 77, 4000 per side: Jacobi max rel error 1.24e-04; t_Janus -0.4711; C_S at Janus 0.457, ends 3.249 1.026
+seed 77, 8000 per side: Jacobi max rel error 3.09e-05; t_Janus -0.4711; C_S at Janus 0.457, ends 3.249 1.026

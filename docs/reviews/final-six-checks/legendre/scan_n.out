@@ -1,0 +1,12 @@
+N 10000000 fail L 0 fail O right 0 fail O left 0
+max delta+ (4292936, 541) max delta- (9085056, 467)
+  n with 1 digits: max w 0.5203 at n 2 delta+ 1
+  n with 2 digits: max w 0.3068 at n 69 delta+ 22
+  n with 3 digits: max w 0.3162 at n 873 delta+ 58
+  n with 4 digits: max w 0.5416 at n 1165 delta+ 108
+  n with 5 digits: max w 0.4413 at n 14908 delta+ 163
+  n with 6 digits: max w 0.4683 at n 558269 delta+ 328
+  n with 7 digits: max w 0.5799 at n 4292936 delta+ 541
+  n with 8 digits: max w 0.0298 at n 10000000 delta+ 31
+overall max w (4292936, 541, 0.5798532047547875)
+mean u 0.9214 share delta+=1 mod 3 0.5013 seconds 267

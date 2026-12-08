@@ -1,0 +1,11 @@
+(a) 300 random n in [1e9,1e16]: violations 0 ; largest w among them 0.108
+(b) n=1000741096: delta+ own 637, table 637, MATCH
+(b) n=10000332290: delta+ own 547, table 547, MATCH
+(b) n=100000427036: delta+ own 687, table 687, MATCH
+(b) n=1000000922916: delta+ own 697, table 697, MATCH
+(b) n=10000000645633: delta+ own 862, table 862, MATCH
+(b) n=100000000870808: delta+ own 853, table 853, MATCH
+(b) n=1000000000421853: delta+ own 1004, table 1004, MATCH
+(b) n=10000000000203309: delta+ own 1076, table 1076, MATCH
+(b) D1 max delta+ [43957056, 613] own 613 ; D1 max delta- [80625179, 612] own 612 ; D1 max w [4292936, 541] own 541
+(c) n in [1e9, 1e9+2e5): share delta+=1 mod 3 0.4988, mean u 0.9354

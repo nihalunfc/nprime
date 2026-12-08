@@ -467,7 +467,10 @@ def models(nsample, rng, J, z=100):
 
 def m2_tail_max(n_lo, n_hi, rng, nsamp=4000, J=4000, z=100):
     """Predicted distribution of max_{n_lo<=n<n_hi} delta+(n) / log^2(n^2) under M2.
-    P(delta > K | n) = (1-q)^{S(n,K)}; sum over n approximated by the sample mean x count."""
+    P(delta > K | n) = (1-q)^{S(n,K)}; sum over n approximated by the sample mean x count.
+    Each sampled n uses its own log n^2 (K = floor(w log^2 n^2)); v1.1 used one mid-range log for
+    the whole range and a w grid starting at 0.2, which biased decade bands upward and clipped
+    the lower edge of the top blocks (review of 8 Dec 2026)."""
     ns = np.unique(rng.integers(n_lo, n_hi, size=nsamp))
     small = _small_primes(z)
     boost = 1.0
@@ -478,19 +481,22 @@ def m2_tail_max(n_lo, n_hi, rng, nsamp=4000, J=4000, z=100):
     S = np.cumsum(~mask, axis=1)                  # survivors up to K = 1..J
     L = 2 * np.log(ns.astype(np.float64))
     q = np.minimum(boost / L, 1.0)
-    logtail = S * np.log1p(-q)[:, None]           # log P(delta > K | n)
-    # expected number of n in [n_lo, n_hi) with delta > K, as a function of w = K / L^2
+    lq = np.log1p(-q)
+    # expected number of n in [n_lo, n_hi) with delta > w log^2 n^2, as a function of w
     count = (n_hi - n_lo)
     Lmid = 2 * math.log(math.sqrt(n_lo * n_hi))
-    ws = np.linspace(0.2, 3.0, 281)
-    Ks = np.clip((ws * Lmid * Lmid).astype(int), 1, J) - 1
-    Ecount = count * np.mean(np.exp(logtail[:, Ks]), axis=0)
+    ws = np.arange(0.05, 3.0, 0.001)
+    rows = np.arange(len(ns))
+    Ecount = np.empty(len(ws))
+    for i, w in enumerate(ws):
+        K = np.clip(np.floor(w * L * L).astype(int), 1, J)
+        Ecount[i] = count * np.mean(np.exp(S[rows, K - 1] * lq))
     Pmax_le = np.exp(-Ecount)                     # P(max w <= ws)
     def q_(pr):
         i = int(np.searchsorted(Pmax_le, pr))
         return float(ws[min(i, len(ws) - 1)])
     return {"n_lo": int(n_lo), "n_hi": int(n_hi), "q025": q_(0.025), "median": q_(0.5), "q975": q_(0.975),
-            "Lmid": Lmid}
+            "Lmid": Lmid, "w0": float(ws[0]), "dw": 0.001, "Ecount": [float(f"{v:.5g}") for v in Ecount]}
 
 
 def failure_expectation(n0, z=100):
@@ -520,8 +526,9 @@ def theorem_table(ns=(10 ** 4, 10 ** 9, 7.05e13, 10 ** 20)):
             "n": n,
             "legendre_needs": 2 * n + 1,
             "oppermann_needs": n,
-            # Carneiro-Milinovich-Soundararajan (RH): prime in (y - (22/25) sqrt(y) log y, y]
-            "RH_CMS": 22 / 25 * math.sqrt(x) * L * (1 + 22 / 25 * L / (2 * math.sqrt(x))),
+            # Carneiro-Milinovich-Soundararajan (RH, Thm 5): prime in [y, y + (22/25) sqrt(y) log y], y >= 4;
+            # with y = n^2 + 1: delta+(n) <= 1 + (22/25) sqrt(n^2 + 1) log(n^2 + 1)
+            "RH_CMS": 1 + 22 / 25 * math.sqrt(x + 1) * math.log(x + 1),
             # Baker-Harman-Pintz: [x, x + x^0.525] for x > x0 (x0 not explicit)
             "BHP_0525": x ** 0.525,
             # Dusart (2018, Ramanujan J.): prime in (x, x(1 + 1/log^3 x)] for x >= 89693

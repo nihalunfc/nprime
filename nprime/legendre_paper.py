@@ -84,6 +84,15 @@ def analyse(R):
                    "q025": tp["q025"], "median": tp["median"], "q975": tp["q975"],
                    "inside": tp["q025"] <= blk["max_w"][2] <= tp["q975"]})
     A["T4"] = T4
+    # pre-registered T4 as written: one band for the largest w over all decades of D1 together
+    if R["tail_pred"] and "Ecount" in R["tail_pred"][0]:
+        ws = R["tail_pred"][0]["w0"] + R["tail_pred"][0]["dw"] * np.arange(len(R["tail_pred"][0]["Ecount"]))
+        F = np.exp(-np.sum([tp["Ecount"] for tp in R["tail_pred"]], axis=0))
+        qa = lambda pr: float(ws[min(int(np.searchsorted(F, pr)), len(ws) - 1)])
+        wmax = R["D1"]["max_w"][2]
+        A["T4_all"] = {"n_lo": R["tail_pred"][0]["n_lo"], "n_hi": R["tail_pred"][-1]["n_hi"], "obs_w": wmax,
+                       "q025": qa(0.025), "median": qa(0.5), "q975": qa(0.975),
+                       "p_exceed": float(1 - F[int(np.searchsorted(ws, wmax))])}
     return A
 
 
@@ -156,9 +165,14 @@ def figures(R, A, out):
     axs[0].axhline(1, color=RED, lw=1, label="Andrica bound 1")
     axs[0].set_xlabel("$p_k$"); axs[0].legend(fontsize=6.5, frameon=False)
     d4 = R["D4"]
-    rr = np.array(d4["ratio_records"], float)
-    axs[1].semilogx(rr[:, 0], rr[:, 2], "o", ms=3, color=ORANGE)
-    axs[1].set_xlabel("$n$"); axs[1].set_ylabel(r"record low of $c(n)\,\log(n^2+n)/(2n+1)$")
+    cs = np.array(d4["counts_sample"], float)          # c(n) for n = 1..200
+    nn = np.arange(1, len(cs) + 1, dtype=float)
+    ratio = cs / ((2 * nn + 1) / np.log(nn * nn + nn + 0.5))
+    axs[1].plot(nn, ratio, "o", ms=2, color=ORANGE)
+    mn = d4["min_ratio_n>=10"]
+    axs[1].plot([mn[0]], [mn[2]], "o", ms=5, mfc="none", color="k")
+    axs[1].axhline(1, color="k", lw=0.5)
+    axs[1].set_xlabel("$n$"); axs[1].set_ylabel(r"$c(n)\,\log(n^2+n)/(2n+1)$")
     fig.tight_layout()
     fig.savefig(os.path.join(fd, "l1_andrica.pdf")); fig.savefig(os.path.join(fd, "l1_andrica.png"), dpi=200)
     plt.close(fig)
@@ -213,6 +227,11 @@ def numbers(R, A, out):
         m[f"Tthree{tag}ShareMtwo"] = _fmt(r["share1mod3_M2"])
     m["TthreePassCount"] = str(sum(r["pass"] for r in A["T3"].values())); m["TthreeBlocks"] = str(len(A["T3"]))
     m["TfourInside"] = str(sum(t["inside"] for t in A["T4"])); m["TfourTotal"] = str(len(A["T4"]))
+    if "T4_all" in A:
+        ta = A["T4_all"]
+        m["TfourAllLo"] = f"{ta['q025']:.2f}"; m["TfourAllHi"] = f"{ta['q975']:.2f}"
+        m["TfourAllMed"] = f"{ta['median']:.2f}"; m["TfourAllP"] = f"{ta['p_exceed']:.2f}"
+        m["TfourAllPass"] = "passes" if ta["q025"] <= ta["obs_w"] <= ta["q975"] else "fails"
     fl = R["failure"]
     m["FailTwoE"] = f"{fl[1]['log10_P_fail_at_n0'] / 1e6:.1f}"
     m["FailSW"] = f"{fl[2]['log10_P_fail_at_n0'] / 1e12:.2f}"
@@ -242,7 +261,7 @@ def numbers(R, A, out):
         for t in A["T4"]:
             lab = t["decade"]
             lab = f"$10^{{{lab[7:]}}}+[0,10^6)$" if lab.startswith("block") else f"$[10^{{{int(lab)-1}}},10^{{{lab}}})$"
-            f.write(f"{lab} & {t['obs_n']:,} & {t['obs_dp']} & {t['obs_w']:.3f} & [{t['q025']:.2f}, {t['q975']:.2f}] & {'yes' if t['inside'] else 'no'}\\\\\n".replace(",", "{,}", 1 if False else -1))
+            f.write(f"{lab} & {t['obs_n']:,} & {t['obs_dp']} & {t['obs_w']:.3f} & [{t['q025']:.3f}, {t['q975']:.3f}] & {'yes' if t['inside'] else 'no'}\\\\\n".replace(",", "{,}", 1 if False else -1))
         f.write("\\bottomrule\\end{tabular}\n")
     with open(os.path.join(out, "table_t5.tex"), "w") as f:
         f.write("\\begin{tabular}{lrrrrr}\\toprule\n")

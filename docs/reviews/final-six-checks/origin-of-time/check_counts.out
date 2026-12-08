@@ -1,0 +1,16 @@
+one clock N=1000 p=0.05: N_T = 19.5009   (paper 19.50)
+M=8: global N_T = 150.64, product = 2.09e+10   (paper M=8: 150.6, 2.09e10; M=64: 848, 3.7e82)
+M=64: global N_T = 847.84, product = 3.66e+82   (paper M=8: 150.6, 2.09e10; M=64: 848, 3.7e82)
+brute force M=1, N=4, p=0.3: 1.4545565956 vs union formula 1.4545565956
+brute force M=2, N=4, p=0.3: 1.9474262570 vs union formula 1.9474262570
+submultiplicative (rel. tol 1e-12): True
+N=60, M=4 exact: 5.235   (paper exact 5.235)
+XOR N+1=2: N_T^A=1.0000 N_T^B=1.0000 N_T^AB=2.0000
+XOR N+1=10: N_T^A=1.0000 N_T^B=1.0000 N_T^AB=2.0000
+XOR N+1=11: N_T^A=1.0000 N_T^B=1.0000 N_T^AB=1.9917
+Bell phase: chi = 0.6931 (ln 2 = 0.6931), e^chi = 2.000
+  phases uniform on 2 values, Bell-basis measurement: I = 0.6931 nats, e^I = 2.000 (bounded by e^chi = 2)
+  phases uniform on 4 values, Bell-basis measurement: I = 0.3466 nats, e^I = 1.414 (bounded by e^chi = 2)
+  phases uniform on 400 values, Bell-basis measurement: I = 0.3069 nats, e^I = 1.359 (bounded by e^chi = 2)
+g/c^2 per metre = 1.0911e-16  (paper 1.091e-16)
+S_obs/S_CEH = 1.19e-18  (paper 1.2e-18)

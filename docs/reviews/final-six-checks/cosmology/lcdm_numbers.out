@@ -1,0 +1,15 @@
+Omega_m=0.30302 h=0.68341 Omega_r=8.9546e-05 Omega_L=0.69689
+z_acc = 0.66252, z_infl = 0.66288, z_infl - z_acc = 3.63e-04, Omega_L at inflection = 0.333297
+  no radiation: z_acc = 0.663133, z_infl = 0.663133
+Fisher-Rao length = 6.1167 = 1.9470 pi; geodesic between ends = 3.1416; fraction before today = 0.8094; z at half length = 9.59
+  w=-1.000: lnS(+10Gyr)=0.299  lnS(+100Gyr)=0.361
+  w=-0.900: lnS(+10Gyr)=0.464  lnS(+100Gyr)=1.630
+  w=-0.800: lnS(+10Gyr)=0.615  lnS(+100Gyr)=2.404
+  w=-0.667: lnS(+10Gyr)=0.794  lnS(+100Gyr)=3.122
+  w=-0.333: lnS(+10Gyr)=1.160  lnS(+100Gyr)=4.254
+  w=+0.000: lnS(+10Gyr)=1.434  lnS(+100Gyr)=4.882
+S_H = 2.203e+122, S_dS = 3.162e+122, ratio = 0.6969; ticks today = 8.375e+60 (sqrt(S_H/pi) = 8.375e+60); ticks dS = 1.003e+61
+T_dS = 2.25e-30 K
+chi(1500) = 13.95 Gpc, M = 4.465e+23 Msun, S_BH(M) = 10^124.32
+log10 S/Smax: before stars -35.72, today -19.83
+odds e^-S_dS = 10^-1.373e+122
