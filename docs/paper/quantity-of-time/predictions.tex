@@ -1,0 +1,37 @@
+% Section added in draft v1.5: falsifiable predictions (condensed from the note docs/paper/quantity-predictions,
+% which this paper supersedes; resonator, circadian and registered prime-clock forecast are new there).
+\section{How to break it: ten predictions}\label{sec:predictions}
+
+A count of time is only useful if it can be wrong. Table~\ref{tab:predictions} lists ten numerical predictions with the measurement that would refute each. Labels: \emph{proven} (mathematics, so the test is of the model's fit to a real system), \emph{inherited} (established physics restated as a count), \emph{new} (follows from the count and is not, as far as I have found, in the literature), \emph{forecast} or \emph{speculative}.
+
+\begin{table}[h]\centering\small
+\caption{Ten predictions of the quantity of time. Values are $\NT$ unless stated.}\label{tab:predictions}
+\begin{tabular}{@{}lp{0.42\textwidth}ll@{}}
+\toprule
+& Prediction & Value & Label\\
+\midrule
+P1 & Free diffusion read from its displacement, any duration & $\EqLimit$ & proven\\
+P2 & Entropy for a 90\% arrow of time, fixed sample / sequential & $3.285$ / $1.758$ nats & inherited\\
+P3 & Entropy for half a bit about the time vs.\ about direction & $8.0/2.1\approx4$ & new\\
+P4 & Kinesin, one $\sim1\,\mu$m run at saturating ATP & $7.5$ ($6.3$--$9.5$); ceiling $14$ & inherited + new\\
+P5 & Cyanobacterial clock read from its phase only, 10 days & $7$ ($5.6$--$9.7$); 72 with a day counter & new\\
+P6 & Resonator clock above the counter ceiling by & $2Q/\sqrt F$ & new\\
+P7 & Page--Wootters clock with record strength $p$ & $\simeq1+Np$ & proven\\
+P8 & One-nat onset exponent & $2\beta+\gamma$ (Sec.~\ref{sec:emergence}) & new + inherited\\
+P9 & Prime clock $\NT/\pi(N)$ at $10^{12}$, registered forecast & $0.7096\pm0.0009$ & forecast\\
+P10 & Planck times per Hubble time & $\sqrt{S_{\rm dS}/\pi}$ & speculative\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three of these are new tests rather than restatements.
+
+\paragraph{P5: phase alone forgets the days.} A free-running oscillator of period one day whose phase decorrelates as $e^{-t/\tau_c}$ is a counter if it also counts cycles, $\NT=\sqrt{\pi T\tau_c}$ (law L1), but read from its phase alone it is a finite-memory system (law L0) and its count falls as the history grows. With $\tau_c=166$ days for single cyanobacteria~\citep{Mihalcescu2004}, the phase alone tells $22.8$ instants apart over one day, $7.2$ over ten days and $1.1$ over a thousand, against $72$ over ten days with a day counter. A cell that keeps time with its KaiABC oscillator alone can tell the time of day to about an hour but cannot tell which day it is. \emph{Refuted by} single-cell reporter lineages in constant conditions whose $I(t;\text{reporter})$ over ten days exceeds about $\ln10$ without an external cue. \lab{New; inputs from published data}
+
+\paragraph{P6: resonators beat the counter ceiling by exactly $2Q$.} For a self-sustained resonator of frequency $\omega$, quality factor $Q$ and stored energy $E$ in a bath at temperature $T$, the fluctuation--dissipation theorem gives phase diffusion $D_\phi=\omega\kB T/4QE$ and entropy production $\sigma=\omega E/QT$, so
+\begin{equation}
+\frac{\NT}{\sqrt{\Sigma/4\pi\kB}}=\sqrt{\frac{\omega^2/D_\phi}{\sigma/\kB}}=2Q,
+\end{equation}
+lowered to $2Q/\sqrt F$ by an amplifier of noise figure $F$; at critical damping, $Q=\frac12$, the ratio is 1 and the overdamped counter is recovered. A Langevin simulation at $Q=50$ gives $99.3$ against $100$. This is why the caesium clock of Sec.~\ref{sec:experiment} sits above the ceiling while kinesin sits below it. \emph{Refuted by} a thermally limited linear resonator whose measured phase diffusion, $Q$ and dissipation give a different ratio. \lab{New; identity machine-checked; simulation}
+
+\paragraph{P9: a registered forecast for the prime clock.} From exact values of $\NT/\pi(N)$ to $4\times10^9$, four fitted forms gave a forecast that was registered at 05:23~UTC on 8 December 2026, before any larger case was computed: $0.7191(4)$ at $10^{10}$, $0.7140(6)$ at $10^{11}$ and $0.7096(9)$ at $10^{12}$. The exact values computed after registration are $0.71941$ at $10^{10}$ and $0.71442$ at $10^{11}$, and the whole-history computation of Supplement~\ref{sec:S-clock}, made independently by another code, gives $\PCtopRatio$ at $10^{12}$. All three fall inside the forecast, at its upper edge: convergence is a little slower than the fitted forms assume, as the rate law of Sec.~\ref{sec:primes} predicts. The next tests are $10^{15}$ ($0.7000\pm0.0014$) and $10^{18}$ ($0.6934\pm0.0019$). \lab{Forecast; consistent at three heights; limit conditional on Hardy--Littlewood}

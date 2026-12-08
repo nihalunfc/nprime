@@ -1,0 +1,24 @@
+% Section added in draft v1.5: the quantum record law and Loschmidt's paradox
+% (condensed from the record-time study, docs/paper/record-time, which this paper supersedes).
+\section{Quantum records, decoherence and Loschmidt's paradox}\label{sec:records}
+
+Law L2 in its quantum form is where record time came from. Let tick $k$ write into a fresh register that starts blank, $\ket b$, and ends in $\ket{\phi_k}$ with $|\langle b|\phi_k\rangle|^2=1-p_k$, while the rest of the universe carries no other information about which tick it is. The Gram matrix of the Page--Wootters history is then $G_{kl}=\prod_{j=\min(k,l)+1}^{\max(k,l)}\sqrt{1-p_j}$.
+
+\begin{proposition}[Quantum record law]\label{prop:qrecord}
+If $p_k=p$, then $E=\ln[(N+1)p]+o(1)$ as $N\to\infty$, so $e^E\simeq1+Np$: the number of distinguishable instants is one plus the expected number of ticks that left a record.
+\end{proposition}
+\begin{proof}
+With $r=\sqrt{1-p}$, $G_{kl}=r^{|k-l|}$ is the Kac--Murdock--Szeg\H{o} Toeplitz matrix whose symbol is the Poisson kernel $f(\theta)=(1-r^2)/|1-re^{i\theta}|^2$. By Szeg\H{o}'s theorem~\citep{GrenanderSzego1958}, $E=\ln(N+1)-\frac1{N+1}\sum\lambda_i\ln\lambda_i\to\ln(N+1)-\frac1{2\pi}\int f\ln f\,d\theta$. Since $f$ is the Poisson kernel at $r$ and $w\mapsto\ln|1-rw|^2$ is harmonic on the closed disc, $\frac1{2\pi}\int f\ln|1-re^{i\theta}|^2d\theta=\ln(1-r^2)^2$, hence $\frac1{2\pi}\int f\ln f=-\ln(1-r^2)=-\ln p$.
+\end{proof}
+
+Szeg\H{o}'s theorem fixes only the leading order; $1+Np$ is exact at $p=0$ and $p=1$ and is within $0.7\%$ at $N=30$ and $1.5\%$ at $N=100$--$400$ whenever $Np\ge10$ (exact diagonalisation on 117 values of $p$). If each tick writes $M$ fragments of strength $\varepsilon$, $p=1-(1-\varepsilon)^M$. A collision model, a qubit meeting $M$ fresh environment qubits per tick through $e^{-i\theta\sigma_z\otimes\sigma_y}$, reproduces $|G_{kl}|=(\cos\theta)^{M|k-l|}$ to machine precision. For mixed strengths $1+\sum_kp_k$ overestimates slightly ($e^E/(1+\sum p_k)$ between $0.89$ and $0.99$ in 40 random histories). \lab{Proven (leading order); numerical (finite $N$)}
+
+\paragraph{Decoherence sets the rate.} If coherence between the universe at two moments decays as $e^{-\Gamma|t-t'|}$ (pure dephasing at rate $\Gamma$), sampling $[0,t]$ at $N$ ticks gives $Np\to2\Gamma t$, so the record count runs at
+\begin{equation}
+e^E-1\simeq2\Gamma t,\label{eq:decoh}
+\end{equation}
+within $3.2\%$ for $\Gamma t$ from $0.1$ to $20$. By the Mandelstam--Tamm and Margolus--Levitin bounds a system passes through at most $2\bar E/\pi\hbar$ orthogonal states per unit time~\citep{MandelstamTamm1945,MargolusLevitin1998}, but without records only $d$ of them can be told apart in total. For a system coupled to an environment, time accumulates at the rate records form, not at the rate the system moves. \lab{Proven (limit); numerical}
+
+\paragraph{Loschmidt's paradox.} Loschmidt objected that the velocity-reversed motion of a gas, equally allowed by reversible laws, decreases its entropy~\citep{Loschmidt1876}. The count gives a direct answer. Any operation on the system alone, unitary or not, leaves the reduced state of the record registers, its entropy and the count of the history already written unchanged, and each later tick that writes a record adds a non-blank register. Undoing the records requires acting on them, and erasing registers of von Neumann entropy $H$ dissipates at least $\kB T H$ of heat~\citep{Landauer1961}. In a bit-reversible simulation of 144 soft disks with a collision log, an exact velocity reversal returns the gas and its coarse-grained entropy to the start ($2.874$ nats) while the log keeps growing (7{,}264 to 14{,}575 entries); if each logged collision nudges the particles by the smallest representable amount, $2.4\times10^{-7}$ diameters, the return fails. In a quantum cavity (4 places, 6 ticks of partial records) applying the exact inverse to the particle alone gives fidelity $(1-p)^6$ with the initial universe, and the minimum erasure heat, the registers' von Neumann entropy, is $0.39$, $0.95$, $1.33$ and $1.39$ nats for $p=0.05,0.2,0.5,1$, never above $\ln4$. Reversed motion is allowed and lowers the system's entropy, but it does not run the count backwards: the arrow is the direction in which records accumulate, in agreement with the view that entropy-decreasing histories leave no memories~\citep{Maccone2009}. \lab{Proposition proven; simulations numerical}
+
+\paragraph{The count is not the record total.} $\NT$ weights every instant equally, so appending ticks that leave no record dilutes it (six perfectly recorded ticks give $e^E-1=6$, which falls to $3.56$ and $1.53$ after 6 and 20 further record-free ticks), while the number of records never decreases. The quantity that only grows is the record count; the count of distinguishable instants obeys the second law of Sec.~\ref{sec:second}, not monotone growth.
