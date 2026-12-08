@@ -42,3 +42,8 @@ import NPrimeProofs
 #print axioms NPrime.Kaprekar.Tp_iterate_mod
 #print axioms NPrime.Kaprekar.Tp_periodic_iff
 #print axioms NPrime.Kaprekar.Tp_minimalPeriod
+#print axioms NPrime.OnsetOneNat.kl_expfam
+#print axioms NPrime.OnsetOneNat.jeffreys_expfam
+#print axioms NPrime.OnsetOneNat.kl_nonneg
+#print axioms NPrime.OnsetOneNat.mean_monotone
+#print axioms NPrime.OnsetOneNat.scaling_onset

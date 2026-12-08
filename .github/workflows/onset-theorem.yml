@@ -1,0 +1,20 @@
+name: onset-theorem
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  q1b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_onset_theorem.py
+      - name: Study Q1b quick run and paper inputs
+        run: |
+          nprime onset-theorem --quick --out /tmp/q1b
+          nprime onset-theorem-paper --results /tmp/q1b/results.json --out /tmp/q1bp

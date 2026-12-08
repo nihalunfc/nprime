@@ -87,6 +87,12 @@ def main(argv=None):
     qp = sub.add_parser("quantity-paper", help="figures, numbers.tex and table.tex for the Q1 paper from its results.json")
     qp.add_argument("--results", default="docs/results/Q1_quantity_of_time.json")
     qp.add_argument("--out", default="docs/paper/quantity-of-time")
+    ot = sub.add_parser("onset-theorem", help="study Q1b: the one-nat onset rule beyond Gaussian (Curie-Weiss limit, exp-family identity, first-order Potts)")
+    ot.add_argument("--out", default="onset_theorem")
+    ot.add_argument("--quick", action="store_true", help="small sizes, a few seconds (CI check)")
+    op = sub.add_parser("onset-theorem-paper", help="figure 5 and numbers_onset.tex for the Q1 paper supplement")
+    op.add_argument("--results", default="docs/results/Q1b_onset_theorem.json")
+    op.add_argument("--out", default="docs/paper/quantity-of-time")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -385,6 +391,14 @@ def main(argv=None):
     if args.cmd == "quantity-paper":
         from .paper_quantity import make as _qmake
         print(_qmake(args.results, args.out))
+        return
+    if args.cmd == "onset-theorem":
+        from .onset_theorem import run as _otrun
+        _otrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "onset-theorem-paper":
+        from .onset_theorem_figs import make as _otmake
+        print(_otmake(args.results, args.out))
         return
     if args.cmd == "count":
         from .sieve import prime_pi

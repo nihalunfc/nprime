@@ -25,11 +25,12 @@
 \newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
 
 \input{numbers.tex}
+\input{numbers_onset.tex}
 \input{table.tex}
 
 \title{How much time is there?\\[4pt]\large Counting distinguishable instants in clocks, emergent systems and the primes}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (draft v1.1)}
+\date{December 2026 \quad (draft v1.2)}
 
 \begin{document}
 \maketitle
@@ -105,7 +106,7 @@ The definition above counts how many moments a history can tell apart. Emergence
 \begin{equation}
 N^*\propto\varepsilon^{-(2\beta+\gamma)},\label{eq:onset}
 \end{equation}
-the onset rule my earlier twin test found empirically~\citep{Sulaiman2026c}. Reading phase transitions through the distinguishability of neighbouring states is established in the fidelity approach~\citep{Zanardi2006} and through Fisher information~\citep{Prokopenko2011}; what is added here is the onset size at fixed distance from threshold and the test that the twin criterion and the one-nat criterion are the same. I test the identification two ways. In the Curie--Weiss model the law of the magnetisation is exact for every $N$ (here to $N=10^7$). For $\varepsilon\le0.012$ the size at which the twin ratio of $\langle|m|\rangle$ reaches 4 scales with exponent $\CWfour$, and the size at which the relative entropy between the twins reaches one nat with $\CWkl$; the local slope tends to $\CWlocal$ as $\varepsilon\to0$, against $2\beta+\gamma=2$. More to the point, the two criteria agree up to a constant: $N^*_{\rm KL}/N^*_{\rm twin}=\KLratio$ to three digits over a decade of $\varepsilon$ (Fig.~\ref{fig:emergence}a). The twin test is a one-nat test. For Erd\H{o}s--R\'enyi percolation I reuse the raw simulations of Ref.~\citep{Sulaiman2026c} (up to $10^7$ nodes) with a different statistic, the size at which the twin signal-to-noise ratio reaches 1: exponent $\PercSNR$ against 3, where the twin ratio gave $2.91(5)$. Earlier studies found the same rule in Kuramoto synchronisation ($2.05$ vs.\ 2), Turing patterns ($1.55$ vs.\ a no-fit spectral 1.55) and SU(2) deconfinement ($1.78$--$1.88$ vs.\ $1.89$)~\citep{Sulaiman2026c,Sulaiman2026f,Sulaiman2026g}. \lab{Heuristic derivation; numerical confirmation in five systems}
+the onset rule my earlier twin test found empirically~\citep{Sulaiman2026c}. Reading phase transitions through the distinguishability of neighbouring states is established in the fidelity approach~\citep{Zanardi2006} and through Fisher information~\citep{Prokopenko2011}; what is added here is the onset size at fixed distance from threshold and the test that the twin criterion and the one-nat criterion are the same. I test the identification two ways. In the Curie--Weiss model the law of the magnetisation is exact for every $N$ (here to $N=10^7$). For $\varepsilon\le0.012$ the size at which the twin ratio of $\langle|m|\rangle$ reaches 4 scales with exponent $\CWfour$, and the size at which the relative entropy between the twins reaches one nat with $\CWkl$; the local slope tends to $\CWlocal$ as $\varepsilon\to0$, against $2\beta+\gamma=2$. More to the point, the two criteria agree up to a constant: $N^*_{\rm KL}/N^*_{\rm twin}=\KLratio$ to three digits over a decade of $\varepsilon$ (Fig.~\ref{fig:emergence}a). The twin test is a one-nat test. For Erd\H{o}s--R\'enyi percolation I reuse the raw simulations of Ref.~\citep{Sulaiman2026c} (up to $10^7$ nodes) with a different statistic, the size at which the twin signal-to-noise ratio reaches 1: exponent $\PercSNR$ against 3, where the twin ratio gave $2.91(5)$. Earlier studies found the same rule in Kuramoto synchronisation ($2.05$ vs.\ 2), Turing patterns ($1.55$ vs.\ a no-fit spectral 1.55) and SU(2) deconfinement ($1.78$--$1.88$ vs.\ $1.89$)~\citep{Sulaiman2026c,Sulaiman2026f,Sulaiman2026g}. Beyond the Gaussian case the rule is a theorem for Curie--Weiss (Supplement~\ref{sec:onsetproof}): with $x=\varepsilon\sqrt N$ every twin criterion has a limit, so $N^*\varepsilon^2\to x_c^2$ exactly, with $x_c^2=\OTckl$ for one nat and $\OTcfour$ for the twin ratio 4, whose quotient $\OTratio$ is the measured $\KLratio$. In general the exponent is the finite-size scaling exponent of the order parameter. It is $2\beta+\gamma$ when that scaling is thermal, and it differs at first-order transitions (exponent 1, computed exactly for the three-state Potts model) and where frozen disorder sets the window. \lab{Theorem for Curie--Weiss; exact identity machine-checked; numerical in five systems}
 
 \paragraph{Onset of the arrow of time.} For a ring walk that steps forward with probability $\frac12+\varepsilon$, the relative entropy between the forward and the reversed film is the entropy produced~\citep{Kawai2007}, $\sigma=2\varepsilon\ln\frac{1+2\varepsilon}{1-2\varepsilon}\approx8\varepsilon^2$ per step, so the arrow behaves formally as the case $\beta=1$, $\gamma=0$ of Eq.~\eqref{eq:onset} (mean current linear in the bias, finite variance). The exact optimal test (a binomial sum) reaches 90\% when $n\sigma=3.27$--$3.32$ for $\varepsilon$ from $0.01$ to $0.1$, against the Gaussian value $2\,\Phi^{-1}(0.9)^2=3.285$ (Fig.~\ref{fig:arrow}b). The arrow of time is a $\SigmaArrow$-nat event, whatever the bias; the mean decision time of a sequential test has the same $1/\sigma$ form~\citep{Roldan2015}.
 
@@ -158,7 +159,7 @@ the second by Mertens' theorem. Only the single-gap part of $r_q$, of order $q^{
 
 \paragraph{What is new and what is not.} Known ingredients: Boltzmann's count, the Page--Wootters construction~\citep{PageWootters1983}, the Clarke--Barron asymptotics, the uncertainty relations, bounds on the precision of time estimates from stochastic clocks~\citep{Erker2017,Pearson2021,Meier2023,Prech2025}, the entropy-production form of the arrow~\citep{Kawai2007,Roldan2015}, Gallagher's theorem, Mertens' theorem and Kerr's $D$. Related: the fidelity and Fisher-information approaches to phase transitions~\citep{Zanardi2006,Prokopenko2011}. New, as far as I have found: counting time as $e^{I(t;X_t)}$ and the resulting hierarchy (L0--L2) with its explicit constants $\EqLimit$, $1/\sqrt{4\pi}$ and $e^{-h(p)/p}$; the reading of the entropic-time law as the record law; the direction-before-duration comparison on matched information; the identification of the onset rule with one nat of twin relative entropy, tested exactly; the primes as a record clock with limit $e^{\gamma-1}$; and the residue budget showing that single-gap entropy sees only a vanishing fraction of the primes' order.
 
-\paragraph{Limitations.} Law L1 is asymptotic, assumes a single current with Gaussian fluctuations, and its bounds hold for the growth law, not for every finite history. L2 assumes ordered registers that are blank until written. The onset derivation is Gaussian and heuristic; the confirmations are numerical. The prime limits are conditional on the Hardy--Littlewood conjecture. The prime windows are exact below $2^{64}$ and use the strong BPSW test above it.
+\paragraph{Limitations.} Law L1 is asymptotic, assumes a single current with Gaussian fluctuations, and its bounds hold for the growth law, not for every finite history. L2 assumes ordered registers that are blank until written. The onset rule is proven for Curie--Weiss and follows from a scaling limit where one is known; that such a limit exists in a given model is assumed, and the $2\beta+\gamma$ form fails at first-order transitions and under frozen disorder. The prime limits are conditional on the Hardy--Littlewood conjecture. The prime windows are exact below $2^{64}$ and use the strong BPSW test above it.
 
 \section*{Data and code}
 Everything in this letter is produced by \texttt{nprime quantity} and \texttt{nprime quantity-paper} in \url{https://github.com/nihalunfc/nprime} (MIT licence); results in \texttt{docs/results/Q1\_quantity\_of\_time.json}. An accessible account is at \url{https://nihalsulaiman.com/n-prime/quantity-of-time/}.
@@ -196,6 +197,10 @@ Computations, analysis and the preparation of this manuscript were assisted by C
 \bibitem{Pearson2021} A.~N.~Pearson, Y.~Guryanova, P.~Erker, E.~A.~Laird, G.~A.~D.~Briggs, M.~Huber and N.~Ares, Measuring the thermodynamic cost of timekeeping, Phys.\ Rev.\ X \textbf{11}, 021029 (2021).
 \bibitem{Meier2023} F.~Meier, E.~Schwarzhans, P.~Erker and M.~Huber, Fundamental accuracy--resolution trade-off for timekeeping devices, Phys.\ Rev.\ Lett.\ \textbf{131}, 220201 (2023).
 \bibitem{Prech2025} K.~Prech, G.~T.~Landi, F.~Meier, N.~Nurgalieva, P.~P.~Potts, R.~Silva and M.~T.~Mitchison, Optimal time estimation and the clock uncertainty relation for stochastic processes, Phys.\ Rev.\ X (2025), arXiv:2406.19450.
+\bibitem{EllisNewman1978} R.~S.~Ellis and C.~M.~Newman, Limit theorems for sums of dependent random variables occurring in statistical mechanics, Z.\ Wahrscheinlichkeitstheorie verw.\ Gebiete \textbf{44}, 117 (1978).
+\bibitem{Aldous1997} D.~Aldous, Brownian excursions, critical random graphs and the multiplicative coalescent, Ann.\ Probab.\ \textbf{25}, 812 (1997).
+\bibitem{NachmiasPeres2010} A.~Nachmias and Y.~Peres, The critical random graph, with martingales, Israel J.\ Math.\ \textbf{176}, 29 (2010).
+\bibitem{Hong2007} H.~Hong, H.~Chat\'e, H.~Park and L.-H.~Tang, Entrainment transition in populations of random frequency oscillators, Phys.\ Rev.\ Lett.\ \textbf{99}, 184101 (2007).
 \end{thebibliography}
 
 \clearpage
@@ -236,6 +241,8 @@ For the unbiased counter, $K_t$ has mean 0 and variance $At/T$; in the continuum
 \caption{The arrow of time: smallest $n$ with 90\% correct, and $n\sigma$.}
 \TableArrow
 \end{table}
+
+\input{onset_theorem.tex}
 
 \section{Primes}
 \paragraph{Windows.} All primes in $[x,x+3\times10^8)$ for $x=10^9,10^{12}$ (exact segmented sieve) and $10^{15},10^{18}$ (sieve to $2^{20}$, then the strong BPSW test). The residue rate is the relative entropy rate of the first-order Markov estimate of $(p_n\bmod q)$ against the residue walk of the geometric reference with the same mean (computed exactly from the reference law of $g\bmod q$). Second-order conditional entropies agree with first-order ones to within $0.025$ nats for $q\le13$ (at most $0.0024$ nats at $10^{18}$).

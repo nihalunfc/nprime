@@ -5,4 +5,9 @@ Nihal Vellaramkallingal Sulaiman. LaTeX source (`main.tex`, pdflatex, inline bib
     nprime quantity --out q/                     # about 15 minutes on 4 cores
     nprime quantity-paper --results q/results.json --out docs/paper/quantity-of-time
 
-The committed results are in `docs/results/Q1_quantity_of_time.json`. Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.
+Supplement S4 (the one-nat onset rule beyond the Gaussian case, `onset_theorem.tex`) has its own inputs:
+
+    nprime onset-theorem --out q1b/              # about 1 minute
+    nprime onset-theorem-paper --results q1b/results.json --out docs/paper/quantity-of-time
+
+with results in `docs/results/Q1b_onset_theorem.json`; its identity T1 is machine-checked in `lean/NPrimeProofs/OnsetOneNat.lean`. The committed results are in `docs/results/Q1_quantity_of_time.json`. Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.
