@@ -108,6 +108,10 @@ def main(argv=None):
     qq = sub.add_parser("qclock", help="study Q1c: quantity of time for quantum clocks (ceiling, ideal clock, Page-Wootters deficit)")
     qq.add_argument("--out", default="qclock")
     qq.add_argument("--quick", action="store_true", help="small sizes (CI check)")
+    qs = sub.add_parser("qsquare", help="study Q1d: why the ideal quantum clock squares the prime constant (subentropy, optimal phase reading, quantum price of an instant)")
+    qs.add_argument("--out", default="qsquare")
+    qs.add_argument("--quick", action="store_true", help="small sizes (CI check)")
+    qs.add_argument("--paper", default=None, help="write qsquare_numbers.tex and figs/fig_qsquare into this paper dir")
     oc = sub.add_parser("optclock", help="study Q1 (optimal clock): are the primes the optimal clock? comparison sequences, time-entropy frontier, e^(gamma-1) universality")
     oc.add_argument("--out", default="optclock")
     oc.add_argument("--quick", action="store_true", help="small sizes, about 20 s (CI check)")
@@ -143,6 +147,13 @@ def main(argv=None):
     ogp.add_argument("--results", default="docs/results/T3_origin_of_time.json")
     ogp.add_argument("--series", default="origin/series.npz")
     ogp.add_argument("--out", default="docs/paper/origin-of-time")
+    # study R1, relativity of entropy and the time count
+    rl = sub.add_parser("relativity", help="study R1: how entropy and the time count N_T transform between observers (boosts, gravity, Unruh, horizons, memory)")
+    rl.add_argument("--out", default="relativity")
+    rl.add_argument("--quick", action="store_true", help="small sizes, under a minute (CI check)")
+    rlp = sub.add_parser("relativity-paper", help="figures and numbers.tex for the R1 paper from its results")
+    rlp.add_argument("--results", default="docs/results/R1_relativity.json")
+    rlp.add_argument("--out", default="docs/paper/relativity-of-entropy")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -482,6 +493,10 @@ def main(argv=None):
         from .quantum_clock import run as _qcrun
         _qcrun(args.out, quick=args.quick)
         return
+    if args.cmd == "qsquare":
+        from .qsquare import run as _qsrun
+        _qsrun(args.out, quick=args.quick, paper=args.paper)
+        return
     if args.cmd == "optclock":
         from .optclock import run as _ocrun
         _ocrun(args.out, quick=args.quick)
@@ -534,6 +549,14 @@ def main(argv=None):
     if args.cmd == "origin-paper":
         from .paper_origin import make as _omake
         print(_omake(args.results, args.series, args.out))
+        return
+    if args.cmd == "relativity":
+        from .relativity import run as _rlrun
+        _rlrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "relativity-paper":
+        from .paper_relativity import run as _rlp
+        _rlp(args.results, args.out)
         return
     if args.cmd == "count":
         from .sieve import prime_pi

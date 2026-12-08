@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\NT}{N_T}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+\DeclareMathOperator{\Tr}{Tr}
+
+\input{numbers.tex}
+
+\title{Is there a relativity of entropy?\\[4pt]\large How the count of distinguishable instants transforms between moving, accelerated and gravitating observers}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v1.0; companion to ``How much time is there?'' and ``Does motion make time?'')}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Time is relative: two clocks that take different paths between the same events disagree. Is entropy relative in the same way, and how do local entropy changes and the global increase of entropy fit into one time? I answer with the quantity of time $\NT=e^{I(t;X_t)}$, the number of instants a system can tell apart, whose logarithm is a difference of two entropies. Seven results follow, each labelled proven, established, model or speculative. (1) Counts of record events are invariant under any change of observer. Counts read at a uniformly random coordinate time change, but only within a sandwich set by the time-dilation ratio, and the best achievable count is invariant (uniformly accelerated clock, $aT=\RepAT$: $\ln\NT=\RepCoord$ against $\RepProper$, capacity $\RepCap$). (2) An instant has a free-energy price: $\ln\NT\le\beta\langle F(\rho_t)-F_{\rm eq}\rangle$ in any bath, so a system in equilibrium, or any stationary state, has $\NT=1$, and $\ln\NT\le\ln d-\langle S\rangle$: the count is bounded by the entropy not yet produced. The bound is tight to a median $\FeTightMed$ in $\FeN$ random relaxations. (3) In a gravitational field in Tolman equilibrium, the entropy made by a given energy budget measured at infinity is the same at every depth, so the entropy ceiling on the count is a global, Killing-time quantity. A clock in an ordinary laboratory deep in a well counts the same instants per proper time and fewer per far-away second. (4) The Unruh bath of an accelerated observer has entropy but carries no time. Counting $N$ instants there costs at least $\kB T_U\ln N$ of free energy, and a counter clock needs $\UnPriceTwo$ nats for $N=2$, which by the horizon Clausius relation enlarges the horizon by at least $\UnAreaTwo\,\ell_P^2$. (5) On a lattice, the entanglement Hamiltonian of an interval matches the Bisognano--Wichmann profile to $\BwDev$: entropy is relative to the observer's horizon, and it obeys the Tolman--Unruh temperature law. (6) An accelerated quantum memory counts fewer instants of an entangled clock ($\ln 2\to\MemInf$ nats), and the instants are hidden behind the horizon, not destroyed. (7) A covariant entropy current turns local production into a global arrow that every foliation sees, while the total ``entropy now'' depends on the observer. The answer is that entropy is relative in exactly the ways time is, and in one more, the horizon. Entropy alone does not make time. Time is made by entropy being produced, that is, by distance from equilibrium.
+\end{abstract}
+
+\section{The question}
+
+Time in relativity is not one number. The proper time between two events depends on the path, and two observers can disagree about which of two distant events came first. Entropy, on the other hand, is usually described as a single global number that always increases. The question that started this study is whether entropy also has a relativity, and how the local changes of entropy in many separate processes come together with the increase of the total entropy of the universe into one time~\citep{Sulaiman2026o}.
+
+The companion paper~\citep{Sulaiman2026q} defines the \emph{quantity of time} of a system as the number of instants its state can tell apart,
+\begin{equation}
+\ln\NT=I(t;X_t)=S(\bar\rho)-\langle S(\rho_t)\rangle_t,\qquad \bar\rho=\langle\rho_t\rangle_t ,\label{eq:NT}
+\end{equation}
+with $t$ drawn uniformly from the history. This is the Holevo quantity of the ensemble of states the system passes through. Its classical form uses Shannon entropies. Eq.~\eqref{eq:NT} is a difference of two entropies seen by one observer, so whatever is relative about entropy is inherited by time and vice versa. This makes the question precise: \emph{how does Eq.~\eqref{eq:NT} transform between observers?}
+
+Earlier work in this series gave a short answer~\citep{Sulaiman2026o}. Counts are invariant, rates are relative, and entropy depends on resolution and on horizons. Here I turn that answer into theorems and checks. Sec.~\ref{sec:prior} lists prior work. Secs.~\ref{sec:sr}--\ref{sec:foliation} give the results. Sec.~\ref{sec:answer} answers the question. Labels: \lab{Proven} is a theorem with proof here or cited, \lab{Established} is accepted physics with experimental support, \lab{Model} is a result inside a stated model, and \lab{Speculative} is an interpretation without a test. Code: \texttt{nprime relativity} (under a minute), results file \texttt{docs/results/R1\_relativity.json}.
+
+\section{Prior work}\label{sec:prior}
+
+The transformation of thermodynamic quantities under boosts goes back to Planck and Einstein~\citep{Planck1908,Einstein1907}. Entropy, a count of microstates, is a Lorentz scalar, while the transformation of temperature is disputed: $T/\gamma$ (Planck, Einstein), $\gamma T$ (Ott~\citep{Ott1963}), or invariant (Landsberg~\citep{Landsberg1966}). Dunkel, H\"anggi and Hilbert showed that the disagreement comes from the choice of hypersurface and proposed light-cone averages~\citep{Dunkel2009}. In gravity, Tolman and Ehrenfest showed that $T\sqrt{g_{00}}$ is constant in equilibrium~\citep{Tolman1930,TolmanEhrenfest1930}. Unruh, Davies and Fulling found that an accelerated observer sees the Minkowski vacuum as a thermal bath at $T_U=\hbar a/2\pi c\kB$~\citep{Fulling1973,Davies1975,Unruh1976}, and Bisognano and Wichmann proved that the vacuum restricted to a Rindler wedge is thermal with respect to boosts~\citep{BW1975,BW1976}. Horizon entropy~\citep{Bekenstein1973,Bombelli1986,Srednicki1993} and Jacobson's derivation of Einstein's equations from $\delta Q=T\,\delta S$ on local horizons~\citep{Jacobson1995} make entropy explicitly observer-dependent.
+
+The closest prior work to the question asked here is the \emph{thermal time hypothesis} of Connes and Rovelli~\citep{ConnesRovelli1994}: in a generally covariant theory, the physical time flow is the modular flow of the state, so time is fixed by the statistical state. Rovelli and Smerlak derived the Tolman--Ehrenfest law from it (``temperature is the speed of thermal time'')~\citep{RovelliSmerlak2011}. Haggard and Rovelli showed that systems in equilibrium cross the same number of distinguishable states per unit of thermal time~\citep{HaggardRovelli2013}. Their count is a count of states \emph{passed through}, a count of motion. The count used here is a count of instants \emph{remembered}, $\NT$. The two differ sharply: a system in equilibrium passes through many states but remembers none, so $\NT=1$ (Theorem~\ref{thm:price}). Entanglement in non-inertial frames was studied by Fuentes-Schuller and Mann~\citep{FuentesMann2005} and, for Dirac fields, by Alsing \emph{et al.}~\citep{Alsing2006}. The covariant second law $\nabla_\mu s^\mu\ge0$ is due to Eckart and Israel~\citep{Eckart1940,Israel1976}. The thermodynamic cost of timekeeping was studied by Erker \emph{et al.}~\citep{Erker2017} and measured by Pearson \emph{et al.}~\citep{Pearson2021}. What is new here is the transformation law of $\NT$, the free-energy price of an instant and its Unruh and Tolman forms, the height independence of the entropy ceiling, the horizon area cost, and the separation of entropy from time at horizons.
+
+\section{Moving observers: counts are invariant, rates are relative}\label{sec:sr}
+
+A clock's history can be indexed in two ways. Either the instants are \emph{events}, such as ticks or records being written, or they are points of a continuous parameter. The two behave differently.
+
+\begin{theorem}[Covariance of the count]\label{thm:cov}
+(a) Let the instants be a finite set of events $e_1,\dots,e_n$ with $t$ uniform over them, and let $X_{e}$ be what an observer can read about event $e$. Then $\NT$ is the same for every observer who reads the same variables at the same events, whatever their frame or coordinates.
+(b) For a continuous history with two weightings $p$ and $q$ of the instants (for example, uniform in proper time and uniform in an observer's coordinate time),
+\begin{equation}
+\ln\NT^{(p)}\le\Big\|\tfrac{p}{q}\Big\|_\infty\ln\NT^{(q)} .\label{eq:sandwich}
+\end{equation}
+If the weightings differ by an affine map, as for two inertial observers along an inertial worldline, the counts are equal.
+(c) The capacity $\max_p I(t;X_t)$, the largest count any weighting can achieve, is invariant. \lab{Proven}
+\end{theorem}
+
+\begin{proof}
+(a) The joint law of (event label, reading) is a property of events, not of coordinates. (b) $I_p=\min_R\sum_tp(t)D(P_t\|R)\le\sum_tp(t)D(P_t\|\bar P_q)\le\|p/q\|_\infty\sum_tq(t)D(P_t\|\bar P_q)=\|p/q\|_\infty I_q$, using $D\ge0$. For an affine map, $p=q$ after normalisation. (c) The set of channels $t\mapsto X_t$ is the same, and only the input law differs.
+\end{proof}
+
+\paragraph{Check.} A Poisson counter (mean 60 ticks over the window) is carried on a uniformly accelerated worldline, with $\tau(t)=a^{-1}\operatorname{arsinh}(at)$. Read at a uniformly random proper time it gives $\ln\NT=\RepProper$. Read at a uniformly random coordinate time of the inertial observer, with $aT=\RepAT$, it gives $\RepCoord$, inside the sandwich ($\|p/q\|_\infty=\RepSup$). The capacity is $\RepCap$ for both (Fig.~\ref{fig:transform}a). For a boost with $\gamma=2$ along an inertial worldline the two counts differ by $\RepInertialDiff$. \lab{Proven; numerical check}
+
+\paragraph{What is relative.} Rates are relative: entropy produced and instants counted per unit of someone else's time scale with $d\tau/dt$, exactly like clock ticks. Totals over a worldline are not relative. Entropy is a Lorentz scalar~\citep{Planck1908}, so the thermodynamic uncertainty bound of the companion paper, $\NT\lesssim\sqrt{\Sigma/4\pi\kB}$ for a counter clock~\citep{Sulaiman2026q,BaratoSeifert2015,Gingrich2016}, has an invariant on both sides and holds in every frame. \emph{Entropy produced is the invariant currency of time.} The disputed transformation of temperature does not enter, because only $\Sigma=\int\delta Q/T$, a pure number, appears. \lab{Proven, given the TUR}
+
+\section{The free-energy price of an instant}\label{sec:price}
+
+The next result is the hinge of the paper. It says what entropy has to do with time.
+
+\begin{theorem}[Free-energy price of an instant]\label{thm:price}
+For any history $\{\rho_t\}$ with any weighting of $t$, and any state $\sigma$,
+\begin{equation}
+\ln\NT\le\big\langle D(\rho_t\,\|\,\sigma)\big\rangle_t,\label{eq:price0}
+\end{equation}
+with equality if and only if $\sigma=\bar\rho$. With $\sigma$ the Gibbs state at inverse temperature $\beta$ of a bath,
+\begin{equation}
+\ln\NT\le\beta\,\big\langle F(\rho_t)-F_{\rm eq}\big\rangle_t ,\qquad F(\rho)=\langle H\rangle_\rho-\beta^{-1}S(\rho).\label{eq:price}
+\end{equation}
+Consequences: (i) a stationary state, in particular a Gibbs state (KMS state) in its bath, has $\NT=1$ exactly. (ii) With $\sigma$ the maximally mixed state on $d$ levels, $\ln\NT\le\ln d-\langle S(\rho_t)\rangle$: \emph{the count is bounded by the entropy not yet produced}. (iii) Holding $\NT$ instants against a bath at temperature $T$ needs an average free energy of at least $\kB T\ln\NT$ above equilibrium. \lab{Proven}
+\end{theorem}
+
+\begin{proof}
+$\langle D(\rho_t\|\sigma)\rangle=\langle D(\rho_t\|\bar\rho)\rangle+D(\bar\rho\|\sigma)$ (Donald's identity~\citep{Donald1987}), and the first term is the Holevo quantity $\ln\NT$. $D(\rho\|\rho_\beta)=\beta(F(\rho)-F_{\rm eq})$ is standard~\citep{Donald1987,EspositoVdB2011}. (i) A stationary history has $\rho_t=\bar\rho$. (ii) $D(\rho\|I/d)=\ln d-S(\rho)$.
+\end{proof}
+
+The inequality is elementary. What it adds is the reading. Entropy \emph{as such} does not make time: a Gibbs state can have a very large entropy and still has $\NT=1$. What makes time is a history of states that differ from each other, and every such history is paid for with distance from equilibrium, which is the entropy that has not yet been produced.
+
+\paragraph{Check.} In $\FeN$ random detailed-balance relaxations ($2$--$8$ levels, random energies, rates, temperatures, starts and windows) the bound held with smallest gap $\FeGap$ nats, and its median tightness $\ln\NT/\text{bound}$ was $\FeTightMed$ (largest $\FeTightMax$). A six-level ladder released from the top approaches the bound as the window grows (Fig.~\ref{fig:transform}b), because the window average approaches the Gibbs state. Started in equilibrium the count is $\FeStat$ nats, zero to rounding. A qubit started in $\lvert+\rangle$ in a cold bath ($\beta\omega=5$) has $\ln\NT=\FeQubitFive$ against a bound of $\FeQubitFiveB$. Here the coherences, which rotate, carry time that populations alone do not. \lab{Numerical}
+
+\section{Gravity: whose clock keeps the global ledger?}\label{sec:gravity}
+
+In a static spacetime there is a preferred time, the Killing time $t$, which is the proper time of a far-away observer. At a point with lapse $\sqrt{g_{00}}<1$, proper time runs slow, $d\tau=\sqrt{g_{00}}\,dt$. Energy sent down is blueshifted, $E_{\rm loc}=E_\infty/\sqrt{g_{00}}$. In thermal equilibrium, temperature is too, $T_{\rm loc}=T_\infty/\sqrt{g_{00}}$~\citep{TolmanEhrenfest1930}.
+
+\begin{theorem}[Tolman ledger]\label{thm:tolman}
+In a static spacetime with a Tolman-equilibrium environment, heat whose energy measured at infinity is $Q_\infty$, dumped into the environment at any depth, produces entropy $\Delta S=Q_\infty/T_\infty$, independent of depth. Hence the entropy ceiling on the count, $\NT\lesssim\sqrt{\Sigma/4\pi\kB}$ for counter clocks and $\ln\NT\le\Sigma_{\rm reset}/\kB$ for record clocks that must be reset, depends only on the energy budget at infinity and not on where the clock sits. \lab{Proven, given Tolman equilibrium and the TUR}
+\end{theorem}
+\begin{proof}
+$\Delta S=Q_{\rm loc}/T_{\rm loc}=(Q_\infty/\sqrt{g_{00}})/(T_\infty/\sqrt{g_{00}})$.
+\end{proof}
+
+This answers the question of how local entropy changes add up to a global one in gravity. The bookkeeping that is the same everywhere is entropy per unit of energy at infinity, and the clock that keeps it is Killing time. This is the entropy-production analogue of Rovelli and Smerlak's ``temperature as the speed of time''~\citep{RovelliSmerlak2011}.
+
+\paragraph{Do clocks deep in a gravity well count fewer instants?} It depends on what is held fixed, and I check three cases with exact counter clocks (forward and backward rates $k_0e^{\pm A/2}$, Skellam law, Fig.~\ref{fig:transform}c), counting over a fixed window of Killing time.
+\begin{itemize}
+\item[A.] \emph{Same local laboratory} (same temperature, same drive, as on Earth). By the equivalence principle the clock counts the same instants per \emph{proper} time. Per far-away second it counts fewer: $\NT=\GrA$ at lapse $0.5$ against $\GrOne$ far away, $\GrAdeep$ at $0.05$. Over long windows a counter clock loses as $(g_{00})^{1/4}$ and a record clock as $(g_{00})^{1/2}$. On Earth the fractional rate difference is $\GrLab$ per metre, and between a GPS orbit and the ground it is $\GrGPS$; optical clocks resolve the first down to millimetres~\citep{Chou2010,Bothwell2022}. \lab{Established}
+\item[B.] \emph{Tolman bath, energy supplied from infinity}, with rates set by the local temperature (a thermal clock). Per Killing time the count is exactly the same at every depth ($\GrB$ at all lapses), as Theorem~\ref{thm:tolman} says it must be. \lab{Model}
+\item[C.] \emph{Tolman bath, fixed local drive.} Deeper is hotter, the same local drive is a smaller fraction of $\kB T_{\rm loc}$, and the clock counts fewer instants per Killing time ($\GrC$ at lapse $0.5$, $\GrCdeep$ at $0.05$). \lab{Model}
+\end{itemize}
+So deep clocks count the same instants per proper time if their laboratory is the same, and the same instants per unit of energy at infinity if they share the Tolman equilibrium. For a neutron star (lapse $\GrNS$) case A means 19\% fewer record-clock instants per far-away second.
+
+\section{Acceleration: the Unruh price of an instant}\label{sec:unruh}
+
+An observer with constant proper acceleration $a$ sees the Minkowski vacuum as a thermal bath at $T_U=\hbar a/2\pi c\kB$, which is $\UnTg$\,K for $a=g$~\citep{Unruh1976}. By Bisognano--Wichmann~\citep{BW1975,BW1976}, the vacuum restricted to the observer's wedge is a KMS state for boosts, so it is stationary in the observer's proper time.
+
+\begin{corollary}[Horizon entropy carries no time]\label{cor:notime}
+An accelerated observer who measures only the vacuum in their wedge counts $\NT=1$, although they assign it a positive (entanglement) entropy. An inertial observer assigns the global vacuum zero entropy and also counts $\NT=1$. Entropy is relative, and here time is not, because neither has any. \lab{Proven, from Theorem~\ref{thm:price}(i) and Bisognano--Wichmann}
+\end{corollary}
+
+\begin{corollary}[Unruh price]\label{cor:unruh}
+A clock carried by the accelerated observer and in contact only with the Unruh bath must hold an average free energy of at least $\kB T_U\ln\NT=(\hbar a/2\pi c)\ln\NT$ above the Unruh equilibrium. If it is a steady counter clock, it must produce at least $\Sigma_{\min}(N)$ of entropy, with $\Sigma_{\min}(2)=\UnPriceTwo$, $\Sigma_{\min}(3)=\UnPriceThree$ and $\Sigma_{\min}(10)=\UnPriceTen$ nats (the frontier of~\citep{Sulaiman2026q}). That is a heat flow of at least $\kB T_U\Sigma_{\min}(N)$ into the horizon. \lab{Proven, given the frontier}
+\end{corollary}
+
+\paragraph{The horizon area of an instant.} Jacobson's horizon Clausius relation~\citep{Jacobson1995}, $\delta Q=T_U\,\delta S$ with $S=A/4\ell_P^2$, turns this heat into area. Counting $N$ instants with a counter clock enlarges the observer's Rindler horizon by at least $4\ell_P^2\,\Sigma_{\min}(N)$, which is $\UnAreaTwo\,\ell_P^2$ for $N=2$. Resetting a record clock of $N$ instants costs at least $4\ell_P^2\ln N$ ($\UnAreaLand\,\ell_P^2$ for $N=2$). Every instant the accelerated observer counts is paid for in horizon area. \lab{Model: semiclassical horizon thermodynamics}
+
+\paragraph{Check: an Unruh--DeWitt detector.} A two-level detector with gap $\omega$ and Unruh rates (Bose factor at $T_U$) is started in its inertial ground state. At $a=2\pi\omega c$ ($T_U=\hbar\omega/\kB$) it heats up and counts $\NT=\UnGround$, within the bound $e^{\beta\langle\Delta F\rangle}=\UnGroundB$. At $a=\omega c/2$ the count is $1+\UnColdGround$. Started excited, it counts $\ln\NT=\UnExc$ against a bound of $\UnExcB$. Started in equilibrium it counts nothing at every acceleration. The Unruh bath can relax a clock that is out of equilibrium, and the relaxation is the only time it gives. \lab{Model; numerical}
+
+\paragraph{The de Sitter horizon.} Our universe's horizon has $T_{\rm dS}=\hbar H_0/2\pi\kB\approx\DsT$\,K and entropy $S_{\rm dS}=\pi c^2/(H_0^2\ell_P^2)\approx\DsS$ (for $H_0=67.4$\,km\,s$^{-1}$\,Mpc$^{-1}$, ignoring $\Omega_\Lambda<1$). If every nat a counter clock produces in our static patch must fit inside $S_{\rm dS}$, the count of any single counter clock is at most $\sqrt{S_{\rm dS}/4\pi}\approx\DsCap$, half the number of Planck times in a Hubble time. This agrees with the remark in~\citep{Sulaiman2026q}. \lab{Speculative}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/r1_transform.pdf}
+\caption{How the count transforms. (a) The same accelerated Poisson clock read at a uniformly random proper time (blue) and coordinate time (orange). The coordinate count falls but stays inside the sandwich of Theorem~\ref{thm:cov}, and the best possible count (green) is the same for both observers. (b) A relaxing ladder: $\ln\NT$ and the free-energy price $\beta\langle F-F_{\rm eq}\rangle$ of Theorem~\ref{thm:price}, against window length. (c) Exact counter clocks at increasing depth, counted over a fixed window of Killing time, in the three settings of Sec.~\ref{sec:gravity}.}\label{fig:transform}
+\end{figure}
+
+\section{Horizons: entropy is relative to what the observer can reach}\label{sec:horizon}
+
+The strongest form of the relativity of entropy is not a boost. It is a difference in what can be reached. I check it on a lattice where everything is exact.
+
+\paragraph{Bisognano--Wichmann on a chain.} Take free fermions hopping on an infinite chain at half filling, in their ground state (a pure state, entropy zero). An observer confined to an interval of $\ell$ sites sees a mixed state $\rho_A\propto e^{-\mathcal H_A}$. Its entanglement Hamiltonian $\mathcal H_A$ is quadratic and computable from the correlation matrix~\citep{Peschel2003}. Field theory predicts~\citep{BW1976,HislopLongo1982,CasiniHuerta2011} that $\mathcal H_A$ is the energy density weighted by a local inverse temperature $\beta(x)=2\pi x(\ell-x)/\ell v_F$. Near either end this is $2\pi x/v_F$: a Rindler observer at distance $x$ from the horizon has acceleration $v_F/x$, and the profile is the Unruh temperature and the Tolman law at once. I compute $\mathcal H_A$ in 110-digit arithmetic and read off the local $\beta$ from the hoppings of every odd range. The nearest-neighbour term alone deviates by $\BwNN\%$, a known lattice effect~\citep{EislerTonniPeschel2019}. With all ranges summed, the lattice profile matches the field-theory profile to a mean relative deviation of $\BwDevSmall$ at $\ell=\BwEllSmall$ and $\BwDev$ at $\ell=\BwEll$ (Fig.~\ref{fig:horizons}a). The entropy grows as $\BwSlope\ln\ell$, the conformal value $\tfrac13\ln\ell$. \lab{Proven (field theory); numerical (lattice)}
+
+So one pure global state has zero entropy for one observer and $\tfrac13\ln\ell$ for another, with a temperature that rises as $1/x$ toward the edge. By Corollary~\ref{cor:notime}, neither observer finds any time in it.
+
+\paragraph{Coarse-graining and memory are horizons too.} Entropy is also relative to resolution: the second-law section of~\citep{Sulaiman2026q} shows that coarse-graining can only lower $\NT$ (data processing). It is relative to quantum memory: an observer holding a system $B$ entangled with a clock $A$ counts $\ln\NT^{A|B}=H(E|B)-S(A|B)$, more than the clock alone gives~\citep{Sulaiman2026q,Berta2010}. Relativity then enters through which memory an observer can hold.
+
+\paragraph{Check: an accelerated memory.} Alice's qubit clock (levels $\lvert0\rangle,\lvert1\rangle$) is maximally entangled with a Dirac field mode. Rob, uniformly accelerated, holds that mode as his memory. In the single-mode treatment of Alsing \emph{et al.}~\citep{Alsing2006}, Rob's region-I state follows from $\lvert0\rangle_M=\cos r\lvert00\rangle_{\rm I,II}+\sin r\lvert11\rangle_{\rm I,II}$, $\lvert1\rangle_M=\lvert10\rangle_{\rm I,II}$, with $\cos r=(e^{-2\pi\omega c/a}+1)^{-1/2}$. Alice's clock alone counts nothing ($\rho_A=I/2$). With an inertial Rob as memory she counts $\ln2$, two instants. As Rob accelerates his memory counts fewer: $\MemTen$ nats at $a=\MemTenX\,\omega c$ and $\MemInf$ as $a\to\infty$ (Fig.~\ref{fig:horizons}b). The entanglement part $-S(A|B)$ falls almost to zero. What survives is classical correlation. Including the mode in region II, behind Rob's horizon, restores $\ln 2$ exactly at every acceleration. \emph{The instants are not destroyed; they are behind the horizon.} The single-mode treatment is an approximation~\citep{Bruschi2010}. \lab{Model; exact within it}
+
+\section{From local entropy to a global arrow}\label{sec:foliation}
+
+How do many local processes add up to one increasing total? In relativity, ``the total entropy now'' needs a hypersurface ``now'', and different observers choose different ones. The covariant second law~\citep{Eckart1940,Israel1976} states that the entropy current $s^\mu$ has $\nabla_\mu s^\mu\ge0$ at every event.
+
+\begin{proposition}[Local production, global arrow]\label{prop:gauss}
+If $\nabla_\mu s^\mu\ge0$ everywhere and no entropy flows in from outside, then for any two Cauchy surfaces with $\Sigma_2$ entirely to the future of $\Sigma_1$, $S[\Sigma_2]\ge S[\Sigma_1]$. Every foliation sees entropy increase. The amount ``now'' depends on the surface, and two surfaces that cross are not ordered. \lab{Proven (Gauss); Established (physics)}
+\end{proposition}
+
+\paragraph{Check.} I take one-dimensional diffusion with walls, with entropy density $s=c-c\ln c$, flux $J_s=-\ln c\,J$ and production $D\,c_x^2/c\ge0$. I compute the entropy through tilted slices $t=t_0+vx$, which are the simultaneity slices of observers moving at $v$ in units where the slope is the velocity. The slice entropy increases monotonically for every tilt from $-0.9$ to $0.9$ (Fig.~\ref{fig:horizons}c). Through the same event, the entropy ``now'' is $\SlNowZero$, $\SlNowPlus$ and $\SlNowMinus$ for $v=0$, $+0.9$ and $-0.9$. Observers disagree on how much entropy there is now, and they agree that it increases. \lab{Numerical}
+
+The same holds for the time count. A count assembled on a slice depends on the slice, because the slice decides which events are included. The count that one observer reads from the records in their own past light cone is a property of that observer and those events, and by Theorem~\ref{thm:cov}(a) it is invariant. This is the light-cone reading of~\citep{Dunkel2009}, applied to time.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/r2_horizons.pdf}
+\caption{Horizons and foliations. (a) The local inverse temperature of the entanglement Hamiltonian of an interval of a free-fermion chain: exact lattice values (dots), the Bisognano--Wichmann profile (orange), and the nearest-neighbour term alone (grey). (b) Instants of Alice's clock counted with Rob's mode as memory, against Rob's acceleration. Including the hidden wedge restores $\ln 2$. (c) Entropy through tilted slices of a diffusing system: different totals, the same arrow.}\label{fig:horizons}
+\end{figure}
+
+\section{The answer}\label{sec:answer}
+
+\paragraph{Is there a relativity of entropy?} Yes, in three senses, and the time count shares each of them because $\ln\NT$ is a difference of entropies.
+\begin{enumerate}
+\item \emph{Frames (special relativity).} Amounts are invariant and rates are relative, exactly as for proper time. The entropy produced along a worldline is a scalar, and so is the count of instants recorded there (Theorem~\ref{thm:cov}). ``Total entropy now'' depends on the observer's slice, but its increase does not (Proposition~\ref{prop:gauss}).
+\item \emph{Gravity.} Deeper clocks run slow and deeper baths are hotter. These cancel in the entropy made by a given energy at infinity, so the global entropy ledger runs on Killing time and the entropy ceiling on a clock's count does not depend on depth (Theorem~\ref{thm:tolman}).
+\item \emph{Horizons and access.} The same state has different entropies for observers who can reach different parts of it: an accelerated observer, an observer confined to a region, a coarse observer, or an observer without the right memory (Secs.~\ref{sec:unruh}--\ref{sec:horizon}). This is the sense in which entropy is \emph{more} relative than time.
+\end{enumerate}
+
+\paragraph{Does entropy make time?} This study adds one sharp point to the answer of~\citep{Sulaiman2026o}. Entropy as an amount does not make time. A horizon full of entropy (Corollary~\ref{cor:notime}) and a box of gas in equilibrium both have $\NT=1$. What makes time is entropy being \emph{produced}: a history of states that differ, paid for by distance from equilibrium, $\ln\NT\le\beta\langle\Delta F\rangle$ and $\ln\NT\le\ln d-\langle S\rangle$ (Theorem~\ref{thm:price}). In that precise sense the hypothesis that time is caused by entropy survives in refined form. \emph{Time is the spending of the entropy that has not yet been produced.} A universe at maximum entropy has no time left to count, and a universe that starts far below its maximum, as ours did, has a great deal. \lab{Proven (the inequality); Speculative (as a statement about the universe)}
+
+\paragraph{Motion and time.} The thermal-time count of Haggard and Rovelli~\citep{HaggardRovelli2013} counts states passed through. It is large in equilibrium and is a count of \emph{motion}. $\NT$ counts states remembered and is zero in equilibrium. It is a count of \emph{entropy production}. This matches the split of~\citep{Sulaiman2026o}: motion supplies order and duration, and entropy supplies direction and count.
+
+\paragraph{Tests.} (i) Case A of Sec.~\ref{sec:gravity} is already confirmed by optical clocks at different heights~\citep{Chou2010,Bothwell2022}. (ii) The free-energy price can be tested in any calibrated stochastic clock, such as colloidal or electronic systems where free energy and records are both measured~\citep{Pearson2021}. (iii) Analogue Unruh and Hawking platforms (accelerated or rotating detectors, fluid and optical analogues) could test whether a detector in an analogue thermal bath counts instants only while it relaxes. (iv) The memory loss of Sec.~\ref{sec:horizon} has an analogue in any open-system model of a decohering memory.
+
+\paragraph{Limitations.} Theorem~\ref{thm:tolman} uses Tolman equilibrium of the environment. Real wells, such as Earth's surface, are not in Tolman equilibrium, which is case A. The Unruh and horizon prices assume a semiclassical, single-horizon setting. The memory calculation uses the single-mode approximation. The covariant second law is assumed, not derived. Temperature's transformation under boosts is not resolved here. It drops out because only $\Sigma$ appears.
+
+\paragraph{Acknowledgement.} Computations, figures and drafting were assisted by Claude (Anthropic). All statements were checked by the author against the code and the cited literature.
+
+\begin{thebibliography}{99}\small
+\bibitem{Sulaiman2026q} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, preprint (2026), \url{https://nihalsulaiman.com/n-prime/quantity-of-time/}.
+\bibitem{Sulaiman2026o} N.~V.~Sulaiman, Does motion make time, or does time make motion?, preprint (2026), \url{https://nihalsulaiman.com/n-prime/origin-of-time/}.
+\bibitem{Planck1908} M.~Planck, Zur Dynamik bewegter Systeme, Ann.\ Phys.\ \textbf{331}, 1 (1908).
+\bibitem{Einstein1907} A.~Einstein, \"Uber das Relativit\"atsprinzip und die aus demselben gezogenen Folgerungen, Jahrb.\ Radioakt.\ Elektron.\ \textbf{4}, 411 (1907).
+\bibitem{Ott1963} H.~Ott, Lorentz-Transformation der W\"arme und der Temperatur, Z.\ Phys.\ \textbf{175}, 70 (1963).
+\bibitem{Landsberg1966} P.~T.~Landsberg, Does a moving body appear cool?, Nature \textbf{212}, 571 (1966).
+\bibitem{Dunkel2009} J.~Dunkel, P.~H\"anggi and S.~Hilbert, Non-local observables and lightcone-averaging in relativistic thermodynamics, Nature Phys.\ \textbf{5}, 741 (2009).
+\bibitem{Tolman1930} R.~C.~Tolman, On the weight of heat and thermal equilibrium in general relativity, Phys.\ Rev.\ \textbf{35}, 904 (1930).
+\bibitem{TolmanEhrenfest1930} R.~C.~Tolman and P.~Ehrenfest, Temperature equilibrium in a static gravitational field, Phys.\ Rev.\ \textbf{36}, 1791 (1930).
+\bibitem{Fulling1973} S.~A.~Fulling, Nonuniqueness of canonical field quantization in Riemannian space-time, Phys.\ Rev.\ D \textbf{7}, 2850 (1973).
+\bibitem{Davies1975} P.~C.~W.~Davies, Scalar production in Schwarzschild and Rindler metrics, J.\ Phys.\ A \textbf{8}, 609 (1975).
+\bibitem{Unruh1976} W.~G.~Unruh, Notes on black-hole evaporation, Phys.\ Rev.\ D \textbf{14}, 870 (1976).
+\bibitem{BW1975} J.~J.~Bisognano and E.~H.~Wichmann, On the duality condition for a Hermitian scalar field, J.\ Math.\ Phys.\ \textbf{16}, 985 (1975).
+\bibitem{BW1976} J.~J.~Bisognano and E.~H.~Wichmann, On the duality condition for quantum fields, J.\ Math.\ Phys.\ \textbf{17}, 303 (1976).
+\bibitem{Bekenstein1973} J.~D.~Bekenstein, Black holes and entropy, Phys.\ Rev.\ D \textbf{7}, 2333 (1973).
+\bibitem{Bombelli1986} L.~Bombelli, R.~K.~Koul, J.~Lee and R.~D.~Sorkin, Quantum source of entropy for black holes, Phys.\ Rev.\ D \textbf{34}, 373 (1986).
+\bibitem{Srednicki1993} M.~Srednicki, Entropy and area, Phys.\ Rev.\ Lett.\ \textbf{71}, 666 (1993).
+\bibitem{Jacobson1995} T.~Jacobson, Thermodynamics of spacetime: the Einstein equation of state, Phys.\ Rev.\ Lett.\ \textbf{75}, 1260 (1995).
+\bibitem{ConnesRovelli1994} A.~Connes and C.~Rovelli, Von Neumann algebra automorphisms and time-thermodynamics relation in generally covariant quantum theories, Class.\ Quantum Grav.\ \textbf{11}, 2899 (1994).
+\bibitem{RovelliSmerlak2011} C.~Rovelli and M.~Smerlak, Thermal time and Tolman--Ehrenfest effect: ``temperature as the speed of time'', Class.\ Quantum Grav.\ \textbf{28}, 075007 (2011).
+\bibitem{HaggardRovelli2013} H.~M.~Haggard and C.~Rovelli, Death and resurrection of the zeroth principle of thermodynamics, Phys.\ Rev.\ D \textbf{87}, 084001 (2013).
+\bibitem{FuentesMann2005} I.~Fuentes-Schuller and R.~B.~Mann, Alice falls into a black hole: entanglement in noninertial frames, Phys.\ Rev.\ Lett.\ \textbf{95}, 120404 (2005).
+\bibitem{Alsing2006} P.~M.~Alsing, I.~Fuentes-Schuller, R.~B.~Mann and T.~E.~Tessier, Entanglement of Dirac fields in noninertial frames, Phys.\ Rev.\ A \textbf{74}, 032326 (2006).
+\bibitem{Bruschi2010} D.~E.~Bruschi, J.~Louko, E.~Mart\'in-Mart\'inez, A.~Dragan and I.~Fuentes, Unruh effect in quantum information beyond the single-mode approximation, Phys.\ Rev.\ A \textbf{82}, 042332 (2010).
+\bibitem{Eckart1940} C.~Eckart, The thermodynamics of irreversible processes III: relativistic theory of the simple fluid, Phys.\ Rev.\ \textbf{58}, 919 (1940).
+\bibitem{Israel1976} W.~Israel, Nonstationary irreversible thermodynamics: a causal relativistic theory, Ann.\ Phys.\ \textbf{100}, 310 (1976).
+\bibitem{Erker2017} P.~Erker, M.~T.~Mitchison, R.~Silva, M.~P.~Woods, N.~Brunner and M.~Huber, Autonomous quantum clocks: does thermodynamics limit our ability to measure time?, Phys.\ Rev.\ X \textbf{7}, 031022 (2017).
+\bibitem{Pearson2021} A.~N.~Pearson, Y.~Guryanova, P.~Erker, E.~A.~Laird, G.~A.~D.~Briggs, M.~Huber and N.~Ares, Measuring the thermodynamic cost of timekeeping, Phys.\ Rev.\ X \textbf{11}, 021029 (2021).
+\bibitem{BaratoSeifert2015} A.~C.~Barato and U.~Seifert, Thermodynamic uncertainty relation for biomolecular processes, Phys.\ Rev.\ Lett.\ \textbf{114}, 158101 (2015).
+\bibitem{Gingrich2016} T.~R.~Gingrich, J.~M.~Horowitz, N.~Perunov and J.~L.~England, Dissipation bounds all steady-state current fluctuations, Phys.\ Rev.\ Lett.\ \textbf{116}, 120601 (2016).
+\bibitem{Donald1987} M.~J.~Donald, Free energy and the relative entropy, J.\ Stat.\ Phys.\ \textbf{49}, 81 (1987).
+\bibitem{EspositoVdB2011} M.~Esposito and C.~Van den Broeck, Second law and Landauer principle far from equilibrium, Europhys.\ Lett.\ \textbf{95}, 40004 (2011).
+\bibitem{Chou2010} C.~W.~Chou, D.~B.~Hume, T.~Rosenband and D.~J.~Wineland, Optical clocks and relativity, Science \textbf{329}, 1630 (2010).
+\bibitem{Bothwell2022} T.~Bothwell \emph{et al.}, Resolving the gravitational redshift across a millimetre-scale atomic sample, Nature \textbf{602}, 420 (2022).
+\bibitem{Peschel2003} I.~Peschel, Calculation of reduced density matrices from correlation functions, J.\ Phys.\ A \textbf{36}, L205 (2003).
+\bibitem{HislopLongo1982} P.~D.~Hislop and R.~Longo, Modular structure of the local algebras associated with the free massless scalar field theory, Commun.\ Math.\ Phys.\ \textbf{84}, 71 (1982).
+\bibitem{CasiniHuerta2011} H.~Casini, M.~Huerta and R.~C.~Myers, Towards a derivation of holographic entanglement entropy, JHEP \textbf{05}, 036 (2011).
+\bibitem{EislerTonniPeschel2019} V.~Eisler, E.~Tonni and I.~Peschel, On the continuum limit of the entanglement Hamiltonian, J.\ Stat.\ Mech.\ (2019) 073101.
+\bibitem{Berta2010} M.~Berta, M.~Christandl, R.~Colbeck, J.~M.~Renes and R.~Renner, The uncertainty principle in the presence of quantum memory, Nature Phys.\ \textbf{6}, 659 (2010).
+\end{thebibliography}
+
+\end{document}
