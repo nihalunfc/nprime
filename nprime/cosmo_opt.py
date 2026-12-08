@@ -345,7 +345,9 @@ def r7_ledger(p, model="lcdm", entropy_C1=None):
     S_H0 = C.horizon_entropy(H0)
     Ode = 1 - p[0] - C.OMEGA_R_H2 / h**2
     S_dS = C.horizon_entropy(H0 * math.sqrt(Ode))
-    cont = dict(cmb_photons=2.03e88, relic_neutrinos=1.93e88, stars=3.5e78, stellar_bh=5.9e97,
+    # Egan & Lineweaver (2010) Table 1: the observable universe (their Table 2, 2.03e88 / 1.93e88 / 3.5e78, is the
+    # interior of the cosmic event horizon and must not be mixed with the observable-universe black-hole entries)
+    cont = dict(cmb_photons=5.40e89, relic_neutrinos=5.16e89, stars=9.5e80, stellar_bh=5.9e97,
                 supermassive_bh=3.1e104)
     # history: stellar mass and black-hole mass track the integrated star formation (Madau & Dickinson 2014)
     zz = np.linspace(0, 20, 4001)

@@ -8,4 +8,6 @@ LaTeX source `main.tex` (pdflatex, inline bibliography); `numbers.tex` and `figs
 
 Committed results: `docs/results/T3_origin_of_time.json`. Suggested arXiv categories: gr-qc or physics.hist-ph (primary), cond-mat.stat-mech, quant-ph. Status: Draft.
 
+**v2.1 (8 Dec 2026):** independent two-pass review (record `docs/reviews/2026-12-08-final-six.md`, section in `docs/reviews/final-six/origin-of-time.md`): abstract and Big Bang sections now label H1/H2 as untestable interpretations, the GWTC area check is stated as a catalogue consistency check resting on the fitted final spin (smallest ratio 1.16), the holographic bound is stated in Bousso's covariant form, the BKL locality is labelled a conjecture, the records proposition is stated as a total preorder, seriation robustness (17/20 runs) and the Holevo bound wording are added, and seven references are added.
+
 **v2.0 (8 Dec 2026):** now also contains Section "Density is not order" (formerly `../singularity/` v0.1): `nprime singularity --out DIR --paper figs` (figures sg01-sg06).

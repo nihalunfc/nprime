@@ -1,0 +1,4 @@
+gas: seriation |tau| = 0.7733 (paper 1.000), closure 1.0 (paper 14); entropy-only tau = 0.47 (paper 0.33), second half tau = 0.104 (paper -0.027)
+periodic: closure ratio 1.000 (paper 1.00), best cyclic |tau| 1.000 (paper 0.980), line |tau| 0.016 (paper 0.04)
+8-body: |E| max 1.1e-09; Jacobi-time max error / duration = 2.23e-04 (paper 3.2e-5); I'' convex everywhere: True; numerical I'' vs 2K+2 q.F median rel err 2.9e-05; softening effect |4E-2V - (2K+2q.F)| median rel 1.2e-06 (paper quotes 1e-5 for I''=4E-2V)
+ensemble (12 runs, own seeds): interior minimum 12/12, complexity grows on both sides 12/12 (paper 23/24); median growth 2.47 / 2.73 (paper 1.83 / 2.54)

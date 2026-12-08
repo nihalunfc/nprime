@@ -1,0 +1,6 @@
+X = 100000
+hits with c < 10^1: 1
+hits with c < 10^2: 6
+hits with c < 10^3: 31
+hits with c < 10^4: 120
+hits with c < 10^5: 418

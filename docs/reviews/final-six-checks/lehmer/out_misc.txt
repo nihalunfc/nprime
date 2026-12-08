@@ -1,0 +1,9 @@
+K=5370: log10(prod of K smallest primes >=5) = 22723.281  floor 22723 (paper 22723)
+K=951980: log10(prod of K smallest primes >=5) = 6378106.981  floor 6378106 (paper 6378106)
+K=1991: log10(prod of K smallest primes >=5) = 7451.820  floor 7451 (paper None)
+3|n: K=4763097946: p_(K-1) >= 1.161626e+11, log10 n >= 50433243899.273 (paper floor 50,433,243,899)
+no cyclicity: 33 primes from 5 to 149 give prod > 3 (paper: about 35)
+greedy from 3, prod > 3: 153903 terms ending at 10853963 (Pinch: 153,903 ending 10,853,963)
+greedy from 5, prod > 3: 100470 terms ending at 5160959 (paper: 100,470 ending 5,160,959)
+two-prime identity zero: True
+one-prime closure: True

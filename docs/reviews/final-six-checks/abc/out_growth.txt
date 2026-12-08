@@ -1,0 +1,22 @@
+--- N(10^18) = 14482065
+power        lnA=1.341 slope=0.4110 max|log err| hold-out=1.8874 pred/obs [1.5945 2.0182 2.6229 3.4969 4.7572 6.6024]
+sqrt(L/lnL)  lnA=-13.490 slope=8.9879 max|log err| hold-out=0.0048 pred/obs [1.0048 1.004  1.0034 1.0045 1.0043 1.0042]
+    N(2^63) = 25,964,812
+    N(1e19) = 26,510,251
+    N(1e20) = 47,522,292
+    known triples with c < 2^63 (lower bound if the extension is incomplete): 23,827,716; law/known = 1.090
+sqrt(L)      lnA=-5.647 slope=3.4398 max|log err| hold-out=0.0101 pred/obs [0.9958 0.9955 0.9967 1.0008 1.0048 1.0102]
+local exponents: [0.778 0.713 0.588 0.542 0.482 0.441 0.41  0.395 0.365 0.355 0.335 0.32
+ 0.309 0.297 0.286 0.277 0.269] monotone: True
+implied exponent 10^18 -> 2^63 from known triples: 0.224
+--- N(10^18) = 14482059
+power        lnA=1.341 slope=0.4110 max|log err| hold-out=1.8874 pred/obs [1.5945 2.0182 2.6229 3.4969 4.7572 6.6024]
+sqrt(L/lnL)  lnA=-13.490 slope=8.9879 max|log err| hold-out=0.0048 pred/obs [1.0048 1.004  1.0034 1.0045 1.0043 1.0042]
+    N(2^63) = 25,964,812
+    N(1e19) = 26,510,251
+    N(1e20) = 47,522,292
+    known triples with c < 2^63 (lower bound if the extension is incomplete): 23,827,710; law/known = 1.090
+sqrt(L)      lnA=-5.647 slope=3.4398 max|log err| hold-out=0.0101 pred/obs [0.9958 0.9955 0.9967 1.0008 1.0048 1.0102]
+local exponents: [0.778 0.713 0.588 0.542 0.482 0.441 0.41  0.395 0.365 0.355 0.335 0.32
+ 0.309 0.297 0.286 0.277 0.269] monotone: True
+implied exponent 10^18 -> 2^63 from known triples: 0.224

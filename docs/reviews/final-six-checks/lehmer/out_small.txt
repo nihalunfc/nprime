@@ -1,0 +1,30 @@
+Q=5..23 (7 primes), k0=3, cyclic subsets=80, scan y=1e+06
+minimum attained by a finished T (complete): True
+bound min_T(|T|+N_T) = 1462, best T = [5, 7, 13, 17, 19, 23], certified 2 near-minimal T exactly
+unfinished T: 0, smallest unfinished |T|+count = None
+next best: [(1575, [5, 7, 13, 17, 19]), (1777, [11, 13, 17, 19]), (1873, [7, 11, 13, 17, 19])]
+
+Q=5..31 (9 primes), k0=3, cyclic subsets=192, scan y=1e+06
+minimum attained by a finished T (complete): True
+bound min_T(|T|+N_T) = 1462, best T = [5, 7, 13, 17, 19, 23], certified 2 near-minimal T exactly
+unfinished T: 0, smallest unfinished |T|+count = None
+next best: [(1575, [5, 7, 13, 17, 19]), (2235, [5, 7, 17, 19, 23]), (2268, [7, 11, 13, 17, 19, 31])]
+
+Q=5..53 (14 primes), k0=2, cyclic subsets=2760, scan y=1e+05
+minimum attained by a finished T (complete): True
+bound min_T(|T|+N_T) = 11, best T = [5, 7, 13, 17, 19, 23, 37], certified 3 near-minimal T exactly
+unfinished T: 0, smallest unfinished |T|+count = None
+next best: [(12, [5, 7, 13, 17, 19, 23]), (13, [5, 7, 13, 17, 19, 37, 47]), (14, [5, 7, 13, 17, 19, 37])]
+
+Q=5..53 (14 primes), k0=3, cyclic subsets=2760, scan y=1e+06
+minimum attained by a finished T (complete): True
+bound min_T(|T|+N_T) = 1991, best T = [5, 7, 13, 17, 19, 23, 37], certified 1 near-minimal T exactly
+unfinished T: 0, smallest unfinished |T|+count = None
+next best: [(2468, [5, 7, 13, 17, 19, 37, 47]), (2476, [5, 7, 13, 17, 19, 23]), (3046, [5, 7, 13, 17, 19, 47])]
+
+Q=5..67 (17 primes), k0=3, cyclic subsets=13440, scan y=2e+06
+minimum attained by a finished T (complete): True
+bound min_T(|T|+N_T) = 2482, best T = [5, 7, 13, 17, 19, 23, 37, 59, 67], certified 1 near-minimal T exactly
+unfinished T: 0, smallest unfinished |T|+count = None
+next best: [(3006, [5, 7, 13, 17, 19, 23, 37, 59]), (3114, [5, 7, 13, 17, 19, 23, 59, 67]), (3121, [5, 7, 13, 17, 19, 37, 47, 59, 67])]
+

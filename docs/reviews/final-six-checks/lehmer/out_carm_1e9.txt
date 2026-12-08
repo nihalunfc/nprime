@@ -1,0 +1,11 @@
+base-2 Fermat pseudoprimes <= 1e+09: 5597;  Carmichael numbers: 646
+  C(10^3) = 1
+  C(10^4) = 7
+  C(10^5) = 16
+  C(10^6) = 43
+  C(10^7) = 105
+  C(10^8) = 255
+  C(10^9) = 646
+Lehmer numbers: []; min D = 3 at 1729 = [7, 13, 19]
+max n/phi = 1.937531 at 62745 = [3, 5, 47, 89]; (n-1)/phi = 31/16
+sum 1/M (model M expected Lehmer count) up to X: 1.6577

@@ -1,0 +1,4 @@
+Q=5..89 (22 primes), k0=3, cyclic subsets=203520, scan y=2e+06
+bound min_T(|T|+N_T) = 4787, best T = [5, 7, 13, 17, 19, 23, 37, 59, 67, 73, 83, 89], certified 8 near-minimal T exactly
+unfinished T: 4280, smallest unfinished |T|+count = 86427
+next best: [(4866, [5, 7, 13, 17, 19, 23, 37, 59, 67, 73, 89]), (5108, [5, 7, 13, 17, 19, 23, 37, 59, 67, 73, 83]), (5188, [5, 7, 13, 17, 19, 23, 37, 59, 67, 73])]

@@ -172,7 +172,7 @@ def fig_ledger(R, p, out):
     ax.plot(1 + z, [h["log10_S"] for h in hist], "o-", color=ORANGE, lw=2.5, label="matter + radiation + black holes")
     ax.axhline(L["log10_S_max"], color=RED, ls="--", lw=1.5, label="all matter in one black hole (Penrose bound)")
     ax.axhline(math.log10(L["S_dS"]), color=AQUA, ls=":", lw=1.5, label="de Sitter horizon (final maximum)")
-    ax.axhline(math.log10(2.03e88 + 1.93e88), color=MUTED, ls="-.", lw=1.2, label="photons + neutrinos (constant: expansion is adiabatic)")
+    ax.axhline(math.log10(L["contents"]["cmb_photons"] + L["contents"]["relic_neutrinos"]), color=MUTED, ls="-.", lw=1.2, label="photons + neutrinos (constant: expansion is adiabatic)")
     ax.set_xscale("log"); ax.invert_xaxis()
     ax.set_xlabel("1 + z (time runs to the right)"); ax.set_ylabel("log10 entropy / k_B (observable universe)")
     ax.set_title("6a. Entropy ledger: gravity, not cooling, does the work", fontsize=13)

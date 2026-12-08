@@ -1,0 +1,3 @@
+PCA of q(z), 900 samples: explained [0.691 0.154 0.084 0.026]
+  mean PC1 score by model: {'lcdm': -0.009, 'wcdm': 0.025, 'w0wa': 0.26, 'thde': -0.007, 'lscdm': 0.005, 'hde': -0.274}
+diffusion map, 2400 states: |spearman(psi1, ln a)| = 0.9901, |spearman(psi1, -ln Omega_de)| = 0.9461, |spearman(psi1, q)| = 0.9419

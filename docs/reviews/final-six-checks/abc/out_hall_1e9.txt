@@ -1,0 +1,19 @@
+X = 1000000000: 13 cases with 0<|x^3-y^2|<=sqrt(x)
+  primitive x=2 k=-1 r=1.414 q=1.2263 bound=1.2000 q>=bound: True  rad<=|k|xy: True
+  primitive x=5234 k=-17 r=4.256 q=1.0597 bound=1.0597 q>=bound: True  rad<=|k|xy: True
+  non-primitive x=8158 y=736844 k=-24 gcd=2
+  primitive x=93844 k=-297 r=1.031 q=1.0930 bound=1.0009 q>=bound: True  rad<=|k|xy: True
+  non-primitive x=367806 y=223063347 k=207 gcd=3
+  primitive x=421351 k=-618 r=1.050 q=1.0541 bound=1.0013 q>=bound: True  rad<=|k|xy: True
+  non-primitive x=720114 y=611085363 k=-225 gcd=3
+  primitive x=939787 k=307 r=3.158 q=1.0849 bound=1.0287 q>=bound: True  rad<=|k|xy: True
+  primitive x=28187351 k=-1090 r=4.871 q=1.0317 bound=1.0317 q>=bound: True  rad<=|k|xy: True
+  primitive x=110781386 k=-8569 r=1.228 q=1.0037 bound=1.0037 q>=bound: True  rad<=|k|xy: True
+  non-primitive x=154319269 y=1917035856801 k=-11492 gcd=13
+  non-primitive x=384242766 y=7531969451458 k=-14668 gcd=2
+  primitive x=390620082 k=-14857 r=1.330 q=1.0048 bound=1.0048 q>=bound: True  rad<=|k|xy: True
+primitive: 8
+
+real	2m41.152s
+user	0m41.509s
+sys	0m34.445s

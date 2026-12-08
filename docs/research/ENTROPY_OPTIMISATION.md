@@ -119,9 +119,12 @@ half was done by z = 9.6. The w0wa fit (CPL continued) travels 2.54 π and does 
 
 * Observable universe (ΛCDM fit): matter mass 4.5 × 10²³ M_☉; all of it in one black hole would hold **10^124.3 k_B**. The de Sitter
   horizon holds 10^122.50, the apparent horizon today 10^122.34.
-* Contents today (Egan & Lineweaver 2010): 3.1 × 10¹⁰⁴, dominated by supermassive black holes. Before stars (z ≳ 20) only photons and
-  neutrinos, 4.0 × 10⁸⁸. So **S/S_max rose from 10^−35.7 to 10^−19.8**; Penrose's odds for the initial state are 10^(−10^124.0).
-* **Expansion itself produces no entropy**: photons and neutrinos keep 4 × 10⁸⁸ per comoving volume as they cool (adiabatic). The
+* Contents today (Egan & Lineweaver 2010, Table 1, observable universe): 3.1 × 10¹⁰⁴, dominated by supermassive black holes. Before
+  stars (z ≳ 20) only photons and neutrinos, 1.1 × 10⁹⁰ (5.4 × 10⁸⁹ + 5.2 × 10⁸⁹). So **S/S_max rose from 10^−34.3 to 10^−19.8**;
+  Penrose's odds for the initial state are 10^(−10^124.0). (v0.1 of this note took the photon, neutrino and star entries from
+  Egan & Lineweaver's Table 2, which is the interior of the cosmic event horizon, and the black holes from Table 1; the review of
+  8 Dec 2026 put all entries on the observable universe.)
+* **Expansion itself produces no entropy**: photons and neutrinos keep 1.1 × 10⁹⁰ in the comoving volume of today's observable universe as they cool (adiabatic). The
   entropy growth comes from gravity: clumping, stars, black holes, and the horizon. This is where the "energy spreads uniformly" picture
   breaks: for gravity the uniform state is the *minimum*, not the maximum.
 * Weyl proxy (Penrose 1979): rms matter clumping on 8 Mpc/h, σ8(z) = 0.81 D(z), was 1.2 × 10⁻³ at recombination and 0.81 today

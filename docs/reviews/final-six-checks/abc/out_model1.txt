@@ -1,0 +1,4 @@
+X=10^4: Model 1 = 1730.0, reference 120, ratio 14.42
+X=10^6: Model 1 = 20331.5, reference 1268, ratio 16.03
+X=10^9: Model 1 = 381244.0, reference 22316, ratio 17.08
+X=10^12: Model 1 = 4223565.7, reference 252856, ratio 16.70

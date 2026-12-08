@@ -1,6 +1,6 @@
 """Study ABC1: the abc conjecture by three routes.
 
-Method 1  exhaustive search for every abc hit (rad(abc) < c) with c <= X (numba).
+Method 1  exhaustive search for every abc hit (rad(abc) < c) with c < X (numba).
 Method 2  a local, prime-by-prime model for D = ln(abc / rad(abc)); expected counts with no
           parameter fitted to abc data, compared with the reference counts (OEIS A216370).
 Method 3  perfect powers: Hall triples x^3 - y^2 = k with |k| <= sqrt(x) read as abc triples.
@@ -16,7 +16,8 @@ import time
 import numpy as np
 from numba import njit, prange
 
-# OEIS A216370: number of abc hits with c < 10^n, n = 1..18 (ABC@Home / Reken mee met ABC).
+# Number of abc hits with c < 10^n, n = 1..18 (Reken mee met ABC / ABC@Home). n = 1..17 as in OEIS A216370;
+# n = 18 is the project's table value 14482065 (A216370 lists 14482059).
 A216370 = [1, 6, 31, 120, 418, 1268, 3499, 8987, 22316, 51677, 116978, 252856, 528275,
            1075319, 2131671, 4119410, 7801334, 14482065]
 
@@ -52,7 +53,7 @@ def _search(rad, X, xs, rx, gnext, out_a, out_c, nchunk):
     span = (X + nchunk - 1) // nchunk
     for ch in prange(nchunk):
         lo = max(3, ch * span)
-        hi = min(X + 1, (ch + 1) * span)
+        hi = min(X, (ch + 1) * span)      # c < X (c = X itself is not searched)
         nh = 0
         for c in range(lo, hi):
             rc = np.int64(rad[c])
@@ -85,7 +86,7 @@ def _search(rad, X, xs, rx, gnext, out_a, out_c, nchunk):
 
 
 def search(X, cap=20_000):
-    """All abc hits with c <= X: arrays a, b, c, q (sorted by c)."""
+    """All abc hits with c < X: arrays a, b, c, q (sorted by c)."""
     t0 = time.time()
     rad = rad_sieve(X)
     rmax = int(math.isqrt(X // 2)) + 2

@@ -1,0 +1,18 @@
+NMAX 100000 unresolved 0
+fail L 0 fail O right 0 fail O left 0
+max delta+/(2n+1) 0.3636 at n 5
+max w 0.5416 at n 1165 delta+ 108
+  decade [1e1,1e2): max w 0.307 at n 69 delta+ 22
+  decade [1e2,1e3): max w 0.316 at n 873 delta+ 58
+  decade [1e3,1e4): max w 0.542 at n 1165 delta+ 108
+  decade [1e4,1e5): max w 0.441 at n 14908 delta+ 163
+max delta+ 225 at n 87598
+max delta- 201 at n 75922
+mean u 0.8894 mean v 0.9084
+left-square lemma violations (n>=3) 0 ; at n=2: 1
+residue-exclusion violations (all p<=31, incl. p|n) 0
+share delta+ = 1 mod 3 0.5041 | 3|n: [0, 15399, 17934] | 3!|n: [31655, 35011, 0]
+c(n) ratio: mean last 1e4 1.0 sd 0.007 min for n>=10 0.7087 at n 80
+Andrica records [(2, 3, 0.317837), (3, 5, 0.504017), (7, 11, 0.670873)]
+Andrica max by decade {'1e0': 0.670873, '1e1': 0.589333, '1e2': 0.639282, '1e3': 0.463722, '1e4': 0.203053, '1e5': 0.108882, '1e6': 0.056651, '1e7': 0.023097, '1e8': 0.010043, '1e9': 0.004003}
+seconds 284

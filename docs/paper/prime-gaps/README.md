@@ -1,4 +1,4 @@
-# Paper: Prime gaps from the typical to the record (v2.0)
+# Paper: Prime gaps from the typical to the record (v2.1)
 
 Nihal Vellaramkallingal Sulaiman (Independent Researcher, ORCID 0009-0006-6065-5369). Studies A1 + M1 of N Prime, merged 8 Dec 2026 (supersedes `../anomaly/` v1.2 and `../maxgaps/` v1.0).
 
