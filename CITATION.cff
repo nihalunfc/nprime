@@ -3,10 +3,41 @@ message: "If you use N Prime or its figures, please cite it as below."
 title: "N Prime: A Visual Atlas of the Primes"
 authors:
   - family-names: Sulaiman
-    given-names: Nihal
-version: 0.1.0
-date-released: 2026-12-06
-url: "https://nihalsulaiman.com"
+    given-names: Nihal Vellaramkallingal
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0006-6065-5369"
+version: 1.0.0
+date-released: 2026-12-07
+doi: 10.5281/zenodo.24952144
+url: "https://nihalsulaiman.com/n-prime/"
 repository-code: "https://github.com/nihalunfc/nprime"
 license: MIT
 keywords: [prime numbers, visualization, Ulam spiral, Riemann zeta, random matrix theory, number theory]
+references:
+  - type: article
+    title: "Where formulas for the primes fail: a computational fault atlas, two natural mechanisms, and the limits of a useful formula"
+    authors:
+      - family-names: Sulaiman
+        given-names: Nihal Vellaramkallingal
+        orcid: "https://orcid.org/0009-0006-6065-5369"
+    doi: 10.5281/zenodo.24951174
+    year: 2026
+    publisher: { name: Zenodo }
+  - type: article
+    title: "Entropy-based time in a minimal cavity universe: history entropy, direction, records and the cost of ticking"
+    authors:
+      - family-names: Sulaiman
+        given-names: Nihal Vellaramkallingal
+        orcid: "https://orcid.org/0009-0006-6065-5369"
+    doi: 10.5281/zenodo.24951172
+    year: 2026
+    publisher: { name: Zenodo }
+  - type: article
+    title: "The entropy deficit of prime gaps: the even-gap limit, a three-point correction, and exact counts to 10^30"
+    authors:
+      - family-names: Sulaiman
+        given-names: Nihal Vellaramkallingal
+        orcid: "https://orcid.org/0009-0006-6065-5369"
+    doi: 10.5281/zenodo.24951176
+    year: 2026
+    publisher: { name: Zenodo }
