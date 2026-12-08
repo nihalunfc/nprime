@@ -261,6 +261,19 @@ def whole_history(t):
     return lnNT, lnNT - math.log(len(t))
 
 
+def crosscheck(cache, rs_cache):
+    """Own Riemann-Siegel zeros at zero 10^12 against Odlyzko's table, one to one."""
+    f = os.path.join(rs_cache, "z_1e+12.npz")
+    if not os.path.exists(f):
+        return None
+    C0, d = read_odlyzko(_get("zeros3", cache))
+    r = np.load(f)
+    a = r["d"] + (float(r["t0"]) - C0)
+    i = int(np.argmin(np.abs(a - d[0])))
+    m = a[i:i + len(d)] - d
+    return dict(n=int(len(m)), max_abs_diff=float(np.abs(m).max()), median_abs_diff=float(np.median(np.abs(m))))
+
+
 # ----------------------------------------------------------------------------- run
 def preregister(th, out):
     """Predictions written before any zero window is analysed."""
@@ -351,6 +364,7 @@ def run(out="zeroclock", quick=False, theory_only=False, cache="data/zeros", rs_
             R["windows"].append(dict(src="rs-" + src, n0=n0, n=len(s), T=T, Neff=Neff(T), slns=m, se=se,
                                      slns_A=model_slns(T, th, "A"), seconds=time.time() - tt))
             print(R["windows"][-1], flush=True)
+        R["crosscheck_1e12"] = crosscheck(cache, rs_cache)
     # model C: c3 fitted on calibration windows only, then out-of-sample
     W = [w for w in R["windows"] if w["slns_A"] is not None and w["Neff"] >= 2.0]
     cal = [w for w in W if w["n0"] <= CALIB_MAX_N0]
@@ -429,7 +443,7 @@ def figures(R, out, cache="data/zeros"):
     os.makedirs(out, exist_ok=True)
     # 1. ladder
     fig, ax = plt.subplots(figsize=(7.2, 3.6))
-    items = [("ideal quantum clock\n$e^{2(\\gamma-1)}$", th["constants"]["e^(2(gamma-1))"], GREY),
+    items = [("ideal quantum clock\n(per level) $e^{2(\\gamma-1)}$", th["constants"]["e^(2(gamma-1))"], GREY),
              ("primes (Poisson)\n$e^{\\gamma-1}$", E["Poisson"]["r"], ORANGE),
              ("GOE", E["GOE"]["r"], GREEN), ("GUE\n(Riemann zeros)", E["GUE"]["r"], BLUE), ("GSE", E["GSE"]["r"], GREEN),
              ("equal gaps\n(ceiling)", 1.0, GREY)]
