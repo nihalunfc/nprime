@@ -26,6 +26,7 @@
 
 \input{numbers.tex}
 \input{table.tex}
+\input{numbers_clocks.tex}
 
 \title{How much time is there?\\[4pt]\large Counting distinguishable instants in clocks, emergent systems and the primes}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
@@ -35,7 +36,7 @@
 \maketitle
 
 \begin{abstract}
-Entropy counts distinguishable states. I propose that the quantity of time be counted the same way, as the number of instants a system can tell apart, $\NT=e^{I(t;X_t)}$, where $I$ is the information that the system's state $X_t$ carries about a uniformly chosen moment $t$ of its history (for a Page--Wootters history state, $e^{E}$, with $E$ the clock--universe entanglement). This turns ``how much time has passed'' into a computable number and gives a single scale on which my earlier entropic-time model, record-based time, emergence onsets and the primes can be compared. Four laws follow. (i) A system with no memory, or one in equilibrium, has $\NT=O(1)$ for ever; an unbiased counter tells exactly $\EqLimit$ instants apart however long it runs. (ii) A clock that only counts a fluctuating current has $\NT\simeq\sqrt{J^2T/4\pi D}\le\sqrt{\Sigma/4\pi\kB}$, where $\Sigma$ is the entropy produced: time grows as the square root of entropy. (iii) A clock that keeps records has $\NT=1+Np$ (quantum) or $(N{+}1)e^{-h(p)/p}$ (classical): time grows linearly with entropy, and the entropic-time law $S=\kB n\ln x$ is exactly $\NT-1=S/\kB\ln x$. (iv) The primes are a deterministic record clock with $\NT/\pi(N)\to e^{\gamma-1}$ (under Hardy--Littlewood), measured to $10^{30}$. Emergence is the same count at its first step: a phenomenon appears when one alternative becomes distinguishable, about one nat of relative entropy. This gives the onset rule $N^*\propto\varepsilon^{-(2\beta+\gamma)}$ (Curie--Weiss, exactly: $\CWkl$, with the twin test and the one-nat test equal up to a constant; percolation: $\PercSNR$), shows that the arrow of time is a $\SigmaArrow$-nat event at every bias while a counting clock needs about $\SigmaTwo$ nats to tell two instants apart (direction comes before duration), and shows that the arithmetic of the primes becomes visible within about two gaps (single gaps need about 64) through residue memory worth $\ln\frac{q}{q-1}$ nats per gap for each small prime $q$, against the single-gap entropy deficit $D=0.0696$ nats found by Kerr. All results are computed exactly or verified by a second independent method; each is labelled proven, conditional, numerical or speculative.
+Entropy counts distinguishable states. I propose that the quantity of time be counted the same way, as the number of instants a system can tell apart, $\NT=e^{I(t;X_t)}$, where $I$ is the information that the system's state $X_t$ carries about a uniformly chosen moment $t$ of its history (for a Page--Wootters history state, $e^{E}$, with $E$ the clock--universe entanglement). This turns ``how much time has passed'' into a computable number and gives a single scale on which my earlier entropic-time model, record-based time, emergence onsets and the primes can be compared. Four laws follow. (i) A system with no memory, or one in equilibrium, has $\NT=O(1)$ for ever; an unbiased counter tells exactly $\EqLimit$ instants apart however long it runs. (ii) A clock that only counts a fluctuating current has $\NT\simeq\sqrt{J^2T/4\pi D}\le\sqrt{\Sigma/4\pi\kB}$, where $\Sigma$ is the entropy produced: time grows as the square root of entropy. (iii) A clock that keeps records has $\NT=1+Np$ (quantum) or $(N{+}1)e^{-h(p)/p}$ (classical): time grows linearly with entropy, and the entropic-time law $S=\kB n\ln x$ is exactly $\NT-1=S/\kB\ln x$. (iv) The primes are a deterministic record clock with $\NT/\pi(N)\to e^{\gamma-1}$ (under Hardy--Littlewood), measured to $10^{30}$. Emergence is the same count at its first step: a phenomenon appears when one alternative becomes distinguishable, about one nat of relative entropy. This gives the onset rule $N^*\propto\varepsilon^{-(2\beta+\gamma)}$ (Curie--Weiss, exactly: $\CWkl$, with the twin test and the one-nat test equal up to a constant; percolation: $\PercSNR$), shows that the arrow of time is a $\SigmaArrow$-nat event at every bias while a counting clock needs about $\SigmaTwo$ nats to tell two instants apart (direction comes before duration), and shows that the arithmetic of the primes becomes visible within about two gaps (single gaps need about 64) through residue memory worth $\ln\frac{q}{q-1}$ nats per gap for each small prime $q$, against the single-gap entropy deficit $D=0.0696$ nats found by Kerr. Measured in public data, a caesium beam clock read against a hydrogen maser holds $1.2\times10^{13}$ distinguishable instants after one day, $1.6$ times the uncertainty-relation ceiling for the power it draws, while the molecular motor kinesin-1 stays $7$--$70$ times below that ceiling: the square-root law and its ceiling govern stochastic counters, not coherent clocks. All results are computed exactly or verified by a second independent method; each is labelled proven, conditional, numerical or speculative.
 \end{abstract}
 
 \section{The question}
@@ -148,6 +149,8 @@ the second by Mertens' theorem. Only the single-gap part of $r_q$, of order $q^{
 \label{fig:primes}
 \end{figure}
 
+\input{experiment.tex}
+
 \section{Discussion}
 
 \paragraph{What the count says.} The quantity of time is not fixed by the dynamics alone; it is fixed by memory. A universe whose state relaxes and forgets has a finite amount of time however long it lasts. A universe that only counts has time growing as the square root of the entropy it produces. A universe that keeps records, as my cavity does, has time growing in proportion to entropy, one instant per record, and in that case the entropic-time law $\tau=S/\kB\ln x$ is the count itself. Direction is cheaper than duration: a few nats reveal the arrow, tens are needed to separate two moments.
@@ -159,7 +162,7 @@ the second by Mertens' theorem. Only the single-gap part of $r_q$, of order $q^{
 \paragraph{Limitations.} Law L1 is asymptotic and assumes a single current with Gaussian fluctuations; L2 assumes registers that are blank until written. The onset derivation is Gaussian and heuristic; the confirmations are numerical. The prime limits are conditional on the Hardy--Littlewood conjecture. The prime windows are exact below $2^{64}$ and use the strong BPSW test above it.
 
 \section*{Data and code}
-Everything in this letter is produced by \texttt{nprime quantity} and \texttt{nprime quantity-paper} in \url{https://github.com/nihalunfc/nprime} (MIT licence); results in \texttt{docs/results/Q1\_quantity\_of\_time.json}. An accessible account is at \url{https://nihalsulaiman.com/n-prime/quantity-of-time/}.
+Everything in this letter is produced by \texttt{nprime quantity} and \texttt{nprime quantity-paper} in \url{https://github.com/nihalunfc/nprime} (MIT licence); results in \texttt{docs/results/Q1\_quantity\_of\_time.json}. The measurement of Sec.~\ref{sec:experiment} is produced by \texttt{nprime clocks} (results in \texttt{docs/results/Q1\_real\_clocks.json}); it downloads the public clock records and the MINFLUX data, which are not redistributed. An accessible account is at \url{https://nihalsulaiman.com/n-prime/quantity-of-time/}.
 
 \section*{Acknowledgements}
 Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
@@ -191,6 +194,7 @@ Computations, analysis and the preparation of this manuscript were assisted by C
 \bibitem{Pearson2021} A.~N.~Pearson, Y.~Guryanova, P.~Erker, E.~A.~Laird, G.~A.~D.~Briggs, M.~Huber and N.~Ares, Measuring the thermodynamic cost of timekeeping, Phys.\ Rev.\ X \textbf{11}, 021029 (2021).
 \bibitem{Meier2023} F.~Meier, E.~Schwarzhans, P.~Erker and M.~Huber, Fundamental accuracy--resolution trade-off for timekeeping devices, Phys.\ Rev.\ Lett.\ \textbf{131}, 220201 (2023).
 \bibitem{Prech2025} K.~Prech, G.~T.~Landi, F.~Meier, N.~Nurgalieva, P.~P.~Potts, R.~Silva and M.~T.~Mitchison, Optimal time estimation and the clock uncertainty relation for stochastic processes, Phys.\ Rev.\ X (2025), arXiv:2406.19450.
+\input{experiment_bib.tex}
 \end{thebibliography}
 
 \clearpage

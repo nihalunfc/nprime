@@ -6,3 +6,10 @@ Nihal Vellaramkallingal Sulaiman. LaTeX source (`main.tex`, pdflatex, inline bib
     nprime quantity-paper --results q/results.json --out docs/paper/quantity-of-time
 
 The committed results are in `docs/results/Q1_quantity_of_time.json`. Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.
+
+The measurement section (`experiment.tex`, `experiment_bib.tex`, `numbers_clocks.tex`, `table_kinesin.tex`, `figs/fig_clocks_data.pdf`) comes from
+
+    pip install xlrd
+    nprime clocks --out clk/                     # about 2 minutes; downloads ~40 MB of public data
+
+with `nprime.clockdata.paper_inputs(results, 'docs/paper/quantity-of-time')` for the macros and table. Committed results: `docs/results/Q1_real_clocks.json`.
