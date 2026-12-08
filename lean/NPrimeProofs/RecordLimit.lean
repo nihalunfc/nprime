@@ -12,11 +12,11 @@ Each tick `k ≤ t` writes a record with probability `p`; the moment `t` is unif
   (negated, unnormalised) entropy of the posterior of `t` given `l`;
 * `tendsto_NT_recJoint`: **`N_T / (N+1) → e^{-h(p)/p}`** as `N → ∞`.
 -/
-import NPrimeProofs.QuantityOfTime
+import NPrimeProofs.TimeCount
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
-namespace NPrime.QuantityOfTime
+namespace NPrime.TimeCount
 
 open Finset Real Filter Topology
 
@@ -245,4 +245,4 @@ theorem tendsto_NT_recJoint (hp0 : 0 < p) (hp1 : p < 1) :
 
 end RecordLimit
 
-end NPrime.QuantityOfTime
+end NPrime.TimeCount

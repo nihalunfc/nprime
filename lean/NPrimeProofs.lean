@@ -7,4 +7,5 @@ import NPrimeProofs.Hodge
 import NPrimeProofs.Kaprekar
 import NPrimeProofs.Erdos458Lcm
 import NPrimeProofs.QuantityOfTime
+import NPrimeProofs.TimeCount
 import NPrimeProofs.RecordLimit
