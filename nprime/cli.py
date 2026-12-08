@@ -509,7 +509,7 @@ def main(argv=None):
         if not args.theory_only:
             import json as _json
             R = _zcfig(R, args.out, cache=args.cache)
-            _json.dump(R, open(os.path.join(args.out, "results.json"), "w"), indent=1)
+            _json.dump(R, open(args.out.rstrip("/") + "/results.json", "w"), indent=1)
         return
     if args.cmd == "optclock":
         from .optclock import run as _ocrun
