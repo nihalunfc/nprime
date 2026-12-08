@@ -17,7 +17,7 @@
 
 \title{Hearing the Riemann zeros in class numbers:\\ an exact test of the Selberg explicit formula\\ for the modular surface to $x=3.6\times10^{9}$}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (draft v1.2)}
+\date{December 2026 \quad (v1.3)}
 
 \begin{document}
 \maketitle
@@ -180,6 +180,11 @@ We surveyed where the rest of Harish-Chandra's toolkit is used. The Plancherel d
 \emph{Background, proven:} the trace formula, the prime geodesic theorem, zeros of $Z(s)$ at $s=\rho/2$. \emph{Numerical, new as far as we checked:} exact $\psi_\Gm$ to $3.6\times10^9$ from reduced forms; the term-by-term test of \eqref{eq:ef}; amplitude and phase of six Riemann-zero resonances in class-number data; $B=-2.003\pm0.020$ and, by the integrated count, $-2.0009$, matching the derived $B=-(1-\varphi(\tfrac12))=-2$. \emph{Open:} a check of $B=-(\mathfrak h-\operatorname{Tr}\Phi(\tfrac12))$ on congruence groups such as $\Gamma_0(N)$; larger $T$ (the cost grows like $T^2$; $T=2\times10^5$ is about an hour) and more Maass forms would reach higher zeros.
 
 Everything is reproduced by \texttt{nprime harish --out DIR} in \url{https://github.com/nihalunfc/nprime} (results in \texttt{docs/results/P7H\_harish\_chandra.json}).
+
+\paragraph{Verification.} This paper was checked in two independent verification passes, which reran the computations and reproduced its numbers; the record is \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-group-b.md} (summary at \url{https://nihalsulaiman.com/n-prime/verification-b/}).
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}\small
 \bibitem{HC1957} Harish-Chandra, Differential operators on a semisimple Lie algebra, Amer.\ J.\ Math.\ 79 (1957) 87--120.

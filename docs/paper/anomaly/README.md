@@ -9,3 +9,5 @@ Nihal Vellaramkallingal Sulaiman (Independent Researcher, ORCID 0009-0006-6065-5
 
 arXiv bundle: `tar czf anomaly-arxiv.tar.gz main.tex numbers.tex table.tex orders.tex figs/*.pdf`.
 Suggested categories: primary math.NT.
+
+> **Superseded (8 Dec 2026).** This draft is merged into `docs/paper/prime-gaps/` ("Prime gaps from the typical to the record", v2.0). Kept for the record; cite the merged paper.

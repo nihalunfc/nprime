@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\title{The Birch and Swinnerton-Dyer conjecture in data:\\ Goldfeld's $\sqrt2$, the rank read from primes,\\ and the onset of murmurations on 1.28 million elliptic curves}
+\author{Nihal Vellaramkallingal Sulaiman\\ \small Independent Researcher \quad ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369} \quad \url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (v2.0; the Birch--Swinnerton-Dyer part of the draft ``Four Millennium Prize problems with data'' v1.1, whose other three parts are in companion papers)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nothing in this paper is a step towards a proof of the Birch and Swinnerton-Dyer conjecture. We give open, from-scratch numerical probes of its main statements on all $1\,282\,361$ elliptic curves over $\mathbb{Q}$ with conductor $N<2\times10^5$ (Cremona's tables), each checked against the literature. From our own point counts (2.7 million, all within Hasse's bound) we recompute $L(E,1)$ and $L'(E,1)$ for 600 curves (agreement $4.7\times10^{-15}$) and confirm that the analytic order of Sha is an integer square on every curve. Goldfeld proved that if partial Euler products at the centre behave like $C(\log x)^r$ then $C=\sqrt2\,e^{r\gamma}r!/L^{(r)}(E,1)$; on 1\,200 curves of ranks 0--3 the median log-ratios lie in $[-0.08,0.12]$, whereas omitting the $\sqrt2$ shifts them to $[0.27,0.47]$: the data select the full constant at the 10\% level. The rank read from the slope of $\log\prod_{p\le x}N_p/p$ plateaus at 63\% accuracy by $x\approx3\times10^3$, consistent with an error term controlled by low-lying zeros. Murmurations of $a_p$ (20\,728 isogeny classes, $5\,000\le N<10\,000$) reach $3\sigma$ at about 400 curves. Two negative results: Delaunay's Sha heuristic cannot yet be tested at these conductors, and extrapolating Goldfeld's constant in $1/\log x$ is unstable.
+\end{abstract}
+
+\section{Scope and labels}
+Each result carries one label: \textbf{Proven} (published theorem), \textbf{Exact} (computed with no error beyond floating point), \textbf{Empirical} (seeded sample), \textbf{Reproduction} (our measurement of a published result), \textbf{Open}. Code: \url{https://github.com/nihalunfc/nprime}, command \texttt{nprime clay --out DIR} (Birch--Swinnerton-Dyer part); technical write-up with every number in \texttt{docs/research/CLAY\_BSD.md}; all quoted values are in the JSON files the command writes. Earlier drafts reported this study together with probes of P versus NP, the Yang--Mills mass gap and the Hodge conjecture; those parts are now in their own, deeper papers~\cite{npc}.
+
+\section{Data and point counting}
+Cremona's \texttt{allbsd} tables \cite{cremona} list, for every curve with $N<2\times10^5$, the minimal model, analytic rank $r$, torsion $T$, Tamagawa product $\prod c_p$, period $\Omega$, $L^{(r)}(E,1)/r!$, regulator and analytic Sha. We count points on the minimal model modulo every prime ourselves ($a_p=p-\#\{\text{affine points}\}$, valid at bad primes too), using multi-limb reduction of the coefficients; all 2.7 million counts satisfy Hasse's bound.
+
+\section{Reproductions}
+\paragraph{Rank census (Reproduction).} Of 876\,914 isogeny classes, 329\,235 have rank 0, 444\,345 rank 1, 101\,309 rank 2 and 2\,025 rank 3. Average rank is 0.745 overall and 0.779 in the last conductor bin, where rank $\ge2$ is 13.5\%; the minimalist conjecture predicts $1/2$ and $0$ in the limit, the same tension as in \cite{bmsw}.
+
+\paragraph{Independent $L$-values (Exact).} For 300 rank-0 and 300 rank-1 class representatives ($N>1000$) we sum $L(E,1)=2\sum a_n n^{-1}e^{-2\pi n/\sqrt N}$ and $L'(E,1)=2\sum a_n n^{-1}E_1(2\pi n/\sqrt N)$ from our $a_p$. Worst relative difference from the table: $4.7\times10^{-15}$ (median $6.5\times10^{-16}$), Fig.~\ref{fig:l}.
+
+\paragraph{The BSD quotient (Exact over the table).} For all curves, $L^{(r)}(1)/r!\cdot T^2/(\Omega\prod c_p\,\mathrm{Reg})$ is within $1.5\times10^{-5}$ of an integer, equals the tabulated analytic Sha, and is a perfect square in every case (90\,196 curves non-trivial, largest $5625=75^2$ on 165066d3), as the Cassels--Tate pairing requires if Sha is finite. This is a consistency check of the tabulated quantities, since the table's analytic Sha is computed from the same formula.
+
+\section{Tests}
+\paragraph{Sha versus Delaunay (Empirical; a negative result).} The share of rank-0 curves with $p^2\mid\#\text{Sha}$ is 12.1\%, 3.8\%, 0.64\%, 0.16\% for $p=2,3,5,7$, against Delaunay's limits \cite{delaunay} 58.1\%, 36.1\%, 20.7\%, 14.5\%; rank 1: 0.88\%, 0.062\%, 0.004\%, 0.0009\% against 16.1\%, 4.1\%, 0.83\%, 0.30\%. The shares are still rising with $N$; at this size Sha cannot yet be large, so the test cannot fail.
+
+\paragraph{Goldfeld's constant (Empirical).} Goldfeld \cite{goldfeld} proved that if $\prod_{p\le x,\,p\nmid N}N_p/p\sim C(\log x)^r$ then $L(E,s)$ satisfies GRH, $r=\operatorname{ord}_{s=1}L(E,s)$ and $C=\sqrt2\,e^{r\gamma}r!/L^{(r)}(E,1)$; the $\sqrt2$ is explained in \cite{conrad,kuomurty}. For 300 random class representatives of each rank 0--3 we compute $\log(\prod_{p\le x}N_p/p)-\log C-r\log\log x$ for $x\le2\times10^4$ and average over $x\in[5000,20000]$. Table~\ref{tab:g} and Fig.~\ref{fig:g}.
+\begin{table}[h]\centering
+\begin{tabular}{ccccc}\toprule
+rank & median log-ratio & interquartile range & without $\sqrt2$ & without $e^{r\gamma}$\\\midrule
+0 & $-0.080$ & $[-0.43,\,0.32]$ & $+0.27$ & $-0.08$\\
+1 & $+0.123$ & $[-0.15,\,0.43]$ & $+0.47$ & $+0.70$\\
+2 & $-0.023$ & $[-0.25,\,0.36]$ & $+0.32$ & $+1.13$\\
+3 & $-0.053$ & $[-0.25,\,0.12]$ & $+0.29$ & $+1.68$\\\bottomrule
+\end{tabular}
+\caption{Partial Euler products at $s=1$ against Goldfeld's constant (300 curves per rank).}\label{tab:g}
+\end{table}
+The data select the full constant, $\sqrt2$ included, at the 10\% level; per-curve scatter is $\pm0.35$ and a linear extrapolation in $1/\log x$ is unstable, so we do not claim a sharper measurement.
+
+\paragraph{Reading the rank from primes (Empirical).} Rounding the least-squares slope of $\log\prod_{p\le x}N_p/p$ against $\log\log x$ ($30\le p\le x$) recovers the rank for 37\%, 42\%, 57\%, 62\%, 63\%, 63\% of the 1\,200 curves at $x=10^2,\,3\cdot10^2,\,10^3,\,3\cdot10^3,\,10^4,\,2\cdot10^4$. Median slopes by true rank are $-0.52, 1.30, 2.04, 3.37$ (s.d.\ 1.07, 0.69, 0.51, 0.32): the readout plateaus, consistent with an error term controlled by low-lying zeros and decaying only like $1/\log x$.
+
+\paragraph{Murmurations and their onset (Reproduction, Empirical).} For all 20\,728 isogeny classes with $5\,000\le N<10\,000$ we compute $a_p$ for $p<15\,000$ (36 million counts) and average $a_p/\sqrt p$ in bins of $p/N$. Even and odd ranks oscillate in mirror image \cite{hlop,zubrilina}; the even-rank average changes sign at $p/N\approx0.11,0.31,0.67,1.11$. In random subsamples the even-minus-odd gap over $p/N\in(0.02,0.3)$ has signal-to-noise $0.6,0.7,1.1,1.7,3.9,5.0,6.3,8.3$ for $25,50,\dots,3200$ curves, crossing $3\sigma$ near 400 curves (Fig.~\ref{fig:m}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/b02_lvalue_check.png}
+\caption{Our $L$-values against Cremona's table (600 curves).}\label{fig:l}
+\includegraphics[width=\linewidth]{figs/b06_sqrt2_test.png}
+\caption{Left: partial Euler products against Goldfeld's constant, medians and interquartile bands by rank; dashed: level without $\sqrt2$. Right: rank readout accuracy against $x$.}\label{fig:g}
+\includegraphics[width=\linewidth]{figs/b08_murmurations.png}
+\caption{Murmurations for $5\,000\le N<10\,000$ and their onset in random subsamples.}\label{fig:m}
+\end{figure}
+
+\section{What did not work}
+Delaunay's Sha heuristic cannot be tested below $N=2\times10^5$; extrapolating Goldfeld's constant in $1/\log x$ is unstable; primes alone cap rank readout near 63\%.
+
+\section*{Data and code availability}
+Code (MIT) and write-ups: \url{https://github.com/nihalunfc/nprime}. Elliptic-curve data: \url{https://github.com/JohnCremona/ecdata}. Figures and text: CC BY 4.0. This study was checked in two independent verification passes, which reran the computations and reproduced every number~\cite{review}.
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{bmsw} B.~Bektemirov, B.~Mazur, W.~Stein, M.~Watkins, Average ranks of elliptic curves: tension between data and conjecture, Bull.\ AMS 44 (2007).
+\bibitem{conrad} K.~Conrad, Partial Euler products on the critical line, Canad.\ J.\ Math.\ 57 (2005).
+\bibitem{cremona} J.~E.~Cremona, Algorithms for Modular Elliptic Curves, 2nd ed., CUP 1997; ecdata tables.
+\bibitem{delaunay} C.~Delaunay, Heuristics on Tate--Shafarevitch groups of elliptic curves defined over $\mathbb Q$, Experiment.\ Math.\ 10 (2001).
+\bibitem{goldfeld} D.~Goldfeld, Sur les produits partiels eul\'eriens attach\'es aux courbes elliptiques, C.\ R.\ Acad.\ Sci.\ Paris 294 (1982).
+\bibitem{hlop} Y.-H.~He, K.-H.~Lee, T.~Oliver, A.~Pozdnyakov, Murmurations of elliptic curves, arXiv:2204.10140.
+\bibitem{kuomurty} W.~Kuo, M.~R.~Murty, On a conjecture of Birch and Swinnerton-Dyer, Canad.\ J.\ Math.\ 57 (2005).
+\bibitem{zubrilina} N.~Zubrilina, Murmurations, arXiv:2310.07681.
+\bibitem{review} N.~V.~Sulaiman, Verification record, applied and Clay group, \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-applied-clay.md}; web summary \url{https://nihalsulaiman.com/n-prime/verification-applied/} (2026).
+\bibitem{npc} N.~V.~Sulaiman, Phase transitions in random constraint satisfaction: solution-space geometry, solver cost, and factoring as SAT, draft (2026), \url{https://nihalsulaiman.com/n-prime/p-vs-np/}; The Yang--Mills mass gap on small lattices, draft (2026), \url{https://nihalsulaiman.com/n-prime/yang-mills/}; Hodge classes on Fermat varieties, diagonal K3 surfaces and cyclotomic CM abelian varieties, draft (2026), \url{https://nihalsulaiman.com/n-prime/hodge/}.
+\end{thebibliography}
+\end{document}

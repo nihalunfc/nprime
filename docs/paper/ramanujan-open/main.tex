@@ -20,7 +20,7 @@
 
 \title{Six open problems around Ramanujan's work:\\ exact computations and random-model tests}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 (version 1.1)}
+\date{December 2026 \quad (v1.2)}
 
 \begin{document}
 \maketitle
@@ -137,6 +137,11 @@ Parkin and Shanks~\cite{ParkinShanks} conjectured that $p(n)$ is odd for half of
 None of the six problems moves. The random models behind each expected answer pass every test we could make: Sato--Tate and Chebotarev for $\tau(p)$, uniformity of $\tau(p)\bmod p$, coin-flip parity for $p(n)$, and the zero count for $L(\Delta,s)$. Two quantitative statements may be of use: the Atkin--Serre exponent is the Borel--Cantelli boundary of the Sato--Tate model, and on colossally abundant numbers up to $10^{7.7\times10^7}$ Ramanujan's suppressed RH constant is approached slowly from above, with excursions below it.
 
 \paragraph{Data and code.} \texttt{nprime ramanujan-open} and \texttt{nprime ramanujan-paper} in \url{https://github.com/nihalunfc/nprime} (MIT); results in \texttt{docs/results/R7\_ramanujan\_open.json}. Full run about 25 minutes on four cores.
+
+\paragraph{Verification.} This paper was checked in two independent verification passes, which reran the computations and reproduced its numbers; the record is \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-group-a.md} (summary at \url{https://nihalsulaiman.com/n-prime/verification/}).
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}\small
 \bibitem{AndrewsBerndt} G.~E.~Andrews and B.~C.~Berndt, \emph{Ramanujan's Lost Notebook}, Parts I--V, Springer, 2005--2018.

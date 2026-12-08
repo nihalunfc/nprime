@@ -23,7 +23,7 @@
 
 \title{A one-parameter family of Collatz maps:\\ one random-walk law across the threshold $\theta=2$,\\ and cycle births at every $2^{L/a}$}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (draft v1.2)}
+\date{December 2026 \quad (v1.3)}
 
 \begin{document}
 \maketitle
@@ -166,6 +166,11 @@ G3 tail exponent & $2\pm15\%$ & $1.65$ & fail\\\bottomrule
 The family~\eqref{eq:family} places $3x+1$, $5x+1$ and $7x+1$ on one axis with a single threshold, and a two-point random walk describes both sides of it, including the Kontorovich--Lagarias exponent of $5x+1$ as one point of a curve. Cycles, in contrast, are not governed by the drift but by Diophantine proximity: each $2^{L/a}$ is a one-sided threshold at which a class of cycles is born, with a proven size bound and a measured $\delta^{-1}$ count. For $3x+1$, the relevant thresholds are the rationals $L/a$ just above $\log_2(3/2)$, and Theorem~\ref{thm:cycle} reduces to the classical constraint that the computational verification exploits; we make no new claim there. Open questions are the constant $C(a,L)$, a proof of the $\delta^{-1}$ law, and whether the heavy tail of the backward tree has exponent $2$.
 
 \paragraph{Data and code.} \texttt{nprime collatz} in \url{https://github.com/nihalunfc/nprime} reproduces every number and figure (about five minutes on four cores); the pre-registration is \texttt{docs/research/COLLATZ\_PREREG.md}, verdicts are in \texttt{docs/results/collatz/summary.json}. Code MIT, text and figures CC~BY~4.0.
+
+\paragraph{Verification.} This paper was checked in two independent verification passes, which reran the computations and reproduced its numbers; the record is \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-group-b.md} (summary at \url{https://nihalsulaiman.com/n-prime/verification-b/}).
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}
 \bibitem{Barina2025} D.~Barina, Improved verification limit for the convergence of the Collatz conjecture, \emph{J. Supercomputing} (2025).

@@ -26,15 +26,15 @@
 
 \input{numbers.tex}
 
-\title{Does motion make time, or does time make motion?\\[4pt]\large Order, duration and direction without a clock, the relativity of entropy, and what the Big Bang leaves open}
+\title{Does motion make time, or does time make motion?\\[4pt]\large Order, duration and direction without a clock, the relativity of entropy, density versus order, and what survives at the Big Bang}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (draft v1.0; companion to ``How much time is there?'')}
+\date{December 2026 \quad (v2.0; merges and supersedes the drafts ``Does motion make time?'' v1.0 and ``Density is not order'' v0.1)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-It is often said that time began with the Big Bang. But for the Big Bang to happen, conditions had to be met, and meeting conditions seems to need change, and change seems to need time. I try to answer this question precisely, without assuming a background clock. I split ``time'' into three things a clock provides: an \emph{order} of states, a \emph{duration} between them, and a \emph{direction}. I then ask which of the three motion supplies and which entropy supplies. Motion alone supplies order and duration but not direction. Shuffled snapshots of a moving system can be put back in order from the snapshots alone (Kendall $|\tau|=\GasTauMotion$ for a relaxing gas; a closed loop for periodic motion). Newtonian duration can be rebuilt from the change of configuration alone (Jacobi's ephemeris time, error $\JacErr$ in a zero-energy 8-body system). Entropy, through records, supplies the direction and the count of distinguishable instants. Entropy alone cannot order a system in equilibrium ($\tau=\GasTauEntLate$). In the entropic-time measure the past is always finite: it starts at the entropy minimum, however long the motion has run (Theorem~\ref{thm:finite}). A zero-energy gravitating system has exactly one such minimum, the Janus point (Lagrange--Jacobi, proven), and structure grows away from it in both directions ($\EnsBoth$ of $\EnsRuns$ runs). Local time counts are subadditive. Many local clocks agree because they record the same instants, a single global time can exist with no local time at all, and entropy is relative to the observer's resolution and horizon in the same way that time is relative to a worldline. The hypothesis that a one-way entropy increase produced the Big Bang fails in its direct form, because the Big Bang is the lowest-entropy state we know of. A refined form survives and matches the Janus-point and Carroll--Chen class of models: motion is prior, and the Big Bang is where the arrow of time, and with it the counted quantity of time, begins. I label every statement as proven, established, model or speculative, and I list what can be tested.
+It is often said that time began with the Big Bang. But for the Big Bang to happen, conditions had to be met, and meeting conditions seems to need change, and change seems to need time. I try to answer this question precisely, without assuming a background clock. I split ``time'' into three things a clock provides: an \emph{order} of states, a \emph{duration} between them, and a \emph{direction}. I then ask which of the three motion supplies and which entropy supplies. Motion alone supplies order and duration but not direction. Shuffled snapshots of a moving system can be put back in order from the snapshots alone (Kendall $|\tau|=\GasTauMotion$ for a relaxing gas; a closed loop for periodic motion). Newtonian duration can be rebuilt from the change of configuration alone (Jacobi's ephemeris time, error $\JacErr$ in a zero-energy 8-body system). Entropy, through records, supplies the direction and the count of distinguishable instants. Entropy alone cannot order a system in equilibrium ($\tau=\GasTauEntLate$). In the entropic-time measure the past is always finite: it starts at the entropy minimum, however long the motion has run (Theorem~\ref{thm:finite}). A zero-energy gravitating system has exactly one such minimum, the Janus point (Lagrange--Jacobi, proven), and structure grows away from it in both directions ($\EnsBoth$ of $\EnsRuns$ runs). Local time counts are subadditive. Many local clocks agree because they record the same instants, a single global time can exist with no local time at all, and entropy is relative to the observer's resolution and horizon in the same way that time is relative to a worldline. The hypothesis that a one-way entropy increase produced the Big Bang fails in its direct form, because the Big Bang is the lowest-entropy state we know of. A refined form survives and matches the Janus-point and Carroll--Chen class of models: motion is prior, and the Big Bang is where the arrow of time, and with it the counted quantity of time, begins. Density is not order either. Defining the order depth $\mathcal D=\log_{10}(S_{\max}/S)$ against the most entropy a mass can hold inside its radius, a ladder of eleven objects shows that squeezing orders matter down to a cold neutron star ($\sim10^{-5}\,\kB$ per baryon, order depth 25), but a black hole holds the maximum: the boundary between dense and ordered is the horizon. The lowest-entropy state is the smooth early universe, 32.5 decades below its horizon bound. On 167 GWTC-4 mergers the remnant horizon area exceeds the initial total in every case, and toward a Bianchi~IX singularity the Kasner exponents follow the continued-fraction (Gauss) map to $1.1\times10^{-9}$ over 137 bounces. What survives at a singularity is a short list: the conserved charges, the area law, the holographic bound, and a continued-fraction arithmetic. I label every statement as proven, established, model or speculative, and I list what can be tested.
 \end{abstract}
 
 \section{The question}
@@ -152,7 +152,7 @@ A region can lower its own entropy, as living things and refrigerators do, while
 
 \section{Is there a relativity of entropy?}\label{sec:rel}
 
-Time is relative: the proper time between two events depends on the worldline. Is entropy relative too? The answer splits into three parts.
+Time is relative: the proper time between two events depends on the worldline. Is entropy relative too? The quantitative answer for the count of instants (count covariance and the sandwich bound, the free-energy price of an instant, the Tolman ledger, horizon area per instant) is in Ref.~\citep{Sulaiman2026q}; here I keep the three qualitative parts that the answer to the title question needs.
 
 \paragraph{The amount is invariant, the rate is relative.} Entropy is a count of states, $S=\kB\ln W$. A count is the same in every frame, so entropy is a Lorentz scalar (Planck 1908~\citep{Planck1908}). \lab{Established} How temperature transforms is still disputed: Planck and Einstein had $T/\gamma$, Ott $\gamma T$, Landsberg an invariant $T$. \lab{Open} The time count $\NT$ is also a count and so also invariant. What is relative is the \emph{rate}: entropy produced and records written per unit coordinate time scale with $d\tau/dt$, exactly as clock ticks do. Two twins carrying identical record clocks finish with record entropies and $\NT$ in the ratio of their proper times. With $\gamma=2$ the travelling twin's clock has written 500 ticks' worth of records against 1000. In a gravitational field, Tolman and Ehrenfest showed that $T\sqrt{g_{00}}$ is constant in equilibrium~\citep{TolmanEhrenfest1930}, and every irreversible process at height $h$ runs faster by $gh/c^2=\GravPerM$ per metre. Optical clocks have measured this down to millimetre separations~\citep{Chou2010,Bothwell2022}. \lab{Established} In the language of this paper, \emph{entropy and time are relative in the same way}: their counts along a worldline are invariant, and only their rates in someone else's coordinates are relative.
 
@@ -205,11 +205,114 @@ H2 (minimum, two arrows) & Motion continues; the arrow starts at the minimum & G
 \caption{Three readings of the Big Bang in entropic time (schematic). (a) H1: entropy rising through the Big Bang. (b) The past hypothesis: the Big Bang is the start of the entropy record. (c) H2, Janus point: a minimum with arrows running away on both sides.}\label{fig:readings}
 \end{figure}
 
+\section{Density is not order: the lowest-entropy state and what survives at a singularity}\label{sec:sing}
+
+The Big Bang is the lowest-entropy state we know of, and it is also where general relativity predicts a singularity. Two intuitions follow and can now be tested, because the densest objects in the universe are measured: neutron-star radii by NICER~\citep{Riley2019,Vinciguerra2024,Salmi2024,Choudhury2024}, black-hole mergers by LIGO--Virgo--KAGRA~\citep{GWTC4}, black-hole shadows by the Event Horizon Telescope~\citep{EHT2019,EHT2022}. The first is that the densest structure is the most ordered, the lowest entropy anything can reach. The second is that, although normal rules break at a singularity, something should still work around it.
+
+\subsection{Separating density from order}
+\begin{definition}[Order deficit and order depth]
+For a system of mass--energy $M$ and size $R$ with entropy $S$,
+\begin{equation}
+S_{\max}(M,R)=\max\Bigl\{\tfrac{4}{3}(aV)^{1/4}(Mc^2)^{3/4}/\kB,\;S_{\rm BH}(M)\Bigr\},\qquad S_{\rm BH}(M)=\frac{4\pi GM^2}{\hbar c},
+\end{equation}
+$\Delta S=S_{\max}-S$ and $\mathcal{D}=\log_{10}(S_{\max}/S)$.
+\end{definition}
+The first term is the entropy of the same energy as black-body radiation in the same volume, the most a non-gravitating system can hold; the second is a black hole of the same mass, which fits whenever $R\ge2GM/c^2$. For a kilogram of water the first term wins; for every star the second wins by tens of decades. $S_{\rm BH}$ also equals the Bekenstein bound $2\pi RE/\hbar c$ evaluated at the horizon, so a black hole saturates both. \lab{established: Bekenstein 1973/1981, Hawking 1975; the bound $S\le S_{\rm BH}(M)$ for systems that can collapse is a conjecture supported by every known case.}
+
+Density is one number, the compactness $C=GM/(Rc^2)$ (or the mean density). Order is another, $\mathcal{D}$. Figure~\ref{fig:plane} places every object on both axes.
+
+\subsection{The entropy ladder}
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrl}\toprule
+object & $\bar\rho$ (kg\,m$^{-3}$) & $C$ & $S/\kB$ per baryon & $\mathcal{D}$ & status\\\midrule
+1 kg of water, 298 K & $997$ & $10^{-26}$ & $0.47$ & $4.7$ & established\\
+Sun ($n=3$ polytrope) & $1.4\times10^{3}$ & $2.1\times10^{-6}$ & $17.4$ & $18.7$ & model\\
+white dwarf (Sirius B, $2\times10^7$ K) & $2.7\times10^{9}$ & $2.7\times10^{-4}$ & $0.90$ & $20.0$ & model\\
+proto-neutron star & $3.9\times10^{17}$ & $0.17$ & $\sim1$ & $20.1$ & established\\
+neutron star, $10^9$ K & $3.9\times10^{17}$ & $0.17$ & $6.2\times10^{-3}$ & $22.3$ & model\\
+neutron star, $10^8$ K & $3.9\times10^{17}$ & $0.17$ & $6.2\times10^{-4}$ & $23.3$ & model\\
+neutron star, $10^6$ K & $3.9\times10^{17}$ & $0.17$ & $6.2\times10^{-6}$ & $25.3$ & model\\
+black hole, $10\,M_\odot$ & $1.8\times10^{17}$ & $1/2$ & $8.8\times10^{20}$ & $0$ & established\\
+GW150914 remnant ($\chi=0.69$) & $4.6\times10^{15}$ & $1/2$ & $4.8\times10^{21}$ & $0.065$ & established\\
+Sgr A$^*$ & $1.0\times10^{6}$ & $1/2$ & $3.8\times10^{26}$ & $0$ & established\\
+M87$^*$ & $0.44$ & $1/2$ & $5.7\times10^{29}$ & $0$ & established\\\midrule
+universe, radiation (today's comoving volume) & -- & -- & $1.15\times10^{10}$ & $32.5$ & model\\
+universe today (+ black holes) & -- & -- & -- & $18.0$ & model\\\bottomrule
+\end{tabular}
+\caption{The ladder. Black-hole densities are mass over horizon volume. Neutron stars: $1.4\,M_\odot$, 12 km, degenerate neutrons at the mean density, $s=\pi^2\kB T/(p_Fv_F)$ per baryon. The universe's $\mathcal{D}$ is measured against the de Sitter horizon entropy $S_{\rm dS}=3.3\times10^{122}\,\kB$.}
+\label{tab:ladder}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/sg01_ladder.pdf}
+\caption{Entropy per baryon against mean density. Lines: degenerate electrons (left) and neutrons (right) at fixed temperature. Matter becomes more ordered as it is squeezed, then the horizon jumps the entropy by more than 25 decades.}
+\label{fig:ladder}
+\end{figure}
+
+\paragraph{Finding 1: squeezing orders matter.} For any degenerate Fermi gas the entropy per particle is $s=\pi^2\kB T/(p_Fv_F)$, which falls as density rises at fixed temperature. A cold neutron star, $6\times10^{-6}\,\kB$ per baryon at $10^6$ K, is the lowest entropy per baryon of any macroscopic object on the ladder, lower than a kilogram of water by five decades. Up to nuclear density, the intuition ``densest = most ordered'' is correct. \lab{established physics; our numbers are model estimates}
+
+\paragraph{Finding 2: the horizon flips it.} When the same matter crosses $C=1/2$ the entropy per baryon jumps by about 26 decades and the order depth becomes zero. A black hole is the densest object in the sense of compactness and the \emph{least} ordered for its mass. The only order a black hole can keep is spin (and charge): a Kerr hole of spin $\chi$ holds $(1+\sqrt{1-\chi^2})/2$ of the Schwarzschild entropy, so the GW150914 remnant keeps 14\% order, and the median GWTC-4 remnant 13\%. \lab{established}
+
+\paragraph{The boundary.} No static perfect-fluid star with density not increasing outward can exceed $C=4/9$ (Buchdahl 1959) \lab{proven}; causality in the equation of state lowers this to about $0.35$ \lab{model-dependent}. The boundary between dense and ordered is the horizon, $C=1/2$, and the densest ordered matter that can exist is a cold neutron star near the maximum mass.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/sg02_order_plane.pdf}
+\caption{Density axis (compactness) and order axis (order depth). Matter climbs in order as it gets denser; black holes sit at zero order. The bars are the measured neutron stars of Table~\ref{tab:ns}.}
+\label{fig:plane}
+\end{figure}
+
+\subsection{The early universe: the other minimum}
+The universe's radiation (photons and three neutrino species) carries $1.0\times10^{90}\,\kB$ in today's observable volume, $1.15\times10^{10}$ per baryon: hot matter, high entropy per particle. Yet a black hole made of the observable universe's baryons would hold $6\times10^{122}\,\kB$, which is Penrose's $10^{123}$~\citep{Penrose1979}, and the cosmic event horizon holds $S_{\rm dS}=3.3\times10^{122}\,\kB$. Against the horizon the early universe's order depth is $32.5$ decades; with today's supermassive black holes ($3\times10^{104}\,\kB$~\citep{Egan2010}) it is $18.0$. Fourteen decades of order have been spent, mostly by making black holes. The measured content of this low starting entropy is the smallness of the primordial curvature perturbation, $A_s=2.10\times10^{-9}$, $\zeta_{\rm rms}\approx4.6\times10^{-5}$~\citep{Planck2018}: gravity's degrees of freedom were almost unexcited (Penrose's Weyl-curvature hypothesis). \lab{established measurement; the reading as gravitational entropy is a model}
+
+So there are two minima of entropy, and they are different things. Matter reaches its minimum in a cold neutron star; gravity reaches its minimum in a smooth, uniform state, which the Big Bang was. ``Most structured'', in the sense of my question, is the second: the initial state was extremely dense but gravitationally almost perfectly ordered. A singularity reached by collapse (inside a black hole) is the opposite end: maximum entropy. This asymmetry is the content of Penrose's argument and is why a time-reversed black hole is not a Big Bang.
+
+\subsection{Tests on the densest objects}
+\paragraph{Neutron stars.}
+\begin{table}[h]\centering\small
+\begin{tabular}{lccc}\toprule
+star & $M$ ($M_\odot$) & $R$ (km) & $C$ (16--84\%)\\\midrule
+PSR J0030+0451 (Riley+2019) & $1.34$ & $12.71$ & $0.156$ ($0.14$--$0.17$)\\
+PSR J0030+0451 (Vinciguerra+2024) & $1.41$ & $13.12$ & $0.158$\\
+PSR J0740+6620 (Salmi+2024) & $2.07$ & $12.49$ & $0.248$\\
+PSR J0437$-$4715 (Choudhury+2024) & $1.42$ & $11.36$ & $0.184$\\
+PSR J1231$-$1411 (Salmi+2024) & $1.04$ & $12.6$ & $0.122$\\
+GW170817, $1.4\,M_\odot$ (LVC 2018) & $1.40$ & $11.9$ & $0.174$\\\bottomrule
+\end{tabular}
+\caption{Compactness from published masses and radii (68\% intervals, independent split normals). The most compact measured star, J0740+6620, has $P(C>1/3)=2\times10^{-4}$: every measured star is well inside all the bounds. Mean densities are 0.9--1.9 times nuclear saturation.}
+\label{tab:ns}
+\end{table}
+
+\paragraph{Black-hole mergers and the area law.} Hawking's area theorem~\citep{Hawking1971} says the total horizon area can never decrease. For each of the 167 binary black holes in GWTC-4 with a final mass, I compute the initial areas from the source-frame masses and $\chi_{\rm eff}$ (aligned, equal spins) and the final area from the final mass and a fitted final spin~\citep{Rezzolla2008}. The median area ratio exceeds 1 in all 167 events (median $1.51$, smallest $1.13$; GW150914: $1.57$); every merger radiates less energy than the area law allows (median 4.4\% of $Mc^2$ against a limit near 22\%), and each produces $\sim10^{80}\,\kB$, half its initial entropy, $2.3\times10^{82}\,\kB$ in all. This is a consistency check, not an independent test, because catalog final masses are computed with general-relativity fits. The direct tests separate the inspiral from the ringdown: GW150914 (area increase with 97\% probability~\citep{Isi2021}) and GW250114 (high credibility~\citep{GW250114}). \lab{established (direct tests); our catalog check is a model}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/sg04_gwtc_area.pdf}
+\caption{GWTC-4: area ratio per merger and radiated energy against Hawking's limit.}
+\end{figure}
+
+\paragraph{Black-hole shadows.} A Schwarzschild hole casts a shadow of diameter $6\sqrt3\,GM/(c^2D)$: 51.0--53.3\,$\mu$as for Sgr A$^*$ with the Keck or VLTI mass--distance, against an EHT ring of $51.8\pm2.3\,\mu$as, fractional deviation $\delta=-0.04^{+0.09}_{-0.10}$ (Keck) and $-0.08\pm0.09$ (VLTI)~\citep{EHT2022}; M87$^*$ $\delta=-0.01\pm0.17$~\citep{Psaltis2020}. The horizon-scale geometry is the one general relativity predicts to about 10\%. \lab{established}
+
+\subsection{What still works at a singularity}
+\paragraph{(i) Conserved charges.} Whatever falls in, the exterior keeps exactly mass, angular momentum and charge (no-hair theorems). \lab{proven for stationary vacuum; tested by ringdown spectroscopy}
+\paragraph{(ii) The second law.} Areas only grow; entropy $A/4\ell_P^2$ only grows (generalised second law). \lab{proven classically; tested above}
+\paragraph{(iii) The holographic bound.} No region holds more than $A/4\ell_P^2$. \lab{established conjecture, no counterexample}
+\paragraph{(iv) An arithmetic.} Near a generic spacelike singularity, neighbouring points decouple and each evolves as a Mixmaster (Bianchi IX) universe~\citep{BKL1970,Misner1969}: a sequence of Kasner epochs with exponents $p(u)=(-u,1+u,u(1+u))/(1+u+u^2)$, the parameter following $u\to u-1$ ($u\ge2$) or $u\to1/(u-1)$. Era by era this is the Gauss map $x\mapsto\{1/x\}$, so the singularity reads off the continued-fraction digits of its initial $u$~\citep{Khalatnikov1985,Barrow1982}. I integrated vacuum Bianchi IX in Hubble-normalised variables ($\Sigma_\pm$, $\ln N_i$; DOP853, tolerance $10^{-12}$) for ten initial conditions: the measured $u$ at successive epochs matches the map to $1.1\times10^{-9}$ over 137 bounces (median $1.8\times10^{-12}$), with the Hamiltonian constraint held to $2\times10^{-9}$. Two million eras of the map reproduce the Gauss--Kuzmin law to $8\times10^{-4}$ and the Lyapunov exponent $\pi^2/(6\ln2)=2.3731$ to $0.03\%$. The same Gauss map underlies my chakravala and Kerala studies of continued fractions. \lab{map: proven; our integration: established GR}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/sg05_bkl.pdf}
+\caption{Left: Kasner parameter from Einstein's equations (dots) and the BKL map (circles). Right: era lengths against Gauss--Kuzmin.}
+\end{figure}
+
+\paragraph{(v) A count of epochs.} The epoch onsets grow as $\ln s_n\approx0.62\,n$ (with $s$ the logarithm of the length scale), so between a Hubble length and the Planck length ($s\approx140$) there is room for only about eight Kasner epochs. If quantum gravity cuts the approach off at the Planck scale, a singularity has a finite, small number of distinguishable epochs, a finite quantity of time in the sense of my time-count paper. \lab{model: classical GR used down to the Planck length; the link to the time count is speculative}
+
+\paragraph{(vi) A density cap.} In effective loop quantum cosmology the Friedmann equation becomes $H^2=\tfrac{8\pi G}{3}\rho(1-\rho/\rho_c)$ with $\rho_c=\sqrt3/(32\pi^2\gamma^3)\rho_{\rm Pl}=0.41\rho_{\rm Pl}$ ($\gamma=0.2375$), and the singularity is replaced by a bounce~\citep{Ashtekar2006}. Planck stars~\citep{Rovelli2014} and fuzzballs~\citep{Mathur2005} carry the same idea into black holes, and island calculations recover a unitary Page curve~\citep{Almheiri2020}. \lab{model (LQC, islands); speculative (Planck stars, fuzzballs; no observational signal yet)}
+
 \section{The answer, what can be tested, and what cannot}\label{sec:answer}
 
 \paragraph{Does motion cause time, or time motion?} Neither, once time is split into its parts. \emph{Motion is prior to time and supplies its order and its duration}: both can be read off the changes alone, with no clock (Sec.~\ref{sec:motion}). \emph{Entropy, through records, supplies the direction and the count of distinguishable instants} (Sec.~\ref{sec:entropy}). Time as we experience it, ordered, measured and pointing one way, is motion plus records. The two are not entangled as cause and effect. Time is how motion looks once it leaves records.
 
 \paragraph{The Big Bang.} ``Conditions had to be met, so there was motion, so there was time'' is right about \emph{motion} and wrong about \emph{time with a direction}. Motion needs no prior time. Countable, directed time needs records, and in entropic time it starts at the entropy minimum (Theorem~\ref{thm:finite}). If the Big Bang is that minimum, as all the evidence indicates, then entropic time begins there. Whatever motion led into it would have its own arrow pointing away from the Big Bang (H2). The hypothesis that entropy caused the Big Bang holds in this refined sense. Entropy does not push the universe into the Big Bang. The Big Bang is where entropy's one-way growth starts, and with it the physical time that came later.
+
+\paragraph{The densest state and the singularity.} The densest imaginable structure is not the lowest-entropy one. Density and order are different axes. Matter becomes more ordered as it is squeezed, down to $\sim10^{-5}\,\kB$ per baryon in a cold neutron star, but once a horizon forms the same mass holds the maximum entropy it can. The lowest-entropy state, in the gravitational sense, is the smooth early universe, 32 decades below its horizon bound. At a singularity the local laws fail, but four things are still observed or derived to work: the conserved charges, the area law, the holographic bound, and a continued-fraction arithmetic in the approach to the singularity itself.
 
 \paragraph{Testable now.}
 (T1) Time costs entropy. A clock's precision is bounded by the entropy it produces. Pearson et al.\ measured accuracy rising linearly with entropy per tick in a nanomechanical clock~\citep{Pearson2021}, consistent with law L1 of~\citep{Sulaiman2026q}. \lab{Tested}
@@ -221,14 +324,16 @@ H2 (minimum, two arrows) & Motion continues; the arrow starts at the minimum & G
 \paragraph{What cannot be settled here.} Whether anything lies on the other side of the Big Bang: no tested theory reaches there. Whether entropy is even defined for the whole universe including gravity: there is no agreed gravitational entropy outside horizons, and Penrose's Weyl-curvature hypothesis is a proposal~\citep{Penrose1989,Clifton2013}. Why the start had low entropy: the past hypothesis is assumed, not derived. The two-arrow picture (H2) is consistent with everything known, but it cannot be distinguished from the past hypothesis with a true beginning by any current observation.
 
 \section*{Data and code}
-Everything is computed by \texttt{nprime origin} (\texttt{nprime/origin.py}, about 20\,s on one core) and the figures by \texttt{nprime origin-paper}, in \url{https://github.com/nihalunfc/nprime}. The results are in \texttt{docs/results/T3\_origin\_of\_time.json}. No external data are used. The cosmic entropy figures are quoted from~\citep{EganLineweaver2010}.
+Everything is computed by \texttt{nprime origin} (\texttt{nprime/origin.py}, about 20\,s on one core) and the figures by \texttt{nprime origin-paper}, in \url{https://github.com/nihalunfc/nprime}. The results are in \texttt{docs/results/T3\_origin\_of\_time.json}. No external data are used. The cosmic entropy figures are quoted from~\citep{EganLineweaver2010}. Section~\ref{sec:sing} is computed by \texttt{nprime singularity --out DIR --paper figs} (module \texttt{nprime/singularity.py}, about two minutes; results \texttt{docs/results/S2\_singularity.json}); GWTC-4 parameters are the GWOSC export (CC BY 4.0), copied with checksum to \texttt{nprime/singularity\_data}; neutron-star, EHT and Planck numbers are quoted from the cited papers.
+
+\paragraph{Verification.} This paper has not yet had an independent two-pass verification; every number is regenerated by the commands above and checked by the repository's unit tests.
 
 \section*{Acknowledgements}
-Computations, drafting and checking were assisted by Claude (Anthropic). All responsibility for the content is mine.
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}\small
-\bibitem{Sulaiman2026a} N.~V.~Sulaiman, Entropy-based time in a minimal cavity universe: history entropy, direction, records and the cost of ticking, preprint (2026), \url{https://nihalsulaiman.com/n-prime/entropic-time/}.
-\bibitem{Sulaiman2026q} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, preprint (2026), \url{https://nihalsulaiman.com/n-prime/quantity-of-time/}.
+\bibitem{Sulaiman2026a} N.~V.~Sulaiman, Entropy-based time in a minimal cavity universe: history entropy, direction, records and the cost of ticking, Zenodo preprint v1.2 (2026), \href{https://doi.org/10.5281/zenodo.24951172}{doi:10.5281/zenodo.24951172}.
+\bibitem{Sulaiman2026q} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, draft v1.5 (2026), \url{https://nihalsulaiman.com/n-prime/quantity-of-time/}.
 \bibitem{HawkingPenrose1970} S.~W.~Hawking and R.~Penrose, The singularities of gravitational collapse and cosmology, Proc.\ R.\ Soc.\ A \textbf{314}, 529 (1970).
 \bibitem{BGV2003} A.~Borde, A.~H.~Guth and A.~Vilenkin, Inflationary spacetimes are incomplete in past directions, Phys.\ Rev.\ Lett.\ \textbf{90}, 151301 (2003).
 \bibitem{Barbour1994} J.~B.~Barbour, The timelessness of quantum gravity: I. The evidence from the classical theory, Class.\ Quantum Grav.\ \textbf{11}, 2853 (1994).
@@ -265,6 +370,29 @@ Computations, drafting and checking were assisted by Claude (Anthropic). All res
 \bibitem{Steinhardt2002} P.~J.~Steinhardt and N.~Turok, A cyclic model of the universe, Science \textbf{296}, 1436 (2002).
 \bibitem{Pearson2021} A.~N.~Pearson, Y.~Guryanova, P.~Erker, E.~A.~Laird, G.~A.~D.~Briggs, M.~Huber and N.~Ares, Measuring the thermodynamic cost of timekeeping, Phys.\ Rev.\ X \textbf{11}, 021029 (2021).
 \bibitem{Clifton2013} T.~Clifton, G.~F.~R.~Ellis and R.~Tavakol, A gravitational entropy proposal, Class.\ Quantum Grav.\ \textbf{30}, 125009 (2013).
+\bibitem{Riley2019} T.~E.~Riley et al., ApJL 887, L21 (2019).
+\bibitem{Vinciguerra2024} S.~Vinciguerra et al., ApJ 961, 62 (2024).
+\bibitem{Salmi2024} T.~Salmi et al., ApJ 974, 294 (2024); ApJ 976, 58 (2024).
+\bibitem{Choudhury2024} D.~Choudhury et al., ApJL 971, L20 (2024).
+\bibitem{GWTC4} LIGO--Virgo--KAGRA, GWTC-4.0 (2025); data via GWOSC, \url{https://gwosc.org}.
+\bibitem{EHT2019} Event Horizon Telescope Collaboration, ApJL 875, L1--L6 (2019).
+\bibitem{EHT2022} Event Horizon Telescope Collaboration, ApJL 930, L12, L17 (2022).
+\bibitem{Psaltis2020} D.~Psaltis et al., PRL 125, 141104 (2020).
+\bibitem{Hawking1971} S.~W.~Hawking, PRL 26, 1344 (1971).
+\bibitem{Isi2021} M.~Isi, W.~M.~Farr, M.~Giesler, M.~A.~Scheel, S.~A.~Teukolsky, PRL 127, 011103 (2021).
+\bibitem{GW250114} LIGO--Virgo--KAGRA, ``GW250114: testing Hawking's area law and the Kerr nature of black holes'', PRL (2025), arXiv:2509.08054.
+\bibitem{Rezzolla2008} L.~Rezzolla et al., ApJL 674, L29 (2008).
+\bibitem{Penrose1979} R.~Penrose, in \emph{General Relativity: An Einstein Centenary Survey} (1979); \emph{The Emperor's New Mind} (1989).
+\bibitem{Egan2010} C.~A.~Egan, C.~H.~Lineweaver, ApJ 710, 1825 (2010).
+\bibitem{Planck2018} Planck Collaboration, A\&A 641, A6 (2020).
+\bibitem{BKL1970} V.~A.~Belinski, I.~M.~Khalatnikov, E.~M.~Lifshitz, Adv. Phys. 19, 525 (1970).
+\bibitem{Misner1969} C.~W.~Misner, PRL 22, 1071 (1969).
+\bibitem{Khalatnikov1985} I.~M.~Khalatnikov, E.~M.~Lifshitz, K.~M.~Khanin, L.~N.~Shchur, Ya.~G.~Sinai, J. Stat. Phys. 38, 97 (1985).
+\bibitem{Barrow1982} J.~D.~Barrow, Phys. Rep. 85, 1 (1982).
+\bibitem{Ashtekar2006} A.~Ashtekar, T.~Pawlowski, P.~Singh, PRD 74, 084003 (2006).
+\bibitem{Rovelli2014} C.~Rovelli, F.~Vidotto, IJMPD 23, 1442026 (2014).
+\bibitem{Mathur2005} S.~D.~Mathur, Fortsch. Phys. 53, 793 (2005).
+\bibitem{Almheiri2020} A.~Almheiri et al., Rev. Mod. Phys. 93, 035002 (2021).
 \end{thebibliography}
 
 \end{document}

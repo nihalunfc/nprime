@@ -9,3 +9,5 @@ Nihal Vellaramkallingal Sulaiman. Companion to "How much time is there?" (`../qu
 
 Committed results: `docs/results/R1_relativity.json`. Suggested arXiv categories: gr-qc (primary),
 cond-mat.stat-mech, quant-ph. Status: Draft.
+
+> **Superseded (8 Dec 2026).** Absorbed by the flagship paper `docs/paper/quantity-of-time/` ("How much time is there?", v1.5). Kept for the record.

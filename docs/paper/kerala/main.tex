@@ -23,7 +23,7 @@
 
 \title{M\=adhava's correction terms at every depth:\\ a rate function, the optimal split, and Lagrange's continued fraction}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 (version 1.1)}
+\date{December 2026 \quad (v1.2)}
 
 \begin{document}
 \maketitle
@@ -225,6 +225,11 @@ The tests and tolerances were committed to the public repository before the conf
 \section{Conclusion}
 
 M\=adhava's three corrections are the beginning of a two-parameter family whose convergence is governed by one function, $\Phi(\lambda)=\int_0^\lambda\asinh(2/u)\,du$. The family's best member at every budget is Lagrange's continued fraction of 1776, so the Kerala construction, pushed to its optimum, meets the European one exactly; neither is faster than the other. The new statements here are the staircase identity with Lagrange's fraction (proven, Theorem~\ref{prop:lagrange}), the remainder integral (Lemma~\ref{lem:I}), the rate function, the fixed-$p$ law and the diagonal constant (conjectured, with numerical evidence), and a Kerala-style mean correction for Euler's prime product (heuristic under GRH and LI, tested to $10^{11}$). Open problems: prove Conjectures~\ref{conj:fixedp}--\ref{conj:diag}; find the second term at fixed small $p$; and determine the limiting distribution of the corrected Euler product exactly. Code: \texttt{nprime kerala} in~\citep{NPrimeCode} (about five minutes on four cores).
+
+\paragraph{Verification.} This paper was checked in two independent verification passes, which reran the computations and reproduced its numbers; the record is \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-group-a.md} (summary at \url{https://nihalsulaiman.com/n-prime/verification/}).
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}\small
 \bibitem{ChenIsmail1998} Y.~Chen and M.~E.~H.~Ismail, Asymptotics of extreme zeros of the Meixner--Pollaczek polynomials, \emph{J. Comput. Appl. Math.} 82 (1997) 59--78.
