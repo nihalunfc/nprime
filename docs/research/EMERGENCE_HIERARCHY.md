@@ -1,4 +1,4 @@
-# Study G2: the hierarchy theorem of emergence
+# Study G3: the hierarchy theorem of emergence
 
 Extends study G1 ([EMERGENCE_THEORY.md](EMERGENCE_THEORY.md)); written up as sections 7-11 of the
 emergence-theory paper, draft v1.1 (`docs/paper/emergence-theory/hierarchy.tex`).
@@ -6,7 +6,7 @@ emergence-theory paper, draft v1.1 (`docs/paper/emergence-theory/hierarchy.tex`)
 Run: `nprime emergence-hierarchy --cache DIR --out g2/` (about 8 minutes on one core; downloads three
 open NWB files of DANDI:000017, about 0.8 GB, needs `h5py`), then
 `nprime emergence-hierarchy-paper --results g2/results.json`. `--quick` runs in seconds without data.
-Results: `docs/results/G2_emergence_hierarchy.json`.
+Results: `docs/results/G3_emergence_hierarchy.json`.
 
 ## Results
 

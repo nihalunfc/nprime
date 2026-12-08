@@ -4,7 +4,7 @@ on:
     branches: [main]
   pull_request:
 jobs:
-  g2:
+  g3:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -14,7 +14,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -e .[dev]
       - run: pytest -q tests/test_emergence_hierarchy.py
-      - name: Study G2 quick run and paper inputs
+      - name: Study G3 quick run and paper inputs
         run: |
-          nprime emergence-hierarchy --quick --out /tmp/g2
-          nprime emergence-hierarchy-paper --results /tmp/g2/results.json --out /tmp/g2p
+          nprime emergence-hierarchy --quick --out /tmp/g3
+          nprime emergence-hierarchy-paper --results /tmp/g3/results.json --out /tmp/g3p

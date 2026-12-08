@@ -1,4 +1,4 @@
-"""Study G2: the hierarchy theorem of emergence (extends study G1, docs/paper/emergence-theory).
+"""Study G3: the hierarchy theorem of emergence (extends study G1, docs/paper/emergence-theory).
 
 G1 found a rule for sequential emergence: the effective coupling of level 2 is the bare coupling
 between groups times the squared order inside a group. This module checks the general form of that
@@ -117,7 +117,7 @@ def theorem_threshold(m, lg, n):
 def finite_K_order(m, lg, n, K, Gs, nh=4001):
     """Exact rms level-2 order sqrt(E S^2)/(K n) for K blocks with coupling G S^2/(2 K n), from the
     Hubbard-Stratonovich identity: given h, S is a sum of K blocks tilted by exp(h M)."""
-    hmax = 8.0 / math.sqrt(float((np.exp(lg) * m * m).sum()))
+    hmax = max(8.0 / math.sqrt(float((np.exp(lg) * m * m).sum())), 6.0)   # wide enough for ordered tilts
     hs = np.linspace(-hmax, hmax, nh)
     L0, L1, L2 = [], [], []
     for h in hs:
@@ -417,7 +417,7 @@ def _fetch(cache, key, log=print):
     os.makedirs(cache, exist_ok=True)
     path = os.path.join(cache, key.split("/")[-1] + ".nwb")
     if not os.path.exists(path):
-        log(f"[G2] downloading {key} ...")
+        log(f"[G3] downloading {key} ...")
         urllib.request.urlretrieve(DANDI + key, path + ".part")
         os.replace(path + ".part", path)
     return path
@@ -548,7 +548,7 @@ def exp_neural(cache, quick=False, log=print):
         try:
             path = _fetch(cache, key, log)
         except Exception as e:      # network refused: skip, keep the rest
-            log(f"[G2] {name}: download failed ({e})")
+            log(f"[G3] {name}: download failed ({e})")
             continue
         for binsize in (0.02, 0.05, 0.1):
             X, lab, areas = load_session(path, binsize=binsize)
@@ -556,7 +556,7 @@ def exp_neural(cache, quick=False, log=print):
             r = analyse_hierarchy(B, lab, areas, rng)
             r.update(session=name, bin=binsize, epoch="spontaneous")
             out.append(r)
-            log(f"[G2] {name} bin {binsize}: r={r['r']:.2f} slope={r['slope']:.2f} g2={r['g2']:.2f} "
+            log(f"[G3] {name} bin {binsize}: r={r['r']:.2f} slope={r['slope']:.2f} g2={r['g2']:.2f} "
                 f"C2 meas {r['C_brain'] - r['C_brain_floor']:.3f} gauss {r['C2_gauss_meas']:.3f} pred {r['C2_gauss_pred']:.3f}")
     return dict(source="Steinmetz et al. 2019, DANDI:000017", rows=out)
 
@@ -565,14 +565,14 @@ def exp_neural(cache, quick=False, log=print):
 def run(out="emergence_hierarchy", quick=False, cache=None, log=print):
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
-    res = dict(study="G2 hierarchy theorem of emergence", quick=quick)
+    res = dict(study="G3 hierarchy theorem of emergence", quick=quick)
     for name, fn in (("theorem", exp_theorem), ("oscillators", exp_oscillators), ("levels", exp_levels)):
         t = time.time()
         res[name] = fn(quick)
-        log(f"[G2] {name} done in {time.time() - t:.1f} s")
+        log(f"[G3] {name} done in {time.time() - t:.1f} s")
     t = time.time()
     res["neural"] = exp_neural(cache, quick, log)
-    log(f"[G2] neural done in {time.time() - t:.1f} s")
+    log(f"[G3] neural done in {time.time() - t:.1f} s")
     res["seconds"] = time.time() - t0
     with open(os.path.join(out, "results.json"), "w") as f:
         json.dump(res, f, indent=1)

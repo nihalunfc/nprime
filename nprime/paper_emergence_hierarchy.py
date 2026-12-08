@@ -128,18 +128,23 @@ def figures(r, out):
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
     ax = axs[0]
     bc = th["blume_capel"]["rows"]
-    ax.plot([x["lam"] for x in bc], [x["ratio"] for x in bc], "-", color=GREY, lw=1.2, label="Blume-Capel blocks")
+    lo = -3.0
+    clip = lambda v: max(v, lo + 0.1)
+    ax.plot([clip(x["lam"]) for x in bc if x["lam"] > lo], [x["ratio"] for x in bc if x["lam"] > lo], "-", color=GREY, lw=1.2, label="Blume-Capel blocks")
     mk = {"cw": ("o", BLUE), "lattice": ("s", GREEN), "network": ("^", PURPLE), "antiferro": ("D", ORANGE)}
     seen = set()
     for x in th["rows"]:
         m, c = mk[x["kind"]]
-        ax.plot(x["lam"], x["ratio"], m, color=c, ms=5, label=None if x["kind"] in seen else
+        if x["lam"] < lo:
+            ax.annotate(f"$\\lambda$={x['lam']:.1f}", (lo + 0.1, x["ratio"]), xytext=(lo + 0.5, x["ratio"] + 0.05), fontsize=7,
+                        arrowprops=dict(arrowstyle="->", lw=0.6))
+        ax.plot(clip(x["lam"]), x["ratio"], m, color=c, ms=5, label=None if x["kind"] in seen else
                 {"cw": "Curie-Weiss", "lattice": "4x4 lattice", "network": "random network", "antiferro": "antiferromagnet"}[x["kind"]])
         seen.add(x["kind"])
     ax.axvline(0, color="k", lw=0.6, ls=":")
     ax.set_xlabel(r"block kurtosis $\lambda=-\kappa_4/\sigma^4$")
     ax.set_ylabel(r"$G_c/G_{\rm lin}$")
-    ax.set_xscale("symlog", linthresh=0.5)
+    ax.set_xlim(lo, 2.3)
     ax.legend(fontsize=7, frameon=False, loc="lower right")
     ax = axs[1]
     alphas = [0.3, 0.5, 0.75, 1.0]
@@ -152,7 +157,7 @@ def figures(r, out):
     ax.set_xlabel(r"$G/G_{\rm lin}$")
     ax.set_ylabel("rms level-2 order")
     ax.legend(fontsize=7, frameon=False, loc="upper left")
-    save(fig, "g2_theorem")
+    save(fig, "g3_theorem")
 
     # oscillators
     o = r["oscillators"]
@@ -179,7 +184,7 @@ def figures(r, out):
     axs[1].set_xlabel("cluster order r")
     axs[1].set_ylabel(r"threshold $K_2^*$")
     axs[1].legend(fontsize=7, frameon=False)
-    save(fig, "g2_oscillators")
+    save(fig, "g3_oscillators")
 
     # levels
     lv = r["levels"]["rows"]
@@ -204,8 +209,9 @@ def figures(r, out):
     axs[1].set_ylabel(r"ledger $\sum_v C_v$ / TC")
     axs[1].legend(fontsize=6, frameon=False)
     axs[2].set_xlabel(r"$\tau$ = TC per part (nats)")
-    axs[2].set_ylabel("emergent levels / L")
-    save(fig, "g2_levels")
+    axs[2].set_ylabel("share of levels emergent")
+    axs[2].legend(fontsize=6, frameon=False, loc="center right")
+    save(fig, "g3_levels")
 
     # brain
     nr = r.get("neural")
@@ -214,14 +220,15 @@ def figures(r, out):
         sess = sorted({x["session"] for x in nr["rows"]})
         for s, c in zip(sess, (BLUE, ORANGE, GREEN)):
             x = [y for y in nr["rows"] if y["session"] == s and abs(y["bin"] - 0.05) < 1e-9][0]
-            axs[0].plot(x["corr_true"], x["corr_pred"], "o", color=c, ms=4, label=s.replace("_", " "))
+            axs[0].plot(x["corr_true"], x["corr_pred"], "o", color=c, ms=4, label=f"S{sess.index(s) + 1}: " + s.replace("_", " "))
         lim = [-0.25, 0.55]
         axs[0].plot(lim, lim, "k--", lw=0.7)
         axs[0].set_xlabel("measured inter-area correlation")
         axs[0].set_ylabel("predicted (hierarchy theorem)")
         axs[0].legend(fontsize=7, frameon=False)
         xs = np.arange(len(nr["rows"]))
-        lab = [f"{y['session'].split('_')[0][:4]} {int(y['bin'] * 1000)}" for y in nr["rows"]]
+        short = {s: f"S{i + 1}" for i, s in enumerate(sorted({y["session"] for y in nr["rows"]}))}
+        lab = [f"{short[y['session']]} {int(y['bin'] * 1000)} ms" for y in nr["rows"]]
         axs[1].plot(xs, [y["C_brain"] - y["C_brain_floor"] for y in nr["rows"]], "o", color=BLUE, label="plug-in minus floor")
         axs[1].plot(xs, [y["C2_gauss_meas"] for y in nr["rows"]], "s", color=GREEN, label="Gaussian, measured ratio")
         axs[1].plot(xs, [y["C2_gauss_pred"] for y in nr["rows"]], "^", color=ORANGE, label="theorem prediction")
@@ -229,7 +236,7 @@ def figures(r, out):
         axs[1].set_xticklabels(lab, rotation=60, fontsize=6)
         axs[1].set_ylabel("brain-level C (nats)")
         axs[1].legend(fontsize=7, frameon=False)
-        save(fig, "g2_brain")
+        save(fig, "g3_brain")
 
 
 def build(results, out):
