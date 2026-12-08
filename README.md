@@ -126,9 +126,10 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 
 ## Papers
 
-- [Where formulas for the primes fail](docs/paper/synthesis/) (synthesis of the whole study: fault atlas, taxonomy, N1–N6, natural systems as sieve or resonance, why primes resist a formula). PDF: [main.pdf](docs/paper/synthesis/main.pdf).
+- [Where formulas for the primes fail](docs/paper/synthesis/) (synthesis of the whole study: fault atlas, taxonomy, N1–N6, natural systems as sieve or resonance, why primes resist a formula). PDF: [main.pdf](docs/paper/synthesis/main.pdf). DOI: [10.5281/zenodo.24951174](https://doi.org/10.5281/zenodo.24951174).
 - [Odd perfect numbers through their near misses](docs/paper/odd-perfect/) (draft): Descartes-type spoofs to 2.25 × 10^18, Tóth's set S, the abundancy index near 2. PDF: [main.pdf](docs/paper/odd-perfect/main.pdf).
-- [Entropy-based time in a minimal cavity universe](docs/paper/entropic-time/) (study T1b).
+- [Entropy-based time in a minimal cavity universe](docs/paper/entropic-time/) (study T1b). DOI: [10.5281/zenodo.24951172](https://doi.org/10.5281/zenodo.24951172).
+- [The entropy deficit of prime gaps](docs/paper/gap-entropy/) (study T1c, companion to Kerr). DOI: [10.5281/zenodo.24951176](https://doi.org/10.5281/zenodo.24951176).
 
 ## Phase 1 results
 
