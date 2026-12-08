@@ -5,7 +5,7 @@ Nihal Vellaramkallingal Sulaiman. LaTeX source (`main.tex`, pdflatex, inline bib
     nprime quantity --out q/                     # about 15 minutes on 4 cores
     nprime quantity-paper --results q/results.json --out docs/paper/quantity-of-time
 
-Supplement S5 (v1.1, the prime clock: exact identity, unconditional bounds, first-order rate and the Hardy–Littlewood order-3 law) is `primeclock.tex`; its inputs `primeclock_numbers.tex`, `primeclock_table.tex` and `figs/fig5_clockrate.*` come from
+Supplement S5 (v1.2, the prime clock: exact identity, unconditional bounds, first-order rate and the Hardy–Littlewood order-3 law) is `primeclock.tex`; its inputs `primeclock_numbers.tex`, `primeclock_table.tex` and `figs/fig5_clockrate.*` come from
 
     nprime primeclock --out pc/                  # about 15 minutes on 4 cores (whole history to 1e12, windows 1e6..1e17)
     nprime primeclock-paper --results pc/results.json --out docs/paper/quantity-of-time
