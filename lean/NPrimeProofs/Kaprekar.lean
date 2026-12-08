@@ -17,8 +17,11 @@ Formalised:
   `(p−1)/(2λ(p))`), this is the corollary: base `p − 1` has a single nonzero
   two-digit cycle iff `2` or `−2` is a primitive root mod `p`.
 
-Not formalised: the orbit count `φ(d)/(2λ(d))` for every divisor `d` of the odd part
-of `B + 1` (the conjugacy to doubling on `(ℤ/d)^×/{±1}`), the `e + 2` step bound, and
+* `Tp_minimalPeriod`: for `B + 1 = p` prime, every odd state has cycle length exactly
+  `λ(p)`, so the `(p−1)/2` odd states form `(p−1)/(2λ(p))` cycles.
+
+Not formalised: the orbit count `φ(d)/(2λ(d))` for composite `B + 1` (every divisor `d`
+of the odd part) (the conjugacy to doubling on `(ℤ/d)^×/{±1}`), the `e + 2` step bound, and
 the GRH density `3A/2` (which rests on Hooley's conditional theorem).
 -/
 import Mathlib.GroupTheory.OrderOfElement
@@ -158,5 +161,96 @@ theorem single_cycle_iff (hp2 : p ≠ 2) {h : ℕ} (hh : p - 1 = 2 * h) :
   · rintro (ho | ho)
     · exact isLam_of_orderOf hh0 ho
     · exact (isLam_neg 2 h).mp (isLam_of_orderOf hh0 ho)
+
+
+/-! ### Cycle length of every state for a prime `B + 1 = p`
+
+The digit difference `j` of a two-digit state lives in `[1, p − 2]`; after one step
+it is odd. On the odd states the routine is `T(j) = |p − 2j|`. -/
+
+/-- The routine on digit differences, written without absolute values. -/
+def Tp (p j : ℕ) : ℕ := if 2 * j ≤ p then p - 2 * j else 2 * j - p
+
+/-- `T` maps odd states in `[1, p − 2]` to odd states in `[1, p − 2]`. -/
+theorem Tp_mapsTo {p j : ℕ} (hp : p % 2 = 1) (hj : j % 2 = 1) (h1 : 1 ≤ j) (h2 : j + 2 ≤ p) :
+    Tp p j % 2 = 1 ∧ 1 ≤ Tp p j ∧ Tp p j + 2 ≤ p := by
+  unfold Tp; split_ifs <;> omega
+
+theorem Tp_iterate_mapsTo {p j : ℕ} (hp : p % 2 = 1) (hj : j % 2 = 1) (h1 : 1 ≤ j)
+    (h2 : j + 2 ≤ p) (k : ℕ) :
+    (Tp p)^[k] j % 2 = 1 ∧ 1 ≤ (Tp p)^[k] j ∧ (Tp p)^[k] j + 2 ≤ p := by
+  induction k with
+  | zero => exact ⟨hj, h1, h2⟩
+  | succ k ih =>
+    rw [Function.iterate_succ_apply']; exact Tp_mapsTo hp ih.1 ih.2.1 ih.2.2
+
+theorem Tp_iterate_mod (p j k : ℕ) :
+    (((Tp p)^[k] j : ℕ) : ZMod p) = 2 ^ k * j ∨ (((Tp p)^[k] j : ℕ) : ZMod p) = -(2 ^ k * j) := by
+  have step : ∀ i : ℕ, ((Tp p i : ℕ) : ZMod p) = 2 * i ∨ ((Tp p i : ℕ) : ZMod p) = -(2 * i) := by
+    intro i; unfold Tp; split_ifs with h
+    · right; rw [Nat.cast_sub h]; push_cast; rw [ZMod.natCast_self]; ring
+    · left; rw [Nat.cast_sub (by omega)]; push_cast; rw [ZMod.natCast_self]; ring
+  induction k with
+  | zero => left; simp
+  | succ k ih =>
+    rw [Function.iterate_succ_apply']
+    rcases step ((Tp p)^[k] j) with h | h <;> rcases ih with h' | h'
+    · left; rw [h, h', pow_succ]; ring
+    · right; rw [h, h', pow_succ]; ring
+    · right; rw [h, h', pow_succ]; ring
+    · left; rw [h, h', pow_succ]; ring
+
+/-- **A state returns after `k` steps iff `2^k ≡ ±1 (mod p)`.** -/
+theorem Tp_periodic_iff (hp2 : p ≠ 2) {j : ℕ} (hj : j % 2 = 1) (h1 : 1 ≤ j) (h2 : j + 2 ≤ p)
+    (k : ℕ) : (Tp p)^[k] j = j ↔ PM (2 : ZMod p) k := by
+  have hpodd : p % 2 = 1 := by
+    rcases hp.out.eq_two_or_odd with h | h
+    · exact absurd h hp2
+    · exact h
+  have hj0 : (j : ZMod p) ≠ 0 := by
+    rw [ne_eq, ZMod.natCast_eq_zero_iff]; intro h; have := Nat.le_of_dvd (by omega) h; omega
+  have hju : IsUnit (j : ZMod p) := isUnit_iff_ne_zero.mpr hj0
+  obtain ⟨hyo, hy1, hy2⟩ := Tp_iterate_mapsTo hpodd hj h1 h2 k
+  constructor
+  · intro h
+    rcases Tp_iterate_mod p j k with h' | h' <;> rw [h] at h'
+    · left
+      have e : (2 : ZMod p) ^ k * j = 1 * j := by rw [one_mul]; exact h'.symm
+      exact hju.mul_right_cancel e
+    · right
+      have : (2 : ZMod p) ^ k * j = -1 * j := by rw [← neg_eq_iff_eq_neg.mpr h']; ring
+      exact hju.mul_right_cancel this
+  · intro hpm
+    have hcong : (((Tp p)^[k] j : ℕ) : ZMod p) = j ∨ (((Tp p)^[k] j : ℕ) : ZMod p) = -j := by
+      rcases Tp_iterate_mod p j k with h' | h' <;> rcases hpm with e | e <;> rw [h', e] <;> simp
+    set y := (Tp p)^[k] j
+    rcases hcong with h | h
+    · rw [ZMod.natCast_eq_natCast_iff'] at h
+      rwa [Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)] at h
+    · exfalso
+      have : ((y + j : ℕ) : ZMod p) = 0 := by push_cast; rw [h]; ring
+      rw [ZMod.natCast_eq_zero_iff] at this
+      obtain ⟨c, hc⟩ := this
+      have hc1 : c = 1 := by
+        rcases Nat.lt_or_ge c 2 with hc2 | hc2
+        · interval_cases c <;> omega
+        · nlinarith
+      subst hc1; omega
+
+/-- **Every odd state has cycle length `λ(p)`.** Hence the `(p − 1)/2` odd states
+split into `(p − 1)/(2 λ(p))` cycles of length `λ(p)` (the case `d = p` of the paper's
+Theorem "two"), and there is a single cycle iff `λ(p) = (p − 1)/2`. -/
+theorem Tp_minimalPeriod (hp2 : p ≠ 2) {l : ℕ} (hl : IsLam (2 : ZMod p) l) {j : ℕ}
+    (hj : j % 2 = 1) (h1 : 1 ≤ j) (h2 : j + 2 ≤ p) :
+    Function.minimalPeriod (Tp p) j = l := by
+  obtain ⟨hl0, hlpm, hmin⟩ := hl
+  have hper : Function.IsPeriodicPt (Tp p) l j := (Tp_periodic_iff hp2 hj h1 h2 l).mpr hlpm
+  have hle := hper.minimalPeriod_le hl0
+  have hpos : 0 < Function.minimalPeriod (Tp p) j :=
+    Function.minimalPeriod_pos_of_mem_periodicPts ⟨l, hl0, hper⟩
+  have hmp := (Tp_periodic_iff hp2 hj h1 h2 _).mp
+    (Function.isPeriodicPt_minimalPeriod (Tp p) j)
+  by_contra hne
+  exact hmin _ hpos (lt_of_le_of_ne hle hne) hmp
 
 end NPrime.Kaprekar

@@ -39,3 +39,6 @@ import NPrimeProofs
 #print axioms NPrime.Erdos458.lcmUpto_gap
 #print axioms NPrime.Erdos458.exponent_ge_two
 #print axioms NPrime.Erdos458.erdos458_iff
+#print axioms NPrime.Kaprekar.Tp_iterate_mod
+#print axioms NPrime.Kaprekar.Tp_periodic_iff
+#print axioms NPrime.Kaprekar.Tp_minimalPeriod

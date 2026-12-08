@@ -4,7 +4,7 @@ Lean code: [lean/](../../lean/) · Page: https://nihalsulaiman.com/n-prime/proof
 
 The standard used is formal verification. Each statement below is written in Lean 4 and
 checked by Lean's kernel against Mathlib. CI fails on `sorry`, new axioms or
-`native_decide`. All 39 headline theorems depend only on Lean's three standard axioms.
+`native_decide`. All 42 headline theorems depend only on Lean's three standard axioms.
 One finite check (`five_sixths` in the Erdős file, `11 ≤ p < 100`) is evaluated by the
 kernel itself (`decide +kernel`). It is not run by compiled code.
 
@@ -22,12 +22,12 @@ outside, named. **Not formalised**: why, and what it would need.
 | Entropic time | `W = x^n` histories of `n` jumps among `x + 1` places; `S = k ln W = k n ln x`; Shannon entropy of the uniform history distribution is also `k n ln x` | **Verified** | No gap. |
 | Chakravala | v1.1 route to the exact-middle stop: a middle element with `β²/\|k\| ∈ ℤ[√p]`, `\|k\| < p` has `\|k\| ∈ {1, 2}`; no ties for `p ≡ 3 (mod 4)`; the odd-`C` case is excluded | **Verified (core)** of the v1.1 argument. The mirror condition is a hypothesis there. The unconditional v1.2/v1.3 proof (palindrome + nearest-square singularisation) is **not formalised yet** | **Gap found in v1.1.** The odd-`C` exclusion fails only at `p = 3`: `odd_length_cases` shows `m² − p = K²` with `K² < p` happens only for `(p, K, m) = (3, 1, 2), (5, 2, 3)`. At `p = 3` the chakravala stops at once (`2² − 3 = 1`), so `C(3) = 1`, and v1.1's "every prime `p ≡ 3 (mod 4)`" is false there. Versions 1.2 and 1.3 already restrict the law to `p > 7`, so the current paper is correct. The Lean check confirms that `p = 3` is the only prime `≡ 3 (mod 4)` the old argument missed. |
 | Hodge (H1) | For `p ≥ 5` prime, `m = ps`, all prime factors of `m` at least `p`: the coset characters `α_x` are non-zero, distinct, sum to 0, satisfy `Σ⟨t a_i⟩ = (p+1)m/2` for every unit `t`, contain no pair, and there are exactly `(p+1)!(s−1) = (p+1)!(m−p)/p` ordered ones | **Verified (core)** | No gap. The proof uses only `gcd(s, 2(p−1)(p+1)) = 1`, which is derived from the prime-factor hypothesis. Outside Lean: Shioda's theorem (character with the Hodge condition ⇒ rational Hodge class) and Shioda–Ran (linear subspaces ↔ pair-decomposable characters). Hodge theory is not in Mathlib. |
-| Kaprekar | Two-digit step: `desc − asc = j(B−1)`, digits `j−1`, `B−j`, next `j' = \|B+1−2j\| ≡ ±2j`. Corollary: `λ(p) = (p−1)/2` iff `2` or `−2` is a primitive root mod `p` | **Verified (core)** | No gap. Not formalised: the full orbit count `φ(d)/(2λ(d))` for every divisor `d` (conjugacy to doubling on `(ℤ/d)^×/{±1}`), the `e + 2` step bound, and the GRH density `3A/2`, which rests on Hooley's conditional theorem. |
+| Kaprekar | Two-digit step: `desc − asc = j(B−1)`, digits `j−1`, `B−j`, next `j' = \|B+1−2j\| ≡ ±2j`. For `B + 1 = p` prime: every odd state has cycle length exactly `λ(p)`, so there are `(p−1)/(2λ(p))` cycles. Corollary: `λ(p) = (p−1)/2` iff `2` or `−2` is a primitive root mod `p` | **Verified** for prime `B + 1` (Theorem "two" with `d = p`, and the corollary) | No gap. Not formalised: the general count `φ(d)/(2λ(d))` for composite `B + 1` (divisors `d`, and halving for even `B + 1`), the `e + 2` step bound, and the GRH density `3A/2`, which rests on Hooley's conditional theorem. |
 | Record time | `e^E ≃ 1 + Np` | **Not formalised** | This is an asymptotic law (`E = ln[(N+1)p] + o(1)`) proved through Szegő's limit theorem for Toeplitz matrices, which Mathlib does not have. It is not a finite identity, so it is labelled accordingly. |
 
 ## Next
 
 1. Chakravala v1.2/v1.3 unconditional proof (continued-fraction palindrome and nearest-square singularisation).
-2. Kaprekar orbit count `φ(d)/(2λ(d))` (needs orbit counting for the doubling map on `(ℤ/d)^×/{±1}`).
+2. Kaprekar orbit count `φ(d)/(2λ(d))` for composite `B + 1`.
 3. Chakravala Lemma "bound" (`|k_j| < √d`) and Lemma "mirror step" (algebra in `ℤ[√d]`).
 4. Collatz-family cycle-count conjecture: not provable yet, stays a conjecture.

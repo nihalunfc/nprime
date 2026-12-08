@@ -15,7 +15,7 @@ theorem depends on an axiom other than Lean's standard three (`propext`,
 | `NPrimeProofs/EntropicTime.lean` | entropic-time, Eq. (SCn) | `W = x^n` jump histories; `S = k ln W = k n ln x` (Boltzmann and Shannon forms) |
 | `NPrimeProofs/Chakravala.lean` | chakravala, Thm "middle", Cor. `p ≡ 3 (mod 4)` | v1.1 route: middle norm `\|k\| ∈ {1, 2}`; no ties for `p ≡ 3 (mod 4)`; odd case only at `p = 3, 5` (the `p = 3` exception to v1.1, already fixed in v1.2) |
 | `NPrimeProofs/Hodge.lean` | hodge, Proposition "law" | Coset characters are non-zero, distinct, sum to 0, satisfy the Hodge condition for every unit, have no pairs; there are exactly `(p+1)!(s−1) = (p+1)!(m−p)/p` of them |
-| `NPrimeProofs/Kaprekar.lean` | kaprekar, Thm "two" (step), Cor. "artin" | Step `T(j) = \|B+1−2j\| ≡ ±2j`; `λ(p) = (p−1)/2` iff `2` or `−2` is a primitive root mod `p` |
+| `NPrimeProofs/Kaprekar.lean` | kaprekar, Thm "two" (step), Cor. "artin" | Step `T(j) = \|B+1−2j\| ≡ ±2j`; for prime `B+1 = p` every state has cycle length `λ(p)`; `λ(p) = (p−1)/2` iff `2` or `−2` is a primitive root mod `p` |
 
 What is not formalised, and why, is in [docs/research/PROOFS.md](../docs/research/PROOFS.md).
 
