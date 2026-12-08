@@ -15,6 +15,7 @@
   nprime emergence-theory --out g1/      study G1: general theory of emergence (one nat beyond the parts, hierarchies)
   nprime emergence-hierarchy --out g2/   study G3: hierarchy theorem, oscillator threshold, level budget, mouse brain
   nprime emergent-gravity --out g2/      study G2: does gravity pass the emergence test (tensor networks, SYK, causal sets, RG)
+  nprime gravity-onset --out g4/         study G4: where geometry really switches on (quenched and hyperbolic tensor networks)
   nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
   nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
@@ -424,6 +425,13 @@ def main(argv=None):
     egp = sub.add_parser("emergent-gravity-paper", help="numbers and figures for the G2 section of the G1 paper")
     egp.add_argument("--results", default="docs/results/G2_emergent_gravity.json")
     egp.add_argument("--out", default="docs/paper/emergence-theory")
+    go = sub.add_parser("gravity-onset", help="study G4: quenched and hyperbolic random tensor networks, true geometry threshold")
+    go.add_argument("--out", default="gravity_onset")
+    go.add_argument("--quick", action="store_true", help="small sizes (about a minute), for CI")
+    go.add_argument("--procs", type=int, default=None, help="worker processes (default: up to 4)")
+    gop = sub.add_parser("gravity-onset-figures", help="figures for study G4")
+    gop.add_argument("--results", default="docs/results/G4_gravity_onset.json")
+    gop.add_argument("--out", default="docs/figures/gravity-onset")
     er = sub.add_parser("emergence-real", help="test the emergence onset rule on public data (fireflies, neurons)")
     er.add_argument("--cache", default="emergence_data", help="download cache (never commit it)")
     er.add_argument("--out", default="emergence_real")
@@ -1068,6 +1076,13 @@ def main(argv=None):
         from . import emergent_gravity as EG
         EG.run(args.out, quick=args.quick, cache=args.cache)
         print(args.out + "/results.json")
+    elif args.cmd == "gravity-onset":
+        from . import gravity_onset as GO
+        GO.run(args.out, quick=args.quick, procs=args.procs)
+        print(args.out + "/results.json")
+    elif args.cmd == "gravity-onset-figures":
+        from . import paper_gravity_onset as GOP
+        print(GOP.build(args.results, args.out))
     elif args.cmd == "emergent-gravity-paper":
         from . import paper_emergent_gravity as EGP
         EGP.build(args.results, args.out)
