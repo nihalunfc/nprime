@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.8)  8 DEC 2026 20:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.8)  8 DEC 2026 20:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -662,12 +662,12 @@ ML/lmm/m/it/10.95 C\OT1/lmr/m/n/10.95 (\OML/lmm/m/it/10.95 ^^^[]\OT1/lmr/m/n/10
 OT1/lmr/m/n/10.95 )\OMS/lmsy/m/n/10.95 g$\T1/lmr/m/it/10.95 . 
  []
 
-<figs/g1_ledger.pdf, id=215, 375.804pt x 216.81pt>
+[4]
+<figs/g1_ledger.pdf, id=227, 375.804pt x 216.81pt>
 File: figs/g1_ledger.pdf Graphic file (type pdf)
 <use figs/g1_ledger.pdf>
 Package pdftex.def Info: figs/g1_ledger.pdf  used on input line 145.
 (pdftex.def)             Requested size: 285.77744pt x 164.87985pt.
-[4]
 <figs/g1_grades.pdf, id=228, 520.34402pt x 216.81pt>
 File: figs/g1_grades.pdf Graphic file (type pdf)
 <use figs/g1_grades.pdf>
@@ -733,12 +733,28 @@ File: figs/g3_levels.pdf Graphic file (type pdf)
 Package pdftex.def Info: figs/g3_levels.pdf  used on input line 126.
 (pdftex.def)             Requested size: 460.935pt x 168.1828pt.
  [12 <./figs/g3_oscillators.pdf>] [13 <./figs/g3_levels.pdf>]
-<figs/g3_brain.pdf, id=993, 520.34402pt x 216.81pt>
+Overfull \hbox (39.17491pt too wide) in paragraph at lines 140--141
+\T1/lmr/m/n/10.95 were com-mit-ted to the repos-i-tory be-fore any data were bi
+nned (\T1/lmtt/m/n/10.95 docs/research/BRAIN_ONSET_PREREG.md\T1/lmr/m/n/10.95 ;
+
+ []
+
+<figs/g4_states.pdf, id=995, 794.97pt x 245.718pt>
+File: figs/g4_states.pdf Graphic file (type pdf)
+<use figs/g4_states.pdf>
+Package pdftex.def Info: figs/g4_states.pdf  used on input line 144.
+(pdftex.def)             Requested size: 460.935pt x 142.47528pt.
+<figs/g4_induction.pdf, id=996, 794.97pt x 274.626pt>
+File: figs/g4_induction.pdf Graphic file (type pdf)
+<use figs/g4_induction.pdf>
+Package pdftex.def Info: figs/g4_induction.pdf  used on input line 145.
+(pdftex.def)             Requested size: 460.935pt x 159.23709pt.
+<figs/g3_brain.pdf, id=997, 520.34402pt x 216.81pt>
 File: figs/g3_brain.pdf Graphic file (type pdf)
 <use figs/g3_brain.pdf>
-Package pdftex.def Info: figs/g3_brain.pdf  used on input line 142.
+Package pdftex.def Info: figs/g3_brain.pdf  used on input line 151.
 (pdftex.def)             Requested size: 460.935pt x 192.06706pt.
-)
+[14])
 Overfull \hbox (7.2128pt too wide) in paragraph at lines 220--220
 []|\T1/lmr/m/n/9 Confidence| 
  []
@@ -934,33 +950,33 @@ Overfull \hbox (9.01132pt too wide) in paragraph at lines 220--220
 []|\T1/lmr/m/n/9 Speculative| 
  []
 
-[14 <./figs/g3_brain.pdf>] (./gravity.tex [15] [16]
-<figs/grav_tensor.pdf, id=1180, 758.835pt x 231.26399pt>
+(./gravity.tex [15 <./figs/g4_states.pdf> <./figs/g4_induction.pdf>] [16]
+[17 <./figs/g3_brain.pdf>]
+<figs/grav_tensor.pdf, id=1317, 758.835pt x 231.26399pt>
 File: figs/grav_tensor.pdf Graphic file (type pdf)
 <use figs/grav_tensor.pdf>
 Package pdftex.def Info: figs/grav_tensor.pdf  used on input line 32.
 (pdftex.def)             Requested size: 460.935pt x 140.47798pt.
- [17 <./figs/grav_tensor.pdf>]
-<figs/grav_syk.pdf, id=1307, 614.295pt x 231.26399pt>
+ [18 <./figs/grav_tensor.pdf>]
+<figs/grav_syk.pdf, id=1442, 614.295pt x 231.26399pt>
 File: figs/grav_syk.pdf Graphic file (type pdf)
 <use figs/grav_syk.pdf>
 Package pdftex.def Info: figs/grav_syk.pdf  used on input line 48.
 (pdftex.def)             Requested size: 391.79755pt x 147.50029pt.
- [18 <./figs/grav_syk.pdf>]
+ [19 <./figs/grav_syk.pdf>]
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 6
 8.
  (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-<figs/grav_causal_constants.pdf, id=1424, 614.295pt x 231.26399pt>
+<figs/grav_causal_constants.pdf, id=1561, 614.295pt x 231.26399pt>
 File: figs/grav_causal_constants.pdf Graphic file (type pdf)
 <use figs/grav_causal_constants.pdf>
 Package pdftex.def Info: figs/grav_causal_constants.pdf  used on input line 77.
 
 (pdftex.def)             Requested size: 391.79755pt x 147.50029pt.
-)
-[19{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc} <./figs/grav_causal_constan
-ts.pdf>]
+) [20{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc} <./figs/grav_causal_const
+ants.pdf>]
 Overfull \hbox (12.85461pt too wide) in paragraph at lines 236--237
 \T1/lmtt/m/n/10.95 emergence-hierarchy-paper \T1/lmr/m/n/10.95 (re-sults \T1/lm
 tt/m/n/10.95 docs/results/G3_emergence_hierarchy.json\T1/lmr/m/n/10.95 ). Sec-t
@@ -981,7 +997,7 @@ Overfull \hbox (12.66074pt too wide) in paragraph at lines 236--237
 res come from \T1/lmtt/m/n/10.95 nprime emergence-theory
  []
 
-[20] [21] [22] [23] (./main.aux)
+[21] [22] [23] [24] [25] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -990,13 +1006,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 5C389FD4DF690CC2997F0C185CBB7108;4534.
  ) 
 Here is how much of TeX's memory you used:
- 14336 strings out of 476106
- 223993 string characters out of 5793933
- 1954975 words of memory out of 5000000
- 35922 multiletter control sequences out of 15000+600000
+ 14359 strings out of 476106
+ 224525 string characters out of 5793933
+ 1952975 words of memory out of 5000000
+ 35940 multiletter control sequences out of 15000+600000
  684016 words of font info for 115 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,13n,79p,3385b,778s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,13n,79p,3721b,870s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></u
 sr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/p
@@ -1016,10 +1032,10 @@ public/lm/lmsy7.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/sha
 re/texmf/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/l
 m/lmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols
 /msbm10.pfb>
-Output written on main.pdf (23 pages, 854157 bytes).
+Output written on main.pdf (25 pages, 942505 bytes).
 PDF statistics:
- 1736 PDF objects out of 2073 (max. 8388607)
- 862 compressed objects within 9 object streams
- 180 named destinations out of 1000 (max. 500000)
- 216 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1880 PDF objects out of 2073 (max. 8388607)
+ 895 compressed objects within 9 object streams
+ 185 named destinations out of 1000 (max. 500000)
+ 226 words of extra memory for PDF output out of 10000 (max. 10000000)
 
