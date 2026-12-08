@@ -92,6 +92,47 @@ def main(argv=None):
     qp = sub.add_parser("quantity-paper", help="figures, numbers.tex and table.tex for the Q1 paper from its results.json")
     qp.add_argument("--results", default="docs/results/Q1_quantity_of_time.json")
     qp.add_argument("--out", default="docs/paper/quantity-of-time")
+    ip = sub.add_parser("instant-price", help="study Q1c: the entropy price of each distinguishable instant (frontier, optimal clocks, Landauer reset)")
+    ip.add_argument("--out", default="instant_price")
+    ip.add_argument("--quick", action="store_true", help="small grids (CI check)")
+    ip.add_argument("--paper", default=None, help="also write price_numbers.tex and figs/fig7_making.pdf into this paper folder")
+    me = sub.add_parser("maxent-primes", help="study ME1: are the primes a lowest-entropy structure? primes vs maximum-entropy sieve sequences")
+    me.add_argument("--out", default="maxent_primes")
+    me.add_argument("--quick", action="store_true")
+    qc = sub.add_parser("clocks", help="study Q1 experiment: quantity of time in real clocks (caesium, GPS, quartz) and kinesin-1 MINFLUX data vs the TUR ceiling")
+    qc.add_argument("--out", default="clocks")
+    qc.add_argument("--quick", action="store_true", help="fewer bootstrap samples")
+    qc.add_argument("--skip-kinesin", action="store_true", help="clocks only (no Zenodo download)")
+    qq = sub.add_parser("qclock", help="study Q1c: quantity of time for quantum clocks (ceiling, ideal clock, Page-Wootters deficit)")
+    qq.add_argument("--out", default="qclock")
+    qq.add_argument("--quick", action="store_true", help="small sizes (CI check)")
+    oc = sub.add_parser("optclock", help="study Q1 (optimal clock): are the primes the optimal clock? comparison sequences, time-entropy frontier, e^(gamma-1) universality")
+    oc.add_argument("--out", default="optclock")
+    oc.add_argument("--quick", action="store_true", help="small sizes, about 20 s (CI check)")
+    op = sub.add_parser("optclock-paper", help="figure, optclock_numbers.tex and optclock_table.tex for the Q1 paper")
+    op.add_argument("--results", default="docs/results/Q1_optimal_clock.json")
+    op.add_argument("--out", default="docs/paper/quantity-of-time")
+    pcl = sub.add_parser("primeclock", help="study Q1b: rate of the prime clock N_T/pi -> e^(gamma-1), bounds, whole history and windows")
+    pcl.add_argument("--out", default="primeclock")
+    pcl.add_argument("--quick", action="store_true")
+    pcl.add_argument("--N", type=_num, default=None, help="whole-history limit (default 1e12; quick 1e8)")
+    pcl.add_argument("--whole-json", default=None, help="reuse a saved whole-history pass")
+    pcf = sub.add_parser("primeclock-paper", help="figure and numbers for the prime-clock rate section of the Q1 paper")
+    pcf.add_argument("--results", default="docs/results/Q1b_prime_clock_rate.json")
+    pcf.add_argument("--out", default="docs/paper/quantity-of-time")
+    # study QU (quantum uncertainty, entropy, memory, light cone): section of the flagship paper
+    qu = sub.add_parser("uncertainty", help="study QU: entropic uncertainty, quantum memory and the time count, N-qubit clocks, light cone")
+    qu.add_argument("--out", default="uncertainty")
+    qu.add_argument("--quick", action="store_true", help="small sizes, a few seconds (CI check)")
+    qup = sub.add_parser("uncertainty-paper", help="figure 6 and numbers_uncertainty.tex for the flagship paper")
+    qup.add_argument("--results", default="docs/results/QU_quantum_uncertainty.json")
+    qup.add_argument("--out", default="docs/paper/quantity-of-time")
+    ot = sub.add_parser("onset-theorem", help="study Q1 onset: the one-nat onset rule beyond Gaussian (Curie-Weiss limit, exp-family identity, first-order Potts)")
+    ot.add_argument("--out", default="onset_theorem")
+    ot.add_argument("--quick", action="store_true", help="small sizes, a few seconds (CI check)")
+    op = sub.add_parser("onset-theorem-paper", help="figure 5 and numbers_onset.tex for the Q1 paper supplement")
+    op.add_argument("--results", default="docs/results/Q1_onset_theorem.json")
+    op.add_argument("--out", default="docs/paper/quantity-of-time")
     # study T3, origin of time (motion vs entropy), companion to Q1
     og = sub.add_parser("origin", help="study T3: does motion make time? order, duration, direction, Janus point, local vs global time")
     og.add_argument("--out", default="origin")
@@ -173,6 +214,14 @@ def main(argv=None):
     co.add_argument("--quick", action="store_true", help="BAO+CMB only, short chains (no 33 MB download)")
     co.add_argument("--steps", type=int, default=None)
     co.add_argument("--figs-only", action="store_true", help="redo the entropy ledger and figures from saved results")
+    co2 = sub.add_parser("cosmo-opt", help="study C2: the universe as an entropy optimisation (replicator / Fisher-Rao flow, Price test of q(z), entropy ledger, causal-entropic Lambda) from C1 chains")
+    co2.add_argument("--chains", default=None, help="chains.npz written by nprime cosmo (omit with --quick)")
+    co2.add_argument("--out", default="cosmo_opt")
+    co2.add_argument("--quick", action="store_true", help="short BAO+CMB chains, no download (CI)")
+    co2.add_argument("--no-figs", action="store_true")
+    co2p = sub.add_parser("cosmo-opt-paper", help="vector figures for the C2 paper (docs/paper/entropy-optimisation)")
+    co2p.add_argument("--results", default="cosmo_opt", help="folder written by nprime cosmo-opt")
+    co2p.add_argument("--out", default="docs/paper/entropy-optimisation/figs")
     cp_ = sub.add_parser("cosmo-paper", help="vector figures and LaTeX tables for the C1 paper (docs/paper/cosmology)")
     cp_.add_argument("--results", default="docs/results/C1_cosmology.json")
     cp_.add_argument("--chains", default="cosmo/chains.npz", help="chains.npz written by nprime cosmo")
@@ -405,14 +454,63 @@ def main(argv=None):
         from .quantity import run as _qrun
         _qrun(args.out, quick=args.quick)
         return
+    if args.cmd == "clocks":
+        from .clockdata import run as _crun
+        _crun(args.out, quick=args.quick, skip_kinesin=args.skip_kinesin)
+        return
     if args.cmd == "time-second-law":
         from .second_law import run as _slrun
         _slrun(args.out, quick=args.quick, paper=args.paper)
+        return
+    if args.cmd == "qclock":
+        from .quantum_clock import run as _qcrun
+        _qcrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "optclock":
+        from .optclock import run as _ocrun
+        _ocrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "optclock-paper":
+        from .paper_optclock import make as _ocmake
+        print(_ocmake(args.results, args.out))
+        return
+    if args.cmd == "primeclock":
+        from .primeclock import run as _pcrun
+        r = _pcrun(args.out, quick=args.quick, N=args.N, whole_json=args.whole_json)
+        print(f"done in {r['seconds']:.0f} s -> {args.out}/results.json")
+        return
+    if args.cmd == "primeclock-paper":
+        from .paper_primeclock import make as _pcmake
+        print(_pcmake(args.results, args.out))
         return
     if args.cmd == "quantity-paper":
         from .paper_quantity import make as _qmake
         print(_qmake(args.results, args.out))
         return
+    if args.cmd == "instant-price":
+        from .instant_price import run as _iprun, write_tex as _ipw
+        r = _iprun(args.out, quick=args.quick)
+        if args.paper:
+            print(_ipw(r, args.paper))
+        return
+    if args.cmd == "maxent-primes":
+        from .maxent_primes import run as _merun
+        _merun(args.out, quick=args.quick)
+        return
+    if args.cmd == "uncertainty":
+        from .quantum_uncertainty import run as _urun
+        _urun(args.out, quick=args.quick)
+        return
+    if args.cmd == "uncertainty-paper":
+        from .paper_uncertainty import make as _umake
+        print(_umake(args.results, args.out))
+    if args.cmd == "onset-theorem":
+        from .onset_theorem import run as _otrun
+        _otrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "onset-theorem-paper":
+        from .onset_theorem_figs import make as _otmake
+        print(_otmake(args.results, args.out))
     if args.cmd == "origin":
         from .origin import run as _orun
         _orun(args.out, quick=args.quick)
@@ -539,6 +637,17 @@ def main(argv=None):
         for p in CF.make_all(args.out):
             print(p)
         print(f"cosmo.json in {args.out}/")
+    elif args.cmd == "cosmo-opt":
+        from . import cosmo_opt as CO2
+        R = CO2.run(args.out, chains_path=args.chains, quick=args.quick or args.chains is None)
+        if not args.no_figs:
+            from . import cosmo_opt_figs as CF2
+            for p in CF2.make_all(args.out):
+                print(p)
+        print(f"results.json in {args.out}/  [{R['seconds']} s]")
+    elif args.cmd == "cosmo-opt-paper":
+        from . import cosmo_opt_figs as CF2
+        print(CF2.paper_figs(args.results, args.out))
     elif args.cmd == "cosmo-paper":
         from . import cosmo_figs as CF
         print(CF.paper_figs(args.results, args.chains, args.out))

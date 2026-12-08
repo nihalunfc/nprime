@@ -1,0 +1,20 @@
+name: instant-price (Q1c)
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  q1c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_instant_price.py
+      - name: Study Q1c and ME1 quick runs
+        run: |
+          nprime instant-price --quick --out /tmp/q1b --paper /tmp/q1bp
+          nprime maxent-primes --quick --out /tmp/me1

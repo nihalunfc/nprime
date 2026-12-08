@@ -1,0 +1,44 @@
+% v1.4: the price of making an instant (generated numbers in price_numbers.tex, from nprime instant-price)
+\section{The price of making an instant}\label{sec:making}
+
+Theorem~\ref{thm:price} prices the instants a clock \emph{loses}. Here I price the instants it \emph{makes}. Laws L1 and L2 say how $\NT$ grows with entropy for a given kind of memory; the converse question is what is the least entropy a physical clock must produce to tell $\NT$ instants apart, and what does one more instant cost? A clock is a Markov jump process with local detailed balance, started in a fixed state; all its memory is part of its state $X_t$. $\Sigma$ is the total entropy produced over the history (medium plus the clock's own Shannon entropy) and $A$ the number of jumps.
+
+\paragraph{A universal function.} In the long-history regime a current is Gaussian with mean $Jt$ and variance $2Dt$. Rescaling time to $s=t/T$ and the count by $\sqrt{2DT}$ shows that $\NT$ depends on one number only:
+\begin{equation}
+\NT=F(\lambda),\qquad \lambda^2=\frac{J^2T}{2D},\qquad F(\lambda)=\exp I(s;Y),\ \ s\sim U[0,1],\ Y\mid s\sim\mathcal N(\lambda s,s).\label{eq:Fmake}
+\end{equation}
+$F$ is computed by quadrature: $F(0)=\FzeroP$, which is exactly the unbiased-counter constant of law L0, and $F(\lambda)=\lambda/\sqrt{2\pi}+c$ with $c\approx\FOffset$ for $\lambda\ge50$, which is law L1 with its first correction. Exact lattice walks ($A=30$ to $10^4$, bias $0.02$ to $0.9$) agree with $F$ to within $\WalkDev\%$ and never exceed it by more than $\WalkOver\%$ (Fig.~\ref{fig:making}b). \lab{Exact reduction in the Gaussian regime; $F$ numerical}
+
+\begin{theorem}[Price frontier for steady clocks]\label{thm:makefrontier}
+For a clock whose readout is a current of a steady Markov process, in the Gaussian regime,
+\begin{equation}
+\Sigma\ \ge\ \Sigma^*(\NT,A)=2A\,u\,\operatorname{artanh}u,\quad u=\frac{F^{-1}(\NT)}{\sqrt A},\qquad\text{so}\quad \Sigma\ \ge\ 2\,F^{-1}(\NT)^2\ \simeq\ 4\pi\,(\NT-c)^2 .\label{eq:frontiermake}
+\end{equation}
+Equality holds for the uniformly biased walk (equivalently, a uniform ring clock) at every bias, and the activity-free minimum is reached only as the drive goes to zero and the clock runs infinitely slowly. With several currents the same bound holds asymptotically, $\Sigma\ge4\pi\NT^2(1+o(1))$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+$F$ increases with $\lambda$. The unified thermodynamic--kinetic uncertainty relation~\citep{Vo2022} bounds the precision of any current, $\lambda^2=J^2T^2/\mathrm{Var}\le\Sigma^2/[4A\,f(\Sigma/2A)^2]$ with $f$ the inverse of $x\tanh x$; solving for $\Sigma$ with $\lambda=F^{-1}(\NT)$ gives Eq.~\eqref{eq:frontiermake}. For the walk with rates $(1\pm u)/2$, $\Sigma=2Au\operatorname{artanh}u$ and $\lambda^2=Au^2$, which is equality (also noted in Ref.~\citep{Vo2022}). For several currents the multidimensional uncertainty relation~\citep{Dechant2019} bounds $J^{\mathsf T}D^{-1}J$ by $\sigma$, and the Clarke--Barron expansion gives $\NT=\lambda/\sqrt{2\pi}\,(1+o(1))$ whatever the number of currents.
+\end{proof}
+
+The price of time is therefore quadratic. The second distinguishable instant costs $\PriceTwo$ nats (the weakly driven counters of Sec.~\ref{sec:emergence} reached $\NT=2$ at about $\SigmaTwo$, on this frontier), the third $\PriceThree$, the tenth $\PriceTen$; one more instant at $\NT=10$ costs $\MargTen$ nats, and in general about $8\pi\NT$ (Fig.~\ref{fig:making}c). $\RingCount$ ring clocks with random rates on 2 to 5 states, computed exactly with their internal state and winding count, lie $\RingMin$ to $\RingMax$ times above the frontier at their own activity. \lab{Theorem in the Gaussian regime (proven from the TKUR); exact checks}
+
+\paragraph{Relaxing clocks.} A clock need not be steady. An hourglass, $n_0$ particles leaving a box and returning with a Boltzmann factor $e^{-a}$, reads time from how many have left, and spends its entropy early. The finite-time uncertainty relation for arbitrary initial states~\citep{LiuGongUeda2020}, $(t\,\partial_t\langle J\rangle)^2/\mathrm{Var}\,J_t\le\Sigma_t/2$, with the Clarke--Barron expansion gives
+\begin{equation}
+\NT\ \le\ \sqrt{\frac{e}{4\pi}}\;\exp\!\Bigl(\tfrac12\,\E_t\ln\Sigma_t\Bigr)\ \le\ \sqrt{\frac{e\,\Sigma}{4\pi}}\qquad(\NT\gg1),\label{eq:transientmake}
+\end{equation}
+which reduces to $\sqrt{\Sigma/4\pi}$ when $\Sigma_t\propto t$. Front-loading the entropy can therefore lower the quadratic constant from $4\pi$ to $4\pi/e=4.62$ at most. The exact hourglass does not reach this: as $n_0\to\infty$ its best constant is $\HourConst$, above $4\pi$. For the first few instants, where Gaussian asymptotics fail, it does beat the steady frontier, by up to a factor $\HourMinRatio$: with $n_0=\HourTwoN$ particles it reaches $\NT=\HourTwoNT$ for $\HourTwo$ nats. \lab{Asymptotic bound (conditional on Gaussian fluctuations); exact hourglass}
+
+\paragraph{Resetting: Landauer is cheap.} Theorem~\ref{thm:price} charges at least one nat of dissipation, and $\kB T_{\rm b}$ of heat, per nat of $\ln\NT$ that a stretch forgets. Forgetting on purpose is cheaper still. A clock that is to be used again must be returned to its start from the state in which it is read, which is distributed as $\bar X$, the state at a uniformly random instant. By Landauer's principle~\citep{Landauer1961} this dissipates at least
+\begin{equation}
+\Sigma_{\rm reset}\ \ge\ H(\bar X)=\ln\NT+\E_tH(X_t)\ \ge\ \ln\NT,\label{eq:resetmake}
+\end{equation}
+since $\ln\NT=I(t;X_t)=H(\bar X)-\E_tH(X_t)$. Equality needs $X_t$ to be certain at every instant: complete records. For quantum records the minimum erasure heat of record time~\citep{Sulaiman2026b}, $\kB T$ times the registers' von Neumann entropy, is exactly $E=\ln e^E$: Page--Wootters records sit on the Landauer floor. Decohered classical records cost more by $\E_tH(X_t)$ (for records of strength $p$, $Nh(p)/2$), and the entropic-time cavity, which writes $\ln x$ nats of place with each tick, costs $n\ln x$ against the floor $\ln(n+1)$. For the optimal counter the reset cost stays logarithmic: at $\NT=\ResetCounterNT$ it needs $\ResetCounter$ nats to reset (floor $\ResetCounterLn$) after $\ResetCounterSigma$ nats spent ticking. \lab{Proven (Landauer, Holevo); exact checks}
+
+\paragraph{Reading.} The two costs differ by an order of growth. Remembering $\NT$ instants costs as little as $\ln\NT$; producing them by thermal ticking costs at least $(4\pi/e)\NT^2$, and $4\pi\NT^2$ for a steady clock. The record law L2 ($\NT\propto S$) is not a way round this: it presumes ticks that are already exact, and in a classical thermal clock exact ticks are what cost entropy. Coherent quantum clocks are known to escape the uncertainty relations (Sec.~\ref{sec:quantum}), with precision growing exponentially in the entropy per tick~\citep{Meier2025}; if that scaling holds for whole histories, $\NT$ instants could cost of order $\NT\ln\NT$, between the classical price and the Landauer floor. This is the quantitative content of the statement that time is bought with entropy: every distinguishable instant of a classical clock has a price, the price rises with each instant, and almost all of it is paid in making the instants, not in keeping them. \lab{Quantum remark speculative}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig7_making.pdf}
+\caption{The price of making an instant. (a) Entropy produced against distinguishable instants: the steady frontier $2F^{-1}(\NT)^2$ (black), its asymptote $4\pi\NT^2$ (dotted), the transient bound $(4\pi/e)\NT^2$ (dashed), the Landauer reset floor $\ln\NT$ (green), and exact clocks: biased walks, random ring clocks and hourglasses. (b) Exact walks and ring clocks against the frontier at their own activity, $\Sigma/\Sigma^*(\NT,A)$. (c) The marginal price of one more instant: about $8\pi\NT$ nats to make it, $1/\NT$ to remember it.}
+\label{fig:making}
+\end{figure}

@@ -99,3 +99,6 @@ jobs:
       - run: pytest -q tests/test_cosmo.py
       - name: cosmology study C1 (BAO+CMB only, short chains)
         run: nprime cosmo --quick --steps 600 --out /tmp/co
+      - run: pytest -q tests/test_cosmo_opt.py
+      - name: entropy-optimisation study C2 (quick BAO+CMB chains)
+        run: nprime cosmo-opt --quick --out /tmp/co2
