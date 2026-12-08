@@ -1,8 +1,8 @@
-# Study G4: where does geometry really switch on?
+# Study G2b: where does geometry really switch on?
 
 Follow-up to study G2 (`nprime emergent-gravity`, Sec. 13 of the emergence-theory paper). Code:
 `nprime/gravity_onset.py`, `nprime gravity-onset --out DIR` (about 70 minutes on four cores; `--quick`
-for CI), figures `nprime gravity-onset-figures`. All numbers: `G4_gravity_onset.json`.
+for CI), figures `nprime gravity-onset-figures`. All numbers: `G2b_gravity_onset.json`.
 
 G2 found that in the averaged (annealed, Rényi-2) random tensor network on a flat square lattice, a
 Ryu–Takayanagi area law switches on at bond dimension 1 + √2. Two things were open: networks sampled

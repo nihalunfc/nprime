@@ -4,7 +4,7 @@ on:
     branches: [main]
   pull_request:
 jobs:
-  g4:
+  g2b:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -14,7 +14,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -e .[dev]
       - run: pytest -q tests/test_gravity_onset.py
-      - name: Study G4 quick run and figures
+      - name: Study G2b quick run and figures
         run: |
-          nprime gravity-onset --quick --out /tmp/g4
-          nprime gravity-onset-figures --results /tmp/g4/results.json --out /tmp/g4f
+          nprime gravity-onset --quick --out /tmp/g2b
+          nprime gravity-onset-figures --results /tmp/g2b/results.json --out /tmp/g2bf

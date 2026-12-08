@@ -1,4 +1,4 @@
-"""Figures and a numbers summary for study G4 (quenched and curved random tensor networks)."""
+"""Figures and a numbers summary for study G2b (quenched and curved random tensor networks)."""
 from __future__ import annotations
 
 import json
@@ -131,8 +131,8 @@ def build(results, out):
     with open(results) as fh:
         r = json.load(fh)
     os.makedirs(out, exist_ok=True)
-    fig_threshold(r, os.path.join(out, "g4_threshold.png"))
-    fig_grade(r, os.path.join(out, "g4_grade.png"))
-    with open(os.path.join(out, "g4_summary.json"), "w") as fh:
+    fig_threshold(r, os.path.join(out, "g2b_threshold.png"))
+    fig_grade(r, os.path.join(out, "g2b_grade.png"))
+    with open(os.path.join(out, "g2b_summary.json"), "w") as fh:
         json.dump(summary(r), fh, indent=1)
     return out

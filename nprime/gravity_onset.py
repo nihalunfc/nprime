@@ -1,4 +1,4 @@
-"""Study G4: where does geometry really switch on? Quenched and curved random tensor networks.
+"""Study G2b: where does geometry really switch on? Quenched and curved random tensor networks.
 
 Follow-up to study G2 (nprime/emergent_gravity.py, Sec. 13 of the emergence paper). G2 found that in
 the ANNEALED (Renyi-2 averaged) random tensor network (RTN) on a flat square lattice, a Ryu-Takayanagi
@@ -790,7 +790,7 @@ def run(out="gravity_onset", quick=False, procs=None, only=None):
     os.makedirs(out, exist_ok=True)
     procs = procs or min(4, os.cpu_count() or 1)
     t0 = time.time()
-    res = dict(study="G4 gravity onset: quenched and curved random tensor networks", quick=quick)
+    res = dict(study="G2b gravity onset: quenched and curved random tensor networks", quick=quick)
     path = os.path.join(out, "results.json")
     if only and os.path.exists(path):
         with open(path) as fh:
