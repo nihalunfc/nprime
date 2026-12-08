@@ -40,3 +40,11 @@ Written and committed **before any spike train from the sleep data sets was binn
 ## Verdicts
 
 Sleep part: **supported** if S2, S4, S5 and S6 pass; **partly** if S4 or S6 passes; else **not supported**. Time part: the hypothesis "time tracks entropy in the brain" is **supported** if T3 passes, **contradicted** if ρ(ln N_T, σ) < 0 with p < 0.05, otherwise **undecided**. T1, T2, T4 reported with pass/fail.
+
+## Amendment A1 (4:12 PM ET, after fetching the files and listing their contents, before any statistic)
+
+Fetching showed three facts about the files that the plan did not anticipate. Decided before any spike train was binned:
+
+1. **DANDI:000061 has two file layouts.** Rat11 files hold areas in `units/location` and states in `processing/behavior/states`; Rat08–Rat10 files hold areas in `units/region` and two scorings, `sleep_states` (sws/Rem/drowsy/wake) and `sleep_states_buzcode` (WAKE/NREM/REM). We use `sleep_states_buzcode`, the lab's standard scoring with the same three states as the other files. Units labelled `unknown` (and mixed labels such as `bla/blv`) are not an area; mixed labels are kept as their own label and simply rarely reach 20 units.
+2. **Files without scored states** (four 001695 files and three others) are skipped. 39 sessions remain: 24 rat (000061) and 15 mouse (001695).
+3. **Isoflurane time count.** DANDI:000458 has electrical pulses every ~4 s in both the awake and the anaesthetised blocks, so 60 s pulse-free stretches barely exist. For the time count there, stretches are 60 s of *pulse-free bins* (the G4 exclusion window, bins kept in time order and joined); instants are 100 consecutive kept bins. Awake and isoflurane are treated identically.
