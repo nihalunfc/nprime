@@ -1,6 +1,6 @@
-"""Figure, numbers and table for the 'optimal clock' section (study Q1b) of the Q1 paper.
+"""Figure, numbers and table for the 'optimal clock' section (study Q1, optimal clock) of the Q1 paper.
 
-`nprime optclock-paper --results docs/results/Q1b_optimal_clock.json --out docs/paper/quantity-of-time`
+`nprime optclock-paper --results docs/results/Q1_optimal_clock.json --out docs/paper/quantity-of-time`
 writes figs/fig5_optclock.(pdf|png), optclock_numbers.tex and optclock_table.tex.
 """
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""Study Q1b: are the primes the optimal clock?
+"""Study Q1 optimal clock: are the primes the optimal clock?
 
 The flagship paper (study Q1, law L3) found that the primes, read as a clock (t uniform on
 [2, N], the reading is which primes are <= t), carry N_T = exp I(t; reading) distinguishable
@@ -475,7 +475,7 @@ def exp_gallagher_limit(Ls=(20, 50, 100, 300, 1000, 3000, 10000)):
 def run(out="optclock", quick=False, log=print):
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
-    res = dict(study="Q1b optimal clock", quick=quick, started=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    res = dict(study="Q1 optimal clock", quick=quick, started=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     log("C3 continuum frontier")
     res["continuum"] = continuum_frontier(n=40001 if quick else 400001)
     c = res["continuum"]

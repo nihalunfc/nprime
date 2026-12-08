@@ -31,7 +31,7 @@
 
 \title{How much time is there?\\[4pt]\large Counting distinguishable instants in clocks, emergent systems and the primes}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (draft v1.2)}
+\date{December 2026 \quad (draft v1.3)}
 
 \begin{document}
 \maketitle
@@ -267,7 +267,7 @@ For the unbiased counter, $K_t$ has mean 0 and variance $At/T$; in the continuum
 \end{table}
 
 \section{Optimal clock}
-\paragraph{Sequences.} All sequences up to $N$: primes (segmented sieve); Cram\'er, $n\ge3$ kept with probability $1/\ln n$; Cram\'er with parity, odd $n$ with probability $2/\ln n$; Granville's model, $n$ prime to $P=30030$ with probability $\min(1,P/\varphi(P)\ln n)$; Hawkins' sieve, each survivor $P_k$ removing every later survivor with probability $1/P_k$ (geometric skipping); lucky and ludic numbers by exact deletion with a Fenwick tree (checked against OEIS A000959 and A003309; computed to $10^7$); Beurling $\mathrm{li}^{-1}(k)$ (real) and the greedy admissible set. Five seeds for random sequences. Frontier: Gibbs law solved by nested bisection on the even lattice to $30L$ (or $80\mu$); continuum quantities on a logarithmic grid of $4\times10^5$ points, checked against $1-\gamma$ and $\pi^2/3-3$ to $10^{-9}$. Code: \texttt{nprime optclock}, results \texttt{docs/results/Q1b\_optimal\_clock.json}.
+\paragraph{Sequences.} All sequences up to $N$: primes (segmented sieve); Cram\'er, $n\ge3$ kept with probability $1/\ln n$; Cram\'er with parity, odd $n$ with probability $2/\ln n$; Granville's model, $n$ prime to $P=30030$ with probability $\min(1,P/\varphi(P)\ln n)$; Hawkins' sieve, each survivor $P_k$ removing every later survivor with probability $1/P_k$ (geometric skipping); lucky and ludic numbers by exact deletion with a Fenwick tree (checked against OEIS A000959 and A003309; computed to $10^7$); Beurling $\mathrm{li}^{-1}(k)$ (real) and the greedy admissible set. Five seeds for random sequences. Frontier: Gibbs law solved by nested bisection on the even lattice to $30L$ (or $80\mu$); continuum quantities on a logarithmic grid of $4\times10^5$ points, checked against $1-\gamma$ and $\pi^2/3-3$ to $10^{-9}$. Code: \texttt{nprime optclock}, results \texttt{docs/results/Q1\_optimal\_clock.json}.
 
 \begin{table}[h]\centering\small
 \caption{$r=\NT/\#\text{ticks}$ for sequences of the primes' density at the same height (mean $\pm$ s.d.\ over seeds), and the variance of the normalised gap.}\label{tab:optseq}

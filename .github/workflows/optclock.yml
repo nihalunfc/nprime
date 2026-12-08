@@ -4,7 +4,7 @@ on:
     branches: [main]
   pull_request:
 jobs:
-  q1b:
+  q1oc:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -14,7 +14,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -e .[dev]
       - run: pytest -q tests/test_optclock.py
-      - name: Study Q1b quick run and paper inputs
+      - name: Study Q1 optimal-clock quick run and paper inputs
         run: |
-          nprime optclock --quick --out /tmp/q1b
-          nprime optclock-paper --results /tmp/q1b/results.json --out /tmp/q1bp
+          nprime optclock --quick --out /tmp/q1oc
+          nprime optclock-paper --results /tmp/q1oc/results.json --out /tmp/q1ocp
