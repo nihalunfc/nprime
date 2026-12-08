@@ -141,6 +141,13 @@ def main(argv=None):
     ogp.add_argument("--results", default="docs/results/T3_origin_of_time.json")
     ogp.add_argument("--series", default="origin/series.npz")
     ogp.add_argument("--out", default="docs/paper/origin-of-time")
+    # study R1, relativity of entropy and the time count
+    rl = sub.add_parser("relativity", help="study R1: how entropy and the time count N_T transform between observers (boosts, gravity, Unruh, horizons, memory)")
+    rl.add_argument("--out", default="relativity")
+    rl.add_argument("--quick", action="store_true", help="small sizes, under a minute (CI check)")
+    rlp = sub.add_parser("relativity-paper", help="figures and numbers.tex for the R1 paper from its results")
+    rlp.add_argument("--results", default="docs/results/R1_relativity.json")
+    rlp.add_argument("--out", default="docs/paper/relativity-of-entropy")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -518,6 +525,14 @@ def main(argv=None):
     if args.cmd == "origin-paper":
         from .paper_origin import make as _omake
         print(_omake(args.results, args.series, args.out))
+        return
+    if args.cmd == "relativity":
+        from .relativity import run as _rlrun
+        _rlrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "relativity-paper":
+        from .paper_relativity import run as _rlp
+        _rlp(args.results, args.out)
         return
     if args.cmd == "count":
         from .sieve import prime_pi

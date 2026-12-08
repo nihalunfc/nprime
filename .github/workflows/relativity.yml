@@ -1,0 +1,20 @@
+name: relativity-of-entropy
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  r1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_relativity.py
+      - name: Study R1 quick run and paper inputs
+        run: |
+          nprime relativity --quick --out /tmp/r1
+          nprime relativity-paper --results /tmp/r1/results.json --out /tmp/r1p
