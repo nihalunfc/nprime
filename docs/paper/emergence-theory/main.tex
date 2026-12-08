@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\TC}{\mathrm{TC}}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+
+\input{numbers.tex}
+
+\title{When is something emergent?\\[4pt]\large One nat beyond the parts: a definition, onset laws,\\ a ledger for hierarchies, and a test of fundamental candidates}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v1.0, companion to ``How much time is there?'')}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Emergence has many definitions and few that can be computed, compared across systems, and used to say when a second level appears on top of a first. I propose one built from a single quantity. A macroscopic variable $\phi$ of a system of parts is \emph{emergent} when it carries at least one nat of information beyond what the same parts would give if their correlations were destroyed: $C_N(\phi)=\KL(P^\phi\Vert P_\perp^\phi)\ge1$, where $P_\perp$ is the product of the parts' marginals (a ``shuffled'' copy). A \emph{new phase} emerges when, in addition, the macro variable tells the system apart from its twin on the other side of the threshold by one nat, the rule of my flagship paper. Five results follow. (1)~\lab{proven} $C_N\le\TC$, the total correlation, so independent parts never produce emergence, and every hierarchy of emergent levels obeys a \emph{nat ledger}: the sum of the collective information of all its nodes is at most the total correlation of the micro-system. Exactly on a $4\times4$ Ising lattice the ledger holds at every temperature and is nearly tight in the ordered phase ($\LedgerRHSlo$ of $\LedgerTClo$ nats at $T=\LedgerTlo$). (2)~\lab{proven / exact} Emergence comes in grades: $C_N$ stays bounded in a disordered phase ($\tfrac12(\chi-1-\ln\chi)$, exact value $\GradeBelowPred$, measured $\GradeBelowMeas$), grows as $\sqrt N$ at a critical point, and grows linearly in an ordered phase, at a rate bounded below by the large-deviation rate of the shuffled system (proven in general; in Curie--Weiss $\GradeRateMeas$ against $\GradeRatePred$). (3)~\lab{exact} The two questions ``is there collective structure?'' and ``has a new phase appeared?'' have different answers: near a threshold, structure is visible at $N\approx\OnsetShufMax$ on either side, while the new phase needs $N^*\simeq0.8417\,\eps^{-2}$. (4)~\lab{derived, exact check} A second level emerges after the first through a renormalised coupling: the next level's effective coupling is the bare coupling between groups times the squared order inside them. In a two-level Curie--Weiss model the level-2 threshold is $G_c=n/\langle M_b^2\rangle\to1/(n m_1^{*2})$, and the level-2 onset, counted in blocks, is $K^*\eps_2^2\to0.8417\,\lambda/2$, with $\lambda$ the block kurtosis; in modular Kuramoto oscillators the cluster phases synchronise near $K_2r_1^2=2\Delta_2$ (quantitative for rigid clusters; soft clusters synchronise earlier because the global field orders them), and in block percolation the local giants merge at $nS_1^2c_{\rm out}=1$. (5)~Applied to fundamental candidates, the criteria classify the arrow of time (a one-$k_{\rm B}$ event), relational time, hadron masses and running couplings as emergent, temperature and pressure of an ideal gas as aggregates rather than emergent, dimensionful constants as outside the test, and gravity, spacetime geometry and consciousness as open. Each result is labelled proven, exact, derived, measured, conjecture or speculative.
+\end{abstract}
+
+\section{The question}
+
+``More is different''~\citep{Anderson1972}: a magnet, a flock or a living cell does things that none of its parts does. The question nihal's study asks is sharper than that slogan. \emph{When} does something count as emergent? \emph{When} can it emerge, at what size and how far from a threshold? And when does a \emph{second} phenomenon emerge on top of, or alongside, the first? My earlier studies answered the middle question for single collective phases: a new phase becomes visible when twin systems at distance $\pm\eps$ from its threshold become distinguishable by about one nat, which gives an onset size $N^*\propto\eps^{-(2\beta+\gamma)}$ for continuous mean-field transitions~\citep{SulaimanEmergence,SulaimanQ1}, proven beyond the Gaussian case for Curie--Weiss with $N^*\eps^2\to0.8417$~\citep{SulaimanOnsetThm}. This paper turns that rule into a general definition, adds the first and third questions, and proves what can be proven.
+
+\section{What is already known}\label{sec:survey}
+
+Table~\ref{tab:survey} lists the frameworks I build on and what each does not provide. Landau theory defines a new phase by a symmetry-breaking order parameter in the infinite-size limit~\citep{Landau1937}; renormalisation-group theory explains why macroscopic laws forget microscopic detail and sorts transitions into universality classes~\citep{Wilson1971,Goldenfeld1992}; finite-size scaling says how a finite system approaches the limit, and in mean-field systems gives the combination $2\beta+\gamma$~\citep{Fisher1972,Botet1982,Privman1990}. Information-theoretic approaches give finite, computable criteria. Hoel's causal emergence compares effective information at micro and macro scales~\citep{Hoel2013}, and its revision measures causal primitives across all scales~\citep{Hoel2025}, which Jansma and Hoel use to describe hierarchies as top- or bottom-heavy~\citep{Jansma2025}. Rosas, Mediano and colleagues define emergence through integrated information decomposition and give the practical sufficient criterion $\Psi>0$: a macro variable predicts its own future better than the parts do individually~\citep{Rosas2020}; a later framework orders macroscopic processes by informational, causal and computational closure into a hierarchy~\citep{Rosas2024}. Computational mechanics measures the structure a process needs to predict itself~\citep{Crutchfield1994,Shalizi2001}. The hierarchy of connected information splits total correlation into orders of interaction~\citep{Amari2001,Schneidman2003}, and total correlation itself goes back to Watanabe~\citep{Watanabe1960}. Simon's near-decomposability explains why hierarchies are common~\citep{Simon1962}; Bedau's weak emergence defines emergence by the need for simulation~\citep{Bedau1997}; Barnett and Seth define emergent macro variables by dynamical independence~\citep{Barnett2023}.
+
+\begin{table}[t]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.3cm}Xp{4.0cm}@{}}
+\toprule
+Framework & What it gives & What it does not give\\
+\midrule
+Anderson (1972) & hierarchy of sciences, broken symmetry & no criterion or number\\
+Landau order parameter & new phase in the infinite limit & no finite-size answer\\
+RG, universality, FSS & why micro detail is forgotten; $2\beta{+}\gamma$ in mean field & no threshold of ``enough''\\
+Causal emergence (Hoel) & macro beats micro in effective information & depends on intervention distribution\\
+$\Psi$, $\Phi$ID (Rosas, Mediano) & sufficient dynamic criterion, hierarchy by closure & no onset size, no budget\\
+Computational mechanics & statistical complexity of a process & no comparison to the parts\\
+Connected information & order-by-order split of correlation & no macro variable\\
+\midrule
+\emph{This paper} & one-nat threshold, two nulls, grades, onset sizes, nat ledger, renormalised coupling between levels & see Sec.~\ref{sec:limits}\\
+\bottomrule
+\end{tabularx}
+\caption{Existing frameworks and the gap this paper fills.}\label{tab:survey}
+\end{table}
+
+What is new here, as far as I could find: (a) a static threshold, one nat, used consistently for ``is it emergent'', ``has a phase appeared'' and ``has a second level appeared''; (b) the distinction between two nulls and the resulting two onsets; (c) the growth grades with a general large-deviation lower bound; (d) the nat ledger as a budget for hierarchies; (e) the renormalised-coupling rule as a common form for sequential emergence in three different systems, with an exact level-2 onset constant. The ingredients of (d) (grouping of total correlation, data processing) are textbook; the reduction of a synchronised cluster to a single oscillator with coupling scaled by $r^2$ is known for modular Kuramoto networks~\citep{Barreto2008,Skardal2012}. I claim the unified statement and the constants, not the ingredients.
+
+\section{Definitions}\label{sec:def}
+
+A system has $N$ parts $X=(X_1,\dots,X_N)$ with joint law $P$. A \emph{macro variable} is a function $\phi(X)$; $P^\phi$ is its law.
+
+\begin{definition}[Collective information]
+With $P_\perp=\bigotimes_iP^{X_i}$ the product of the part marginals (the same parts with correlations destroyed, a ``shuffled'' copy),
+\[
+C_N(\phi)=\KL\big(P^\phi\,\Vert\,P_\perp^\phi\big).
+\]
+\end{definition}
+
+\begin{definition}[Emergence]
+$\phi$ is \emph{emergent} at size $N$ if $C_N(\phi)\ge1$ nat. It marks a \emph{new phase} if, in addition, the twin information $D_N(\phi)=\KL(P^\phi_{+\eps}\Vert P^\phi_{-\eps})$ between the system at distance $\eps$ above and below its threshold is at least one nat~\citep{SulaimanQ1}.
+\end{definition}
+
+One nat is the information at which a single macroscopic observation shifts the likelihood ratio between the real system and its null by a factor $e$ on average; it is also the first step of the count of distinguishable alternatives $e^{\KL}$ used in the flagship paper~\citep{SulaimanQ1}. The threshold is a convention, like 95\%, and every result below holds for any fixed threshold with a changed constant.
+
+\begin{definition}[Levels]
+A hierarchy is a rooted tree whose leaves are the parts. Each internal node $v$ has a macro variable $Y_v=\phi_v(Y_{u_1},\dots,Y_{u_k})$ of its children. Its collective information is computed with the \emph{children as parts}: $C_v=\KL(P^{Y_v}\Vert(\bigotimes_jP^{Y_{u_j}})^{\phi_v})$, the null that shuffles whole groups but keeps each group intact. Level $\ell+1$ emerges \emph{from} level $\ell$ when $C_v\ge1$ for a node at level $\ell+1$. Two macro variables \emph{co-emerge} when both have $C\ge1$ at the same size.
+\end{definition}
+
+\section{Proven results}\label{sec:proven}
+
+\begin{proposition}[No emergence without correlation]\lab{proven}\label{prop:tc}
+$C_N(\phi)\le\TC(X)=\sum_iH(X_i)-H(X)$ for every $\phi$, and $C_N(\phi)=0$ for all $\phi$ if and only if the parts are independent.
+\end{proposition}
+\begin{proof}
+$\KL(P\Vert P_\perp)=\TC(X)$, and pushing both laws through $\phi$ cannot raise relative entropy (data processing). If $P$ is a product then $P=P_\perp$; if not, $\phi=\mathrm{id}$ gives $C=\TC>0$.
+\end{proof}
+
+So emergence needs at least one nat of total correlation. It is necessary, not sufficient: at $T=\LedgerThi$ the $4\times4$ Ising lattice has $\TC=\LedgerTChi$ nats but its magnetisation carries only $\LedgerCdirHi$.
+
+\begin{theorem}[Nat ledger]\lab{proven}\label{thm:ledger}
+For every hierarchy on $X$, $\sum_{v}C_v\le\TC(X)$, the sum running over all internal nodes.
+\end{theorem}
+\begin{proof}
+For a node $v$ with children $u_1,\dots,u_k$ covering disjoint blocks $B_j$ of parts, total correlation groups: $\TC(X_{B_v})=\sum_j\TC(X_{B_j})+\TC(X_{B_1};\dots;X_{B_k})$. By data processing, $C_v\le\TC(Y_{u_1};\dots;Y_{u_k})$, and applying a separate function to each block maps the joint law to the joint law and the product of marginals to the product of marginals, so $\TC(Y_{u_1};\dots;Y_{u_k})\le\TC(X_{B_1};\dots;X_{B_k})$. Induction from the leaves gives $\TC(X_{B_v})\ge\sum_{w\in\text{subtree}(v)}C_w$.
+\end{proof}
+
+\begin{corollary}[A budget for hierarchies]\lab{proven}
+A hierarchy in which every node is emergent has at most $\TC(X)\le N\ln q-H(X)$ nodes, for parts with $q$ states. Each level must pay its own nat out of the same budget.
+\end{corollary}
+
+\begin{proposition}[Concurrent emergence]\lab{proven}
+If $\phi_a,\phi_b$ depend on disjoint sets of parts that are independent of each other, $C(\phi_a,\phi_b)=C(\phi_a)+C(\phi_b)$. In general $C(\phi_a,\phi_b)\ge\max\{C(\phi_a),C(\phi_b)\}$.
+\end{proposition}
+\begin{proof}
+For independent groups both $P$ and $P_\perp$ factorise over the groups and relative entropy adds. The inequality is data processing for the projections.
+\end{proof}
+
+\begin{theorem}[Extensive grade]\lab{proven}\label{thm:ext}
+Let the parts be exchangeable, $\phi=\frac1N\sum_if(X_i)$ with $f$ bounded, and let $I_\perp$ be the Cram\'er rate function of $f(X_1)$ under its marginal. If $P(|\phi-m|<\delta)\to1$ with $m\ne\mathbb E_\perp f$, then $\liminf_N C_N(\phi)/N\ge\inf_{|x-m|<\delta}I_\perp(x)$.
+\end{theorem}
+\begin{proof}
+Data processing onto the event $A=\{|\phi-m|<\delta\}$ gives $C_N\ge p\ln\frac pq+(1-p)\ln\frac{1-p}{1-q}\ge p\ln\frac1q-\ln2$ with $p=P(A)\to1$, $q=P_\perp(A)$. Under $P_\perp$ the $f(X_i)$ are i.i.d., so Cram\'er's theorem gives $\ln q\le-N\inf_AI_\perp+o(N)$.
+\end{proof}
+
+An ordered phase therefore has collective information proportional to the number of parts. In Curie--Weiss at $K=1.2$ the measured rate $C_N/N=\GradeRateMeas$ at $N=\GradeNmax$ matches the bound $I_\perp(m^*)=\GradeRatePred$, so the bound is tight there.
+
+\section{Exact and derived results}\label{sec:exact}
+
+\paragraph{Three grades (exact in Curie--Weiss).} With $\chi$ the susceptibility and a Gaussian local limit, $C_N\to\frac12(\chi-1-\ln\chi)$ in a disordered phase \lab{derived}: exact enumeration at $K=0.8$ gives $\GradeBelowMeas$ against $\GradeBelowPred$ (Fig.~\ref{fig:grades}). At the critical point the magnetisation scales as $N^{-1/4}$ with the Ellis--Newman law $e^{-y^4/12}$~\citep{Ellis1978}, so $C_N\simeq\frac{\sqrt N}2\mathbb E[y^2]=\sqrt{3}\,\frac{\Gamma(3/4)}{\Gamma(1/4)}\sqrt N\approx0.585\sqrt N$ \lab{derived}; the measured ratio at $N=\GradeNmax$ is $\GradeCritRatio$ (a logarithmic correction remains). Above threshold the grade is extensive (Theorem~\ref{thm:ext}). The grades are: \emph{none} ($C<1$ at all $N$), \emph{bounded} (correlated structure that does not grow: a precursor), \emph{critical} (power law $N^a$, $0<a<1$) and \emph{extensive} (a new phase).
+
+\paragraph{Two nulls, two onsets (exact).} The disordered-phase limit exceeds one nat when $\chi\ge\PrecursorChi$, i.e.\ within $\eps<\PrecursorEps$ of the Curie--Weiss threshold \emph{below} it. Near the threshold the shuffle criterion is therefore met at $N\le\OnsetShufMax$ on both sides, while the twin criterion needs $N^*\eps^2\to0.8417$ (measured $\OnsetTwinConst$ at $\eps=\OnsetEpsMin$, local exponent $\OnsetTwinExp\pm\OnsetTwinSE$ approaching 2 with the known linear correction). The answer to ``is it emergent?'' is yes long before ``has a new phase emerged?''. Critical opalescence is the familiar example: collective structure without a new phase.
+
+\paragraph{The ledger on a lattice (exact).} On a periodic $4\times4$ Ising lattice I enumerate all $2^{16}$ states and build the hierarchy spins $\to$ four $2\times2$ block magnetisations $\to$ total magnetisation. The ledger holds at $\LedgerAllOK$ temperatures (Fig.~\ref{fig:ledger}). At $T=2.269$ each block carries $\LedgerConeC$ nats and the global level $\LedgerCtwoC$ beyond the shuffled blocks, so both levels are emergent and the four blocks co-emerge; the hierarchy accounts for $\LedgerRHSc$ of $\TC=\LedgerTCc$ nats.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/g1_ledger.pdf}
+\caption{The nat ledger on an exact $4\times4$ Ising lattice. Bars: collective information of the four block nodes (blue) and of the global node over shuffled blocks (orange). Black marks: total correlation. The dotted line is one nat.}\label{fig:ledger}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/g1_grades.pdf}
+\caption{Left: collective information of the Curie--Weiss magnetisation, exact, below, at and above threshold, with the predicted bounded value, $0.585\sqrt N$ and $I_\perp(m^*)N$ (dashed). Right: one-nat sizes under the twin null (a new phase) and the shuffle null (collective structure).}\label{fig:grades}
+\end{figure}
+
+\section{Second levels: the renormalised-coupling rule}\label{sec:hier}
+
+Take $K$ groups of $n$ parts. Inside a group the coupling is $J$; between groups it is $G$. Once the groups have emerged, each group behaves like a single large part whose ``spin'' is its order. Its interaction with other groups is the bare coupling weighted by how ordered the two groups are, which gives one rule in three systems:
+
+\begin{center}
+\emph{effective coupling of level 2 = bare coupling between groups $\times$ (order inside a group)$^2$ (times $n$ when the coupling is per part).}
+\end{center}
+
+\paragraph{Two-level Curie--Weiss (derived, exact check).} With $H=-\frac J{2n}\sum_bM_b^2-\frac G{2Kn}(\sum_bM_b)^2$, the block magnetisations are $K$ exchangeable soft spins with single-block law $g$, and mean-field theory over blocks puts the level-2 threshold at $G_c=n/\langle M_b^2\rangle_g$. If the blocks are disordered ($J<1$) this is $1-J$, the ordinary single transition (exact $\HierDisGc$ at $J=0.5$, $n=320$). If they are ordered ($J>1$), $\langle M_b^2\rangle\to n^2m_1^{*2}$ and $G_c\to1/(nm_1^{*2})$: the first emergence lowers the threshold of the second by a factor of order $n$. At $J=\HierJ$ ($m_1^*=\HierMstar$) the exact $G_c$ is within a factor $\HierGcRatio$ of $1/(nm_1^{*2})$ at $n=\HierNmax$ (Fig.~\ref{fig:hier}, left).
+
+\paragraph{Level-2 onset in blocks (derived, exact check).} Near $G_c$ the Ellis--Newman law for a general single-site measure has the quartic term $\lambda y^4/24$, with $\lambda=-\kappa_4/\sigma^4$ the negative standardised fourth cumulant of $g$ ($\lambda=2$ for $\pm1$ spins)~\citep{Ellis1978}. Rescaling $y$ shows that the one-nat twin constant scales as $x_1(\lambda)^2=x_1(2)^2\,\lambda/2$, so
+\[
+K^*\eps_2^2\;\to\;0.8417\,\frac{\lambda}{2}.
+\]
+The onset of the second level is counted in \emph{groups}, not in parts, and its constant inherits the shape of the group law. I compute the level-2 twin information exactly (a $K$-fold convolution of the block law, evaluated with exponential tilting so the tails stay exact in double precision). At $n=\HierOnsetN$ ($\lambda=\HierOnsetLam$) and $\eps_2=\HierOnsetEps$, $K^*\eps_2^2=\HierOnsetMeas$ against the limit $\HierOnsetPred$, approaching it with the same linear correction in $\eps_2$ as the single-level case; extrapolating $K^*\eps_2^2=c(1+a\eps_2)$ from the three smallest $\eps_2$ gives $c$ against the prediction as \HierExtN{} for $n=20,80,320$, all within $\HierExtMaxErr\%$ (Fig.~\ref{fig:hier}, right). The total number of parts needed for a two-level cascade is $n\,K^*$, with $n$ large enough that the blocks have emerged: block kurtosis reaches the hard-spin value $\lambda=2$ only once $n$ is well past the level-1 onset (at $n=\HierNmax$, $\lambda=\HierLamMax$). Above $G_c$ the level-2 collective information is extensive in the number of blocks ($C_2/K=\HierCtwoSlope$ at $G=2G_c$).
+
+\paragraph{Modular Kuramoto oscillators (measured).} $K=\KurM$ clusters of $n=\KurN$ phase oscillators with Lorentzian frequencies (width $\Delta_1=1$ inside clusters, $\Delta_2=\KurDtwo$ between cluster centres), coupled by $K_1$ inside and $K_2$ globally. A rigidly locked cluster of order $r_1$ moves like one oscillator coupled to the others with strength $K_2r_1^2$~\citep{Barreto2008,Skardal2012}, so the cluster phases should synchronise at $K_2r_1^2=2\Delta_2$, i.e.\ at a bare $K_2/2\Delta_2=1/r_1^2$. With $r_1=\sqrt{1-2\Delta_1/K_1}$ this predicts bare thresholds $\KurPredBare$ for $K_1=\KurKones$; the measured crossings of $R_2=0.4$ are $\KurCrossBare$ (Fig.~\ref{fig:casc}, left). The rule is quantitative for rigid clusters and only qualitative for soft ones: the global field raises the order inside each cluster (measured $r_1$ grows with $K_2$), so the second level arrives earlier than the rule predicts. The upper level feeds back on the lower one, which is the ``downward'' direction that dynamic frameworks treat separately~\citep{Rosas2020}. In the renormalised variable $x=K_2r_1^2/2\Delta_2$ with the measured $r_1$, the crossings are $\KurCrossX$, all at or below 1; above $x=1.5$ the runs lie within $\KurRMSabove$ (rms) of $\sqrt{1-1/x}$.
+
+\paragraph{Block percolation (measured).} $K=\PercM$ blocks of $n=\PercN$ nodes, mean degree $c_{\rm in}>1$ inside blocks (local giants of share $S_1$) and $c_{\rm out}$ between them. Two local giants are joined with probability $\approx nS_1^2c_{\rm out}/(K-1)$, so the graph of giants is an Erd\H{o}s--R\'enyi graph of mean degree $\mu=nS_1^2c_{\rm out}$, and the giants merge at $\mu=1$, a level-2 threshold far below the whole-graph threshold $c_{\rm in}+c_{\rm out}=1$ that ignores the levels. The merged share follows the Erd\H{o}s--R\'enyi giant fraction of $\mu$ (mean deviation $\PercMAEabove$ for $\mu\ge1.5$, $\PercBelow$ for $\mu\le0.6$) for three values of $c_{\rm in}$ (Fig.~\ref{fig:casc}, right).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/g1_hierarchy.pdf}
+\caption{Two-level Curie--Weiss, exact. Left: the level-2 threshold falls as $1/(nm_1^{*2})$ once the blocks are ordered. Right: the level-2 one-nat onset, counted in blocks, approaches $0.8417\,\lambda/2$ (dashed, per block size); dotted: $\lambda=2$.}\label{fig:hier}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/g1_cascades.pdf}
+\caption{Sequential emergence in two more systems. Left: modular Kuramoto against the renormalised coupling $x=K_2r_1^2/2\Delta_2$ (faint: the bare $K_2/2\Delta_2$); dashed: the rigid-cluster prediction $\sqrt{1-1/x}$. Right: block percolation; the share of local giants in one component follows the Erd\H{o}s--R\'enyi giant fraction of $\mu=nS_1^2c_{\rm out}$.}\label{fig:casc}
+\end{figure}
+
+\begin{conjecture}[Hierarchy of onsets]\lab{conjecture}
+In a hierarchy of mean-field levels, level $\ell$ emerges from level $\ell-1$ when (i) its parts have emerged, (ii) its renormalised coupling $g_\ell\,r_{\ell-1}^2$ exceeds the level's threshold, and (iii) it has at least $K_\ell^*\simeq c_\ell\,\eps_\ell^{-\bar\nu_\ell}$ parts, with $\bar\nu_\ell$ the level's finite-size exponent and $c_\ell$ set by the shape of the part law. The number of micro parts needed for $L$ levels is $\prod_\ell K_\ell^*$, and the levels together spend at most $\TC(X)$ nats.
+\end{conjecture}
+Parts (i)--(iii) are derived above for mean-field levels and checked in three systems; the product law is exact in the two-level Curie--Weiss model by construction. Short-range lattices, where levels are not separated by different couplings, are the main case not covered: there the block-spin renormalisation group replaces the explicit level structure, and the ledger still applies.
+
+\paragraph{Where earlier studies fit.} The single-level onset laws of the earlier studies are the bottom rung of this hierarchy: percolation and Kuramoto ($\bar\nu=3$, $2$)~\citep{SulaimanEmergence}, the Turing-pattern onset $\Omega^*\propto\eps^{-1.55}$ and its subcritical failure on random networks~\citep{SulaimanTuring}, and the first-order exception with exponent 1~\citep{SulaimanOnsetThm}. Learning onset in sparse deep networks is set by the light cone of the read-out~\citep{SulaimanOnset}, a geometric rather than statistical threshold, and is outside the one-nat rule.
+
+\section{Is it emergent? Time, gravity, constants and others}\label{sec:fundamental}
+
+The criteria need three things: identifiable parts, a macro variable, and a null. Table~\ref{tab:fund} applies them to candidates that are often called emergent. ``Confidence'' is mine and refers to the verdict under these criteria, not to the underlying physics.
+
+\begin{table}[p]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.4cm}Xp{2.2cm}p{1.3cm}@{}}
+\toprule
+Candidate & Evidence under the criteria & Verdict & Confidence\\
+\midrule
+Arrow of time & Twin test between a process and its time reverse: $\KL(P_{\rm fwd}\Vert P_{\rm rev})=\langle\Sigma\rangle/k_{\rm B}$~\citep{Kawai2007}, so the arrow emerges at one $k_{\rm B}$ of mean entropy production; extensive in the number of particles; requires a low-entropy boundary condition that the criterion does not explain. & Emergent (new phase grade) & High\\
+Relational time (Page--Wootters) & ``Time'' is the clock--system correlation, $\ln N_T=I(t;X_t)$~\citep{Page1983,SulaimanQ1}; it is emergent when $N_T\ge e$. Memoryless systems never qualify ($N_T\le1.142$); record clocks after $Np\ge e-1$ records; counters need at least $4\pi e^2\approx93$ nats of entropy production (TUR bound). Laboratory toy model~\citep{Moreva2014}. & Emergent where defined & Medium\\
+Thermal time (Connes--Rovelli) & Time flow from the modular flow of the state~\citep{Connes1994}; a macro property of a statistical state, but no part/null split has been computed. & Plausibly emergent, untested & Low\\
+Temperature, pressure (ideal gas) & Canonical ideal gas: parts independent, $C=0$ exactly (Prop.~\ref{prop:tc}); $T$ and $P$ sharpen as $N^{-1/2}$ by the law of large numbers, onset exponent 2, the aggregation value. Interactions add an emergent part (virial terms, phase transitions); a microcanonical constraint adds $C\simeq\frac12\ln N$. & Aggregate, not emergent & High\\
+Gravity & Einstein's equation as an equation of state from $\delta Q=T\,dS$ with $S\propto$ area~\citep{Jacobson1995}; entropic gravity~\citep{Verlinde2011}, disputed~\citep{Kobakhidze2011}; induced gravity~\citep{Sakharov1967}. The micro parts are unknown, so $C$ cannot be computed. & Open; plausibly emergent & Low--medium\\
+Spacetime geometry & In holography, areas equal entanglement entropies (Ryu--Takayanagi~\citep{Ryu2006}, derived in~\citep{Lewkowycz2013}); removing entanglement disconnects regions~\citep{VanRaamsdonk2010}, ER$=$EPR~\citep{Maldacena2013}. Geometry is then collective information, and a product state has none, as Prop.~\ref{prop:tc} requires. Shown in AdS models, not for our universe. & Emergent in holographic models; open for ours & Medium (models), low (nature)\\
+Dimensionful constants $c,\hbar,G$ & Conversion factors between units~\citep{Duff2002}; not macro variables of any parts. & Outside the test & High\\
+Running couplings ($\alpha$ at a scale) & The low-energy $\alpha\approx1/137.036$ versus $\approx1/128$ at $M_Z$ is screening by vacuum polarisation; an effective coupling is a macro variable of RG coarse-graining. The value at the deepest scale is not explained. & Scale dependence emergent; base value open & Medium--high\\
+Hadron masses & About 99\% of the proton mass comes from QCD binding, reproduced by lattice QCD~\citep{Durr2008}: a collective property of quarks and gluons absent in the parts. & Emergent & High\\
+Dimensionless constants ($\alpha$ at zero energy, mass ratios) & No accepted micro theory gives them; no parts, no null. & Untestable now & --\\
+Classical facts (quantum Darwinism) & A fact is classical when many environment fragments hold redundant records~\citep{Zurek2009}; redundancy is collective information in the system--environment correlations. & Emergent & Medium--high\\
+Life & Autocatalytic sets appear at a catalysis level per molecule~\citep{Hordijk2004}; cells, organisms and colonies form nested levels (major transitions~\citep{MaynardSmith1995}), each a level in the sense of Sec.~\ref{sec:hier}. Not computed here. & Emergent (multi-level) & High (qualitative)\\
+Consciousness & Speculative. Any theory that ties it to integration must at least pass $C\ge1$ nat, but a $4\times4$ magnet passes that, so the criterion is necessary only and cannot decide. & Not decidable by this test & Speculative\\
+\bottomrule
+\end{tabularx}
+\caption{Fundamental candidates under the one-nat criteria. ``Aggregate'' means the macro variable sharpens with size only by averaging independent parts (no collective information).}\label{tab:fund}
+\end{table}
+
+Two verdicts may surprise. Temperature of an ideal gas is usually called emergent; under these criteria it is an \emph{aggregate}: its precision grows with $N$ only through averaging, its onset exponent is 2, the law-of-large-numbers value, and its collective information is zero. And the arrow of time, often treated as a mystery of boundary conditions, is a textbook instance of the twin test, with the exchange rate fixed at one nat per $k_{\rm B}$ of entropy production; what remains open is only why the boundary condition was low.
+
+\section{Limits}\label{sec:limits}
+
+The parts must be specified. When they are unknown (quantum gravity, dimensionless constants) the test cannot run, and the table says so. The null is a choice: the shuffle null asks about collective structure, the twin null about a new phase, and other nulls (maximum-entropy models of a given order~\citep{Schneidman2003}) give a finer split; the ledger holds for the shuffle null and its block versions. The criterion is static; a dynamic version would replace $\KL$ between laws by $\KL$ between path laws, which is how the arrow-of-time row is computed. The renormalised-coupling rule is derived for mean-field levels; short-range systems and frozen disorder~\citep{SulaimanOnsetThm} need separate treatment. The one-nat threshold is a convention.
+
+\section*{Data and code}
+All numbers and figures come from \texttt{nprime emergence-theory} (exact enumeration, exact convolutions, and simulations; about 15 minutes on four cores) and \texttt{nprime emergence-theory-paper}, in the open repository \url{https://github.com/nihalunfc/nprime}. Results: \texttt{docs/results/G1\_emergence\_theory.json}.
+
+\section*{Acknowledgements}
+Computations and drafting were assisted by Claude (Anthropic). Prior frameworks are credited in Sec.~\ref{sec:survey}.
+
+\begin{thebibliography}{99}\small
+\bibitem{Anderson1972} P.~W. Anderson, More is different, Science 177, 393 (1972).
+\bibitem{SulaimanEmergence} N.~V. Sulaiman, How large must a crowd be? A twin test for the onset of emergence, draft (2026), \url{https://nihalsulaiman.com/n-prime/emergence/}.
+\bibitem{SulaimanQ1} N.~V. Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, draft (2026), \url{https://nihalsulaiman.com/n-prime/quantity-of-time/}.
+\bibitem{SulaimanOnsetThm} N.~V. Sulaiman, The one-nat onset rule beyond the Gaussian case, supplement to~\citep{SulaimanQ1} (2026).
+\bibitem{SulaimanTuring} N.~V. Sulaiman, When do Turing patterns emerge robustly?, draft (2026), \url{https://nihalsulaiman.com/n-prime/turing/}.
+\bibitem{SulaimanOnset} N.~V. Sulaiman, When does a deep sparse network start to learn?, draft (2026), \url{https://nihalsulaiman.com/n-prime/onset/}.
+\bibitem{Landau1937} L.~D. Landau, On the theory of phase transitions, Zh. Eksp. Teor. Fiz. 7, 19 (1937).
+\bibitem{Wilson1971} K.~G. Wilson, Renormalization group and critical phenomena, Phys. Rev. B 4, 3174 (1971).
+\bibitem{Goldenfeld1992} N.~Goldenfeld, Lectures on Phase Transitions and the Renormalization Group (Addison-Wesley, 1992).
+\bibitem{Fisher1972} M.~E. Fisher and M.~N. Barber, Scaling theory for finite-size effects in the critical region, Phys. Rev. Lett. 28, 1516 (1972).
+\bibitem{Botet1982} R.~Botet, R.~Jullien and P.~Pfeuty, Size scaling for infinitely coordinated systems, Phys. Rev. Lett. 49, 478 (1982).
+\bibitem{Privman1990} V.~Privman (ed.), Finite Size Scaling and Numerical Simulation of Statistical Systems (World Scientific, 1990).
+\bibitem{Hoel2013} E.~P. Hoel, L.~Albantakis and G.~Tononi, Quantifying causal emergence shows that macro can beat micro, PNAS 110, 19790 (2013).
+\bibitem{Hoel2025} E.~P. Hoel, Causal emergence 2.0: quantifying emergent complexity, arXiv:2503.13395 (2025).
+\bibitem{Jansma2025} A.~Jansma and E.~P. Hoel, Engineering emergence, arXiv:2510.02649 (2025).
+\bibitem{Rosas2020} F.~E. Rosas, P.~A.~M. Mediano, H.~J. Jensen, A.~K. Seth, A.~B. Barrett, R.~L. Carhart-Harris and D.~Bor, Reconciling emergences: an information-theoretic approach to identify causal emergence in multivariate data, PLoS Comput. Biol. 16, e1008289 (2020).
+\bibitem{Rosas2024} F.~E. Rosas, B.~C. Geiger, A.~I. Luppi, A.~K. Seth, D.~Polani, M.~Gastpar and P.~A.~M. Mediano, Software in the natural world: a computational approach to hierarchical emergence, arXiv:2402.09090 (2024).
+\bibitem{Crutchfield1994} J.~P. Crutchfield, The calculi of emergence, Physica D 75, 11 (1994).
+\bibitem{Shalizi2001} C.~R. Shalizi and J.~P. Crutchfield, Computational mechanics: pattern and prediction, structure and simplicity, J. Stat. Phys. 104, 817 (2001).
+\bibitem{Amari2001} S.~Amari, Information geometry on hierarchy of probability distributions, IEEE Trans. Inf. Theory 47, 1701 (2001).
+\bibitem{Schneidman2003} E.~Schneidman, S.~Still, M.~J. Berry and W.~Bialek, Network information and connected correlations, Phys. Rev. Lett. 91, 238701 (2003).
+\bibitem{Watanabe1960} S.~Watanabe, Information theoretical analysis of multivariate correlation, IBM J. Res. Dev. 4, 66 (1960).
+\bibitem{Simon1962} H.~A. Simon, The architecture of complexity, Proc. Am. Philos. Soc. 106, 467 (1962).
+\bibitem{Bedau1997} M.~A. Bedau, Weak emergence, Philos. Perspect. 11, 375 (1997).
+\bibitem{Barnett2023} L.~Barnett and A.~K. Seth, Dynamical independence: discovering emergent macroscopic processes in complex dynamical systems, Phys. Rev. E 108, 014304 (2023).
+\bibitem{Barreto2008} E.~Barreto, B.~Hunt, E.~Ott and P.~So, Synchronization in networks of networks: the onset of coherent collective behavior in systems of interacting populations of heterogeneous oscillators, Phys. Rev. E 77, 036107 (2008).
+\bibitem{Skardal2012} P.~S. Skardal and J.~G. Restrepo, Hierarchical synchrony of phase oscillators in modular networks, Phys. Rev. E 85, 016208 (2012).
+\bibitem{Ellis1978} R.~S. Ellis and C.~M. Newman, Limit theorems for sums of dependent random variables occurring in statistical mechanics, Z. Wahrsch. Verw. Gebiete 44, 117 (1978).
+\bibitem{Kawai2007} R.~Kawai, J.~M.~R. Parrondo and C.~Van den Broeck, Dissipation: the phase-space perspective, Phys. Rev. Lett. 98, 080602 (2007).
+\bibitem{Page1983} D.~N. Page and W.~K. Wootters, Evolution without evolution: dynamics described by stationary observables, Phys. Rev. D 27, 2885 (1983).
+\bibitem{Moreva2014} E.~Moreva, G.~Brida, M.~Gramegna, V.~Giovannetti, L.~Maccone and M.~Genovese, Time from quantum entanglement: an experimental illustration, Phys. Rev. A 89, 052122 (2014).
+\bibitem{Connes1994} A.~Connes and C.~Rovelli, Von Neumann algebra automorphisms and time-thermodynamics relation in generally covariant quantum theories, Class. Quantum Grav. 11, 2899 (1994).
+\bibitem{Jacobson1995} T.~Jacobson, Thermodynamics of spacetime: the Einstein equation of state, Phys. Rev. Lett. 75, 1260 (1995).
+\bibitem{Verlinde2011} E.~Verlinde, On the origin of gravity and the laws of Newton, JHEP 04, 029 (2011).
+\bibitem{Kobakhidze2011} A.~Kobakhidze, Gravity is not an entropic force, Phys. Rev. D 83, 021502 (2011).
+\bibitem{Sakharov1967} A.~D. Sakharov, Vacuum quantum fluctuations in curved space and the theory of gravitation, Sov. Phys. Dokl. 12, 1040 (1968).
+\bibitem{Ryu2006} S.~Ryu and T.~Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, Phys. Rev. Lett. 96, 181602 (2006).
+\bibitem{Lewkowycz2013} A.~Lewkowycz and J.~Maldacena, Generalized gravitational entropy, JHEP 08, 090 (2013).
+\bibitem{VanRaamsdonk2010} M.~Van Raamsdonk, Building up spacetime with quantum entanglement, Gen. Relativ. Gravit. 42, 2323 (2010).
+\bibitem{Maldacena2013} J.~Maldacena and L.~Susskind, Cool horizons for entangled black holes, Fortschr. Phys. 61, 781 (2013).
+\bibitem{Duff2002} M.~J. Duff, L.~B. Okun and G.~Veneziano, Trialogue on the number of fundamental constants, JHEP 03, 023 (2002).
+\bibitem{Durr2008} S.~D\"urr et al., Ab initio determination of light hadron masses, Science 322, 1224 (2008).
+\bibitem{Zurek2009} W.~H. Zurek, Quantum Darwinism, Nature Phys. 5, 181 (2009).
+\bibitem{Hordijk2004} W.~Hordijk and M.~Steel, Detecting autocatalytic, self-sustaining sets in chemical reaction systems, J. Theor. Biol. 227, 451 (2004).
+\bibitem{MaynardSmith1995} J.~Maynard Smith and E.~Szathm\'ary, The Major Transitions in Evolution (Oxford University Press, 1995).
+\end{thebibliography}
+\end{document}
