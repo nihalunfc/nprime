@@ -56,8 +56,9 @@ def _hist_segments(s0, nseg, seg, base, hist, firsts, lasts, counts):
         counts[k] = cnt
 
 
-def whole_history(N: int, checkpoints=None, seg: int = SEG, chunk: int = 512, log=print) -> dict:
-    """Exact gap histogram of all primes up to each checkpoint (multiples of seg)."""
+def whole_history(N: int, checkpoints=None, seg: int = SEG, chunk: int = 512, log=print, on_row=None) -> dict:
+    """Exact gap histogram of all primes up to each checkpoint (multiples of seg).
+    on_row(row) is called at each checkpoint (lets long runs save partial results)."""
     N = int(N)
     nseg = N // seg
     if checkpoints is None:
@@ -97,6 +98,8 @@ def whole_history(N: int, checkpoints=None, seg: int = SEG, chunk: int = 512, lo
             out.append(summarise(hist.copy(), x, npr, prev_last))
             r = out[-1]
             log(f"  N={x:.0e}: pi={npr:,} N_T/pi={r['NT_over_pi']:.6f} E[SlnS]={r['ESlnS']:.6f} ({time.time() - t0:.0f} s)")
+            if on_row is not None:
+                on_row(r)
             ci += 1
     return dict(N=N, rows=out, seconds=time.time() - t0)
 
