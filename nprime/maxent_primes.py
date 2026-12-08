@@ -64,12 +64,19 @@ def stats(pos):
     return out
 
 
+_ADM = {}
+
+
 def admissible(x, W, z):
-    n = np.arange(x, x + W, dtype=np.int64)
-    adm = np.ones(W, bool)
-    for p in small_primes(z) if z >= 2 else []:
-        adm &= (n % p) != 0
-    return n, adm
+    """Integers in [x, x + W) and the mask of those with no prime factor <= z (cached)."""
+    key = (x, W, z)
+    if key not in _ADM:
+        _ADM.clear()
+        adm = np.ones(W, bool)
+        for p in (small_primes(z) if z >= 2 else []):
+            adm[(-x) % p::p] = False
+        _ADM[key] = adm
+    return np.arange(x, x + W, dtype=np.int64), _ADM[key]
 
 
 def sieve_model(x, W, density, z, rng):

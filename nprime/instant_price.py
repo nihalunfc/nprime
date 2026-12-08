@@ -1,4 +1,4 @@
-"""Study Q1b: the entropy price of a distinguishable instant.
+"""Study Q1c: the entropy price of making a distinguishable instant.
 
 Study Q1 counts time as N_T = exp I(t; X_t), the number of instants a system can tell apart.
 Here we ask what each additional instant costs in entropy.
@@ -20,7 +20,7 @@ Here we ask what each additional instant costs in entropy.
       least H(Xbar) = ln N_T + E_t H(X_t) >= ln N_T nats; equal for complete records and for
       the minimum erasure of Page-Wootters records (von Neumann entropy = E = ln N_T).
 
-Every number in the Q1b section of the paper comes from `run()`; `--quick` is a small version for CI.
+Every number in the Q1c section ("The price of making an instant") of the paper comes from `run()`; `--quick` is a small version for CI.
 """
 from __future__ import annotations
 
@@ -39,19 +39,18 @@ FOUR_PI = 4 * math.pi
 
 
 # ----------------------------------------------------------------------------- the universal function
-def F(lam, G=3000, Ny=None):
+def F(lam, G=1500, Ny=None):
     """N_T of the Gaussian clock Y_s ~ N(lam s, s), s uniform on [0, 1] (Gauss-Legendre in sqrt s)."""
     lam = float(lam)
     v, w = np.polynomial.legendre.leggauss(G)
     v, w = (v + 1) / 2, w / 2
     s, ws = v * v, w * 2 * v
-    Ny = Ny or int(20001 + 40 * lam)
+    Ny = Ny or int(8001 + 16 * lam)
     y = np.linspace(-8.5, lam + 9.5, Ny)
     dy = y[1] - y[0]
     pbar = np.zeros_like(y)
-    for i in range(0, G, 64):
-        si, wi = s[i:i + 64, None], ws[i:i + 64, None]
-        pbar += (wi * np.exp(-(y[None, :] - lam * si) ** 2 / (2 * si)) / np.sqrt(2 * math.pi * si)).sum(0)
+    for si, wi in zip(s, ws):
+        pbar += wi * np.exp(-(y - lam * si) ** 2 / (2 * si)) / math.sqrt(2 * math.pi * si)
     Hy = float(-(xlogy(pbar, pbar)).sum() * dy)
     Hc = 0.5 * math.log(2 * math.pi * math.e) - 0.5      # E_s 1/2 ln(2 pi e s), E ln s = -1
     return math.exp(Hy - Hc)
@@ -61,12 +60,17 @@ _TABLE = {}
 
 
 def _table(lmax=None):
-    """F on a grid of lam (cached), for fast inversion; accurate to ~1e-5 relative."""
-    if "lam" not in _TABLE or (lmax and _TABLE["lam"][-1] < lmax):
-        top = max(lmax or 0, 260.0)
-        lam = np.concatenate([np.linspace(0, 10, 101), np.linspace(10.25, 40, 120), np.geomspace(40.5, top, 60)])
+    """F on a grid of lam up to lmax (cached, extended on demand), for fast inversion."""
+    top = float(lmax or 40.0)
+    if "lam" not in _TABLE or _TABLE["lam"][-1] < top:
+        lam = np.linspace(0, min(top, 10), 51)
+        if top > 10:
+            lam = np.concatenate([lam, np.arange(10.5, min(top, 40) + 0.5, 0.5)])
+        if top > 40:
+            lam = np.concatenate([lam, np.geomspace(41, top, max(4, int(25 * math.log(top / 41)) + 2))])
+        old = dict(zip(_TABLE.get("lam", []), _TABLE.get("F", [])))
         _TABLE["lam"] = lam
-        _TABLE["F"] = np.array([F(l, G=1500) for l in lam])
+        _TABLE["F"] = np.array([old.get(l, None) or F(l) for l in lam])
     return _TABLE["lam"], _TABLE["F"]
 
 
@@ -184,7 +188,7 @@ def exp_rings(quick=False, seed=0):
             continue
         for T in ([50, 300] if quick else [50, 300, 1500]):
             r = ring_clock(kp, km, T, G=200 if quick else 300)
-            if r["NT"] < 1.2:
+            if not r["NT"] >= 1.2:          # also drops a failed (nan) evaluation
                 continue
             fr = frontier(r["NT"], r["A"])
             r.update(frontier=fr, ratio=r["Sigma"] / fr, ratio_inf=r["Sigma"] / (2 * F_inv(r["NT"]) ** 2))
@@ -312,6 +316,9 @@ def figure(res, out):
     a.plot([], [], "s", color=ORANGE, label="random ring clocks (exact)")
     a.plot([], [], "^", color=RED, label="hourglasses (exact)")
     a.set_xscale("log"); a.set_yscale("log"); a.set_xlim(1.1, 70); a.set_ylim(0.3, 3e5)
+    from matplotlib.ticker import NullFormatter, ScalarFormatter
+    a.set_xticks([1.2, 2, 5, 10, 20, 50]); a.xaxis.set_major_formatter(ScalarFormatter())
+    a.xaxis.set_minor_formatter(NullFormatter())
     a.set_xlabel(r"distinguishable instants $N_T$"); a.set_ylabel(r"entropy produced $\Sigma/k_B$")
     a.legend(fontsize=7, loc="upper left"); a.set_title("(a) the price of time", fontsize=10)
     b = ax[1]
@@ -329,7 +336,8 @@ def figure(res, out):
     c.plot(xs, [p["marginal"] for p in pr], "o-", color="k", label=r"running: $d\Sigma^*/dN_T$")
     c.plot(xs, [8 * math.pi * x for x in xs], ":", color="k", label=r"$8\pi N_T$")
     c.plot(xs, [1 / x for x in xs], "o-", color=GREEN, label=r"reset: $d\ln N_T/dN_T = 1/N_T$")
-    c.set_xscale("log"); c.set_yscale("log"); c.set_xlabel(r"$N_T$"); c.set_ylabel("nats per extra instant")
+    c.set_xscale("log"); c.set_yscale("log"); c.set_xlabel(r"$N_T$")
+    c.xaxis.set_major_formatter(ScalarFormatter()); c.xaxis.set_minor_formatter(NullFormatter()); c.set_ylabel("nats per extra instant")
     c.legend(fontsize=7); c.set_title("(c) marginal price of one more instant", fontsize=10)
     fig.tight_layout()
     fig.savefig(out)
@@ -340,7 +348,7 @@ def figure(res, out):
 def run(out="instant_price", quick=False, log=print, fig_path=None):
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
-    res = dict(study="Q1b entropy price of an instant", quick=quick)
+    res = dict(study="Q1c entropy price of making an instant", quick=quick)
     res["universal"] = exp_universal(quick); log(f"universal F done {time.time()-t0:.0f}s")
     res["walks"] = exp_walks(quick); log(f"walks done {time.time()-t0:.0f}s")
     res["rings"] = exp_rings(quick); log(f"rings done {time.time()-t0:.0f}s")
@@ -355,9 +363,9 @@ def run(out="instant_price", quick=False, log=print, fig_path=None):
 
 # ----------------------------------------------------------------------------- paper inputs
 def write_tex(res, paper_dir):
-    """price_numbers.tex for the Q1 paper (v1.1 section 'The price of an instant') and fig5_price.pdf."""
+    """price_numbers.tex for the Q1 paper (v1.3 section "The price of making an instant") and figs/fig7_making.pdf."""
     os.makedirs(os.path.join(paper_dir, "figs"), exist_ok=True)
-    figure(res, os.path.join(paper_dir, "figs", "fig5_price.pdf"))
+    figure(res, os.path.join(paper_dir, "figs", "fig7_making.pdf"))
     U = res["universal"]
     pr = {round(p["N"], 3): p for p in U["price"]}
     offs = [r["offset"] for r in U["F"] if r["lam"] >= 50]
@@ -380,7 +388,7 @@ def write_tex(res, paper_dir):
         "WalkDev": f"{100 * dev:.1f}",
         "WalkOver": f"{100 * max(over, 0):.2f}",
         "RingCount": str(len(rings)),
-        "RingMin": f"{min(r['ratio'] for r in rings):.2f}",
+        "RingMin": f"{min(r['ratio'] for r in rings):.3f}",
         "RingMax": f"{max(r['ratio'] for r in rings):.2f}",
         "HourConst": f"{cmin:.1f}",
         "HourTwo": f"{b2['Sigma']:.1f}",
