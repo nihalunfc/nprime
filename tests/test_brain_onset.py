@@ -39,6 +39,8 @@ def test_shared_updown_state_raises_brain_order_and_bimodality():
     blk = [np.arange(0, 20), np.arange(20, 40), np.arange(40, 60)]
     Cp, Cg = BO.brain_C(B, blk, rng)
     assert Cp > 1
+    pytest = __import__("pytest")
+    pytest.importorskip("diptest")    # optional extra [brain]; installed in the brain-onset workflow
     assert BO.bimodality(B.sum(0).astype(float))["bimodal"]
 
 
