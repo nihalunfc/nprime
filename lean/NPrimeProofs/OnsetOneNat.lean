@@ -83,6 +83,7 @@ theorem jeffreys_expfam (h T : α → ℝ) (a b : ℝ) :
       = (a - b) * (mean h T a - mean h T b) := by
   rw [kl_expfam, kl_expfam]; ring
 
+omit [Nonempty α] in
 /-- Gibbs' inequality for strictly positive laws with the same total mass 1. -/
 theorem kl_nonneg (p q : α → ℝ) (hp : ∀ x, 0 < p x) (hq : ∀ x, 0 < q x)
     (sp : ∑ x, p x = 1) (sq : ∑ x, q x = 1) : 0 ≤ kl p q := by
@@ -95,6 +96,7 @@ theorem kl_nonneg (p q : α → ℝ) (hp : ∀ x, 0 < p x) (hq : ∀ x, 0 < q x)
     have h2 : p x * (Real.log (q x) - Real.log (p x)) ≤ p x * (q x / p x - 1) :=
       mul_le_mul_of_nonneg_left h1 (hp x).le
     have h3 : p x * (q x / p x - 1) = q x - p x := by
+      have hpx : p x ≠ 0 := (hp x).ne'
       field_simp
     linarith
   have := Finset.sum_le_sum (fun x (_ : x ∈ Finset.univ) => key x)
