@@ -4,11 +4,11 @@ Nihal Vellaramkallingal Sulaiman. LaTeX source (`main.tex`, pdflatex, inline bib
 
     nprime quantity --out q/                     # about 15 minutes on 4 cores
     nprime quantity-paper --results q/results.json --out docs/paper/quantity-of-time
+    nprime time-second-law --out q1b/ --paper docs/paper/quantity-of-time   # v1.2 section 'A second law for time', ~15 s
 
-The committed results are in `docs/results/Q1_quantity_of_time.json`. Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.
-
-Section "Quantum clocks" (`quantum.tex`, draft v1.1, study Q1b) and `figs/fig5_quantum.pdf` come from
+The committed results are in `docs/results/Q1_quantity_of_time.json` and (v1.2, second law) `docs/results/Q1b_second_law.json`. Version 1.2 adds "A second law for time" (`secondlaw.tex`, `secondlaw_supp.tex`). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.
+Section "Quantum clocks" (`quantum.tex`, study Q1c) and `figs/fig5_quantum.pdf` come from
 
     nprime qclock --out qc/                      # about 10 seconds
 
-with results committed in `docs/results/Q1b_quantum_clock.json`.
+with results committed in `docs/results/Q1c_quantum_clock.json`.

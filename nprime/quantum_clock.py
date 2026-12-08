@@ -1,4 +1,4 @@
-"""Study Q1b: the quantity of time for quantum clocks.
+"""Study Q1c: the quantity of time for quantum clocks.
 
 The quantity of time is N_T = exp I(t; X_t), with t uniform over the history (study Q1). For a
 quantum clock the state at time t is rho_t = U_t rho U_t^dagger and the count an observer can reach is
@@ -187,7 +187,7 @@ def pw_deficit(d: int, M: int = 4096):
 def run(out: str, quick: bool = False):
     t0 = time.time()
     os.makedirs(out, exist_ok=True)
-    R: dict = {"study": "Q1b quantum time count", "gamma": GAMMA}
+    R: dict = {"study": "Q1c quantum time count", "gamma": GAMMA}
 
     ds = [1, 2, 3, 4, 6, 8, 12, 16, 32, 64, 128, 256, 1024] + ([] if quick else [4096, 16384])
     R["ideal"] = [{"d": d, "closed": ideal_closed(d), "numeric": covariant_mi(np.ones(d), M=max(8192, 128 * d)),
@@ -236,7 +236,7 @@ def run(out: str, quick: bool = False):
     with open(os.path.join(out, "results.json"), "w") as fh:
         json.dump(R, fh, indent=1)
     figure(R, out)
-    print(f"Q1b done in {R['seconds']:.0f} s -> {out}")
+    print(f"Q1c done in {R['seconds']:.0f} s -> {out}")
     return R
 
 
