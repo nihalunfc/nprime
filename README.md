@@ -126,10 +126,45 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 
 ## Papers
 
-- [Where formulas for the primes fail](docs/paper/synthesis/) (synthesis of the whole study: fault atlas, taxonomy, N1–N6, natural systems as sieve or resonance, why primes resist a formula). PDF: [main.pdf](docs/paper/synthesis/main.pdf). DOI: [10.5281/zenodo.24951174](https://doi.org/10.5281/zenodo.24951174).
-- [Odd perfect numbers through their near misses](docs/paper/odd-perfect/) (draft): Descartes-type spoofs to 2.25 × 10^18, Tóth's set S, the abundancy index near 2. PDF: [main.pdf](docs/paper/odd-perfect/main.pdf).
-- [Entropy-based time in a minimal cavity universe](docs/paper/entropic-time/) (study T1b). DOI: [10.5281/zenodo.24951172](https://doi.org/10.5281/zenodo.24951172).
-- [The entropy deficit of prime gaps](docs/paper/gap-entropy/) (study T1c, companion to Kerr). DOI: [10.5281/zenodo.24951176](https://doi.org/10.5281/zenodo.24951176).
+All papers are open-access preprints on Zenodo (CC BY 4.0), author Nihal Vellaramkallingal Sulaiman ([ORCID 0009-0006-6065-5369](https://orcid.org/0009-0006-6065-5369)). The list with abstracts is at [nihalsulaiman.com/publications](https://nihalsulaiman.com/publications/).
+
+- [How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes](docs/paper/quantity-of-time/) (v1.5). DOI: [10.5281/zenodo.24982418](https://doi.org/10.5281/zenodo.24982418)
+- [Does motion make time, or does time make motion? Order, duration and direction without a clock, the relativity of entropy, density versus order, and what survives at the Big Bang](docs/paper/origin-of-time/) (v2.1). DOI: [10.5281/zenodo.24982400](https://doi.org/10.5281/zenodo.24982400)
+- [When is something emergent? One nat beyond the parts](docs/paper/emergence-theory/) (v2.0). DOI: [10.5281/zenodo.24982327](https://doi.org/10.5281/zenodo.24982327)
+- [Entropy-based time in a minimal cavity universe](docs/paper/entropic-time/) (v1.2). DOI: [10.5281/zenodo.24951172](https://doi.org/10.5281/zenodo.24951172)
+- [Where formulas for the primes fail](docs/paper/synthesis/) (v1.2). DOI: [10.5281/zenodo.24951174](https://doi.org/10.5281/zenodo.24951174)
+- [The entropy deficit of prime gaps](docs/paper/gap-entropy/) (v1.0). DOI: [10.5281/zenodo.24951176](https://doi.org/10.5281/zenodo.24951176)
+- [A one-parameter family of Collatz maps](docs/paper/collatz/) (v1.3). DOI: [10.5281/zenodo.24982315](https://doi.org/10.5281/zenodo.24982315)
+- [How large must a crowd be? A twin test for the onset of emergence, a floor correction, and the role of how differences are laid out](docs/paper/emergence/) (v1.2). DOI: [10.5281/zenodo.24982325](https://doi.org/10.5281/zenodo.24982325)
+- [Prime sizes in real signal-processing systems](docs/paper/practical/) (v1.2). DOI: [10.5281/zenodo.24982387](https://doi.org/10.5281/zenodo.24982387)
+- [Primes in nature are a sieve or a resonance](docs/paper/nature/) (v1.2). DOI: [10.5281/zenodo.24982416](https://doi.org/10.5281/zenodo.24982416)
+- [When does a deep sparse network start to learn? Light cones, a closed-form onset depth, coverage-predicted accuracy and the placement of inputs](docs/paper/onset/) (v1.1). DOI: [10.5281/zenodo.24982365](https://doi.org/10.5281/zenodo.24982365)
+- [Hearing the Riemann zeros in class numbers](docs/paper/harish/) (v1.3). DOI: [10.5281/zenodo.24982343](https://doi.org/10.5281/zenodo.24982343)
+- [Integers with many prime factors are a Bose–Einstein condensate](docs/paper/bose-saha/) (v1.2). DOI: [10.5281/zenodo.24982298](https://doi.org/10.5281/zenodo.24982298)
+- [Kaprekar's routine and self numbers in every base](docs/paper/kaprekar/) (v1.2). DOI: [10.5281/zenodo.24982356](https://doi.org/10.5281/zenodo.24982356)
+- [Six open problems around Ramanujan's work](docs/paper/ramanujan-open/) (v1.2). DOI: [10.5281/zenodo.24982424](https://doi.org/10.5281/zenodo.24982424)
+- [Goldbach partition counts are sub-Poissonian](docs/paper/goldbach/) (v1.3). DOI: [10.5281/zenodo.24982336](https://doi.org/10.5281/zenodo.24982336)
+- [Mādhava's correction terms at every depth](docs/paper/kerala/) (v1.2). DOI: [10.5281/zenodo.24982373](https://doi.org/10.5281/zenodo.24982373)
+- [Riemann zeros and real nuclear spectra](docs/paper/zeta-nuclear/) (v1.2). DOI: [10.5281/zenodo.24982438](https://doi.org/10.5281/zenodo.24982438)
+- [The entropy of Riemann zero spacings at finite height](docs/paper/zero-entropy/) (v1.4). DOI: [10.5281/zenodo.24982436](https://doi.org/10.5281/zenodo.24982436)
+- [Why the chakravala is fast](docs/paper/chakravala/) (v1.4). DOI: [10.5281/zenodo.24982311](https://doi.org/10.5281/zenodo.24982311)
+- [Hodge classes on Fermat varieties, diagonal K3 surfaces and cyclotomic CM abelian varieties](docs/paper/hodge/) (v1.4). DOI: [10.5281/zenodo.24982345](https://doi.org/10.5281/zenodo.24982345)
+- [How sharply does a Turing pattern switch on? Onset-size laws under noise and frozen heterogeneity, a robustness law for random kinetics, and subcritical onset on networks](docs/paper/turing/) (v1.2). DOI: [10.5281/zenodo.24982428](https://doi.org/10.5281/zenodo.24982428)
+- [Mathematics without a known use, put to physical tests](docs/paper/meaning/) (v2.0). DOI: [10.5281/zenodo.24982378](https://doi.org/10.5281/zenodo.24982378)
+- [Odd perfect numbers through their near misses](docs/paper/odd-perfect/) (v0.3). DOI: [10.5281/zenodo.24982398](https://doi.org/10.5281/zenodo.24982398)
+- [Testing the Mersenne and Fermat prime heuristics](docs/paper/mersenne-fermat/) (v1.3). DOI: [10.5281/zenodo.24982385](https://doi.org/10.5281/zenodo.24982385)
+- [The Yang–Mills mass gap on small lattices](docs/paper/yang-mills/) (v1.2). DOI: [10.5281/zenodo.24982432](https://doi.org/10.5281/zenodo.24982432)
+- [Einstein's constant, Boltzmann's entropy and the cosmic horizon](docs/paper/cosmology/) (v2.1). DOI: [10.5281/zenodo.24982319](https://doi.org/10.5281/zenodo.24982319)
+- [Four Erdős problems by exhaustive computation](docs/paper/erdos/) (v1.3). DOI: [10.5281/zenodo.24982333](https://doi.org/10.5281/zenodo.24982333)
+- [Lehmer's totient problem](docs/paper/lehmer/) (v1.2). DOI: [10.5281/zenodo.24982370](https://doi.org/10.5281/zenodo.24982370)
+- [Differences of perfect powers in data](docs/paper/pillai/) (v1.3). DOI: [10.5281/zenodo.24982412](https://doi.org/10.5281/zenodo.24982412)
+- [How far is Legendre's conjecture from failing? Three independent routes](docs/paper/legendre/) (v1.2). DOI: [10.5281/zenodo.24982368](https://doi.org/10.5281/zenodo.24982368)
+- [Prime gaps from the typical to the record](docs/paper/prime-gaps/) (v2.1). DOI: [10.5281/zenodo.24982414](https://doi.org/10.5281/zenodo.24982414)
+- [The Birch and Swinnerton-Dyer conjecture in data](docs/paper/bsd/) (v2.0). DOI: [10.5281/zenodo.24982306](https://doi.org/10.5281/zenodo.24982306)
+- [The abc conjecture by three routes](docs/paper/abc/) (v1.2). DOI: [10.5281/zenodo.24982290](https://doi.org/10.5281/zenodo.24982290)
+- [Phase transitions in random constraint satisfaction](docs/paper/p-vs-np/) (v1.2). DOI: [10.5281/zenodo.24982406](https://doi.org/10.5281/zenodo.24982406)
+- [Ranking intermittency models with a dissipation-range bridge test](docs/paper/turbulence/) (v1.2). DOI: [10.5281/zenodo.24982426](https://doi.org/10.5281/zenodo.24982426)
+- [When does viscosity stop a model blow-up? A scale-exponent test on the Constantin–Lax–Majda family, the Hou–Luo wall model and the Taylor–Green vortex](docs/paper/navier-stokes/) (v1.3). DOI: [10.5281/zenodo.24982390](https://doi.org/10.5281/zenodo.24982390)
 
 ## Phase 1 results
 
