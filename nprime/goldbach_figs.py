@@ -121,16 +121,49 @@ def theory(R, out):
         ax.plot(u, [a["F_meas"] for a in v], marker="o", ms=4, color=cols[X], label=f"measured, 2n ≈ {X}")
         ax.plot(u, [a["F_pred"] for a in v], ls="--", color=cols[X], lw=1.5)
         ax.plot(u, [1 - 2 * (1 - a["F_pred"]) for a in v], ls=":", color=cols[X], lw=1.5)
-    ax.plot([], [], ls="--", color=INK, lw=1.5, label="Hardy–Littlewood prediction (no fit)")
-    ax.plot([], [], ls=":", color=INK, lw=1.5, label="1 − 2 × (its drop below 1)")
+    ax.plot([], [], ls="--", color=INK, lw=1.5, label="HL, odd primes only (v1.1)")
+    ax.plot([], [], ls=":", color=INK, lw=1.5, label="HL with the factor of the prime 2 (v1.2)")
     ax.axhline(1, color="#999999", lw=1, ls="--")
     ax.set(xlabel="u = ln y / ln 2n", ylabel="Fano factor F", ylim=(0, 1.05),
-           title="Theory gets the shape, and half the size, of the drop")
+           title="Trend-removing estimator, v1.1 windows")
     ax.legend(frameon=False, fontsize=8, loc="lower left")
     _wm(fig); fig.tight_layout(); fig.savefig(out); plt.close(fig)
 
 
+def parity(R, out):
+    """v1.2: measured F of partial counts (one global scale) vs the parity-corrected HL prediction."""
+    import math
+    T = R.get("HL_parity_v12")
+    if not T:
+        return
+    fig, ax = plt.subplots(1, 2, figsize=(10.5, 4.2), gridspec_kw={"width_ratios": [1.5, 1]})
+    cols = {1e8: ORANGE, 1e10: BLUE, 1e12: GREEN, 1e14: RED}
+    for X, c in cols.items():
+        rows = [r for r in T["rows"] if r["X"] == X]
+        u = [r["u"] for r in rows]
+        ax[0].errorbar(u, [r["F_meas"] for r in rows], yerr=[r["se"] for r in rows], fmt="o", ms=4, color=c,
+                       capsize=0, lw=1, label=f"measured, 2n ≈ 10^{round(math.log10(X))}")
+        ax[0].plot(u, [r["F_HL_parity"] for r in rows], color=c, lw=1.6)
+        ax[0].plot(u, [r["F_HL_v11"] for r in rows], color=c, lw=1.2, ls=":")
+    ax[0].plot([], [], color=INK, lw=1.6, label="Hardy–Littlewood, with the factor of the prime 2")
+    ax[0].plot([], [], color=INK, lw=1.2, ls=":", label="without it (v1.1): half the drop")
+    ax[0].axhline(1, color="#999999", lw=1, ls="--")
+    ax[0].set(xlabel="u = ln y / ln 2n", ylabel="Fano factor F of G_y", ylim=(0.35, 1.02),
+              title="No fitted parameter: the parity factor closes the gap")
+    ax[0].legend(frameon=False, fontsize=7.5, loc="lower left")
+    ratio = [(1 - r["F_HL_parity"]) / (1 - r["F_meas"]) for r in T["rows"]]
+    old = [(1 - r["F_HL_v11"]) / (1 - r["F_meas"]) for r in T["rows"]]
+    ax[1].hist(old, bins=np.linspace(0.3, 1.3, 41), color="#bbbbbb", label="v1.1 (odd primes only)")
+    ax[1].hist(ratio, bins=np.linspace(0.3, 1.3, 41), color=BLUE, label="with the prime 2")
+    ax[1].axvline(1, color=INK, lw=1); ax[1].axvline(0.5, color=INK, lw=1, ls=":")
+    ax[1].set(xlabel="predicted drop / measured drop  (1−F_HL)/(1−F)", ylabel="points (40)",
+              title="Ratio: 0.51 → 1.02")
+    ax[1].legend(frameon=False, fontsize=8, loc="upper center")
+    _wm(fig); fig.tight_layout(); fig.savefig(out); plt.close(fig)
+
+
 def main(results, outdir, table=None):
+    parity(json.load(open(results)), f"{outdir}/gb08_parity.png")
     theory(json.load(open(results)), f"{outdir}/gb07_theory.png")
     partial(R := json.load(open(results)), f"{outdir}/gb06_partial.png")
     R = json.load(open(results))

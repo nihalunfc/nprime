@@ -58,11 +58,58 @@ Result over all 41 measured (y, X) points: F_HL < 1 and falls linearly in
 ln y, so sub-Poissonian counts and the shape of the u-law follow from HL local
 structure. But (1 − F_HL)/(1 − F_measured) = 0.488 ± 0.020 (range 0.43–0.53),
 no systematic trend. F_HL alone misses by rms 0.27; 1 − 2(1 − F_HL) fits to rms
-0.025. **The derivation explains the shape and half the size; the missing
-factor 2 is open** (candidates: the symmetric contribution of the smaller
-primes' own structure relative to 2n, or terms beyond local densities).
+0.025. **The missing factor 2 was found on 8 December: see the next section.**
 Script: `goldbach_scripts/theory_run.py`; numbers under `HL_theory` in the JSON;
 figure `gb07_theory.png`.
+
+## The factor of two, resolved (v1.2, 8 December 2026)
+
+**The missing factor of two is the Hardy–Littlewood local factor of the prime 2.**
+q = 2n − p is always odd, and an odd number near x is prime with probability
+2/ln x, not 1/ln x. The v1.1 calculation included the local factors of every
+odd prime but used 1/ln q. Every term of (P − 2AB + A²)/A is homogeneous of
+degree one in that density, so the drop 1 − F_HL came out exactly half size at
+every (X, y), which is the 0.488 ± 0.020 ratio. With the factor restored
+(`predicted_fano(..., parity=True)`, now the default):
+
+| Height X | χ²/n | rms | mean (1−F_HL)/(1−F) | slope in u, data / HL |
+|---|---|---|---|---|
+| 10^8 | 5.8 | 0.026 | 1.04 | −0.44 / −0.574 |
+| 10^10 | 0.24 | 0.004 | 1.00 | −0.574 / −0.574 |
+| 10^12 | 0.29 | 0.004 | 0.99 | −0.596 / −0.574 |
+| 10^14 | 1.6 | 0.018 | 1.05 | −0.42 / −0.574 |
+
+Exact partial counts G_y, windows of 2^23 consecutive 2n, ten y from 10^3 to
+10^6, one global scale (no trend removal), errors from 16 chunks
+(`goldbach_scripts/parity_run.py`). 10^12 and 10^14 are out of sample. Without
+the parity factor the ratio on the same 40 points is 0.51. At 10^8 the window
+is 17% of the height, so the global scale misses the drift of ln 2n.
+
+* **Independent derivation.** `predicted_fano_sieved` redoes the algebra for
+  the z-sieved local model, prime by prime; with all odd primes it equals the
+  corrected formula to < 10^-3, and for z = 13 and 1000 it matches Monte Carlo
+  draws of that model through the same estimator (`sieve_check.py`, unit test).
+* **The u-law is derived.** The HL slope in u = ln y / ln 2n is 0.574 at every
+  height, against the empirical κ = 0.569 of v1.0. No closed form yet.
+* **Alternatives ruled out.** Ordered pairs: G_y counts each p ≤ y once, and
+  doubling the pair sum instead gives F = 6 to 4000. Montgomery–Soundararajan
+  pair sum: it is the mechanism of the shape and was already in v1.1.
+  Second-order HL terms: 1/ln q varies by < 10^-3 across the sums; no residual
+  left at 10^10 and 10^12.
+* **Residue memory.** The factor is e^{r_2}, r_2 = ln(2/1) = ln 2, the q = 2
+  member of the residue-memory family r_q = ln(q/(q−1)) of the flagship paper
+  Q1 (whose budget sums odd q). The odd members were already in v1.1; only
+  q = 2 was missing.
+* **Estimator.** The v1.0–v1.1 trend fit in blocks of 1.3·10^5 values of n
+  removes the slowly varying part of G_y when y is longer than a block, so F
+  is biased low there (10^12, y = 10^6: 0.620 with one block, 0.584 with 16,
+  0.565 with 64; HL 0.626; `block_bias.py`). This is the residual large-y gap
+  of the v1.1 table and part of why random models stayed below 1.
+
+Conclusion: the sub-Poissonian Goldbach counts are a consequence of the
+Hardy–Littlewood conjecture (one- and two-point local densities), not of
+structure beyond it. Numbers under `HL_parity_v12` in the JSON; figure
+`gb08_parity.png`. Paper v1.2.
 
 ## What this means
 
