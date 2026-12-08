@@ -122,6 +122,8 @@ theorem log_NT_recJoint (N : ℕ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
   rw [sum_sub_distrib]
   simp only [recZ]
   field_simp
+  simp only [hM]
+  push_cast
   ring
 
 /-! ### Reindexing the posterior entropies -/
@@ -178,16 +180,20 @@ theorem tendsto_gK (hp0 : 0 < p) (hp1 : p < 1) :
   have hr1 : 1 - p < 1 := by linarith
   have hA : Tendsto (gA p) atTop (𝓝 (-(binEntropy p / p))) := by
     have := ((geometric_entropy hp0 hp1).neg).tendsto_sum_nat
-    simpa [gA] using this
+    unfold gA
+    simpa using this
   have hB : Tendsto (gB p) atTop (𝓝 1) := by
     have := ((hasSum_geometric_of_lt_one hr0 hr1).mul_left p).tendsto_sum_nat
-    rw [show p * (1 - (1 - p))⁻¹ = 1 by field_simp] at this
-    simpa [gB] using this
+    rw [show 1 - (1 - p) = p by ring, mul_inv_cancel₀ hp0.ne'] at this
+    unfold gB
+    exact this
   have hBl : Tendsto (fun K => gB p K * log (gB p K)) atTop (𝓝 0) := by
     have := (continuous_mul_log.tendsto 1).comp hB
-    simpa using this
+    simp only [log_one, mul_zero] at this
+    exact this
   have := (hA.sub hBl).comp (tendsto_add_atTop_nat 1)
-  simpa [gK, Function.comp] using this
+  rw [sub_zero] at this
+  exact this
 
 theorem tendsto_g0_div (hp0 : 0 < p) (hp1 : p < 1) :
     Tendsto (fun N : ℕ => ((N : ℝ) + 1)⁻¹ * g0 p (N + 1)) atTop (𝓝 0) := by
@@ -206,7 +212,8 @@ theorem tendsto_g0_div (hp0 : 0 < p) (hp1 : p < 1) :
     hT.sub (((continuous_mul_log.tendsto _)).comp hS)
   have h1 := hg.comp (tendsto_add_atTop_nat 1)
   have h2 : Tendsto (fun N : ℕ => ((N : ℝ) + 1)⁻¹) atTop (𝓝 0) := by
-    simpa [one_div] using tendsto_one_div_add_atTop_nat
+    exact tendsto_inv_atTop_zero.comp
+      (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
   simpa using h2.mul h1
 
 /-- **Classical record law.** For `0 < p < 1`, the number of distinguishable instants of
@@ -233,8 +240,8 @@ theorem tendsto_NT_recJoint (hp0 : 0 < p) (hp1 : p < 1) :
     ring
   have := (continuous_exp.tendsto _).comp hL
   refine this.congr fun N => ?_
-  simp only [Function.comp, exp_sub, NT, exp_log (show (0 : ℝ) < (N : ℝ) + 1 by positivity)]
-  rw [log_exp, exp_log (exp_pos _)]
+  simp only [Function.comp, exp_sub, NT, log_exp,
+    exp_log (show (0 : ℝ) < (N : ℝ) + 1 by positivity)]
 
 end RecordLimit
 

@@ -95,7 +95,7 @@ theorem mutualInfo_detJoint_eq_sum (f : α → β) :
     have hm : (0 : ℝ) < Fintype.card α := by
       exact_mod_cast Fintype.card_pos_iff.mpr ⟨a⟩
     rw [margT_detJoint, margX_detJoint]
-    simp only [detJoint, if_true]
+    simp only [detJoint, ite_true]
     congr 1
     congr 1
     field_simp
@@ -150,7 +150,7 @@ theorem NT_det_le_card [Nonempty α] (f : α → β) : NT (detJoint f) ≤ Finty
         apply mul_le_mul_of_nonneg_left _ (inv_nonneg.mpr hm.le)
         refine sum_le_sum fun a _ => ?_
         have hc : (1 : ℝ) ≤ cell f (f a) := by exact_mod_cast one_le_cell f a
-        apply log_le_log (by positivity)
+        apply log_le_log (div_pos hm (by linarith))
         exact div_le_self hm.le hc
     _ = log (Fintype.card α) := by
         rw [sum_const, card_univ, nsmul_eq_mul]; field_simp
@@ -180,8 +180,14 @@ theorem NT_det_le_card_values [Nonempty α] (f : α → β) :
   apply exp_le_exp.mpr
   have h2 : (Fintype.card α : ℝ) * log ((Fintype.card β : ℝ)⁻¹ * Fintype.card α) ≤
       ∑ b, (cell f b : ℝ) * log (cell f b) := by
-    have := mul_le_mul_of_nonneg_left hJ hd.le
-    rwa [← mul_assoc, ← mul_assoc, mul_inv_cancel₀ hd.ne', one_mul, one_mul] at this
+    calc (Fintype.card α : ℝ) * log ((Fintype.card β : ℝ)⁻¹ * Fintype.card α)
+        = (Fintype.card β : ℝ) * ((Fintype.card β : ℝ)⁻¹ * Fintype.card α *
+            log ((Fintype.card β : ℝ)⁻¹ * Fintype.card α)) := by
+          rw [← mul_assoc, ← mul_assoc, mul_inv_cancel₀ hd.ne', one_mul]
+      _ ≤ (Fintype.card β : ℝ) * ((Fintype.card β : ℝ)⁻¹ *
+            ∑ b, (cell f b : ℝ) * log (cell f b)) := mul_le_mul_of_nonneg_left hJ hd.le
+      _ = ∑ b, (cell f b : ℝ) * log (cell f b) := by
+          rw [← mul_assoc, mul_inv_cancel₀ hd.ne', one_mul]
   rw [log_mul (inv_ne_zero hd.ne') hm.ne', log_inv] at h2
   have h3 : log (Fintype.card α) - log (Fintype.card β) ≤
       ((Fintype.card α : ℝ))⁻¹ * ∑ b, (cell f b : ℝ) * log (cell f b) := by
@@ -198,7 +204,8 @@ theorem NT_comp_le (f : α → β) (g : β → γ) : NT (detJoint (g ∘ f)) ≤
   apply mul_le_mul_of_nonneg_left _ (inv_nonneg.mpr hm.le)
   refine sum_le_sum fun a _ => ?_
   have hc : (0 : ℝ) < cell f (f a) := by exact_mod_cast one_le_cell f a
-  apply log_le_log (by positivity)
+  have hc' : (0 : ℝ) < cell (g ∘ f) ((g ∘ f) a) := by exact_mod_cast one_le_cell (g ∘ f) a
+  apply log_le_log (div_pos hm hc')
   apply div_le_div_of_nonneg_left hm.le hc
   have : cell f (f a) ≤ cell (g ∘ f) ((g ∘ f) a) := by
     apply card_le_card
@@ -234,8 +241,8 @@ open NPrime.EntropicTime
 /-- The record the cavity holds after `t` changes: the first `t` places of its history
 `h` (as a value among the prefixes of `h`). -/
 def cavityRecord {x n : ℕ} (h : List (Fin (x + 1))) (t : Fin (n + 1)) :
-    {l // l ∈ (univ : Finset (Fin (n + 1))).image (fun t => h.take t)} :=
-  ⟨h.take t, mem_image_of_mem _ (mem_univ t)⟩
+    {l // l ∈ (univ : Finset (Fin (n + 1))).image (fun t : Fin (n + 1) => h.take (t : ℕ))} :=
+  ⟨h.take (t : ℕ), mem_image_of_mem _ (mem_univ t)⟩
 
 theorem cavityRecord_injective {x n : ℕ} (h : List (Fin (x + 1))) (hl : h.length = n) :
     Function.Injective (cavityRecord (n := n) h) := by
@@ -287,15 +294,16 @@ theorem recJoint_one (N : ℕ) : recJoint N 1 = detJoint id := by
   simp only [recJoint, detJoint, id, Fintype.card_fin, sub_self, one_mul]
   push_cast
   by_cases h0 : (l : ℕ) = 0
-  · simp only [h0, if_true]
+  · simp only [h0, ite_true]
     by_cases ht : (t : ℕ) = 0
     · have : t = l := Fin.ext (by omega)
-      simp [ht, this]
+      subst this
+      simp [ht]
     · have : t ≠ l := fun e => ht (by rw [e]; exact h0)
       simp [zero_pow ht, this]
-  · simp only [h0, if_false]
+  · simp only [h0, ite_false]
     by_cases hlt : (l : ℕ) ≤ t
-    · simp only [hlt, if_true]
+    · simp only [hlt, ite_true]
       by_cases he : (t : ℕ) = l
       · have : t = l := Fin.ext he
         simp [this]
@@ -337,7 +345,6 @@ theorem geometric_entropy {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
   · have h1r : 1 - r = p := by rw [hr]; ring
     rw [h1r, binEntropy, log_inv, log_inv, ← hr]
     field_simp
-    ring
 
 end Records
 
@@ -348,25 +355,25 @@ section Primes
 open Nat
 
 theorem primeCounting_succ (n : ℕ) :
-    π (n + 1) = π n + if (n + 1).Prime then 1 else 0 := by
+    primeCounting (n + 1) = primeCounting n + if (n + 1).Prime then 1 else 0 := by
   simp only [primeCounting, primeCounting', count_succ]
 
-theorem primeCounting_lt (N : ℕ) (t : ℕ) (ht : t < N) : π t < N + 1 := by
-  have : π t ≤ t + 1 := by
-    simp only [primeCounting, primeCounting']; exact count_le
+theorem primeCounting_lt (N : ℕ) (t : ℕ) (ht : t < N) : primeCounting t < N + 1 := by
+  have : primeCounting t ≤ t + 1 := by
+    simp only [primeCounting, primeCounting']; exact count_le _
   omega
 
 /-- The prime clock on the moments `t ∈ [2, N)`: the readout is `π(t)`. -/
 def primeReadout (N : ℕ) (t : Finset.Ico 2 N) : Fin (N + 1) :=
-  ⟨π t, primeCounting_lt N t (Finset.mem_Ico.mp t.2).2⟩
+  ⟨primeCounting t, primeCounting_lt N t (Finset.mem_Ico.mp t.2).2⟩
 
 /-- **Prime clock, exact identity.** With `t` uniform on the `N - 2` integers of
 `[2, N)` and the primes up to `t` as records,
 `ln N_T = ln(N-2) - (1/(N-2)) Σ_cells g ln g`. -/
 theorem prime_clock (N : ℕ) (hN : 3 ≤ N) :
-    log (NT (detJoint (primeReadout N))) = log ((N : ℝ) - 2) -
+    Real.log (NT (detJoint (primeReadout N))) = Real.log ((N : ℝ) - 2) -
       ((N : ℝ) - 2)⁻¹ * ∑ b, (cell (primeReadout N) b : ℝ) *
-        log (cell (primeReadout N) b) := by
+        Real.log (cell (primeReadout N) b) := by
   have hne : Nonempty (Finset.Ico 2 N) := ⟨⟨2, Finset.mem_Ico.mpr ⟨le_rfl, by omega⟩⟩⟩
   have hc : (Fintype.card (Finset.Ico 2 N) : ℝ) = (N : ℝ) - 2 := by
     rw [Fintype.card_coe, Nat.card_Ico]; push_cast [show 2 ≤ N by omega]; ring
@@ -375,17 +382,17 @@ theorem prime_clock (N : ℕ) (hN : 3 ≤ N) :
 /-- Between consecutive primes `π` is constant, and it changes at each prime. -/
 theorem primeCounting_eq_iff {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p < q)
     (hgap : ∀ r, p < r → r < q → ¬ r.Prime) (t : ℕ) :
-    π t = π p ↔ p ≤ t ∧ t < q := by
-  have flat : ∀ d, p + d < q → π (p + d) = π p := by
+    primeCounting t = primeCounting p ↔ p ≤ t ∧ t < q := by
+  have flat : ∀ d, p + d < q → primeCounting (p + d) = primeCounting p := by
     intro d
     induction d with
     | zero => intro _; rfl
     | succ d ih =>
       intro hd
       rw [← add_assoc, primeCounting_succ, ih (by omega),
-        if_neg (hgap _ (by omega) hd)]
+        if_neg (hgap (p + d + 1) (by omega) (by omega))]
       rfl
-  have jump : ∀ m, m.Prime → π m = π (m - 1) + 1 := by
+  have jump : ∀ m, m.Prime → primeCounting m = primeCounting (m - 1) + 1 := by
     intro m hm
     obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by have := hm.two_le; omega⟩
     rw [primeCounting_succ, if_pos hm]; rfl
@@ -393,11 +400,11 @@ theorem primeCounting_eq_iff {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p 
   · intro h
     by_contra hc
     rcases not_and_or.mp hc with h1 | h1
-    · have : π t ≤ π (p - 1) := monotone_primeCounting (by omega)
+    · have : primeCounting t ≤ primeCounting (p - 1) := monotone_primeCounting (by omega)
       have := jump p hp
       omega
-    · have h2 : π q ≤ π t := monotone_primeCounting (by omega)
-      have h3 : π p ≤ π (q - 1) := monotone_primeCounting (by omega)
+    · have h2 : primeCounting q ≤ primeCounting t := monotone_primeCounting (by omega)
+      have h3 : primeCounting p ≤ primeCounting (q - 1) := monotone_primeCounting (by omega)
       have := jump q hq
       omega
   · rintro ⟨h1, h2⟩
@@ -408,10 +415,10 @@ theorem primeCounting_eq_iff {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p 
 is the gap `[p, q)`, of size `g = q - p`. -/
 theorem prime_cell_card (N : ℕ) {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p < q)
     (hgap : ∀ r, p < r → r < q → ¬ r.Prime) (hqN : q ≤ N) :
-    cell (primeReadout N) ⟨π p, primeCounting_lt N p (by omega)⟩ = q - p := by
+    cell (primeReadout N) ⟨primeCounting p, primeCounting_lt N p (by omega)⟩ = q - p := by
   rw [cell, ← Nat.card_Ico p q]
   have hp2 := hp.two_le
-  apply Finset.card_bij (fun t _ => (t : ℕ))
+  apply Finset.card_bij (fun (t : Finset.Ico 2 N) _ => (t : ℕ))
   · intro t ht
     simp only [mem_filter, mem_univ, true_and, primeReadout, Fin.mk.injEq] at ht
     exact Finset.mem_Ico.mpr ((primeCounting_eq_iff hp hq hpq hgap t).mp ht)
