@@ -6,3 +6,9 @@ Nihal Vellaramkallingal Sulaiman. LaTeX source (`main.tex`, pdflatex, inline bib
     nprime quantity-paper --results q/results.json --out docs/paper/quantity-of-time
 
 The committed results are in `docs/results/Q1_quantity_of_time.json`. Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.
+
+Section "Quantum clocks" (`quantum.tex`, draft v1.1, study Q1b) and `figs/fig5_quantum.pdf` come from
+
+    nprime qclock --out qc/                      # about 10 seconds
+
+with results committed in `docs/results/Q1b_quantum_clock.json`.

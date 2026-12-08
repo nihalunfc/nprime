@@ -87,6 +87,9 @@ def main(argv=None):
     qp = sub.add_parser("quantity-paper", help="figures, numbers.tex and table.tex for the Q1 paper from its results.json")
     qp.add_argument("--results", default="docs/results/Q1_quantity_of_time.json")
     qp.add_argument("--out", default="docs/paper/quantity-of-time")
+    qq = sub.add_parser("qclock", help="study Q1b: quantity of time for quantum clocks (ceiling, ideal clock, Page-Wootters deficit)")
+    qq.add_argument("--out", default="qclock")
+    qq.add_argument("--quick", action="store_true", help="small sizes (CI check)")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -381,6 +384,10 @@ def main(argv=None):
     if args.cmd == "quantity":
         from .quantity import run as _qrun
         _qrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "qclock":
+        from .quantum_clock import run as _qcrun
+        _qcrun(args.out, quick=args.quick)
         return
     if args.cmd == "quantity-paper":
         from .paper_quantity import make as _qmake
