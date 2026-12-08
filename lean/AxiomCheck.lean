@@ -34,3 +34,11 @@ import NPrimeProofs
 #print axioms NPrime.Kaprekar.pm_iff
 #print axioms NPrime.Kaprekar.single_cycle_iff
 #print axioms NPrime.Hodge.image_props
+#print axioms NPrime.Erdos458.lcmUpto_succ_of_not_primePow
+#print axioms NPrime.Erdos458.lcmUpto_succ_of_primePow
+#print axioms NPrime.Erdos458.lcmUpto_gap
+#print axioms NPrime.Erdos458.exponent_ge_two
+#print axioms NPrime.Erdos458.erdos458_iff
+#print axioms NPrime.Kaprekar.Tp_iterate_mod
+#print axioms NPrime.Kaprekar.Tp_periodic_iff
+#print axioms NPrime.Kaprekar.Tp_minimalPeriod
