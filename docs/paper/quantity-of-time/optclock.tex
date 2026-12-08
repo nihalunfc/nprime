@@ -1,0 +1,53 @@
+% Section "Are the primes the optimal clock?" (added in draft v1.3).
+% Numbers come from optclock_numbers.tex, written by `nprime optclock-paper`.
+\section{Are the primes the optimal clock?}\label{sec:optclock}
+
+If the primes kept time better than every other sequence of the same density, $e^{\gamma-1}$ would be the answer to an optimisation problem, and that would be a deep reason for it. I tested this directly. They do not, and the reason for $e^{\gamma-1}$ turns out to be the opposite one: it is the time count of a clock whose ticks are as unpredictable as possible.
+
+\paragraph{The statistic depends only on the gap law.} With cells $g$ of mean $\bar g$ and $S=g/\bar g$, Eq.~\eqref{eq:primeclock} is exactly
+\begin{equation}
+r\equiv\frac{\NT}{\#\text{cells}}=\exp\bigl(-\E[S\ln S]\bigr)=\Bigl(\text{geometric mean of }S\text{ under size-biasing}\Bigr)^{-1}.\label{eq:r}
+\end{equation}
+A moment chosen at random falls in a gap with probability proportional to its length (the inspection paradox), and $r$ is the inverse geometric mean, in units of the mean gap, of the gap that contains it. For exponential gaps the size-biased law is $\mathrm{Gamma}(2)$, whose mean logarithm is $\psi(2)=1-\gamma$; this is all that $e^{\gamma-1}$ is.
+
+\begin{proposition}[Ceiling and floor]\label{prop:ceiling}
+For any finite set of points in $[2,N]$, $r\le1$, with equality if and only if all cells are equal; and at any fixed density $r$ can be made as small as one wishes by clustering. \lab{Proven}
+\end{proposition}
+\noindent Proof: $u\mapsto u\ln u$ is strictly convex and $\E S=1$, so $\E[S\ln S]\ge0$ by Jensen; for clusters of $m$ points one apart, repeated every $m\bar g$, almost every moment lies in a cell of length about $m\bar g$, so $\E[S\ln S]\approx\ln m$ and $r\approx1/m\to0$. $\square$
+
+\noindent So the primes do not maximise the time count among sequences of the same density, and they do not minimise it. A concrete competitor with exactly the main term of the prime counting function is the Beurling system~\citep{Beurling1937} of generalised primes $p_k=\mathrm{li}^{-1}(k)$: it reaches $r=\OCbeurling$ at $N=10^7$ and tends to $1$. Moving each of its points to the next integer prime to $30030$ (an ``admissible-looking'' set with no randomness) still gives $\OCgreedy$. Admissibility does not force $e^{\gamma-1}$.
+
+\paragraph{Same height, different clocks.} Among sequences that look like the primes, the primes do come first at every height tested (Fig.~\ref{fig:optclock}b, Table~\ref{tab:optseq}): at $N=10^7$, primes $\OCprimes$, Granville's sieved Cram\'er model (coprime to $P=30030$, density $\frac{P}{\varphi(P)\ln n}$)~\citep{Granville1995} $\OCgranville$, ludic numbers~\citep{OEISludic} $\OCludic$, lucky numbers~\citep{Gardiner1956} $\OClucky$, Cram\'er's model with parity $\OCcramerpar$, Cram\'er's model $\OCcramer$, and Hawkins' random sieve~\citep{Hawkins1958} $\OChawkins$ (five seeds each, standard deviations below $0.002$). The ordering follows how much small-prime sieving each sequence carries: sieving thins out short gaps and lowers the gap variance. But every one of them drifts down with height. For the random models the next result says where to; for lucky and ludic numbers, whose gap laws are not known, the drift is only observed. \lab{Numerical}
+
+\begin{theorem}[Every maximum-entropy clock has $e^{\gamma-1}$]\label{thm:universal}
+Let $w\ge0$ be weights on the positive integers with $\sum_{g\le G}w(g)=cG+o(G)$, $c>0$, and let $P_L(g)\propto w(g)e^{-g/L}$. Then $\E_{P_L}[S\ln S]\to1-\gamma$ and $r\to e^{\gamma-1}$ as $L\to\infty$. \lab{Proven}
+\end{theorem}
+\noindent Proof: for $h$ of bounded variation on $[0,\infty)$ with $\int_0^\infty u\,|dh(u)|<\infty$, partial summation against $W(G)=\sum_{g\le G}w(g)=cG+o(G)$ gives $\sum_g w(g)h(g/L)=cL\int_0^\infty h(u)\,du+o(L)$. Apply it to $h(u)=e^{-u}$, $ue^{-u}$ and $u\ln u\,e^{-u}$: the mean gap is $L(1+o(1))$ and $\E[S\ln S]=\int_0^\infty u\ln u\,e^{-u}du+o(1)=\psi(2)+o(1)=1-\gamma+o(1)$. $\square$
+
+\noindent The law $w(g)e^{-g/L}$ is the maximum-entropy law of a given mean relative to the base measure $w$, that is, the least predictable clock with a given tick rate once the residue rules encoded in $w$ are imposed. Cram\'er ($w=1$), Cram\'er with parity ($w=2\cdot\mathbf 1_{2\mid g}$), Granville's model (periodic $w$) and the first-order Hardy--Littlewood gap law ($w=s(g)$, the singular series, whose mean is $1$ by Gallagher~\citep{Gallagher1976}) are all of this form. The residue rules change the base measure and average out; the limit is the same for all of them.
+
+\begin{theorem}[The time--order frontier]\label{thm:frontier}
+Among gap laws on a lattice $\{a,2a,\dots,Ka\}$ with mean $\mu$ and Shannon entropy $H$ below its maximum, the largest $r$ is attained uniquely by the Gibbs law $P(g)\propto\exp(-\alpha g-\beta g\ln g)$ with $\beta>0$, and this maximum $r^*(\mu,H)$ increases strictly as $H$ decreases. In the continuum, with $\Delta h$ the entropy deficit below the exponential law of the same mean,
+\begin{equation}
+\ln r^*=\gamma-1+c\sqrt{\Delta h}+O(\Delta h),\qquad c=\sqrt{2\bigl(\tfrac{\pi^2}{3}-3\bigr)}=\OCc.\label{eq:sqrtlaw}
+\end{equation}
+\lab{Proven; continuum curve computed}
+\end{theorem}
+\noindent Proof: maximising $r$ is minimising the linear functional $\sum_gP(g)\,g\ln g$ over the compact convex set $\{P:\sum P=1,\ \sum gP=\mu,\ H(P)\ge H\}$. If the entropy constraint were slack at a minimiser, the minimiser would also minimise over the polytope $\{\sum P=1,\sum gP=\mu\}$ and could be taken at a vertex, a law with at most two atoms and entropy at most $\ln2$; for $H>\ln2$ (all cases here) the constraint is therefore active. Two distinct minimisers would have a midpoint with the same value and, by strict concavity, entropy above $H$, a minimiser with a slack constraint; so the minimiser is unique. The Karush--Kuhn--Tucker conditions give $g\ln g+\lambda_0+\lambda_1g+\lambda_2(\ln P+1)=0$, the Gibbs form. Monotonicity: the feasible sets are nested. For Eq.~\eqref{eq:sqrtlaw}, write $f_\beta=e^{-u}(1-\beta\psi+O(\beta^2))$ with $\psi$ the part of $u\ln u$ orthogonal to $1$ and $u$ under $e^{-u}$; then $\Delta\E[S\ln S]=-\beta\,\mathrm{Var}\,\psi+O(\beta^2)$ and $\Delta h=\tfrac12\beta^2\mathrm{Var}\,\psi+O(\beta^3)$. With $\E[u^2\ln u]=3-2\gamma$ and $\E[(u\ln u)^2]=\Gamma''(3)$ one finds $\mathrm{Var}\,\psi=\pi^2/3-3$ exactly. $\square$
+
+\noindent The square root says that the first nats of order are the cheapest source of extra time: near maximum entropy, a deficit $\Delta h$ buys $c\sqrt{\Delta h}$ of $\ln r$, the same square-root exchange between entropy and time as law L1.
+
+\begin{corollary}[The primes' order buys no time]\label{cor:noreturn}
+The first-order Hardy--Littlewood gap law $s(g)e^{-g/L}$ has entropy deficit tending to Kerr's $D=0.0696$ nats~\citep{Kerr2026,Sulaiman2026e}, but by Theorem~\ref{thm:universal} its time count tends to $e^{\gamma-1}$, while Theorem~\ref{thm:frontier} allows $r^*=\OCrD$ at that deficit, $\OCgainD\%$ more. The share of the possible gain that the order actually buys, $(\ln r-\ln r_{\rm geo})/(\ln r^*-\ln r_{\rm geo})$, tends to $0$. \lab{Proven for the model; for the primes conditional on Hardy--Littlewood}
+\end{corollary}
+
+\noindent Numerically the time return of the model falls from $\OCgalRetFirst$ at $L=20$ to $\OCgalRetLast$ at $L=\OCgalLmax$, and that of the real primes, in the exact windows of Ref.~\citep{Sulaiman2026e}, from $\OCretEighteen$ at $10^{18}$ to $\OCretThirty$ at $10^{30}$ (Fig.~\ref{fig:optclock}a, Table~\ref{tab:optwin}); the primes run above the first-order law because the three-point correction suppresses the smallest gaps. The reason the return vanishes is a separation of scales. The clock reads the shape of the gap law on the scale of the mean gap $\ln x$; the primes' order sits in the oscillation of $s(g)$ with $g$ modulo small primes, on scales $2,6,30,\dots$ that do not grow. As $x$ grows the two decouple, and the order the primes carry becomes invisible to the clock (it is visible to an observer who tracks residues, Sec.~\ref{sec:primes}). The optimal law at deficit $D$ has $\beta=\OCbD$, close to $f(u)\propto u^{-u}e^{-\alpha u}$; that $\beta$ is near $1$ appears to be a coincidence. \lab{Numerical}
+
+\paragraph{Answer.} The primes are not the optimal clock. They are the best of the prime-like sequences at every height we can reach, because they are the most thoroughly sieved, but their limit $e^{\gamma-1}$ is shared by every clock whose ticks are maximally unpredictable given their rate and residue rules, and a smooth Beurling system with the same counting function keeps nearly perfect time. The constant $e^{\gamma-1}$ is a signature of maximum entropy, not of optimality: of all clocks with the primes' density, the primes are, asymptotically, among the least informative about when it is, and the $D$ nats of order they do carry are spent where a clock cannot use them.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig5_optclock.pdf}
+\caption{(a) The time--order frontier $r^*(\Delta h)$ (black; Theorem~\ref{thm:frontier}) and its square-root law near maximum entropy (dotted). The first-order Hardy--Littlewood gap law (orange, $L$ growing towards the lower right) and the primes in exact windows at $10^{18}$--$10^{30}$ (green) carry nearly Kerr's deficit $D$ (dashed vertical) but move down towards $e^{\gamma-1}$ (dashed horizontal); spent on the frontier, the same order would give the star. (b) $r=\NT/\#\text{ticks}$ for sequences of the primes' density at the same height: primes, sieve and random models (all drifting towards $e^{\gamma-1}$), and two deterministic sets with the same counting function that approach the ceiling $1$.}
+\label{fig:optclock}
+\end{figure}

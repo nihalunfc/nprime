@@ -98,6 +98,12 @@ def main(argv=None):
     qq = sub.add_parser("qclock", help="study Q1b: quantity of time for quantum clocks (ceiling, ideal clock, Page-Wootters deficit)")
     qq.add_argument("--out", default="qclock")
     qq.add_argument("--quick", action="store_true", help="small sizes (CI check)")
+    oc = sub.add_parser("optclock", help="study Q1 (optimal clock): are the primes the optimal clock? comparison sequences, time-entropy frontier, e^(gamma-1) universality")
+    oc.add_argument("--out", default="optclock")
+    oc.add_argument("--quick", action="store_true", help="small sizes, about 20 s (CI check)")
+    op = sub.add_parser("optclock-paper", help="figure 5, optclock_numbers.tex and optclock_table.tex for the Q1 paper")
+    op.add_argument("--results", default="docs/results/Q1_optimal_clock.json")
+    op.add_argument("--out", default="docs/paper/quantity-of-time")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -404,6 +410,14 @@ def main(argv=None):
     if args.cmd == "qclock":
         from .quantum_clock import run as _qcrun
         _qcrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "optclock":
+        from .optclock import run as _ocrun
+        _ocrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "optclock-paper":
+        from .paper_optclock import make as _ocmake
+        print(_ocmake(args.results, args.out))
         return
     if args.cmd == "quantity-paper":
         from .paper_quantity import make as _qmake
