@@ -160,6 +160,14 @@ def main(argv=None):
     co.add_argument("--quick", action="store_true", help="BAO+CMB only, short chains (no 33 MB download)")
     co.add_argument("--steps", type=int, default=None)
     co.add_argument("--figs-only", action="store_true", help="redo the entropy ledger and figures from saved results")
+    co2 = sub.add_parser("cosmo-opt", help="study C2: the universe as an entropy optimisation (replicator / Fisher-Rao flow, Price test of q(z), entropy ledger, causal-entropic Lambda) from C1 chains")
+    co2.add_argument("--chains", default=None, help="chains.npz written by nprime cosmo (omit with --quick)")
+    co2.add_argument("--out", default="cosmo_opt")
+    co2.add_argument("--quick", action="store_true", help="short BAO+CMB chains, no download (CI)")
+    co2.add_argument("--no-figs", action="store_true")
+    co2p = sub.add_parser("cosmo-opt-paper", help="vector figures for the C2 paper (docs/paper/entropy-optimisation)")
+    co2p.add_argument("--results", default="cosmo_opt", help="folder written by nprime cosmo-opt")
+    co2p.add_argument("--out", default="docs/paper/entropy-optimisation/figs")
     cp_ = sub.add_parser("cosmo-paper", help="vector figures and LaTeX tables for the C1 paper (docs/paper/cosmology)")
     cp_.add_argument("--results", default="docs/results/C1_cosmology.json")
     cp_.add_argument("--chains", default="cosmo/chains.npz", help="chains.npz written by nprime cosmo")
@@ -504,6 +512,17 @@ def main(argv=None):
         for p in CF.make_all(args.out):
             print(p)
         print(f"cosmo.json in {args.out}/")
+    elif args.cmd == "cosmo-opt":
+        from . import cosmo_opt as CO2
+        R = CO2.run(args.out, chains_path=args.chains, quick=args.quick or args.chains is None)
+        if not args.no_figs:
+            from . import cosmo_opt_figs as CF2
+            for p in CF2.make_all(args.out):
+                print(p)
+        print(f"results.json in {args.out}/  [{R['seconds']} s]")
+    elif args.cmd == "cosmo-opt-paper":
+        from . import cosmo_opt_figs as CF2
+        print(CF2.paper_figs(args.results, args.out))
     elif args.cmd == "cosmo-paper":
         from . import cosmo_figs as CF
         print(CF.paper_figs(args.results, args.chains, args.out))

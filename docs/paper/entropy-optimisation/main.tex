@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{proposition}{Proposition}
+
+\title{The universe as an entropy optimisation:\\ Friedmann flow as Fisher--Rao gradient ascent, tested on DESI DR2, Pantheon+ and Planck}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v0.1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The initial singularity has no description in general relativity, but it has one in entropy: the early universe was in a state of extremely low gravitational entropy. We ask whether cosmic history can then be posed as an optimisation problem, and test the answer on public data. (i)~For a flat universe of non-interacting fluids the density fractions obey the replicator equation $\Omega_i'=\Omega_i(f_i-\bar f)$ with fitness $f_i=-3w_i$, so with constant $w_i$ the expansion is the natural-gradient (Fisher--Rao) ascent of $\bar f=1-2q$. Fisher's fundamental theorem then gives $dq/d\ln a=-\tfrac92{\rm Var}_\Omega(w)\le0$, and the Lyapunov function is $\mathrm{KL}(\delta_{\rm de}\Vert\Omega)=\ln(S_{\rm dS}/S_H)$, the horizon-entropy deficit, exactly. (ii)~A Price-equation split of $dq/d\ln a$ into selection and drift, applied to posterior samples of six dark-energy models in seven data combinations, finds the measured history consistent with gradient ascent once supernovae are included (probability of a rising $q$ today $0.35$ for $w_0w_a$ with BAO+CMB+SN), while DESI BAO without supernovae prefers a drift that stops the acceleration ($0.97$). (iii)~In $\Lambda$CDM the horizon entropy changes from convex to concave in cosmic time exactly when $\Omega_\Lambda=1/3$, the same moment as the onset of acceleration ($\Delta z=4\times10^{-4}$ with radiation); evolving dark energy separates the two. (iv)~A greedy universe that maximised horizon entropy at each time would have no dark energy; only $w\to-1$ gives a finite maximum. (v)~The Fisher--Rao path from the radiation to the $\Lambda$ corner is $1.95\pi$ long against a geodesic of $\pi$; 81\% is behind us. (vi)~Functional PCA and diffusion maps of 900 fitted histories find one dominant axis, the drift. (vii)~Weighting $\Lambda$ by the entropy produced in the causal diamond puts the observed value at the 29th--38th percentile. Homogeneous expansion is adiabatic; the entropy is made by gravity, black holes and the horizon. We state where the optimisation picture fails.
+\end{abstract}
+
+\section{Introduction}
+
+Penrose's Weyl curvature hypothesis~\cite{Penrose1979} recasts the Big Bang in thermodynamic terms: matter began in thermal equilibrium, but the gravitational field was as smooth as possible, so the total entropy was tiny compared with its maximum, $\sim10^{124}k_B$ for the matter of the observable universe collapsed into one black hole. Everything since, stars, black holes and the cosmic horizon, has moved the universe toward that maximum. If the history is a relaxation toward equilibrium, it is natural to ask the question of an optimisation problem: what is extremised, under which constraints, and along which path?
+
+This paper gives an exact answer for the composition of a flat universe and tests it on DESI DR2 BAO~\cite{DESI2025}, Pantheon+~\cite{Brout2022} and Planck 2018 distance priors~\cite{Chen2019}, using the posterior chains of a companion study~\cite{NPrimeC1}. Labels: \emph{Proven} (an identity or theorem, checked numerically), \emph{Measured} (from the data), \emph{Model}, \emph{Speculative}.
+
+\section{Cosmic history as a replicator flow (Proven)}
+
+Let $\Omega=(\Omega_r,\Omega_m,\Omega_{\rm de})$ with $w=(1/3,0,w_{\rm de})$, $'=d/d\ln a$. Each fluid obeys $\rho_i'=-3(1+w_i)\rho_i$ and $\rho'=-3(1+w_{\rm eff})\rho$ with $w_{\rm eff}=\sum\Omega_iw_i$, hence
+\begin{equation}
+\Omega_i'=\Omega_i\,(f_i-\bar f),\qquad f_i=-3w_i,\qquad \bar f=-3w_{\rm eff}=1-2q.\label{eq:rep}
+\end{equation}
+\begin{proposition}
+(a) With constant $w_i$, \eqref{eq:rep} is the gradient flow of $V(\Omega)=\sum f_i\Omega_i$ in the Shahshahani metric $g_{ij}=\delta_{ij}/\Omega_i$, the Fisher--Rao metric on the simplex~\cite{Hofbauer1998,Harper2009}. (b) $dq/d\ln a=-\tfrac92\,{\rm Var}_\Omega(w)+\tfrac32\,\Omega_{\rm de}\,w_{\rm de}'$ (Price equation~\cite{Price1970}); with constant $w_i$, $q$ is non-increasing (Fisher's fundamental theorem). (c) For every flat model, $\ln(S_{\rm dS}/S_H)=-\ln\Omega_{\rm de}=\mathrm{KL}(\delta_{\rm de}\Vert\Omega)$, where $S_H=\pi c^2/(H^2L_P^2)$ and $S_{\rm dS}$ is the de Sitter entropy of the current dark-energy density; for $\Lambda$CDM it is non-increasing.
+\end{proposition}
+\begin{proof}
+(a) is the standard Shahshahani result for linear fitness. (b) Differentiate $\bar f=\sum f_i\Omega_i$ and use \eqref{eq:rep}: $\bar f'=\sum f_i\Omega_i(f_i-\bar f)+\Omega_{\rm de}f_{\rm de}'={\rm Var}(f)+\Omega_{\rm de}f_{\rm de}'$; $q=(1-\bar f)/2$. (c) $\Omega_{\rm de}=8\pi G\rho_{\rm de}/(3H^2)=H_{\rm de}^2/H^2=S_H/S_{\rm dS}$; for $\Lambda$, $(-\ln\Omega_\Lambda)'=-3(1+w_{\rm eff})\le0$ under the null energy condition.
+\end{proof}
+Numerically, on the $\Lambda$CDM fit, the replicator ODE reproduces the closed-form fractions to $10^{-6}$, Fisher's theorem holds to $3\times10^{-5}$ and (c) to $7\times10^{-15}$. The Lotka--Volterra form of the Friedmann equations was noted in~\cite{Perez2014}; the Fisher--Rao reading, the Price test and identity (c) are new here as far as we know. They rewrite general relativity rather than extend it; their use is to name the objective exactly: \emph{in information geometry the expansion ascends $-q$, and its Lyapunov function is the horizon-entropy deficit}.
+
+\section{Tests on the measured expansion history (Measured)}
+
+\paragraph{Selection versus drift.} For 600 posterior samples per model and data set we evaluate the two terms of (b) and $q(z)$ on $0\le z\le3$ (Fig.~\ref{fig:q}, Table~\ref{tab:price}). $\Lambda$CDM, $w$CDM and the Tsallis/Barrow model never have a rising $q$. For $w_0w_a$ the answer depends on the supernovae: BAO+CMB gives $P(q'>0\ \text{today})=0.97$, $q_0=+0.12^{+0.20}_{-0.23}$ and a minimum of $q$ at $z\approx0.40$, i.e.\ transient acceleration~\cite{Shafieloo2009,WangYuWu2025,Wang2025}; with Pantheon+ the probability falls to $0.35$ and selection dominates drift.
+
+\begin{table}[h]\centering\small
+\caption{Price-equation test for $w_0w_a$ (600 samples each).}\label{tab:price}
+\begin{tabular}{lcccc}\toprule
+Data & $P(q'>0)$ & $q_0$ & selection & drift\\\midrule
+BAO+CMB & 0.97 & $+0.12$ & $-0.16$ & $+1.74$\\
+BAO+BBN & 0.90 & $+0.14$ & $-0.15$ & $+1.99$\\
+BAO+CMB+SN & 0.35 & $-0.38$ & $-0.70$ & $+0.59$\\
+BAO+CMB+SN+SH0ES & 0.41 & $-0.42$ & $-0.73$ & $+0.67$\\
+BAO+BBN+SN & 0.14 & $-0.43$ & $-0.74$ & $+0.23$\\
+CMB+SN & 0.26 & $-0.45$ & $-0.84$ & $+0.27$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/fig1_q.pdf}
+\caption{Deceleration parameter, posterior median and 68\% band. With constant-$w$ ingredients $q$ can only fall (Fisher's theorem).}\label{fig:q}
+\end{figure}
+
+\paragraph{Entropy inflection.} ${\rm sign}\,\ddot S_H={\rm sign}\,\frac{d}{d\ln a}[\ln(1+w_{\rm eff})-\ln H]$. Without radiation, $\Lambda$CDM gives $w_{\rm eff}'=-3\Omega_\Lambda(1+w_{\rm eff})$ and $\ln H'=-\tfrac32(1+w_{\rm eff})$, so the inflection is at $\Omega_\Lambda=1/3$, exactly where $q=0$: the universe began to accelerate when its horizon entropy began to saturate, holding one third of its final value. With radiation, $z_{\rm infl}-z_{\rm acc}=4\times10^{-4}$ ($z=0.664$). The $w_0w_a$ fits separate the two ($z_{\rm infl}\approx0.13$, $z_{\rm acc}\approx0.69$).
+
+\paragraph{Greedy versus bounded (Proven).} At fixed state today, $S_H(t)$ is larger at every later $t$ for larger constant $w$ (Fig.~\ref{fig:S}); after 100\,Gyr, $\ln(S/S_0)=0.36$ for $\Lambda$ and $4.89$ for $w=0$. A fluid with constant $w>-1$ has $S_H\propto t^2$, convex forever, so the condition that entropy approaches a maximum ($\ddot S_H<0$ eventually~\cite{PavonRadicella2013}) requires $w\to-1$. On the BAO+CMB+SN posteriors, $\Lambda$CDM satisfies it in 100\% of samples, $w_0w_a$ in 0.5\% (CPL continued) and 0.3\% ($w$ frozen at $w_0$).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/fig2_entropy.pdf}
+\caption{Left: $S_H/S_{\rm dS}$ for the $\Lambda$CDM fit; dashed, inflection at $\Omega_\Lambda=1/3$; dotted, today. Right: horizon entropy after today for constant $w$ at fixed present state.}\label{fig:S}
+\end{figure}
+
+\paragraph{Path length.} The Fisher--Rao speed is $3\,{\rm sd}_\Omega(w)$. From $a=10^{-9}$ to $10^5$ the $\Lambda$CDM path is $1.95\pi$ long; the geodesic between the radiation and $\Lambda$ corners is $\pi$ (efficiency $0.51$). The detour, the matter era, is where structure and black holes form. 81\% of the length lies before today, half before $z=9.6$ (Fig.~\ref{fig:cep}).
+
+\paragraph{Multi-dimensional analysis.} Functional PCA of $q(z)$ for 900 samples (six models, BAO+CMB+SN): PC1 holds 68\% of the variance and separates drift (score $+0.27$ for $w_0w_a$, $-0.27$ for holographic dark energy, $|{\rm score}|\le0.02$ for $\Lambda$-like models). A diffusion map~\cite{Coifman2006} of 2,400 pooled states $(\Omega_r,\Omega_m,\Omega_{\rm de},w_{\rm eff},q)$ has a leading coordinate that orders states like $\ln a$ ($|\rho_s|=0.999$), $\ln S_H$ (0.998) and the KL deficit (0.982): the data contain one arrow, which the method cannot attribute to entropy rather than expansion.
+
+\section{Entropy ledger and the causal-entropic weighting of $\Lambda$ (Model)}
+
+The observable universe holds $4.5\times10^{23}M_\odot$ of matter; one black hole of that mass has $10^{124.3}k_B$. The contents~\cite{Egan2010} went from $4.0\times10^{88}$ (photons and neutrinos, before stars) to $3.1\times10^{104}$ today (supermassive black holes), $S/S_{\max}$ from $10^{-35.7}$ to $10^{-19.8}$, with stellar and black-hole entropy tracking integrated star formation~\cite{Madau2014}. The radiation entropy per comoving volume is constant: \emph{the cooling expansion itself makes no entropy}. The rms clumping on $8h^{-1}$\,Mpc grew from $1.2\times10^{-3}$ at recombination to 0.81, the Weyl-curvature growth Penrose's hypothesis requires.
+
+Following~\cite{Bousso2007}, weight each $\Lambda>0$ by the entropy produced by dust-reprocessed starlight in the causal diamond, with a flat prior in $\Lambda$ and the observed star-formation history in cosmic time. If $\Lambda$ changes only the diamond, $P(\Lambda<\Lambda_{\rm obs})=0.29$ (median $3.0\Lambda_{\rm obs}$); if it also suppresses halo formation (Press--Schechter, $\sigma=1.5$), $0.38$ (median $1.7\Lambda_{\rm obs}$). The observed value is typical.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/fig3_cep_fr.pdf}
+\caption{Left: entropy-weighted distribution of $\Lambda$. Right: Fisher--Rao length travelled on the composition simplex; the radiation--$\Lambda$ geodesic is $\pi$.}\label{fig:cep}
+\end{figure}
+
+\section{Predictions}
+(P1) If dark energy is a cosmological constant, $q(z)$ has no minimum at $z>0$; DESI DR3 and Euclid with supernovae decide whether the BAO-only drift survives. (P2) If the horizon entropy approaches a maximum, any present departure from $w=-1$ is transient and $\Lambda_{\rm eff}>0$. (P3) For $\Lambda$, the entropy inflection and acceleration onset coincide to $\Delta z<10^{-3}$. (P4) $\Lambda_{\rm obs}$ lies at the 29th--38th percentile of the entropy-weighted distribution.
+
+\section{Where the picture fails}
+\emph{Cooling is not the optimiser:} homogeneous expansion is adiabatic. \emph{Uniform is not maximal for gravity:} self-gravitating systems have negative heat capacity and gain entropy by clumping; equilibrium is black holes, then, after evaporation, the de Sitter vacuum at $T=\hbar H/2\pi k_B\approx2.2\times10^{-30}$\,K. \emph{Not greedy, not shortest:} steepest horizon-entropy ascent would choose no dark energy, and the path is twice the geodesic; what is ascended exactly is $-q$ in the Fisher--Rao geometry. \emph{An identity is not an explanation:} the past hypothesis remains an input, and translating $t=0$ into minimum gravitational entropy describes the singularity without removing it. \emph{Horizon entropy is observer-dependent.} \emph{Speculative:} Penrose's conformal cyclic cosmology~\cite{Penrose2010} identifies the de Sitter end with a new big bang, which requires discarding $\sim10^{122}k_B$ per aeon; reported CMB signatures are disputed~\cite{JowScott2020}. The ordering of states before or without a clock is treated in a companion study~\cite{NPrimeOrigin}. The Planck ticks per Hubble time equal $\sqrt{S_H/\pi}$: $8.4\times10^{60}$ today, $1.0\times10^{61}$ in the de Sitter end, linking this study to the time count of~\cite{NPrimeQ1}.
+
+\paragraph{Code and data.} \texttt{nprime cosmo-opt} in \url{https://github.com/nihalunfc/nprime} (MIT); all inputs public.
+
+\paragraph{Acknowledgement.} Computations and drafting were assisted by Claude (Anthropic); the author is responsible for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{Penrose1979} R.~Penrose, in \emph{General Relativity: an Einstein Centenary Survey}, Cambridge (1979).
+\bibitem{Penrose2010} R.~Penrose, \emph{Cycles of Time}, Bodley Head (2010).
+\bibitem{DESI2025} DESI Collaboration, arXiv:2503.14738 (2025).
+\bibitem{Brout2022} D.~Brout et al., ApJ 938, 110 (2022).
+\bibitem{Chen2019} L.~Chen, Q.-G.~Huang, K.~Wang, JCAP 02, 028 (2019).
+\bibitem{NPrimeC1} N.~V.~Sulaiman, \emph{Einstein's constant, Boltzmann's entropy and the cosmic horizon}, draft (2026).
+\bibitem{Hofbauer1998} J.~Hofbauer, K.~Sigmund, \emph{Evolutionary Games and Population Dynamics}, CUP (1998).
+\bibitem{Harper2009} M.~Harper, arXiv:0911.1383 (2009).
+\bibitem{Price1970} G.~R.~Price, Nature 227, 520 (1970).
+\bibitem{Perez2014} J.~Perez, A.~F\"uzfa, T.~Carletti, L.~M\'elot, L.~Guedezounme, Gen.\ Rel.\ Grav.\ 46, 1753 (2014).
+\bibitem{Shafieloo2009} A.~Shafieloo, V.~Sahni, A.~A.~Starobinsky, PRD 80, 101301 (2009).
+\bibitem{WangYuWu2025} J.~Wang, H.~Yu, P.~Wu, arXiv:2507.22575 (2025).
+\bibitem{Wang2025} D.~Wang, arXiv:2504.15635 (2025).
+\bibitem{PavonRadicella2013} D.~Pav\'on, N.~Radicella, Gen.\ Rel.\ Grav.\ 45, 63 (2013).
+\bibitem{Coifman2006} R.~R.~Coifman, S.~Lafon, Appl.\ Comput.\ Harmon.\ Anal.\ 21, 5 (2006).
+\bibitem{Egan2010} C.~A.~Egan, C.~H.~Lineweaver, ApJ 710, 1825 (2010).
+\bibitem{Madau2014} P.~Madau, M.~Dickinson, ARA\&A 52, 415 (2014).
+\bibitem{Bousso2007} R.~Bousso, R.~Harnik, G.~D.~Kribs, G.~Perez, PRD 76, 043513 (2007).
+\bibitem{JowScott2020} D.~L.~Jow, D.~Scott, JCAP 03, 021 (2020).
+\bibitem{NPrimeOrigin} N.~V.~Sulaiman, \emph{Does motion make time, or does time make motion?}, draft (2026).
+\bibitem{NPrimeQ1} N.~V.~Sulaiman, \emph{How much time is there?}, draft (2026).
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Study C2, the universe as an entropy optimisation: `nprime cosmo-opt` (Friedmann flow as a replicator / Fisher-Rao gradient flow, Price-equation test of q(z) on the C1 posteriors, horizon-entropy inflection, Fisher-Rao path length, functional PCA and diffusion maps of fitted histories, entropy ledger, causal-entropic weighting of Lambda). Write-up docs/research/ENTROPY_OPTIMISATION.md, results docs/results/C2_entropy_optimisation.json, figures docs/figures/cosmo_opt/, paper draft docs/paper/entropy-optimisation/.
 - Study ABC1, the abc conjecture by three routes: `nprime abc` (exhaustive hits to 10^9 matching OEIS A216370, three pre-registered local models vs counts to 10^18, growth-law hold-out, Hall/Pillai route). Write-up docs/research/ABC.md, paper draft docs/paper/abc/.
 - `nprime shapes --part hu`: hat-tiling hyperuniformity on patches up to 2.55 million tiles with bootstrap error bars (figures t09-t10, `docs/results/shapes/shapes_hu.json`); shapes paper v1.1.
 - Clay track, four problems with data: `nprime clay [--part bsd|sat|ym|hodge]` (BSD on Cremona's tables with own point counts, random 3-SAT and factoring-as-SAT, SU(2)/U(1) lattice gauge, Fermat Hodge counts). Write-ups docs/research/CLAY_*.md, figures docs/figures/clay_*/, results docs/results/clay_*.json, paper draft docs/paper/clay/.
