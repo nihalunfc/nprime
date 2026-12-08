@@ -41,7 +41,7 @@ Written and committed **before any spike train from the sleep data sets was binn
 
 Sleep part: **supported** if S2, S4, S5 and S6 pass; **partly** if S4 or S6 passes; else **not supported**. Time part: the hypothesis "time tracks entropy in the brain" is **supported** if T3 passes, **contradicted** if ρ(ln N_T, σ) < 0 with p < 0.05, otherwise **undecided**. T1, T2, T4 reported with pass/fail.
 
-## Amendment A1 (4:12 PM ET, after fetching the files and listing their contents, before any statistic)
+## Amendment A1 (3:58 PM ET, after fetching the files and listing their contents, before any statistic)
 
 Fetching showed three facts about the files that the plan did not anticipate. Decided before any spike train was binned:
 
