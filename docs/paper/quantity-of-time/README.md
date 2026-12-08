@@ -24,3 +24,9 @@ Section "Are the primes the optimal clock?" (v1.3, "Are the primes the optimal c
     nprime optclock-paper --results oc/results.json --out docs/paper/quantity-of-time
 
 (committed results: `docs/results/Q1_optimal_clock.json`). The committed results are in `docs/results/Q1_quantity_of_time.json`. Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.
+Supplement "The prime clock" (v1.3, the prime clock: exact identity, unconditional bounds, first-order rate and the Hardy–Littlewood order-3 law) is `primeclock.tex`; its inputs `primeclock_numbers.tex`, `primeclock_table.tex` and `figs/fig5_clockrate.*` come from
+
+    nprime primeclock --out pc/                  # about 15 minutes on 4 cores (whole history to 1e12, windows 1e6..1e17)
+    nprime primeclock-paper --results pc/results.json --out docs/paper/quantity-of-time
+
+The committed results are in `docs/results/Q1_quantity_of_time.json` and `docs/results/Q1b_prime_clock_rate.json` (windows 1e18..1e30 are reused from study T1c). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.

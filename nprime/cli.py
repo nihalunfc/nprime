@@ -104,6 +104,14 @@ def main(argv=None):
     op = sub.add_parser("optclock-paper", help="figure 5, optclock_numbers.tex and optclock_table.tex for the Q1 paper")
     op.add_argument("--results", default="docs/results/Q1_optimal_clock.json")
     op.add_argument("--out", default="docs/paper/quantity-of-time")
+    pcl = sub.add_parser("primeclock", help="study Q1b: rate of the prime clock N_T/pi -> e^(gamma-1), bounds, whole history and windows")
+    pcl.add_argument("--out", default="primeclock")
+    pcl.add_argument("--quick", action="store_true")
+    pcl.add_argument("--N", type=_num, default=None, help="whole-history limit (default 1e12; quick 1e8)")
+    pcl.add_argument("--whole-json", default=None, help="reuse a saved whole-history pass")
+    pcf = sub.add_parser("primeclock-paper", help="figure and numbers for the prime-clock rate section of the Q1 paper")
+    pcf.add_argument("--results", default="docs/results/Q1b_prime_clock_rate.json")
+    pcf.add_argument("--out", default="docs/paper/quantity-of-time")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -418,6 +426,15 @@ def main(argv=None):
     if args.cmd == "optclock-paper":
         from .paper_optclock import make as _ocmake
         print(_ocmake(args.results, args.out))
+        return
+    if args.cmd == "primeclock":
+        from .primeclock import run as _pcrun
+        r = _pcrun(args.out, quick=args.quick, N=args.N, whole_json=args.whole_json)
+        print(f"done in {r['seconds']:.0f} s -> {args.out}/results.json")
+        return
+    if args.cmd == "primeclock-paper":
+        from .paper_primeclock import make as _pcmake
+        print(_pcmake(args.results, args.out))
         return
     if args.cmd == "quantity-paper":
         from .paper_quantity import make as _qmake
