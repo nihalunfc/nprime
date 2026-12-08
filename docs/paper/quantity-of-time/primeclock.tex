@@ -1,0 +1,56 @@
+% Section S5: the prime clock -- what is proved, and how fast it converges (v1.3).
+% Numbers: primeclock_numbers.tex, tables: primeclock_table.tex (nprime primeclock-paper).
+\section{The prime clock: what is proved, and how fast it converges}\label{sec:S-clock}
+Write $c_1,\dots,c_{\pi(N)}$ for the cells of Eq.~\eqref{eq:primeclock} (the last cell is $[p_{\rm last},N+1)$), $\Lambda=\sum c_k=N-1$, $\bar c=\Lambda/\pi(N)$ and $S=c/\bar c$ for a cell drawn uniformly.
+
+\paragraph{Proposition 1 (exact).} $\ln\pi(N)-\ln\NT=\E[S\ln S]=D(p\Vert u)\ge0$, where $p_k=c_k/\Lambda$ and $u$ is uniform on the cells. Hence $\NT\le\pi(N)$ for every $N$. \emph{Proof.} $\ln\NT=H(p)$ and $\ln\pi(N)-H(p)=\sum_kp_k\ln(\pi(N)p_k)=\frac1{\pi(N)}\sum_kS_k\ln S_k$. \lab{Proven}
+
+So the prime clock always counts fewer instants than there are primes, and the deficit is the relative entropy of the cell lengths from equal spacing. The questions are how large that relative entropy is, and how fast it settles.
+
+\paragraph{Proposition 2 (lower bounds).} Since Shannon entropy is at least R\'enyi-2 entropy, $\NT\ge\Lambda^2/\sum_kc_k^2$. With Stadlmann's bound $\sum_{p_n\le x}g_n^2\ll x^{1.23+\epsilon}$~\citep{Stadlmann2022} this gives, unconditionally, $\NT\gg N^{0.77-\epsilon}$. On the Riemann hypothesis, Selberg's bound $\sum g_n^2\ll x\ln^3x$~\citep{Selberg1943} gives $\NT/\pi(N)\gg1/\ln^2N$. If the second-moment law $\sum_{p_n\le x}g_n^2\sim2x\ln x$ holds (it follows from the Hardy--Littlewood moments and is not known even on RH), then $\liminf\NT/\pi(N)\ge\frac12$. To $N=\PCtopN$ the R\'enyi bound is $\PCtopRenyi$ and $\sum c^2/(N\ln N)=\PCtopMtwo$ (Table~\ref{tab:S-whole}). \lab{Proven (unconditional and on RH); the last statement is conditional}
+
+\paragraph{Proposition 3 (unconditional upper bound).} Let $B$ be a constant for which, uniformly in even $0<h\le x$, $\#\{p\le x:p+h\text{ prime}\}\le B\,\mathfrak S(h)\,x/\ln^2x\,(1+o(1))$; the Selberg sieve gives $B=4$~\citep{HalberstamRichert1974}. Then
+\begin{equation}
+\limsup_{N\to\infty}\frac{\NT}{\pi(N)}\le e^{-m(B)},\qquad m(B)=B\int_{1-w}^{1+w}z\ln z\,dz,\quad w=\frac1{2B},\label{eq:S-sieve}
+\end{equation}
+which for $B=4$ is $m=\PCsieveB$ and $\NT/\pi(N)\le\PCsieveRatio$ for all large $N$ ($\PCsieveBwu$ if Wu's twin-prime constant $B=3.3996$~\citep{Wu2004} holds for every $h$). \emph{Proof sketch.} Gaps of length $h$ are at most the pairs $(p,p+h)$. Since $\sum_{h\le H}\mathfrak S(h)=H+O(\ln H)$, the fraction of cells with $S\in(a,b]$ is at most $B(b-a)+o(1)$ for fixed $a<b$, because $\bar c\,N/\ln^2N\sim\pi(N)$. Let $\mu$ be a weak limit point of the law of $S$. It is tight ($\E S=1$), has density at most $B$, and has mean 1, since mass that escapes to infinity would make $\E[S\ln S]$ unbounded. As $z\ln z\ge-1/e$ is continuous, $\liminf\E[S\ln S]\ge\E_\mu[S\ln S]$. Among laws with density $\le B$ and mean 1, the convex functional $\E[S\ln S]$ is smallest for the uniform law on $[1-w,1+w]$, by the bathtub principle applied to $z\ln z-\lambda z$. \lab{Proven, given the sieve bound}
+
+The bound is weak, and it has to be: an upper-bound sieve also allows equally spaced primes, which would make $\NT=\pi(N)$. Only the density cap keeps the gaps from bunching at the mean. A stronger unconditional bound would need lower bounds on irregular gaps, such as the positive proportions of small and large gaps of Erd\H{o}s, Ricci and Goldston--Pintz--Y\i ld\i r\i m, which are not explicit enough to use here.
+
+\paragraph{Proposition 4 (what the limit needs).} Suppose (G) the normalised gaps $g_n/\ln p_n$ of the primes up to $N$ converge in distribution to ${\rm Exp}(1)$, which is Gallagher's consequence of Hardy--Littlewood~\citep{Gallagher1976}, and (M2) $\sum_{p_n\le x}g_n^2=O(x\ln x)$. Then $\NT/\pi(N)\to e^{\gamma-1}$. \emph{Proof.} $\ln\bar c-\ln\ln p_n\to0$ in distribution because almost all cells lie in $[N/\ln^2N,N]$, so (G) holds with $\bar c$ in place of $\ln p_n$. (M2) bounds $\E S^2$, and $|s\ln s|\le s^2+1/e$, so $S\ln S$ is uniformly integrable. Hence $\E[S\ln S]\to\int_0^\infty s\ln s\,e^{-s}ds=\psi(2)=1-\gamma$, and Proposition~1 completes the proof. \lab{Proven, conditional on (G) and (M2)} Hardy--Littlewood fixes the shape of the limit. A tail bound such as (M2) is needed as well, and RH alone gives it only up to a factor $\ln^2x$.
+
+\paragraph{Lemma 5 (exact, any record sequence).} Let $Q(k)$ be the probability that no prime lies in $(t,t+k]$ for $t$ uniform over the cells, and let $w(k)=(k+1)\ln(k+1)-2k\ln k+(k-1)\ln(k-1)\approx1/k$. Then
+\begin{equation}
+\ln\bar c+\E[S\ln S]=\E_{\rm sb}[\ln c]=\sum_{k\ge1}Q(k)\,w(k),\label{eq:S-empty}
+\end{equation}
+where ${\rm sb}$ denotes the length-biased cell (the cell that contains $t$). \emph{Proof.} The second difference of $Q$ at $k$ is the fraction of $\Lambda$ taken by cells of length $k$; sum by parts twice. For a stationary process of intensity $1/L$ in continuous time the same computation gives $\E[S\ln S]=1-\gamma+\int_0^\infty[Q(u)-e^{-u/L}]\,du/u$. \lab{Proven; checked to $10^{-15}$ on the data} So the clock deficit is an integral of the \emph{excess emptiness} of short intervals over the Poisson value.
+
+\paragraph{The first-order rate.} The factorial cumulants of the number $X_h$ of primes in $h$ consecutive integers near $x$ are, under Hardy--Littlewood, $\kappa_1=h/L$ and $\kappa_{[2]}=L^{-2}\bigl(2\sum_{d<h}(h-d)\mathfrak S(d)-h^2\bigr)$, with $L=\ln x$. By the theorem of Friedlander and Goldston~\citep{FriedlanderGoldston1995},
+\begin{equation}
+\kappa_{[2]}=\frac{-h\ln h+(1-\gamma-\ln2\pi)\,h+O(h^{1/2+\epsilon})}{L^2},
+\end{equation}
+the constant of the Montgomery--Soundararajan variance law~\citep{MontgomerySound2004}; numerically, $\sum_{h\le H}(H-h)\mathfrak S(h)=\frac{H^2}2-\frac H2\ln H+\frac H2\cdot c$ with $c=\PCfg$ at $H=\PCfgH$ against $1-\gamma-\ln2\pi=-1.41509$. With $Q(h)=\exp(-\kappa_1+\kappa_{[2]}/2-\kappa_{[3]}/6+\dots)$, $\kappa_{[k]}=O(h\ln^{k-1}h/L^k)$, and the continuous form of Lemma~5,
+\begin{equation}
+\E[S\ln S]=1-\gamma-\frac{\ln(2\pi L)-1}{2L}+O\Bigl(\frac{\ln^2L}{L^2}\Bigr),\qquad
+\frac{\NT}{\pi}\Big|_{\rm local}=e^{\gamma-1}\Bigl(1+\frac{\ln(2\pi L)-1}{2L}+\dots\Bigr).\label{eq:S-rate}
+\end{equation}
+\lab{Derivation conditional on Hardy--Littlewood with the usual uniformity; the constant is a theorem about $\mathfrak S$} The correction is positive because primes in short intervals vary less than Poisson counts: the prime clock keeps better time at every finite height than its limit, and approaches it only like $\ln\ln x/(2\ln x)$. The local ratio comes within 1\% of $e^{\gamma-1}$ only at $L\approx\PConePctL$, i.e.\ $x\approx\PConePctX$ (and $\E[S\ln S]$ within 1\% of $1-\gamma$ only at $x\approx\PConePctXs$). For the whole history, the local law is integrated over $t\le N$ with $L=\ln t$: $\ln\NT=\ln(N-1)-\frac1{N-1}\int_2^N[\ln\ln t+1-\gamma-\delta(\ln t)]\,dt$ with $\delta(L)=(\ln(2\pi L)-1)/2L$, which gives $\NT/\pi=\PCextraThirty$ at $10^{30}$ and $\PCextraSixty$ at $10^{60}$.
+
+\paragraph{Second order.} The $O(\ln^2L/L^2)$ term is the sum of two parts of opposite sign. The square of the pair term contributes $+[(\ln2\pi L)^2+\pi^2/6-1]/(8L^2)$ exactly. The triple term $\kappa_{[3]}$ contributes a larger negative part. I evaluate both without fitting through the Hardy--Littlewood gap laws of order 2 (exact three-point sums) and order 3 (four-point sums to $g=640$, extrapolated as in study M1~\citep{Sulaiman2026m}), with $g\le1600$. The difference between order 3 and Eq.~\eqref{eq:S-rate} is $(a\ln^2L+b\ln L+c)/L^2$ with $a=\PCsecA$, $b=\PCsecB$, $c=\PCsecC$ on $15\le L\le140$. Against the exact windows ($10^9$ integers each, $10^9$--$10^{30}$; Table~\ref{tab:S-windows}, Fig.~\ref{fig:S-clock}a), the first-order law is within $\PCresidFirst$ and the order-3 law within $\PCresidHL$ for $L\ge20$. For the whole history to $\PCtopN$ the exact value is $\PCtopRatio$, against $\PCtopFirst$ (first order) and $\PCtopHLthree$ (order 3) (Table~\ref{tab:S-whole}, Fig.~\ref{fig:S-clock}b). \lab{Numerical; exact below $2^{64}$, strong BPSW above}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figs/fig5_clockrate.pdf}
+\caption{How fast the prime clock reaches $e^{\gamma-1}$. (a) $\E[S\ln S]$ in exact windows (points, $\pm2$ s.e.) against the first-order law Eq.~\eqref{eq:S-rate}, the Hardy--Littlewood law of order 3 and the Gallagher law; dotted: the limit $1-\gamma$. (b) $\NT/\pi(N)$ for all primes up to $N$ (points), the first-order and order-3 laws integrated over the history (dashed: first order beyond the data), the limit $e^{\gamma-1}$ and the unconditional sieve bound Eq.~\eqref{eq:S-sieve}.}
+\label{fig:S-clock}
+\end{figure}
+
+\begin{table}[h]\centering\small
+\caption{Local law of the gaps in exact windows $[x,x+W)$ ($W=10^9$, or $W=x$ below $10^9$). Standard errors in the last digits.}\label{tab:S-windows}
+\TableClockWindows
+\end{table}
+
+\begin{table}[h]\centering\small
+\caption{The whole history: exact $\NT/\pi(N)$ for all primes up to $N$, the first-order and order-3 laws integrated over $t\le N$, and the R\'enyi-2 lower bound of Proposition~2.}\label{tab:S-whole}
+\TableClockWhole
+\end{table}

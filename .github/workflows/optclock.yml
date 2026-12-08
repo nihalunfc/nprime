@@ -1,0 +1,20 @@
+name: optimal-clock
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  q1oc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_optclock.py
+      - name: Study Q1 optimal-clock quick run and paper inputs
+        run: |
+          nprime optclock --quick --out /tmp/q1oc
+          nprime optclock-paper --results /tmp/q1oc/results.json --out /tmp/q1ocp
