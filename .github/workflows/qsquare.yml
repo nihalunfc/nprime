@@ -1,0 +1,37 @@
+name: qsquare (Q1d)
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  q1d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_qsquare.py
+      - name: Study Q1d quick run
+        run: nprime qsquare --quick --out /tmp/q1d --paper /tmp/q1dp
+  paper-section:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the Q1d section to a scratch copy of the paper
+        run: |
+          cd docs/paper/quantity-of-time
+          grep -q 'input{qsquare' main.tex || sed 's/\\input{making.tex}/\\input{making.tex}\n\\input{qsquare_numbers.tex}\n\\input{qsquare.tex}/' main.tex > main_qsquare.tex
+          test -f main_qsquare.tex || cp main.tex main_qsquare.tex
+          grep -n 'qsquare' main_qsquare.tex
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main_qsquare.tex
+          working_directory: docs/paper/quantity-of-time
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quantity-of-time-with-qsquare
+          path: docs/paper/quantity-of-time/main_qsquare.pdf
