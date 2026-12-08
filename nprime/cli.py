@@ -95,6 +95,9 @@ def main(argv=None):
     qc.add_argument("--out", default="clocks")
     qc.add_argument("--quick", action="store_true", help="fewer bootstrap samples")
     qc.add_argument("--skip-kinesin", action="store_true", help="clocks only (no Zenodo download)")
+    qq = sub.add_parser("qclock", help="study Q1b: quantity of time for quantum clocks (ceiling, ideal clock, Page-Wootters deficit)")
+    qq.add_argument("--out", default="qclock")
+    qq.add_argument("--quick", action="store_true", help="small sizes (CI check)")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -397,6 +400,10 @@ def main(argv=None):
     if args.cmd == "time-second-law":
         from .second_law import run as _slrun
         _slrun(args.out, quick=args.quick, paper=args.paper)
+        return
+    if args.cmd == "qclock":
+        from .quantum_clock import run as _qcrun
+        _qcrun(args.out, quick=args.quick)
         return
     if args.cmd == "quantity-paper":
         from .paper_quantity import make as _qmake

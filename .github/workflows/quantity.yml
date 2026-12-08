@@ -18,7 +18,10 @@ jobs:
         run: |
           nprime quantity --quick --out /tmp/q1
           nprime quantity-paper --results /tmp/q1/results.json --out /tmp/q1p
-          nprime time-second-law --quick --out /tmp/q1b
+          nprime time-second-law --quick --out /tmp/q1b2
+      - run: pytest -q tests/test_quantum_clock.py
+      - name: Study Q1b (quantum clocks) quick run
+        run: nprime qclock --quick --out /tmp/q1bq
   real-clocks:
     runs-on: ubuntu-latest
     timeout-minutes: 20
