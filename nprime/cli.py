@@ -84,6 +84,10 @@ def main(argv=None):
     qt = sub.add_parser("quantity", help="study Q1: the quantity of time (distinguishable instants), emergence onset as one nat, primes as a clock")
     qt.add_argument("--out", default="quantity")
     qt.add_argument("--quick", action="store_true", help="small sizes, about 1 minute (CI check)")
+    q2 = sub.add_parser("time-second-law", help="study Q1b: a second law for the quantity of time (theorem checks, counterexamples, figures)")
+    q2.add_argument("--out", default="second_law")
+    q2.add_argument("--quick", action="store_true", help="small sizes, about 15 s (CI check)")
+    q2.add_argument("--paper", default=None, help="also copy figures and numbers_second_law.tex into this paper directory")
     qp = sub.add_parser("quantity-paper", help="figures, numbers.tex and table.tex for the Q1 paper from its results.json")
     qp.add_argument("--results", default="docs/results/Q1_quantity_of_time.json")
     qp.add_argument("--out", default="docs/paper/quantity-of-time")
@@ -389,6 +393,10 @@ def main(argv=None):
     if args.cmd == "clocks":
         from .clockdata import run as _crun
         _crun(args.out, quick=args.quick, skip_kinesin=args.skip_kinesin)
+        return
+    if args.cmd == "time-second-law":
+        from .second_law import run as _slrun
+        _slrun(args.out, quick=args.quick, paper=args.paper)
         return
     if args.cmd == "quantity-paper":
         from .paper_quantity import make as _qmake
