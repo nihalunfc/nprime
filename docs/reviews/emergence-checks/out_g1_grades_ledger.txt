@@ -1,0 +1,25 @@
+== Grades (Curie-Weiss, exact) ==
+bounded prediction 1/2(chi-1-ln chi) = 1.1953  exact C at N=1e6, K=0.8: 1.1952
+critical constant sqrt3 G(3/4)/G(1/4) = 0.5854
+  N=10000  C/sqrtN = 0.5580
+  N=100000  C/sqrtN = 0.5749
+  N=1000000  C/sqrtN = 0.5815
+  N=10000  C - c*sqrtN + (1/4)lnN = -0.4359
+  N=1000000  C - c*sqrtN + (1/4)lnN = -0.4344
+extensive: m*(1.2) = 0.65857  I(m*) = 0.23613  C/N at N=1e6 = 0.23613
+== Precursor window ==
+chi* = 4.5052  eps < 1/chi* = 0.222
+== Shuffle onset (smallest N with C_N >= 1) and twin onset ==
+  eps=0.2000  shuffle onset above: N=8  below: 138
+  eps=0.1000  shuffle onset above: N=10  below: 24
+  eps=0.0500  shuffle onset above: N=11  below: 17
+  eps=0.0200  shuffle onset above: N=13  below: 15
+  eps=0.0100  shuffle onset above: N=13  below: 14
+  eps=0.0032  shuffle onset above: N=13  below: 14
+twin constant x1^2 (limit law) = 0.8417   x1(lam=1.977)^2 = 0.832  0.8417*1.977/2 = 0.832
+  eps=0.0100  twin N* = 8608   N* eps^2 = 0.8608
+  eps=0.0032  twin N* = 82790   N* eps^2 = 0.8478
+== 4x4 periodic Ising nat ledger (exact enumeration of 2^16 states) ==
+  T=1.000  TC=10.346  block C=2.067 each  global C=2.079  ledger sum=10.346  C(M | spins shuffled)=10.346  holds=True
+  T=2.269  TC=6.609  block C=1.160 each  global C=1.439  ledger sum=6.081  C(M | spins shuffled)=6.362  holds=True
+  T=4.000  TC=1.391  block C=0.170 each  global C=0.269  ledger sum=0.947  C(M | spins shuffled)=0.947  holds=True

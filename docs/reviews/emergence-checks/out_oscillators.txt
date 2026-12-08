@@ -1,0 +1,18 @@
+== Table 3 thresholds ==
+ K1     r    rigid  phase-only  Eq.(osc)
+ 2.2  0.302  2.200   0.367     0.287
+ 2.5  0.447  1.000   0.333     0.300
+ 3.0  0.577  0.600   0.300     0.287
+ 4.0  0.707  0.400   0.267     0.263
+ 8.0  0.866  0.267   0.229     0.228
+ r->0+ limit (K1=2.0001): 0.2001 (2*D2 = 0.2000)
+== OA simulation growth rates (8000 clusters, RK4, dt=0.01) vs dispersion relation ==
+  K1=2.2 K2=1.10*K2*  sim 0.01184  Eq 0.01181  rel 2.4e-03  phase-only -0.01391
+  K1=2.2 K2=1.30*K2*  sim 0.03607  Eq 0.03607  rel 8.6e-05  phase-only 0.00174
+  K1=2.2 K2=1.60*K2*  sim 0.07372  Eq 0.07372  rel 1.9e-07  phase-only 0.02522
+  K1=3.0 K2=1.10*K2*  sim 0.01048  Eq 0.01045  rel 2.6e-03  phase-only 0.00522
+  K1=3.0 K2=1.30*K2*  sim 0.03158  Eq 0.03158  rel 2.3e-04  phase-only 0.02435
+  K1=3.0 K2=1.60*K2*  sim 0.06381  Eq 0.06381  rel 2.2e-06  phase-only 0.05304
+  K1=8.0 K2=1.10*K2*  sim 0.01004  Eq 0.01003  rel 1.7e-03  phase-only 0.00974
+  K1=8.0 K2=1.30*K2*  sim 0.03008  Eq 0.03009  rel 2.6e-04  phase-only 0.02970
+  K1=8.0 K2=1.60*K2*  sim 0.06022  Eq 0.06022  rel 4.8e-06  phase-only 0.05963

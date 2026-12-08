@@ -1,0 +1,5 @@
+  d=2 N=24  ordering 0.496 vs 0.491  link fraction 0.345 vs 0.278  Gaussian twin 0.57
+  d=2 N=32  ordering 0.501 vs 0.496  link fraction 0.285 vs 0.226  Gaussian twin 0.85
+  d=2 N=40  ordering 0.500 vs 0.509  link fraction 0.247 vs 0.186  Gaussian twin 1.69
+  d=2 N=48  ordering 0.499 vs 0.497  link fraction 0.220 vs 0.168  Gaussian twin 1.75
+  d=2 N=64  ordering 0.500 vs 0.501  link fraction 0.180 vs 0.134  Gaussian twin 2.84

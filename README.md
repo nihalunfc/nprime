@@ -130,7 +130,7 @@ All papers are open-access preprints on Zenodo (CC BY 4.0), author Nihal Vellara
 
 - [How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes](docs/paper/quantity-of-time/) (v1.5). DOI: [10.5281/zenodo.24982418](https://doi.org/10.5281/zenodo.24982418)
 - [Does motion make time, or does time make motion? Order, duration and direction without a clock, the relativity of entropy, density versus order, and what survives at the Big Bang](docs/paper/origin-of-time/) (v2.1). DOI: [10.5281/zenodo.24982400](https://doi.org/10.5281/zenodo.24982400)
-- [When is something emergent? One nat beyond the parts](docs/paper/emergence-theory/) (v2.0). DOI: [10.5281/zenodo.24982327](https://doi.org/10.5281/zenodo.24982327)
+- [When is something emergent? One nat beyond the parts](docs/paper/emergence-theory/) (v2.1; v2.0 on Zenodo). DOI: [10.5281/zenodo.24982327](https://doi.org/10.5281/zenodo.24982327)
 - [Entropy-based time in a minimal cavity universe](docs/paper/entropic-time/) (v1.2). DOI: [10.5281/zenodo.24951172](https://doi.org/10.5281/zenodo.24951172)
 - [Where formulas for the primes fail](docs/paper/synthesis/) (v1.2). DOI: [10.5281/zenodo.24951174](https://doi.org/10.5281/zenodo.24951174)
 - [The entropy deficit of prime gaps](docs/paper/gap-entropy/) (v1.0). DOI: [10.5281/zenodo.24951176](https://doi.org/10.5281/zenodo.24951176)

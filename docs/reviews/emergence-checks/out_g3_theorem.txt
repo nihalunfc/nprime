@@ -1,0 +1,37 @@
+== Table 2: G_c / G_lin on exact block laws ==
+  CW n=40 J=1.3          lambda=  1.747  G_lin=0.0506  G_c=0.0506  ratio=1.0000
+  CW n=40 J=0.5          lambda=  0.172  G_lin=0.5236  G_c=0.5236  ratio=1.0000
+  4x4 lattice beta=0.2   lambda=  0.624  G_lin=0.3567  G_c=0.3567  ratio=1.0000
+  4x4 lattice beta=0.3   lambda=  1.236  G_lin=0.1748  G_c=0.1748  ratio=1.0000
+  4x4 lattice beta=0.44  lambda=  1.850  G_lin=0.0823  G_c=0.0823  ratio=1.0000
+  4x4 lattice beta=0.6   lambda=  1.982  G_lin=0.0656  G_c=0.0656  ratio=1.0000
+  4x4 AF beta=0.15       lambda=  0.018  G_lin=1.7094  G_c=1.7094  ratio=1.0000
+  4x4 AF beta=0.3        lambda= -0.228  G_lin=2.9989  G_c=2.6523  ratio=0.8844
+  4x4 AF beta=0.6        lambda= -7.139  G_lin=29.0682  G_c=4.8926  ratio=0.1683
+== GHS sanity: Lambda'''(h) <= 0 for h >= 0 on the ferromagnetic lattice blocks ==
+  beta=0.2 max second difference of <M>_h: -3.15e-06
+  beta=0.44 max second difference of <M>_h: -4.54e-07
+  beta=0.6 max second difference of <M>_h: -1.24e-07
+== Blume-Capel blocks (n=10 spin-1, J=0.5, weight exp(-D s^2)): ratio vs kurtosis ==
+  kurtosis lambda changes sign at D = 1.416; ratio first below 1 - 1e-5 at D = 1.430 (grid step 0.01)
+== Is lambda >= 0 sufficient for strict sub-Gaussianity? symmetric 3-point law P(+-1)=p/2 ==
+  p=0.3000  lambda=-0.3333  G_c/G_lin=0.991018
+  p=0.3333  lambda=-0.0000  G_c/G_lin=1.000000
+  p=0.3400  lambda=+0.0588  G_c/G_lin=1.000000
+  p=0.3600  lambda=+0.2222  G_c/G_lin=1.000000
+  p=0.4000  lambda=+0.5000  G_c/G_lin=1.000000
+  p=0.5000  lambda=+1.0000  G_c/G_lin=1.000000
+  p=0.6000  lambda=+1.3333  G_c/G_lin=1.000000
+  p=0.6667  lambda=+1.5000  G_c/G_lin=1.000000
+  p=0.7000  lambda=+1.5714  G_c/G_lin=1.000000
+== Two-level Curie-Weiss: G_c vs 1/(n m*^2) ==
+  J=1.3 n=40: G_c=0.050623 (G_lin 0.050623) 1/(n m*^2)=0.044202 ratio 1.1453 lambda=1.747
+  J=1.3 n=160: G_c=0.011395 (G_lin 0.011395) 1/(n m*^2)=0.011050 ratio 1.0312 lambda=1.949
+  J=1.3 n=640: G_c=0.002781 (G_lin 0.002781) 1/(n m*^2)=0.002763 ratio 1.0068 lambda=1.989
+  J=0.5 n=20: G_c=0.5449 (1-J = 0.5)
+  J=0.5 n=80: G_c=0.5121 (1-J = 0.5)
+  J=0.5 n=320: G_c=0.5031 (1-J = 0.5)
+== Level-2 twin onset K* eps^2 by the exact HS integral ==
+  n=20 lambda=1.6117  K*eps^2: 0.8223@0.1, 0.7493@0.05, 0.7135@0.025  extrapolated c=0.6769  prediction 0.8417*lambda/2=0.6783  diff -0.20%
+  n=80 lambda=1.8792  K*eps^2: 0.9714@0.1, 0.8793@0.05, 0.8346@0.025  extrapolated c=0.7886  prediction 0.8417*lambda/2=0.7909  diff -0.29%
+  n=320 lambda=1.9766  K*eps^2: 1.0267@0.1, 0.9271@0.05, 0.8789@0.025  extrapolated c=0.8292  prediction 0.8417*lambda/2=0.8318  diff -0.32%
