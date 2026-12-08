@@ -1,0 +1,58 @@
+% Section added in draft v1.3: the quantity of time for quantum clocks (study Q1b).
+% Generated inputs: figs/fig5_quantum.pdf and docs/results/Q1b_quantum_clock.json via `nprime qclock`.
+% numbers from docs/results/Q1b_quantum_clock.json (nprime qclock)
+\providecommand{\QCeilViolation}{-8\times10^{-6}}
+\providecommand{\QIdealRatio}{0.4293}
+\providecommand{\QIdealDeficit}{0.8456}
+\providecommand{\QOptDeficit}{0.606}
+\providecommand{\QOptRatio}{0.546}
+\section{Quantum clocks: how much time can a quantum system tell?}\label{sec:quantum}
+
+Section~\ref{sec:def} bounded the count of a quantum universe by Holevo's quantity, $\NT\le e^{\chi}$. Here I ask what the count actually is for a quantum clock, an isolated system $\rho_t=e^{-iHt/\hbar}\rho\, e^{iHt/\hbar}$ read at a moment $t$ chosen uniformly in a window of length $T$, and how far it falls short of Holevo. Write $\bar\rho_T=\frac1T\int_0^T\rho_t\,dt$, $\chi_T=S(\bar\rho_T)-S(\rho)$, $\Delta$ for dephasing in the energy basis, and $C_r(\rho)=S(\Delta\rho)-S(\rho)$ for the relative entropy of coherence~\citep{Baumgratz2014}, which here equals the asymmetry of $\rho$ under time translation~\citep{Vaccaro2008}.
+
+\begin{theorem}[Ceiling]\label{thm:ceiling}
+For every window $T$ and every measurement, $\ln\NT\le\chi_T\le C_r(\rho)\le S_{\rm th}(\bar E)/\kB$, where $S_{\rm th}(\bar E)$ is the Gibbs entropy of the clock's Hamiltonian at the clock's mean energy. For a non-degenerate spectrum $\chi_T\to C_r(\rho)$ as $T\to\infty$.
+\end{theorem}
+\begin{proof}
+$\bar\rho_T$ is an average of energy-diagonal unitary rotations of $\rho$, so $\Delta\bar\rho_T=\Delta\rho$; dephasing (a pinching) does not lower entropy, so $S(\bar\rho_T)\le S(\Delta\rho)$, which gives the second inequality. $\Delta\rho$ has the clock's mean energy, and the Gibbs state maximises entropy at fixed mean energy, which gives the third. For a non-degenerate spectrum every off-diagonal element of $\bar\rho_T$ carries a factor $\mathrm{sinc}((E_m-E_n)T/2\hbar)\to0$.
+\end{proof}
+
+So an isolated quantum clock has a finite quantity of time however long it runs, set by its energy coherence: a clock in an energy eigenstate or a thermal mixture tells no time at all ($\chi=0$ exactly in the computation), and no clock tells more instants than it has microstates at its energy. This is law L0 in quantum form, and it is why quantum speed limits~\citep{MandelstamTamm1945,MargolusLevitin1998} are not counts of time: a two-level clock passes through orthogonal states $2\bar E T/\pi\hbar$ times, but it only ever alternates between two of them, and its count stays below 2. Fig.~\ref{fig:quantum}b shows $\chi_T$ for a random 8-level clock, pure and partly mixed, approaching $C_r$ from below; it never exceeds it (in 120 windows the largest value of $\chi_T-C_r$ is $\QCeilViolation$). \lab{Proven}
+
+\paragraph{The ideal clock.} The Salecker--Wigner--Peres clock~\citep{SaleckerWigner1958,Peres1980} has $d$ equally spaced levels in equal superposition; over one period it passes through $d$ orthogonal states and $\chi=\ln d$. With $t$ uniform over the period the ensemble is covariant under time translation, so an optimal measurement can be taken covariant~\citep{Davies1978}, and the natural one is the canonical phase measurement.
+
+\begin{theorem}[Ideal clock]\label{thm:ideal}
+For the ideal $d$-level clock read by the canonical phase measurement,
+\begin{equation}
+\ln\NT=I(t;\hat\theta)=2\,(H_d-1)-\ln d,\qquad \frac{\NT}{d}\longrightarrow e^{2(\gamma-1)}=\QIdealRatio,\label{eq:ideal}
+\end{equation}
+with $H_d$ the harmonic number; the loss against Holevo is $\ln d-I=2(1+\ln d-H_d)\to2(1-\gamma)=\QIdealDeficit$ nats.
+\end{theorem}
+\begin{proof}
+The outcome density is $p(\theta\,|\,t)=|P(e^{i(\theta-t)})|^2/2\pi d$ with $P(z)=\sum_{n<d}z^n$, so $I=-\ln d+\frac1d\langle|P|^2\ln|P|^2\rangle$, the average over the circle. Write $\ln|P|^2=\sum_{k=1}^{d-1}\ln|1-\bar\omega_kz|^2=-\sum_k\sum_{m\ge1}(\bar\omega_k^mz^m+\omega_k^m\bar z^m)/m$ over the non-trivial $d$-th roots of unity $\omega_k$. The $m$-th Fourier coefficient of $|P|^2$ is $d-m$ for $m<d$ and zero beyond, and $\sum_k\omega_k^m=-1$ for $0<m<d$. Hence $\langle|P|^2\ln|P|^2\rangle=2\sum_{m=1}^{d-1}(d-m)/m=2d(H_d-1)$.
+\end{proof}
+
+The formula matches direct quadrature to $10^{-6}$ for $d$ up to $16384$ (Fig.~\ref{fig:quantum}a). A free numerical search over all rank-one measurements, with no covariance assumed, finds no better reading for $d=2,3,4$ (agreement to $3\times10^{-5}$, the grid resolution), so I conjecture that Eq.~\eqref{eq:ideal} is the accessible information of the ideal clock. For $d=2$ it is $1-\ln2$ nats. Entropies of the canonical phase distribution of truncated phase states have been studied in quantum optics~\citep{Hall1993}; I have not found the closed form read as a count of time. \lab{Formula proven; optimality over all measurements conjectured, checked $d\le4$}
+
+\paragraph{The best quantum clock.} The equal superposition is not the best state. Optimising the amplitudes for the phase measurement gives a smooth, edge-raised profile and a loss that converges to $c^*=\QOptDeficit$ nats (free amplitudes to $d=64$, smooth profiles to $d=1024$), so the most time a $d$-level clock can tell over one period is about $e^{-c^*}d=\QOptRatio\,d$ instants, against $d$ for Holevo and $\QIdealRatio\,d$ for the ideal clock. For $d=3$ the optimum is exactly $2(1-\ln2)$. \lab{Numerical}
+
+\paragraph{Long windows and the energy spread.} For a continuous energy distribution and a window $T\gg\hbar/\Delta E$, Szeg\H{o}'s theorem for the Gram kernel of $\{\rho_t\}$ gives $\chi_T=\ln(T/2\pi\hbar)+h(E)+o(1)$, with $h(E)$ the differential entropy of the energy distribution~\citep{GrenanderSzego1958}. The Bayesian Cram\'er--Rao inequality in entropy form~\citep{Efroimovich1979}, with the quantum Fisher information $4\Delta E^2/\hbar^2$, gives for every measurement
+\begin{equation}
+\ln\NT\le\ln\frac{T\,\Delta E}{\hbar}+\frac12\ln\frac{2}{\pi e}+o(1),\qquad\text{i.e.}\quad \NT\lesssim0.484\,\frac{T\,\Delta E}{\hbar}.\label{eq:fisherbound}
+\end{equation}
+A Gaussian energy distribution attains it, read by the conjugate (phase) variable, while its Holevo count is $\sqrt{e/2\pi}\,T\Delta E/\hbar$. So for Gaussian clocks exactly a fraction $2/e$ of the Holevo count is accessible, a loss of $1-\ln2$ nats; computed values agree with both expressions to $10^{-5}$ for spreads of 2 to 64 levels. A flat energy band of width $W$ gives $\NT\simeq e^{2(\gamma-1)}WT/h$, below the bound because its energy variance is spent on sharp edges. \lab{Bound proven asymptotically; attainment numerical and exact for Gaussians}
+
+\paragraph{Page--Wootters time.} In the Page--Wootters history state $\ket\Psi=\int dt\,\ket t_C\ket{\psi_t}/\sqrt T$ the clock--system entanglement is $E=S(\bar\rho_T)=\chi_T$. The entanglement is therefore the Holevo count, and Theorem~\ref{thm:ideal} says how much of it is time an internal observer can read: for the ideal clock $E-\ln\NT\to2(1-\gamma)$, and for Gaussian clocks $1-\ln2$ (Fig.~\ref{fig:quantum}c, computed from the history state itself). When the clock writes orthogonal records, as in record time~\citep{Sulaiman2026b}, the states are orthogonal and nothing is lost: $e^E=\NT=N+1$. The loss belongs to clocks that move continuously without writing anything down. \lab{Proven (ideal); numerical (history state)}
+
+\paragraph{Ticking clocks.} An autonomous clock that ticks irreversibly is a counter, and law L1 gives $\NT\simeq\sqrt{nR/2\pi}$ after $n$ ticks of accuracy $R=\mu^2/\sigma^2$, since $J^2T/D=2nR$. With the classical uncertainty relation $R\le\Sigma_{\rm tick}/2\kB$ this is $\NT\le\sqrt{\Sigma/4\pi\kB}$, the entropy--accuracy trade-off of autonomous quantum clocks~\citep{Erker2017} read as a count. Coherent quantum clockwork can beat that relation: its accuracy can grow close to $d^2$ in the clockwork dimension, against at most $d$ classically~\citep{Woods2022}, so a quantum ticking clock can reach $\NT\sim d\sqrt{n/2\pi}$ where a classical one reaches $\sqrt{nd/2\pi}$. \lab{Established physics; the count form is mine}
+
+\paragraph{The constant.} The same number $1-\gamma=\E[S\ln S]$ for an exponential variable $S$ sets the prime clock ($\NT/\pi(N)\to e^{\gamma-1}$, Section~\ref{sec:primes}) and the accessible information of a Haar-random quantum state~\citep{JozsaRobbWootters1994}, and twice it sets the ideal quantum clock: $\NT/d\to(e^{\gamma-1})^2$. In each case $\gamma$ enters through the harmonic numbers. I record the coincidence without claiming a mechanism. \lab{Observation}
+
+\paragraph{Motion and records.} Theorem~\ref{thm:ceiling} separates two ingredients of time. Motion, meaning energy coherence, lets a system change, but a closed system that only moves tells at most $e^{C_r}$ instants and then repeats; it never accumulates time. Accumulation needs records written into something else, and by law L2 each record costs entropy. In this count, motion supplies the change and entropy supplies the amount. \lab{Interpretation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig5_quantum.pdf}
+\caption{(a) Time counts of a $d$-level clock over one period: Holevo $\ln d$, the ideal clock's closed form, the best state found, and free searches over all measurements (crosses). (b) $\chi_T$ against the window $T$ for a random 8-level clock, pure (blue) and partly mixed (green), with their coherence ceilings (dotted) and the thermal bound. (c) Page--Wootters entanglement minus the accessible count: ideal clock (blue, limit $2(1-\gamma)$) and Gaussian clock (green, limit $1-\ln2$).}
+\label{fig:quantum}
+\end{figure}

@@ -13,9 +13,34 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e .[dev]
-      - run: pytest -q tests/test_quantity.py tests/test_second_law.py
+      - run: pytest -q tests/test_quantity.py tests/test_second_law.py tests/test_primeclock.py
       - name: Study Q1 quick run and paper inputs
         run: |
           nprime quantity --quick --out /tmp/q1
           nprime quantity-paper --results /tmp/q1/results.json --out /tmp/q1p
-          nprime time-second-law --quick --out /tmp/q1b
+          nprime time-second-law --quick --out /tmp/q1b2
+      - run: pytest -q tests/test_quantum_clock.py
+      - name: Study Q1b (quantum clocks) quick run
+        run: nprime qclock --quick --out /tmp/q1bq
+      - name: Study Q1b (prime clock rate) quick run and paper inputs
+        run: |
+          nprime primeclock --quick --out /tmp/q1b
+          nprime primeclock-paper --results /tmp/q1b/results.json --out /tmp/q1bp
+  real-clocks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev,clocks]
+      - run: pytest -q tests/test_clockdata.py
+      - name: Quantity of time in real clocks and kinesin-1 (downloads public data, ~40 MB)
+        run: |
+          nprime clocks --out /tmp/clk
+          python -c "import json; r=json.load(open('/tmp/clk/results.json')); print(json.dumps(r['kinesin']['conditions'], indent=0))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q1-real-clocks
+          path: /tmp/clk
