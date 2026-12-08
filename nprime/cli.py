@@ -101,7 +101,7 @@ def main(argv=None):
     oc = sub.add_parser("optclock", help="study Q1 (optimal clock): are the primes the optimal clock? comparison sequences, time-entropy frontier, e^(gamma-1) universality")
     oc.add_argument("--out", default="optclock")
     oc.add_argument("--quick", action="store_true", help="small sizes, about 20 s (CI check)")
-    op = sub.add_parser("optclock-paper", help="figure 5, optclock_numbers.tex and optclock_table.tex for the Q1 paper")
+    op = sub.add_parser("optclock-paper", help="figure, optclock_numbers.tex and optclock_table.tex for the Q1 paper")
     op.add_argument("--results", default="docs/results/Q1_optimal_clock.json")
     op.add_argument("--out", default="docs/paper/quantity-of-time")
     pcl = sub.add_parser("primeclock", help="study Q1b: rate of the prime clock N_T/pi -> e^(gamma-1), bounds, whole history and windows")
