@@ -1,0 +1,154 @@
+% Sections from study G3: the hierarchy theorem, the oscillator exception,
+% how many levels, and a test on neurons -> brain areas -> brain. Numbers: numbers_h.tex.
+
+\section{The hierarchy theorem}\label{sec:theorem}
+
+Section~\ref{sec:hier} derived the renormalised-coupling rule for blocks that are themselves Curie--Weiss magnets. The rule does not depend on that. What it needs is that groups interact \emph{through their macro variables}, and that assumption has a precise form: among all joint laws that keep each block's internal law and fix the correlation of the summed macro variables, the least structured (maximum-entropy) one is an exponential tilt by the square of the total. So take $K$ identical blocks, each a system of $n$ parts with an \emph{arbitrary} internal law $g$ (any interactions, any geometry, any state space, equilibrium or not), a block macro $M_b=\sum_{i\in b}f(X_i)$, and
+\begin{equation}\label{eq:maxent}
+P(X)\;\propto\;\prod_{b=1}^Kg(X_b)\,\exp\!\Big(\frac{G}{2Kn}\Big(\sum_bM_b\Big)^2\Big).
+\end{equation}
+Write $\Lambda(h)=\ln\mathbb E_g e^{hM_b}$ for the cumulant generating function of one isolated block, and assume $M_b$ is symmetric.
+
+\begin{theorem}[Hierarchy theorem]\lab{proven}\label{thm:hier}
+\textup{(i)} Exactly, for every $K$, the block macros $(M_1,\dots,M_K)$ are a Curie--Weiss model of $K$ soft spins whose single-spin law is the law of $M_b$ in an isolated block; nothing else about the inside of a block matters.
+\textup{(ii)} As $K\to\infty$, the level above the blocks is ordered (the total $\sum_bM_b/(Kn)$ does not concentrate at $0$) for $G>G_c$ and disordered for $G<G_c$, where
+\begin{equation}\label{eq:Gc}
+G_c=n\,\inf_{h\ne0}\frac{h^2}{2\Lambda(h)}\;\le\;G_{\rm lin}=\frac{n}{\operatorname{Var}M_b}.
+\end{equation}
+\textup{(iii)} $G_c=G_{\rm lin}$ if and only if $M_b$ is \emph{strictly sub-Gaussian}, $\Lambda(h)\le\frac12\operatorname{Var}(M_b)\,h^2$ for all $h$. Then the renormalised-coupling rule is exact: level 2 emerges when
+\begin{equation}\label{eq:rule}
+g_2\equiv G\,\frac{\operatorname{Var}M_b}{n}=G\,n\,\langle m_b^2\rangle=1,\qquad m_b=M_b/n .
+\end{equation}
+\textup{(iv)} Every ferromagnetic Ising block (any graph, any positive couplings, any $n$; blocks with single-spin measures in the Ellis--Monroe--Newman class included) is strictly sub-Gaussian, so for all of them $G_c=n/\langle M_b^2\rangle$.
+\textup{(v)} If $M_b$ is not strictly sub-Gaussian (for instance if its excess kurtosis is positive, $\lambda=-\kappa_4/\sigma^4<0$), the level-2 transition is discontinuous and happens \emph{below} the rule, at $G_c<G_{\rm lin}$.
+\end{theorem}
+\begin{proof}
+(i) The factor coupling the blocks depends on $X$ only through $S=\sum_bM_b$, so integrating out the inside of each block leaves $\prod_bg^M(M_b)\,e^{GS^2/2Kn}$ with $g^M$ the law of $M_b$ under $g$. (ii) The Hubbard--Stratonovich identity $e^{GS^2/2Kn}\propto\int e^{hS-Knh^2/2G}\,dh$ is exact and gives $Z\propto\int\exp\{K[\Lambda(h)-nh^2/2G]\}\,dh$; given $h$, $S$ is a sum of $K$ independent blocks tilted by $e^{hM}$. As $K\to\infty$ the $h$-integral concentrates on the maximisers of $\varphi(h)=\Lambda(h)-nh^2/2G$ (Laplace's method; $M_b$ is bounded because $n$ is finite), and $S/K\to\Lambda'(h^*)$, which is $0$ exactly when $h^*=0$. Since $\varphi(0)=0$, the maximiser is nonzero if and only if $\Lambda(h)>nh^2/2G$ for some $h\ne0$, that is $G>n\,h^2/2\Lambda(h)$ for some $h$, which is $G>G_c$. Taylor expansion at $h\to0$ gives $h^2/2\Lambda(h)\to1/\operatorname{Var}M_b$, so $G_c\le G_{\rm lin}$. (iii) $G_c=G_{\rm lin}$ iff $h^2/2\Lambda(h)\ge1/\operatorname{Var}M_b$ for all $h$, which is the stated inequality. (iv) For ferromagnetic pair interactions in a non-negative uniform field the GHS inequality~\citep{GHS1970,EMN1976} gives $\Lambda'''(h)\le0$ for $h\ge0$; with $\Lambda'(0)=0$ this gives $\Lambda''(h)\le\Lambda''(0)=\operatorname{Var}M_b$ and $\Lambda(h)\le\frac12\operatorname{Var}(M_b)h^2$; symmetry covers $h<0$. (v) If $G_c<G_{\rm lin}$, then at $G=G_c$ the point $h=0$ is still a strict local maximum of $\varphi$ (its curvature $\operatorname{Var}M_b-n/G_c$ is negative) while another maximum at $\pm h^*\ne0$ reaches the same height, so the order jumps: a first-order transition. If $\lambda<0$ the quartic term of $\Lambda$ is positive, so $\Lambda(h)>\frac12\operatorname{Var}(M_b)h^2$ for small $h\ne0$, which is one way for this to happen.
+\end{proof}
+
+The ingredients are standard: the generalised Curie--Weiss model with an arbitrary single-site measure~\citep{Ellis1978,EllisNewmanRosen1980}, GHS, and strict sub-Gaussianity~\citep{Arbel2020}; two-group Curie--Weiss (``block spin'') models are studied in detail~\citep{Lowe2018,Knopfel2020}. What I have not found stated is the reading as a law of hierarchies: \emph{the inside of a group enters the next level only through one number, the variance of its macro variable, and the rule is exact precisely when that macro is strictly sub-Gaussian}. The rule ``bare coupling $\times$ (order)$^2$'' is the case of ordered blocks, where $\operatorname{Var}(M_b)/n\to n\,m^{*2}$; for disordered blocks $\operatorname{Var}(M_b)/n$ is the susceptibility $\chi$ and the rule gives the ordinary single transition.
+
+\paragraph{Checks (exact).} Table~\ref{tab:blocks} computes $G_{\rm lin}$ and $G_c$ from exact block laws: Curie--Weiss blocks, a short-range $4\times4$ periodic Ising lattice at four temperatures, a random network of $\HNetN$ spins, antiferromagnetic lattices, and dilute (Blume--Capel) blocks. All ferromagnetic blocks give $G_c/G_{\rm lin}=1$ to $10^{-6}$, as (iv) requires, including the short-range lattice, which the mean-field derivation of Sec.~\ref{sec:hier} did not cover. Antiferromagnetic blocks have leptokurtic magnetisation and reach level-2 order early: $G_c/G_{\rm lin}=\HAFratio$ at $\beta=0.6$. The Blume--Capel scan (Fig.~\ref{fig:theorem}, left) shows the ratio leave $1$ at the dilution where the block kurtosis changes sign, $D=\HBCDcross$ (interpolated), the mean-field tricritical point of a model whose ``spins'' are whole blocks. With finitely many blocks (Fig.~\ref{fig:theorem}, right; exact Hubbard--Stratonovich integrals for $K$ up to $3\times10^4$) the ferromagnetic lattice blocks order continuously at $G/G_{\rm lin}=1$, while antiferromagnetic blocks jump at $G_c/G_{\rm lin}=\HAFratioThree$.
+
+\begin{table}[t]
+\centering\small
+\input{table_blocks.tex}
+\caption{Hierarchy theorem on exact block laws. $\lambda=-\kappa_4/\sigma^4$ of the block magnetisation ($2$ for $\pm1$ spins, $0$ for a Gaussian); $G_{\rm lin}=n/\operatorname{Var}M_b$ is the renormalised-coupling rule and $G_c$ the exact $K\to\infty$ threshold, Eq.~\eqref{eq:Gc}.}\label{tab:blocks}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/g3_theorem.pdf}
+\caption{Left: exact level-2 threshold over the rule, $G_c/G_{\rm lin}$, against block kurtosis $\lambda$ (Blume--Capel blocks of $\HBCn$ spin-1 parts as the dilution varies; markers: the blocks of Table~\ref{tab:blocks}). The rule is exact for $\lambda\ge0$ and fails, early and discontinuously, for $\lambda<0$. Right: rms level-2 order for $K$ blocks against $G/G_{\rm lin}$; blue: ferromagnetic $4\times4$ lattice blocks (continuous onset at the rule), orange: antiferromagnetic blocks (a jump at $G_c<G_{\rm lin}$, dotted).}\label{fig:theorem}
+\end{figure}
+
+\paragraph{Non-symmetric blocks.} If $M_b$ is skewed, $\Lambda$ has a cubic term and, as in Landau theory with a cubic invariant, the level-2 change is generically a jump rather than a continuous onset. This matters for the data of Sec.~\ref{sec:brain}: neural population counts are skewed.
+
+\paragraph{Sparse coupling between groups.} If block $b$ couples to block $c$ with strength $G_{bc}$ (a network of groups rather than all-to-all), linearising the same Hubbard--Stratonovich integral replaces Eq.~\eqref{eq:rule} by $\lambda_{\max}\big(\Sigma^{1/2}G\Sigma^{1/2}\big)=1$ with $\Sigma=\mathrm{diag}(\operatorname{Var}M_b/n_b)$ \lab{derived}: the largest eigenvalue of the bare inter-group coupling matrix, weighted by the groups' internal variances. This is the form used on data in Sec.~\ref{sec:brain}.
+
+\section{Why loose clusters synchronise early}\label{sec:osc}
+
+Oscillators are not in equilibrium, so Theorem~\ref{thm:hier} does not apply to them, and Sec.~\ref{sec:hier} found the rigid-cluster rule $K_2r_1^2=2\Delta_2$ quantitative only for tightly locked clusters; looser clusters locked to each other earlier. The principle behind Theorem~\ref{thm:hier} is that the next level sees each group through its \emph{linear response} to a common field. In equilibrium the response is the variance (fluctuation--dissipation); for oscillators it has to be computed from the dynamics.
+
+For Lorentzian frequencies the Ott--Antonsen reduction~\citep{Ott2008} is exact: each cluster's order parameter obeys $\dot z_b=(i\omega_b-\Delta_1)z_b+\frac12(F_b-F_b^*z_b^2)$ with $F_b=K_1z_b+K_2Z$ and $Z$ the mean of the $z_b$. Writing $z_b=r_be^{i\theta_b}$,
+\[
+\dot\theta_b=\omega_b+\tfrac{K_2}{2}\big(r_b+r_b^{-1}\big)\,\mathrm{Im}(Ze^{-i\theta_b}),\qquad
+\dot r_b=\big[\ldots\big]+\tfrac{K_2}{2}\big(1-r_b^2\big)\,\mathrm{Re}(Ze^{-i\theta_b}),
+\]
+the form of Skardal and Restrepo~\citep{Skardal2012}. A global field therefore acts on a cluster through two channels: it turns the cluster's phase with gain $\frac12(1+r^2)$ per unit of the cluster's own order, which exceeds the rigid value $r^2$; and it modulates the cluster's amplitude, a mode that relaxes at rate $K_1r^2$ (from $\dot r$ at $r^2=1-2\Delta_1/K_1$).
+
+\begin{proposition}[Inter-cluster locking threshold]\lab{derived, exact in OA}\label{prop:osc}
+With infinitely many clusters whose centres are Lorentzian of width $\Delta_2$, the state with locked clusters and incoherent cluster phases loses stability to global synchrony at
+\begin{equation}\label{eq:osc}
+1=\frac{K_2}{4}\left[\frac{1+r^2}{\Delta_2}+\frac{1-r^2}{K_1r^2+\Delta_2}\right],\qquad r^2=1-\frac{2\Delta_1}{K_1},
+\end{equation}
+and the global order grows at the rate $s$ solving the same equation with $\Delta_2\to s+\Delta_2$.
+\end{proposition}
+\begin{proof}[Derivation]
+Linearise in $Z$ around $r_b=r$ with cluster phases drifting at $\omega_b$. The phase channel gives the Kuramoto response $\langle e^{i\theta}\rangle=\frac{a}{2}\,\langle(s-i\omega)^{-1}\rangle Z=\frac{a}{2}\frac{Z}{s+\Delta_2}$ with $a=\frac{K_2}{2}(r+r^{-1})$, contributing $r\frac a2=\frac{K_2}{4}(1+r^2)$. The amplitude channel: $\delta r_b$ is driven by $\frac{K_2}{2}(1-r^2)\mathrm{Re}(Ze^{-i\theta_b})$ and relaxes at rate $K_1r^2$; averaged over uniformly distributed phases, $\langle\delta r_b\,e^{i\theta_b}\rangle=\frac{K_2}{4}(1-r^2)\langle(K_1r^2+s-i\omega)^{-1}\rangle Z$. Both averaged functions are analytic in $\omega$ in the upper half plane, so the Lorentzian average evaluates them at $\omega=i\Delta_2$. Self-consistency $Z=\langle(r+\delta r)e^{i\theta}\rangle$ gives Eq.~\eqref{eq:osc} at $s=0$.
+\end{proof}
+
+Two known results are limits of Eq.~\eqref{eq:osc}. Dropping the amplitude channel gives $K_2=4\Delta_2/(1+r^2)$, Skardal and Restrepo's Eq.~(30), derived there under the assumption that the amplitudes are stationary~\citep{Skardal2012}; rigid clusters ($r\to1$) give $K_2=2\Delta_2$. The rigid rule $K_2r^2=2\Delta_2$ of Sec.~\ref{sec:hier} is not a limit of the exact result at any $r<1$: it is wrong by the factor $2r^2/(1+r^2)$ even when the amplitude channel is negligible. At the other end, as $r\to0^+$ Eq.~\eqref{eq:osc} gives $K_2\to2\Delta_2$, joining continuously the threshold $K_2=2(\Delta_1+\Delta_2)-K_1$ of unlocked clusters.
+
+\emph{So loose clusters lock early for two reasons, one known and one new.} The phase of a partly locked cluster is easier to turn than a rigid rotor of length $r$ would be, because the field also acts on the members that are not locked (Skardal--Restrepo factor $(1+r^2)/2>r^2$); and the field pumps the cluster's own order up and down in step with the global phase, which adds the term $(1-r^2)/(K_1r^2+\Delta_2)$, largest for loose clusters (new here, as far as I can find).
+
+\paragraph{Check (Ott--Antonsen simulations).} I integrate the OA equations for $\OscC$ clusters with Lorentzian quantile centres ($\Delta_1=1$, $\Delta_2=0.1$), four clusters per centre frequency at phases $90^\circ$ apart so that the incoherent state is exact, seed it with a perturbation of $10^{-7}$, and fit the exponential growth of $|Z|$ (Table~\ref{tab:osc}, Fig.~\ref{fig:osc}). Over $K_1$ from 2.2 ($r=0.30$) to 8 ($r=0.87$) the $\OscGrowthN$ measured growth rates agree with the dispersion relation of Proposition~\ref{prop:osc} to a relative $\OscGrowthErr$; the phase-only reduction predicts decay at $K_1=2.2$, $K_2=1.1\,K_2^*$, where the order in fact grows. Thresholds extrapolated from the measured rates lie within $\OscThrErrMax\%$ of Eq.~\eqref{eq:osc}, against up to $\OscThrPhaseMax\%$ for the phase-only formula and a factor $\OscRigidMax$ for the rigid rule. The microscopic simulations of Sec.~\ref{sec:hier} ($n=100$ oscillators per cluster) are consistent: for $K_1=2.5$ the rigid rule predicts $1.0$, Eq.~\eqref{eq:osc} $0.30$, and the measured cluster-phase order rises from $0.16$ at $K_2=0.3$ to $0.70$ at $K_2=0.6$. (Long runs from random phases, as in Sec.~\ref{sec:hier}, place the onset about $\OscSteadyBias\%$ late at every $K_1$, the expected finite-time and finite-size bias.)
+
+\begin{table}[t]
+\centering\small
+\input{table_osc.tex}
+\caption{Inter-cluster locking thresholds $K_2^*$: rigid rule, phase-only OA reduction (Skardal--Restrepo), Eq.~\eqref{eq:osc}, and OA simulation (linear extrapolation of measured growth rates to zero).}\label{tab:osc}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/g3_oscillators.pdf}
+\caption{Left: growth rate of global order measured in OA cluster simulations against the prediction of Eq.~\eqref{eq:osc} (dots, on the diagonal) and of the phase-only reduction (crosses). Right: thresholds against cluster order $r$: rigid rule (grey), phase-only reduction (orange), Eq.~\eqref{eq:osc} (blue), simulations (dots).}\label{fig:osc}
+\end{figure}
+
+\section{How many levels can $N$ parts support?}\label{sec:levels}
+
+The nat ledger (Theorem~\ref{thm:ledger}) is a budget. Here is what it allows.
+
+\begin{proposition}[Budget per node]\lab{proven}\label{prop:budget}
+For a hierarchy on $X$, let $b_v=\TC(X_{B_v})-\sum_{u\in\text{children}(v)}\TC(X_{B_u})$ be the correlation between the micro-blocks of $v$'s children. Then $\sum_vb_v=\TC(X)$ exactly, and $C_v\le b_v$ for every node. A node can be emergent only if its own budget is at least one nat.
+\end{proposition}
+\begin{proof}
+The first identity telescopes the grouping identity used in Theorem~\ref{thm:ledger}; the inequality is the data-processing step of that proof applied to one node.
+\end{proof}
+
+\begin{corollary}[Full hierarchies]\lab{proven}\label{cor:full}
+A hierarchy on $N$ parts in which every internal node is emergent and no node has more than $k$ children has at least $(N-1)/(k-1)$ internal nodes, so it needs $\TC(X)\ge(N-1)/(k-1)$, that is
+\[
+k\;\ge\;1+\frac{N-1}{\TC(X)}\;\approx\;1+\frac1\tau,\qquad\tau=\TC(X)/N .
+\]
+With constant branching $k$ the depth is $\log_kN$, hence at most
+\begin{equation}\label{eq:depth}
+L_{\max}=\frac{\ln N}{\ln\big(1+(N-1)/\TC(X)\big)}\approx\frac{\ln N}{\ln(1+1/\tau)}.
+\end{equation}
+\end{corollary}
+
+\begin{proposition}[The ordered cap]\lab{proven}\label{prop:cap}
+If each child of $v$ has a macro with at most $q$ values, $C_v\le(k-1)\ln q$. In particular a node of two ordered (two-valued) children never reaches one nat, and an emergent hierarchy of binary ordered units needs $k\ge3$.
+\end{proposition}
+\begin{proof}
+$C_v\le\TC(Y_{u_1};\dots;Y_{u_k})=\sum_jH(Y_{u_j})-H(Y_{u_1},\dots,Y_{u_k})\le\sum_jH(Y_{u_j})-\max_jH(Y_{u_j})\le(k-1)\ln q$.
+\end{proof}
+
+The bound~\eqref{eq:depth} is reached. For perfectly ordered $\pm1$ parts $\tau\to\ln2$, so $k\ge1+1/\ln2=2.44$, and a ternary tree of depth $\log_3N$ has every node at $C=2\ln2>1$ with the ledger tight.
+
+\paragraph{Exact test: nested hierarchical magnets.} I compute everything exactly in a nested (Dyson-type) hierarchical Ising model~\citep{Dyson1969}: $N=k^L$ spins, every block $B$ at level $\ell$ carrying the weight $\exp(J\rho^{\ell-1}M_B^2/2n_\ell)$. Exact upward and downward passes over the block magnetisations give the true marginal of every node, its collective information over its shuffled children, its budget $b_\ell$, and the total correlation. Over $\HLevRuns$ models ($k=2,3,4,8$, $N$ up to $\HLevNmax$) the ledger holds in every case, $\sum_vb_v=\TC$ to $10^{-6}$, $C_v\le b_v$ at every node, no full hierarchy violates even the slightly stronger $k\ge1+N/\TC$, and $C_v\le(k-1)\ln2$ whenever the children are ordered (Fig.~\ref{fig:levels}). Three regimes appear. (a) \emph{Ordered}: every level carries $(k-1)\ln2$ nats and the ledger is tight (it uses $\HLevTightFrac\%$ of the total correlation in the most ordered runs), so the number of levels is $\log_kN$ when $k\ge3$ and zero when $k=2$. (b) \emph{Disordered}: the per-node budget shrinks geometrically with level and only the lowest few levels can be emergent. (c) \emph{Between}: when the couplings decay slowly ($\rho=0.9$), the order inside each block raises the effective coupling of the next level, so upper levels can be emergent while lower ones are not (for $k=4$, $J=0.3$: $C=0.68,1.26,1.84,2.08,\dots$ nats from level 1 up): emergence can start in the middle of a hierarchy.
+
+So the answer to ``how many levels'' has three parts. The budget forces wide branching in a full hierarchy, $k\ge1+1/\tau$, and hence limits the depth of an evenly branching one, Eq.~\eqref{eq:depth}. The ordered cap removes binary trees entirely. And which levels are actually emergent is decided by the renormalised coupling at each level, which a budget alone cannot see.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/g3_levels.pdf}
+\caption{Exact nested hierarchical magnets. Left: collective information per node at each level ($k=4$, $L=6$, $N=4096$, $\rho=0.7$) against the bare coupling; dashed: one nat; dotted: the ordered cap $3\ln2$. Middle: share of the total correlation spent by the hierarchy (the ledger). Right: share of levels that are emergent against correlation per part $\tau$, for $k=2,3,4,8$; full hierarchies (all levels emergent) appear only to the right of the budget line $k=1+1/\tau$ (vertical marks).}\label{fig:levels}
+\end{figure}
+
+\section{Neurons, brain areas, brain}\label{sec:brain}
+
+A real hierarchy with known groups: spiking neurons, grouped by brain area, grouped into a brain. I use three Neuropixels sessions of the Steinmetz et al.\ brain-wide survey of the mouse~\citep{Steinmetz2019} (open data, DANDI:000017), spontaneous activity only (no task; $\HBrainT$ bins per session at 50\,ms), good units in areas with at least 20 of them: $\HBrainUnits$ neurons in $\HBrainAreas$ areas, including orbital, retrosplenial and secondary motor cortex, superior colliculus, thalamic nuclei (VPM, VPL, LGd, RT), basolateral amygdala, globus pallidus and zona incerta. A neuron's part variable is whether it fired in the bin; an area's macro is the number of its neurons that fired; the brain's macro is the total.
+
+\paragraph{The theorem as a prediction.} Fit the precision matrix $\Theta$ of all neurons (Gaussian maximum-entropy model). Theorem~\ref{thm:hier} in its sparse form says the brain level sees each area only through the area's macro: area $b$ enters with its internal variance $\chi_b=\mathbf1^\top\Theta_{bb}^{-1}\mathbf1$, and areas $b,c$ couple through the projection of the bare couplings onto their macro modes, $\Gamma_{bc}=-w_b^\top\Theta_{bc}w_c$, $w_b=\Theta_{bb}^{-1}\mathbf1/\chi_b$. The predicted covariance of the area macros is $(\mathrm{diag}(1/\chi)-\Gamma)^{-1}$, with no parameter fitted to the area level. It reproduces the pattern of inter-area correlations (Pearson $r=\HBrainRmin$--$\HBrainRmax$ across sessions at 50\,ms) but only $\HBrainSlopeMin$--$\HBrainSlopeMax$ of their size (Fig.~\ref{fig:brain}, left): about half of what areas share runs through their summed activity, and the rest through other patterns of activity. The renormalised level-2 coupling is $g_2=\HBrainGmin$--$\HBrainGmax$, far below the threshold $g_2=1$, and the areas' internal structure raises it by a factor $\HBrainAmpMin$--$\HBrainAmpMax$ over what the same bare couplings would give between internally independent neurons.
+
+\paragraph{Which levels are emergent.} With circular-shift nulls (each neuron shifted for level 1, each area as a whole for level 2), the area macros carry $\HAreaCmin$ to $\HAreaCmax$ nats beyond their shuffled neurons; only \HAreaEmergent{} (orbital cortex, 153 neurons) reaches one nat. The brain macro carries $\HBrainCmeasMin$--$\HBrainCmeasMax$ nats beyond shuffled areas: in spontaneous activity at this resolution the brain level is collective but far from emergent, as $g_2\ll1$ predicts. In the bounded grade the expected value is $\frac12(R-1-\ln R)$ with $R$ the variance ratio of the total to its shuffled value; the measured ratio gives $\HBrainCgaussMin$--$\HBrainCgaussMax$ nats and the theorem's reduction, from bare couplings alone, gives $\HBrainCpredMin$--$\HBrainCpredMax$ (Fig.~\ref{fig:brain}, right). The two measured values agree with each other; the prediction has the right order of magnitude but falls short by a factor of about two to four, as it should if only part of the inter-area correlation runs through the macro modes (in the bounded grade $C$ is roughly quadratic in the correlation).
+
+\paragraph{What the theorem predicts beyond the data.} The area macros are skewed and none is strictly sub-Gaussian (the ratio $\inf_h\sigma^2h^2/2\Lambda(h)$ is $\HBrainSubgMin$--$\HBrainSubgMax$, all below 1). By Theorem~\ref{thm:hier}(v) and the remark on skewed blocks, if the coupling between areas were raised, brain-wide order would appear abruptly and before $g_2=1$, not continuously. This is a prediction \lab{conjecture} about states in which inter-area coupling is high, for example synchronised sleep or anaesthesia; an earlier study found 4.5 times stronger pairwise correlation in slow-wave sleep than in waking in mouse retrosplenial cortex~\citep{SulaimanEmergence}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/g3_brain.pdf}
+\caption{Mouse brain, spontaneous activity (three sessions, Steinmetz et al.\ 2019). Left: correlation between area macros, predicted by the hierarchy theorem from the bare couplings (one-mode reduction) against measured, 50\,ms bins; dashed: equality. Right: brain-level collective information over shuffled areas for sessions S1--S3 and 20, 50 and 100\,ms bins: plug-in estimate minus its null floor, Gaussian value from the measured variance ratio, and the theorem's prediction; dotted: one nat (off scale).}\label{fig:brain}
+\end{figure}
+
+\section{The hierarchy conjecture, revised}\label{sec:revised}
+
+With Theorem~\ref{thm:hier}, Proposition~\ref{prop:osc} and Sec.~\ref{sec:levels}, the conjecture of Sec.~\ref{sec:hier} can be sharpened.
+\begin{enumerate}
+\item[(i)] \lab{proven, equilibrium max-ent coupling} Level $\ell+1$ sees each level-$\ell$ unit only through its linear response to a common field. In equilibrium the response is the macro variance, and the level orders at $\lambda_{\max}(\Sigma^{1/2}G\Sigma^{1/2})=1$ when the units are strictly sub-Gaussian, earlier and abruptly otherwise.
+\item[(ii)] \lab{derived} Out of equilibrium the response must be computed; for oscillator clusters it is Eq.~\eqref{eq:osc}, larger than the squared order.
+\item[(iii)] \lab{proven} The levels together spend at most $\TC(X)$ nats; a full hierarchy needs branching $k\ge1+1/\tau$; binary trees of ordered units carry no emergent nodes.
+\item[(iv)] \lab{conjecture} With mean-field levels, the number of parts needed for $L$ levels at distances $\eps_\ell$ from their thresholds is $\prod_\ell c_\ell\eps_\ell^{-\bar\nu_\ell}$, with $c_\ell=0.8417\lambda_\ell/2$ for strictly sub-Gaussian units ($\bar\nu=2$).
+\end{enumerate}
