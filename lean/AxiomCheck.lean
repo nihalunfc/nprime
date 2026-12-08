@@ -42,3 +42,13 @@ import NPrimeProofs
 #print axioms NPrime.Kaprekar.Tp_iterate_mod
 #print axioms NPrime.Kaprekar.Tp_periodic_iff
 #print axioms NPrime.Kaprekar.Tp_minimalPeriod
+#print axioms NPrime.QuantityOfTime.NT_le_card_image
+#print axioms NPrime.QuantityOfTime.NT_le_card
+#print axioms NPrime.QuantityOfTime.NT_of_injective
+#print axioms NPrime.QuantityOfTime.record_clock_count
+#print axioms NPrime.QuantityOfTime.entropic_time_is_record_count
+#print axioms NPrime.QuantityOfTime.counter_le_ceiling
+#print axioms NPrime.QuantityOfTime.resonator_ratio
+#print axioms NPrime.QuantityOfTime.gram_sum_le
+#print axioms NPrime.QuantityOfTime.quantum_record_lower
+#print axioms NPrime.QuantityOfTime.hubble_over_planck
