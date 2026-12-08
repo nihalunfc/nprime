@@ -18,7 +18,7 @@
 \email{https://nihalsulaiman.com}
 \affiliation{Independent Researcher, ORCID 0009-0006-6065-5369}
 
-\date{December 2026 (short version of the v1.1 draft)}
+\date{December 2026 (short version of the v1.2 draft)}
 
 \begin{abstract}
 Entropy counts the states a system can tell apart. I count time the same way, as the number of instants a system can tell apart, $\NT=e^{I(t;X_t)}$. The count depends on memory, not on dynamics. Without memory, or in equilibrium, $\NT=O(1)$ for ever. A clock that only counts a fluctuating current gains instants as the square root of the entropy it produces, $\NT\simeq\sqrt{J^2T/4\pi D}\le\sqrt{\Sigma/4\pi\kB}$. A clock that keeps ordered records gains them in proportion to the entropy it stores; for a particle in a closed cavity with $x+1$ places, the entropic-time law $S=\kB n\ln x$ is exactly $\NT-1=S/\kB\ln x$. Emergence is the first step of the same count: an alternative appears when about one nat separates it from its twin. In the Curie--Weiss model the twin onset size and the one-nat size agree up to a constant factor with exponent $2\beta+\gamma$; the arrow of time is a $\SigmaArrow$-nat event at every bias, reached about four times sooner, in entropy, than the first instant. The primes are a deterministic record clock with $\NT/\pi(N)\to e^{\gamma-1}$ under Hardy--Littlewood, and their order per gap lives mostly in residue memory, $\ln\frac{q}{q-1}$ nats for each small prime $q$, not in the single-gap entropy deficit.
@@ -82,7 +82,7 @@ Read the integers as ticks and the primes as records. For $t$ uniform in $[2,N]$
 \begin{equation}
 \ln\NT=\ln(N-2)-\frac{\sum_{\rm cells}g\ln g}{N-2},\quad\frac{\NT}{\pi(N)}\approx e^{-\E[S\ln S]},
 \end{equation}
-with $S$ the normalised gap. Under Hardy--Littlewood, Gallagher's theorem~\cite{Gallagher1976} gives $\E[S\ln S]\to1-\gamma$, so $\NT\sim e^{\gamma-1}\pi(N)$: the primes keep time $e^\gamma=1.78$ times better than a random record clock of the same density. Measured: $\NT/\pi(N)=\ClockRatio$ at $4\times10^9$, and $\E[S\ln S]=\ESlnSthirty$ in exact windows at $10^{30}$, tracking the first-order Hardy--Littlewood law ($\GalThirty$) [Fig.~\ref{fig:p}(a)].
+with $S$ the normalised gap. Under Hardy--Littlewood, Gallagher's theorem~\cite{Gallagher1976} gives $\E[S\ln S]\to1-\gamma$, so $\NT\sim e^{\gamma-1}\pi(N)$: the primes keep time $e^\gamma=1.78$ times better than a random record clock of the same density. Measured: $\NT/\pi(N)=\ClockRatio$ at $4\times10^9$, and $\E[S\ln S]=\ESlnSthirty$ in exact windows at $10^{30}$, tracking the first-order Hardy--Littlewood law ($\GalThirty$) [Fig.~\ref{fig:p}(a)]. The primes are nevertheless not the optimal clock. A smooth Beurling system with the same counting function, $p_k=\mathrm{li}^{-1}(k)$, reaches $\NT/\pi\to1$; $e^{\gamma-1}$ is the value of every maximum-entropy gap law $w(g)e^{-g/L}$ whatever its residue weights $w$, so the $D$ nats of order buy no time in the limit, although spent on the time--order frontier they would give $0.774$ instead of $0.655$~\cite{SulaimanLong}.
 
 Where is the order of the primes? Against the maximum-entropy gap law with the same mean, a single gap carries $D=0.0696$ nats, a limit first found by Kerr~\cite{Kerr2026,SulaimanD}. Consecutive primes, however, have residues mod each odd prime $q$ that are asymptotically independent and uniform on the units, while a random gap sequence visits all residues. The relative-entropy rate is $r_q=\ln\frac q{q-1}$ per gap, of which single gaps see only a fraction of order $q^{-2}$; the rates add, and $\sum_{3\le q\le Q}r_q=\ln(\frac{e^\gamma}2\ln Q)+o(1)$ by Mertens. In exact windows at $10^{18}$ the residues mod 3 to 13 carry $\SumEighteen$ nats per gap against $\DmargEighteen$ for a single gap [Fig.~\ref{fig:p}(b)]. A likelihood test using residues mod 3, 5, 7 tells real prime gaps from random ones with 90\% accuracy from two gaps; single gaps need about 64 [Fig.~\ref{fig:p}(c)]. This is the sieve stated in nats, and it says where the order is: in memory, not in single gaps.
 
@@ -119,7 +119,7 @@ Computations, analysis and the preparation of this manuscript were assisted by C
 \bibitem{Gallagher1976} P.~X.~Gallagher, Mathematika \textbf{23}, 4 (1976).
 \bibitem{Kerr2026} J.~C.~Kerr, The entropy deficit of prime gaps, Zenodo (2026), doi:10.5281/zenodo.24866488.
 \bibitem{SulaimanD} N.~V.~Sulaiman, The entropy deficit of prime gaps: the even-gap limit, a three-point correction, and exact counts to $10^{30}$, preprint (2026).
-\bibitem{SulaimanLong} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, long version v1.1 (2026), \url{https://nihalsulaiman.com/n-prime/quantity-of-time/}.
+\bibitem{SulaimanLong} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, long version v1.2 (2026), \url{https://nihalsulaiman.com/n-prime/quantity-of-time/}.
 \end{thebibliography}
 
 \end{document}
