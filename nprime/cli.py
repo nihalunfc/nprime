@@ -13,6 +13,7 @@
   nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
   nprime emergence --out emergence/      at what group size does a collective appear (percolation, sync, cascades, Erdos-Kac)
   nprime emergence-theory --out g1/      study G1: general theory of emergence (one nat beyond the parts, hierarchies)
+  nprime emergence-hierarchy --out g2/   study G2: hierarchy theorem, oscillator threshold, level budget, mouse brain
   nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
   nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
@@ -397,6 +398,13 @@ def main(argv=None):
     gp = sub.add_parser("emergence-theory-paper", help="numbers and figures for the G1 paper")
     gp.add_argument("--results", default="docs/results/G1_emergence_theory.json")
     gp.add_argument("--out", default="docs/paper/emergence-theory")
+    gh = sub.add_parser("emergence-hierarchy", help="study G2: hierarchy theorem, oscillator threshold, level budget, mouse brain")
+    gh.add_argument("--out", default="emergence_hierarchy")
+    gh.add_argument("--quick", action="store_true", help="small sizes (seconds), no data download, for CI")
+    gh.add_argument("--cache", default=None, help="folder for the DANDI:000017 NWB files (about 0.8 GB); omit to skip the brain test")
+    ghp = sub.add_parser("emergence-hierarchy-paper", help="numbers, tables and figures for the G2 sections of the G1 paper")
+    ghp.add_argument("--results", default="docs/results/G2_emergence_hierarchy.json")
+    ghp.add_argument("--out", default="docs/paper/emergence-theory")
     er = sub.add_parser("emergence-real", help="test the emergence onset rule on public data (fireflies, neurons)")
     er.add_argument("--cache", default="emergence_data", help="download cache (never commit it)")
     er.add_argument("--out", default="emergence_real")
@@ -1018,6 +1026,14 @@ def main(argv=None):
         from . import emergence_theory as GT
         GT.run(args.out, quick=args.quick)
         print(args.out + "/results.json")
+    elif args.cmd == "emergence-hierarchy":
+        from . import emergence_hierarchy as GH
+        GH.run(args.out, quick=args.quick, cache=args.cache)
+        print(args.out + "/results.json")
+    elif args.cmd == "emergence-hierarchy-paper":
+        from . import paper_emergence_hierarchy as GHP
+        GHP.build(args.results, args.out)
+        print(args.out)
     elif args.cmd == "emergence-theory-paper":
         from . import paper_emergence_theory as GP
         GP.build(args.results, args.out)
