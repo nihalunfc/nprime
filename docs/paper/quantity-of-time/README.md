@@ -4,10 +4,13 @@ Nihal Vellaramkallingal Sulaiman. LaTeX source (`main.tex`, pdflatex, inline bib
 
     nprime quantity --out q/                     # about 15 minutes on 4 cores
     nprime quantity-paper --results q/results.json --out docs/paper/quantity-of-time
+    nprime time-second-law --out q1b/ --paper docs/paper/quantity-of-time   # v1.2 section 'A second law for time', ~15 s
 
-Supplement S4 (the one-nat onset rule beyond the Gaussian case, `onset_theorem.tex`) has its own inputs:
+Version 1.3 adds the supplement section on the one-nat onset rule beyond the Gaussian case (`onset_theorem.tex`), which has its own inputs:
 
-    nprime onset-theorem --out q1b/              # about 1 minute
-    nprime onset-theorem-paper --results q1b/results.json --out docs/paper/quantity-of-time
+    nprime onset-theorem --out onset/             # about 1 minute
+    nprime onset-theorem-paper --results onset/results.json --out docs/paper/quantity-of-time
 
-with results in `docs/results/Q1_onset_theorem.json`; its identity T1 is machine-checked in `lean/NPrimeProofs/OnsetOneNat.lean`. The committed results are in `docs/results/Q1_quantity_of_time.json`. Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.
+with results in `docs/results/Q1_onset_theorem.json`; its identity T1 is machine-checked in `lean/NPrimeProofs/OnsetOneNat.lean`.
+
+The committed results are in `docs/results/Q1_quantity_of_time.json` and (v1.2, second law) `docs/results/Q1b_second_law.json`. Version 1.2 adds "A second law for time" (`secondlaw.tex`, `secondlaw_supp.tex`). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.

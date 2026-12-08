@@ -1,4 +1,4 @@
-# Paper: Goldbach partition counts are sub-Poissonian (draft v1.0)
+# Paper: Goldbach partition counts are sub-Poissonian (draft v1.2)
 
 Nihal Vellaramkallingal Sulaiman (Independent Researcher). Study GB1 of N Prime.
 

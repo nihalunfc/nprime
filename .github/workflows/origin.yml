@@ -1,0 +1,20 @@
+name: origin-of-time
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  t3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_origin.py
+      - name: Study T3 quick run and paper inputs
+        run: |
+          nprime origin --quick --out /tmp/t3
+          nprime origin-paper --results /tmp/t3/results.json --series /tmp/t3/series.npz --out /tmp/t3p
