@@ -108,7 +108,7 @@ def figures(r, out):
     ax[2].legend(fontsize=7, frameon=False)
     fig.tight_layout()
     for ext in ("pdf", "png"):
-        fig.savefig(os.path.join(out, f"g2_tensor.{ext}"), dpi=200)
+        fig.savefig(os.path.join(out, f"grav_tensor.{ext}"), dpi=200)
     plt.close(fig)
     # ---- fig 2: SYK
     s = r["syk_largeN"]
@@ -140,7 +140,7 @@ def figures(r, out):
     ax[1].legend(fontsize=7, frameon=False, loc="upper left")
     fig.tight_layout()
     for ext in ("pdf", "png"):
-        fig.savefig(os.path.join(out, f"g2_syk.{ext}"), dpi=200)
+        fig.savefig(os.path.join(out, f"grav_syk.{ext}"), dpi=200)
     plt.close(fig)
     # ---- fig 3: causal sets + constants
     cs = r["causal_sets"]
@@ -172,7 +172,7 @@ def figures(r, out):
     ax[1].set_title("Constants: output of the flow ($\\geq1$) or input", fontsize=9)
     fig.tight_layout()
     for ext in ("pdf", "png"):
-        fig.savefig(os.path.join(out, f"g2_causal_constants.{ext}"), dpi=200)
+        fig.savefig(os.path.join(out, f"grav_causal_constants.{ext}"), dpi=200)
     plt.close(fig)
 
 
