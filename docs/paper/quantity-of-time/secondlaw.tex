@@ -1,0 +1,66 @@
+% v1.2: a second law for time (generated numbers in numbers_second_law.tex)
+\section{A second law for time}\label{sec:second}
+
+Entropy is fundamental partly because it obeys a law of change. I ask whether the quantity of time does too. Write $p_t$ for the law of $X_t$, $t$ uniform on $\{0,\dots,N\}$ and $\bar p_N=\frac1{N+1}\sum_t p_t$. Then
+\begin{equation}
+\ln\NT=\frac1{N+1}\sum_{t=0}^N D(p_t\Vert\bar p_N)=H(\bar p_N)-\frac1{N+1}\sum_t H(p_t),\label{eq:novelty}
+\end{equation}
+the mean \emph{novelty} of an instant, its distinguishability from the averaged history. Four exact statements follow; proofs are in Supplement~\ref{sec:secondproofs}. The short answer is that $\NT$ itself obeys no monotone law, but two quantities built from it do, and the decrease of one of them is a part of entropy production.
+
+\begin{theorem}[Accumulation]\label{thm:acc}
+Let $K_N=(N+1)\ln\NT(N)$, the accumulated time information. For every process,
+\begin{equation}
+K_N-K_{N-1}=(N+1)\,I\bigl(\mathbb 1[t=N];X_t\bigr)\ \ge0 .\label{eq:acc}
+\end{equation}
+Hence $\NT$ grows at step $N$ if and only if the newest instant carries more than the mean novelty, $(N+1)I(\mathbb 1[t=N];X_t)>\ln\NT(N-1)$. In continuous time, $\frac{d}{dT}(T\ln\NT)=D(p_T\Vert\bar p_T)$. If $p_t\to\pi$ with $\sum_tD(p_t\Vert\pi)<\infty$, then $K_N\to K_\infty=\sum_tD(p_t\Vert\pi)$ and $\ln\NT(N)=K_\infty/N+o(1/N)$.
+\end{theorem}
+
+The last statement is law L0 with its constant: a system that forgets has a finite stock of time information, spread ever more thinly over a growing history. For my cavity read from the position alone ($x=26$), $K_\infty=\SLKinf$ nats exactly and $K_N=\SLKcav$ at $N=\SLcavn$ (Fig.~\ref{fig:second}a). \lab{Proven; verified}
+
+\emph{Where it fails.} $\NT$ is not monotone in $N$. In the cavity it falls from 2 to $1.805$ to $\SLcavNT$ ($N=1,2,1000$). A clock that writes one record at its first tick and none later has $\NT=2$ at $N=1$ and $3/2^{2/3}=1.89$ at $N=2$. The primes, read as a clock (Sec.~\ref{sec:primes}), give a saw-tooth: $\NT$ rises at each prime and falls inside long gaps, in $\SLprimefall\%$ of all steps to $\SLprimeN$, while $K_N$ rises at every step by at least $\SLprimeKmin$ (Fig.~\ref{fig:second}b). In $\SLchains$ random Markov chains, $K$ never fell (by more than $\SLKmin$, rounding) and Eq.~\eqref{eq:acc} held to $\SLKres$, while $\NT$ fell somewhere in $\SLNTfalls$ of them.
+
+\begin{theorem}[Second law for a stretch of time]\label{thm:window}
+Let $X$ be a time-homogeneous Markov process, and let $\NT(s)=e^{I(\tau;X_{s+\tau})}$ count the distinguishable instants of the stretch $\{s,\dots,s+W\}$, $\tau$ uniform on $\{0,\dots,W\}$. Then $\NT(s+1)\le\NT(s)$, with
+\begin{equation}
+\ln\NT(s)-\ln\NT(s+1)=I\bigl(\tau;X_{s+\tau}\,\big|\,X_{s+\tau+1}\bigr),\label{eq:window}
+\end{equation}
+and equality holds if and only if one step loses no information about which instant it started from (for example, when the dynamics is invertible). Equivalently, the uncertainty about \emph{when}, $H(\tau\,|\,X_{s+\tau})=\ln(W+1)-\ln\NT(s)$, never decreases. The same holds in continuous time for shifts of any length.
+\end{theorem}
+
+This is the H-theorem for time: any stretch of fixed duration contains fewer and fewer distinguishable instants as it moves later. It sits beside L1 without contradiction. A driven counter's whole-history count grows as $\sqrt T$, but a stretch of length 50 of the same counter holds $\SLringA$ instants at the start and $\SLringB$ after $6400$ time units: counters make time only by lengthening the history. In $\SLwinchains$ random chains no window count rose (largest rise $\SLwinrise$) and Eq.~\eqref{eq:window} held to $\SLwinres$; a pointer that steps forward (invertible) keeps exactly $W+1$ instants. \emph{Where it fails:} the theorem needs the same law of motion at every step and the full Markov state. A drive switched on at $s=15$ raises the count of a stretch of 9 moments from 1 to 9; a coarse-grained observable can recur (Theorem~\ref{thm:coarse}). \lab{Proven; verified}
+
+\begin{theorem}[The entropy price of forgetting]\label{thm:price}
+Let $X$ follow a master equation with rates $w_{ij}$ obeying local detailed balance, with total entropy production rate $\sigma(p)=\frac12\sum_{i\neq j}(p_iw_{ij}-p_jw_{ji})\ln\frac{p_iw_{ij}}{p_jw_{ji}}$ (units of $\kB$)~\citep{Schnakenberg1976}. For the moments $t_j=s+jh$, $j=0,\dots,M$,
+\begin{equation}
+-\frac{d}{ds}\ln\NT(s)=\bigl\langle\sigma(p_{t_j})\bigr\rangle_j-\sigma(\bar p)\ \in\ \bigl[0,\ \langle\sigma\rangle\bigr].\label{eq:price}
+\end{equation}
+\end{theorem}
+
+Distinguishable instants are lost only through dissipation, and never faster than entropy is produced; the deficit $\langle\sigma\rangle-\sigma(\bar p)$ is the mismatch cost of Kolchinsky and Wolpert~\citep{KolchinskyWolpert2017}, evaluated on the instants of a history. An equilibrium system ($\sigma\equiv0$) has no instants to lose, and an invertible deterministic one loses none (Theorem~\ref{thm:window}). For a deterministic many-to-one step run by any protocol at temperature $T_{\rm b}$, the same argument with Landauer's bound gives mean heat $\ge\kB T_{\rm b}$ per nat of $\ln\NT$ lost, on top of the usual erasure cost. Checks: in $\SLgens$ random generators (3--7 states, with and without a cycle force) Eq.~\eqref{eq:price} held to relative error $\SLpriceerr$ (finite differences). The share of dissipation spent on forgetting time is small in typical cases (median $\SLfracmed\%$) and reached $\SLfracmax\%$; a relaxing system lost $\SLrelaxloss$ nats of $\ln\NT$ while producing $\SLrelaxsig$ nats of entropy, a driven one $\SLdrivloss$ against $\SLdrivsig$ (Fig.~\ref{fig:price}a). \lab{Proven; verified}
+
+\begin{theorem}[Coarse-graining]\label{thm:coarse}
+For any function $g$, $\NT[g(X)]\le\NT[X]$, and grouping moments into bins lowers the count. Invertible dynamics conserves the fine-grained count of every stretch; the coarse-grained count need not decrease and recurs if the dynamics does.
+\end{theorem}
+
+The sign is opposite to Gibbs' coarse-grained entropy, but the structure is the same: $H(\tau|X)$ counts the moments a description cannot separate, as $S$ counts the microstates it cannot separate, and both grow when the description is coarsened. Fine-grained, nothing is lost; coarse-grained, the count decays and can come back. For Arnold's cat map on a $101\times101$ grid (period $\SLcatP$), a $12\times12$ drop and stretches of 8 moments, the fine-grained count is exactly $\SLcatfine$ at every $s$, while an observer of 16 coarse cells sees $\SLcatfirst$ fall to $\SLcatmin$ and return to $\SLcatfirst$ at $s=\SLcatP$ (Fig.~\ref{fig:second}c): Loschmidt and Zermelo, for time. \lab{Proven; example exact}
+
+\begin{proposition}[Local and global clocks]\label{prop:compose}
+If $X_1,\dots,X_n$ are independent given $t$, then $\max_i\NT[X_i]\le\NT[X_1,\dots,X_n]\le\prod_i\NT[X_i]$.
+\end{proposition}
+
+Entropy is additive over independent parts; the quantity of time is not. $n$ independent Poisson counters of rate 1 over $T=400$ give $\SLcompOne$ instants alone and $\SLcompG$ together at $n=\SLcompN$, the L1 law $\sqrt{nT/2\pi}=\SLcompL$, against a product bound of $10^{\SLcompProd}$ (Fig.~\ref{fig:price}b): agreeing local clocks sharpen one time, they do not multiply it. Without conditional independence the upper bound fails, and time can live only in correlations: two fair bits whose parity is the parity of $t$ each carry no time, and together carry $\ln2$. A whole can have a clock that none of its parts has. \lab{Proven; verified}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig5_second_law.pdf}
+\caption{(a) A forgetting clock (the cavity read from the position): $\NT-1$ against $e^{K_\infty/(n+1)}-1$ with the exact $K_\infty$. (b) The primes as a clock between 1300 and 1400: $\NT$ jumps at primes (orange) and decays inside gaps, while $(N{+}1)\ln\NT$ rises at every step. (c) Arnold's cat map: the fine-grained count of a stretch is conserved; the coarse-grained one decays and recurs with the period of the map (dotted).}
+\label{fig:second}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig6_price.pdf}
+\caption{(a) Instants lost by a sliding stretch (solid) and the entropy produced over the same slide (dashed), for relaxation and for a driven cycle. (b) $n$ independent counters: the joint count follows $\sqrt n\,\NT(1)$, far below the product bound.}
+\label{fig:price}
+\end{figure}
+
