@@ -90,6 +90,14 @@ def main(argv=None):
     qq = sub.add_parser("qclock", help="study Q1b: quantity of time for quantum clocks (ceiling, ideal clock, Page-Wootters deficit)")
     qq.add_argument("--out", default="qclock")
     qq.add_argument("--quick", action="store_true", help="small sizes (CI check)")
+    # study T3, origin of time (motion vs entropy), companion to Q1
+    og = sub.add_parser("origin", help="study T3: does motion make time? order, duration, direction, Janus point, local vs global time")
+    og.add_argument("--out", default="origin")
+    og.add_argument("--quick", action="store_true", help="small sizes, a few seconds (CI check)")
+    ogp = sub.add_parser("origin-paper", help="figures and numbers.tex for the T3 paper from its results")
+    ogp.add_argument("--results", default="docs/results/T3_origin_of_time.json")
+    ogp.add_argument("--series", default="origin/series.npz")
+    ogp.add_argument("--out", default="docs/paper/origin-of-time")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -392,6 +400,14 @@ def main(argv=None):
     if args.cmd == "quantity-paper":
         from .paper_quantity import make as _qmake
         print(_qmake(args.results, args.out))
+        return
+    if args.cmd == "origin":
+        from .origin import run as _orun
+        _orun(args.out, quick=args.quick)
+        return
+    if args.cmd == "origin-paper":
+        from .paper_origin import make as _omake
+        print(_omake(args.results, args.series, args.out))
         return
     if args.cmd == "count":
         from .sieve import prime_pi
