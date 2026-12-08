@@ -45,3 +45,7 @@ One drug (isoflurane), mice, 4–11 areas per session; electrical stimulation in
 ## Data credit
 
 Claar L. D., Rembado I., Kuyat J. R., Russo S., Marks L. C., Olsen S. R., Koch C. (2023). Cortico-thalamo-cortical interactions modulate electrically evoked EEG responses in mice. *eLife* 12:RP84630. Data: DANDI:000458 (open access).
+
+## Independent check
+
+The state-level numbers were recomputed with separately written code ([brain_onset_check/indep.py](brain_onset_check/indep.py), own binning, stimulus mask, unit filter and null; output [indep.json](brain_onset_check/indep.json)). Brain-level information rises under isoflurane in 17 of 17 sessions (P1 holds). Values agree within about 0.05 nats in most sessions; the differences come from a slightly different rate filter (spike counts over the whole segment rather than over stimulus-free bins), which keeps one more area in two sessions. One session sits exactly at the line: 569062 gives 1.03 nats in the main run and 0.995 here, so the count of emergent sessions under isoflurane is 2 or 3 of 17 depending on implementation. P2 fails either way.
