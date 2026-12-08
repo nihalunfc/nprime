@@ -1,0 +1,18 @@
+name: zero-clock
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  z3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_zeroclock.py
+      - name: Study Z3 quick run (theory + Odlyzko tables)
+        run: nprime zeroclock --quick --out /tmp/z3
