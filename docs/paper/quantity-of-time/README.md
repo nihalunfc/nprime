@@ -1,6 +1,6 @@
 # How much time is there? (study Q1, flagship paper)
 
-Nihal Vellaramkallingal Sulaiman. LaTeX source: `main.tex` (long version with supplement) and `short.tex` (3-page letter, revtex4-2), pdflatex, inline bibliographies. Current version: draft v1.2 (v1.0 first draft, v1.1 after the two-pass review in `docs/reviews/2026-12-08-quantity-of-time.md`, v1.2 adds the sections below).
+Nihal Vellaramkallingal Sulaiman. LaTeX source: `main.tex` (long version with supplement) and `short.tex` (4-page letter, revtex4-2), pdflatex, inline bibliographies. Current version: draft v1.3 (v1.0 first draft; v1.1 after the two-pass review in `docs/reviews/2026-12-08-quantity-of-time.md`; v1.2 added the second law; v1.3 combines all the sections below).
 
 Core study: `numbers.tex`, `table.tex` and `figs/fig1-4` come from
 
@@ -9,7 +9,7 @@ Core study: `numbers.tex`, `table.tex` and `figs/fig1-4` come from
 
 Committed results: `docs/results/Q1_quantity_of_time.json`.
 
-Sections added in v1.2, each with its own generator and committed results:
+Sections added in v1.2 and v1.3, each with its own generator and committed results:
 
 | Section | Files | Commands | Results |
 |---|---|---|---|
