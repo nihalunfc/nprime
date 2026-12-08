@@ -139,6 +139,14 @@ def main(argv=None):
     op = sub.add_parser("onset-theorem-paper", help="figure 5 and numbers_onset.tex for the Q1 paper supplement")
     op.add_argument("--results", default="docs/results/Q1_onset_theorem.json")
     op.add_argument("--out", default="docs/paper/quantity-of-time")
+    # study G5, the arrow of time level by level (G1 + G3 applied to the arrow)
+    asg = sub.add_parser("arrow-stages", help="study G5: does the arrow of time emerge in stages? ledger, onsets, kinesin / E. coli / heartbeat data")
+    asg.add_argument("--out", default="arrow-stages")
+    asg.add_argument("--quick", action="store_true")
+    asg.add_argument("--cache", default=None, help="download cache (PhysioNet nsr2db zip, Jun lab lineage files)")
+    asp = sub.add_parser("arrow-stages-paper", help="figures and numbers.tex for the G5 paper from its results")
+    asp.add_argument("--results", default="docs/results/G5_arrow_stages.json")
+    asp.add_argument("--out", default="docs/paper/arrow-stages")
     # study T3, origin of time (motion vs entropy), companion to Q1
     og = sub.add_parser("origin", help="study T3: does motion make time? order, duration, direction, Janus point, local vs global time")
     og.add_argument("--out", default="origin")
@@ -542,6 +550,14 @@ def main(argv=None):
     if args.cmd == "onset-theorem-paper":
         from .onset_theorem_figs import make as _otmake
         print(_otmake(args.results, args.out))
+    if args.cmd == "arrow-stages":
+        from .arrow_stages import run as _asrun
+        _asrun(args.out, quick=args.quick, cache=args.cache)
+        return
+    if args.cmd == "arrow-stages-paper":
+        from .paper_arrow_stages import make as _asmake
+        print(_asmake(args.results, args.out))
+        return
     if args.cmd == "origin":
         from .origin import run as _orun
         _orun(args.out, quick=args.quick)
