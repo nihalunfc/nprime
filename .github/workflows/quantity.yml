@@ -13,8 +13,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e .[dev]
-      - run: pytest -q tests/test_quantity.py
+      - run: pytest -q tests/test_quantity.py tests/test_second_law.py
       - name: Study Q1 quick run and paper inputs
         run: |
           nprime quantity --quick --out /tmp/q1
           nprime quantity-paper --results /tmp/q1/results.json --out /tmp/q1p
+          nprime time-second-law --quick --out /tmp/q1b
