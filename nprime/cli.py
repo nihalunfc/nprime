@@ -87,6 +87,10 @@ def main(argv=None):
     qp = sub.add_parser("quantity-paper", help="figures, numbers.tex and table.tex for the Q1 paper from its results.json")
     qp.add_argument("--results", default="docs/results/Q1_quantity_of_time.json")
     qp.add_argument("--out", default="docs/paper/quantity-of-time")
+    qc = sub.add_parser("clocks", help="study Q1 experiment: quantity of time in real clocks (caesium, GPS, quartz) and kinesin-1 MINFLUX data vs the TUR ceiling")
+    qc.add_argument("--out", default="clocks")
+    qc.add_argument("--quick", action="store_true", help="fewer bootstrap samples")
+    qc.add_argument("--skip-kinesin", action="store_true", help="clocks only (no Zenodo download)")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -381,6 +385,10 @@ def main(argv=None):
     if args.cmd == "quantity":
         from .quantity import run as _qrun
         _qrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "clocks":
+        from .clockdata import run as _crun
+        _crun(args.out, quick=args.quick, skip_kinesin=args.skip_kinesin)
         return
     if args.cmd == "quantity-paper":
         from .paper_quantity import make as _qmake

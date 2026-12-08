@@ -18,3 +18,21 @@ jobs:
         run: |
           nprime quantity --quick --out /tmp/q1
           nprime quantity-paper --results /tmp/q1/results.json --out /tmp/q1p
+  real-clocks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev,clocks]
+      - run: pytest -q tests/test_clockdata.py
+      - name: Quantity of time in real clocks and kinesin-1 (downloads public data, ~40 MB)
+        run: |
+          nprime clocks --out /tmp/clk
+          python -c "import json; r=json.load(open('/tmp/clk/results.json')); print(json.dumps(r['kinesin']['conditions'], indent=0))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q1-real-clocks
+          path: /tmp/clk
