@@ -12,6 +12,7 @@
   nprime atlas3 --out atlas/ --upto 1e13 phase 2b: past 10^12 (full pass, exact pi to 10^16, windows to 10^18)
   nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
   nprime emergence --out emergence/      at what group size does a collective appear (percolation, sync, cascades, Erdos-Kac)
+  nprime emergence-theory --out g1/      study G1: general theory of emergence (one nat beyond the parts, hierarchies)
   nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
   nprime nature --out nature/            phase 7A: primes from natural systems (cicadas, clocks, waves, crystals, spectra) + N6
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
@@ -337,6 +338,12 @@ def main(argv=None):
     pe.add_argument("--he1", default="docs/results/he1/raw.json")
     pe.add_argument("--real", default=None, help="raw.json of emergence-real (needs the firefly intervals)")
     pe.add_argument("--out", default="docs/paper/emergence")
+    gt = sub.add_parser("emergence-theory", help="study G1: general theory of emergence (ledger, grades, hierarchy, cascades)")
+    gt.add_argument("--out", default="emergence_theory")
+    gt.add_argument("--quick", action="store_true", help="small sizes (seconds), for CI")
+    gp = sub.add_parser("emergence-theory-paper", help="numbers and figures for the G1 paper")
+    gp.add_argument("--results", default="docs/results/G1_emergence_theory.json")
+    gp.add_argument("--out", default="docs/paper/emergence-theory")
     er = sub.add_parser("emergence-real", help="test the emergence onset rule on public data (fireflies, neurons)")
     er.add_argument("--cache", default="emergence_data", help="download cache (never commit it)")
     er.add_argument("--out", default="emergence_real")
@@ -890,6 +897,14 @@ def main(argv=None):
         with open(os.path.join(args.out, "results.json"), "w") as f:
             json.dump(H.analyze(res), f, indent=1)
         print(os.path.join(args.out, "results.json"))
+    elif args.cmd == "emergence-theory":
+        from . import emergence_theory as GT
+        GT.run(args.out, quick=args.quick)
+        print(args.out + "/results.json")
+    elif args.cmd == "emergence-theory-paper":
+        from . import paper_emergence_theory as GP
+        GP.build(args.results, args.out)
+        print(args.out)
     elif args.cmd == "emergence-paper":
         from . import paper_emergence as PE
         for p in PE.build(args.he1, args.real, args.out):
