@@ -517,7 +517,8 @@ def main(argv=None):
     if args.cmd == "primeclock-check":
         from .primeclock_check import run as _pckrun
         r = _pckrun(args.out, upto=args.upto, whole_json=args.whole)
-        print(json.dumps(r["checks"], indent=1))
+        import json as _json
+        print(_json.dumps(r["checks"], indent=1))
         return
     if args.cmd == "primeclock-paper":
         from .paper_primeclock import make as _pcmake

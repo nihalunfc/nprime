@@ -56,9 +56,10 @@ def _hist_segments(s0, nseg, seg, base, hist, firsts, lasts, counts):
         counts[k] = cnt
 
 
-def whole_history(N: int, checkpoints=None, seg: int = SEG, chunk: int = 512, log=print, on_row=None) -> dict:
+def whole_history(N: int, checkpoints=None, seg: int = SEG, chunk: int = 512, log=print, on_row=None, start=None) -> dict:
     """Exact gap histogram of all primes up to each checkpoint (multiples of seg).
-    on_row(row) is called at each checkpoint (lets long runs save partial results)."""
+    on_row(row) is called at each checkpoint (lets long runs save partial results).
+    start = a saved row (hist, pi, last, N a multiple of seg) resumes the pass from that height."""
     N = int(N)
     nseg = N // seg
     if checkpoints is None:
@@ -74,6 +75,13 @@ def whole_history(N: int, checkpoints=None, seg: int = SEG, chunk: int = 512, lo
     t0 = time.time()
     ci = 0
     s = 0
+    if start is not None:
+        assert int(start["N"]) % seg == 0
+        hist[:] = 0
+        for k, v in start["hist"].items():
+            hist[int(k)] = int(v)
+        prev_last, npr, s = int(start["last"]), int(start["pi"]), int(start["N"]) // seg
+        cps = [c for c in cps if c > int(start["N"])]
     while s < nseg:
         m = min(chunk, nseg - s)
         # stop chunks at checkpoints
@@ -118,7 +126,7 @@ def summarise(hist, N, npr, last):
     S = gf / mu
     ESlnS = float((h * S * np.log(S)).sum() / ngaps)
     sum_c2 = float((h * gf ** 2).sum()) + tail ** 2
-    return dict(N=int(N), pi=int(npr), lnNT=lnNT, NT=math.exp(lnNT), NT_over_pi=math.exp(lnNT) / npr,
+    return dict(N=int(N), pi=int(npr), last=int(last), lnNT=lnNT, NT=math.exp(lnNT), NT_over_pi=math.exp(lnNT) / npr,
                 ln_ratio=lnNT - math.log(npr), ESlnS=ESlnS, mean_gap=float(mu),
                 KL_cells=math.log(npr) - lnNT,  # = KL(cell law || uniform over the npr cells)
                 renyi2_bound=(Lc ** 2 / sum_c2) / npr,  # N_T >= (N-1)^2 / sum c^2

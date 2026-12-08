@@ -15,3 +15,22 @@ B is the sharper test: it says the slow approach to e^(gamma-1) = 0.65522 is the
 with the remaining offset shrinking roughly as 1/L^3 (L = ln N).
 
 pi(10^13) = 346,065,536,839 (published value) is used to turn the model N_T into a ratio; the run checks it.
+
+## Outcome (2026-12-08, run finished 23:35 UTC)
+
+Exact N_T/pi(10^13) = **0.706598** (pi(10^13) = 346,065,536,839, as published).
+A: hit, z = +0.60. B: hit, 0.000008 from the forecast (z = +0.08).
+P9 at 10^12: exact 0.710205 against 0.7096 +- 0.0009, hit (z = +0.65).
+
+## Part 2: forecasts registered after the 10^13 run, before any computation above 10^13
+
+Method B recalibrated on the exact values 10^10 .. 10^13 (offset from the order-3 law ~ 0.00058 (L/29.93)^-2.84):
+
+| N | forecast N_T/pi(N) | refuted if outside |
+|---|---|---|
+| 10^14 | 0.70347 +- 0.00005 | 0.70342 .. 0.70352 |
+| 10^15 | 0.70073 +- 0.00010 | 0.70063 .. 0.70083 |
+| 10^16 | 0.69832 +- 0.00020 | 0.69812 .. 0.69852 |
+| 10^18 | 0.69422 +- 0.00040 | 0.69382 .. 0.69462 |
+
+All four sit inside the wider P9 bands where P9 named a height (10^15: 0.7000 +- 0.0014; 10^18: 0.6934 +- 0.0019).
