@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Study QU, entropy below the uncertainty border: `nprime uncertainty` (entropic uncertainty with and without quantum memory, the time count bought by a quantum memory ln N_T = H(E|B) - S(A|B), N-qubit clocks sqrt(N) vs N+1, no-signalling and the Lieb-Robinson cone for shared time, equilibration hiding time). Section `uncertainty.tex` and figure 6 of the flagship paper via `nprime uncertainty-paper`; results docs/results/QU_quantum_uncertainty.json.
 - Study ABC1, the abc conjecture by three routes: `nprime abc` (exhaustive hits to 10^9 matching OEIS A216370, three pre-registered local models vs counts to 10^18, growth-law hold-out, Hall/Pillai route). Write-up docs/research/ABC.md, paper draft docs/paper/abc/.
 - `nprime shapes --part hu`: hat-tiling hyperuniformity on patches up to 2.55 million tiles with bootstrap error bars (figures t09-t10, `docs/results/shapes/shapes_hu.json`); shapes paper v1.1.
 - Clay track, four problems with data: `nprime clay [--part bsd|sat|ym|hodge]` (BSD on Cremona's tables with own point counts, random 3-SAT and factoring-as-SAT, SU(2)/U(1) lattice gauge, Fermat Hodge counts). Write-ups docs/research/CLAY_*.md, figures docs/figures/clay_*/, results docs/results/clay_*.json, paper draft docs/paper/clay/.

@@ -6,3 +6,10 @@ Nihal Vellaramkallingal Sulaiman. LaTeX source (`main.tex`, pdflatex, inline bib
     nprime quantity-paper --results q/results.json --out docs/paper/quantity-of-time
 
 The committed results are in `docs/results/Q1_quantity_of_time.json`. Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.
+
+Section `uncertainty.tex` (entropy below the uncertainty border, study QU) with `numbers_uncertainty.tex` and `figs/fig6_uncertainty.pdf`:
+
+    nprime uncertainty --out qu/                 # about 10 seconds
+    nprime uncertainty-paper --results qu/results.json --out docs/paper/quantity-of-time
+
+Committed results: `docs/results/QU_quantum_uncertainty.json`.
