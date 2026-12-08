@@ -1,4 +1,4 @@
-"""Study Q1b: the one-nat onset rule beyond the Gaussian case.
+"""Study Q1 (onset): the one-nat onset rule beyond the Gaussian case.
 
 The flagship paper Q1 ("How much time is there?") says that a new phase emerges when twin
 systems at distance +-eps from the threshold become distinguishable, about one nat of relative
@@ -204,7 +204,7 @@ def exp_potts(quick=False):
 def run(out="onset_theorem", quick=False, log=print):
     os.makedirs(out, exist_ok=True)
     root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "results")
-    R = dict(study="Q1b one-nat onset theorem", quick=quick, started=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    R = dict(study="Q1 one-nat onset theorem", quick=quick, started=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     for name, f in (("curie_weiss", lambda: exp_cw(quick, os.path.join(root, "Q1_quantity_of_time.json"))),
                     ("potts", lambda: exp_potts(quick))):
         t0 = time.time()

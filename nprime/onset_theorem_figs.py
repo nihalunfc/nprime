@@ -1,6 +1,6 @@
 """Figure and number macros for the onset-theorem supplement of the Q1 paper.
 
-`nprime onset-theorem-paper --results docs/results/Q1b_onset_theorem.json --out docs/paper/quantity-of-time`
+`nprime onset-theorem-paper --results docs/results/Q1_onset_theorem.json --out docs/paper/quantity-of-time`
 writes figs/fig5_onset_theorem.{pdf,png} and numbers_onset.tex. Everything is read from the results file.
 """
 from __future__ import annotations
@@ -84,7 +84,7 @@ def numbers(R):
         f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in m.items())
 
 
-def make(results="docs/results/Q1b_onset_theorem.json", out="docs/paper/quantity-of-time"):
+def make(results="docs/results/Q1_onset_theorem.json", out="docs/paper/quantity-of-time"):
     R = json.load(open(results))
     plt = _style()
     fig_onset(R, out, plt)
