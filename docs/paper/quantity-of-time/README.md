@@ -19,6 +19,7 @@ Sections added in v1.2, each with its own generator and committed results:
 | Are the primes the optimal clock? | `optclock.tex`, `optclock_numbers.tex`, `optclock_table.tex`, `figs/fig5_optclock.*` | `nprime optclock --out oc/` (~7 min, 4 cores); `nprime optclock-paper --results oc/results.json --out docs/paper/quantity-of-time` | `docs/results/Q1_optimal_clock.json` |
 | The prime clock (supplement: identity, unconditional bounds, rate) | `primeclock.tex`, `primeclock_numbers.tex`, `primeclock_table.tex`, `figs/fig5_clockrate.*` | `nprime primeclock --out pc/` (~15 min, 4 cores); `nprime primeclock-paper --results pc/results.json --out docs/paper/quantity-of-time` | `docs/results/Q1b_prime_clock_rate.json` (windows 1e18..1e30 reused from study T1c) |
 | Entropy below the uncertainty border | `uncertainty.tex`, `numbers_uncertainty.tex`, `figs/fig6_uncertainty.pdf` | `nprime uncertainty --out qu/` (~10 s); `nprime uncertainty-paper --results qu/results.json --out docs/paper/quantity-of-time` | `docs/results/QU_quantum_uncertainty.json` |
+| One-nat onset rule beyond the Gaussian case (supplement S4) | `onset_theorem.tex`, `numbers_onset.tex`, `figs/fig5_onset_theorem.*`; Lean identity `lean/NPrimeProofs/OnsetOneNat.lean` | `nprime onset-theorem --out q1o/` (~1 min); `nprime onset-theorem-paper --results q1o/results.json --out docs/paper/quantity-of-time` | `docs/results/Q1_onset_theorem.json` |
 
 Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.
 
