@@ -725,8 +725,8 @@ def r4_hyperbolic_quenched(quick=False, procs=4, seed=23):
         check.append(dict(n0=n0, K=K, S1_dense=float(-(s * np.log(s)).sum()), S1_mps=mps_cut_entropy(A, len(A) // 2)[0]))
     plan = [("M", 0.3, range(3, 9), 64, 96), ("M", 0.4, range(3, 9), 64, 96), ("M", 0.5, range(3, 9), 64, 96),
             ("M", 0.6, range(3, 9), 64, 96), ("M", 0.7, range(3, 8), 64, 128),
-            ("F3", 0.2, range(3, 9), 64, 96), ("F3", 0.3, range(3, 9), 64, 96), ("F3", 0.4, range(3, 9), 64, 96),
-            ("F3", 0.5, range(3, 9), 64, 96)]
+            ("F3", 0.2, range(3, 9), 48, 96), ("F3", 0.3, range(3, 9), 48, 96), ("F3", 0.4, range(3, 8), 48, 96),
+            ("F3", 0.5, range(3, 7), 48, 96)]
     if quick:
         plan = [("M", 0.4, range(3, 6), 8, 32), ("M", 0.7, range(3, 6), 8, 32)]
     jobs = []
@@ -785,16 +785,23 @@ def wedge_slopes(rows):
 
 
 # ============================================================ driver
-def run(out="gravity_onset", quick=False, procs=None):
+def run(out="gravity_onset", quick=False, procs=None, only=None):
+    """only = list of step names to (re)compute; the other steps are kept from out/results.json."""
     os.makedirs(out, exist_ok=True)
     procs = procs or min(4, os.cpu_count() or 1)
     t0 = time.time()
     res = dict(study="G4 gravity onset: quenched and curved random tensor networks", quick=quick)
+    path = os.path.join(out, "results.json")
+    if only and os.path.exists(path):
+        with open(path) as fh:
+            res = json.load(fh)
     for k, f in [("validation", r1_validation),
                  ("hyperbolic_annealed", lambda: r3_hyperbolic_annealed(quick, procs)),
                  ("flat_quenched", lambda: r2_flat_quenched(quick, procs)),
                  ("flat_purification", lambda: r2b_purification(quick, procs)),
                  ("hyperbolic_quenched", lambda: r4_hyperbolic_quenched(quick, procs))]:
+        if only and k not in only:
+            continue
         t = time.time()
         res[k] = f()
         print(f"{k}: {time.time() - t:.1f} s", flush=True)

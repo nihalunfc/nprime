@@ -35,7 +35,7 @@ def fig_threshold(r, path):
     a.axhline(0, color=GREY, lw=0.8)
     lc = r["flat_quenched"]["levy_clark"]
     a.axvspan(lc["Dc"] - lc["err"], lc["Dc"] + lc["err"], color=GREY, alpha=0.15, lw=0)
-    a.text(lc["Dc"], a.get_ylim()[1] * 0.92, "Levy-Clark\n2.02(7)", ha="center", va="top", fontsize=7, color=GREY)
+    a.text(lc["Dc"], a.get_ylim()[0] * 0.95, "Levy-Clark\n2.02(7)", ha="center", va="bottom", fontsize=7, color=GREY)
     a.axvline(1 + math.sqrt(2), color=RED, lw=1, ls="--")
     a.text(1 + math.sqrt(2) - 0.01, a.get_ylim()[0] * 0.9, "annealed\n1+√2", ha="right", va="bottom", fontsize=7, color=RED)
     a.set_xlabel(r"bond dimension $\tilde D=\exp\langle \ln D\rangle$")
@@ -55,7 +55,7 @@ def fig_threshold(r, path):
     a.set_xlabel("bond dimension D")
     a.set_ylabel("entropy added per layer (nats)")
     a.set_title("(b) hyperbolic bulk, averaged (annealed)")
-    a.legend(loc="upper left")
+    a.legend(loc="lower right")
     # (c) hyperbolic quenched: slope dS/dK
     a = ax[2]
     hq = r["hyperbolic_quenched"]
@@ -90,7 +90,7 @@ def fig_grade(r, path):
             a.errorbar([x["W"] for x in rr], [2 * x["S1"] for x in rr], [2 * x["S1_se"] for x in rr], color=col,
                        marker="o", ms=4, lw=1.2, capsize=2, label=f"$\\tilde D$ = {rr[0]['Dt']:.2f}")
     a.axhline(1, color=RED, lw=0.8, ls="--")
-    a.text(3, 1.03, "one nat", color=RED, fontsize=7)
+    a.text(8.9, 0.93, "one nat", color=RED, fontsize=7, ha="right", va="top")
     a.set_xlabel("boundary size W (square W x W network)")
     a.set_ylabel("information between the two ends, 2S (nats)")
     a.set_title("(a) flat: grows with size")
@@ -105,11 +105,13 @@ def fig_grade(r, path):
     a.legend(loc="upper left")
     a = ax[2]
     mi = r["hyperbolic_annealed"]["mutual_information"]
-    cols = [GREY, GREY, BLUE, BLUE, GREEN, GREEN, ORANGE, ORANGE, RED]
+    cols = plt.cm.viridis(np.linspace(0.0, 0.9, len(mi["rows"])))
     for row, col in zip(mi["rows"], cols):
         n = [4 * 2 ** k for k in row["K"]]
         a.plot(n, row["I2"], "o-", color=col, ms=3, lw=1, label=f"D = {row['D']:g}")
     a.set_xscale("log", base=2)
+    a.set_yscale("log")
+    a.set_ylim(0.01, 60)
     a.axhline(1, color=RED, lw=0.8, ls="--")
     a.set_xlabel("boundary sites n (two arcs of 3n/8, fixed shape)")
     a.set_ylabel(r"mutual information $I_2$ (nats)")

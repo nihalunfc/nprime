@@ -429,6 +429,7 @@ def main(argv=None):
     go.add_argument("--out", default="gravity_onset")
     go.add_argument("--quick", action="store_true", help="small sizes (about a minute), for CI")
     go.add_argument("--procs", type=int, default=None, help="worker processes (default: up to 4)")
+    go.add_argument("--only", nargs="*", default=None, help="recompute only these steps (validation, hyperbolic_annealed, flat_quenched, flat_purification, hyperbolic_quenched); keep the rest from OUT/results.json")
     gop = sub.add_parser("gravity-onset-figures", help="figures for study G4")
     gop.add_argument("--results", default="docs/results/G4_gravity_onset.json")
     gop.add_argument("--out", default="docs/figures/gravity-onset")
@@ -1078,7 +1079,7 @@ def main(argv=None):
         print(args.out + "/results.json")
     elif args.cmd == "gravity-onset":
         from . import gravity_onset as GO
-        GO.run(args.out, quick=args.quick, procs=args.procs)
+        GO.run(args.out, quick=args.quick, procs=args.procs, only=args.only)
         print(args.out + "/results.json")
     elif args.cmd == "gravity-onset-figures":
         from . import paper_gravity_onset as GOP
