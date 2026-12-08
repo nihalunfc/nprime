@@ -507,8 +507,9 @@ def main(argv=None):
         from .zeroclock import run as _zcrun, figures as _zcfig
         R = _zcrun(args.out, quick=args.quick, theory_only=args.theory_only, cache=args.cache)
         if not args.theory_only:
+            import json as _json
             R = _zcfig(R, args.out, cache=args.cache)
-            json.dump(R, open(os.path.join(args.out, "results.json"), "w"), indent=1)
+            _json.dump(R, open(os.path.join(args.out, "results.json"), "w"), indent=1)
         return
     if args.cmd == "optclock":
         from .optclock import run as _ocrun
