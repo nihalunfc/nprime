@@ -1,0 +1,6 @@
+GWTC-4.txt: GWOSC event-catalog export (GWTC-1 to GWTC-4.0 confident events, 219 rows: source-frame
+masses, chi_eff, final mass, distances, each with 90% lower/upper offsets), copied unchanged from
+https://raw.githubusercontent.com/burke86/bh-mass-spectrum/main/GWTC-4.txt (gwosc.org itself is not
+reachable from the build environment). Original data: LIGO/Virgo/KAGRA via the Gravitational Wave Open
+Science Center, https://gwosc.org, CC BY 4.0. SHA-256
+e574c9539da6cfda87a9c9a6b894af9898b5f1b2bedc6d64baa3efd549decc51. 72 KB.
