@@ -1,6 +1,6 @@
 # Paper: When is something emergent? (studies G1, G2, G3)
 
-Nihal Vellaramkallingal Sulaiman (Independent Researcher, ORCID 0009-0006-6065-5369). Draft v2.0, December 2026. Companion to the flagship paper "How much time is there?" (docs/paper/quantity-of-time).
+Nihal Vellaramkallingal Sulaiman (Independent Researcher, ORCID 0009-0006-6065-5369). Draft v2.1, December 2026 (v2.0 published as 10.5281/zenodo.24982327; v2.1 after the independent review docs/reviews/2026-12-08-emergence-theory.md). Companion to the flagship paper "How much time is there?" (docs/paper/quantity-of-time).
 
 - `main.tex` – the paper (`pdflatex main.tex` twice); `main.pdf` – compiled copy.
 - Sections 2-6 and 12: study G1. `numbers.tex`, `figs/g1_*` from `nprime emergence-theory-paper --results docs/results/G1_emergence_theory.json` (numbers: `nprime emergence-theory --out DIR`, ~6 min).
