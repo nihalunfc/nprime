@@ -94,6 +94,14 @@ def main(argv=None):
     qup = sub.add_parser("uncertainty-paper", help="figure 6 and numbers_uncertainty.tex for the flagship paper")
     qup.add_argument("--results", default="docs/results/QU_quantum_uncertainty.json")
     qup.add_argument("--out", default="docs/paper/quantity-of-time")
+    # study T3, origin of time (motion vs entropy), companion to Q1
+    og = sub.add_parser("origin", help="study T3: does motion make time? order, duration, direction, Janus point, local vs global time")
+    og.add_argument("--out", default="origin")
+    og.add_argument("--quick", action="store_true", help="small sizes, a few seconds (CI check)")
+    ogp = sub.add_parser("origin-paper", help="figures and numbers.tex for the T3 paper from its results")
+    ogp.add_argument("--results", default="docs/results/T3_origin_of_time.json")
+    ogp.add_argument("--series", default="origin/series.npz")
+    ogp.add_argument("--out", default="docs/paper/origin-of-time")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -400,6 +408,13 @@ def main(argv=None):
     if args.cmd == "uncertainty-paper":
         from .paper_uncertainty import make as _umake
         print(_umake(args.results, args.out))
+    if args.cmd == "origin":
+        from .origin import run as _orun
+        _orun(args.out, quick=args.quick)
+        return
+    if args.cmd == "origin-paper":
+        from .paper_origin import make as _omake
+        print(_omake(args.results, args.series, args.out))
         return
     if args.cmd == "count":
         from .sieve import prime_pi
