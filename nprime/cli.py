@@ -176,6 +176,10 @@ def main(argv=None):
     cp_.add_argument("--results", default="docs/results/C1_cosmology.json")
     cp_.add_argument("--chains", default="cosmo/chains.npz", help="chains.npz written by nprime cosmo")
     cp_.add_argument("--out", default="docs/paper/cosmology/figs")
+    sg = sub.add_parser("singularity", help="study S2: singularity structure, density vs order (entropy ladder, order deficit, NICER, GWTC-4 area law, EHT, BKL map, LQC bounce)")
+    sg.add_argument("--out", default="singularity")
+    sg.add_argument("--quick", action="store_true", help="fewer Bianchi IX trajectories and map eras (CI)")
+    sg.add_argument("--paper", default=None, help="also write light vector figures for the paper here (docs/paper/singularity/figs)")
     et = sub.add_parser("etime", help="study T1b: entropy-based time in a cavity model (tests ET1-ET4, development D1-D6, analytic A1-A2, gas G1, many-body clock Q1)")
     et.add_argument("--out", default="etime")
     rt = sub.add_parser("rtime", help="study T1c: record time (records define time) and Loschmidt's paradox")
@@ -531,6 +535,10 @@ def main(argv=None):
     elif args.cmd == "cosmo-paper":
         from . import cosmo_figs as CF
         print(CF.paper_figs(args.results, args.chains, args.out))
+    elif args.cmd == "singularity":
+        from .singularity import run as run_sg
+        R = run_sg(args.out, quick=args.quick, paper_dir=args.paper)
+        print(f"figures sg01-sg06 and results.json in {args.out}/  [{R['seconds']} s]")
     elif args.cmd == "etime":
         from .entropic_time import run as run_etime
         R = run_etime(args.out)

@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+
+\title{Density is not order\\[4pt]\large The entropy ladder from water to black holes, tested on neutron stars, gravitational waves and black-hole shadows, and what still works at a singularity}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v0.1, study S2)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+I ask what the densest structure is, whether it is also the lowest-entropy one, and what still works at a singularity where the usual laws fail. To separate density from order I define the \emph{order deficit} $\Delta S=S_{\max}(M,R)-S$ and the \emph{order depth} $\mathcal{D}=\log_{10}(S_{\max}/S)$, where $S_{\max}$ is the most entropy a mass--energy $M$ can hold inside radius $R$ once gravity is allowed: the larger of black-body radiation filling the volume and a black hole of the same mass. Density is measured by the compactness $C=GM/Rc^2$. On a ladder of eleven objects the two axes separate cleanly. Squeezing matter orders it: the entropy per baryon falls from 17 (the Sun) to about $6\times10^{-6}$ in a cold neutron star (order depth 25), because Pauli blocking freezes out states. Then, at $C=1/2$, the order depth falls to zero: a black hole holds the maximum entropy for its mass, $\sim10^{21}$--$10^{30}\,\kB$ per baryon, and can store order only in its spin. The boundary between dense and ordered is therefore the horizon, and the densest \emph{ordered} matter is a cold neutron star. No static star can pass Buchdahl's $C=4/9$; six published neutron-star measurements (NICER, GW170817) sit at $C=0.12$--$0.25$. The lowest-entropy state in the gravitational sense is not a dense object but the early universe: its matter was hot ($1.15\times10^{10}\,\kB$ per baryon) yet its order depth relative to the cosmic horizon was $32.5$ decades (Penrose's $10^{123}$), set by a measured smoothness $\zeta_{\rm rms}\approx4.6\times10^{-5}$. On 167 binary black-hole mergers in GWTC-4 the remnant horizon area exceeds the initial total in every case (median ratio 1.51, $1.57$ for GW150914), each merger producing about $10^{80}\,\kB$ of entropy. Integrating vacuum Einstein equations (Bianchi IX) toward the singularity, the Kasner exponents follow the Belinski--Khalatnikov--Lifshitz map, which is the continued-fraction (Gauss) map, to $1.1\times10^{-9}$ over 137 bounces; era lengths follow the Gauss--Kuzmin law and the chaos rate is $\pi^2/(6\ln2)$ per era. What survives at a singularity is a short list: mass, spin and charge; the area (second) law; the holographic bound; and an arithmetic, the continued fraction. Every result is labelled proven, established, model or speculative.
+\end{abstract}
+
+\section{The question}
+Normal rules break at a singularity, but something should still work around it. And the densest structure one can imagine might be expected to be the most ordered one, the lowest entropy anything can reach. These two intuitions can be tested, because the densest objects in the universe are now measured: neutron-star radii by NICER~\citep{Riley2019,Vinciguerra2024,Salmi2024,Choudhury2024}, black-hole mergers by LIGO--Virgo--KAGRA~\citep{GWTC4}, black-hole shadows by the Event Horizon Telescope~\citep{EHT2019,EHT2022}. This study makes the intuition precise and checks it on those data.
+
+\section{Separating density from order}
+\begin{definition}[Order deficit and order depth]
+For a system of mass--energy $M$ and size $R$ with entropy $S$,
+\begin{equation}
+S_{\max}(M,R)=\max\Bigl\{\tfrac{4}{3}(aV)^{1/4}(Mc^2)^{3/4}/\kB,\;S_{\rm BH}(M)\Bigr\},\qquad S_{\rm BH}(M)=\frac{4\pi GM^2}{\hbar c},
+\end{equation}
+$\Delta S=S_{\max}-S$ and $\mathcal{D}=\log_{10}(S_{\max}/S)$.
+\end{definition}
+The first term is the entropy of the same energy as black-body radiation in the same volume, the most a non-gravitating system can hold; the second is a black hole of the same mass, which fits whenever $R\ge2GM/c^2$. For a kilogram of water the first term wins; for every star the second wins by tens of decades. $S_{\rm BH}$ also equals the Bekenstein bound $2\pi RE/\hbar c$ evaluated at the horizon, so a black hole saturates both. \lab{established: Bekenstein 1973/1981, Hawking 1975; the bound $S\le S_{\rm BH}(M)$ for systems that can collapse is a conjecture supported by every known case.}
+
+Density is one number, the compactness $C=GM/(Rc^2)$ (or the mean density). Order is another, $\mathcal{D}$. Figure~\ref{fig:plane} places every object on both axes.
+
+\section{The entropy ladder}
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrl}\toprule
+object & $\bar\rho$ (kg\,m$^{-3}$) & $C$ & $S/\kB$ per baryon & $\mathcal{D}$ & status\\\midrule
+1 kg of water, 298 K & $997$ & $10^{-26}$ & $0.47$ & $4.7$ & established\\
+Sun ($n=3$ polytrope) & $1.4\times10^{3}$ & $2.1\times10^{-6}$ & $17.4$ & $18.7$ & model\\
+white dwarf (Sirius B, $2\times10^7$ K) & $2.7\times10^{9}$ & $2.7\times10^{-4}$ & $0.90$ & $20.0$ & model\\
+proto-neutron star & $3.9\times10^{17}$ & $0.17$ & $\sim1$ & $20.1$ & established\\
+neutron star, $10^9$ K & $3.9\times10^{17}$ & $0.17$ & $6.2\times10^{-3}$ & $22.3$ & model\\
+neutron star, $10^8$ K & $3.9\times10^{17}$ & $0.17$ & $6.2\times10^{-4}$ & $23.3$ & model\\
+neutron star, $10^6$ K & $3.9\times10^{17}$ & $0.17$ & $6.2\times10^{-6}$ & $25.3$ & model\\
+black hole, $10\,M_\odot$ & $1.8\times10^{17}$ & $1/2$ & $8.8\times10^{20}$ & $0$ & established\\
+GW150914 remnant ($\chi=0.69$) & $4.6\times10^{15}$ & $1/2$ & $4.8\times10^{21}$ & $0.065$ & established\\
+Sgr A$^*$ & $1.0\times10^{6}$ & $1/2$ & $3.8\times10^{26}$ & $0$ & established\\
+M87$^*$ & $0.44$ & $1/2$ & $5.7\times10^{29}$ & $0$ & established\\\midrule
+universe, radiation (today's comoving volume) & -- & -- & $1.15\times10^{10}$ & $32.5$ & model\\
+universe today (+ black holes) & -- & -- & -- & $18.0$ & model\\\bottomrule
+\end{tabular}
+\caption{The ladder. Black-hole densities are mass over horizon volume. Neutron stars: $1.4\,M_\odot$, 12 km, degenerate neutrons at the mean density, $s=\pi^2\kB T/(p_Fv_F)$ per baryon. The universe's $\mathcal{D}$ is measured against the de Sitter horizon entropy $S_{\rm dS}=3.3\times10^{122}\,\kB$.}
+\label{tab:ladder}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/sg01_ladder.pdf}
+\caption{Entropy per baryon against mean density. Lines: degenerate electrons (left) and neutrons (right) at fixed temperature. Matter becomes more ordered as it is squeezed, then the horizon jumps the entropy by more than 25 decades.}
+\label{fig:ladder}
+\end{figure}
+
+\paragraph{Finding 1: squeezing orders matter.} For any degenerate Fermi gas the entropy per particle is $s=\pi^2\kB T/(p_Fv_F)$, which falls as density rises at fixed temperature. A cold neutron star, $6\times10^{-6}\,\kB$ per baryon at $10^6$ K, is the lowest entropy per baryon of any macroscopic object on the ladder, lower than a kilogram of water by five decades. Up to nuclear density, the intuition ``densest = most ordered'' is correct. \lab{established physics; our numbers are model estimates}
+
+\paragraph{Finding 2: the horizon flips it.} When the same matter crosses $C=1/2$ the entropy per baryon jumps by about 26 decades and the order depth becomes zero. A black hole is the densest object in the sense of compactness and the \emph{least} ordered for its mass. The only order a black hole can keep is spin (and charge): a Kerr hole of spin $\chi$ holds $(1+\sqrt{1-\chi^2})/2$ of the Schwarzschild entropy, so the GW150914 remnant keeps 14\% order, and the median GWTC-4 remnant 13\%. \lab{established}
+
+\paragraph{The boundary.} No static perfect-fluid star with density not increasing outward can exceed $C=4/9$ (Buchdahl 1959) \lab{proven}; causality in the equation of state lowers this to about $0.35$ \lab{model-dependent}. The boundary between dense and ordered is the horizon, $C=1/2$, and the densest ordered matter that can exist is a cold neutron star near the maximum mass.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/sg02_order_plane.pdf}
+\caption{Density axis (compactness) and order axis (order depth). Matter climbs in order as it gets denser; black holes sit at zero order. The bars are the measured neutron stars of Table~\ref{tab:ns}.}
+\label{fig:plane}
+\end{figure}
+
+\section{The early universe: the other minimum}
+The universe's radiation (photons and three neutrino species) carries $1.0\times10^{90}\,\kB$ in today's observable volume, $1.15\times10^{10}$ per baryon: hot matter, high entropy per particle. Yet a black hole made of the observable universe's baryons would hold $6\times10^{122}\,\kB$, which is Penrose's $10^{123}$~\citep{Penrose1979}, and the cosmic event horizon holds $S_{\rm dS}=3.3\times10^{122}\,\kB$. Against the horizon the early universe's order depth is $32.5$ decades; with today's supermassive black holes ($3\times10^{104}\,\kB$~\citep{Egan2010}) it is $18.0$. Fourteen decades of order have been spent, mostly by making black holes. The measured content of this low starting entropy is the smallness of the primordial curvature perturbation, $A_s=2.10\times10^{-9}$, $\zeta_{\rm rms}\approx4.6\times10^{-5}$~\citep{Planck2018}: gravity's degrees of freedom were almost unexcited (Penrose's Weyl-curvature hypothesis). \lab{established measurement; the reading as gravitational entropy is a model}
+
+So there are two minima of entropy, and they are different things. Matter reaches its minimum in a cold neutron star; gravity reaches its minimum in a smooth, uniform state, which the Big Bang was. ``Most structured'', in the sense of my question, is the second: the initial state was extremely dense but gravitationally almost perfectly ordered. A singularity reached by collapse (inside a black hole) is the opposite end: maximum entropy. This asymmetry is the content of Penrose's argument and is why a time-reversed black hole is not a Big Bang.
+
+\section{Tests on the densest objects}
+\paragraph{Neutron stars.}
+\begin{table}[h]\centering\small
+\begin{tabular}{lccc}\toprule
+star & $M$ ($M_\odot$) & $R$ (km) & $C$ (16--84\%)\\\midrule
+PSR J0030+0451 (Riley+2019) & $1.34$ & $12.71$ & $0.156$ ($0.14$--$0.17$)\\
+PSR J0030+0451 (Vinciguerra+2024) & $1.41$ & $13.12$ & $0.158$\\
+PSR J0740+6620 (Salmi+2024) & $2.07$ & $12.49$ & $0.248$\\
+PSR J0437$-$4715 (Choudhury+2024) & $1.42$ & $11.36$ & $0.184$\\
+PSR J1231$-$1411 (Salmi+2024) & $1.04$ & $12.6$ & $0.122$\\
+GW170817, $1.4\,M_\odot$ (LVC 2018) & $1.40$ & $11.9$ & $0.174$\\\bottomrule
+\end{tabular}
+\caption{Compactness from published masses and radii (68\% intervals, independent split normals). The most compact measured star, J0740+6620, has $P(C>1/3)=2\times10^{-4}$: every measured star is well inside all the bounds. Mean densities are 0.9--1.9 times nuclear saturation.}
+\label{tab:ns}
+\end{table}
+
+\paragraph{Black-hole mergers and the area law.} Hawking's area theorem~\citep{Hawking1971} says the total horizon area can never decrease. For each of the 167 binary black holes in GWTC-4 with a final mass, I compute the initial areas from the source-frame masses and $\chi_{\rm eff}$ (aligned, equal spins) and the final area from the final mass and a fitted final spin~\citep{Rezzolla2008}. The median area ratio exceeds 1 in all 167 events (median $1.51$, smallest $1.13$; GW150914: $1.57$); every merger radiates less energy than the area law allows (median 4.4\% of $Mc^2$ against a limit near 22\%), and each produces $\sim10^{80}\,\kB$, half its initial entropy, $2.3\times10^{82}\,\kB$ in all. This is a consistency check, not an independent test, because catalog final masses are computed with general-relativity fits. The direct tests separate the inspiral from the ringdown: GW150914 (area increase with 97\% probability~\citep{Isi2021}) and GW250114 (high credibility~\citep{GW250114}). \lab{established (direct tests); our catalog check is a model}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/sg04_gwtc_area.pdf}
+\caption{GWTC-4: area ratio per merger and radiated energy against Hawking's limit.}
+\end{figure}
+
+\paragraph{Black-hole shadows.} A Schwarzschild hole casts a shadow of diameter $6\sqrt3\,GM/(c^2D)$: 51.0--53.3\,$\mu$as for Sgr A$^*$ with the Keck or VLTI mass--distance, against an EHT ring of $51.8\pm2.3\,\mu$as, fractional deviation $\delta=-0.04^{+0.09}_{-0.10}$ (Keck) and $-0.08\pm0.09$ (VLTI)~\citep{EHT2022}; M87$^*$ $\delta=-0.01\pm0.17$~\citep{Psaltis2020}. The horizon-scale geometry is the one general relativity predicts to about 10\%. \lab{established}
+
+\section{What still works at a singularity}
+\paragraph{(i) Conserved charges.} Whatever falls in, the exterior keeps exactly mass, angular momentum and charge (no-hair theorems). \lab{proven for stationary vacuum; tested by ringdown spectroscopy}
+\paragraph{(ii) The second law.} Areas only grow; entropy $A/4\ell_P^2$ only grows (generalised second law). \lab{proven classically; tested above}
+\paragraph{(iii) The holographic bound.} No region holds more than $A/4\ell_P^2$. \lab{established conjecture, no counterexample}
+\paragraph{(iv) An arithmetic.} Near a generic spacelike singularity, neighbouring points decouple and each evolves as a Mixmaster (Bianchi IX) universe~\citep{BKL1970,Misner1969}: a sequence of Kasner epochs with exponents $p(u)=(-u,1+u,u(1+u))/(1+u+u^2)$, the parameter following $u\to u-1$ ($u\ge2$) or $u\to1/(u-1)$. Era by era this is the Gauss map $x\mapsto\{1/x\}$, so the singularity reads off the continued-fraction digits of its initial $u$~\citep{Khalatnikov1985,Barrow1982}. I integrated vacuum Bianchi IX in Hubble-normalised variables ($\Sigma_\pm$, $\ln N_i$; DOP853, tolerance $10^{-12}$) for ten initial conditions: the measured $u$ at successive epochs matches the map to $1.1\times10^{-9}$ over 137 bounces (median $1.8\times10^{-12}$), with the Hamiltonian constraint held to $2\times10^{-9}$. Two million eras of the map reproduce the Gauss--Kuzmin law to $8\times10^{-4}$ and the Lyapunov exponent $\pi^2/(6\ln2)=2.3731$ to $0.03\%$. The same Gauss map underlies my chakravala and Kerala studies of continued fractions. \lab{map: proven; our integration: established GR}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/sg05_bkl.pdf}
+\caption{Left: Kasner parameter from Einstein's equations (dots) and the BKL map (circles). Right: era lengths against Gauss--Kuzmin.}
+\end{figure}
+
+\paragraph{(v) A count of epochs.} The epoch onsets grow as $\ln s_n\approx0.62\,n$ (with $s$ the logarithm of the length scale), so between a Hubble length and the Planck length ($s\approx140$) there is room for only about eight Kasner epochs. If quantum gravity cuts the approach off at the Planck scale, a singularity has a finite, small number of distinguishable epochs, a finite quantity of time in the sense of my time-count paper. \lab{model: classical GR used down to the Planck length; the link to the time count is speculative}
+
+\paragraph{(vi) A density cap.} In effective loop quantum cosmology the Friedmann equation becomes $H^2=\tfrac{8\pi G}{3}\rho(1-\rho/\rho_c)$ with $\rho_c=\sqrt3/(32\pi^2\gamma^3)\rho_{\rm Pl}=0.41\rho_{\rm Pl}$ ($\gamma=0.2375$), and the singularity is replaced by a bounce~\citep{Ashtekar2006}. Planck stars~\citep{Rovelli2014} and fuzzballs~\citep{Mathur2005} carry the same idea into black holes, and island calculations recover a unitary Page curve~\citep{Almheiri2020}. \lab{model (LQC, islands); speculative (Planck stars, fuzzballs; no observational signal yet)}
+
+\section{Answer}
+The densest imaginable structure is not the lowest-entropy one. Density and order are different axes. Matter becomes more ordered as it is squeezed, down to $\sim10^{-5}\,\kB$ per baryon in a cold neutron star, but once a horizon forms the same mass holds the maximum entropy it can. The lowest-entropy state, in the gravitational sense, is the smooth early universe, 32 decades below its horizon bound. At a singularity the local laws fail, but four things are still observed or derived to work: the conserved charges, the area law, the holographic bound, and a continued-fraction arithmetic in the approach to the singularity itself.
+
+\section*{Data and code}
+\texttt{nprime singularity --out DIR [--paper figs]} (module \texttt{nprime/singularity.py}, about two minutes). GWTC-4 parameters: GWOSC export (CC BY 4.0), copied with checksum to \texttt{nprime/singularity\_data}. Neutron-star, EHT and Planck numbers are quoted from the cited papers. Results: \texttt{docs/results/S2\_singularity.json}. Companion studies: entropy-based time, the quantity of time, the origin of time, and the universe as entropy optimisation (\url{https://nihalsulaiman.com/n-prime/}). Claude (Anthropic) assisted with code and drafting.
+
+\begin{thebibliography}{99}\small
+\bibitem{Riley2019} T.~E.~Riley et al., ApJL 887, L21 (2019).
+\bibitem{Vinciguerra2024} S.~Vinciguerra et al., ApJ 961, 62 (2024).
+\bibitem{Salmi2024} T.~Salmi et al., ApJ 974, 294 (2024); ApJ 976, 58 (2024).
+\bibitem{Choudhury2024} D.~Choudhury et al., ApJL 971, L20 (2024).
+\bibitem{GWTC4} LIGO--Virgo--KAGRA, GWTC-4.0 (2025); data via GWOSC, \url{https://gwosc.org}.
+\bibitem{EHT2019} Event Horizon Telescope Collaboration, ApJL 875, L1--L6 (2019).
+\bibitem{EHT2022} Event Horizon Telescope Collaboration, ApJL 930, L12, L17 (2022).
+\bibitem{Psaltis2020} D.~Psaltis et al., PRL 125, 141104 (2020).
+\bibitem{Hawking1971} S.~W.~Hawking, PRL 26, 1344 (1971).
+\bibitem{Isi2021} M.~Isi, W.~M.~Farr, M.~Giesler, M.~A.~Scheel, S.~A.~Teukolsky, PRL 127, 011103 (2021).
+\bibitem{GW250114} LIGO--Virgo--KAGRA, ``GW250114: testing Hawking's area law and the Kerr nature of black holes'', PRL (2025), arXiv:2509.08054.
+\bibitem{Rezzolla2008} L.~Rezzolla et al., ApJL 674, L29 (2008).
+\bibitem{Penrose1979} R.~Penrose, in \emph{General Relativity: An Einstein Centenary Survey} (1979); \emph{The Emperor's New Mind} (1989).
+\bibitem{Egan2010} C.~A.~Egan, C.~H.~Lineweaver, ApJ 710, 1825 (2010).
+\bibitem{Planck2018} Planck Collaboration, A\&A 641, A6 (2020).
+\bibitem{BKL1970} V.~A.~Belinski, I.~M.~Khalatnikov, E.~M.~Lifshitz, Adv. Phys. 19, 525 (1970).
+\bibitem{Misner1969} C.~W.~Misner, PRL 22, 1071 (1969).
+\bibitem{Khalatnikov1985} I.~M.~Khalatnikov, E.~M.~Lifshitz, K.~M.~Khanin, L.~N.~Shchur, Ya.~G.~Sinai, J. Stat. Phys. 38, 97 (1985).
+\bibitem{Barrow1982} J.~D.~Barrow, Phys. Rep. 85, 1 (1982).
+\bibitem{Ashtekar2006} A.~Ashtekar, T.~Pawlowski, P.~Singh, PRD 74, 084003 (2006).
+\bibitem{Rovelli2014} C.~Rovelli, F.~Vidotto, IJMPD 23, 1442026 (2014).
+\bibitem{Mathur2005} S.~D.~Mathur, Fortsch. Phys. 53, 793 (2005).
+\bibitem{Almheiri2020} A.~Almheiri et al., Rev. Mod. Phys. 93, 035002 (2021).
+\end{thebibliography}
+\end{document}
