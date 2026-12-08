@@ -14,6 +14,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
 \newtheorem*{status}{Status}
@@ -26,16 +27,17 @@
 
 \input{numbers.tex}
 \input{table.tex}
+\input{numbers_second_law.tex}
 
 \title{How much time is there?\\[4pt]\large Counting distinguishable instants in clocks, emergent systems and the primes}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (draft v1.0)}
+\date{December 2026 \quad (draft v1.1)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Entropy counts distinguishable states. I propose that the quantity of time be counted the same way, as the number of instants a system can tell apart, $\NT=e^{I(t;X_t)}$, where $I$ is the information that the system's state $X_t$ carries about a uniformly chosen moment $t$ of its history (for a Page--Wootters history state, $e^{E}$, with $E$ the clock--universe entanglement). This turns ``how much time has passed'' into a computable number and gives a single scale on which my earlier entropic-time model, record-based time, emergence onsets and the primes can be compared. Four laws follow. (i) A system with no memory, or one in equilibrium, has $\NT=O(1)$ for ever; an unbiased counter tells exactly $\EqLimit$ instants apart however long it runs. (ii) A clock that only counts a fluctuating current has $\NT\simeq\sqrt{J^2T/4\pi D}\le\sqrt{\Sigma/4\pi\kB}$, where $\Sigma$ is the entropy produced: time grows as the square root of entropy. (iii) A clock that keeps records has $\NT=1+Np$ (quantum) or $(N{+}1)e^{-h(p)/p}$ (classical): time grows linearly with entropy, and the entropic-time law $S=\kB n\ln x$ is exactly $\NT-1=S/\kB\ln x$. (iv) The primes are a deterministic record clock with $\NT/\pi(N)\to e^{\gamma-1}$ (under Hardy--Littlewood), measured to $10^{30}$. Emergence is the same count at its first step: a phenomenon appears when one alternative becomes distinguishable, about one nat of relative entropy. This gives the onset rule $N^*\propto\varepsilon^{-(2\beta+\gamma)}$ (Curie--Weiss, exactly: $\CWkl$, with the twin test and the one-nat test equal up to a constant; percolation: $\PercSNR$), shows that the arrow of time is a $\SigmaArrow$-nat event at every bias while a counting clock needs about $\SigmaTwo$ nats to tell two instants apart (direction comes before duration), and shows that the arithmetic of the primes becomes visible within about two gaps (single gaps need about 64) through residue memory worth $\ln\frac{q}{q-1}$ nats per gap for each small prime $q$, against the single-gap entropy deficit $D=0.0696$ nats found by Kerr. All results are computed exactly or verified by a second independent method; each is labelled proven, conditional, numerical or speculative.
+Entropy counts distinguishable states. I propose that the quantity of time be counted the same way, as the number of instants a system can tell apart, $\NT=e^{I(t;X_t)}$, where $I$ is the information that the system's state $X_t$ carries about a uniformly chosen moment $t$ of its history (for a Page--Wootters history state, $e^{E}$, with $E$ the clock--universe entanglement). This turns ``how much time has passed'' into a computable number and gives a single scale on which my earlier entropic-time model, record-based time, emergence onsets and the primes can be compared. Four laws follow. (i) A system with no memory, or one in equilibrium, has $\NT=O(1)$ for ever; an unbiased counter tells exactly $\EqLimit$ instants apart however long it runs. (ii) A clock that only counts a fluctuating current has $\NT\simeq\sqrt{J^2T/4\pi D}\le\sqrt{\Sigma/4\pi\kB}$, where $\Sigma$ is the entropy produced: time grows as the square root of entropy. (iii) A clock that keeps records has $\NT=1+Np$ (quantum) or $(N{+}1)e^{-h(p)/p}$ (classical): time grows linearly with entropy, and the entropic-time law $S=\kB n\ln x$ is exactly $\NT-1=S/\kB\ln x$. (iv) The primes are a deterministic record clock with $\NT/\pi(N)\to e^{\gamma-1}$ (under Hardy--Littlewood), measured to $10^{30}$. Emergence is the same count at its first step: a phenomenon appears when one alternative becomes distinguishable, about one nat of relative entropy. This gives the onset rule $N^*\propto\varepsilon^{-(2\beta+\gamma)}$ (Curie--Weiss, exactly: $\CWkl$, with the twin test and the one-nat test equal up to a constant; percolation: $\PercSNR$), shows that the arrow of time is a $\SigmaArrow$-nat event at every bias while a counting clock needs about $\SigmaTwo$ nats to tell two instants apart (direction comes before duration), and shows that the arithmetic of the primes becomes visible within about two gaps (single gaps need about 64) through residue memory worth $\ln\frac{q}{q-1}$ nats per gap for each small prime $q$, against the single-gap entropy deficit $D=0.0696$ nats found by Kerr. All results are computed exactly or verified by a second independent method; each is labelled proven, conditional, numerical or speculative. Version 1.1 adds a second law for time: the number of distinguishable instants in a stretch of history of fixed length can only fall under autonomous Markov dynamics, every lost instant is paid for in entropy production (the loss rate equals the mean entropy production minus that of the averaged state), the accumulated time information $(N{+}1)\ln\NT$ never decreases as the history grows, and local clocks combine sub-multiplicatively: $n$ identical counters give $\sqrt n$ times the instants of one, while the whole can keep time that no part shows.
 \end{abstract}
 
 \section{The question}
@@ -148,13 +150,81 @@ the second by Mertens' theorem. Only the single-gap part of $r_q$, of order $q^{
 \label{fig:primes}
 \end{figure}
 
+
+\section{A second law for time}\label{sec:second}
+
+Entropy is fundamental partly because it obeys a law of change. I ask whether the quantity of time does too. Write $p_t$ for the law of $X_t$, $t$ uniform on $\{0,\dots,N\}$ and $\bar p_N=\frac1{N+1}\sum_t p_t$. Then
+\begin{equation}
+\ln\NT=\frac1{N+1}\sum_{t=0}^N D(p_t\Vert\bar p_N)=H(\bar p_N)-\frac1{N+1}\sum_t H(p_t),\label{eq:novelty}
+\end{equation}
+the mean \emph{novelty} of an instant, its distinguishability from the averaged history. Four exact statements follow; proofs are in Supplement~S5. The short answer is that $\NT$ itself obeys no monotone law, but two quantities built from it do, and the decrease of one of them is a part of entropy production.
+
+\begin{theorem}[Accumulation]\label{thm:acc}
+Let $K_N=(N+1)\ln\NT(N)$, the accumulated time information. For every process,
+\begin{equation}
+K_N-K_{N-1}=(N+1)\,I\bigl(\mathbb 1[t=N];X_t\bigr)\ \ge0 .\label{eq:acc}
+\end{equation}
+Hence $\NT$ grows at step $N$ if and only if the newest instant carries more than the mean novelty, $(N+1)I(\mathbb 1[t=N];X_t)>\ln\NT(N-1)$. In continuous time, $\frac{d}{dT}(T\ln\NT)=D(p_T\Vert\bar p_T)$. If $p_t\to\pi$ with $\sum_tD(p_t\Vert\pi)<\infty$, then $K_N\to K_\infty=\sum_tD(p_t\Vert\pi)$ and $\ln\NT(N)=K_\infty/N+o(1/N)$.
+\end{theorem}
+
+The last statement is law L0 with its constant: a system that forgets has a finite stock of time information, spread ever more thinly over a growing history. For my cavity read from the position alone ($x=26$), $K_\infty=\SLKinf$ nats exactly and $K_N=\SLKcav$ at $N=\SLcavn$ (Fig.~\ref{fig:second}a). \lab{Proven; verified}
+
+\emph{Where it fails.} $\NT$ is not monotone in $N$. In the cavity it falls from 2 to $1.805$ to $\SLcavNT$ ($N=1,2,1000$). A clock that writes one record at its first tick and none later has $\NT=2$ at $N=1$ and $3/2^{2/3}=1.89$ at $N=2$. The primes, read as a clock (Sec.~\ref{sec:primes}), give a saw-tooth: $\NT$ rises at each prime and falls inside long gaps, in $\SLprimefall\%$ of all steps to $\SLprimeN$, while $K_N$ rises at every step by at least $\SLprimeKmin$ (Fig.~\ref{fig:second}b). In $\SLchains$ random Markov chains, $K$ never fell (by more than $\SLKmin$, rounding) and Eq.~\eqref{eq:acc} held to $\SLKres$, while $\NT$ fell somewhere in $\SLNTfalls$ of them.
+
+\begin{theorem}[Second law for a stretch of time]\label{thm:window}
+Let $X$ be a time-homogeneous Markov process, and let $\NT(s)=e^{I(\tau;X_{s+\tau})}$ count the distinguishable instants of the stretch $\{s,\dots,s+W\}$, $\tau$ uniform on $\{0,\dots,W\}$. Then $\NT(s+1)\le\NT(s)$, with
+\begin{equation}
+\ln\NT(s)-\ln\NT(s+1)=I\bigl(\tau;X_{s+\tau}\,\big|\,X_{s+\tau+1}\bigr),\label{eq:window}
+\end{equation}
+and equality holds if and only if one step loses no information about which instant it started from (for example, when the dynamics is invertible). Equivalently, the uncertainty about \emph{when}, $H(\tau\,|\,X_{s+\tau})=\ln(W+1)-\ln\NT(s)$, never decreases. The same holds in continuous time for shifts of any length.
+\end{theorem}
+
+This is the H-theorem for time: any stretch of fixed duration contains fewer and fewer distinguishable instants as it moves later. It sits beside L1 without contradiction. A driven counter's whole-history count grows as $\sqrt T$, but a stretch of length 50 of the same counter holds $\SLringA$ instants at the start and $\SLringB$ after $6400$ time units: counters make time only by lengthening the history. In $\SLwinchains$ random chains no window count rose (largest rise $\SLwinrise$) and Eq.~\eqref{eq:window} held to $\SLwinres$; a pointer that steps forward (invertible) keeps exactly $W+1$ instants. \emph{Where it fails:} the theorem needs the same law of motion at every step and the full Markov state. A drive switched on at $s=15$ raises the count of a stretch of 9 moments from 1 to 9; a coarse-grained observable can recur (Theorem~\ref{thm:coarse}). \lab{Proven; verified}
+
+\begin{theorem}[The entropy price of forgetting]\label{thm:price}
+Let $X$ follow a master equation with rates $w_{ij}$ obeying local detailed balance, with total entropy production rate $\sigma(p)=\frac12\sum_{i\neq j}(p_iw_{ij}-p_jw_{ji})\ln\frac{p_iw_{ij}}{p_jw_{ji}}$ (units of $\kB$)~\citep{Schnakenberg1976}. For the moments $t_j=s+jh$, $j=0,\dots,M$,
+\begin{equation}
+-\frac{d}{ds}\ln\NT(s)=\bigl\langle\sigma(p_{t_j})\bigr\rangle_j-\sigma(\bar p)\ \in\ \bigl[0,\ \langle\sigma\rangle\bigr].\label{eq:price}
+\end{equation}
+\end{theorem}
+
+Distinguishable instants are lost only through dissipation, and never faster than entropy is produced; the deficit $\langle\sigma\rangle-\sigma(\bar p)$ is the mismatch cost of Kolchinsky and Wolpert~\citep{KolchinskyWolpert2017}, evaluated on the instants of a history. An equilibrium system ($\sigma\equiv0$) has no instants to lose, and an invertible deterministic one loses none (Theorem~\ref{thm:window}). For a deterministic many-to-one step run by any protocol at temperature $T_{\rm b}$, the same argument with Landauer's bound gives mean heat $\ge\kB T_{\rm b}$ per nat of $\ln\NT$ lost, on top of the usual erasure cost. Checks: in $\SLgens$ random generators (3--7 states, with and without a cycle force) Eq.~\eqref{eq:price} held to relative error $\SLpriceerr$ (finite differences). The share of dissipation spent on forgetting time is small in typical cases (median $\SLfracmed\%$) and reached $\SLfracmax\%$; a relaxing system lost $\SLrelaxloss$ nats of $\ln\NT$ while producing $\SLrelaxsig$ nats of entropy, a driven one $\SLdrivloss$ against $\SLdrivsig$ (Fig.~\ref{fig:price}a). \lab{Proven; verified}
+
+\begin{theorem}[Coarse-graining]\label{thm:coarse}
+For any function $g$, $\NT[g(X)]\le\NT[X]$, and grouping moments into bins lowers the count. Invertible dynamics conserves the fine-grained count of every stretch; the coarse-grained count need not decrease and recurs if the dynamics does.
+\end{theorem}
+
+The sign is opposite to Gibbs' coarse-grained entropy, but the structure is the same: $H(\tau|X)$ counts the moments a description cannot separate, as $S$ counts the microstates it cannot separate, and both grow when the description is coarsened. Fine-grained, nothing is lost; coarse-grained, the count decays and can come back. For Arnold's cat map on a $101\times101$ grid (period $\SLcatP$), a $12\times12$ drop and stretches of 8 moments, the fine-grained count is exactly $\SLcatfine$ at every $s$, while an observer of 16 coarse cells sees $\SLcatfirst$ fall to $\SLcatmin$ and return to $\SLcatfirst$ at $s=\SLcatP$ (Fig.~\ref{fig:second}c): Loschmidt and Zermelo, for time. \lab{Proven; example exact}
+
+\begin{proposition}[Local and global clocks]\label{prop:compose}
+If $X_1,\dots,X_n$ are independent given $t$, then $\max_i\NT[X_i]\le\NT[X_1,\dots,X_n]\le\prod_i\NT[X_i]$.
+\end{proposition}
+
+Entropy is additive over independent parts; the quantity of time is not. $n$ independent Poisson counters of rate 1 over $T=400$ give $\SLcompOne$ instants alone and $\SLcompG$ together at $n=\SLcompN$, the L1 law $\sqrt{nT/2\pi}=\SLcompL$, against a product bound of $10^{\SLcompProd}$ (Fig.~\ref{fig:price}b): agreeing local clocks sharpen one time, they do not multiply it. Without conditional independence the upper bound fails, and time can live only in correlations: two fair bits whose parity is the parity of $t$ each carry no time, and together carry $\ln2$. A whole can have a clock that none of its parts has. \lab{Proven; verified}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig5_second_law.pdf}
+\caption{(a) A forgetting clock (the cavity read from the position): $\NT-1$ against $e^{K_\infty/(n+1)}-1$ with the exact $K_\infty$. (b) The primes as a clock between 1300 and 1400: $\NT$ jumps at primes (orange) and decays inside gaps, while $(N{+}1)\ln\NT$ rises at every step. (c) Arnold's cat map: the fine-grained count of a stretch is conserved; the coarse-grained one decays and recurs with the period of the map (dotted).}
+\label{fig:second}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig6_price.pdf}
+\caption{(a) Instants lost by a sliding stretch (solid) and the entropy produced over the same slide (dashed), for relaxation and for a driven cycle. (b) $n$ independent counters: the joint count follows $\sqrt n\,\NT(1)$, far below the product bound.}
+\label{fig:price}
+\end{figure}
+
 \section{Discussion}
 
 \paragraph{What the count says.} The quantity of time is not fixed by the dynamics alone; it is fixed by memory. A universe whose state relaxes and forgets has a finite amount of time however long it lasts. A universe that only counts has time growing as the square root of the entropy it produces. A universe that keeps records, as my cavity does, has time growing in proportion to entropy, one instant per record, and in that case the entropic-time law $\tau=S/\kB\ln x$ is the count itself. Direction is cheaper than duration: a few nats reveal the arrow, tens are needed to separate two moments.
 
+\paragraph{Is there a second law for time?} Yes, in two exact forms, and no in the naive one. The accumulated time information of a history never decreases, and grows by exactly the information that tells the present from the past. The number of distinguishable instants in a stretch of fixed duration never increases under autonomous dynamics, and its loss is a part of the entropy produced. The count itself can rise or fall, as the primes show at every gap. Time and entropy are thus tied in both directions: entropy production pays for forgetting moments, and (law L1) for making new ones with a counter. Unlike entropy, the quantity of time is not extensive: a universe of many local clocks has the time of its best combined clock, not the product of theirs.
+
 \paragraph{A cosmological remark.} For a de Sitter horizon the Gibbons--Hawking entropy is $S_{\rm dS}=3\pi/\Lambda L_P^2=10^{\logS}$~\citep{GibbonsHawking1977}, using the value of $\Lambda L_P^2$ from my fits to DESI, Pantheon+ and Planck data~\citep{Sulaiman2026h}. The number of Planck times in a de Sitter Hubble time is exactly $\sqrt{S_{\rm dS}/\pi}\approx1.0\times10^{61}$, the square-root relation of law L1, and the number of records the horizon could hold, one per bit, is $S_{\rm dS}/\ln2\approx4.6\times10^{122}$, the linear relation of L2. The first is the holographic scaling of area with time squared, not evidence for either law, and I state it only as an observation. \lab{Speculative}
 
-\paragraph{What is new and what is not.} Known ingredients: Boltzmann's count, the Page--Wootters construction~\citep{PageWootters1983}, the Clarke--Barron asymptotics, the uncertainty relations, bounds on the precision of time estimates from stochastic clocks~\citep{Erker2017,Pearson2021,Meier2023,Prech2025}, the entropy-production form of the arrow~\citep{Kawai2007,Roldan2015}, Gallagher's theorem, Mertens' theorem and Kerr's $D$. New, as far as I have found: counting time as $e^{I(t;X_t)}$ and the resulting hierarchy (L0--L2) with its explicit constants $\EqLimit$, $1/\sqrt{4\pi}$ and $e^{-h(p)/p}$; the reading of the entropic-time law as the record law; the direction-before-duration comparison; the identification of the onset rule with one nat of twin relative entropy, tested exactly; the primes as a record clock with limit $e^{\gamma-1}$; and the residue budget showing that single-gap entropy sees only a vanishing fraction of the primes' order.
+\paragraph{What is new and what is not.} Known ingredients: Boltzmann's count, the Page--Wootters construction~\citep{PageWootters1983}, the Clarke--Barron asymptotics, the uncertainty relations, bounds on the precision of time estimates from stochastic clocks~\citep{Erker2017,Pearson2021,Meier2023,Prech2025}, the entropy-production form of the arrow~\citep{Kawai2007,Roldan2015}, Gallagher's theorem, Mertens' theorem and Kerr's $D$. New, as far as I have found: counting time as $e^{I(t;X_t)}$ and the resulting hierarchy (L0--L2) with its explicit constants $\EqLimit$, $1/\sqrt{4\pi}$ and $e^{-h(p)/p}$; the reading of the entropic-time law as the record law; the direction-before-duration comparison; the identification of the onset rule with one nat of twin relative entropy, tested exactly; the primes as a record clock with limit $e^{\gamma-1}$; the accumulation and stretch theorems and the entropy price of lost instants (Sec.~\ref{sec:second}; the price identity is mismatch cost applied to a history); and the residue budget showing that single-gap entropy sees only a vanishing fraction of the primes' order.
 
 \paragraph{Limitations.} Law L1 is asymptotic and assumes a single current with Gaussian fluctuations; L2 assumes registers that are blank until written. The onset derivation is Gaussian and heuristic; the confirmations are numerical. The prime limits are conditional on the Hardy--Littlewood conjecture. The prime windows are exact below $2^{64}$ and use the strong BPSW test above it.
 
@@ -191,6 +261,9 @@ Computations, analysis and the preparation of this manuscript were assisted by C
 \bibitem{Pearson2021} A.~N.~Pearson, Y.~Guryanova, P.~Erker, E.~A.~Laird, G.~A.~D.~Briggs, M.~Huber and N.~Ares, Measuring the thermodynamic cost of timekeeping, Phys.\ Rev.\ X \textbf{11}, 021029 (2021).
 \bibitem{Meier2023} F.~Meier, E.~Schwarzhans, P.~Erker and M.~Huber, Fundamental accuracy--resolution trade-off for timekeeping devices, Phys.\ Rev.\ Lett.\ \textbf{131}, 220201 (2023).
 \bibitem{Prech2025} K.~Prech, G.~T.~Landi, F.~Meier, N.~Nurgalieva, P.~P.~Potts, R.~Silva and M.~T.~Mitchison, Optimal time estimation and the clock uncertainty relation for stochastic processes, Phys.\ Rev.\ X (2025), arXiv:2406.19450.
+\bibitem{Schnakenberg1976} J.~Schnakenberg, Network theory of microscopic and macroscopic behavior of master equation systems, Rev.\ Mod.\ Phys.\ \textbf{48}, 571 (1976).
+\bibitem{KolchinskyWolpert2017} A.~Kolchinsky and D.~H.~Wolpert, Dependence of dissipation on the initial distribution over states, J.\ Stat.\ Mech.\ (2017) 083202.
+\bibitem{CoverThomas2006} T.~M.~Cover and J.~A.~Thomas, \emph{Elements of Information Theory}, 2nd ed.\ (Wiley, 2006).
 \end{thebibliography}
 
 \clearpage
@@ -251,5 +324,18 @@ For the unbiased counter, $K_t$ has mean 0 and variance $At/T$; in the continuum
 \caption{The primes as a clock. $\NT$ from Eq.~(\ref{eq:primeclock}), exact for all primes to $N$; $\E[S\ln S]$ in windows, with the geometric and first-order Hardy--Littlewood laws of the same mean.}
 \TableClock
 \end{table}
+
+\section{A second law for time: proofs}
+\paragraph{Eq.~(\ref{eq:novelty}).} $I(t;X_t)=\sum_t\frac1{N+1}D(p_t\Vert\bar p_N)$ is the definition of mutual information with the marginal $\bar p_N$. The compensation identity $\sum_tD(p_t\Vert q)=\sum_tD(p_t\Vert\bar p)+(N+1)D(\bar p\Vert q)$ holds for every $q$.
+
+\paragraph{Theorem~\ref{thm:acc}.} Let $B=\mathbb 1[t=N]$, a function of $t$. By the chain rule~\citep{CoverThomas2006}, $I(t;X_t)=I(B;X_t)+I(t;X_t|B)$. Given $B=1$, $t$ is fixed; given $B=0$ (probability $\frac N{N+1}$), $t$ is uniform on $\{0,\dots,N-1\}$ and $I(t;X_t|B=0)=\ln\NT(N-1)$. Multiplying by $N+1$ gives Eq.~\eqref{eq:acc}. Writing $I(B;X_t)$ out gives $K_N-K_{N-1}=D(p_N\Vert\bar p_N)+N\,D(\bar p_{N-1}\Vert\bar p_N)$. The growth criterion is $K_N/(N+1)>K_{N-1}/N\iff N(K_N-K_{N-1})>K_{N-1}$. In continuous time $T\ln\NT(T)=\min_q\int_0^TD(p_t\Vert q)\,dt$ with minimiser $\bar p_T$, and the envelope theorem gives the derivative $D(p_T\Vert\bar p_T)$. For the limit, by the compensation identity $K_N=\sum_{t\le N}D(p_t\Vert\pi)-(N+1)D(\bar p_N\Vert\pi)$; when the divergences are summable, $\lVert\bar p_N-\pi\rVert=O(1/N)$ in the $\chi^2$ sense and the last term is $O(1/N)$.
+
+\paragraph{Theorem~\ref{thm:window}.} Since the kernel $\Phi$ does not depend on time, $X_{s+\tau+1}$ is obtained from $X_{s+\tau}$ by a channel that does not depend on $\tau$, so $\tau\to X_{s+\tau}\to X_{s+\tau+1}$ is a Markov chain. The chain rule gives $I(\tau;X_{s+\tau})=I(\tau;X_{s+\tau+1})+I(\tau;X_{s+\tau}|X_{s+\tau+1})$, which is Eq.~\eqref{eq:window}; the last term vanishes exactly when $X_{s+\tau+1}$ is sufficient for $\tau$. If the dynamics is time-dependent the channel depends on $\tau$ and the argument fails, as in the switched drive.
+
+\paragraph{Theorem~\ref{thm:price}.} $\sigma(p)=\dot H(p)+\dot S_{\rm m}(p)$, where $\dot H(p)=-\sum_i\dot p_i\ln p_i$ is the rate of change of the Shannon entropy along the master equation and $\dot S_{\rm m}(p)=\sum_{i\ne j}p_iw_{ij}\ln(w_{ij}/w_{ji})$ the entropy flow to the medium, which is linear in $p$. Along the flow every $p_{t_j}$ and $\bar p$ evolve by the same generator, so $\frac{d}{ds}\ln\NT=\dot H(\bar p)-\langle\dot H(p_{t_j})\rangle=\sigma(\bar p)-\langle\sigma(p_{t_j})\rangle$, the linear flow terms cancelling. The left side is $\le0$ by Theorem~\ref{thm:window} (or by joint convexity of $(x-y)\ln\frac xy$), and $\sigma(\bar p)\ge0$ gives the upper bound. \emph{Landauer form.} For a deterministic map $f$ run by a fixed protocol, the mean heat is linear in the input law and obeys $\beta Q(p)\ge H(p)-H(f_*p)$ for every $p$. Applying this to $\bar p$ and using $\ln\NT=H(\bar p)-\langle H(p_t)\rangle$ before and after the step gives $\beta\langle Q\rangle\ge(\ln\NT-\ln\NT')+\langle H(p_t)-H(f_*p_t)\rangle$, and the last average is non-negative.
+
+\paragraph{Theorem~\ref{thm:coarse} and Proposition~\ref{prop:compose}.} $t\to X_t\to g(X_t)$ and $b(t)\to t\to X_t$ are Markov chains; data processing gives both inequalities. Invertible dynamics is the equality case of Theorem~\ref{thm:window}. For the composition, $I(t;X_1,\dots,X_n)=\sum_iI(t;X_i|X_{<i})$ and, if $X_i$ is independent of $X_{<i}$ given $t$, $I(t;X_i|X_{<i})=I(t;X_i)-I(X_i;X_{<i})\le I(t;X_i)$. The lower bound is monotonicity of mutual information. For Poisson counters the sum of the counts is sufficient for $t$, so the joint count is that of one counter of rate $n$.
+
+\paragraph{Numerical checks.} Code \texttt{nprime/second\_law.py} (\texttt{nprime time-second-law}, about 15 s). Random chains have 2--8 states, cubed uniform transition weights (half of them with half the transitions removed) and random initial laws; random generators have Gaussian energies and barriers, a ring plus random edges, and a cycle force of 0, 2 or 6. The ring counter uses the exact Skellam law by FFT at 200 moments per stretch. The cat map is iterated exactly on the integer grid.
 
 \end{document}

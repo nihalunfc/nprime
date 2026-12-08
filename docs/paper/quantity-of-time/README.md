@@ -4,5 +4,6 @@ Nihal Vellaramkallingal Sulaiman. LaTeX source (`main.tex`, pdflatex, inline bib
 
     nprime quantity --out q/                     # about 15 minutes on 4 cores
     nprime quantity-paper --results q/results.json --out docs/paper/quantity-of-time
+    nprime time-second-law --out q1b/ --paper docs/paper/quantity-of-time   # v1.1 section 'A second law for time', ~15 s
 
-The committed results are in `docs/results/Q1_quantity_of_time.json`. Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.
+The committed results are in `docs/results/Q1_quantity_of_time.json` and (v1.1, second law) `docs/results/Q1b_second_law.json`. Current version: draft v1.1 (v1.0 plus Sec. 6, "A second law for time", and Supplement S5). Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.
