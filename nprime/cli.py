@@ -17,6 +17,7 @@
   nprime primeuses --out uses/           phase 7B: where primes do physical work (Ramanujan networks, neural wiring, diffusers, telescopes)
   nprime shapes --out shapes/           phase 7E: physical meaning of unusual shapes (tilings, E8, Leech, polytopes, knots, exotic spheres)
   nprime practical --out practical/      phase 7D: N6 in real systems (4G/5G ZC lengths, radar, sonar, codes, diffusers)
+  nprime lehmer --out lehmer/            Lehmer's totient problem: cyclic-set bounds on omega(n), Carmichael near misses, heuristic models
   nprime opn --out opn/                  odd perfect numbers: near-misses, spoofs, abundancy near 2 (OP1-OP7)
   nprime resist --out resist/            phase 7C: why the primes resist a single useful formula (r01-r11)
   nprime gallery --out gallery/          the explained gallery: labelled, colour-coded figures for the website
@@ -237,6 +238,10 @@ def main(argv=None):
     cl.add_argument("--part", choices=["all", "bsd", "sat", "ym", "hodge"], default="all")
     cl.add_argument("--data", default=None, help="cache folder for Cremona's allbsd files (downloaded if missing)")
     cl.add_argument("--quick", action="store_true")
+    lh = sub.add_parser("lehmer", help="Lehmer's totient problem: rigorous omega bounds, Carmichael numbers to 10^12, near misses, models")
+    lh.add_argument("--out", default="lehmer")
+    lh.add_argument("--quick", action="store_true")
+    lh.add_argument("--x", type=float, default=None, help="Carmichael bound (default 1e12, quick 1e9)")
     op = sub.add_parser("opn", help="odd perfect numbers: near-misses, Descartes-type spoofs, abundancy near 2 (tests OP1-OP7)")
     op.add_argument("--out", default="opn")
     op.add_argument("--quick", action="store_true", help="odd n to 1e7, odd squares to 1e10 (CI)")
@@ -630,6 +635,14 @@ def main(argv=None):
                 mod = __import__(f"nprime.clay_{part}", fromlist=["run"])
                 r = mod.run(sub_out, quick=args.quick)
             print(f"clay {part}: {sub_out}/  [{r['seconds']} s]")
+    elif args.cmd == "lehmer":
+        from .lehmer.study import run as run_lehmer
+        R = run_lehmer(args.out, quick=args.quick, X=int(args.x) if args.x else None)
+        b = R["bounds"]
+        print(f"index>=3 => omega >= {b['k3_no3_exact_small53']['omega_lower_bound']} (exact check); "
+              f"3|n => omega >= {b['three_divides']['omega_lower_bound']:,}; "
+              f"{R['near_miss']['count']} Carmichael numbers, Pinch counts match: {R['near_miss']['pinch_counts_match']}; "
+              f"lehmer.json in {args.out}/  [{R['seconds']} s]")
     elif args.cmd == "opn":
         from .opn_figs import run as run_opn
         run_opn(args.out, quick=args.quick)

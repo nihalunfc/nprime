@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{heuristic}[theorem]{Heuristic}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\input{numbers.tex}
+\newcommand{\nMaxEnoThree}{1.7907}
+\emergencystretch=3em
+
+\title{Lehmer's totient problem: index three needs thousands of prime factors,\\ the case $3\mid n$ needs billions,\\ and why the Carmichael numbers stop short}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 (draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lehmer asked in 1932 whether a composite $n$ can satisfy $\varphi(n)\mid n-1$. Such an $n$ (a Lehmer number) is odd, squarefree and a Carmichael number, and its Lehmer index $k=(n-1)/\varphi(n)$ is an integer with $n/\varphi(n)=k+1/\varphi(n)$. We do not decide the question. We prove sharper lower bounds for the number of prime factors $\omega(n)$ outside the main case, and we reach each conclusion by two independent routes. (i)~A Lehmer number is \emph{cyclic}: no prime factor is $\equiv1$ modulo another. Optimising $\prod p/(p-1)$ over every cyclic choice of small prime factors, with the remaining factors replaced by the smallest admissible primes, gives a rigorous bound that we evaluate with directed rounding and, independently, in exact integer arithmetic. It shows that index $k\ge3$ forces $\omega(n)\ge\nKthree$ and $n>10^{\nKthreeN}$ (previously $200$ prime factors, Pinch 2006), that $3\nmid n$ with $k\ge4$ forces $\omega(n)\ge\nKfour$ (previously $1000$), and that $3\mid n$ forces $\omega(n)\ge\nThree$ and $n>10^{\nThreeN}$ (previously $4\times10^7$ and $10^{3.6\times10^8}$, Burcsi, Czirbusz and Farkas 2011). The $3\mid n$ bound is limited only by how far primes are scanned; stopped at the range used in 2011 the same code returns the 2011 value, and our greedy-sequence code reproduces Pinch's $153{,}903$-term sequence exactly. Hence every Lehmer number with fewer than $\nKthree$ prime factors satisfies $n=2\varphi(n)+1$ and $3\nmid n$. (ii)~An independent Korselt sieve lists all $\nCarm$ Carmichael numbers up to $\nX$, matching Pinch's counts at every power of ten. None is a Lehmer number. The Lehmer defect $D(n)=\varphi(n)/\gcd(\varphi(n),n-1)$ is never below $\nMinD$ (attained only by $1729$), and $n/\varphi(n)$ never reaches~$2$ (largest $\nMaxE$; among $n$ prime to $3$, where the target is $2$ rather than $4$, the largest is $\nMaxEnoThree$). (iii)~A divisibility-only heuristic predicts $\nSumInvM$ Lehmer numbers below $\nX$ and fails, while adding the size constraint $n/\varphi(n)>k$ restores agreement with all thirteen calibration events. The obstruction in every range we can see is size, not divisibility. Code and data are open.
+\end{abstract}
+
+\section{Introduction}
+
+Euler's function satisfies $\varphi(p)=p-1$ for every prime $p$, so $\varphi(n)\mid n-1$ for all primes. Lehmer~\cite{Lehmer} asked whether any composite $n$ has this property and proved that such an $n$ is odd, squarefree and has at least seven prime factors. Cohen and Hagis~\cite{CohenHagis} raised this to $\omega(n)\ge14$ and $n>10^{20}$; Renze~\cite{Renze} and Pinch~\cite{PinchLehmer} reached $\omega(n)\ge15$, and Pinch showed $n>10^{30}$. When $3\mid n$, Hagis~\cite{Hagis} proved $\omega(n)\ge298{,}848$, and Burcsi, Czirbusz and Farkas~\cite{BCF} raised this to $\omega(n)\ge4\times10^7$ and $n>10^{3.6\times10^8}$. Pinch~\cite{PinchLehmer} also showed that index $k=3$ needs at least $200$ prime factors and index $4$ at least $1000$. In the other direction Pomerance~\cite{Pomerance77} proved $n<\omega(n)^{2^{\omega(n)}}$, improved by Burek and Żmija~\cite{BurekZmija}, and the number of Lehmer numbers up to $x$ is at most $x^{1/2}(\log x)^{-1/2+o(1)}$ (Luca and Pomerance~\cite{LucaPomerance}). In 2026 two unrefereed computer-assisted claims appeared: a sixteen-factor bound~\cite{Bhattacharjee} and a Lean-checked statement that no Lehmer number lies below $10^{34}$~\cite{irreg}; we cite them but use neither.
+
+This paper reaches three conclusions, each by two methods.
+\begin{enumerate}
+\item \emph{Outside the case $k=2$, $3\nmid n$, a Lehmer number is enormous.} Method A is a rigorous optimisation over cyclic sets (Section~\ref{sec:cyclic}); method B is an exact-arithmetic reimplementation and a reproduction of the published bounds by the same code stopped where earlier authors stopped.
+\item \emph{No Lehmer number is a Carmichael number below $\nX$.} Method A is our own Korselt sieve; method B is the agreement of its counts with Pinch's independent tables~\cite{Pinch21}. (This range is far below the known $10^{30}$; the point is the near-miss data.)
+\item \emph{What stops Carmichael numbers from being Lehmer numbers is size.} Method A is the exact constraint $n/\varphi(n)>k$; method B is a calibrated probabilistic model that fails without it and fits with it.
+\end{enumerate}
+
+\section{Structure of a Lehmer number}\label{sec:structure}
+
+Throughout, $n=p_1\cdots p_r$ is a Lehmer number, $k=(n-1)/\varphi(n)$, and $a_i=v_2(p_i-1)$.
+
+\begin{lemma}[classical]\label{lem:basic}
+$n$ is odd, squarefree, a Carmichael number, and cyclic: $\gcd(n,\varphi(n))=1$, i.e.\ $p_i\not\equiv1\pmod{p_j}$ for all $i,j$. Moreover $k\ge2$ and
+\begin{equation}\label{eq:euler}
+\frac{n}{\varphi(n)}=\prod_{i}\frac{p_i}{p_i-1}=k+\frac{1}{\varphi(n)}>k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $p^2\mid n$ then $p\mid\varphi(n)\mid n-1$, impossible; if $n$ is even and composite, $\varphi(n)$ is even and $n-1$ odd. If $p_j\mid p_i-1$ then $p_j\mid\varphi(n)\mid n-1$ and $p_j\mid n$, impossible. Each $p_i-1$ divides $\varphi(n)$, hence $n-1$ (Korselt's criterion). Dividing $n-1=k\varphi(n)$ by $\varphi(n)$ gives~\eqref{eq:euler}; $k=1$ would make $\varphi(n)=n-1$ and $n$ prime.
+\end{proof}
+
+\begin{lemma}[index modulo 3; cf.~\cite{Subbarao,BCF}]\label{lem:mod3}
+If $3\mid n$, every other prime factor is $\equiv2\pmod3$ and $k\equiv1\pmod3$; in particular $k\ge4$.
+\end{lemma}
+\begin{proof}
+A factor $p\equiv1\pmod 3$ would violate cyclicity. Then $\varphi(n)=2\prod_{p\ne3}(p-1)\equiv2\pmod3$ and $n-1\equiv2\pmod 3$, so $2k\equiv2$.
+\end{proof}
+
+\begin{lemma}[two-adic]\label{lem:2adic}
+$2^{a_1+\dots+a_r}\mid n-1$, and with $a=\min a_i$ the number of $i$ with $a_i=a$ is even. If $k=2$ then $v_2(n-1)=1+\sum a_i$ exactly.
+\end{lemma}
+\begin{proof}
+$v_2(\varphi(n))=\sum a_i$ and $\varphi(n)\mid n-1$. Writing $p_i=1+2^{a_i}m_i$ with $m_i$ odd, $n\equiv1+2^a t\pmod{2^{a+1}}$ where $t$ counts the $i$ with $a_i=a$; since $v_2(n-1)\ge\sum a_i>a$ for $r\ge2$, $t$ is even. The last claim is $v_2(n-1)=v_2(k)+v_2(\varphi(n))$.
+\end{proof}
+
+\begin{lemma}[closing the last factors]\label{lem:close}
+Let $m=p_1\cdots p_{r-1}$, $f=\varphi(m)$. Then $p_r=(kf-1)/(kf-m)$, so $kf>m$, i.e.\ $m/\varphi(m)<k$. If instead $m=p_1\cdots p_{r-2}$, $A=kf$, $B=A-m>0$, the last two primes $q<P$ satisfy
+\[(Bq-A)(BP-A)=Am-B .\]
+\end{lemma}
+\begin{proof}
+Solve $mp-1=kf(p-1)$ for $p$. For two primes, $mqP-1=A(q-1)(P-1)$ and the identity $(Bq-A)(BP-A)-(Am-B)=-B\,[mqP-1-A(q-1)(P-1)]$ is checked by expansion.
+\end{proof}
+
+Lemma~\ref{lem:close} is the engine of the classical exhaustive searches~\cite{CohenHagis,PinchLehmer}: a search over prefixes needs only a factorisation of $Am-B$ to finish. We use it as a test of our code (the repository checks the identity symbolically) and leave a new exhaustive search for the main case to future work.
+
+\section{The cyclic-set bound}\label{sec:cyclic}
+
+\begin{theorem}\label{thm:cyclic}
+Let $Q$ be a finite set containing \emph{every} prime in an interval $[5,q^\ast]$ (restricted to $p\equiv2\pmod3$ in case $3\mid n$). For a cyclic $T\subseteq Q$ call a prime $p>q^\ast$ \emph{$T$-eligible} if $p\not\equiv1\pmod q$ for all $q\in T$ (and $p\equiv2\pmod 3$ in case $3\mid n$). Let $N_T$ be the least $N$ with
+\[
+c\cdot\prod_{q\in T}\frac{q}{q-1}\cdot\prod_{j=1}^{N}\frac{s_j}{s_j-1}>k_0,
+\]
+where $s_1<s_2<\cdots$ are the $T$-eligible primes, $c=3/2$ and $k_0=4$ in case $3\mid n$, and $c=1$, $k_0\in\{2,3,4\}$ in case $3\nmid n$. Then every Lehmer number in that case with index $k\ge k_0$ has
+\[\omega(n)\ \ge\ \min_{T}\,\bigl(\epsilon+|T|+N_T\bigr),\qquad \epsilon=[3\mid n].\]
+If the scan of eligible primes stops at $y$ before $N_T$ is found, $N_T$ may be replaced by the number of $T$-eligible primes up to $y$, and the bound remains valid.
+\end{theorem}
+\begin{proof}
+Let $T=Q\cap\{p:p\mid n\}$; it is cyclic by Lemma~\ref{lem:basic}. Every other prime factor exceeds $q^\ast$ (because $Q$ contains all smaller candidates), is $T$-eligible by cyclicity, and in case $3\mid n$ is $\equiv2\pmod 3$ by Lemma~\ref{lem:mod3}. Replacing these $\omega(n)-\epsilon-|T|$ primes by the same number of smallest $T$-eligible primes does not decrease $\prod p/(p-1)$, since $p/(p-1)$ decreases in $p$. By~\eqref{eq:euler} and $k\ge k_0$ the product exceeds $k_0$, so $\omega(n)-\epsilon-|T|\ge N_T$.
+\end{proof}
+
+\paragraph{Computation and its checks.} The products are accumulated as sums of $\log(1+1/(p-1))$ with every term rounded up and the threshold rounded down, so a computed $N_T$ can only be too small. All $2^{|Q|}$ subsets are screened for cyclicity (Table~\ref{tab:bounds} gives the number kept). Primes up to $y$ are binned by the set of $q\in Q$ with $p\equiv1\pmod q$, so each $T$ costs one pass over the bins per block of primes. For $k_0\in\{2,3\}$ with $Q=\{5,\dots,53\}$ a second, independent implementation in exact rational arithmetic (Python integers, no floating point) returns the same values $11$ and $1991$.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lllll@{}}
+\toprule
+case & previous bound & this paper & $Q$ / scan & check \\
+\midrule
+$3\nmid n$, $k\ge2$ & 15 \cite{Renze,PinchLehmer} & 11 (elementary only) & $5..53$ & exact = float \\
+$3\nmid n$, $k\ge3$ & 200 \cite{PinchLehmer} & $\nKthree$; $n>10^{\nKthreeN}$ & $5..101$, $\nSubsetsKthree$ sets & exact $=1991$ at $5..53$\\
+$3\nmid n$, $k\ge4$ & 1000 \cite{PinchLehmer} & $\nKfour$; $n>10^{\nKfourN}$ & $5..53$ & complete \\
+$3\mid n$ & $4\times10^7$ \cite{BCF} & $\nThree$; $n>10^{\nThreeN}$ & $5..113$, $y=\nThreeY$ & 2011 value at $y\approx\nBCFy$ \\
+\bottomrule
+\end{tabular}}
+\caption{Lower bounds for $\omega(n)$ of a Lehmer number by case. ``Complete'' means the minimum over $T$ was attained, not truncated by the scan. Since $k\equiv1\pmod 3$ when $3\mid n$, the second and fourth rows together give: \emph{a Lehmer number with fewer than $\nKthree$ prime factors has $k=2$ and $3\nmid n$.}}
+\label{tab:bounds}
+\end{table}
+
+\begin{corollary}\label{cor:main}
+If $n$ is a Lehmer number with $\omega(n)<\nKthree$, then $n=2\varphi(n)+1$, $3\nmid n$, and $v_2(n-1)=1+\sum_i v_2(p_i-1)$.
+\end{corollary}
+
+\paragraph{Why exclusions matter.} Without cyclicity one only needs the first primes from $5$ with $\prod p/(p-1)>3$, about $35$ of them; the factor $5$ alone excludes a quarter of all later primes (those $\equiv1\bmod5$), and every small $q$ in $T$ removes a share $1/(q-1)$. By Mertens' theorem in progressions the product over the eligible primes then grows like $(\log y)^{\delta_T}$ with $\delta_T=\prod_{q\in T}(1-\tfrac1{q-1})<1$, so reaching a fixed target needs vastly more primes (Figure~\ref{fig:products}). For large targets the best choice is to include few small primes; for $k\ge4$, $3\nmid n$ the optimum is $T=\emptyset$.
+
+\paragraph{The case $3\mid n$ and the 2011 value.} Here the eligible primes are $\equiv2\pmod 3$, the starting factor is $3/2$, and $k\ge4$. With $Q$ the fifteen primes $\equiv2\pmod 3$ up to $113$ ($\nSubsetsThree$ cyclic subsets) no $T$ reaches the target before $y=\nThreeY$; by the last clause of Theorem~\ref{thm:cyclic} the bound at that point is $\nThree$. The bound passes the published $4\times10^7$ at $y\approx\nBCFy$ (Figure~\ref{fig:three}), which is consistent with the 2011 computation having been limited by its scan rather than by the method. No choice of $T$ has crossed the target at that point and the bound still grows in proportion to the number of primes scanned, so more computing gives a larger bound; we do not estimate where the method stops.
+
+\paragraph{Ceilings.} A greedy cyclic sequence (take each next admissible prime) is itself a cyclic set, so the number of its terms needed to pass $k_0$ bounds from above anything provable from cyclicity and size alone. Our greedy code returns exactly Pinch's sequence from $3$: $153{,}903$ terms ending at $10{,}853{,}963$ when the index first exceeds $3$~\cite{PinchLehmer}. From $5$ the greedy sequence passes $3$ after $\nGreedyThree$ terms, so the true limit of the method for $k\ge3$ lies between $\nKthree$ and $\nGreedyThree$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.75\linewidth]{figs/l2_products.pdf}
+\caption{Largest possible $n/\varphi(n)$ for a given number of prime factors under different cyclic choices of small primes ($3\nmid n$). Cyclicity, not the count of primes, is what keeps the product low.}\label{fig:products}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.75\linewidth]{figs/l1_three_divides.pdf}
+\caption{Case $3\mid n$: the rigorous lower bound for $\omega(n)$ as a function of the scan limit $y$. Each point is a valid theorem.}\label{fig:three}
+\end{figure}
+
+\section{Carmichael numbers up to \texorpdfstring{$\nX$}{X} and their near misses}\label{sec:carm}
+
+For an odd prime $p$, ``$p\mid n$ and $p-1\mid n-1$'' is equivalent to $n\equiv p\pmod{p(p-1)}$. Our sieve multiplies a running radical by $p$ along that progression for each odd prime $p\le\sqrt X$ (the largest prime factor of a Carmichael number is below $\sqrt n$), and reports $n$ when the product of its Korselt-good primes equals $n$ and at least two primes were recorded. The work is about $0.27X$ operations. It finds $\nCarm$ Carmichael numbers up to $\nX$; the counts at each power of ten agree with Pinch's tables~\cite{Pinch21} (Table~\ref{tab:decades}).
+
+For a Carmichael number put $\lambda=\operatorname{lcm}(p_i-1)$, $M=\varphi/\lambda$, $E=n/\varphi$ and the \emph{Lehmer defect} $D=\varphi/\gcd(\varphi,n-1)$; $n$ is a Lehmer number iff $D=1$. Writing $n-1=\lambda t$ gives $(n-1)/\varphi=t/M$, and $D=M/\gcd(M,t)$.
+
+\input{table_decades.tex}
+
+\paragraph{Results.} No Lehmer number occurs (as it cannot, below $10^{30}$). The smallest defect is $\nMinD$, at $1729=7\cdot13\cdot19$, the Hardy--Ramanujan number, whose index is $(n-1)/\varphi(n)=4/3$; no Carmichael number up to $\nX$ comes closer to Lehmer's condition in this sense. Small defects occur only at small $n$: $\log D/\log n$ has median rising from $0.21$ in the first decades to $\nMedLogD$ in the last, and its minimum has stayed near $0.09$ since $10^7$. The Euler index $E$ never reaches $2$; its maximum is $\nMaxE=31/16+O(1/\varphi)$ at $n=\nArgMaxE=3\cdot5\cdot47\cdot89$, where the defect $D=16$ is a pure power of two. The ten largest values of $E$ all belong to multiples of~$3$, which by Lemma~\ref{lem:mod3} would need $E>4$; among Carmichael numbers prime to $3$ the largest Euler index is $\nMaxEnoThree$ (at $5\cdot7\cdot13\cdot19\cdot23\cdot67\cdot109\cdot397$). So the true distance to a Lehmer number is larger than Figure~\ref{fig:E} suggests. The 2-part of $D$ exceeds $1$ for $\nShareTwo$ of all Carmichael numbers, so the condition $2^{\sum a_i}\mid n-1$ of Lemma~\ref{lem:2adic} is the most common arithmetic failure.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.75\linewidth]{figs/l3_euler_index.pdf}
+\caption{Euler index $n/\varphi(n)$ of Carmichael numbers. A Lehmer number needs a value above $2$ (red); none occurs below $\nX$.}\label{fig:E}
+\end{figure}
+
+\section{A heuristic, tested}\label{sec:model}
+
+\begin{heuristic}[model M]
+Given $\lambda\mid n-1$, treat $t=(n-1)/\lambda$ as uniform modulo $M$. Then $\Pr(D\mid c)=\gcd(M,c)/M$, and the expected number of Lehmer numbers among Carmichael numbers up to $x$ is $\sum 1/M$.
+\end{heuristic}
+\begin{heuristic}[model M$'$]
+As M, but $t$ is uniform among the integers in $(M,EM)$, the range forced by $1<(n-1)/\varphi<E$. Then $\Pr(D\mid c)$ is the share of multiples of $M/\gcd(M,c)$ in that interval; for $c=1$ it is zero unless $E>2$.
+\end{heuristic}
+
+We wrote down before the $\nX$ run (file \texttt{LEHMER\_PREREG.md}, with its commit time) that M would overpredict the events $D\mid c$ for small $c$ and M$'$ would not. Table~\ref{tab:model} gives the outcome for thirteen values of $c$. Model M predicts $\nSumInvM$ Lehmer numbers below $\nX$ and $\nMtwo$ events $D\mid2$; both observed counts are $0$. Model M$'$ predicts $0$ and $\nMPtwo$ and agrees with the observed counts for every $c$ within $\nMaxZ$ Poisson standard deviations. For $c\ge24$ both models agree with the data, so the divisibility part of the heuristic is sound; what it misses is the archimedean constraint $E>k$.
+
+\input{table_model.tex}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.75\linewidth]{figs/l4_models.pdf}
+\caption{Observed counts of $D\mid c$ against models M and M$'$ (log scale; an absent bar is zero).}\label{fig:model}
+\end{figure}
+
+\paragraph{Consequence.} Lehmer numbers would have to sit among Carmichael numbers with $n/\varphi(n)>2$, which require many small prime factors that are cyclic with each other, and Section~\ref{sec:cyclic} shows how expensive that is. Model M on its own is not evidence for or against Lehmer's conjecture: $\sum 1/M$ keeps growing with $x$. Combined with the size constraint, the expected count is controlled by the density of Carmichael numbers with $E>2$, which we cannot yet estimate from data below $\nX$ (there are none); Pinch's list of Carmichael numbers up to $10^{20}$ with index above $2.14$~\cite{PinchLehmer} shows that they exist.
+
+\section{Discussion}
+
+The problem is open and nothing here changes that. What changes is the shape of the remaining case. A counterexample with fewer than $\nKthree$ prime factors must have index exactly $2$ and avoid the prime $3$; one with $3\mid n$ needs more than $\nThree$ prime factors and more than $10^{\nThreeN}$ as a value. The bounds come from one elementary theorem and a computation anyone can repeat on a laptop; in the case $3\mid n$ they are limited only by the scan. Three directions follow: (a)~a branch-and-bound over $T$ to push the $k\ge3$ bound towards the greedy ceiling $\nGreedyThree$; (b)~an exhaustive search for index $2$ using Lemma~\ref{lem:close} and the exact two-adic condition of Lemma~\ref{lem:2adic}, which earlier searches did not use as a filter; (c)~extending the Carmichael data beyond $\nX$ to estimate how often $E>2$ occurs, which is the missing input of model M$'$.
+
+\paragraph{Data and code.} \texttt{nprime lehmer --out DIR} (repository \url{https://github.com/nihalunfc/nprime}, module \texttt{nprime/lehmer}) recomputes every number in this paper; \texttt{--quick} runs in seconds and is part of continuous integration. No data set is needed.
+
+\begin{thebibliography}{99}
+\bibitem{Lehmer} D.~H. Lehmer, On Euler's totient function, \emph{Bull. Amer. Math. Soc.} 38 (1932), 745--751.
+\bibitem{CohenHagis} G.~L. Cohen and P.~Hagis, On the number of prime factors of $n$ if $\varphi(n)\mid n-1$, \emph{Nieuw Arch. Wisk.} 28 (1980), 177--185.
+\bibitem{Hagis} P.~Hagis, On the equation $M\varphi(n)=n-1$, \emph{Nieuw Arch. Wisk.} 6 (1988), 255--261.
+\bibitem{Renze} J.~Renze, Computational evidence for Lehmer's totient conjecture, Mathematica notebook, Wolfram Library Archive (2004).
+\bibitem{PinchLehmer} R.~G.~E. Pinch, A note on Lehmer's totient problem, poster, ANTS VII, Berlin (2006).
+\bibitem{BCF} P.~Burcsi, S.~Czirbusz and G.~Farkas, Computational investigation of Lehmer's totient problem, \emph{Ann. Univ. Sci. Budapest. Sect. Comput.} 35 (2011), 43--49.
+\bibitem{Subbarao} M.~V. Subbarao and V.~Siva Rama Prasad, Some analogues of a Lehmer problem on the totient function, \emph{Rocky Mountain J. Math.} 15 (1985), 609--620.
+\bibitem{Pomerance77} C.~Pomerance, On composite $n$ for which $\varphi(n)\mid n-1$, II, \emph{Pacific J. Math.} 69 (1977), 177--186.
+\bibitem{BurekZmija} D.~Burek and B.~Żmija, A new upper bound for numbers with the Lehmer property and its application to repunit numbers, \emph{Int. J. Number Theory} 15 (2019), 1463--1468.
+\bibitem{LucaPomerance} F.~Luca and C.~Pomerance, On composite integers $n$ for which $\varphi(n)\mid n-1$, \emph{Bol. Soc. Mat. Mexicana} 17 (2011), 13--21.
+\bibitem{Pinch21} R.~G.~E. Pinch, The Carmichael numbers up to $10^{21}$, data set, Zenodo (2024), doi:10.5281/zenodo.13755236; and The Carmichael numbers up to $10^{18}$, arXiv:math/0604376.
+\bibitem{Bhattacharjee} D.~Bhattacharjee, A certified sixteen-prime-factor lower bound for Lehmer's totient problem, Zenodo record 23638948 (2026), unrefereed.
+\bibitem{irreg} irreg, lehmer-bound: Lean proofs that no Lehmer number lies below $10^{34}$, GitHub repository, doi:10.5281/zenodo.24886396 (2026), unrefereed, stated to be AI-produced.
+\end{thebibliography}
+\end{document}

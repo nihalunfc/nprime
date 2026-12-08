@@ -69,6 +69,8 @@ jobs:
         run: |
           pip install PyNormaliz || true
           nprime hodge --quick --out /tmp/hodge
+      - name: Lehmer totient problem (quick bounds + Carmichael to 1e9)
+        run: nprime lehmer --quick --out /tmp/lehmer
       - name: odd perfect numbers (quick check, Toth counts, Descartes and Voight spoofs)
         run: nprime opn --quick --out /tmp/opn
       - name: anomaly search (quick window)
