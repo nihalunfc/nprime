@@ -12,6 +12,7 @@
   nprime atlas3 --out atlas/ --upto 1e13 phase 2b: past 10^12 (full pass, exact pi to 10^16, windows to 10^18)
   nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
   nprime emergence --out emergence/      at what group size does a collective appear (percolation, sync, cascades, Erdos-Kac)
+  nprime altermagnet --out am1/           study AM1: altermagnets as emergent clocks (one nat, split bands, chiral magnons)
   nprime emergence-theory --out g1/      study G1: general theory of emergence (one nat beyond the parts, hierarchies)
   nprime emergence-hierarchy --out g2/   study G3: hierarchy theorem, oscillator threshold, level budget, mouse brain
   nprime emergent-gravity --out g2/      study G2: does gravity pass the emergence test (tensor networks, SYK, causal sets, RG)
@@ -404,6 +405,10 @@ def main(argv=None):
     pe.add_argument("--he1", default="docs/results/he1/raw.json")
     pe.add_argument("--real", default=None, help="raw.json of emergence-real (needs the firefly intervals)")
     pe.add_argument("--out", default="docs/paper/emergence")
+    am = sub.add_parser("altermagnet", help="study AM1: altermagnets as emergent clocks (one-nat test, split bands, chiral-magnon clock)")
+    am.add_argument("--out", default="altermagnet")
+    am.add_argument("--quick", action="store_true", help="small sizes (about a minute), for CI")
+    am.add_argument("--procs", type=int, default=4)
     gt = sub.add_parser("emergence-theory", help="study G1: general theory of emergence (ledger, grades, hierarchy, cascades)")
     gt.add_argument("--out", default="emergence_theory")
     gt.add_argument("--quick", action="store_true", help="small sizes (seconds), for CI")
@@ -1053,6 +1058,10 @@ def main(argv=None):
         with open(os.path.join(args.out, "results.json"), "w") as f:
             json.dump(H.analyze(res), f, indent=1)
         print(os.path.join(args.out, "results.json"))
+    elif args.cmd == "altermagnet":
+        from . import altermagnet as AM
+        AM.run(args.out, quick=args.quick, procs=args.procs)
+        print(args.out + "/results.json")
     elif args.cmd == "emergence-theory":
         from . import emergence_theory as GT
         GT.run(args.out, quick=args.quick)

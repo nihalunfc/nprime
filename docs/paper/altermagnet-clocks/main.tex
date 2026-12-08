@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+
+\title{Altermagnets as emergent clocks\\[4pt]\large The one-nat test for d-wave spin order, split bands as a lossless readout, and chiral magnons as a vernier}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v0.1, study AM1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Altermagnets are collinear compensated magnets whose two sublattices are related by a rotation rather than a translation or inversion; their electronic bands and their magnons are spin split with $d$-, $g$- or $i$-wave symmetry although the net moment vanishes~\citep{Smejkal2022PRX,Smejkal2022Landscape,Smejkal2023Magnons}. I apply two tools from this project to them. The first is the one-nat emergence test~\citep{SulaimanEmergence}: an order is emergent when its macroscopic variable carries at least one nat of information beyond a shuffle of its parts. The second is the quantity of time~\citep{SulaimanQ1}: the number of instants $N_T=e^{I(t;X_t)}$ an observer can tell apart from the state of a clock. In a minimal square-lattice $d$-wave altermagnet (classical Heisenberg spins, easy axis, Monte Carlo up to $16\times16$, linear spin waves checked against an independent real-space linearisation to $10^{-13}$) I find: (i) the Néel order passes the one-nat test exactly as the parent antiferromagnet does; the altermagnetic anisotropy changes the collective information by less than the Monte Carlo noise ($\pm10\%$) at every temperature and size, and the harmonic free energy by $2\times10^{-4}$. (ii) The spin-split bands, measured by a $q=0$ $d$-wave spin order of an itinerant Fermi sea, do not form a second emergent level: they carry the order's nats one to one ($C_{\Phi_2}/C_{m_s}=0.88$--$1.03$ for $N\ge64$, correlation $0.9999$) and no more. What they add is access: a uniform probe of the bands reads the sign of the Néel vector with $0.97$--$1.03$ of the twin information, against exactly zero in the antiferromagnet. (iii) Two chiral magnon modes split by $\Delta$ make a snapshot clock with a second, slow hand. An antiferromagnetic snapshot tells at most $N_T\simeq\sqrt{2Q}$ instants ($Q$ the magnon quality factor; numerics within 3\%), because it cannot unwrap cycles. The altermagnetic beat unwraps them, and the best count grows as $Q^{2/3}$ (fitted slope $0.67$ over $Q=300$--$3000$), reaching $2.8\times$ the antiferromagnet at $Q=3000$. A heuristic vernier law puts the best splitting at $\Delta/\bar\omega\approx(4/\pi Q)^{1/3}$; the measured MnTe ratio $\Delta/\bar\omega\approx2/33$~\citep{Liu2024MnTe} is optimal near $Q\approx6\times10^3$ and already gives $2.25\times$ at $Q=3000$. Every claim is labelled proven, numerical, heuristic or speculative.
+\end{abstract}
+
+\section{Why altermagnets, and the two questions}
+The project's emergence paper defines emergence by a number, one nat of collective information~\citep{SulaimanEmergence}, and its flagship paper counts time by another, the number of distinguishable instants~\citep{SulaimanQ1}. Altermagnets are a sharp test case for both. Their order is a conventional collinear Néel order, yet it switches on a second phenomenon, spin-split bands and chiral magnons, that the parent antiferromagnet does not have~\citep{Smejkal2022PRX,Smejkal2022Landscape}. So two questions arise. Is there an emergence hierarchy, with the spin order at the first level and the spin-split bands at a second? And does the chiral splitting change how much time a magnon clock can tell? The material context is live: band splitting in MnTe was seen by photoemission~\citep{Krempasky2024}, chiral split magnons in MnTe by inelastic neutron scattering (splitting up to 2~meV near 33~meV)~\citep{Liu2024MnTe}, switchable magnon chirality by polarised neutrons~\citep{Liu2026Switch}, a chiral altermagnon by circular-dichroic RIXS~\citep{Jost2025}, a small (about 35~$\mu$eV) altermagnetic magnon splitting in FeF$_2$~\citep{Sears2026FeF2}; RuO$_2$, the first proposed metallic case~\citep{Smejkal2023Magnons}, is contested because muon and neutron data find no order~\citep{Hiraishi2024,Kessler2024}. I therefore use a minimal model with MnTe-like ratios, not a material fit.
+
+\section{Model}
+On the square lattice with checkerboard Néel order ($\varepsilon_i=\pm1$ on sublattices A, B),
+\begin{equation}
+H=J_1\!\sum_{\langle ij\rangle}\mathbf S_i\!\cdot\!\mathbf S_j+\sum_{i\in A}\bigl(J_a\mathbf S_i\!\cdot\!\mathbf S_{i+d_1}+J_b\mathbf S_i\!\cdot\!\mathbf S_{i+d_2}\bigr)+\sum_{i\in B}\bigl(J_b\mathbf S_i\!\cdot\!\mathbf S_{i+d_1}+J_a\mathbf S_i\!\cdot\!\mathbf S_{i+d_2}\bigr)-K\sum_i (S_i^z)^2,
+\end{equation}
+$d_{1,2}=(1,\pm1)$, $J_{a,b}=J_2(1\pm\delta)$. For $\delta=0$ it is a two-sublattice antiferromagnet; $\delta\ne0$ removes the translation that maps A to B and keeps the $90^\circ$ rotation combined with spin reversal, the $d$-wave altermagnet symmetry. This is the usual minimal spin model of altermagnetic magnon splitting (compare the first-principles RuO$_2$ calculation~\citep{Smejkal2023Magnons} and the interacting-magnon study~\citep{Gohlke2023}). I use $J_1=1$, $J_2=-0.1$, $K=0.2$, $\delta=0.5$ and unit classical spins.
+
+\paragraph{Linear spin waves.} With $A_k$, $B_k$ the sublattice diagonal terms and $C_k=2S J_1(\cos k_x+\cos k_y)$,
+\begin{equation}
+\omega_\pm(\mathbf k)=\tfrac12\Bigl[\sqrt{(A_k+B_k)^2-4C_k^2}\pm(A_k-B_k)\Bigr],\qquad \omega_+-\omega_-=A_k-B_k=-8SJ_2\delta\,\sin k_x\sin k_y .
+\end{equation}
+The splitting is $d_{xy}$-wave (Fig.~\ref{fig:magnons}). The closed form agrees with the eigenvalues of the Landau--Lifshitz equation linearised in real space on $4\times4$ to $10\times10$ tori to $3\times10^{-14}$. \lab{proven (standard); numerically checked}
+
+\begin{proposition}[Altermagnetism barely touches the harmonic thermodynamics]
+$A_k+B_k$ and $C_k$ do not depend on $\delta$, so the classical harmonic free energy, $\sum_k\ln(\omega_+\omega_-)=\sum_k\ln\bigl(\tfrac14[(A+B)^2-(A-B)^2]-C^2\bigr)$, depends on $\delta$ only through $(A_k-B_k)^2$, at second order. For $\delta=0.5$ the mean of $\ln\omega_+\omega_-$ moves by $5\times10^{-4}$ out of $2.87$.
+\end{proposition}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/am1_magnons.pdf}
+\caption{Left: chiral magnon branches of the minimal model, antiferromagnet ($\delta=0$, dashed, degenerate) and altermagnet ($\delta=0.5$). Right: the splitting $\omega_+-\omega_-$ over the Brillouin zone, a $d_{xy}$ pattern.}\label{fig:magnons}
+\end{figure}
+
+\section{The one-nat test for the spin order}
+For the staggered magnetisation $m_s=N^{-1}\sum_i\varepsilon_iS_i^z$ the collective information is $C=\mathrm{KL}(P^{m_s}\Vert P_\perp^{m_s})$, where $P_\perp$ draws every spin independently from its own marginal (the shuffle null)~\citep{SulaimanEmergence}. I sample $P$ by Metropolis Monte Carlo with an exact random global spin flip per sample (the Gibbs law is even in $\mathbf S$, so both domains are sampled); 3000 samples, $L=4$--$16$, nine temperatures. $C=-h(P)-\mathbb E_P\ln p_\perp(m_s)$ with the spacing (Vasicek) entropy and a saddle-point density for the shuffle null; this agrees with the Gaussian value $\frac12(\chi-1-\ln\chi)$ above $T_c$ and gives $|C|<0.05$ for independent spins. \lab{numerical}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/am1_onenat.pdf}
+\caption{Left: collective information of the Néel order against system size, altermagnet (solid) and antiferromagnet (dashed), nine temperatures; red line one nat. Right: Binder cumulants.}\label{fig:onenat}
+\end{figure}
+
+\paragraph{Result.} The order passes the one-nat test in the same way as the Curie--Weiss and Ising cases of the emergence paper (Fig.~\ref{fig:onenat}). Below $T_c\approx0.86$--$0.92\,J_1$ (Binder crossing of $L=8$ and 16; the two models agree within this spread) $C$ grows extensively, to 105 nats at $L=16$, $T=0.8$. Above $T_c$ it is bounded and size independent (0.8 nats at $T=1.6$, 0.37 at $T=2$). The bounded value falls through one nat at $T_1=1.51\,J_1$ in both models, so short-range Néel correlations are already emergent in the one-nat sense well above $T_c$, as the emergence paper's ``bounded grade'' predicts. The ratio $C(\delta=0.5)/C(\delta=0)$ lies between 0.91 and 1.18 at every one of the 45 points, with no trend: \emph{altermagnetism does not change when or how strongly the spin order emerges.} \lab{numerical}
+
+\section{Is there a second level? Spin-split bands}
+I put itinerant electrons on each sampled spin configuration: nearest-neighbour hopping $t=1$, diagonal hopping $t'(1\pm\eta)$ with the same sublattice anisotropy ($t'=0.3$, $\eta=0.5$ in the altermagnet, $\eta=0$ in the antiferromagnet), and an $s$--$d$ exchange $-J_{sd}\mathbf S_i\cdot\boldsymbol\sigma$ ($J_{sd}=1$); filling $1/4$, electron temperature $0.25t$ against closed-shell effects. The second-level variable is the $q=0$ $d$-wave spin order of the Fermi sea,
+\begin{equation}
+\Phi_2=\frac1N\Bigl\langle\sum_i\sigma^z_i\,\tfrac12\bigl(\text{bond}_{\pm d_1}-\text{bond}_{\pm d_2}\bigr)_i\Bigr\rangle ,
+\end{equation}
+which in a translation-invariant state equals $N^{-1}\sum_{\mathbf k}(\cos\mathbf k\!\cdot\!d_1-\cos\mathbf k\!\cdot\!d_2)(n_{\mathbf k\uparrow}-n_{\mathbf k\downarrow})$: the spin splitting of the Fermi surface in one number. I compute $C$ for $\Phi_2$ under the same shuffle null (shuffled spin configurations re-diagonalised) and the twin information: the symmetrised KL between the laws of $\Phi_2$ in the two Néel domains.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/am1_level2.pdf}
+\caption{Left: collective information of the spin-split bands $\Phi_2$ against that of the spin order, altermagnet (blue) and antiferromagnet (grey); the red line is equality. Right: fraction of the domain (twin) information that a uniform band readout carries.}\label{fig:level2}
+\end{figure}
+
+\paragraph{Result.} In the altermagnet $\Phi_2$ is a near-perfect copy of the order: correlation with $m_s$ 0.985--0.9999, $C_{\Phi_2}/C_{m_s}=0.38$--$0.51$ at $N=16$, rising to $0.88$--$1.03$ for $N\ge64$, never significantly above one (Fig.~\ref{fig:level2}). So the bands do not form a second emergent level in the sense of the hierarchy theorem~\citep{SulaimanEmergence}: there is no renormalised coupling between level-one blocks for a second order to condense out of, and the bands' nats are the spin order's nats, read out. (A data-processing bound $C_{\Phi_2}\le\mathrm{TC}$ always holds; that the bands saturate $C_{m_s}$ rather than the larger total correlation is the numerical finding.) What the altermagnet adds is access. In the antiferromagnet $\Phi_2$ is zero by symmetry and carries $0.000$--$0.01$ nats about the domain; in the altermagnet it carries $0.97$--$1.03$ of the twin information carried by $m_s$ itself, 3.4 to 13.5 nats at these sizes. A uniform transport or photoemission probe therefore reads the Néel sign of an altermagnet, which is why altermagnets are proposed as readable antiferromagnetic memories~\citep{Smejkal2022Landscape}. \lab{numerical}
+
+\section{How much time can a magnon clock tell?}
+The quantity of time~\citep{SulaimanQ1} is $N_T=\exp I(t;X_t)$ with $t$ uniform on $[0,T]$ and $X_t$ the state at time $t$. Take the two chiral modes at one wavevector, $\omega_\pm=\bar\omega\pm\Delta/2$, driven to constant amplitude (auto-oscillators) with thermal phase diffusion $D$ each, linewidth $2D$, quality factor $Q=\bar\omega/2D$ (the standard phase-diffusion model of spin-torque oscillators~\citep{Kim2008}). A snapshot is $X_t=(\theta_+,\theta_-)$ mod $2\pi$, with $\theta_\pm\sim\mathcal N(\omega_\pm t,2Dt)$. I compute $I=h(\theta)-\mathbb E_t h(\theta\mid t)$ exactly on adaptive torus grids up to $2048^2$ and maximise over $T$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/am1_clocks.pdf}
+\caption{Left: the most instants a single snapshot of the two chiral modes can tell, against $Q$, for the antiferromagnet ($\Delta=0$) and four splittings; lines are the vernier heuristic (Remark~1), dotted its envelope $\propto Q^{2/3}$. Right: $N_T$ against history length at $Q=1000$.}\label{fig:clocks}
+\end{figure}
+
+\paragraph{Antiferromagnet.} With $\Delta=0$ both hands turn together. A phase mod $2\pi$ cannot tell which cycle it is in, so the snapshot count peaks at a history of one period and then falls as phase noise grows (Fig.~\ref{fig:clocks}, right). The peak is the counter law of the flagship paper~\citep{SulaimanQ1} at $T=2\pi/\bar\omega$ for two noisy copies of one hand, $N_T\simeq\bar\omega\sqrt{2T/4\pi D}=\sqrt{2Q}$; the numerics agree within 1--3\% from $Q=30$ to 3000. The second degenerate mode only halves the noise (8.7 to 13.9 instants at $Q=300$, $T=4$ periods). \lab{numerical; law heuristic, verified}
+
+\paragraph{Altermagnet.} With $\Delta>0$ the relative phase $\theta_+-\theta_-$ turns slowly, a second hand, and the pair is a vernier that unwraps fast cycles. The best counts are $8.9$, $22.5$, $47$, $106$, $218$ at $Q=30$, 100, 300, 1000, 3000, against $8.0$, $14.3$, $24.8$, $45$, $78$ for the antiferromagnet: a gain of $1.1\times$ to $2.8\times$ that grows with $Q$. The fitted exponent of the best count is $0.67$ over $Q=300$--$3000$ against $0.50$ for the antiferromagnet. \lab{numerical}
+
+\begin{remark}[Vernier heuristic]
+The beat identifies the fast cycle while its error $\sqrt{4Dt}/\Delta$ in time stays below half a fast period, for $n_u=\pi Q r^2/4$ cycles ($r=\Delta/\bar\omega$), and only within one beat period, $n_b=1/r$ cycles. Over $n=\min(n_u,n_b)$ cycles the snapshot then matches the two-mode counter law, $N_T\approx\sqrt{2Qn}$. The two limits meet at $r^*=(4/\pi Q)^{1/3}$, where $N_T\approx\sqrt{2Q/r^*}\propto Q^{2/3}$. The heuristic is within $0.77$--$1.4$ of the exact counts on all 25 grid points; the exponent $2/3$ matches the fit. \lab{heuristic; not proven}
+\end{remark}
+
+\paragraph{MnTe.} The neutron data give $\Delta\approx2$~meV at $\bar\omega\approx33$~meV~\citep{Liu2024MnTe}, $r\approx0.061$, a fast period of about 0.13~ps. For this ratio the snapshot gains nothing for $Q\lesssim300$ (25.6 against 24.8 instants), $1.4\times$ at $Q=1000$ and $2.25\times$ at $Q=3000$, and the heuristic optimum is $Q\approx4/\pi r^3\approx5.7\times10^3$. The intrinsic magnon linewidth in MnTe near the splitting maximum is not yet resolved (published spectra are resolution limited), so the prediction is: \emph{if} the chiral modes near the maximum splitting have $Q\gtrsim10^3$, a two-mode snapshot tells at least $1.4\times$ more instants than any antiferromagnetic snapshot of the same linewidth. Materials with much smaller splittings, such as FeF$_2$~\citep{Sears2026FeF2}, would need far higher $Q$, since $Q^*\propto r^{-3}$. \lab{prediction}
+
+\paragraph{What it means for the quantity of time.} The chiral splitting does not change the ceilings of the flagship paper: an observer who records the whole unwrapped phase history already has the counter law, and two hands add at most $\sqrt2$. It changes what a \emph{single look} can tell: from $\sqrt{2Q}$, independent of history, to $\propto Q^{2/3}$, by storing the cycle count in a slow relative phase, the magnon pseudospin that precesses about the altermagnetic splitting~\citep{Denisov2026}. This is the same lesson as the flagship's ``direction before duration'': a clock needs a memory of how many cycles have passed, and in an altermagnet the crystal symmetry supplies one for free.
+
+\section{Limits}
+Classical spins and linear spin waves; quantum and magnon--magnon effects (which can split or damp magnons further~\citep{Gohlke2023}) are not included. Two dimensions with an easy axis stand in for the three-dimensional NiAs (MnTe) or rutile structures. The clock model assumes driven modes of constant amplitude; a freely decaying mode adds an amplitude record and needs its own treatment. The Monte Carlo collective information carries about $\pm10\%$ noise at the largest sizes. The vernier law is a heuristic.
+
+\section{Related tools}
+Interactive altermagnet tools (symmetry checker, band explorer, spin-splitter conductivity, chiral magnon bands) are at \url{https://fibub.com/science/physics/}. Code: \texttt{nprime altermagnet} in \url{https://github.com/nihalunfc/nprime} (module \texttt{nprime/altermagnet.py}, results \texttt{docs/results/AM1\_altermagnet.json}); full run about 25 minutes on four cores.
+
+\begin{thebibliography}{99}
+\bibitem{Smejkal2022PRX} L.~\v{S}mejkal, J.~Sinova, T.~Jungwirth, Beyond conventional ferromagnetism and antiferromagnetism: a phase with nonrelativistic spin and crystal rotation symmetry, Phys.\ Rev.\ X \textbf{12}, 031042 (2022).
+\bibitem{Smejkal2022Landscape} L.~\v{S}mejkal, J.~Sinova, T.~Jungwirth, Emerging research landscape of altermagnetism, Phys.\ Rev.\ X \textbf{12}, 040501 (2022).
+\bibitem{Smejkal2023Magnons} L.~\v{S}mejkal, A.~Marmodoro, K.-H.~Ahn, R.~Gonz\'alez-Hern\'andez, I.~Turek, S.~Mankovsky, H.~Ebert, S.~W.~D'Souza, O.~\v{S}ipr, J.~Sinova, T.~Jungwirth, Chiral magnons in altermagnetic RuO$_2$, Phys.\ Rev.\ Lett.\ \textbf{131}, 256703 (2023).
+\bibitem{Liu2024MnTe} Z.~Liu, M.~Ozeki, S.~Asai, S.~Itoh, T.~Masuda, Chiral-split magnon in altermagnetic MnTe, arXiv:2408.16490 (2024).
+\bibitem{Liu2026Switch} Z.~Liu, H.~Kikuchi, Z.~Wei, S.~Asai, M.~Enderle, U.~B.~Hansen, V.~O.~Garlea, M.~D.~Le, G.~J.~Nilsen, I.~A.~Zaliznyak, T.~Masuda, Observation of switchable chiral magnons in an altermagnet, arXiv:2605.14124 (2026).
+\bibitem{Jost2025} D.~Jost \emph{et al.}, Chiral altermagnon in MnTe, arXiv:2501.17380 (2025).
+\bibitem{Krempasky2024} J.~Krempask\'y \emph{et al.}, Altermagnetic lifting of Kramers spin degeneracy, Nature \textbf{626}, 517 (2024).
+\bibitem{Sears2026FeF2} J.~Sears, V.~O.~Garlea, D.~Lederman, J.~M.~Tranquada, I.~A.~Zaliznyak, Altermagnetic and dipolar splitting of magnons in FeF$_2$, arXiv:2601.04303 (2026).
+\bibitem{Hiraishi2024} M.~Hiraishi \emph{et al.}, Nonmagnetic ground state in RuO$_2$ revealed by muon spin rotation, Phys.\ Rev.\ Lett.\ \textbf{132}, 166702 (2024); arXiv:2403.10028.
+\bibitem{Kessler2024} P.~Kessler \emph{et al.}, Absence of magnetic order in RuO$_2$: insights from $\mu$SR spectroscopy and neutron diffraction, npj Spintronics (2024); arXiv:2405.10820.
+\bibitem{Gohlke2023} M.~Gohlke, A.~Corticelli, R.~Moessner, P.~A.~McClarty, A.~Mook, Spurious symmetry enhancement in linear spin wave theory and interaction-induced topology in magnons, Phys.\ Rev.\ Lett.\ \textbf{131}, 186702 (2023).
+\bibitem{Denisov2026} K.~S.~Denisov, I.~\v{Z}uti\'c, Magnon polarization textures and transport in antiferromagnets and altermagnets, arXiv:2610.09035 (2026).
+\bibitem{Kim2008} J.-V.~Kim, V.~Tiberkevich, A.~N.~Slavin, Generation linewidth of an auto-oscillator with a nonlinear frequency shift: spin-torque nano-oscillator, Phys.\ Rev.\ Lett.\ \textbf{100}, 017207 (2008).
+\bibitem{SulaimanEmergence} N.~V.~Sulaiman, When is something emergent? One nat beyond the parts, draft v2.2 (2026); Zenodo 10.5281/zenodo.24982327 (v2.0).
+\bibitem{SulaimanQ1} N.~V.~Sulaiman, How much time is there? Draft v1.5 (2026); Zenodo 10.5281/zenodo.24982418.
+\end{thebibliography}
+\end{document}
