@@ -318,8 +318,9 @@ def run(out="zeroclock", quick=False, theory_only=False, cache="data/zeros", rs_
     s_all = np.diff(x)
     edges = [0, 10**3, 10**4, 10**5, 3 * 10**5, 10**6, len(s_all)]
     for a, b in zip(edges[:-1], edges[1:]):
-        if b > len(s_all):
+        if a >= len(s_all) - 1:
             continue
+        b = min(b, len(s_all))
         s = s_all[a:b]
         T = float(np.exp(np.mean(np.log(t[a:b + 1]))))
         m, se = slns_stats(s)
@@ -336,9 +337,14 @@ def run(out="zeroclock", quick=False, theory_only=False, cache="data/zeros", rs_
         from nprime.rzeros.study import get_zeros
         from nprime.rzeros.stats import unfold
         os.makedirs(rs_cache, exist_ok=True)
+        C6, t6 = read_odlyzko(_get("zeros6", cache))
         for n0, K in RS_WINDOWS:
             tt = time.time()
-            z0, d, src = get_zeros(n0, K, rs_cache)
+            if n0 + K <= len(t6):      # inside Odlyzko's first 2,001,052 zeros: use his table (same zeros, 1e-9 accuracy)
+                z = t6[int(n0) - 1:int(n0 + K) - 1]
+                z0, d, src = float(z[0]), z - z[0], "odlyzko6"
+            else:
+                z0, d, src = get_zeros(n0, K, rs_cache)
             s = np.diff(unfold(z0, d))
             T = float(np.exp(np.mean(np.log(z0 + d))))
             m, se = slns_stats(s)
@@ -392,3 +398,82 @@ if __name__ == "__main__":
     ap.add_argument("--theory-only", action="store_true")
     a = ap.parse_args()
     run(a.out, a.quick, a.theory_only)
+
+
+# ----------------------------------------------------------------------------- figures
+def running_r(t):
+    """r(n) = N_T/n for the history [0, t_n], every n."""
+    g = np.diff(np.concatenate([[0.0], t]))
+    cs = np.cumsum(g * np.log(g))
+    n = np.arange(1, len(t) + 1)
+    return n, np.exp(np.log(t) - cs / t - np.log(n))
+
+
+def prime_ticks(n):
+    N = int(n * (math.log(n) + math.log(math.log(n)) + 2))
+    s = np.ones(N + 1, bool)
+    s[:2] = False
+    for p in range(2, int(N ** 0.5) + 1):
+        if s[p]:
+            s[p * p::p] = False
+    return np.nonzero(s)[0][:n].astype(float)
+
+
+def figures(R, out, cache="data/zeros"):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    th = R["theory"]
+    E = th["ensembles"]
+    BLUE, ORANGE, GREEN, RED, GREY = "#338ced", "#e76624", "#00a888", "#eb6263", "#777777"
+    os.makedirs(out, exist_ok=True)
+    # 1. ladder
+    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    items = [("ideal quantum clock\n$e^{2(\\gamma-1)}$", th["constants"]["e^(2(gamma-1))"], GREY),
+             ("primes (Poisson)\n$e^{\\gamma-1}$", E["Poisson"]["r"], ORANGE),
+             ("GOE", E["GOE"]["r"], GREEN), ("GUE\n(Riemann zeros)", E["GUE"]["r"], BLUE), ("GSE", E["GSE"]["r"], GREEN),
+             ("equal gaps\n(ceiling)", 1.0, GREY)]
+    ax.bar(range(len(items)), [v for _, v, _ in items], color=[c for *_, c in items])
+    for i, (_, v, _) in enumerate(items):
+        ax.text(i, v + 0.015, f"{v:.4f}", ha="center", fontsize=8)
+    ax.axhline(th["wigner"]["2"], color=BLUE, ls=":", lw=1)
+    ax.set_xticks(range(len(items)), [k for k, *_ in items], fontsize=7.5)
+    ax.set_ylabel("instants per tick  $r=N_T/n$")
+    ax.set_ylim(0, 1.1)
+    ax.set_title("How many instants each clock tells apart, per tick (limit)", fontsize=10)
+    fig.tight_layout(); fig.savefig(os.path.join(out, "zc1_ladder.png"), dpi=160); fig.savefig(os.path.join(out, "zc1_ladder.pdf")); plt.close(fig)
+    # 2. windows vs N_eff
+    fig, ax = plt.subplots(figsize=(7.2, 4))
+    W = [w for w in R["windows"] if w.get("slns_A") is not None]
+    for w in W:
+        col = BLUE if not w.get("out_of_sample") else ORANGE
+        mk = "o" if w["src"].startswith("rs") else ("s" if w["src"] == "odlyzko" else "^")
+        ax.errorbar(1 / w["Neff"] ** 2, -w["slns"], yerr=2 * w["se"], fmt=mk, color=col, ms=4, capsize=2)
+    x = np.linspace(0, 0.4, 200)
+    g = E["GUE"]["slns"]
+    ax.plot(x, -(g - x / 12 + th["cue"]["a4"] * x ** 2), color=GREY, label="model A: CUE($N_{\\rm eff}$), slope 1/12")
+    if "modelC" in R:
+        ax.plot(x, -(g - x / 12 + th["cue"]["a4"] * x ** 2 + R["modelC"]["c3"] * x ** 1.5), color=GREEN, ls="--", label=f"model C: + $c_3/N^3$, $c_3$={R['modelC']['c3']:.3f}")
+    ax.axhline(-g, color=BLUE, lw=0.8, ls=":", label="GUE limit")
+    ax.set_xlabel("$1/N_{\\rm eff}^2$  (height decreases to the right)")
+    ax.set_ylabel("$\\ln r = -E[S\\ln S]$")
+    ax.set_xlim(0, 0.3)
+    ax.legend(fontsize=8)
+    ax.set_title("Zeros' clock rate by height (blue: calibration, orange: out of sample; ±2 s.e.)", fontsize=9)
+    fig.tight_layout(); fig.savefig(os.path.join(out, "zc2_height.png"), dpi=160); fig.savefig(os.path.join(out, "zc2_height.pdf")); plt.close(fig)
+    # 3. running r(n), zeros vs primes
+    C0, t = read_odlyzko(_get("zeros6" if R["whole_history"]["n"] > 10**5 else "zeros1", cache))
+    nz, rz = running_r(t)
+    p = prime_ticks(len(t))
+    npr, rp = running_r(p)
+    idx = np.unique(np.geomspace(10, len(t), 400).astype(int)) - 1
+    fig, ax = plt.subplots(figsize=(7.2, 4))
+    ax.semilogx(nz[idx], rz[idx], color=BLUE, label=f"Riemann zeros (Odlyzko, first {len(t):,})")
+    ax.semilogx(npr[idx], rp[idx], color=ORANGE, label=f"primes (first {len(t):,})")
+    ax.axhline(E["GUE"]["r"], color=BLUE, ls=":", lw=1, label=f"GUE limit {E['GUE']['r']:.4f}")
+    ax.axhline(E["Poisson"]["r"], color=ORANGE, ls=":", lw=1, label=f"$e^{{\\gamma-1}}$ = {E['Poisson']['r']:.4f}")
+    ax.set_xlabel("ticks $n$"); ax.set_ylabel("instants per tick $N_T/n$ (whole history)")
+    ax.legend(fontsize=8); ax.set_ylim(0.6, 1.0)
+    fig.tight_layout(); fig.savefig(os.path.join(out, "zc3_running.png"), dpi=160); fig.savefig(os.path.join(out, "zc3_running.pdf")); plt.close(fig)
+    R["running_final"] = dict(zeros=float(rz[-1]), primes=float(rp[-1]), n=int(len(t)))
+    return R

@@ -35,6 +35,7 @@
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
   nprime rzeros --out rzeros/            study Z2: entropy and fine statistics of Riemann zero spacings, 10^4..10^13
   nprime rzeros-paper                    figures/tables for the Z2 paper (docs/paper/zero-entropy)
+  nprime zeroclock --out zeroclock/      study Z3: the Riemann zeros as a clock (time count N_T vs primes and GUE)
   nprime navier --out navier/            Navier-Stokes blow-up probe (1D CLM family, Hou-Luo wall model, 3D Taylor-Green)
   nprime pillai --out pillai/            study P8: Pillai's conjecture with data (census, counting law, gaps, occupancy)
   nprime abc --out abc/                  study ABC1: the abc conjecture three ways (exhaustive hits to 1e9, local models, Hall/Pillai)
@@ -112,6 +113,11 @@ def main(argv=None):
     qs.add_argument("--out", default="qsquare")
     qs.add_argument("--quick", action="store_true", help="small sizes (CI check)")
     qs.add_argument("--paper", default=None, help="write qsquare_numbers.tex and figs/fig_qsquare into this paper dir")
+    zc = sub.add_parser("zeroclock", help="study Z3: time count of the Riemann zeros as a clock vs primes e^(gamma-1) and GUE/CUE(N_eff)")
+    zc.add_argument("--out", default="zeroclock")
+    zc.add_argument("--quick", action="store_true", help="theory + Odlyzko tables only (~1 min)")
+    zc.add_argument("--theory-only", action="store_true")
+    zc.add_argument("--cache", default="data/zeros")
     oc = sub.add_parser("optclock", help="study Q1 (optimal clock): are the primes the optimal clock? comparison sequences, time-entropy frontier, e^(gamma-1) universality")
     oc.add_argument("--out", default="optclock")
     oc.add_argument("--quick", action="store_true", help="small sizes, about 20 s (CI check)")
@@ -496,6 +502,13 @@ def main(argv=None):
     if args.cmd == "qsquare":
         from .qsquare import run as _qsrun
         _qsrun(args.out, quick=args.quick, paper=args.paper)
+        return
+    if args.cmd == "zeroclock":
+        from .zeroclock import run as _zcrun, figures as _zcfig
+        R = _zcrun(args.out, quick=args.quick, theory_only=args.theory_only, cache=args.cache)
+        if not args.theory_only:
+            R = _zcfig(R, args.out, cache=args.cache)
+            json.dump(R, open(os.path.join(args.out, "results.json"), "w"), indent=1)
         return
     if args.cmd == "optclock":
         from .optclock import run as _ocrun
