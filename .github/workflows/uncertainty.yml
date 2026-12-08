@@ -1,0 +1,20 @@
+name: quantum-uncertainty
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  qu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_quantum_uncertainty.py
+      - name: Study QU quick run and paper inputs
+        run: |
+          nprime uncertainty --quick --out /tmp/qu
+          nprime uncertainty-paper --results /tmp/qu/results.json --out /tmp/qup

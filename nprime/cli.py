@@ -112,6 +112,13 @@ def main(argv=None):
     pcf = sub.add_parser("primeclock-paper", help="figure and numbers for the prime-clock rate section of the Q1 paper")
     pcf.add_argument("--results", default="docs/results/Q1b_prime_clock_rate.json")
     pcf.add_argument("--out", default="docs/paper/quantity-of-time")
+    # study QU (quantum uncertainty, entropy, memory, light cone): section of the flagship paper
+    qu = sub.add_parser("uncertainty", help="study QU: entropic uncertainty, quantum memory and the time count, N-qubit clocks, light cone")
+    qu.add_argument("--out", default="uncertainty")
+    qu.add_argument("--quick", action="store_true", help="small sizes, a few seconds (CI check)")
+    qup = sub.add_parser("uncertainty-paper", help="figure 6 and numbers_uncertainty.tex for the flagship paper")
+    qup.add_argument("--results", default="docs/results/QU_quantum_uncertainty.json")
+    qup.add_argument("--out", default="docs/paper/quantity-of-time")
     c = sub.add_parser("count", help="exact pi(x)")
     c.add_argument("x", type=_num)
 
@@ -439,6 +446,14 @@ def main(argv=None):
     if args.cmd == "quantity-paper":
         from .paper_quantity import make as _qmake
         print(_qmake(args.results, args.out))
+        return
+    if args.cmd == "uncertainty":
+        from .quantum_uncertainty import run as _urun
+        _urun(args.out, quick=args.quick)
+        return
+    if args.cmd == "uncertainty-paper":
+        from .paper_uncertainty import make as _umake
+        print(_umake(args.results, args.out))
         return
     if args.cmd == "count":
         from .sieve import prime_pi

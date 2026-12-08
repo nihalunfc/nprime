@@ -1,0 +1,77 @@
+% Section added in draft v1.2: entropy below the uncertainty border (study QU).
+% Generated inputs: figs/fig6_uncertainty.pdf and numbers_uncertainty.tex via
+% `nprime uncertainty` (docs/results/QU_quantum_uncertainty.json) and `nprime uncertainty-paper`.
+\input{numbers_uncertainty.tex}
+\section{Below the uncertainty border: entropy, quantum memory and the light cone}\label{sec:uncertainty}
+
+The uncertainty principle is usually read as the floor of what an observer can know. I ask three questions about that floor in the language of this letter. Can entropy define it more sharply? Can an observer get below it by using entropy and time? And can entanglement carry time, or anything else, across distances faster than light? The short answers are: yes; only relative to a quantum memory, and then by exactly a computable number of nats; and no. Throughout, $\ln\NT$ is the Holevo count $\chi$ of a clock read at a uniformly chosen moment, as in Theorem~\ref{thm:ceiling}, and $E$ denotes the clock's energy as a random variable (the outcome of an energy measurement), with Shannon entropy $H(E)$.
+
+\paragraph{Entropy is the sharper border.} For two observables with eigenbases of maximal overlap $c$, Maassen and Uffink proved $H(X)+H(Z)\ge\ln(1/c)$~\citep{MaassenUffink1988}; for position and momentum, Bia{\l}ynicki-Birula and Mycielski proved $h(x)+h(p)\ge\ln(\pi e\hbar)$~\citep{BBM1975,Beckner1975}. Because a distribution with variance $\sigma^2$ has differential entropy at most $\frac12\ln(2\pi e\sigma^2)$, the entropic relation implies Heisenberg's $\sigma_x\sigma_p\ge\hbar/2$, and not conversely. Both are saturated by every squeezed Gaussian, but for other states the entropic floor is strictly higher: the Fock state $\ket1$ sits $\QUbbmOne$ nats above $\ln\pi e$ and $\ket{\QUbbmN}$ sits $\QUbbmTwelve$ nats above, larger than the Heisenberg product implies in each case. So, for an observer without quantum memory, entropy does give a more precise uncertainty border, and nothing lies below it. \lab{Established; checked numerically}
+
+\paragraph{Below the border, relative to a memory.} Berta, Christandl, Colbeck, Renes and Renner showed that an observer holding a quantum memory $B$ correlated with the system $A$ obeys
+\begin{equation}
+H(X|B)+H(Z|B)\ \ge\ \ln\frac1c+S(A|B),\label{eq:bccrr}
+\end{equation}
+where $S(A|B)=S(AB)-S(B)$ can be negative, down to $-\ln d_A$~\citep{Berta2010}. For a maximally entangled pair the right-hand side is zero: the holder of $B$ can predict either measurement on $A$ perfectly, which is the old ``mean king'' retrodiction~\citep{VaidmanAharonovAlbert1987} and has been observed with photons~\citep{Li2011,Prevedel2011}. Fig.~\ref{fig:uncertainty}a shows the floor falling from $\ln2$ to 0 along the Werner family; 400 random two-qubit states never violate Eq.~\eqref{eq:bccrr}. Nothing here contradicts Heisenberg: the observable statistics of $A$ alone obey every bound above. What changes is \emph{whose} uncertainty is measured. Entropy conditioned on a quantum memory is the precise meaning of ``below the border'', and the depth of the dip is $-S(A|B)$, the entanglement that the observer holds. \lab{Established}
+
+The same question can be asked of time. A clock $A$ with Hamiltonian $H_A$ runs; a memory $B$ is correlated with it but not driven by $H_A$. How many instants can the holder of $A$ and $B$ tell apart, and how does that trade against what the holder knows about the clock's energy?
+
+\begin{theorem}[Time bought by a quantum memory]\label{thm:memory}
+Let $H_A$ have non-degenerate spectrum and let $\ln\NT^{A|B}$ be the Holevo count of $\{t,\ (e^{-iH_At}\otimes1)\rho_{AB}(e^{iH_At}\otimes1)\}$ with $t$ uniform on $[0,T]$, $T\to\infty$. Then
+\begin{equation}
+\ln\NT^{A|B}=H(E|B)-S(A|B),\label{eq:memory}
+\end{equation}
+and for every memory
+\begin{equation}
+H(E)-S(A)\ \le\ \ln\NT^{A|B}\ \le\ H(E),\label{eq:membounds}
+\end{equation}
+where the left side is the clock read alone and the right side is attained by a memory that purifies $\rho_A$. If $\rho_{AB}$ is separable, $\ln\NT^{A|B}\le H(E|B)$. For every finite window, $\chi_T(A)\le\chi_T(AB)\le\ln\NT^{A|B}$.
+\end{theorem}
+\begin{proof}
+The time average of $(e^{-iH_At}\otimes1)\rho_{AB}(e^{iH_At}\otimes1)$ multiplies the block $|j\rangle\langle k|\otimes(\cdot)$ by a factor that vanishes for $E_j\ne E_k$, so the averaged state is $\sum_j|j\rangle\langle j|\otimes\sigma_j$, the classical--quantum state of an energy measurement on $A$ with $B$ untouched, whose entropy is $H(E|B)+S(B)$. All states of the ensemble have entropy $S(AB)=S(A|B)+S(B)$. Subtracting gives Eq.~\eqref{eq:memory}. For the bounds, discarding $B$, or adding a purifying system $R$ to $B$, acts on every member of the ensemble with the same channel, so by data processing $\chi(A)\le\chi(AB)\le\chi(ABR)$; the left end is $S(\Delta\rho_A)-S(\rho_A)=H(E)-S(A)$, and for the pure state on $ABR$ the averaged state has rank-one blocks, so $\chi(ABR)=H(E)$. Separable states have $S(A|B)\ge0$. The finite-window statements are data processing and the pinching argument of Theorem~\ref{thm:ceiling} applied to $AB$.
+\end{proof}
+
+Three readings follow (Fig.~\ref{fig:uncertainty}b). (i) \emph{An entropic energy--time principle for the count.} An observer whose correlations with the clock are classical cannot tell apart more instants than $e^{H(E|B)}$, the exponential of their remaining uncertainty about the clock's energy: knowing the energy better means counting less time. (ii) \emph{Entanglement beats it by exactly $-S(A|B)$.} For a maximally entangled clock and memory, $H(E|B)=0$, the holder knows the energy exactly, and yet tells $d_A$ instants apart; the clock alone is maximally mixed, stationary, and tells none (the isotropic family in the figure, $\ln\NT=0$ for the clock alone at every mixing). This is the time version of Eq.~\eqref{eq:bccrr}. (iii) \emph{Decoherence costs one nat of time per nat of entanglement.} If the clock is entangled with an environment that nobody reads, the global state being pure, the clock alone tells $e^{H(E)-S(A)}$ instants and the holder of the environment $e^{H(E)}$: every nat of entanglement entropy that leaks to an unread environment removes exactly one nat from the countable time, and the time is recoverable by whoever holds the environment. In 300 random clock--memory states of dimensions 2--4 the identity holds to $\QUidErr$ and every bound holds. Eq.~\eqref{eq:memory} is, as an identity, the quantum--incoherent relative entropy of coherence~\citep{Chitambar2016}, and entropic energy--time relations with quantum memory were derived by Coles, Katariya, Lloyd, Marvian and Wilde~\citep{Coles2019}; reading it as a count of time, the two-sided bound~\eqref{eq:membounds}, the separable bound and the one-nat-per-nat decoherence cost are, as far as I have found, new. \lab{Proven}
+
+\paragraph{How much time entanglement buys: $\sqrt N$ against $N+1$.} Take $N$ qubits, each with $H=\hbar\omega\sigma_z/2$, read over one period. Precision of phase estimation scales as $1/\sqrt N$ for product states (the standard quantum limit) and $1/N$ for entangled states (the Heisenberg limit)~\citep{GiovannettiLloydMaccone2004}. The count behaves differently.
+
+\begin{theorem}[Instants from $N$ qubits]\label{thm:qubits}
+(a) Every state of the $N$ qubits has $\NT\le N+1$, with equality for the uniform superposition of the $N+1$ Dicke levels. (b) Every product state, pure or mixed, has
+\begin{equation}
+\ln\NT\ \le\ \tfrac12\ln\!\bigl(2\pi e\,(N/4+1/12)\bigr),\qquad\text{so}\quad \NT\le\sqrt{\pi eN/2}\,(1+o(1)).\label{eq:prodbound}
+\end{equation}
+(c) The GHZ state has $\NT=2$ for every $N$, although its quantum Fisher information $N^2$ is the largest possible.
+\end{theorem}
+\begin{proof}
+Purify the state with a system $R$. By data processing and Theorem~\ref{thm:ceiling}, $\ln\NT\le\chi(AR)\le S(\Delta\psi_{AR})$, and the pinched pure state has rank-one blocks whether or not levels are degenerate, so $\ln\NT\le H(E)$ for every state, and the total excitation number takes $N+1$ values, which gives (a). For a product state the excitation number is a sum of $N$ independent Bernoulli variables, with variance at most $N/4$; for an integer variable $X$, $X+U$ with $U$ uniform on $[0,1)$ has differential entropy $H(X)$ and variance $\mathrm{Var}X+1/12$, and the Gaussian maximises differential entropy at fixed variance, which gives (b). The GHZ state has two energy levels, which gives (c).
+\end{proof}
+
+Fig.~\ref{fig:uncertainty}c shows the exact counts to $N=\QUNmax$: the product state follows the bound (log-slope $\QUslopeProd$; $\QUprodNT$ instants against the bound $\QUprodBound$), the uniform Dicke state gives $\QUunifNT$ (slope $\QUslopeUnif$), the Berry--Wiseman phase state~\citep{BerryWiseman2000} $\QUsineNT$ (slope $\QUslopeSine$), and a one-axis-twisted spin-squeezed state~\citep{KitagawaUeda1993} sits in between with slope $\QUslopeSq$. The two quantum limits of metrology therefore reappear as two of this letter's laws: product clocks count time like a counter, $\NT\propto\sqrt N$ (law L1), and entangled clocks count it like a record, $\NT\propto N$ (law L2). Entanglement is the quantum way of keeping records. Local precision and global count are different resources: GHZ maximises the first and is nearly worthless for the second, because its phase wraps $N$ times per period. Over a finite window the counts grow linearly until the full period is reached (Fig.~\ref{fig:uncertainty}d); the growth rate is the speed-limit question of Sec.~\ref{sec:quantum}. \lab{(a)--(c) proven; squeezing numerical}
+
+\paragraph{Entanglement does not defy entropy.} A maximally entangled pair has total entropy zero and local entropies $\ln d$ each. This is allowed (Araki--Lieb, $|S(A)-S(B)|\le S(AB)$) and it is how entropy appears locally in a closed quantum world: a subsystem of a pure, entangled universe looks thermal~\citep{PopescuShortWinter2006,Linden2009}. Fig.~\ref{fig:uncertainty}f follows one qubit of a $\QUeqL$-site chaotic Ising chain started in a product state. Its entanglement entropy rises to $\QUeqSloc$ nats on average at late times (close to the maximum, $\ln2=0.693$), its own time count peaks at $\QUeqLocPeak$ nats and then falls to $\QUeqLocEnd$ over $T=200$, while the whole chain's count rises to $\QUeqGlob$ nats, approaching its ceiling $H(E)=\QUeqHE$. Locally this is law L0, time stops at equilibrium; globally nothing is lost; Theorem~\ref{thm:memory}(iii) says exactly where the missing time went, into the entanglement. \lab{Established physics; numerical}
+
+\paragraph{No signal, no shared time outside the cone.} Entanglement cannot be used to communicate: whatever is done to $A$, the state of a distant $B$ is unchanged (no-signalling~\citep{GhirardiRiminiWeber1980}; 200 random channels on random entangled states change $\rho_B$ by at most $\QUnoSig$). Time inherits the restriction. Let a clock reading $\theta$ be written into region $A$ at $t=0$ by local unitaries $V_\theta$, from any common initial state, entangled with $B$ or not, and let the dynamics be generated by a local lattice Hamiltonian with Lieb--Robinson velocity $v$~\citep{LiebRobinson1972,Bravyi2006}.
+
+\begin{theorem}[Shared time stays in the cone]\label{thm:cone}
+If $\tfrac12\|\rho_B^{\theta}(t)-\rho_B^{\theta'}(t)\|_1\le\varepsilon(t)$ for all readings, which the Lieb--Robinson bound guarantees with $\varepsilon(t)\le C\,e^{-(d-v|t|)/\xi}$ at distance $d$, then the number of clock readings that region $B$ can tell apart obeys
+\begin{equation}
+\ln\NT^{\rm shared}(t)\ \le\ \varepsilon\ln(d_B-1)+h(\varepsilon)\qquad(\varepsilon\le1-1/d_B),\label{eq:cone}
+\end{equation}
+with $h$ the binary entropy. At $t=0$, $\varepsilon=0$ and $\NT^{\rm shared}=1$ for every initial state; in relativistic quantum field theory, microcausality makes $\varepsilon=0$ exactly outside the light cone.
+\end{theorem}
+\begin{proof}
+For $\|O_B\|\le1$, $\mathrm{tr}[\rho_B^\theta(t)O_B]-\mathrm{tr}[\rho_B(t)O_B]=\langle V_\theta^\dagger[\tau_t(O_B),V_\theta]\rangle$, bounded by the Lieb--Robinson commutator bound. The average state $\bar\rho_B$ is within $\varepsilon$ of each $\rho_B^\theta$ by convexity, and the Fannes--Audenaert inequality~\citep{Audenaert2007} bounds $S(\bar\rho_B)-S(\rho_B^\theta)$ for each $\theta$; averaging gives Eq.~\eqref{eq:cone}.
+\end{proof}
+
+In an XXZ chain of $\QUchain$ sites (anisotropy $0.5$, Néel background, 12 clock readings written as a phase on the first site) the shared count is zero to machine precision at $t=0$, spreads in a cone whose front ($10^{-3}$ nats) moves at $\QUfrontV\,J$, and never exceeds Eq.~\eqref{eq:cone} evaluated with the measured trace distances (Fig.~\ref{fig:uncertainty}e). Entanglement changes how much a signal can carry, not how fast: with a shared entangled pair, one transmitted qubit carries two bits~\citep{BennettWiesner1992}, so it can label four clock readings instead of two, and teleportation~\citep{Bennett1993} needs a classical message. There is no workaround to the light cone within quantum theory; there is a factor of two in what each signal can carry. \lab{Proven (a corollary of Lieb--Robinson and Fannes--Audenaert); established physics}
+
+\paragraph{What this answers.} Entropy gives a sharper uncertainty border than variance does, and for a lone observer nothing lies below it. Relative to an observer holding quantum memory, conditional entropy goes negative, the border drops by exactly $-S(A|B)$, and the number of instants the observer can count rises by exactly the same amount (Theorem~\ref{thm:memory}); with $N$ entangled qubits the count grows as $N$ rather than $\sqrt N$. None of it travels faster than light. Weak measurements~\citep{AharonovAlbertVaidman1988} and squeezing move uncertainty between observables or between moments; within the theory they do not remove it. \lab{Summary}
+
+\paragraph{A remark on one nat.} The smallest Wehrl entropy of any state, the entropy of its coarse-grained phase-space distribution, is exactly 1 nat, reached by coherent states~\citep{Lieb1978}. One nat is also the threshold at which an emergent phase becomes distinguishable in Sec.~\ref{sec:emergence}. I note the coincidence of scale; I have no mechanism linking them. \lab{Speculative}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig6_uncertainty.pdf}
+\caption{Entropy below the uncertainty border. (a) Entropic uncertainty of $\sigma_x,\sigma_z$ on Werner states: without memory (grey), with a quantum memory (blue), and the bound $\ln2+S(A|B)$ of Berta et al.\ (dashed). (b) Theorem~\ref{thm:memory} for a 4-level clock. Solid: a clock whose environment records overlap by $c$; read alone it tells $e^{H(E)-S(A)}$ instants (orange; dotted is the formula), with the purifying memory $e^{H(E)}$ (blue). Dashed: isotropic clock--memory states; the clock alone tells nothing, with the memory $\ln\NT$ rises to $\ln4$ while $H(E|B)$ falls to 0. (c) Instants over one period for $N$ qubits; dashed is the product-state bound~\eqref{eq:prodbound}. (d) Counts over a window $T$ for $N=32$. (e) Holevo count about a clock reading at site 0 of an XXZ chain, by distance and time; dots mark the front at $10^{-3}$ nats. (f) A qubit inside a chaotic Ising chain: its own count (orange) against that of the whole chain (blue; dotted is $H(E)$).}
+\label{fig:uncertainty}
+\end{figure}
