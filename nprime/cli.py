@@ -91,6 +91,13 @@ def main(argv=None):
     qp = sub.add_parser("quantity-paper", help="figures, numbers.tex and table.tex for the Q1 paper from its results.json")
     qp.add_argument("--results", default="docs/results/Q1_quantity_of_time.json")
     qp.add_argument("--out", default="docs/paper/quantity-of-time")
+    ip = sub.add_parser("instant-price", help="study Q1c: the entropy price of each distinguishable instant (frontier, optimal clocks, Landauer reset)")
+    ip.add_argument("--out", default="instant_price")
+    ip.add_argument("--quick", action="store_true", help="small grids (CI check)")
+    ip.add_argument("--paper", default=None, help="also write price_numbers.tex and figs/fig7_making.pdf into this paper folder")
+    me = sub.add_parser("maxent-primes", help="study ME1: are the primes a lowest-entropy structure? primes vs maximum-entropy sieve sequences")
+    me.add_argument("--out", default="maxent_primes")
+    me.add_argument("--quick", action="store_true")
     qc = sub.add_parser("clocks", help="study Q1 experiment: quantity of time in real clocks (caesium, GPS, quartz) and kinesin-1 MINFLUX data vs the TUR ceiling")
     qc.add_argument("--out", default="clocks")
     qc.add_argument("--quick", action="store_true", help="fewer bootstrap samples")
@@ -472,6 +479,16 @@ def main(argv=None):
     if args.cmd == "quantity-paper":
         from .paper_quantity import make as _qmake
         print(_qmake(args.results, args.out))
+        return
+    if args.cmd == "instant-price":
+        from .instant_price import run as _iprun, write_tex as _ipw
+        r = _iprun(args.out, quick=args.quick)
+        if args.paper:
+            print(_ipw(r, args.paper))
+        return
+    if args.cmd == "maxent-primes":
+        from .maxent_primes import run as _merun
+        _merun(args.out, quick=args.quick)
         return
     if args.cmd == "uncertainty":
         from .quantum_uncertainty import run as _urun

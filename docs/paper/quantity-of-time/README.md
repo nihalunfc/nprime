@@ -1,6 +1,6 @@
 # How much time is there? (study Q1, flagship paper)
 
-Nihal Vellaramkallingal Sulaiman. LaTeX source: `main.tex` (long version with supplement) and `short.tex` (4-page letter, revtex4-2), pdflatex, inline bibliographies. Current version: draft v1.3 (v1.0 first draft; v1.1 after the two-pass review in `docs/reviews/2026-12-08-quantity-of-time.md`; v1.2 added the second law; v1.3 combines all the sections below).
+Nihal Vellaramkallingal Sulaiman. LaTeX source: `main.tex` (long version with supplement) and `short.tex` (4-page letter, revtex4-2), pdflatex, inline bibliographies. Current version: draft v1.4 (v1.0 first draft; v1.1 after the two-pass review in `docs/reviews/2026-12-08-quantity-of-time.md`; v1.2 added the second law; v1.3 added the onset supplement; v1.4 combines all the sections below).
 
 Core study: `numbers.tex`, `table.tex` and `figs/fig1-4` come from
 
@@ -9,7 +9,7 @@ Core study: `numbers.tex`, `table.tex` and `figs/fig1-4` come from
 
 Committed results: `docs/results/Q1_quantity_of_time.json`.
 
-Sections added in v1.2 and v1.3, each with its own generator and committed results:
+Sections added in v1.2 to v1.4, each with its own generator and committed results:
 
 | Section | Files | Commands | Results |
 |---|---|---|---|
@@ -20,6 +20,7 @@ Sections added in v1.2 and v1.3, each with its own generator and committed resul
 | The prime clock (supplement: identity, unconditional bounds, rate) | `primeclock.tex`, `primeclock_numbers.tex`, `primeclock_table.tex`, `figs/fig5_clockrate.*` | `nprime primeclock --out pc/` (~15 min, 4 cores); `nprime primeclock-paper --results pc/results.json --out docs/paper/quantity-of-time` | `docs/results/Q1b_prime_clock_rate.json` (windows 1e18..1e30 reused from study T1c) |
 | Entropy below the uncertainty border | `uncertainty.tex`, `numbers_uncertainty.tex`, `figs/fig6_uncertainty.pdf` | `nprime uncertainty --out qu/` (~10 s); `nprime uncertainty-paper --results qu/results.json --out docs/paper/quantity-of-time` | `docs/results/QU_quantum_uncertainty.json` |
 | One-nat onset rule beyond the Gaussian case (supplement S4) | `onset_theorem.tex`, `numbers_onset.tex`, `figs/fig5_onset_theorem.*`; Lean identity `lean/NPrimeProofs/OnsetOneNat.lean` | `nprime onset-theorem --out q1o/` (~1 min); `nprime onset-theorem-paper --results q1o/results.json --out docs/paper/quantity-of-time` | `docs/results/Q1_onset_theorem.json` |
+| The price of making an instant | `making.tex`, `price_numbers.tex`, `figs/fig7_making.pdf` | `nprime instant-price --paper docs/paper/quantity-of-time` (~2.5 min) | `docs/results/Q1c_instant_price.json` |
 
 Suggested arXiv categories: cond-mat.stat-mech (primary), quant-ph, math.NT.
 
