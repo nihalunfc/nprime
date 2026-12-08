@@ -49,7 +49,7 @@ Order of area onsets (cortex vs thalamus vs hippocampus); recovery epoch where p
 
 Labels in the results: Pre-registered (pass/fail), Exploratory, Known (prior physiology), Unexpected.
 
-## Amendment A1 (after the first full run, 3:23 PM ET): two implementation fixes, no change of rule
+## Amendment A1 (after the first full run, 3:03 PM ET): two implementation fixes, no change of rule
 
 The first run showed two faults in the code, not in the plan. Both are fixed and every number in the results comes from the second run; the first run's verdict table is kept in the results file for comparison.
 
