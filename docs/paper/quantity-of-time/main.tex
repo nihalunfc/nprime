@@ -26,6 +26,7 @@
 
 \input{numbers.tex}
 \input{table.tex}
+\input{numbers_second_law.tex}
 \input{optclock_numbers.tex}
 \input{optclock_table.tex}
 
@@ -38,6 +39,7 @@
 
 \begin{abstract}
 Entropy counts distinguishable states. I propose that the quantity of time be counted the same way, as the number of instants a system can tell apart, $\NT=e^{I(t;X_t)}$, where $I$ is the information that the system's state $X_t$ carries about a uniformly chosen moment $t$ of its history (for a Page--Wootters history state, $e^{E}$, with $E$ the clock--universe entanglement). This turns ``how much time has passed'' into a computable number and gives a single scale on which my earlier entropic-time model, record-based time, emergence onsets and the primes can be compared. Four laws follow. (i) A system with no memory, or one in equilibrium, has $\NT=O(1)$ for ever; an unbiased counter tells about $\EqLimit$ instants apart however long it runs. (ii) A clock that only counts a fluctuating current has $\NT\simeq\sqrt{J^2T/4\pi D}\le\sqrt{\Sigma/4\pi\kB}$, where $\Sigma$ is the entropy produced: time grows as the square root of entropy. (iii) A clock that keeps records has $\NT=1+Np$ (quantum) or $(N{+}1)e^{-h(p)/p}$ (classical): time grows linearly with entropy, and the entropic-time law $S=\kB n\ln x$ is exactly $\NT-1=S/\kB\ln x$. (iv) The primes are a deterministic record clock with $\NT/\pi(N)\to e^{\gamma-1}$ (under Hardy--Littlewood), measured to $10^{30}$. They are not the optimal clock: a smooth Beurling system with the same counting function approaches $\NT/\pi=1$, $e^{\gamma-1}$ is shared by every maximum-entropy clock whatever its residue rules, and the primes' order, Kerr's deficit per gap, buys no time asymptotically, although spent on the time--order frontier, which I derive with its square-root law, it would raise the count by $\OCgainD\%$. Emergence is the same count at its first step: a phenomenon appears when one alternative becomes distinguishable, about one nat of relative entropy. This gives the onset rule $N^*\propto\varepsilon^{-(2\beta+\gamma)}$ (Curie--Weiss, exactly: $\CWkl$, with the twin test and the one-nat test equal up to a constant; percolation: $\PercSNR$), shows that the arrow of time is a $\SigmaArrow$-nat event at every bias, and that a counting clock gains half a bit about its direction about four times sooner, in entropy, than half a bit about the time (direction comes before duration), and shows that the arithmetic of the primes becomes visible within about two gaps (single gaps need about 64) through residue memory worth $\ln\frac{q}{q-1}$ nats per gap for each small prime $q$, against the single-gap entropy deficit $D=0.0696$ nats found by Kerr. All results are computed exactly or verified by a second independent method; each is labelled proven, conditional, numerical or speculative.
+Version 1.2 adds a second law for time: the number of distinguishable instants in a stretch of history of fixed length can only fall under autonomous Markov dynamics, every lost instant is paid for in entropy production (the loss rate equals the mean entropy production minus that of the averaged state), the accumulated time information $(N{+}1)\ln\NT$ never decreases as the history grows, and local clocks combine sub-multiplicatively: $n$ identical counters give $\sqrt n$ times the instants of one, while the whole can keep time that no part shows.
 \end{abstract}
 
 \section{The question}
@@ -152,6 +154,8 @@ the second by Mertens' theorem. Only the single-gap part of $r_q$, of order $q^{
 \label{fig:primes}
 \end{figure}
 
+\input{secondlaw.tex}
+
 \input{optclock.tex}
 
 \section{Discussion}
@@ -161,6 +165,8 @@ the second by Mertens' theorem. Only the single-gap part of $r_q$, of order $q^{
 \paragraph{A cosmological remark.} For a de Sitter horizon the Gibbons--Hawking entropy is $S_{\rm dS}=3\pi/\Lambda L_P^2=10^{\logS}$~\citep{GibbonsHawking1977}, using the value of $\Lambda L_P^2$ from my fits to DESI, Pantheon+ and Planck data~\citep{Sulaiman2026h}. The number of Planck times in a de Sitter Hubble time is exactly $\sqrt{S_{\rm dS}/\pi}\approx1.0\times10^{61}$, the square-root relation of law L1, and the number of records the horizon could hold, one per bit, is $S_{\rm dS}/\ln2\approx4.6\times10^{122}$, the linear relation of L2. The first is the holographic scaling of area with time squared, not evidence for either law, and I state it only as an observation. \lab{Speculative}
 
 \paragraph{What is new and what is not.} Known ingredients: Boltzmann's count, the Page--Wootters construction~\citep{PageWootters1983}, the Clarke--Barron asymptotics, the uncertainty relations, bounds on the precision of time estimates from stochastic clocks~\citep{Erker2017,Pearson2021,Meier2023,Prech2025}, the entropy-production form of the arrow~\citep{Kawai2007,Roldan2015}, Gallagher's theorem, Mertens' theorem and Kerr's $D$. Related: the fidelity and Fisher-information approaches to phase transitions~\citep{Zanardi2006,Prokopenko2011}. New, as far as I have found: counting time as $e^{I(t;X_t)}$ and the resulting hierarchy (L0--L2) with its explicit constants $\EqLimit$, $1/\sqrt{4\pi}$ and $e^{-h(p)/p}$; the reading of the entropic-time law as the record law; the direction-before-duration comparison on matched information; the identification of the onset rule with one nat of twin relative entropy, tested exactly; the primes as a record clock with limit $e^{\gamma-1}$; and the residue budget showing that single-gap entropy sees only a vanishing fraction of the primes' order.
+
+\paragraph{Is there a second law for time?} Yes, in two exact forms, and no in the naive one. The accumulated time information of a history never decreases, and grows by exactly the information that tells the present from the past. The number of distinguishable instants in a stretch of fixed duration never increases under autonomous dynamics, and its loss is a part of the entropy produced. The count itself can rise or fall, as the primes show at every gap. Unlike entropy, the quantity of time is not extensive: a universe of many local clocks has the time of its best combined clock, not the product of theirs (Sec.~\ref{sec:second}; the price identity is mismatch cost~\citep{KolchinskyWolpert2017} applied to a history).
 
 \paragraph{Limitations.} Law L1 is asymptotic, assumes a single current with Gaussian fluctuations, and its bounds hold for the growth law, not for every finite history. L2 assumes ordered registers that are blank until written. The onset derivation is Gaussian and heuristic; the confirmations are numerical. The prime limits are conditional on the Hardy--Littlewood conjecture. The prime windows are exact below $2^{64}$ and use the strong BPSW test above it.
 
@@ -200,6 +206,9 @@ Computations, analysis and the preparation of this manuscript were assisted by C
 \bibitem{Pearson2021} A.~N.~Pearson, Y.~Guryanova, P.~Erker, E.~A.~Laird, G.~A.~D.~Briggs, M.~Huber and N.~Ares, Measuring the thermodynamic cost of timekeeping, Phys.\ Rev.\ X \textbf{11}, 021029 (2021).
 \bibitem{Meier2023} F.~Meier, E.~Schwarzhans, P.~Erker and M.~Huber, Fundamental accuracy--resolution trade-off for timekeeping devices, Phys.\ Rev.\ Lett.\ \textbf{131}, 220201 (2023).
 \bibitem{Prech2025} K.~Prech, G.~T.~Landi, F.~Meier, N.~Nurgalieva, P.~P.~Potts, R.~Silva and M.~T.~Mitchison, Optimal time estimation and the clock uncertainty relation for stochastic processes, Phys.\ Rev.\ X (2025), arXiv:2406.19450.
+\bibitem{Schnakenberg1976} J.~Schnakenberg, Network theory of microscopic and macroscopic behavior of master equation systems, Rev.\ Mod.\ Phys.\ \textbf{48}, 571 (1976).
+\bibitem{KolchinskyWolpert2017} A.~Kolchinsky and D.~H.~Wolpert, Dependence of dissipation on the initial distribution over states, J.\ Stat.\ Mech.\ (2017) 083202.
+\bibitem{CoverThomas2006} T.~M.~Cover and J.~A.~Thomas, \emph{Elements of Information Theory}, 2nd ed.\ (Wiley, 2006).
 \bibitem{Granville1995} A.~Granville, Harald Cram\'er and the distribution of prime numbers, Scand.\ Actuar.\ J.\ \textbf{1995}, 12 (1995).
 \bibitem{Hawkins1958} D.~Hawkins, The random sieve, Math.\ Mag.\ \textbf{31}, 1 (1958).
 \bibitem{Gardiner1956} V.~Gardiner, R.~Lazarus, N.~Metropolis and S.~Ulam, On certain sequences of integers defined by sieves, Math.\ Mag.\ \textbf{29}, 117 (1956).
@@ -265,6 +274,8 @@ For the unbiased counter, $K_t$ has mean 0 and variance $At/T$; in the continuum
 \caption{The primes as a clock. $\NT$ from Eq.~(\ref{eq:primeclock}), exact for all primes to $N$; $\E[S\ln S]$ in windows, with the geometric and first-order Hardy--Littlewood laws of the same mean.}
 \TableClock
 \end{table}
+
+\input{secondlaw_supp.tex}
 
 \section{Optimal clock}
 \paragraph{Sequences.} All sequences up to $N$: primes (segmented sieve); Cram\'er, $n\ge3$ kept with probability $1/\ln n$; Cram\'er with parity, odd $n$ with probability $2/\ln n$; Granville's model, $n$ prime to $P=30030$ with probability $\min(1,P/\varphi(P)\ln n)$; Hawkins' sieve, each survivor $P_k$ removing every later survivor with probability $1/P_k$ (geometric skipping); lucky and ludic numbers by exact deletion with a Fenwick tree (checked against OEIS A000959 and A003309; computed to $10^7$); Beurling $\mathrm{li}^{-1}(k)$ (real) and the greedy admissible set. Five seeds for random sequences. Frontier: Gibbs law solved by nested bisection on the even lattice to $30L$ (or $80\mu$); continuum quantities on a logarithmic grid of $4\times10^5$ points, checked against $1-\gamma$ and $\pi^2/3-3$ to $10^{-9}$. Code: \texttt{nprime optclock}, results \texttt{docs/results/Q1\_optimal\_clock.json}.
