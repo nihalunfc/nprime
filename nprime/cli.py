@@ -132,6 +132,10 @@ def main(argv=None):
     pcl.add_argument("--quick", action="store_true")
     pcl.add_argument("--N", type=_num, default=None, help="whole-history limit (default 1e12; quick 1e8)")
     pcl.add_argument("--whole-json", default=None, help="reuse a saved whole-history pass")
+    pck = sub.add_parser("primeclock-check", help="study Q1e: check the registered prime-clock forecasts at 1e12 and 1e13, rate toward e^(gamma-1)")
+    pck.add_argument("--out", default="primeclock-check")
+    pck.add_argument("--upto", type=_num, default=1e13, help="whole-history limit (1e13 ~2 h on 4 cores)")
+    pck.add_argument("--whole", default=None, help="reuse a saved whole-history pass (JSON)")
     pcf = sub.add_parser("primeclock-paper", help="figure and numbers for the prime-clock rate section of the Q1 paper")
     pcf.add_argument("--results", default="docs/results/Q1b_prime_clock_rate.json")
     pcf.add_argument("--out", default="docs/paper/quantity-of-time")
@@ -545,6 +549,12 @@ def main(argv=None):
         from .primeclock import run as _pcrun
         r = _pcrun(args.out, quick=args.quick, N=args.N, whole_json=args.whole_json)
         print(f"done in {r['seconds']:.0f} s -> {args.out}/results.json")
+        return
+    if args.cmd == "primeclock-check":
+        from .primeclock_check import run as _pckrun
+        r = _pckrun(args.out, upto=args.upto, whole_json=args.whole)
+        import json as _json
+        print(_json.dumps(r["checks"], indent=1))
         return
     if args.cmd == "primeclock-paper":
         from .paper_primeclock import make as _pcmake
