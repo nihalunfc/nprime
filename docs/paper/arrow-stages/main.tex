@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{hypothesis}{Hypothesis}
+
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+
+\input{numbers.tex}
+
+\title{Does the arrow of time emerge in stages?\\[4pt]\large One entropy budget from molecules to organisms: a ledger theorem, level-by-level onsets, and kinesin, \emph{E.~coli} and human heartbeat data}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (Draft v1.0, study G5)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Living matter keeps time at many levels at once: molecules react, motors step, chemical networks oscillate, cells divide and hearts beat. I ask whether the arrow of time appears level by level, where each level's arrow switches on, and whether the levels draw on a single information budget, as the hierarchy theorem of my emergence paper requires for collective order. The arrow of a level is the relative entropy between the forward and the time-reversed path of that level's observable; its onset is where this reaches one nat (the emergence threshold) or $\ArrowNinety$ nats (a 90\,\% correct verdict on the direction of the film). Four results. (i) \emph{Ledger} \lab{Proven}: for nested coarse-grainings the arrow splits exactly into the arrow seen at the top plus a non-negative arrow hidden at each level below. Going up a level never creates arrow, it only loses it. In an exactly solvable six-state motor the loss is checked by enumerating every observed path: the rate falls from $\LedEdges$ (reactions resolved) to $\LedStatesC$ (states), $\LedPos$ (position) and $\approx0$ (a binary readout), and the onset moves from $\OnStatesNinety$ to $\OnPosNinety$ frames. (ii) \emph{Where the arrow lives} \lab{Proven, Model}: any single linear readout of a stationary Gaussian process is time-reversible, so in a linear chemical network the whole arrow is collective, carried only by the joint motion of two or more species; a damped noisy rotation carries $4\pi\omega/\gamma$ nats per cycle. In coupled noisy oscillators the collective phase carries the whole budget at every coupling; synchrony does not create arrow but copies it into every cell (redundancy rising from 1 to about $N$ above $K_c=2D$; $\KurTopRed$ measured for $\KurN$ cells). (iii) \emph{The rhythm arrow of a cycle} is $a=2/r$ nats per cycle, $r$ the long-run randomness; the thermodynamic uncertainty relation makes it a lower bound on entropy production, and a cited theorem gives $a\le 2n\tanh(A/2n)$ for $n$ states and affinity $A$ (checked on $\RingTrials$ random rings). (iv) \emph{Data}. Kinesin-1 steps carry $\KinALo$--$\KinAHi$ nats per step ($\KinFracLo$--$\KinFracHi$ of one ATP) and need $\KinOnLo$--$\KinOnHi$ steps for a 90\,\% arrow. \emph{E.~coli} division cycles ($\EcCycles$ cycles in $\EcLin$ mother-machine lineages, 8 conditions) carry $\EcALo$--$\EcAHi$ nats per cycle and reach the 90\,\% arrow within $\EcOnCLo$--$\EcOnCHi$\,\% of a cycle; over 8 generations they carry up to $\EcGainHi$ times more than the same cycles shuffled, a collective arrow beyond the parts that is significant in $\EcSigEight$ of 8 sets. Human heartbeats ($\HeN$ subjects, 24\,h each) carry a median $\HeA$ nats per beat over the day and $\HeLocal$ beat to beat, yet the arrow accumulated over $\HeNmax$ beats is only $\HeAcc$ nats against $\HeAccNull$ for the shuffled beats: a controlled oscillator spends its rhythm. Answer: there is one budget, and every level obeys it by a wide margin (visible share $\sim10^{-1}$ at the motor, $\EcFrac$ at the cell, $\HeFrac$ at the organism). The arrow is not created level by level, but it is re-expressed level by level in a new collective variable, with its own onset, and in three distinct regimes (renewal, error-corrected, controlled).
+\end{abstract}
+
+\section{The question}
+
+The flagship paper of this project~\citep{Sulaiman2026q} found that the arrow of time is a fixed-size event: a 90\,\% correct verdict on the direction of a film needs $\Sigma^\ast=2\Phi^{-1}(0.9)^2=\ArrowNinety$ nats of relative entropy between the forward and the reversed film, whatever the bias. The emergence paper~\citep{Sulaiman2026em} defined a property as emergent when it carries at least one nat beyond the shuffled parts, and proved that the levels of a hierarchy share one information budget: the per-node budgets sum to the total correlation. Here I apply both results to the arrow itself, at the levels where biology keeps time: molecules, molecular motors and chemical networks, cells, and organisms.
+
+Three questions. Does the arrow appear level by level, the way order does in a hierarchy of magnets? Where does each level's arrow switch on? Do the levels share one budget? The answer uses exact theory, models with known ground truth, and three public data sets. Labels: \lab{Proven} is a mathematical theorem, \lab{Established} is accepted physics, \lab{Model} is a result inside a stated model, \lab{Data} is a measurement on public data, and \lab{Interpretation} has no test yet.
+
+\paragraph{Prior work.} The identification of the arrow with the relative entropy between forward and backward paths is due to Kawai, Parrondo and Van den Broeck~\citep{Kawai2007}; that coarse-graining can only lower it was shown by Gomez-Marin, Parrondo and Van den Broeck~\citep{GomezMarin2008} and analysed by Esposito~\citep{Esposito2012}. Estimators of irreversibility from partial data include Roldán and Parrondo~\citep{Roldan2010}, Martínez et al.~\citep{Martinez2019} and Skinner and Dunkel~\citep{Skinner2021}, and the sequential decision time of the arrow is due to Roldán et al.~\citep{Roldan2015}. Broken detailed balance at mesoscopic scales in living systems was shown by Battle et al.~\citep{Battle2016}, and the decomposition of irreversibility into contributions of single units and their interactions by Lynn et al.~\citep{Lynn2021,Lynn2022}, whose work is the closest predecessor of Sec.~\ref{sec:parts}. The thermodynamic uncertainty relation (TUR) is due to Barato and Seifert~\citep{Barato2015} and was proven by Gingrich et al.~\citep{Gingrich2016}; its affinity- and topology-dependent form used in Sec.~\ref{sec:cycle} is due to Pietzonka, Barato and Seifert~\citep{Pietzonka2016}, and the randomness parameter of motors to Schnitzer and Block~\citep{Schnitzer1995}. The cost of accurate biochemical oscillations was studied by Cao et al.~\citep{Cao2015} and Marsland, Cui and Horowitz~\citep{Marsland2019}, who found real oscillators far from the TUR bound. My contribution is the combination: one ledger across levels, a common onset measure, the parts--whole test of the emergence paper applied to the arrow, and its application to motor, cell and organism data with the same estimator.
+
+\section{Definitions}\label{sec:def}
+
+\begin{definition}[Arrow of a level]\label{def:arrow}
+Let $X$ be a stationary process and $Y_k=f_k(X)$ the observable of level $k$, with $f_{k+1}=g_k\circ f_k$ (nested levels) and each $f_k$ commuting with time reversal (true for instantaneous functions of even variables, and for sampling at fixed times). For a window of length $\tau$, the \emph{arrow of level $k$} is $A_k(\tau)=\KL\big(P[Y_k(0{:}\tau)]\,\big\|\,P[\Theta Y_k(0{:}\tau)]\big)$, $\Theta$ the reversal of the path. Its \emph{onsets} are $\tau_k^{(1)}$, where $A_k=1$ nat, and $\tau_k^\ast$, where $A_k=\ArrowNinety$ nats.
+\end{definition}
+
+For a Markov system observed in full, $A_0(\tau)$ is the entropy produced in $\tau$ (in units of $\kB$)~\citep{Kawai2007}. For a level whose observable is a cycle counter, a second, coarser description is the one most data allow:
+
+\begin{definition}[Rhythm arrow]\label{def:rhythm}
+Let a level complete cycles of mean period $T$, and let $r(n)=\mathrm{Var}(\sum_{i=1}^n T_i)/(nT^2)$ be the randomness of $n$ consecutive cycles (correlations included). At the scale of $n$ cycles the counter is a drift--diffusion, and its forward and reversed versions differ by $A(n)=2n/r(n)$ nats. The \emph{rhythm arrow per cycle} is $a=\lim_n 2/r(n)$ when the limit exists.
+\end{definition}
+
+For a drift--diffusion $dx=v\,dt+\sqrt{2D}\,dW$, the relative entropy rate between the forward and the reversed path measures (drifts $\pm v$) is $(2v)^2/4D=v^2/D$, which is exactly the TUR value; per cycle it is $2/r$. So $a$ is (1) the exact arrow of the level's Gaussian description, (2) a lower bound on the entropy produced per cycle by the TUR~\citep{Barato2015,Gingrich2016}, and (3) the number of nats per cycle that the timing alone can give to a direction test. Onsets shorter than one cycle are formal values of this cycle-scale description; they mean that the direction is decided within the first cycle. The rhythm arrow is a lower bound on the arrow of the observable itself, which may also show irreversibility in waveforms or in the order of discrete events. A strictly one-way counter, such as divisions, which are never seen to reverse, makes the full path arrow infinite for any data set. This is why $a$, and not the full path arrow, is the quantity that can be compared across levels.
+
+\section{The ledger}\label{sec:ledger}
+
+\begin{theorem}[Arrow ledger]\label{thm:ledger}
+For nested levels $0,1,\dots,K$ (Definition~\ref{def:arrow}) and every window $\tau$,
+\begin{equation}
+A_0(\tau)=A_K(\tau)+\sum_{k=0}^{K-1}H_k(\tau),\qquad H_k(\tau)=\mathbb E\Big[\KL\big(P[Y_k\mid Y_{k+1}]\,\big\|\,P^{\Theta}[Y_k\mid Y_{k+1}]\big)\Big]\ge0,
+\label{eq:ledger}
+\end{equation}
+where $P^\Theta$ is the law of the reversed path and the expectation is over the forward $Y_{k+1}$. In particular $A_0\ge A_1\ge\dots\ge A_K$, every onset can only come later at a higher level ($\tau_{k+1}^\ast\ge\tau_k^\ast$), and the arrow seen at any level is at most the entropy produced. \lab{Proven}
+\end{theorem}
+
+\begin{proof}
+Since $f_{k+1}=g_k\circ f_k$ and $f_k$ commutes with $\Theta$, the reversed law of $Y_{k+1}$ is the image of the reversed law of $Y_k$ under $g_k$. The chain rule of relative entropy for the pair $(Y_k,Y_{k+1}=g_k(Y_k))$ gives $A_k=A_{k+1}+H_k$, and $H_k\ge0$ by Gibbs' inequality. Summing over $k$ gives Eq.~\eqref{eq:ledger}. The bound by the entropy produced is $A_0$ itself when level 0 is the full Markov description~\citep{Kawai2007}.
+\end{proof}
+
+The theorem is the arrow's version of the nat ledger of the emergence paper: one budget, split exactly between what each level shows and what it hides. It also answers the first question in its strict form: \emph{the arrow is never created by going up a level}. Whatever arrow a cell shows was already present, and larger, in its molecules.
+
+\paragraph{A six-state motor.} To see the ledger with no estimation error, I use a motor with three positions on a ring and two chemical states (ATP bound or not), with a productive cycle of affinity $\Delta\mu-F\ell=5$ and a futile hydrolysis edge of affinity $\Delta\mu=6$, sampled every $\Delta t=0.5$ (code: \texttt{motor\_model}). For each readout I enumerate every observed path of length $n$ and compute $A(n)$ exactly with the forward algorithm (up to $3^{11}$ and $2^{17}$ paths). The full state chain gives $A(n)=(n-1)\sigma$ to $\LedExact$. Fig.~\ref{fig:ledger}a,b shows the ledger: $\LedEdges$ nats per unit time when every reaction is identified, $\LedStatesC$ when only states are seen (the futile edge is merged with the chemical step), $\LedStatesD$ when states are sampled, $\LedPos$ for the position alone, and $\LedBin$ per step for a binary readout (``is the motor at site 0?''), which by the symmetry of the ring keeps almost nothing. The 90\,\% onset moves from $\OnStatesNinety$ frames (states) to $\OnPosNinety$ frames (position), and the one-nat point from $\OnStatesOne$ to $\OnPosOne$. \lab{Model, exact}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{figs/g5_ledger.pdf}
+\caption{(a) Exact path arrow $A(n)$ of one six-state motor seen through three nested readouts; dashed: 90\,\% arrow, dotted: one nat. (b) The ledger: arrow per unit time from the reactions (the entropy produced) down to a binary readout. (c) Rhythm arrow per cycle $a=J/D$ of 400 random and 25 uniform unicyclic rings against the bound $2n\tanh(A/2n)$; uniform rings lie on it.}
+\label{fig:ledger}
+\end{figure}
+
+\section{Where the arrow lives: parts and whole}\label{sec:parts}
+
+The emergence paper measures what a whole carries beyond its shuffled parts. For the arrow the natural null is the same parts made independent, whose arrows simply add. A whole can then carry more arrow than its parts (synergy), the same (independence), or less (redundancy).
+
+\begin{proposition}[No arrow in one linear readout]\label{prop:scalar}
+Every stationary scalar Gaussian process is time-reversible, because its law is fixed by its autocovariance $c(t)=c(-t)$~\citep{Weiss1975}. Hence in any linear (or linear-noise) network, every single linear readout has $A\equiv0$, and the whole arrow is carried by the joint motion of at least two variables. \lab{Proven}
+\end{proposition}
+
+For a linear network $dx=-Bx\,dt+\sqrt{2D}\,dW$ with stationary covariance $C$ ($BC+CB^\top=2D$), the arrow rate is $\sigma=\mathrm{tr}\big[(BC-D)^\top D^{-1}(BC-D)C^{-1}\big]$, and for any projection $y=Px$ it follows from the spectral density $S(\omega)$ by $\frac1{4\pi}\int[\mathrm{tr}(S^{-\top}S)-d-\ln\det(S^{-\top}S)]\,d\omega$, since the reversed process has density $S(\omega)^\top$. For a damped noisy rotation (frequency $\omega$, damping $\gamma$, the linearisation of a chemical oscillator below its Hopf bifurcation) both give $2\omega^2/\gamma$ (spectral $\RotSpec$ against closed form $\RotClosed$ for the case computed), that is $4\pi\omega/\gamma$ nats per cycle, independent of the number of molecules. A network's arrow switches on per cycle at $\omega/\gamma=\QOne$ (one nat) and is decisive within one cycle at $\omega/\gamma=\QNinety$: any visibly oscillating network has a collective arrow. \lab{Proven, Model}
+
+Three such modules with different frequencies (Fig.~\ref{fig:parts}a): uncoupled, the whole equals the sum of the modules (difference $\ModSynZero$), and the summed pair (the collective variable) carries $\ModCollZero$ of it. With strong coupling the modules become redundant (sum of parts $\ModRedTen\times$ the whole) and the collective pair carries $\ModCollTen$ of the whole. Every single species carries exactly zero at every coupling. \lab{Model, exact}
+
+\paragraph{Cells into tissue.} For $N$ noisy phase oscillators $d\phi_i=\omega_i\,dt+\frac KN\sum_j\sin(\phi_j-\phi_i)\,dt+\sqrt{2D}\,dW_i$ the coupling terms cancel in the sum, so the mean phase obeys $d\bar\phi=\bar\omega\,dt+\sqrt{2D/N}\,dW$ \emph{at every coupling}, with arrow $N\bar\omega^2/D$ per unit time. For identical cells this equals the entropy produced by the whole tissue, $N\omega v/D$ with $v=\omega$ (the coupling is conservative). So the collective phase always carries the whole budget, and coupling only decides whether single cells carry it too. Simulations with $N=\KurN$ and $\omega^2/D$ set so that a lone cell carries $\KurSingle$ nats per cycle (motor-like) show the single-cell arrow rising from $\KurSingle$ to $\KurTopSingle$ nats per cycle, the redundancy $D/D_i$ from 1 to about $N$ ($\KurTwoRed$ at $K=2K_c$, $\KurTopRed$ at $5K_c$, the excess over $N$ being estimation error), with the transition at the synchronisation threshold $K_c=2D$~\citep{Sakaguchi1988,Strogatz1991}; a single cell becomes decisive within one cycle at $K=\KurDecisive\,K_c$ (Fig.~\ref{fig:parts}b). With a 30\,\% spread of frequencies, the collective phase captures $\KurCapLow$ of the budget below locking and $\KurCapHigh$ above it: synchrony makes the tissue's arrow lossless. The biological signature of this regime is a precision that grows with the number of coupled cells, which is what Clay and DeHaan found in clusters of embryonic heart cells (coefficient of variation of the beat interval $\propto N^{-1/2}$, i.e.\ $a\propto N$)~\citep{Clay1979}, and what Herzog et al.\ described as a reliable circadian clock built from less reliable neurons~\citep{Herzog2004}. \lab{Proven (identity), Model (simulation)}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.94\textwidth]{figs/g5_parts.pdf}
+\caption{(a) Exact arrow of three linear chemical oscillators: whole, sum of modules, collective pair; every single species carries zero (Prop.~\ref{prop:scalar}). (b) $\KurN$ noisy coupled cells: the rhythm arrow of one cell's own phase rises from its lone value to the whole tissue's budget above $K_c=2D$.}
+\label{fig:parts}
+\end{figure}
+
+\section{The rhythm arrow of a cycle}\label{sec:cycle}
+
+\begin{proposition}[Cycle bound, from~\citep{Pietzonka2016}]\label{prop:cycle}
+For the cycle counter of a unicyclic network with $n$ states and affinity $A$ per cycle, $a\le 2n\tanh(A/2n)\le\min(A,2n)$, with equality for a uniform ring. \lab{Proven~\citep{Pietzonka2016}}
+\end{proposition}
+
+This is the second-order expansion, at zero counting field, of the bound proven by Pietzonka, Barato and Seifert~\citep{Pietzonka2016} (conjectured in~\citep{Barato2015}), using $\sigma=JA$ for a unicyclic network; for multicyclic networks their bound involves the smallest $A/n$ over cycles and the TUR $a\le\sigma T$ still holds. I checked it on $\RingTrials$ random unicyclic rings with 2--10 states and log-normal rates, computing $J$ and $D$ exactly by perturbation of the tilted generator: the largest ratio $a/[2n\tanh(A/2n)]$ is $1$ to within $10^{-9}$, reached by uniform rings (Fig.~\ref{fig:ledger}c). Read backwards within a unicyclic description, a measured $a$ certifies at least $a/2$ states per cycle and at least $a$ nats of driving per cycle. Energy alone cannot buy rhythm: with few states, the rhythm arrow saturates at $2n$ whatever the budget.
+
+\begin{proposition}[Pooling]\label{prop:pool}
+If a cycle is the sum of independent sub-steps with means $\mu_i$ and variances $s_i^2$, then $a=2(\sum\mu_i)^2/\sum s_i^2\le\sum_i 2\mu_i^2/s_i^2=\sum_i a_i$ (Cauchy--Schwarz), with equality iff $\mu_i/s_i^2$ is the same for every sub-step. For $N$ identical cells in parallel, the tissue's collective arrow is $\sum_i a_i$ (Sec.~\ref{sec:parts}). Correlated sub-steps can break the inequality. \lab{Proven}
+\end{proposition}
+
+Proposition~\ref{prop:pool} is the arrow's analogue of the hierarchy budget of~\citep{Sulaiman2026em}: independent parts pool their rhythm at best additively. Its failure is the signature of a collective arrow in the sense of the emergence paper: more than the shuffled parts, which needs correlations between them. This is what the cell data show.
+
+\section{Data: motor, cell, organism}\label{sec:data}
+
+The same estimator (Definition~\ref{def:rhythm}) is applied to three public data sets. Correlations between consecutive cycles are included; the shuffle null pools all cycles of a data set, permutes them, and cuts them back into sequences of the same lengths.
+
+\paragraph{Motor: kinesin-1.} MINFLUX step tables of Wolff et al.~\citep{Wolff2023} (12 construct $\times$ [ATP] conditions with ATP, analysed in~\citep{Sulaiman2026q}). The rhythm arrow is $\KinALo$--$\KinAHi$ nats per 8\,nm step, $\KinFracLo$--$\KinFracHi$ of the $\approx20\,\kB T$ of one ATP~\citep{Milo2015}. The direction arrow of the step sequence, $(p-q)\ln(p/q)$ with $q$ the fraction of back steps, is $\KinDLo$--$\KinDHi$ nats per step. A 90\,\% rhythm arrow needs $\KinOnLo$--$\KinOnHi$ steps: at the motor level the arrow is weak per cycle, and $a<2n$ for small $n$ is consistent with the few rate-limiting steps known for kinesin~\citep{Schnitzer1995}. The counter is close to renewal, and its arrow grows linearly with the steps observed. \lab{Data}
+
+\paragraph{Cell: \emph{E.~coli} division cycles.} Mother-cell lineages from the Jun lab's public repository~\citep{JunData}: Taheri-Araghi et al.~\citep{Taheri2015} (7 media) and Si et al.~\citep{Si2019}, $\EcCycles$ cycles in $\EcLin$ lineages. Consecutive generation times are anticorrelated (lag-1 correlation $\EcLagLo$ to $\EcLagHi$), the known footprint of size homeostasis. One cycle alone carries $\EcRLo$--$\EcRHi$ nats ($2/\mathrm{CV}^2$); with the correlations, the long-run rhythm arrow is $\EcALo$--$\EcAHi$ nats per cycle (Table~\ref{tab:levels}), and a 90\,\% arrow is reached in $\EcOnLo$--$\EcOnHi$ minutes, $\EcOnCLo$--$\EcOnCHi$\,\% of one cycle. Over 8 generations the lineages carry $\EcGainLo$--$\EcGainHi$ times the arrow of the same cycles shuffled; the excess is above the 99.5th percentile of 200 shuffles in $\EcSigEight$ of 8 sets (all but sorbitol, where lag 2 and 3 correlations are positive). In the strongest set ($\EcBestSet$) 8 generations carry $\EcBestReal$ nats against $\EcBestNull$ shuffled: $\EcBestColl$ nats of collective arrow, far beyond the one-nat threshold of emergence. This is the clearest case found here of an arrow that the whole has and the parts do not: size control acts as error correction, and the division clock keeps time better over many generations than any single cycle suggests. The budget is about $2.7\times10^{10}$ ATP per cell~\citep{Lynch2017}, so the visible share is at most $\EcFrac$. \lab{Data}
+
+\paragraph{Organism: the human heartbeat.} Beat annotations of the PhysioNet Normal Sinus Rhythm RR Interval Database~\citep{Goldberger2000} (nsr2db, $\HeN$ subjects, about 24\,h each, intervals outside 0.3--2\,s removed). Over the whole day one beat carries a median $\HeA$ nats ($\HeALo$--$\HeAHi$, 10th--90th percentile; CV $\HeCV$ of the beat interval, mean $\HeT$\,s); beat to beat (successive differences) it carries $\HeLocal$ ($\HeLocalLo$--$\HeLocalHi$). A 90\,\% arrow is reached well within one beat (formal value $\approx\HeOn$\,ms). But the arrow does not accumulate: over $\HeNmax$ beats it reaches only $\HeAcc$ nats, against $\HeAccNull$ for the same beats shuffled, and the per-beat value at that scale falls to $\HeDay$. The rate of the heart is set from above, by the autonomic control that follows the body's demands, and its long-range correlations are well known~\citep{Peng1995}. The organism-level oscillator spends its rhythm on control rather than on timekeeping. Its budget is about $100$\,W at $310$\,K~\citep{Milo2015}, so the visible share is $\HeFrac$. \lab{Data}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.2cm} c c >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Level & System & arrow/cycle (nats) & budget/cycle ($\kB T$) & 90\,\% onset & accumulation\\
+\midrule
+molecule & one ATP hydrolysis, reactions seen & $\le20$ & $\approx20$ & $<1$ event & --\\
+motor & kinesin-1, 12 conditions & $\KinALo$--$\KinAHi$ & $\approx20$ & $\KinOnLo$--$\KinOnHi$ steps & renewal (linear)\\
+network & linear chemical oscillator (model) & $4\pi\omega/\gamma$ & model & $<1$ cycle if $\omega/\gamma>\QNinety$ & only in correlations\\
+cell & \emph{E.~coli}, 8 conditions & $\EcALo$--$\EcAHi$ & $\approx5\times10^{11}$ & $\EcOnCLo$--$\EcOnCHi$\,\% of a cycle & error-corrected (super-linear)\\
+tissue & coupled cells (model) & up to $N\times$ one cell & $N\times$ one cell & $<1$ cycle above $K_c$ & redundant copies\\
+organism & human heart, 54 subjects & $\HeALo$--$\HeAHi$ & $\approx2\times10^{22}$ & $\approx\HeOn$\,ms & controlled (saturates)\\
+\bottomrule
+\end{tabularx}
+\caption{The arrow level by level. Arrow per cycle: rhythm arrow $a$ (molecule: reaction resolved; heart: over the day, $\HeLocal$ beat to beat). Budget: free energy dissipated per cycle (literature values, order of magnitude).}
+\label{tab:levels}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.96\textwidth]{figs/g5_data.pdf}
+\caption{(a) Rhythm arrow accumulated over $n$ cycles: kinesin grows linearly (renewal), \emph{E.~coli} lineages grow faster than their shuffled cycles (error correction), the heart saturates far below its shuffled beats (control). Dashed: 90\,\% arrow. (b) Arrow per cycle against energy budget per cycle; the line is the ledger bound. Every level obeys it, with a share that falls from $10^{-1}$ to $10^{-21}$.}
+\label{fig:data}
+\end{figure}
+
+\section{Verdicts}\label{sec:verdict}
+
+\begin{hypothesis}[H1, one budget]
+All levels draw on one entropy budget. \textbf{Supported, and proven.} Theorem~\ref{thm:ledger} makes it exact, the motor model shows it with no estimation error, and every measured level lies below the ledger line by a factor of $\sim10$ (motor) to $10^{21}$ (organism) (Fig.~\ref{fig:data}b).
+\end{hypothesis}
+
+\begin{hypothesis}[H2, the arrow is created level by level]
+\textbf{Rejected in the strict sense, supported in a weaker one.} Coarse-graining never creates arrow (Theorem~\ref{thm:ledger}). But each level re-expresses the arrow in a new collective variable that the level below does not have (a network's rotation, a lineage's division clock, a tissue's mean phase), and per cycle of its own the arrow grows from about one nat (motor) to tens or hundreds (cell, organism).
+\end{hypothesis}
+
+\begin{hypothesis}[H3, the whole has at most the arrow of its parts]
+\textbf{True for independent parts, false with feedback.} Proposition~\ref{prop:pool} holds for independent sub-steps, and coupling of identical cells reaches it with equality by copying. \emph{E.~coli} lineages break it in 7 of 8 sets by up to $\EcGainHi\times$: an emergent, collective arrow in the sense of~\citep{Sulaiman2026em}. The heart sits far below it: over $\HeNmax$ beats the whole carries more than three orders of magnitude less than its shuffled beats.
+\end{hypothesis}
+
+\begin{hypothesis}[H4, each level has its own onset]
+\textbf{Supported.} The 90\,\% onset is $\OnStatesNinety\to\OnPosNinety$ frames between nested readouts of the model motor, $\KinOnLo$--$\KinOnHi$ steps for kinesin, a fraction $\EcOnCLo$--$\EcOnCHi$\,\% of a cycle for \emph{E.~coli}, about $\HeOn$\,ms for a heartbeat, and $\omega/\gamma=\QNinety$ for a network oscillator. Onsets are ordered only along a chain of coarse-grainings of the same system; across different systems they are not ordered by level (a heart decides faster than a kinesin).
+\end{hypothesis}
+
+\section{Discussion}
+
+The answer to the title is: the arrow of time does not emerge in stages, but timekeeping does. There is one arrow and one budget, fixed at the bottom by the chemistry, and every higher level is a coarse view that keeps a smaller share of it (the ledger). What happens level by level is that the arrow moves into new collective variables. In a linear network it exists only in the joint motion of species. In a tissue it is shared by copying. In a cell lineage, feedback between generations creates a rhythm arrow beyond the independent cycles. In an organism, control spends it. The visible share falls from about a tenth of an ATP's free energy per motor step to $10^{-21}$ of the body's dissipation per heartbeat, while the arrow per cycle stays between one and a few thousand nats. In the language of the flagship paper, direction is cheap and comes first at every level; duration (a steady rhythm) is what costs, and it is limited by the number of states per cycle (Prop.~\ref{prop:cycle}), not by the energy spent.
+
+\paragraph{Limits.} The rhythm arrow is a lower bound on each level's path arrow, not the path arrow itself; waveforms and the order of discrete events can carry more. The TUR bound assumes steady-state Markov dynamics at the bottom level. The energy budgets are order-of-magnitude literature values. The kinesin values include MINFLUX localisation noise, and the \emph{E.~coli} lineage values are truncated at lag 3 (the windowed values for 1, 2, 4 and 8 generations are reported in the results file). The heart data are ambulatory recordings, so the beat-to-beat value mixes intrinsic and autonomic variability.
+
+\paragraph{Tests.} (1) In heart-cell clusters or engineered pacemaker tissue, the rhythm arrow per beat should grow as the number of coupled cells (Sec.~\ref{sec:parts}), and a denervated heart should accumulate arrow linearly rather than saturate. (2) In \emph{E.~coli} mutants with weakened size control, the collective arrow over generations should shrink toward the shuffled value. (3) In a circadian system such as the cyanobacterial clock, whose single cells are already very stable~\citep{Mihalcescu2004}, coupling should add little (cells are nearly independent), so lineage-level arrow should be close to the sum of the single-cell arrows.
+
+\sloppy\paragraph{Reproducibility.} \texttt{nprime arrow-stages --out DIR} (about 2 minutes on one core) downloads the Jun lab files (commit \texttt{d51c67d}, BSD-3-Clause) and nsr2db (PhysioNet open-data bucket, ODC-By 1.0, SHA-256 recorded), reads the kinesin results of study Q1, and writes \texttt{results.json}; \texttt{nprime arrow-stages-paper} makes the figures and \texttt{numbers.tex}. Results: \texttt{docs/results/G5\_arrow\_stages.json}.
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{Sulaiman2026q} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, preprint v1.5 (2026), Zenodo, \href{https://doi.org/10.5281/zenodo.24982418}{doi:10.5281/zenodo.24982418}.
+\bibitem{Sulaiman2026em} N.~V.~Sulaiman, When is something emergent?, preprint v2.0 (2026), Zenodo, \href{https://doi.org/10.5281/zenodo.24982327}{doi:10.5281/zenodo.24982327}.
+\bibitem{Kawai2007} R.~Kawai, J.~M.~R.~Parrondo and C.~Van den Broeck, Dissipation: the phase-space perspective, Phys.\ Rev.\ Lett.\ \textbf{98}, 080602 (2007).
+\bibitem{GomezMarin2008} A.~Gomez-Marin, J.~M.~R.~Parrondo and C.~Van den Broeck, Lower bounds on dissipation upon coarse graining, Phys.\ Rev.\ E \textbf{78}, 011107 (2008).
+\bibitem{Esposito2012} M.~Esposito, Stochastic thermodynamics under coarse graining, Phys.\ Rev.\ E \textbf{85}, 041125 (2012).
+\bibitem{Roldan2010} É.~Roldán and J.~M.~R.~Parrondo, Estimating dissipation from single stationary trajectories, Phys.\ Rev.\ Lett.\ \textbf{105}, 150607 (2010).
+\bibitem{Roldan2015} É.~Roldán, I.~Neri, M.~Dörpinghaus, H.~Meyr and F.~Jülicher, Decision making in the arrow of time, Phys.\ Rev.\ Lett.\ \textbf{115}, 250602 (2015).
+\bibitem{Martinez2019} I.~A.~Martínez, G.~Bisker, J.~M.~Horowitz and J.~M.~R.~Parrondo, Inferring broken detailed balance in the absence of observable currents, Nat.\ Commun.\ \textbf{10}, 3542 (2019).
+\bibitem{Skinner2021} D.~J.~Skinner and J.~Dunkel, Estimating entropy production from waiting time distributions, Phys.\ Rev.\ Lett.\ \textbf{127}, 198101 (2021).
+\bibitem{Battle2016} C.~Battle, C.~P.~Broedersz, N.~Fakhri, V.~F.~Geyer, J.~Howard, C.~F.~Schmidt and F.~C.~MacKintosh, Broken detailed balance at mesoscopic scales in active biological systems, Science \textbf{352}, 604 (2016).
+\bibitem{Lynn2021} C.~W.~Lynn, E.~J.~Cornblath, L.~Papadopoulos, M.~A.~Bertolero and D.~S.~Bassett, Broken detailed balance and entropy production in the human brain, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{118}, e2109889118 (2021).
+\bibitem{Lynn2022} C.~W.~Lynn, C.~M.~Holmes, W.~Bialek and D.~J.~Schwab, Decomposing the local arrow of time in interacting systems, Phys.\ Rev.\ Lett.\ \textbf{129}, 118101 (2022).
+\bibitem{Barato2015} A.~C.~Barato and U.~Seifert, Thermodynamic uncertainty relation for biomolecular processes, Phys.\ Rev.\ Lett.\ \textbf{114}, 158101 (2015).
+\bibitem{Gingrich2016} T.~R.~Gingrich, J.~M.~Horowitz, N.~Perunov and J.~L.~England, Dissipation bounds all steady-state current fluctuations, Phys.\ Rev.\ Lett.\ \textbf{116}, 120601 (2016).
+\bibitem{Pietzonka2016} P.~Pietzonka, A.~C.~Barato and U.~Seifert, Affinity- and topology-dependent bound on current fluctuations, J.\ Phys.\ A \textbf{49}, 34LT01 (2016).
+\bibitem{Schnitzer1995} M.~J.~Schnitzer and S.~M.~Block, Statistical kinetics of processive enzymes, Cold Spring Harb.\ Symp.\ Quant.\ Biol.\ \textbf{60}, 793 (1995).
+\bibitem{Cao2015} Y.~Cao, H.~Wang, Q.~Ouyang and Y.~Tu, The free-energy cost of accurate biochemical oscillations, Nat.\ Phys.\ \textbf{11}, 772 (2015).
+\bibitem{Marsland2019} R.~Marsland, W.~Cui and J.~M.~Horowitz, The thermodynamic uncertainty relation in biochemical oscillations, J.\ R.\ Soc.\ Interface \textbf{16}, 20190098 (2019).
+\bibitem{Weiss1975} G.~Weiss, Time-reversibility of linear stochastic processes, J.\ Appl.\ Probab.\ \textbf{12}, 831 (1975).
+\bibitem{Sakaguchi1988} H.~Sakaguchi, Cooperative phenomena in coupled oscillator systems under external fields, Prog.\ Theor.\ Phys.\ \textbf{79}, 39 (1988).
+\bibitem{Strogatz1991} S.~H.~Strogatz and R.~E.~Mirollo, Stability of incoherence in a population of coupled oscillators, J.\ Stat.\ Phys.\ \textbf{63}, 613 (1991).
+\bibitem{Clay1979} J.~R.~Clay and R.~L.~DeHaan, Fluctuations in interbeat interval in rhythmic heart-cell clusters: role of membrane voltage noise, Biophys.\ J.\ \textbf{28}, 377 (1979).
+\bibitem{Herzog2004} E.~D.~Herzog, S.~J.~Aton, R.~Numano, Y.~Sakaki and H.~Tei, Temporal precision in the mammalian circadian system: a reliable clock from less reliable neurons, J.\ Biol.\ Rhythms \textbf{19}, 35 (2004).
+\bibitem{Mihalcescu2004} I.~Mihalcescu, W.~Hsing and S.~Leibler, Resilient circadian oscillator revealed in individual cyanobacteria, Nature \textbf{430}, 81 (2004).
+\bibitem{Wolff2023} J.~O.~Wolff, L.~Scheiderer, T.~Engelhardt, J.~Engelhardt, J.~Matthias and S.~W.~Hell, MINFLUX dissects the unimpeded walking of kinesin-1, Science \textbf{379}, 1004 (2023); data \href{https://doi.org/10.5281/zenodo.7565676}{doi:10.5281/zenodo.7565676}.
+\bibitem{JunData} Jun Lab (UCSD), Processed mother machine data, \url{https://github.com/junlabucsd/mother-machine-data} (BSD-3-Clause).
+\bibitem{Taheri2015} S.~Taheri-Araghi, S.~Bradde, J.~T.~Sauls, N.~S.~Hill, P.~A.~Levin, J.~Paulsson, M.~Vergassola and S.~Jun, Cell-size control and homeostasis in bacteria, Curr.\ Biol.\ \textbf{25}, 385 (2015).
+\bibitem{Si2019} F.~Si, G.~Le Treut, J.~T.~Sauls, S.~Vadia, P.~A.~Levin and S.~Jun, Mechanistic origin of cell-size control and homeostasis in bacteria, Curr.\ Biol.\ \textbf{29}, 1760 (2019).
+\bibitem{Lynch2017} M.~Lynch and G.~K.~Marinov, Membranes, energetics, and evolution across the prokaryote-eukaryote divide, eLife \textbf{6}, e20437 (2017).
+\bibitem{Goldberger2000} A.~L.~Goldberger et al., PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals, Circulation \textbf{101}, e215 (2000); Normal Sinus Rhythm RR Interval Database, \url{https://physionet.org/content/nsr2db/1.0.0/}.
+\bibitem{Peng1995} C.-K.~Peng, S.~Havlin, H.~E.~Stanley and A.~L.~Goldberger, Quantification of scaling exponents and crossover phenomena in nonstationary heartbeat time series, Chaos \textbf{5}, 82 (1995).
+\bibitem{Milo2015} R.~Milo and R.~Phillips, \emph{Cell Biology by the Numbers} (Garland Science, 2015).
+\end{thebibliography}
+\end{document}

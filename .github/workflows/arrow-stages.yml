@@ -1,0 +1,21 @@
+name: arrow-stages
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  g5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_arrow_stages.py
+      - name: Study G5 quick run (models + public data) and paper inputs
+        run: |
+          nprime arrow-stages --quick --out /tmp/g5
+          nprime arrow-stages-paper --results /tmp/g5/results.json --out /tmp/g5p
+          python -c "import json;r=json.load(open('/tmp/g5/results.json'));print(json.dumps(r['E6_levels'],indent=1,default=float))"
