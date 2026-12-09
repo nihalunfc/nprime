@@ -1,0 +1,1522 @@
+{
+ "verdicts": {
+  "S1": {
+   "count": 26,
+   "of": 29,
+   "pass_": true
+  },
+  "S2": {
+   "emergent_nrem": 0,
+   "not_emergent_wake": 29,
+   "of": 29,
+   "pass_": false
+  },
+  "S3": {
+   "g2_below_1": 0,
+   "of": 0,
+   "pass_": false
+  },
+  "S4": {
+   "eligible": 7,
+   "abrupt": 0,
+   "pass_": false
+  },
+  "S5": {
+   "brain_wide": 0,
+   "of": 0,
+   "pass_": false
+  },
+  "S6": {
+   "bimodal_nrem": 3,
+   "unimodal_wake": 29,
+   "of": 29,
+   "pass_": false
+  },
+  "sleep_overall": "not supported",
+  "T1": {
+   "sleep": 36,
+   "of_sleep": 39,
+   "iso": 18,
+   "of_iso": 18,
+   "pass_": true
+  },
+  "T2": {
+   "n": 25,
+   "medians": {
+    "wake": 0.144,
+    "nrem": 0.06951,
+    "rem": 0.3361
+   },
+   "pass_": false
+  },
+  "T3": {
+   "n_points": 139,
+   "rho_sigma": -0.3109,
+   "p_sigma": 0.0001954,
+   "partial_rho_rate": -0.3605,
+   "partial_p": 1.405e-05,
+   "rho_H": 0.5806,
+   "p_H": 6.828e-14,
+   "pass_": false,
+   "verdict": "contradicted"
+  },
+  "T4": {
+   "opposite": 42,
+   "of": 46,
+   "pass_": true
+  }
+ },
+ "sessions": [
+  {
+   "session": "000061_sub-Rat08_ses-Rat08-20130708_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.2464,
+    "nrem": 0.04621,
+    "rem": 0.361
+   },
+   "sigma": {
+    "wake": 0.03201,
+    "nrem": 0.03019,
+    "rem": 0.03327
+   },
+   "H": {
+    "wake": 2.675,
+    "nrem": 2.974,
+    "rem": 2.705
+   },
+   "rate": {
+    "wake": 1.475,
+    "nrem": 1.542,
+    "rem": 1.558
+   },
+   "C_brain": {
+    "wake": 0.0005656,
+    "nrem": 0.01217,
+    "rem": 9.706e-05
+   }
+  },
+  {
+   "session": "000061_sub-Rat08_ses-Rat08-20130709_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.2536,
+    "nrem": 0.0814,
+    "rem": 0.4117
+   },
+   "sigma": {
+    "wake": 0.03537,
+    "nrem": 0.0355,
+    "rem": 0.03321
+   },
+   "H": {
+    "wake": 3.167,
+    "nrem": 3.452,
+    "rem": 3.098
+   },
+   "rate": {
+    "wake": 2.563,
+    "nrem": 2.375,
+    "rem": 2.617
+   },
+   "C_brain": {
+    "wake": 0.00869,
+    "nrem": 0.00712,
+    "rem": 0.001043
+   }
+  },
+  {
+   "session": "000061_sub-Rat08_ses-Rat08-20130710_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1603,
+    "nrem": 0.06312,
+    "rem": 0.3653
+   },
+   "sigma": {
+    "wake": 0.03564,
+    "nrem": 0.03881,
+    "rem": 0.0344
+   },
+   "H": {
+    "wake": 2.979,
+    "nrem": 3.227,
+    "rem": 2.963
+   },
+   "rate": {
+    "wake": 1.84,
+    "nrem": 1.778,
+    "rem": 2.052
+   },
+   "C_brain": {
+    "wake": 0.008279,
+    "nrem": 0.0149,
+    "rem": 0.003096
+   }
+  },
+  {
+   "session": "000061_sub-Rat08_ses-Rat08-20130711_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.2535,
+    "nrem": 0.06961,
+    "rem": 0.4681
+   },
+   "sigma": {
+    "wake": 0.03109,
+    "nrem": 0.03632,
+    "rem": 0.03552
+   },
+   "H": {
+    "wake": 3.138,
+    "nrem": 3.347,
+    "rem": 3.093
+   },
+   "rate": {
+    "wake": 2.243,
+    "nrem": 2.261,
+    "rem": 2.589
+   },
+   "C_brain": {
+    "wake": 0.006946,
+    "nrem": 0.01669,
+    "rem": 0.002443
+   }
+  },
+  {
+   "session": "000061_sub-Rat08_ses-Rat08-20130712_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1754,
+    "nrem": 0.04581,
+    "rem": 0.4103
+   },
+   "sigma": {
+    "wake": 0.02985,
+    "nrem": 0.03493,
+    "rem": 0.0385
+   },
+   "H": {
+    "wake": 2.83,
+    "nrem": 3.122,
+    "rem": 2.925
+   },
+   "rate": {
+    "wake": 1.524,
+    "nrem": 1.547,
+    "rem": 1.677
+   },
+   "C_brain": {
+    "wake": 0.0002396,
+    "nrem": 0.0003152,
+    "rem": -5.809e-05
+   }
+  },
+  {
+   "session": "000061_sub-Rat08_ses-Rat08-20130713_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.144,
+    "nrem": 0.05299,
+    "rem": 0.4544
+   },
+   "sigma": {
+    "wake": 0.03241,
+    "nrem": 0.03377,
+    "rem": 0.03368
+   },
+   "H": {
+    "wake": 2.855,
+    "nrem": 3.059,
+    "rem": 2.932
+   },
+   "rate": {
+    "wake": 1.125,
+    "nrem": 1.078,
+    "rem": 1.429
+   },
+   "C_brain": {
+    "wake": 0.002862,
+    "nrem": 0.00122,
+    "rem": 0.000264
+   }
+  },
+  {
+   "session": "000061_sub-Rat08_ses-Rat08-20130715_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1195,
+    "nrem": 0.03104,
+    "rem": 0.183
+   },
+   "sigma": {
+    "wake": 0.03605,
+    "nrem": 0.03382,
+    "rem": 0.03301
+   },
+   "H": {
+    "wake": 2.99,
+    "nrem": 3.131,
+    "rem": 3.008
+   },
+   "rate": {
+    "wake": 1.369,
+    "nrem": 1.187,
+    "rem": 1.62
+   }
+  },
+  {
+   "session": "000061_sub-Rat08_ses-Rat08-20130716_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1896,
+    "nrem": 0.03201,
+    "rem": 0.2714
+   },
+   "sigma": {
+    "wake": 0.02677,
+    "nrem": 0.03378,
+    "rem": 0.03073
+   },
+   "H": {
+    "wake": 2.754,
+    "nrem": 2.823,
+    "rem": 2.701
+   },
+   "rate": {
+    "wake": 1.201,
+    "nrem": 0.9789,
+    "rem": 1.289
+   },
+   "C_brain": {
+    "wake": 0.007188,
+    "nrem": 0.04459,
+    "rem": 0.002684
+   }
+  },
+  {
+   "session": "000061_sub-Rat08_ses-Rat08-20130717_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1808,
+    "nrem": 0.06951,
+    "rem": 0.3361
+   },
+   "sigma": {
+    "wake": 0.02916,
+    "nrem": 0.03627,
+    "rem": 0.03297
+   },
+   "H": {
+    "wake": 2.976,
+    "nrem": 2.929,
+    "rem": 2.787
+   },
+   "rate": {
+    "wake": 1.369,
+    "nrem": 1.001,
+    "rem": 1.308
+   },
+   "C_brain": {
+    "wake": 0.001116,
+    "nrem": 0.002152,
+    "rem": 0.0008815
+   }
+  },
+  {
+   "session": "000061_sub-Rat09_ses-Rat09-20140324_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1299,
+    "nrem": 0.05828,
+    "rem": 0.2263
+   },
+   "sigma": {
+    "wake": 0.0341,
+    "nrem": 0.03696,
+    "rem": 0.03494
+   },
+   "H": {
+    "wake": 2.427,
+    "nrem": 2.546,
+    "rem": 2.493
+   },
+   "rate": {
+    "wake": 1.166,
+    "nrem": 0.9595,
+    "rem": 1.305
+   },
+   "C_brain": {
+    "wake": 0.003122,
+    "nrem": 0.009905,
+    "rem": 0.0001635
+   }
+  },
+  {
+   "session": "000061_sub-Rat10_ses-Rat10-20140624_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.2226,
+    "nrem": 0.1287,
+    "rem": 0.3298
+   },
+   "sigma": {
+    "wake": 0.03389,
+    "nrem": 0.03829,
+    "rem": 0.0273
+   },
+   "H": {
+    "wake": 2.765,
+    "nrem": 2.712,
+    "rem": 2.67
+   },
+   "rate": {
+    "wake": 2.127,
+    "nrem": 1.73,
+    "rem": 2.247
+   },
+   "C_brain": {
+    "wake": 0.004374,
+    "nrem": 0.001858,
+    "rem": 0.0006573
+   }
+  },
+  {
+   "session": "000061_sub-Rat10_ses-Rat10-20140626_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1656,
+    "nrem": 0.08507,
+    "rem": 0.3852
+   },
+   "sigma": {
+    "wake": 0.0294,
+    "nrem": 0.03767,
+    "rem": 0.03125
+   },
+   "H": {
+    "wake": 2.68,
+    "nrem": 2.748,
+    "rem": 2.71
+   },
+   "rate": {
+    "wake": 2.689,
+    "nrem": 2.167,
+    "rem": 3.092
+   }
+  },
+  {
+   "session": "000061_sub-Rat10_ses-Rat10-20140701_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1324,
+    "nrem": 0.07372,
+    "rem": 0.1728
+   },
+   "sigma": {
+    "wake": 0.02855,
+    "nrem": 0.03746,
+    "rem": 0.03282
+   },
+   "H": {
+    "wake": 2.519,
+    "nrem": 2.613,
+    "rem": 2.465
+   },
+   "rate": {
+    "wake": 3.34,
+    "nrem": 3.111,
+    "rem": 3.586
+   }
+  },
+  {
+   "session": "000061_sub-Rat10_ses-Rat10-20140702_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1479,
+    "nrem": 0.04563,
+    "rem": 0.2474
+   },
+   "sigma": {
+    "wake": 0.04483,
+    "nrem": 0.03017,
+    "rem": 0.01961
+   },
+   "H": {
+    "wake": 2.581,
+    "nrem": 2.629,
+    "rem": 2.604
+   },
+   "rate": {
+    "wake": 2.067,
+    "nrem": 1.878,
+    "rem": 2.163
+   }
+  },
+  {
+   "session": "000061_sub-Rat10_ses-Rat10-20140704_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1181,
+    "nrem": 0.08396,
+    "rem": 0.1957
+   },
+   "sigma": {
+    "wake": 0.01717,
+    "nrem": 0.01862,
+    "rem": 0.01679
+   },
+   "H": {
+    "wake": 2.16,
+    "nrem": 2.126,
+    "rem": 1.998
+   },
+   "rate": {
+    "wake": 1.161,
+    "nrem": 1.069,
+    "rem": 1.007
+   }
+  },
+  {
+   "session": "000061_sub-Rat10_ses-Rat10-20140705_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1252,
+    "nrem": 0.07036,
+    "rem": 0.1677
+   },
+   "sigma": {
+    "wake": 0.03204,
+    "nrem": 0.01705,
+    "rem": 0.02593
+   },
+   "H": {
+    "wake": 2.22,
+    "nrem": 2.257,
+    "rem": 2.204
+   },
+   "rate": {
+    "wake": 1.535,
+    "nrem": 1.395,
+    "rem": 1.658
+   }
+  },
+  {
+   "session": "000061_sub-Rat10_ses-Rat10-20140708_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.07802,
+    "nrem": 0.06263,
+    "rem": 0.1513
+   },
+   "sigma": {
+    "wake": 0.02317,
+    "nrem": 0.02395,
+    "rem": 0.02267
+   },
+   "H": {
+    "wake": 2.114,
+    "nrem": 2.179,
+    "rem": 2.229
+   },
+   "rate": {
+    "wake": 1.123,
+    "nrem": 1.074,
+    "rem": 1.495
+   }
+  },
+  {
+   "session": "000061_sub-Rat11_ses-Rat11-20150313_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.06691,
+    "nrem": 0.08411,
+    "rem": 0.1269
+   },
+   "sigma": {
+    "wake": 0.03452,
+    "nrem": 0.03025,
+    "rem": 0.03382
+   },
+   "H": {
+    "wake": 2.65,
+    "nrem": 2.868,
+    "rem": 2.785
+   },
+   "rate": {
+    "wake": 1.524,
+    "nrem": 1.497,
+    "rem": 1.699
+   }
+  },
+  {
+   "session": "000061_sub-Rat11_ses-Rat11-20150315_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.06738,
+    "nrem": 0.08169,
+    "rem": 0.2162
+   },
+   "sigma": {
+    "wake": 0.02914,
+    "nrem": 0.03282,
+    "rem": 0.03281
+   },
+   "H": {
+    "wake": 2.789,
+    "nrem": 2.926,
+    "rem": 2.804
+   },
+   "rate": {
+    "wake": 2.042,
+    "nrem": 1.751,
+    "rem": 2.412
+   },
+   "C_brain": {
+    "wake": 0.004351,
+    "nrem": 0.007996,
+    "rem": 0.00462
+   }
+  },
+  {
+   "session": "000061_sub-Rat11_ses-Rat11-20150316_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.08685,
+    "nrem": 0.07345,
+    "rem": 0.3636
+   },
+   "sigma": {
+    "wake": 0.03187,
+    "nrem": 0.03387,
+    "rem": 0.04237
+   },
+   "H": {
+    "wake": 3.048,
+    "nrem": 3.142,
+    "rem": 2.998
+   },
+   "rate": {
+    "wake": 1.652,
+    "nrem": 1.516,
+    "rem": 1.864
+   },
+   "C_brain": {
+    "wake": 0.004004,
+    "nrem": 0.008876,
+    "rem": 0.002675
+   }
+  },
+  {
+   "session": "000061_sub-Rat11_ses-Rat11-20150325_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.08465,
+    "nrem": 0.08553,
+    "rem": 0.3788
+   },
+   "sigma": {
+    "wake": 0.03426,
+    "nrem": 0.02682,
+    "rem": 0.03238
+   },
+   "H": {
+    "wake": 3.06,
+    "nrem": 3.392,
+    "rem": 3.19
+   },
+   "rate": {
+    "wake": 3.013,
+    "nrem": 2.54,
+    "rem": 3.452
+   }
+  },
+  {
+   "session": "000061_sub-Rat11_ses-Rat11-20150326_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1176,
+    "nrem": 0.06744,
+    "rem": 0.4201
+   },
+   "sigma": {
+    "wake": 0.0306,
+    "nrem": 0.03414,
+    "rem": 0.03487
+   },
+   "H": {
+    "wake": 3.207,
+    "nrem": 3.446,
+    "rem": 3.198
+   },
+   "rate": {
+    "wake": 2.339,
+    "nrem": 1.97,
+    "rem": 2.554
+   },
+   "C_brain": {
+    "wake": 0.01464,
+    "nrem": 0.02417,
+    "rem": 0.004538
+   }
+  },
+  {
+   "session": "000061_sub-Rat11_ses-Rat11-20150327_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1473,
+    "nrem": 0.05938,
+    "rem": 0.4029
+   },
+   "sigma": {
+    "wake": 0.03583,
+    "nrem": 0.02544,
+    "rem": 0.02687
+   },
+   "H": {
+    "wake": 3.217,
+    "nrem": 3.317,
+    "rem": 3.061
+   },
+   "rate": {
+    "wake": 2.092,
+    "nrem": 1.482,
+    "rem": 2.111
+   },
+   "C_brain": {
+    "wake": 0.0106,
+    "nrem": 0.04662,
+    "rem": 0.001294
+   }
+  },
+  {
+   "session": "000061_sub-Rat11_ses-Rat11-20150328_ecephys+image",
+   "dataset": "000061",
+   "lnNT": {
+    "wake": 0.1423,
+    "nrem": 0.0667,
+    "rem": 0.3438
+   },
+   "sigma": {
+    "wake": 0.03404,
+    "nrem": 0.03111,
+    "rem": 0.03169
+   },
+   "H": {
+    "wake": 2.947,
+    "nrem": 3.02,
+    "rem": 2.814
+   },
+   "rate": {
+    "wake": 1.561,
+    "nrem": 1.244,
+    "rem": 1.482
+   },
+   "C_brain": {
+    "wake": 0.002874,
+    "nrem": 0.01283,
+    "rem": 0.0006552
+   }
+  },
+  {
+   "session": "001695_sub-M01_ses-20240312T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.4959,
+    "nrem": 0.1833
+   },
+   "sigma": {
+    "wake": 0.02153,
+    "nrem": 0.03065
+   },
+   "H": {
+    "wake": 4.476,
+    "nrem": 4.645
+   },
+   "rate": {
+    "wake": 5.538,
+    "nrem": 2.902
+   },
+   "C_brain": {
+    "wake": 0.03437,
+    "nrem": 0.1164,
+    "rem": 0.1149
+   }
+  },
+  {
+   "session": "001695_sub-M01_ses-20240313T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.4861,
+    "nrem": 0.1683
+   },
+   "sigma": {
+    "wake": 0.02298,
+    "nrem": 0.03439
+   },
+   "H": {
+    "wake": 4.261,
+    "nrem": 4.316
+   },
+   "rate": {
+    "wake": 6.647,
+    "nrem": 3.549
+   },
+   "C_brain": {
+    "wake": 0.02722,
+    "nrem": 0.0947,
+    "rem": 0.02623
+   }
+  },
+  {
+   "session": "001695_sub-M01_ses-20240314T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.5527,
+    "nrem": 0.1583
+   },
+   "sigma": {
+    "wake": 0.0214,
+    "nrem": 0.03575
+   },
+   "H": {
+    "wake": 4.291,
+    "nrem": 4.487
+   },
+   "rate": {
+    "wake": 8.176,
+    "nrem": 4.473
+   },
+   "C_brain": {
+    "wake": 0.03938,
+    "nrem": 0.1342,
+    "rem": 0.01703
+   }
+  },
+  {
+   "session": "001695_sub-M01_ses-20240318T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.4971,
+    "nrem": 0.1911
+   },
+   "sigma": {
+    "wake": 0.02508,
+    "nrem": 0.03651
+   },
+   "H": {
+    "wake": 4.542,
+    "nrem": 4.751
+   },
+   "rate": {
+    "wake": 10.12,
+    "nrem": 5.473
+   },
+   "C_brain": {
+    "wake": 0.06052,
+    "nrem": 0.1354,
+    "rem": 0.03085
+   }
+  },
+  {
+   "session": "001695_sub-M02_ses-20240312T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.3372,
+    "nrem": 0.07624,
+    "rem": 0.3
+   },
+   "sigma": {
+    "wake": 0.01996,
+    "nrem": 0.03612,
+    "rem": 0.02935
+   },
+   "H": {
+    "wake": 3.537,
+    "nrem": 3.403,
+    "rem": 3.24
+   },
+   "rate": {
+    "wake": 6.459,
+    "nrem": 3.559,
+    "rem": 5.278
+   }
+  },
+  {
+   "session": "001695_sub-M02_ses-20240313T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.5063,
+    "nrem": 0.1349
+   },
+   "sigma": {
+    "wake": 0.02902,
+    "nrem": 0.05671
+   },
+   "H": {
+    "wake": 4.183,
+    "nrem": 4.137
+   },
+   "rate": {
+    "wake": 3.082,
+    "nrem": 1.695
+   },
+   "C_brain": {
+    "wake": 0.06034,
+    "nrem": 0.09998,
+    "rem": 0.02936
+   }
+  },
+  {
+   "session": "001695_sub-M02_ses-20240314T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.4778,
+    "nrem": 0.1317
+   },
+   "sigma": {
+    "wake": 0.0285,
+    "nrem": 0.05013
+   },
+   "H": {
+    "wake": 4.167,
+    "nrem": 4.168
+   },
+   "rate": {
+    "wake": 3.346,
+    "nrem": 1.814
+   },
+   "C_brain": {
+    "wake": 0.05614,
+    "nrem": 0.1074,
+    "rem": 0.02775
+   }
+  },
+  {
+   "session": "001695_sub-M02_ses-20240318T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.5128,
+    "nrem": 0.123
+   },
+   "sigma": {
+    "wake": 0.02366,
+    "nrem": 0.05005
+   },
+   "H": {
+    "wake": 4.304,
+    "nrem": 4.236
+   },
+   "rate": {
+    "wake": 7.236,
+    "nrem": 3.768
+   },
+   "C_brain": {
+    "wake": 0.09127,
+    "nrem": 0.1095,
+    "rem": 0.03576
+   }
+  },
+  {
+   "session": "001695_sub-M03_ses-20240621T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.6185,
+    "nrem": 0.1764
+   },
+   "sigma": {
+    "wake": 0.05047,
+    "nrem": 0.07008
+   },
+   "H": {
+    "wake": 4.668,
+    "nrem": 4.773
+   },
+   "rate": {
+    "wake": 7.536,
+    "nrem": 4.809
+   },
+   "C_brain": {
+    "wake": 0.08185,
+    "nrem": 0.08679,
+    "rem": 0.06458
+   }
+  },
+  {
+   "session": "001695_sub-M03_ses-20240622T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.4858,
+    "nrem": 0.167
+   },
+   "sigma": {
+    "wake": 0.05838,
+    "nrem": 0.07027
+   },
+   "H": {
+    "wake": 4.645,
+    "nrem": 4.703
+   },
+   "rate": {
+    "wake": 7.389,
+    "nrem": 4.717
+   },
+   "C_brain": {
+    "wake": 0.08637,
+    "nrem": 0.1062
+   }
+  },
+  {
+   "session": "001695_sub-M03_ses-20240623T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.6149,
+    "nrem": 0.2731
+   },
+   "sigma": {
+    "wake": 0.04869,
+    "nrem": 0.07318
+   },
+   "H": {
+    "wake": 4.832,
+    "nrem": 4.892
+   },
+   "rate": {
+    "wake": 6.37,
+    "nrem": 4.623
+   },
+   "C_brain": {
+    "wake": 0.09508,
+    "nrem": 0.1241
+   }
+  },
+  {
+   "session": "001695_sub-M03_ses-20240624T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.5226,
+    "nrem": 0.1549
+   },
+   "sigma": {
+    "wake": 0.0488,
+    "nrem": 0.05349
+   },
+   "H": {
+    "wake": 4.727,
+    "nrem": 4.741
+   },
+   "rate": {
+    "wake": 6.421,
+    "nrem": 4.231
+   },
+   "C_brain": {
+    "wake": 0.09871,
+    "nrem": 0.1187,
+    "rem": 0.04347
+   }
+  },
+  {
+   "session": "001695_sub-M05_ses-20240729T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.6472,
+    "nrem": 0.2073
+   },
+   "sigma": {
+    "wake": 0.0416,
+    "nrem": 0.06038
+   },
+   "H": {
+    "wake": 4.62,
+    "nrem": 4.945
+   },
+   "rate": {
+    "wake": 5.625,
+    "nrem": 3.708
+   },
+   "C_brain": {
+    "wake": 0.07584,
+    "nrem": 0.1027,
+    "rem": 0.04903
+   }
+  },
+  {
+   "session": "001695_sub-M05_ses-20240730T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.629,
+    "nrem": 0.2027
+   },
+   "sigma": {
+    "wake": 0.03787,
+    "nrem": 0.07357
+   },
+   "H": {
+    "wake": 4.634,
+    "nrem": 4.863
+   },
+   "rate": {
+    "wake": 7.187,
+    "nrem": 4.634
+   },
+   "C_brain": {
+    "wake": 0.04778,
+    "nrem": 0.07071,
+    "rem": 0.02646
+   }
+  },
+  {
+   "session": "001695_sub-M05_ses-20240731T100000_behavior+ecephys",
+   "dataset": "001695",
+   "lnNT": {
+    "wake": 0.6124,
+    "nrem": 0.1843
+   },
+   "sigma": {
+    "wake": 0.03425,
+    "nrem": 0.06694
+   },
+   "H": {
+    "wake": 4.711,
+    "nrem": 4.867
+   },
+   "rate": {
+    "wake": 7.381,
+    "nrem": 4.159
+   },
+   "C_brain": {
+    "wake": 0.06021,
+    "nrem": 0.09507,
+    "rem": 0.06817
+   }
+  },
+  {
+   "session": "sub-546655_ses-20201023",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.223,
+    "iso": 0.04816
+   },
+   "sigma": {
+    "wake": 0.009262,
+    "iso": 0.01488
+   },
+   "H": {
+    "wake": 2.919,
+    "iso": 0.6018
+   },
+   "rate": {
+    "wake": 6.623,
+    "iso": 0.3895
+   }
+  },
+  {
+   "session": "sub-551397_ses-20210211",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.6423,
+    "iso": 0.5853
+   },
+   "sigma": {
+    "wake": 0.02297,
+    "iso": 0.01877
+   },
+   "H": {
+    "wake": 4.709,
+    "iso": 4.036
+   },
+   "rate": {
+    "wake": 8.432,
+    "iso": 3.588
+   },
+   "C_brain": {
+    "wake": 0.3671,
+    "iso": 0.6123
+   }
+  },
+  {
+   "session": "sub-551399_ses-20210128",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.4346,
+    "iso": 0.07728
+   },
+   "sigma": {
+    "wake": 0.01473,
+    "iso": 0.01377
+   },
+   "H": {
+    "wake": 4.466,
+    "iso": 1.676
+   },
+   "rate": {
+    "wake": 6.105,
+    "iso": 0.4162
+   },
+   "C_brain": {
+    "wake": 0.09869,
+    "iso": 0.1063
+   }
+  },
+  {
+   "session": "sub-569062_ses-20210218",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.7178,
+    "iso": 0.2467
+   },
+   "sigma": {
+    "wake": 0.01287,
+    "iso": 0.01795
+   },
+   "H": {
+    "wake": 5.154,
+    "iso": 4.079
+   },
+   "rate": {
+    "wake": 6.358,
+    "iso": 1.209
+   },
+   "C_brain": {
+    "wake": 0.5666,
+    "iso": 1.029
+   }
+  },
+  {
+   "session": "sub-569064_ses-20210408",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.5253,
+    "iso": 0.3228
+   },
+   "sigma": {
+    "wake": 0.02169,
+    "iso": 0.01826
+   },
+   "H": {
+    "wake": 4.402,
+    "iso": 3.725
+   },
+   "rate": {
+    "wake": 6.427,
+    "iso": 2.286
+   },
+   "C_brain": {
+    "wake": 0.1711,
+    "iso": 0.3362
+   }
+  },
+  {
+   "session": "sub-569068_ses-20210304",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.4194,
+    "iso": 0.2968
+   },
+   "sigma": {
+    "wake": 0.0153,
+    "iso": 0.01878
+   },
+   "H": {
+    "wake": 4.349,
+    "iso": 3.405
+   },
+   "rate": {
+    "wake": 8.127,
+    "iso": 1.763
+   },
+   "C_brain": {
+    "wake": 0.05648,
+    "iso": 0.1757
+   }
+  },
+  {
+   "session": "sub-569069_ses-20210312",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.6386,
+    "iso": 0.2609
+   },
+   "sigma": {
+    "wake": 0.009345,
+    "iso": 0.0143
+   },
+   "H": {
+    "wake": 4.591,
+    "iso": 3.279
+   },
+   "rate": {
+    "wake": 7.43,
+    "iso": 1.217
+   },
+   "C_brain": {
+    "wake": 0.2262,
+    "iso": 0.5943
+   }
+  },
+  {
+   "session": "sub-569072_ses-20210422",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.797,
+    "iso": 0.5038
+   },
+   "sigma": {
+    "wake": 0.01586,
+    "iso": 0.01127
+   },
+   "H": {
+    "wake": 5.11,
+    "iso": 4.275
+   },
+   "rate": {
+    "wake": 7.665,
+    "iso": 1.702
+   },
+   "C_brain": {
+    "wake": 0.2285,
+    "iso": 0.6884
+   }
+  },
+  {
+   "session": "sub-569073_ses-20210415",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.5714,
+    "iso": 0.3573
+   },
+   "sigma": {
+    "wake": 0.01321,
+    "iso": 0.03012
+   },
+   "H": {
+    "wake": 4.426,
+    "iso": 3.821
+   },
+   "rate": {
+    "wake": 6.926,
+    "iso": 2.085
+   },
+   "C_brain": {
+    "wake": 0.3335,
+    "iso": 0.4337
+   }
+  },
+  {
+   "session": "sub-569073_ses-20210416",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.6758,
+    "iso": 0.1788
+   },
+   "sigma": {
+    "wake": 0.01617,
+    "iso": 0.03293
+   },
+   "H": {
+    "wake": 4.569,
+    "iso": 3.779
+   },
+   "rate": {
+    "wake": 6.833,
+    "iso": 1.676
+   },
+   "C_brain": {
+    "wake": 0.3701,
+    "iso": 0.8954
+   }
+  },
+  {
+   "session": "sub-571619_ses-20210319",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.4054,
+    "iso": 0.3726
+   },
+   "sigma": {
+    "wake": 0.02283,
+    "iso": 0.02142
+   },
+   "H": {
+    "wake": 4.487,
+    "iso": 3.906
+   },
+   "rate": {
+    "wake": 5.758,
+    "iso": 2.216
+   },
+   "C_brain": {
+    "wake": 0.3434,
+    "iso": 0.6608
+   }
+  },
+  {
+   "session": "sub-571620_ses-20210513",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.4121,
+    "iso": 0.2345
+   },
+   "sigma": {
+    "wake": 0.01128,
+    "iso": 0.01003
+   },
+   "H": {
+    "wake": 4.352,
+    "iso": 3.659
+   },
+   "rate": {
+    "wake": 8.441,
+    "iso": 2.208
+   },
+   "C_brain": {
+    "wake": 0.08597,
+    "iso": 0.3475
+   }
+  },
+  {
+   "session": "sub-575102_ses-20210603",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.4425,
+    "iso": 0.1682
+   },
+   "sigma": {
+    "wake": 0.01654,
+    "iso": 0.02123
+   },
+   "H": {
+    "wake": 4.321,
+    "iso": 3.582
+   },
+   "rate": {
+    "wake": 6.245,
+    "iso": 1.844
+   },
+   "C_brain": {
+    "wake": 0.2463,
+    "iso": 0.3649
+   }
+  },
+  {
+   "session": "sub-586466_ses-20210729",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.3397,
+    "iso": 0.2007
+   },
+   "sigma": {
+    "wake": 0.02801,
+    "iso": 0.0359
+   },
+   "H": {
+    "wake": 4.319,
+    "iso": 2.628
+   },
+   "rate": {
+    "wake": 5.516,
+    "iso": 1.395
+   },
+   "C_brain": {
+    "wake": 0.1957,
+    "iso": 0.4467
+   }
+  },
+  {
+   "session": "sub-586468_ses-20210819",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.9587,
+    "iso": 0.4818
+   },
+   "sigma": {
+    "wake": 0.01239,
+    "iso": 0.01385
+   },
+   "H": {
+    "wake": 5.314,
+    "iso": 4.621
+   },
+   "rate": {
+    "wake": 6.541,
+    "iso": 2.005
+   },
+   "C_brain": {
+    "wake": 0.6238,
+    "iso": 1.162
+   }
+  },
+  {
+   "session": "sub-590479_ses-20210921",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.4795,
+    "iso": 0.3054
+   },
+   "sigma": {
+    "wake": 0.01787,
+    "iso": 0.02266
+   },
+   "H": {
+    "wake": 4.75,
+    "iso": 4.041
+   },
+   "rate": {
+    "wake": 5.55,
+    "iso": 1.643
+   },
+   "C_brain": {
+    "wake": 0.2818,
+    "iso": 0.5719
+   }
+  },
+  {
+   "session": "sub-590480_ses-20211111",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 1.089,
+    "iso": 0.5013
+   },
+   "sigma": {
+    "wake": 0.009413,
+    "iso": 0.01159
+   },
+   "H": {
+    "wake": 5.078,
+    "iso": 4.612
+   },
+   "rate": {
+    "wake": 7.735,
+    "iso": 2.251
+   },
+   "C_brain": {
+    "wake": 0.3773,
+    "iso": 1.554
+   }
+  },
+  {
+   "session": "sub-599017_ses-20220210",
+   "dataset": "000458",
+   "lnNT": {
+    "wake": 0.6833,
+    "iso": 0.1978
+   },
+   "sigma": {
+    "wake": 0.01098,
+    "iso": 0.02079
+   },
+   "H": {
+    "wake": 4.641,
+    "iso": 4.348
+   },
+   "rate": {
+    "wake": 6.425,
+    "iso": 1.622
+   },
+   "C_brain": {
+    "wake": 0.1494,
+    "iso": 0.5328
+   }
+  }
+ ]
+}
