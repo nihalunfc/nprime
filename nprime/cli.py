@@ -195,7 +195,7 @@ def main(argv=None):
     s.add_argument("--upto", type=_num, default=10**9)
 
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--out", required=True)
+    common.add_argument("--out", required=True, help=".png, or .svg for a vector file")
     common.add_argument("--theme", default="night", choices=["night", "paper", "aurora"])
     common.add_argument("--academic", action="store_true", help="no visible watermark (metadata credit kept)")
     common.add_argument("--corner", default="auto", choices=["auto", "br", "bl", "tr", "tl"])
@@ -215,6 +215,9 @@ def main(argv=None):
     a.add_argument("--size", default="1280")
     a.add_argument("--frames", type=int, default=240)
     a.add_argument("--fps", type=int, default=30)
+
+    st = sub.add_parser("studio", help="local web studio: render scenes in a browser page and download PNG or SVG")
+    st.add_argument("--port", type=int, default=8765)
 
     sub.add_parser("list", help="list scenes, animations, wallpaper presets, themes and overlays")
 
@@ -709,6 +712,15 @@ def main(argv=None):
                 sys.exit("--overlay works with the ulam and sacks scenes")
             kw["overlay"] = args.overlay
         img = SCENES[args.scene](**kw)
+        if args.out.lower().endswith(".svg"):
+            from .render import Canvas
+            from .export import save_svg
+            if args.overlay:
+                sys.exit("--overlay is drawn on the raster image; use .png for overlays")
+            r = save_svg(Canvas.last, args.out, academic=args.academic, corner=args.corner,
+                         meta={"Description": f"nprime {args.cmd} {args.scene}"})
+            print(f"{args.out}  ({r['vector_points']:,} vector points, {r['raster_layers']} embedded raster layer(s))")
+            sys.exit(0)
         save_png(img, args.out, academic=args.academic, corner=args.corner,
                  meta={"Description": f"nprime {args.cmd} {args.scene}"})
         print(args.out)
@@ -730,6 +742,9 @@ def main(argv=None):
         else:
             save_video(frames, args.out, fps=args.fps, academic=args.academic, corner=args.corner)
         print(args.out)
+    elif args.cmd == "studio":
+        from .studio import serve
+        serve(args.port)
     elif args.cmd == "list":
         from .scenes import SCENES, ANIMATIONS
         from .export import WALLPAPERS

@@ -35,6 +35,13 @@ def _search(s_lo, s_hi, sig, out, cap, capped, ncap):
         if k == 0.0:
             continue
         xinf = S / k
+        if abs(xinf) > 1e8:
+            # abundancy of m within 2e-8 of 2: float search is blind here; listed for exact follow-up
+            if ncap[0] < capped.shape[0]:
+                capped[ncap[0]] = -s
+            ncap[0] += 1
+            continue
+        x0 = math.floor(xinf + 0.5)
         fr = xinf - math.floor(xinf)
         delta = min(fr, 1.0 - fr)
         if delta < 1e-12:
@@ -57,8 +64,8 @@ def _search(s_lo, s_hi, sig, out, cap, capped, ncap):
                     continue
                 x = S * Yv / D
                 xr = math.floor(x + 0.5)
-                if abs(xr) < 2:
-                    continue
+                if abs(xr) < 2 or xr == x0:
+                    continue  # x = x0 (the integer nearest x_inf) is solved exactly as a quadratic in y
                 if abs(x - xr) < 1e-6 * max(1.0, abs(x)) or abs(x) > 1e9:
                     if nout < cap:
                         out[nout, 0] = s; out[nout, 1] = int(sg * yy); out[nout, 2] = int(xr) if abs(x) < 9e18 else 0
@@ -112,6 +119,35 @@ def _check(rows, out, n):
         rows.append(dict(s=s, m=m, x=x, y=y, kind=kind, n=str(m * x * y * y)))
 
 
+def _quad_all(rows, S, sig):
+    from math import isqrt
+    seen = {(r['s'], r['y']) for r in rows}
+    out = []
+    for s in range(1, S + 1, 2):
+        m = s * s; Sg = int(sig[s]); k = 2 * m - Sg
+        if k == 0:
+            continue
+        x0 = (2 * Sg + k) // (2 * k) if k > 0 else -((2 * Sg - k) // (-2 * k))
+        for x in (x0 - 1, x0, x0 + 1):
+            if abs(x) < 2 or x % 4 != 1:
+                continue
+            a = 2 * m * x - Sg * (x + 1); b = c = -Sg * (x + 1)
+            if a == 0:
+                continue
+            disc = b * b - 4 * a * c
+            if disc < 0:
+                continue
+            r = isqrt(disc)
+            if r * r != disc:
+                continue
+            for num in (-b + r, -b - r):
+                if num % (2 * a) == 0:
+                    y = num // (2 * a)
+                    if abs(y) >= 3 and y % 2 and (s, y) not in seen:
+                        out.append((s, y, x))
+    return out
+
+
 def run(S, block=2000):
     """Search odd s <= S in blocks (each block's float candidates are checked exactly before the next)."""
     t0 = time.time()
@@ -124,6 +160,10 @@ def run(S, block=2000):
         assert n <= cap, (lo, n)
         ncand += n
         _check(rows, out, n)
+    extra = _quad_all(rows, S, sig)
+    if extra:
+        arr = np.array(extra, np.int64)
+        _check(rows, arr, len(extra))
     return dict(S=S, rows=rows, candidates=ncand, capped=capped[:min(int(ncap[0]), capped.shape[0])].tolist(), ncapped=int(ncap[0]),
                 seconds=round(time.time() - t0, 1))
 

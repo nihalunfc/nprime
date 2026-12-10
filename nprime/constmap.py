@@ -147,6 +147,31 @@ NODES = [
     ("dimers", "Domino", "Domino tilings", "math", (-0.9, 6.2), None,
      "How many ways can dominoes cover a big chessboard? Kasteleyn (1961): about e^(G·N/π) for N squares, where G is Catalan's constant. The same count is the entropy of a physical dimer model.",
      "Yes, through Catalan's G, an L-function product over primes 4k+1 and 4k+3."),
+    # rest of the zeta-in-physics catalogue (K5), added 10 Dec 2026
+    ("zeta5", "ζ(5)", "Zeta of 5", "math", (10.4, 16.6), None,
+     "1 + 1/2⁵ + 1/3⁵ + … = 1.0369277… Like ζ(3), no simple formula in π is known.",
+     "Yes: the product of 1/(1 − p⁻⁵) over all primes. It enters the electron's magnetism at three loops."),
+    ("sommerfeld", "C_el", "Heat capacity of metals", "phys", (1.2, 16.4), None,
+     "Electrons in a metal store heat in proportion to temperature: C = (π²/3)k²g(E_F)T (Sommerfeld 1928). Same Fermi integral as the Lorenz number.",
+     "Yes, through ζ(2) with the prime 2's factor changed (fermions)."),
+    ("neff", "7/8", "Why fermions count 7/8", "phys", (14.8, 16.8), None,
+     "In a hot gas, each kind of fermion carries 7/8 of the energy of a boson and 3/4 of the number. This sets N_eff, the count of neutrino species seen in the cosmic microwave background (3.044 predicted, 2.99 ± 0.17 measured by Planck).",
+     "Yes: 7/8 = 1 − 2⁻³ is the Euler product of ζ(4) with only the factor for the prime 2 changed."),
+    ("sgamma", "s/n", "Entropy per photon", "phys", (12.6, 17.2), None,
+     "Each photon of blackbody light carries entropy s/n = 2π⁴/(45ζ(3)) ≈ 3.602 k, and mean energy 2.701 kT. Used to turn the measured baryon-to-photon ratio into the amount of ordinary matter in the universe.",
+     "Yes: a ratio of two Euler products, ζ(4)/ζ(3)."),
+    ("string", "D = 26", "Dimension of the bosonic string", "phys", (-0.8, 9.0), None,
+     "Quantum strings respect relativity only in 26 dimensions (10 for superstrings): the zero-point sum 1 + 2 + 3 + … is replaced by ζ(−1) = −1/12. Not tested by experiment.",
+     "Through ζ(−1), tied to ζ(2) by Riemann's functional equation."),
+    ("primon", "Primon gas", "The primon (Riemann) gas", "phys", (4.4, 2.0), None,
+     "A model gas with one energy level per prime, at ln 2, ln 3, ln 5, … Its partition function is exactly ζ(β). A thought experiment, not a real material.",
+     "It is the primes: Euler's product is the gas splitting into independent prime levels."),
+    ("zeros", "Zeros", "Zeta zeros as energy levels", "math", (6.8, 1.0), None,
+     "The spacing between zeros of ζ(s) matches the spacing of energy levels in heavy nuclei and chaotic quantum systems (Montgomery 1973, Dyson; Odlyzko's computations).",
+     "Yes: Riemann's explicit formula turns the zeros into the primes and back."),
+    ("wien", "Wien", "Wien's peak (control)", "phys", (17.6, 13.6), None,
+     "The colour where a hot object shines brightest: hν = 2.821 kT. It solves x = 3(1 − e⁻ˣ), whose answer uses Lambert's W function.",
+     "No: shown as a control. Not every blackbody number has a prime inside."),
     # conditions
     ("energy", "Energy", "Collision energy", "cond", (17.4, 5.0), None,
      "Higher energy means looking at shorter distances. Several 'constants' change value as you do.",
@@ -212,6 +237,20 @@ EDGES = [
     ("zeta3", "bcs", "L", "ΔC/C = 12/(7ζ(3))", "BCS theory's sums over electron frequencies give 7ζ(3)/8 (the odd-number part of ζ(3)), so the heat-capacity jump is 12/(7ζ(3)) = 1.426. Measured in weak-coupling superconductors such as aluminium: 1.4 to 1.5.", None),
     ("G", "dimers", "T", "e^(GN/π)", "Kasteleyn and Temperley–Fisher (1961): the number of domino tilings of a large board grows as e^(G·N/π). A theorem, used as the entropy of dimer models in physics.", None),
     ("zeta3", "as", "L", "4-loop running", "How fast the strong force changes with energy has a series of coefficients; the fourth (β₃, 1997) contains ζ(3). So ζ(3) shapes how αs runs, though not its value at 91 GeV.", None),
+    # rest of the K5 catalogue
+    ("PRIMES", "zeta5", "P", "Euler product", "Multiply 1/(1 − p⁻⁵) over every prime: the answer is ζ(5).", None),
+    ("zeta5", "ae", "L", "3-loop QED", "The third term of the electron's anomaly contains ζ(3) and ζ(5) (Laporta and Remiddi 1996). More loops bring more zeta values.", None),
+    ("zeta2", "sommerfeld", "L", "C = (π²/3)k²gT", "The Fermi integral ∫x²eˣ/(eˣ + 1)² = π²/3 = 2ζ(2): the linear heat capacity of every metal at low temperature.", None),
+    ("zeta4", "neff", "L", "7/8 = 1 − 2⁻³", "Swap the Bose sum for the Fermi sum and the Euler product of ζ(4) survives except the factor for the prime 2: η(4)/ζ(4) = 7/8.", None),
+    ("zeta4", "sgamma", "L", "s/n = 2π⁴/45ζ(3)", "Entropy over number of photons: two Bose integrals, so the ratio of ζ(4) to ζ(3).", None),
+    ("zeta3", "sgamma", "L", "÷ ζ(3)", "The photon count in the denominator is the ζ(3) integral.", None),
+    ("zeta3", "bec", "L", "traps: N = ζ(3)(kT/ħω)³", "In the harmonic traps of real experiments the density of states changes and ζ(3) replaces ζ(3/2): T_c = 0.94 ħω N^⅓/k (measured to a few percent).", None),
+    ("gamma", "bcs", "L", "Δ/kT_c = πe^−γ", "BCS gap ratio 1.764: Euler's γ, which Mertens ties to the primes, sets the gap of weak-coupling superconductors (aluminium, tin).", None),
+    ("zeta3", "casimir", "L", "hot plates: ζ(3)kT/8πa³", "At large gaps heat dominates and the Casimir force switches to a ζ(3) law with no ħ in it (observed by Sushkov and others, 2011).", None),
+    ("zeta2", "string", "T", "ζ(−1) = −1/12", "Riemann's functional equation ties ζ(−1) = −1/12 to ζ(2) = π²/6. String theory uses it to replace 1 + 2 + 3 + …, which fixes D = 26.", None),
+    ("PRIMES", "primon", "P", "Z(β) = ζ(β)", "One level per prime, at energy ln p: the partition function is Σ n^−β = ∏ 1/(1 − p^−β) = ζ(β).", None),
+    ("PRIMES", "zeros", "P", "explicit formula", "Riemann's explicit formula writes the prime count as a sum over the zeros of ζ(s). The zeros' spacings follow random-matrix (GUE) statistics.", None),
+    ("temp", "wien", "R", "hν = 2.821 kT", "The peak colour moves with temperature (Wien's law). The constant 2.821 comes from Lambert's W, not from zeta: a control.", None),
     # numerology
     ("mu", "pi", "N", "6π⁵ (Lenz)", "Lenz noticed in 1951 that 6π⁵ = 1836.118 is close to μ = 1836.153. Measurement is now so precise that the formula is 1.1 million standard deviations off.", "famous:μ"),
     ("alpha", "pi", "N", "4π³+π²+π", "Popular online formula and Wyler's 1969 formula both look close to 137.036, and both are thousands of standard deviations off. Random numbers near 137 get fits this close about as often.", "famous:α⁻¹"),
@@ -229,7 +268,9 @@ TYPES = {
 # nodes that have an entry in the zeta-in-physics catalogue (K5)
 ZETA_PHYSICS = {"sigma": "stefan-boltzmann", "ngamma": "photon-number", "casimir": "casimir", "ae": "qed-ae-2loop",
                 "bec": "bec-tc", "debye": "debye-t3", "lorenz": "lorenz-number", "g0": "thermal-conductance-quantum",
-                "bcs": "bcs-jump", "dimers": "dimers", "as": "qcd-beta3"}
+                "bcs": "bcs-jump", "dimers": "dimers", "as": "qcd-beta3",
+                "zeta5": "qed-ae-3loop", "sommerfeld": "sommerfeld", "neff": "fermion-7-8", "sgamma": "entropy-per-photon",
+                "string": "string-26", "primon": "primon-gas", "zeros": "zeros-gue", "wien": "wien-peak"}
 KINDS = {"hub": "The primes", "math": "Mathematical constant", "prime": "Constant defined by primes",
          "phys": "Measured physical constant", "cond": "Condition"}
 

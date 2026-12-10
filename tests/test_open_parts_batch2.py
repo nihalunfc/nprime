@@ -26,3 +26,23 @@ def test_crt_scene_coordinates_finite():
         return
     c, q = json.loads(out.stdout)
     assert all(math.isfinite(v) for v in c + q) and q[2] == (101 // (2 * math.pi)) % 3
+
+
+def test_svg_export_vector_and_raster(tmp_path):
+    from nprime.scenes import SCENES
+    from nprime.render import Canvas
+    from nprime.export import save_svg
+    SCENES['polar'](width=300, height=300, n=3000)
+    r = save_svg(Canvas.last, str(tmp_path / 'p.svg'))
+    txt = (tmp_path / 'p.svg').read_text()
+    assert r['vector_points'] > 300 and r['raster_layers'] == 0 and txt.count('<circle') == r['vector_points']
+    assert 'nihalsulaiman.com' in txt
+    SCENES['sacks'](width=200, height=200, n=200000)
+    r = save_svg(Canvas.last, str(tmp_path / 's.svg'), max_points=1000)
+    assert r['raster_layers'] >= 1
+
+
+def test_studio_render_png_and_svg():
+    from nprime.studio import render
+    assert render('ulam', '128')[:8] == b'\x89PNG\r\n\x1a\n'
+    assert render('polar', '128', n='2000', fmt='svg').startswith(b'<svg')
