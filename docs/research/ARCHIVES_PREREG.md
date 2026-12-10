@@ -36,7 +36,7 @@ Raw data are downloaded by the module and not committed.
 
 "Natural layer archives are counters, not indexed records" is **supported** if P1 and P2 pass, **contradicted** if P1 fails with drift alone explaining the differences (then archives are in regime S), and **undecided** otherwise. P3–P6 are reported with pass/fail. Every failure, and anything that could not be tested (data out of reach, too few ties), is reported with its reason.
 
-## Amendment A1 (2026-12-10, 3:05 AM ET, before the files below were analysed)
+## Amendment A1 (2026-12-10, 2:37 AM ET, before the files below were analysed)
 
 1. **NOAA/NCEI is not reachable from the analysis environment** (network policy). The same primary data sets are mirrored, as the original PANGAEA exports, in the public BICC repository (github.com/qmackay/BICC), which is reachable. Used from there, unchanged: GICC05 annual-layer markers with depths in NGRIP1/NGRIP2/GRIP/DYE-3 and MCE, 4–60,202 a b2k (PANGAEA 943193, `Data Storage/Chronologies/GICC05_time_scale.tab`); WD2014 depth–age with 2σ layer-count uncertainty (PANGAEA 902577, `WD2014 Layer Count.tab`). Files are checksummed in the results.
 2. **Glacial independent counts (P1, P2 extended).** NGRIP–WAIS Divide bipolar volcanic ties (`Paleochrono BICC Experiment/BICC2025/NGRIP-WDC/iceice_synchro_horizons.txt`: Svensson et al. 2020 plus links marked "Svensson Links Unpub 2025"). Ages from GICC05 (NGRIP depth) and WD2014 (WDC depth), **only where WD2014 is layer counted (≤ 31.2 ka)**; deeper WD2014 is tied by methane to other records and is not an independent count. The same likelihood test as P1 is applied to this set; it is reported as P1g (pass rule as P1).
