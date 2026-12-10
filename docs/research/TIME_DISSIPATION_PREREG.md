@@ -1,6 +1,6 @@
 # Study TD: does the brain's time count follow its entropy production? — pre-registration
 
-Written and committed **before any new entropy-production estimate was computed on real data** (2026-12-10, about 3:30 AM ET). Results go in [TIME_DISSIPATION.md](TIME_DISSIPATION.md); nothing here is edited after the run except dated amendments.
+Written and committed **before any new entropy-production estimate was computed on real data** (2026-12-10, 2:37 AM ET; commit c6a43ad). Results go in [TIME_DISSIPATION.md](TIME_DISSIPATION.md); nothing here is edited after the run except dated amendments.
 
 ## Why
 
