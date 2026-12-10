@@ -1,6 +1,6 @@
 # Study K2: the records law in ice cores and lake sediments — pre-registration
 
-Written and committed **before any chronology was analysed** (2026-12-10, 2:35 AM ET). Read so far: the column headers and, while checking the file format, the printed rows of the WAIS Divide – Greenland volcanic tie tables in the BICC repository (`WDC_GICC21_Compare.tab`, 31 ties to 3.6 ka; `WDC_GICC05_Compare.tab`, 67 ties to 11.5 ka), and the header of `WD2014_Accumulation.txt`. No fit, rate or statistic has been computed on any of them. Results go in [ARCHIVES.md](ARCHIVES.md); nothing here is edited after the run except dated amendments.
+Written and committed **before any chronology was analysed** (2026-12-10, 2:29 AM ET, commit 02ef4bb). Read so far: the column headers and, while checking the file format, the printed rows of the WAIS Divide – Greenland volcanic tie tables in the BICC repository (`WDC_GICC21_Compare.tab`, 31 ties to 3.6 ka; `WDC_GICC05_Compare.tab`, 67 ties to 11.5 ka), and the header of `WD2014_Accumulation.txt`. No fit, rate or statistic has been computed on any of them. Results go in [ARCHIVES.md](ARCHIVES.md); nothing here is edited after the run except dated amendments.
 
 ## Question
 
