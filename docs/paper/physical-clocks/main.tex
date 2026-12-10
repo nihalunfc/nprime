@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\NT}{N_T}
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+
+\title{How much time do physical clocks hold, and what does it cost?\\[4pt]\large Pre-registered tests of the time count on a driven colloid and on satellite atomic clocks}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v0.1, study PC1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The quantity of time held by a system, $\NT=e^{I(t;X_t)}$, is the number of instants its state can tell apart~\citep{SulaimanQ1}. Its theory makes claims that involve the entropy a system produces: a counter cannot beat the thermodynamic-uncertainty ceiling $\sqrt{\Sigma/4\pi\kB}$ on its growth; two instants cost at least $29.1$ nats; a weakly driven trajectory reveals its direction with 90\% confidence at $3.285$ nats, long before it reveals the time; an equilibrium system holds no time beyond its initial transient; and a resonator is not bound by the counter ceiling. I tested these claims, with predictions committed before any statistic was computed, on open data whose dissipation is known: a colloidal particle in optical force fields (equilibrium traps, a double well, a rotational non-equilibrium field)~\citep{Argun2020} and 197 satellite atomic clocks in two days of final multi-GNSS clock products. The counter claims hold with a wide margin: the particle's winding angle uses 11--13\% of the precision the uncertainty relation allows, stays below the count of an ideal counter at that limit, and needs 252 nats for two instants, nine times the frontier; the margin survives a model-free lower bound on the entropy. Four of five equilibrium records hold no time and show no arrow; the fifth, labelled as a fixed trap, is measurably irreversible, so it is not an equilibrium record. Satellite clocks tell apart $2.6\times10^{13}$ (GLONASS caesium) to $1.9\times10^{14}$ (Galileo hydrogen maser) instants per day, 2 to 19 times the counter ceiling at their full power draw and far below the resonator bound $2Q$. The arrow-of-time threshold failed on the data (8.0 nats against 3.3); simulation of the fitted model recovers 3.96 nats, and a fluctuation-theorem check shows that the failure comes from the linear model not capturing the particle's memory, not from the prediction. One pre-registered criterion was mis-specified and fails at a single point; all faults are listed.
+\end{abstract}
+
+\section{Questions and predictions}
+For a history of length $T$ and $t$ uniform on it, $\NT=\exp I(t;X_t)$~\citep{SulaimanQ1}. A counter with drift $J$ and diffusion $D$ has $\NT\simeq\sqrt{J^2T/4\pi D}$ plus an additive excess of about $0.37$, and the thermodynamic uncertainty relation (TUR)~\citep{Barato2015,Gingrich2016}, $J^2T/D\le\Sigma/\kB$, caps the growth at $\sqrt{\Sigma/4\pi\kB}$. The exact count of an ideal Gaussian counter at precision $q=J^2T/D$ is a function $F(q)$; the steady frontier puts $\NT=2$ at $\Sigma\ge29.1$ nats~\citep{SulaimanQ1}. For a weakly driven system, the sign of the path log-ratio $\Lambda=\ln P[\text{forward}]/P[\text{reversed}]$ is Gaussian with variance $2\langle\Lambda\rangle$, so the direction is called right with probability $\Phi(\sqrt{\Sigma/2})$, 90\% at $\Sigma=2\Phi^{-1}(0.9)^2=3.285$ nats; half a bit about the direction comes at about 2.1 nats and half a bit about the time at about 8.0 nats~\citep{SulaimanPred}. A self-sustained resonator beats the counter ceiling by up to $2Q$~\citep{SulaimanPred}, consistent with pendulum clocks breaking the TUR~\citep{Pietzonka2022}.
+
+The pre-registration (repository file \texttt{docs/research/PHYSICAL\_CLOCKS\_PREREG.md}, commits of 07:35 and 07:36~UTC, 10 December 2026) fixed seven predictions:
+H1 (a) $q\le\Sigma$, (b) $\NT\le F(\Sigma)$, (c) $\NT/\sqrt{\Sigma/4\pi}\le1.05$ for $\Sigma\ge4\pi$; H2 $\NT=2$ needs $\Sigma\ge26$ nats; H3 90\% direction at $2.8$--$3.8$ nats; H4 the direction is learned at least three times more cheaply than the time (about four predicted); H5 equilibrium records show no arrow and $\NT\le1.172$, $\le1.05$ after 100 relaxation times; H6 every atomic clock type beats the counter ceiling at its nameplate power and stays below $2Q$; H7 hydrogen masers above rubidium, caesium lowest.
+
+\section{Data and estimators}
+\paragraph{Colloid.} Trajectories of a colloidal particle in an optical harmonic trap (50,000 samples), a double-well potential (two traces of 99,000), a rotational (non-conservative) force field in two dimensions (100,000) and a trap switched between two stiffnesses with its two fixed-stiffness controls~\citep{Argun2020}. Everything is computed per sample step, so neither the sampling interval nor the friction is needed. Each trajectory is modelled as a Gaussian AR(1) process $r_{n+1}=Mr_n+\xi_n$, exact for linear overdamped dynamics at any sampling interval; parameters are fitted on one half and evaluated on the other, then swapped. The path log-ratio includes the stationary boundary terms, and the continuous-time entropy production is $\sigma=\mathrm{Tr}(W^{\mathsf T}D^{-1}WC)$ with $A=\log M$, $W=A+DC^{-1}$~\citep{Seifert2012}. A model-free lower bound comes from transitions between eight angular sectors~\citep{Roldan2010}. The winding angle $\theta$ around the trap centre is the counter. Counts use $X_t\,|\,t\sim\mathcal N(\mu(t),S(t))$ with the measured mean and variance of increments, $t$ uniform on $\{1,\dots,T\}$, and the exact Gaussian-mixture entropy; this gives $1.142$ for free diffusion.
+
+\paragraph{Clocks.} Satellite clock offsets at 30~s from the CODE MGEX final product for 7 May 2024~\citep{CODE} and the CNES/CLS MGEX final product for 25 June 2020. Galileo's active clock per satellite (passive hydrogen maser, PHM, or rubidium, RAFS) is taken from the European GNSS Service Centre; GPS clocks (blocks IIR, IIR-M, IIF, III) are rubidium~\citep{IGSmeta}; GLONASS clocks caesium. Per satellite-day a quadratic is removed and the time count is $\ln\NT=\ln T-\langle\ln\sqrt{2\pi e S(t)}\rangle_t$ from the structure function $S$ of the residual~\citep{SulaimanQ1}. A satellite-day is used with at least 95\% of epochs and no step above $1~\mu$s. The ceiling uses the steady power at the upper datasheet value: PHM 70~W~\citep{PHMdata}, RAFS 35~W~\citep{RAFSdata}, GPS rubidium 39~W~\citep{Excelitas}, GLONASS caesium 80~W (assumed), dissipated at 293~K.
+
+\section{Results}
+\paragraph{The counter stays under its price (H1, H2).} The rotational field drives a steady current, $0.051$~rad per step, with entropy production $\sigma=0.078$ nats per step (fitted halves $0.075$ and $0.081$; model-free lower bound $0.019$). The angle's precision $q$ is 11--13\% of $\Sigma$ at every history length (95\% upper limit at most $0.51$), and $\NT\le0.954\,F(\Sigma)$ (Fig.~\ref{fig:counter}). Against the model-free bound the ratios are at most $0.70$ and $0.98$: whatever the true entropy production is, the counter does not beat the TUR. Two instants are reached at $\Sigma=252$ nats ($235$ with the sampled-path rate), nine times the frontier. Criterion H1(c) fails at one point: at $\Sigma=15$ nats the ratio is $1.10$, because $\NT=1.20$ there is still mostly the additive excess that every count carries; from 22 nats on it is at most $0.93$. \lab{H1a, H1b, H2 pass; H1c fails}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/pc1_counter.pdf}
+\caption{Rotating colloid. (a) Precision of the winding counter against the entropy produced, with the TUR limit (dashed) and the limit set by a model-free lower bound on the entropy (dotted). (b) Measured count against the count of an ideal counter at the TUR limit (dashed) and the frontier $\NT=2$ at 29.1 nats.}\label{fig:counter}
+\end{figure}
+
+\paragraph{The arrow is learned later than predicted (H3, H4).} With the exact model log-ratio, the sign test is right 75\% of the time at 2.3 nats, 84\% at 4.7 and 92\% at 9.3 nats, crossing 90\% at $8.0$ nats instead of $3.285$ (Fig.~\ref{fig:arrow}a). Half a bit about the direction costs $6.7$ nats and half a bit about the time $71$ nats: direction before duration holds, with a ratio of $10.6$ rather than about four (Fig.~\ref{fig:arrow}b). \lab{H3 fails; H4 passes}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/pc1_arrow.pdf}
+\caption{(a) Direction called right against the entropy in the segment: rotating colloid (data), the weak-drive prediction (dashed) and the fitted model simulated through the same pipeline (diamond). (b) Information about the direction and about the time against the entropy produced.}\label{fig:arrow}
+\end{figure}
+
+\paragraph{Why H3 fails.} Simulating the fitted model and running the identical pipeline gives 90\% at $3.96$ nats and half a bit of direction at $2.36$ nats; weakening the rotation brings these to $3.62/2.17$ and $2.45/1.82$. The prediction holds for a system that obeys the model. On the data, the model log-ratio fails the integral fluctuation theorem: $\langle e^{-\Lambda}\rangle=1.00$ for single steps but $3.7$ for 16-step and $49$ for 64-step segments, the variance-to-mean ratio grows from $2.1$ to $6.1$, and successive steps are correlated ($0.35$ at lag 1). The particle has memory that the linear Markov model misses (filtering, delay or nonlinearity of the force field, or position noise), so the test statistic is mis-specified and the entropy on its axis is the model's. The threshold therefore remains untested on real data; it needs a model-free path-entropy estimator.
+
+\paragraph{Equilibrium holds no time (H5).} For the harmonic trap, the double well and the low-stiffness control, the count read from the displacement peaks at $1.10$--$1.12$ near a quarter of a relaxation time and falls below $1.01$ after 100 relaxation times (Fig.~\ref{fig:eq}a); the arrow test stays at chance within two standard errors (Fig.~\ref{fig:eq}b). The record labelled as a fixed high-stiffness trap is irreversible: $0.0066\pm0.0005$ nats per step from pairs, $0.0139\pm0.0016$ from triplets, and the sign test reaches 87\% at 512 steps; its autocorrelation turns negative at lag 4, which an overdamped particle in a fixed trap cannot do. Its count still vanishes at long times. \lab{H5 count passes; arrow and rate fail on one record}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/pc1_equilibrium.pdf}
+\caption{(a) Count held by trapped particles against history length in relaxation times. (b) Arrow test on the same records; grey band = pre-registered tolerance.}\label{fig:eq}
+\end{figure}
+
+\paragraph{Atomic clocks beat the counter ceiling (H6, H7).} Table~\ref{tab:clocks} and Fig.~\ref{fig:clocks}. Every clock type tells apart more instants per day than a counter could with the whole power it draws; three of 44 GLONASS clocks fall below the ceiling individually. The largest ratio, 74, is far below $2Q\ge2\times10^7$. Masers are best and caesium worst. The 2024 file orders PHM above RAFS; the 2020 file reverses them, because several satellites listed as rubidium today show maser-like stability on that day (see Faults). \lab{H6, H7 pass}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrcccc}\toprule
+Clock & $n$ & $\NT$ per day & residual rms & $\eta$ (upper $P$) & $\eta$ (lower $P$)\\\midrule
+Galileo passive H maser & 34 & $1.9\times10^{14}$ & 0.09 ns & 17.6 & 19.0\\
+Galileo rubidium & 13 & $1.5\times10^{14}$ & 0.12 ns & 18.9 & 22.3\\
+GPS rubidium & 62 & $7.4\times10^{13}$ & 0.23 ns & 9.1 & 15.2\\
+GLONASS caesium & 44 & $2.6\times10^{13}$ & 0.63 ns & 2.2 & 2.8\\
+BeiDou (type not public) & 37 & $1.1\times10^{14}$ & 0.14 ns & -- & --\\
+Laboratory Cs 5071A~\citep{SulaimanQ1} & 1 & $1.2\times10^{13}$ & -- & 1.27 & --\\\bottomrule
+\end{tabular}
+\caption{Median time count per day and ratio $\eta=\NT/\sqrt{\Sigma/4\pi\kB}$ with $\Sigma$ the clock's steady power dissipated over the day at 293~K.}\label{tab:clocks}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.62\linewidth]{figs/pc1_clocks.pdf}
+\caption{Instants told apart in one day by satellite atomic clocks against their steady power, with the counter ceiling (dashed) and the laboratory caesium clock of the earlier study.}\label{fig:clocks}
+\end{figure}
+
+\section{Faults, limits and what could not be done}
+\begin{itemize}\itemsep2pt
+\item \emph{H1(c) was mis-specified.} The cut $\Sigma\ge4\pi$ was too low to exclude the additive excess; the TUR criteria (a, b) are the faithful tests and pass.
+\item \emph{H3 could not be tested cleanly:} the arrow statistic needs the true path probabilities, and the linear model fails the fluctuation-theorem check on these data.
+\item \emph{One "equilibrium" control is not at equilibrium}, so it cannot serve as a null.
+\item \emph{The $\pm3\%$ arrow tolerance did not scale with the number of segments}; within two standard errors all true-equilibrium records pass.
+\item \emph{Pair statistics are almost blind for continuous one-dimensional paths} (every up-crossing of a bin edge is followed by a down-crossing); a triplet estimator was added and agrees.
+\item \emph{Galileo clock types are dated:} the active clock list is from December 2026; in 2020 satellites E04, E09, E14 and E19, listed as rubidium, show Allan deviations of $0.6$--$1.0\times10^{-14}$ at $10^4$~s, as a maser would.
+\item \emph{One clock day was lost:} the copy of the CNES/CLS 2023 file found is truncated.
+\item \emph{Power is nameplate, not measured}; $\eta\propto P^{-1/2}$, and all group conclusions hold over the stated ranges.
+\item \emph{Clock counts are lower bounds}: residuals include orbit and clock estimation noise and the reference clock.
+\item \emph{The switching trap} gives $\NT=1.087$ phases per cycle, but the dissipated work ($0.24\pm0.28\,\kB T$ per cycle) is too noisy to test the free-energy price.
+\end{itemize}
+
+\section{Conclusion}
+On a real driven colloid, a counter's instants cost at least what the uncertainty relation says, with a wide margin that survives a model-free entropy bound; equilibrium records forget where they are in time; atomic clocks escape the counter ceiling by factors of 2 to 19, ordered maser, rubidium, caesium, as a resonator law allows. The arrow-of-time threshold is confirmed only on the fitted model; on the data it is blocked by not knowing the true path entropy. Code, data sources and every number: \texttt{nprime physclocks} in \url{https://github.com/nihalunfc/nprime}.
+
+\begin{thebibliography}{99}
+\bibitem{SulaimanQ1} N.~V.~Sulaiman, How much time is there? Counting the instants a system can tell apart, Zenodo, \href{https://doi.org/10.5281/zenodo.24982418}{doi:10.5281/zenodo.24982418} (2026).
+\bibitem{SulaimanPred} N.~V.~Sulaiman, Ten ways to break the quantity of time (companion note), \url{https://nihalsulaiman.com/n-prime/time-predictions/} (2026).
+\bibitem{Argun2020} A.~Argun, T.~Thalheim, S.~Bo, F.~Cichos, G.~Volpe, Enhanced force-field calibration via machine learning, Appl.\ Phys.\ Rev.\ \textbf{7}, 041404 (2020); data at \url{https://github.com/softmatterlab/DeepCalib}.
+\bibitem{Barato2015} A.~C.~Barato, U.~Seifert, Thermodynamic uncertainty relation for biomolecular processes, Phys.\ Rev.\ Lett.\ \textbf{114}, 158101 (2015).
+\bibitem{Gingrich2016} T.~R.~Gingrich, J.~M.~Horowitz, N.~Perunov, J.~L.~England, Dissipation bounds all steady-state current fluctuations, Phys.\ Rev.\ Lett.\ \textbf{116}, 120601 (2016).
+\bibitem{Pietzonka2022} P.~Pietzonka, Classical pendulum clocks break the thermodynamic uncertainty relation, Phys.\ Rev.\ Lett.\ \textbf{128}, 130606 (2022).
+\bibitem{Seifert2012} U.~Seifert, Stochastic thermodynamics, fluctuation theorems and molecular machines, Rep.\ Prog.\ Phys.\ \textbf{75}, 126001 (2012).
+\bibitem{Roldan2010} \'E.~Rold\'an, J.~M.~R.~Parrondo, Estimating dissipation from single stationary trajectories, Phys.\ Rev.\ Lett.\ \textbf{105}, 150607 (2010).
+\bibitem{CODE} Center for Orbit Determination in Europe, CODE MGEX final products, \href{https://doi.org/10.48350/185742}{doi:10.48350/185742}; files as mirrored in \url{https://github.com/nav-solutions/data}.
+\bibitem{IGSmeta} P.~Steigenberger, O.~Montenbruck, IGS satellite metadata file description, version 1.10 (2024), \href{https://doi.org/10.57677/metadata-sinex}{doi:10.57677/metadata-sinex}.
+\bibitem{PHMdata} Leonardo S.p.A., Passive Hydrogen Maser datasheet (space qualified).
+\bibitem{RAFSdata} Safran Navigation \& Timing, RAFS datasheet (2023).
+\bibitem{Excelitas} Excelitas Technologies, Rubidium Atomic Frequency Standard (space) catalogue.
+\end{thebibliography}
+\end{document}

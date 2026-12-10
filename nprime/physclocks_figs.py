@@ -84,7 +84,7 @@ def fig_arrow(res, out, plt):
     a.set_xlabel("entropy produced in the segment (nats)")
     a.set_ylabel("direction guessed right")
     a.set_title("(a) arrow of time: learned later than predicted", fontsize=9)
-    a.legend(fontsize=7, loc="upper left")
+    a.legend(fontsize=7, loc="lower right")
     b = ax[1]
     I = np.array([x["I_dir"] for x in ar])
     rows = rot["counter"]
