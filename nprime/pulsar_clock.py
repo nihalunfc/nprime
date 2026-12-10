@@ -1,7 +1,7 @@
-"""Study PC1: pulsars as natural clocks (quantity of time in open pulsar-timing data).
+"""Study PSR1: pulsars as natural clocks (quantity of time in open pulsar-timing data).
 
 Pre-registration: docs/research/PULSAR_CLOCK_PREREG.md (registered 2026-12-10 07:31 UTC, before any
-residual was computed). Results: docs/research/PULSAR_CLOCK.md, docs/results/PC1_pulsar_clock.json.
+residual was computed). Results: docs/research/PULSAR_CLOCK.md, docs/results/PSR1_pulsar_clock.json.
 
 A pulsar is read as a clock: its reading is the rotational phase divided by the spin frequency.
 The time error x(t) is the timing residual. As for the laboratory clocks (nprime.clockdata), the
@@ -531,14 +531,14 @@ def run(out="pulsars", log=print, limit=None):
     pop = population(cat, {r["id"] for r in msp + young})
     v = verdicts(msp, young) if not limit else {}
     series = {r["id"]: [list(map(float, a)) for a in r.pop("_series")] for r in msp + young}
-    res = dict(study="PC1 pulsars as natural clocks", prereg="docs/research/PULSAR_CLOCK_PREREG.md",
+    res = dict(study="PSR1 pulsars as natural clocks", prereg="docs/research/PULSAR_CLOCK_PREREG.md",
                msp=msp, young=young, excluded=excluded, young_glitch_refit=glitch, controls=controls, verdicts=v, population=pop,
                cs=dict(tau=CS_TAU, rms=CS_RMS, model="white FM extrapolation of Q1 real-clock caesium record"),
                provenance={k: dict(url=s["url"], sha256=sha256(fetch(k))) for k, s in SOURCES.items()},
                constants=dict(I_NS=I_NS, T_CMB=T_CMB, k_B=KB))
-    with open(os.path.join(out, "PC1_pulsar_clock.json"), "w") as f:
+    with open(os.path.join(out, "PSR1_pulsar_clock.json"), "w") as f:
         json.dump(res, f, indent=1, default=float)
-    with open(os.path.join(out, "PC1_series.json"), "w") as f:
+    with open(os.path.join(out, "PSR1_series.json"), "w") as f:
         json.dump(series, f)
     return res
 
@@ -583,8 +583,8 @@ def figures(res, out, series=None):
     ax.set_ylabel("instants told apart, $N_T$")
     ax.set_title("Pulsar clocks: instants told apart vs record length (grey: other NANOGrav MSPs)")
     fig.tight_layout()
-    fig.savefig(os.path.join(out, "pc1_time_count.png"), dpi=200)
-    fig.savefig(os.path.join(out, "pc1_time_count.pdf"))
+    fig.savefig(os.path.join(out, "psr1_time_count.png"), dpi=200)
+    fig.savefig(os.path.join(out, "psr1_time_count.pdf"))
     plt.close(fig)
     # Fig 2: energy does not buy instants; out-of-sample retention
     fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.2))
@@ -609,8 +609,8 @@ def figures(res, out, series=None):
     ax[1].set_ylabel("retention R = rms in-sample / rms forecast")
     ax[1].set_title("Keeping time past the calibration half")
     fig.tight_layout()
-    fig.savefig(os.path.join(out, "pc1_energy_forecast.png"), dpi=200)
-    fig.savefig(os.path.join(out, "pc1_energy_forecast.pdf"))
+    fig.savefig(os.path.join(out, "psr1_energy_forecast.png"), dpi=200)
+    fig.savefig(os.path.join(out, "psr1_energy_forecast.pdf"))
     plt.close(fig)
     # Fig 3: the population, P-Pdot with Q lines
     pop = res["population"]["points"]
@@ -629,8 +629,8 @@ def figures(res, out, series=None):
     ax.set_title(f"ATNF v1.59: {res['population']['n']} pulsars, flywheel quality Q")
     ax.legend(frameon=False, fontsize=7, loc="lower right")
     fig.tight_layout()
-    fig.savefig(os.path.join(out, "pc1_population.png"), dpi=200)
-    fig.savefig(os.path.join(out, "pc1_population.pdf"))
+    fig.savefig(os.path.join(out, "psr1_population.png"), dpi=200)
+    fig.savefig(os.path.join(out, "psr1_population.pdf"))
     plt.close(fig)
     # Fig 4: what the time errors look like
     if series:
@@ -645,6 +645,6 @@ def figures(res, out, series=None):
             if pid == "J1909-3744":
                 a.set_ylim(-1.5, 1.5)
         fig.tight_layout()
-        fig.savefig(os.path.join(out, "pc1_residuals.png"), dpi=200)
-        fig.savefig(os.path.join(out, "pc1_residuals.pdf"))
+        fig.savefig(os.path.join(out, "psr1_residuals.png"), dpi=200)
+        fig.savefig(os.path.join(out, "psr1_residuals.pdf"))
         plt.close(fig)

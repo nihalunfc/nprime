@@ -106,3 +106,5 @@ Each prediction is reported as passed or failed. Failures are kept and explained
 * A4 (exploratory, labelled as such): young pulsars with the linear glitch terms refit; caesium
   with flicker floors 5e-14 ... 1e-15; MSPs with span >= 5 yr only; N_T per year against Q;
   energy spent per instant.
+* A5 (2026-12-10, naming only). The study code is PSR1: the code PC1 was also taken by the
+  physical-clocks study. Files are named PSR1_*; the registered text above is unchanged.

@@ -1,9 +1,9 @@
-# Study PC1: pulsars as natural clocks. Results
+# Study PSR1: pulsars as natural clocks. Results
 
 Pre-registration: `PULSAR_CLOCK_PREREG.md` (GitHub commit 926f06f, 2026-12-10 07:31 UTC, before
 any residual was computed). Code: `nprime/pulsar_clock.py` (`nprime pulsars --out DIR`, about
-3 minutes on one core, needs `pip install -e .[pulsars]`). Results: `docs/results/PC1_pulsar_clock.json`,
-epoch residuals `docs/results/PC1_series.json`. Figures: `docs/research/pulsar-clock/`.
+3 minutes on one core, needs `pip install -e .[pulsars]`). Results: `docs/results/PSR1_pulsar_clock.json`,
+epoch residuals `docs/results/PSR1_series.json`. Figures: `docs/research/pulsar-clock/`.
 
 ## What was measured
 

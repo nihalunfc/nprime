@@ -64,7 +64,7 @@ since $\langle\ln t\rangle=\ln T-1$: the count no longer grows with the record.
 
 \section{Results}
 \begin{figure}[t]\centering
-\includegraphics[width=0.86\linewidth]{figs/pc1_time_count.pdf}
+\includegraphics[width=0.86\linewidth]{figs/psr1_time_count.pdf}
 \caption{Instants told apart against record length. Grey: NANOGrav millisecond pulsars; coloured: three named ones and the two young pulsars (noise models removed). Dashed: caesium extrapolated with white frequency noise only. Dotted: caesium with a $10^{-14}$ flicker floor, which holds a fixed count at every record length.}
 \label{fig:nt}
 \end{figure}
@@ -87,7 +87,7 @@ P6 & 1--5 MSPs beat white-FM caesium, incl.\ J1909$-$3744 & none (best 0.39 of c
 \paragraph{The count.} Over their full records the millisecond pulsars tell apart $8.3\times10^{11}$ to $2.3\times10^{14}$ instants (median $4.1\times10^{13}$; Fig.~\ref{fig:nt}). Quiet pulsars (J1713+0747, J1909$-$3744, J1600$-$3053, J1640+2224, J2317+1439, J1744$-$1134) grow linearly, $b=0.93$--$1.06$: their error does not grow, so each year adds instants at a constant rate, the record law. Pulsars with known red noise (B1855+09, B1937+21, B1953+29, J0030+0451, J0613$-$0200) grow far slower ($b=-0.01$ to $0.56$; Fig.~\ref{fig:res}). Shuffling each pulsar's residuals in time returns $b$ to a median of $0.995$, so the slow growth is set by time order, not by the size of the errors. P1 failed because the red-noise fraction is larger than predicted; it is not an artefact of short records (62\% pass among records of 5 years or more).
 
 \begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{figs/pc1_residuals.pdf}
+\includegraphics[width=\linewidth]{figs/psr1_residuals.pdf}
 \caption{Time errors (epoch residuals). J1909$-$3744: white; B1937+21: red spin noise; Vela with its noise model removed: a swing of $\pm0.6$\,s over nine years.}
 \label{fig:res}
 \end{figure}
@@ -95,7 +95,7 @@ P6 & 1--5 MSPs beat white-FM caesium, incl.\ J1909$-$3744 & none (best 0.39 of c
 \paragraph{Energy and inertia.} Spending energy does not buy instants (P3, Fig.~\ref{fig:energy}a). The median millisecond pulsar spends $2.6\times10^{21}$\,J per instant; Vela $1.6\times10^{30}$\,J; the laboratory caesium clock $5.4\times10^{-7}$\,J. The counter ceiling holds with room to spare ($\eta=10^{-44}$ to $4\times10^{-28}$; P4). This is expected rather than trivial: the ceiling bounds currents driven by dissipation, and a flywheel keeps time by inertia. In line with that, the count per year rises with $Q$ (Spearman $0.45$, $p=0.004$, $n=38$, exploratory; Fig.~\ref{fig:pop}). The sign matches the brain study of this project, where the time count fell with entropy production~\citep{G5}: in both, noise sets the count and the energy budget does not.
 
 \begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{figs/pc1_energy_forecast.pdf}
+\includegraphics[width=\linewidth]{figs/psr1_energy_forecast.pdf}
 \caption{(a) Instants over three years against spin-down power. (b) Retention when the second half of each record is read with a clock calibrated on the first half.}
 \label{fig:energy}
 \end{figure}
@@ -105,7 +105,7 @@ P6 & 1--5 MSPs beat white-FM caesium, incl.\ J1909$-$3744 & none (best 0.39 of c
 \paragraph{Pulsars against caesium.} Against a caesium clock idealised with white frequency noise, no millisecond pulsar wins at its own record length (P6 failed; best J2017+0603 at 0.39 of the caesium count; J1909$-$3744 at 0.09, or 0.77 with the weighted estimator). That idealised clock has an effective error of about 70\,ns over nine years. Real caesium clocks reach a flicker floor, and with a floor the count stops growing (Eq.~2): with $\sigma_y=10^{-14}$ ten pulsars out-count caesium (18 with the weighted estimator), with $5\times10^{-15}$ four (10), with $10^{-15}$ none (one). The comparison is therefore decided by the caesium floor, which a 6.4-day record cannot measure.
 
 \begin{figure}[t]\centering
-\includegraphics[width=0.62\linewidth]{figs/pc1_population.pdf}
+\includegraphics[width=0.62\linewidth]{figs/psr1_population.pdf}
 \caption{Period and period derivative of 2{,}177 catalogued pulsars with lines of constant flywheel quality $Q=\pi/(P\dot P)$. Blue: pulsars timed in this study.}
 \label{fig:pop}
 \end{figure}
@@ -124,7 +124,7 @@ P6 & 1--5 MSPs beat white-FM caesium, incl.\ J1909$-$3744 & none (best 0.39 of c
 A millisecond pulsar tells apart up to $2\times10^{14}$ instants in nine years, a young pulsar $10^8$. The count follows inertia and noise, not the energy spent: pulsars are flywheels, and the thermodynamic ceiling that binds counters does not bind them. The record law holds for quiet pulsars; red noise and glitches break it, and both are visible in the count. Whether pulsars out-count atomic clocks is a question about the atomic clock's flicker floor, now reduced to one formula, $\NT=\sqrt{e/2\pi}/\sigma_y$.
 
 \section*{Data and code}
-\texttt{nprime pulsars --out DIR} in \url{https://github.com/nihalunfc/nprime} (module \texttt{nprime/pulsar\_clock.py}, about 3 minutes on one core); results \texttt{docs/results/PC1\_pulsar\_clock.json}; pre-registration and amendments \texttt{docs/research/PULSAR\_CLOCK\_PREREG.md}. Code MIT, text and figures CC BY 4.0.
+\texttt{nprime pulsars --out DIR} in \url{https://github.com/nihalunfc/nprime} (module \texttt{nprime/pulsar\_clock.py}, about 3 minutes on one core); results \texttt{docs/results/PSR1\_pulsar\_clock.json}; pre-registration and amendments \texttt{docs/research/PULSAR\_CLOCK\_PREREG.md}. Code MIT, text and figures CC BY 4.0.
 
 \section*{Acknowledgements}
 This work uses data from the NANOGrav collaboration, the Parkes Pulsar Timing Array, the Fermi LAT collaboration and the ATNF Pulsar Catalogue, and the PINT, enterprise and skyfield-data software packages. Analysis and drafting were assisted by Claude (Anthropic).
