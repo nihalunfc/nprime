@@ -402,6 +402,41 @@ def build(logs):
         why="The spacing of zeta's zeros matches the spacing of energy levels in heavy nuclei and chaotic quantum systems (random-matrix GUE statistics), and Gutzwiller's trace formula looks like Riemann's explicit formula with primes playing the role of periodic orbits. No physical system with the zeros as its energy levels is known (Hilbert–Pólya, Berry–Keating). Checked on this site: H5 on the Results page.",
         value=None, unit="", src="Montgomery 1973; Odlyzko 1987; Berry & Keating 1999")
 
+    # ---------------- added 10 December 2026: nuclei, plasma, black holes
+    If1 = q(lambda x: x / (mp.exp(x) + 1))
+    add(id="nuclear-level-density", field="Nuclei", zeta="η(2) (twice: ζ(2))", route="euler-2", label="law",
+        name="Level density of a hot nucleus (Bethe's Fermi-gas formula)",
+        formula="E = a T²,  a = (π²/6) g,  ρ(E) ∝ exp(2√(aE))",
+        why="A heated nucleus is a gas of protons and neutrons near their Fermi level. Adding up the excitations of particles and of holes gives 2 × ∫x/(eˣ+1)dx = 2η(2) = π²/6, so the number of quantum states grows as exp(2√(aE)) with a = (π²/6) × (single-particle levels per MeV).",
+        check=dict(what="2 ∫₀^∞ x/(eˣ+1) dx vs ζ(2)", got=2 * If1, want=Z[2]),
+        value=math.pi ** 2 / 6, unit="(coefficient of g in a)",
+        measured=dict(value=None, src="Gilbert & Cameron 1965; Egidy & Bucurescu 2005 (fits to neutron-resonance spacings)",
+                      note="Measured a is about A/8 per MeV; the plain Fermi-gas g gives about A/15, so the shape of the law holds but g needs an effective mass and surface terms."),
+        prime_series=dict(s=2, values={x: zp(2, x) for x in XS}, target=Z[2]),
+        src="Bethe 1936")
+    I3f = q(lambda x: x ** 3 / (mp.exp(x) + 1))
+    qgp = math.pi ** 2 / 90 * (16 + 7 / 8 * 36)
+    add(id="qgp-sb", field="Plasma", zeta="ζ(4), η(4)", route="euler-2", label="law",
+        name="Pressure of the quark–gluon plasma (Stefan–Boltzmann limit, 3 light quarks)",
+        formula="p/T⁴ = (π²/90)(16 + (7/8)·36) = 5.21",
+        why="Above about 155 MeV protons and neutrons melt into a plasma of quarks and gluons. If they moved freely, the pressure would be the blackbody sum over 16 gluon states and 36 quark states, the quarks counting 7/8 each: the same ζ(4) with the prime 2 changed for fermions.",
+        check=dict(what="∫₀^∞ x³/(eˣ+1) dx vs (7/8)·6ζ(4)", got=I3f, want=7 / 8 * 6 * Z[4]),
+        value=qgp, unit="(p/T⁴)",
+        measured=dict(value=None, src="Borsányi et al. 2014, Phys. Lett. B 730, 99; HotQCD, Bazavov et al. 2014, Phys. Rev. D 90, 094503",
+                      note="Lattice QCD reaches about three quarters of this limit at two to three times the transition temperature; the rest is interaction."),
+        prime_series=dict(s=4, values={x: math.pi ** 2 / 90 * (16 + 7 / 8 * 36) * zp(4, x) / Z[4] for x in XS}, target=qgp),
+        src="Stefan–Boltzmann counting; Collins & Perry 1975")
+    haw = 27 * math.pi ** 3 / 60 / (8 * math.pi) ** 4
+    add(id="hawking-power", field="Gravity", zeta="ζ(4)", route="euler", label="theory",
+        name="Power radiated by a black hole as photons (Hawking, geometric-optics limit)",
+        formula="P = σ T_H⁴ · 27πG²M²/c⁴ = 27/(245760π) · ħc⁶/(G²M²)",
+        why="A black hole glows at the Hawking temperature T_H = ħc³/(8πGMk). Treating it as a blackbody of the size of its photon-capture area gives the Stefan–Boltzmann law, ζ(4) and all, and a power that grows as 1/M².",
+        check=dict(what="(π²/60)·27π/(8π)⁴ vs 27/(245760π)", got=haw, want=27 / (245760 * math.pi)),
+        value=haw, unit="(coefficient of ħc⁶/(G²M²))",
+        measured=dict(value=None, src="Page 1976, Phys. Rev. D 13, 198 (exact greybody factors)",
+                      note="Never observed: a solar-mass black hole is at 6 × 10⁻⁸ K, colder than the microwave background. The exact greybody calculation gives a somewhat lower photon power than this blackbody estimate."),
+        prime_series=dict(s=4, values={x: haw * zp(4, x) / Z[4] for x in XS}, target=haw),
+        src="Hawking 1974; Page 1976")
     return E
 
 

@@ -1,0 +1,100 @@
+{
+ "grimm_extension": {
+  "lo": 2675000000000,
+  "hi": 2850000000000,
+  "chunks": 7,
+  "runs": 6108848267,
+  "smooth": 1100446,
+  "matching": 3185,
+  "max_smooth": 3,
+  "max_run": 545,
+  "failures": 0,
+  "seconds": 1556.3
+ },
+ "chunks": [
+  {
+   "lo": 2675000000000,
+   "hi": 2700000000000,
+   "runs": 873535640,
+   "smooth_members": 159461,
+   "runs_needing_matching": 476,
+   "max_smooth_in_run": 3,
+   "n_at_max_smooth": 2675918726801,
+   "failures": 0,
+   "max_run": 485,
+   "seconds": 134.9
+  },
+  {
+   "lo": 2700000000000,
+   "hi": 2725000000000,
+   "runs": 873240242,
+   "smooth_members": 158814,
+   "runs_needing_matching": 459,
+   "max_smooth_in_run": 3,
+   "n_at_max_smooth": 2712594231253,
+   "failures": 0,
+   "max_run": 541,
+   "seconds": 131.0
+  },
+  {
+   "lo": 2725000000000,
+   "hi": 2750000000000,
+   "runs": 872975217,
+   "smooth_members": 157498,
+   "runs_needing_matching": 444,
+   "max_smooth_in_run": 3,
+   "n_at_max_smooth": 2736217827779,
+   "failures": 0,
+   "max_run": 479,
+   "seconds": 173.4
+  },
+  {
+   "lo": 2750000000000,
+   "hi": 2775000000000,
+   "runs": 872696663,
+   "smooth_members": 156593,
+   "runs_needing_matching": 458,
+   "max_smooth_in_run": 3,
+   "n_at_max_smooth": 2751868686241,
+   "failures": 0,
+   "max_run": 471,
+   "seconds": 201.1
+  },
+  {
+   "lo": 2775000000000,
+   "hi": 2800000000000,
+   "runs": 872392973,
+   "smooth_members": 156373,
+   "runs_needing_matching": 440,
+   "max_smooth_in_run": 3,
+   "n_at_max_smooth": 2775352130039,
+   "failures": 0,
+   "max_run": 497,
+   "seconds": 210.6
+  },
+  {
+   "lo": 2800000000000,
+   "hi": 2825000000000,
+   "runs": 872151524,
+   "smooth_members": 156214,
+   "runs_needing_matching": 481,
+   "max_smooth_in_run": 3,
+   "n_at_max_smooth": 2807198779279,
+   "failures": 0,
+   "max_run": 503,
+   "seconds": 238.4
+  },
+  {
+   "lo": 2825000000000,
+   "hi": 2850000000000,
+   "runs": 871856008,
+   "smooth_members": 155493,
+   "runs_needing_matching": 427,
+   "max_smooth_in_run": 3,
+   "n_at_max_smooth": 2827696582307,
+   "failures": 0,
+   "max_run": 545,
+   "seconds": 466.9
+  }
+ ]
+}

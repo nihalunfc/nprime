@@ -1,6 +1,6 @@
 # K5: where the primes enter physics
 
-Generated 2026-12-06T20:30:16Z in 4.3 s. 26 entries; 17/17 numerical checks pass (relative error < 1e-9, or within the rounding of a published value). Prime products use all 5,761,455 primes ≤ 10^8.
+Generated 2026-12-10T10:15:10Z in 6.6 s. 29 entries; 20/20 numerical checks pass (relative error < 1e-9, or within the rounding of a published value). Prime products use all 5,761,455 primes ≤ 10^8.
 
 | Law | Field | Value from | Route | Kind | Check | rel. error | error with primes ≤ 10^8 |
 |---|---|---|---|---|---|---|---|
@@ -30,3 +30,6 @@ Generated 2026-12-06T20:30:16Z in 4.3 s. 26 entries; 17/17 numerical checks pass
 | Critical dimension of the bosonic string | String theory | ζ(−1) = −1/12 | continuation | theory | ζ(−1) | 0.0e+00 | – |
 | The primon (Riemann) gas | Model systems | ζ(β) | euler | model | Z(2) from primes ≤ 10⁸ vs π²/6 | 5.2e-10 | 5.2e-10 |
 | Zeta zeros behave like energy levels of chaotic quantum systems | Quantum chaos | zeros of ζ(s) | euler | analogy | – | – | – |
+| Level density of a hot nucleus (Bethe's Fermi-gas formula) | Nuclei | η(2) (twice: ζ(2)) | euler-2 | law | 2 ∫₀^∞ x/(eˣ+1) dx vs ζ(2) | 0.0e+00 | 5.2e-10 |
+| Pressure of the quark–gluon plasma (Stefan–Boltzmann limit, 3 light quarks) | Plasma | ζ(4), η(4) | euler-2 | law | ∫₀^∞ x³/(eˣ+1) dx vs (7/8)·6ζ(4) | 2.2e-16 | 0.0e+00 |
+| Power radiated by a black hole as photons (Hawking, geometric-optics limit) | Gravity | ζ(4) | euler | theory | (π²/60)·27π/(8π)⁴ vs 27/(245760π) | 2.2e-16 | 0.0e+00 |
