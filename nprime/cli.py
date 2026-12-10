@@ -12,6 +12,7 @@
   nprime atlas3 --out atlas/ --upto 1e13 phase 2b: past 10^12 (full pass, exact pi to 10^16, windows to 10^18)
   nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
   nprime emergence --out emergence/      at what group size does a collective appear (percolation, sync, cascades, Erdos-Kac)
+  nprime physclocks --out pc1/           study PC1: time count in physical systems with known dissipation (colloid, GNSS clocks)
   nprime altermagnet --out am1/           study AM1: altermagnets as emergent clocks (one nat, split bands, chiral magnons)
   nprime emergence-theory --out g1/      study G1: general theory of emergence (one nat beyond the parts, hierarchies)
   nprime emergence-hierarchy --out g2/   study G3: hierarchy theorem, oscillator threshold, level budget, mouse brain
@@ -110,6 +111,10 @@ def main(argv=None):
     qc.add_argument("--out", default="clocks")
     qc.add_argument("--quick", action="store_true", help="fewer bootstrap samples")
     qc.add_argument("--skip-kinesin", action="store_true", help="clocks only (no Zenodo download)")
+    pc = sub.add_parser("physclocks", help="study PC1: time count in physical systems with known dissipation (colloid in optical force fields, GNSS atomic clocks) vs the TUR, price and arrow predictions")
+    pc.add_argument("--out", default="physclocks")
+    pc.add_argument("--quick", action="store_true", help="skip GNSS station clocks")
+    pc.add_argument("--figs", default=None, help="also write the figures into this folder")
     qq = sub.add_parser("qclock", help="study Q1c: quantity of time for quantum clocks (ceiling, ideal clock, Page-Wootters deficit)")
     qq.add_argument("--out", default="qclock")
     qq.add_argument("--quick", action="store_true", help="small sizes (CI check)")
@@ -529,6 +534,14 @@ def main(argv=None):
     if args.cmd == "quantity":
         from .quantity import run as _qrun
         _qrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "physclocks":
+        from .physclocks import run as _pcrun
+        res = _pcrun(args.out, quick=args.quick)
+        if args.figs:
+            from .physclocks_figs import make as _pcfigs
+            import os as _os
+            _pcfigs(res, args.figs, lab_json=_os.path.join(_os.path.dirname(__file__), "..", "docs", "results", "Q1_real_clocks.json"))
         return
     if args.cmd == "clocks":
         from .clockdata import run as _crun

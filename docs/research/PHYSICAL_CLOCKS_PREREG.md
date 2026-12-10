@@ -72,3 +72,7 @@ While writing the code, before running it on any data: the ratio in H1 cannot be
 - **H1 (amended).** (a) the TUR itself for the winding counter, q(T) = J² T / D_θ ≤ Σ(T) = σ T (pass if q/Σ < 1.05 at its 95 % upper limit, for every T); (b) the count never exceeds the count of an ideal Gaussian counter with the TUR-saturating precision, N_T(T) ≤ F(Σ(T)), with F(q) the exact Gaussian-counter count (`clockdata.nt_counter_q`), again with 5 % allowance; (c) the original ratio η = N_T / sqrt(Σ/4π) is reported for Σ ≥ 4π, where it is meaningful, with the same pass rule η ≤ 1.05.
 
 H2–H7 are unchanged. Note on notation: the earlier real-clock study reported the squared ratio η² = 4π N_T² / Σ; this study reports η itself and gives η² where it compares with that study.
+
+## Note on times (added with the results, 2026-12-10)
+
+The header above says "about 07:40 UTC" and Amendment A1 says "07:45 UTC"; both were written from the wall clock before committing. The git commit times are authoritative: pre-registration `2ea5ef6` at 07:35:40 UTC and Amendment A1 `48bf095` at 07:36:04 UTC, both before the first analysis run (about 07:38 UTC).
