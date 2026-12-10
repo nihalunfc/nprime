@@ -1,0 +1,68 @@
+{
+ "crossings": {
+  "α1": {
+   "log10_E_GeV": 18.318137318204855,
+   "inv_alpha": 34.44121284460866
+  },
+  "α2": {
+   "log10_E_GeV": 18.243886054176166,
+   "inv_alpha": 48.48204884284961
+  },
+  "α3": {
+   "log10_E_GeV": 18.23620501456982,
+   "inv_alpha": 50.227671356448795
+  }
+ },
+ "conditions": [
+  {
+   "condition": "Room temperature (300 K)",
+   "scale_GeV": 1.62432905216605e-10,
+   "alpha_G": 1.7700883792658152e-58
+  },
+  {
+   "condition": "Centre of the Sun (1.57e7 K)",
+   "scale_GeV": 8.500655373002329e-06,
+   "alpha_G": 4.8478787178358986e-49
+  },
+  {
+   "condition": "Quark-gluon plasma at the LHC (T = 300 MeV)",
+   "scale_GeV": 1.8849555921538759,
+   "alpha_G": 2.383686698628858e-38,
+   "alpha_s": 0.27345246082368824
+  },
+  {
+   "condition": "QCD crossover (T = 156 MeV)",
+   "scale_GeV": 0.9801769079200154,
+   "alpha_G": 6.445488833092432e-39,
+   "alpha_s": 0.3620353833140507
+  },
+  {
+   "condition": "Neutron-star core (quark chemical potential ~ 0.45 GeV)",
+   "scale_GeV": 0.45,
+   "alpha_G": 1.3585385122738446e-39
+  },
+  {
+   "condition": "Electroweak epoch (T = 160 GeV)",
+   "scale_GeV": 1005.3096491487338,
+   "alpha_G": 6.780264387210973e-33,
+   "alpha_s": 0.08969799316112748,
+   "inv_alpha_i": [
+    57.45353398263739,
+    30.794472082678432,
+    11.14852144131772
+   ]
+  },
+  {
+   "condition": "Planck temperature (1.417e32 K)",
+   "scale_GeV": 7.671078039480084e+19,
+   "alpha_G": 39.47841688177851,
+   "alpha_s": 0.01836314088454714,
+   "inv_alpha_i": [
+    32.08718925679352,
+    50.38636435060661,
+    54.45691487568529
+   ]
+  }
+ ],
+ "E_Planck_GeV": 1.22089e+19
+}

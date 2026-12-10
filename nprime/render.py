@@ -55,6 +55,7 @@ def splat(grid, x, y, x0, y0, scale, radius):
 
 
 class Canvas:
+    last = None
     """A fixed viewport [x0, x0+span] x [y0-span*H/W, y0] in layout units."""
 
     def __init__(self, width, height, cx=0.0, cy=0.0, span=None, theme="night"):
@@ -62,6 +63,8 @@ class Canvas:
         self.theme = THEMES[theme] if isinstance(theme, str) else theme
         self.set_view(cx, cy, span or 1.0)
         self.layers = []  # (grid, color, mode)
+        self.vec = []     # per layer: (px, py, color, radius or None) for SVG export
+        Canvas.last = self
 
     def set_view(self, cx, cy, span):
         self.scale = self.W / span
@@ -88,6 +91,10 @@ class Canvas:
                 g = np.log1p(g) / np.log1p(np.percentile(g[g > 0], 99.5))
                 g = np.clip(g, 0, 1) ** 0.8
         self.layers.append((g, color))
+        px = (x.astype(np.float64) - self.x0) * self.scale
+        py = (self.y0 - y.astype(np.float64)) * self.scale
+        keep = (px >= 0) & (px < self.W) & (py >= 0) & (py < self.H)
+        self.vec.append((px[keep], py[keep], color, radius if mode == "splat" else None, len(self.layers) - 1))
         return self
 
     def image(self) -> Image.Image:

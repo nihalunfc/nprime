@@ -1,4 +1,4 @@
-"""Exporters (PNG, GIF, MP4/WebM, wallpapers) and the light watermark.
+"""Exporters (PNG, SVG, GIF, MP4/WebM, wallpapers) and the light watermark.
 
 Watermark policy (proposal §Watermark):
 * a small "N Prime · nihalsulaiman.com" mark, ~1.5% of image height, ~18%
@@ -136,3 +136,55 @@ def save_video(frames: Iterable[Image.Image], path: str, fps: int = 30, crf: int
     if p.wait():
         raise RuntimeError("ffmpeg failed")
     return path
+
+
+def save_svg(canvas, path: str, label: str | None = None, academic: bool = False, corner: str = "auto",
+             max_points: int = 250_000, meta: dict | None = None):
+    """Vector export of a rendered Canvas.
+
+    Point layers become one <circle> per point (exact positions, so the file scales without loss).
+    A layer with more than ``max_points`` points, or one drawn as a density map, is embedded as a
+    PNG image inside the SVG instead, because a browser cannot draw millions of circles. The credit
+    goes into <metadata> and, unless ``academic``, a light text mark in the emptiest corner."""
+    import base64, io, html
+    W, H = canvas.W, canvas.H
+    th = canvas.theme
+    rgb = lambda c: "#%02x%02x%02x" % tuple(int(v) for v in (th[c] if isinstance(c, str) else c)[:3])
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+             "<metadata>" + html.escape("; ".join(f"{k}: {v}" for k, v in {**CREDIT, **(meta or {})}.items())) + "</metadata>",
+             f'<rect width="{W}" height="{H}" fill="{rgb("bg")}"/>']
+    raster_layers = 0
+    for px, py, color, radius, li in canvas.vec:
+        if radius is None or px.size > max_points:
+            g = canvas.layers[li][0]
+            col = np.array(th[color] if isinstance(color, str) else color, np.float32)[:3]
+            rgba = np.zeros((H, W, 4), np.uint8)
+            rgba[..., :3] = col.astype(np.uint8)
+            rgba[..., 3] = np.clip(g * 255, 0, 255).astype(np.uint8)
+            buf = io.BytesIO(); Image.fromarray(rgba, "RGBA").save(buf, "PNG", optimize=True)
+            parts.append(f'<image width="{W}" height="{H}" href="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}"/>')
+            raster_layers += 1
+            continue
+        r = max(0.3, float(radius) * 0.85)
+        parts.append(f'<g fill="{rgb(color)}">')
+        parts.extend(f'<circle cx="{a:.2f}" cy="{b:.2f}" r="{r:.2f}"/>' for a, b in zip(px.tolist(), py.tolist()))
+        parts.append("</g>")
+    fs = max(10, int(round(H * 0.015)))
+    if label:
+        parts.append(f'<text x="{0.025 * W:.0f}" y="{0.025 * H + fs * 1.5:.0f}" font-family="DejaVu Sans, Arial, sans-serif" '
+                     f'font-size="{int(H * 0.022)}" fill="{rgb("text") if "text" in th else "#ccc"}" fill-opacity="0.8">{html.escape(label)}</text>')
+    if not academic:
+        img = canvas.image()
+        tw = int(0.55 * fs * len(MARK))
+        c = emptiest_corner(img, tw, fs) if corner == "auto" else corner
+        pad = int(0.02 * min(W, H))
+        x = W - pad if c[1] == "r" else pad
+        y = H - pad if c[0] == "b" else pad + fs
+        bgl = np.mean(th["bg"][:3])
+        parts.append(f'<text x="{x}" y="{y}" text-anchor="{"end" if c[1] == "r" else "start"}" font-family="DejaVu Sans, Arial, sans-serif" '
+                     f'font-size="{fs}" fill="{"#fff" if bgl < 128 else "#000"}" fill-opacity="0.18">{html.escape(MARK)}</text>')
+    parts.append("</svg>")
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(parts))
+    return dict(path=path, raster_layers=raster_layers, vector_points=int(sum(v[0].size for v in canvas.vec if v[3] is not None and v[0].size <= max_points)))

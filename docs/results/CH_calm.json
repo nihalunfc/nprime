@@ -1,0 +1,14 @@
+[
+ {
+  "L": 100,
+  "sd_over_sqrtL": 0.28558463382857274,
+  "corr_with_size": -0.46817645243740347,
+  "conditional_sd_over_sqrtL": 0.2523525772922778
+ },
+ {
+  "L": 1000,
+  "sd_over_sqrtL": 0.2837591962710636,
+  "corr_with_size": -0.46986825993931386,
+  "conditional_sd_over_sqrtL": 0.25048461420356344
+ }
+]
