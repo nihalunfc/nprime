@@ -95,14 +95,7 @@ def sigma_sq(s):
     return int(sympy.divisor_sigma(s * s))
 
 
-def run(S):
-    t0 = time.time()
-    sig = _sigma_sq_table(S)
-    cap = 1 << 20
-    out = np.zeros((cap, 3), np.int64); capped = np.zeros(1 << 16, np.int64); ncap = np.zeros(1, np.int64)
-    n = _search(1, S, sig, out, cap, capped, ncap)
-    assert n <= cap
-    rows = []
+def _check(rows, out, n):
     import sympy
     for s, y, _ in out[:n].tolist():
         m = s * s; Sg = sigma_sq(s); Yv = y * y + y + 1
@@ -117,9 +110,22 @@ def run(S):
         real_y = abs(y) > 1 and y > 0 and sympy.isprime(y) and math.gcd(y, m) == 1 and y != x
         kind = 'two fakes' if not (real_x or real_y) else ('one fake (y real)' if real_y and not real_x else ('one fake (x real)' if real_x and not real_y else 'odd perfect'))
         rows.append(dict(s=s, m=m, x=x, y=y, kind=kind, n=str(m * x * y * y)))
-    return dict(S=S, rows=rows, capped=capped[:min(int(ncap[0]), capped.shape[0])].tolist(), ncapped=int(ncap[0]),
-                seconds=round(time.time() - t0, 1))
 
+
+def run(S, block=2000):
+    """Search odd s <= S in blocks (each block's float candidates are checked exactly before the next)."""
+    t0 = time.time()
+    sig = _sigma_sq_table(S)
+    cap = 1 << 21
+    out = np.zeros((cap, 3), np.int64); capped = np.zeros(1 << 16, np.int64); ncap = np.zeros(1, np.int64)
+    rows, ncand = [], 0
+    for lo in range(1, S + 1, block):
+        n = _search(lo, min(S, lo + block - 1), sig, out, cap, capped, ncap)
+        assert n <= cap, (lo, n)
+        ncand += n
+        _check(rows, out, n)
+    return dict(S=S, rows=rows, candidates=ncand, capped=capped[:min(int(ncap[0]), capped.shape[0])].tolist(), ncapped=int(ncap[0]),
+                seconds=round(time.time() - t0, 1))
 
 if __name__ == '__main__':
     S = int(float(sys.argv[1]))
