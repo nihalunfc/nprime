@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\title{Is the monsoon emergent, and when does a town become a city?\\ Pre-registered one-nat tests on open satellite rainfall and night lights over India}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (Draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A recent operational theory calls a whole emergent when its macro variable carries at least one nat of information beyond what its shuffled parts give (collective information $C\ge1$ nat), and counts the quantity of time of a system as the number of instants $N_T$ its state can tell apart. We test both on two geophysical systems with open satellite data and a pre-registration committed before any value was analysed. \emph{Monsoon:} 43 seasons (1983--2025) of NOAA PERSIANN-CDR daily rain on 293 one-degree land cells of India. Rain anomalies exceed one nat in every season, but the pre-monsoon field is \emph{more} collective than the monsoon (rank-based grade 27.9 vs 15.9 nats; higher in 88\% of years), because active--break spells set regions against each other and cancel in the all-India sum; rain becomes collective at about six one-degree cells ($\approx7\times10^4$ km$^2$) in both seasons. A gridded Kerala onset is a one-nat step in only 52\% of years (random dates 14\%), and fires 5--22 days before the India Meteorological Department's declared dates where those could be checked. Neither the time-irreversibility of the rain series nor a latent-heat entropy proxy predicts the onset ($|\rho|\le0.19$, $p\ge0.22$). One day's rain map distinguishes $N_T\approx1.55$ of twelve ten-day instants of the season, and $N_T$ does not follow entropy production ($\rho=-0.12$), the second open-data domain after the brain where that prediction fails. \emph{Settlements:} every clear, moon-free VIIRS night of January--April 2013--2020 over Kerala and its neighbours (47--64 nights per year). The night-to-night coherence of a settlement's lights grows with its size ($\rho=0.75$, 146 settlements) and its mean pixel correlation decays as $N^{-0.15}$, so a one-nat size exists; the pre-registered estimate (3--6 km$^2$) is inflated by grid oversampling, and with pixels at least 1.4 km apart the one-nat size is 20--39 km$^2$ of lit area. About half of the shared signal is regional rather than the settlement's own. Light grows with area by one smooth law $L\propto A^{1.13}$; there is no special town-to-city size. Four of 14 predictions pass, eight fail and two could not be tested; every fault is listed. Code and numbers are open.
+\end{abstract}
+
+\section{Introduction}
+
+``Emergence'' is used for the monsoon~\cite{Webster1998} and for cities~\cite{Batty2013,Bettencourt2013} alike, usually without a test that could fail. A companion study~\cite{SulaimanEmergence} proposed one: a whole is emergent if the law of its macro variable differs from the law it would have with its parts shuffled by at least one nat, and a new phase appears if the macro laws on the two sides of a change differ by at least one nat (twin test). A second companion paper~\cite{SulaimanTime} defined the quantity of time of a system, $N_T=\exp I(t;X_t)$, and conjectured that it follows entropy production; a brain test~\cite{SulaimanSleep} contradicted that conjecture.
+
+Here we ask four questions of two systems that matter in India, where the monsoon governs agriculture and water~\cite{Gadgil2003} and urbanisation is reshaping regions such as Kerala, whose towns are merging into a continuous urban belt~\cite{Census2011}. (i) Is the summer monsoon an emergent state of the rainfall field, more collective than the dry season? (ii) Is its onset over Kerala a new phase, and abrupt? (iii) Does entropy production predict the onset, and does the season's time count follow entropy production? (iv) As a settlement grows, does it cross a size where it behaves as one whole, and is the town-to-city change abrupt? All predictions, estimators and pass rules were committed before the data were analysed~\cite{Prereg}; two amendments for data gaps and file layouts were dated and made before the tests they touch.
+
+\section{Data}
+
+\paragraph{Rain.} NOAA Climate Data Record PERSIANN-CDR v01r01~\cite{Ashouri2015}, daily, $0.25^\circ$, 1 March--31 October of 1983--2025, from the NOAA open-data bucket. Land cells lie inside the Survey of India outline (DataMeet~\cite{DataMeet}); one-degree cells average at least 8 valid land sub-cells (293 cells). The transform is $x=\sqrt r$; anomalies remove each cell's day-of-year climatology (31-day running mean of the 43-year mean). Kerala cells are the 53 quarter-degree cells inside the state. 1984 has a satellite gap over Kerala and is excluded from onset tests.
+
+\paragraph{Night lights.} VIIRS Day/Night Band nightly gridded granules ($15''$) with the M15 thermal band and lunar illuminance, produced by the Earth Observation Group~\cite{Elvidge2017} and distributed by the World Bank ``Light Every Night'' archive. Window $8$--$13^\circ$N, $74.5$--$78.5^\circ$E; granules starting 19:30--21:00 UTC; 1 January--30 April of 2013--2020. A pixel look is valid if lunar illuminance $\le5\times10^{-4}$ lx (computed lunar altitude $<-1^\circ$ or phase $<0.05$ where the band is missing) and the M15 brightness temperature is at least 288 K. Composites are per-pixel medians of at least five valid looks (median 30--47; 98--99\% of pixels). Settlements are 8-connected components of composite radiance $\ge r_c=10$ nW cm$^{-2}$ sr$^{-1}$ with at least four pixels.
+
+\paragraph{Not used.} ISRO's MOSDAC (INSAT-3D) and Bhuvan (land use), NASA's GPM IMERG and IMD's onset archive need a personal login or were unreachable from the analysis machine; Section~\ref{sec:faults} lists the consequences.
+
+\section{Methods}
+
+\paragraph{Collective information.} For parts $x_i(t)$ and macro $S=\sum_i x_i$, the primary estimator is the plug-in KL divergence between the law of $S$ (12 bins, $+0.5$ pseudocounts) and its law when each part is independently circularly shifted (rain) or permuted over nights (lights), minus a null floor; the secondary is the Gaussian grade
+\begin{equation}
+G=\tfrac12\,(R-1-\ln R),\qquad R=\frac{\operatorname{Var}S}{\sum_i\operatorname{Var}x_i}=1+(N-1)\bar\rho ,
+\label{eq:grade}
+\end{equation}
+which reaches one nat at $R\approx4.51$. A rank check replaces each part by its Gaussian copula.
+
+\paragraph{Onset and twin test.} The gridded onset is the first day $d\ge10$ May on which at least 60\% of Kerala cells have $\ge2.5$ mm on $d$ and $d+1$ and the Kerala mean over $d\ldots d+14$ is at least 6 mm/day. The twin statistic is $\mathrm{KL}(\text{post}\,\|\,\text{pre})$ of Gaussians fitted to the Kerala-mean $x$ over 15 days on each side; a logistic against a straight ramp decides abruptness.
+
+\paragraph{Entropy production and time count.} Entropy production $\sigma$ is the KL divergence between the forward and reversed pair laws of the all-India mean $x$ in four quantile levels, minus its permutation floor. The physical proxy is $L_v\times$(seasonal rain mass)$/300$ K. The time count decodes which of $K=12$ ten-day blocks of June--September a day belongs to from that day's one-degree map, with shrinkage LDA trained on all other years; $\ln N_T$ is the mutual information of the confusion matrix minus a label-permutation floor.
+
+\paragraph{Settlements.} For each settlement and night, $x_i=\ln(1+L_i)$ minus the night's median over all lit pixels of the window (removes shared atmosphere and viewing geometry); nights with at least 80\% of the settlement's pixels valid. The spliced control draws the same number of pixels from settlements at least 20 km away. A logistic of $\mathbb 1[G\ge1]$ against $\ln A$ gives the one-nat size $A^\ast$. Total light $L=\sum$ radiance $\times$ pixel area is fitted against area by one or two power laws (hinge, free break). Percolation scans $r_c$ over 2--80 nW (exploratory: 0.5--80).
+
+\section{Results: the monsoon}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/ge1_m1_collective.pdf}
+\caption{Left: collective information of all-India rain anomalies in the pre-monsoon (circles) and monsoon (squares) of each year; every season is far above one nat and the pre-monsoon is often higher. Right: median Gaussian grade of random $k\times k$ blocks of one-degree cells; rain becomes collective at about six cells in both seasons.}
+\label{fig:m1}
+\end{figure}
+
+\paragraph{The monsoon is not more collective than the dry season (M1 failed).} All 43 monsoon seasons exceed one nat (median 2.83 nats plug-in, $G=15.5$), but so do all pre-monsoon seasons (2.79 nats, $G=18.9$). The monsoon is the more collective season in 65\% of years by the plug-in estimator, 28\% by the Gaussian grade and 12\% by the rank check (Figure~\ref{fig:m1}). The likely reason is known meteorology: in March--April a few large systems (western disturbances, country-wide dry spells) move most of India together, while in the monsoon active and break spells oppose central India and the south or the Himalayan foothills~\cite{Gadgil2003,Rajeevan2010}, and these opposite swings cancel in the all-India sum. Locally the monsoon does make rain more shared on the west coast and the Deccan (neighbour correlation up to $+0.2$) and less in the north and north-east (Figure~\ref{fig:map}). At $N=293$ cells the one-nat line is too easy to separate the seasons; rain first becomes collective at about six one-degree cells.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/ge1_map_monsoon.png}
+\caption{Left: median local rain onset (first day the five-day rain exceeds the March mean by 5 mm/day), 1983--2025. Right: change of the neighbour correlation of rain anomalies from the pre-monsoon to the monsoon. Boundaries: DataMeet (Survey of India outline).}
+\label{fig:map}
+\end{figure}
+
+\paragraph{The onset is a step in half the years (M2, M2b failed).} Across the gridded onset the twin statistic has median 1.20 nats; 52\% of 42 years reach one nat against 14\% of random dates. The rise is fast (median 2.1 days) but noisy, and a logistic beats a ramp by $\Delta\mathrm{BIC}\ge10$ in only a third of years (Figure~\ref{fig:m2}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/ge1_m2_onset.pdf}
+\caption{Left: Kerala rain aligned on the gridded onset (median and middle half of 42 years). Right: twin statistic per year; blue bars reach one nat.}
+\label{fig:m2}
+\end{figure}
+
+\paragraph{Entropy production does not tell when the monsoon comes (M3a, M3b failed).} Onset predictability, $-|d-\mathrm{median}\,d|$, is unrelated to entropy production before the onset ($\rho=-0.19$, $p=0.22$), during the season ($\rho=-0.07$, $p=0.68$) or to the latent-heat proxy ($\rho=-0.09$, $p=0.56$).
+
+\paragraph{The monsoon keeps a weak clock that does not follow entropy production (M4a passed, M4b failed).} A single day's rain map identifies its ten-day block 28\% of the time (chance 8\%), $\ln N_T=0.44$ nats (median), $N_T\approx1.55$ of a possible 12, in every year. Across years $\ln N_T$ is unrelated to entropy production ($\rho=-0.12$, $p=0.46$; partial on seasonal rain $-0.10$) (Figure~\ref{fig:m3}). Together with the brain~\cite{SulaimanSleep}, where the relation was negative ($\rho=-0.31$), this is the second system in which the time count does not follow entropy production.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/ge1_m3_entropy.pdf}
+\caption{Entropy production against onset predictability (left, middle) and against the season's time count (right). None of the three relations is significant.}
+\label{fig:m3}
+\end{figure}
+
+\section{Results: towns and cities}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.62\linewidth]{figs/ge1_map_city_2019.png}
+\caption{Clear, moon-free VIIRS composite of January--April 2019 over Kerala and its neighbours, with the 146 settlements at $r_c=10$ nW; orange circles have collective grade $\ge1$ nat.}
+\label{fig:citymap}
+\end{figure}
+
+\paragraph{Bigger settlements light up as one (U1a, U1d passed).} The Gaussian grade rises with lit area ($\rho=0.75$, $p=4\times10^{-27}$; 2016: $\rho=0.80$), and the mean pixel correlation decays only as $N^{-0.15}$ (95\% CI 0.06--0.24), slower than $1/N$, so by Eq.~\eqref{eq:grade} every large enough settlement crosses one nat (Figures~\ref{fig:citymap}, \ref{fig:u1}).
+
+\paragraph{The one-nat size is tens of square kilometres (U1b passed as registered; the size is revised).} The pre-registered fit gives $A^\ast=4.1$ km$^2$ (2019) and 2.6 km$^2$ (2016), robust to the threshold (6.5 and 4.3 km$^2$ at $r_c=5$ and 20). Checks made after the run show this is inflated: the $15''$ grid oversamples the $\sim742$ m native pixel, so neighbouring pixels correlate 0.51 and the correlation falls to a plateau of 0.29 only beyond four pixels. Keeping pixels at least 1.4 km apart, $A^\ast=39$ km$^2$ (2019) and 20 km$^2$ (2016) ($\Delta\mathrm{BIC}=48$, 42).
+
+\paragraph{Half of the shared signal is regional (U1c failed in 2019, passed in 2016).} Pixels of the same settlement at least 2 km apart correlate 0.18--0.19; pixels of different settlements at least 20 km apart, 0.07--0.09. The spliced control beats the real settlement in 29\% of cases in 2019 (11\% in 2016), short of the 25\% allowed.
+
+\paragraph{No special town-to-city size (U2 failed: smooth).} Total light follows one law, $L\propto A^{1.13}$, from 1 km$^2$ villages to the 580 km$^2$ Bengaluru cluster; a broken law loses ($\Delta\mathrm{BIC}=-3.2$, 2016: $-8.3$; Figure~\ref{fig:u1}). The exponent is in the superlinear range reported for urban light and output~\cite{Bettencourt2013}.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/ge1_u1_coherence.pdf}
+\caption{Left: collective grade of each settlement (blue), of a spliced control of the same size (orange) and with pixels at least 1.4 km apart (green). Right: total light against lit area, one power law.}
+\label{fig:u1}
+\end{figure}
+
+\paragraph{Percolation (U3 not testable; exploratory lead).} Inside the pre-registered 2--80 nW range the lit network has no percolation peak. Widening the scan, the peak lies at 0.65--1.09 nW, where the size exponent is 1.92--1.99 in every year (two-dimensional percolation: $187/91\approx2.05$) and the threshold rises from 2013 to 2020 ($\rho=0.88$, $p=0.003$; Figure~\ref{fig:u3}). This is near the sensor's noise floor and spans a reprocessing change, so we report it only as a lead.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/ge1_u3_percolation.pdf}
+\caption{Share of lit area in the largest cluster (left) and mean cluster area excluding the largest (right) against the brightness threshold, 2013--2020. Shaded: the pre-registered range.}
+\label{fig:u3}
+\end{figure}
+
+\section{Faults and limits}\label{sec:faults}
+
+\begin{enumerate}
+\item \emph{ISRO and NASA data were not reachable.} MOSDAC, Bhuvan, GPM IMERG and IMD need logins or were refused by the analysis machine's network; the open PERSIANN-CDR and VIIRS copies stand in. Only the data-access module needs to change to rerun on them.
+\item \emph{The gridded onset is not IMD's onset.} On six years with public IMD dates the rule fires 5--22 days early; 9 of 42 onsets sit on the earliest allowed date. PERSIANN, an infrared-based product, sees May thunderstorms over Kerala as monsoon rain, and IMD's rule also uses winds and outgoing longwave radiation~\cite{Pai2009}. Stricter rain thresholds did not fix it.
+\item \emph{The one-nat line is too easy at country scale}; the test should be fixed at the block size where rain first becomes collective.
+\item \emph{Grid oversampling} inflated the pre-registered settlement size; \emph{regional night-to-night sharing} is not fully removed by the nightly reference.
+\item \emph{The percolation range} was chosen too high.
+\item \emph{No population data} on an open host: towns and cities are defined by lit area.
+\end{enumerate}
+
+\section{Conclusion}
+
+By the one-nat test the Indian monsoon is not a more emergent state of the rainfall field than the dry season: it reorganises rain into opposing regions rather than making the whole country move together, and its onset over Kerala is a clear new phase in only about half the years. The season does keep a weak clock, and, as in the brain, that clock does not follow entropy production. In night lights, a settlement starts to behave as one whole at a lit area of a few tens of square kilometres, but nothing in how its light grows marks a town-to-city transition: the change is smooth. The negative results are as informative as the positive ones: they bound where the emergence and time-count measures add something to standard climatology and urban scaling.
+
+\paragraph{Data and code.} \url{https://github.com/nihalunfc/nprime}, commands \texttt{nprime geo-fetch}, \texttt{monsoon}, \texttt{citylights} and \texttt{geo-figs}.\\ Pre-registration: \texttt{docs/research/MONSOON\_CITY\_PREREG.md}.\\ Results: \texttt{docs/research/MONSOON\_CITY.md}.\\ Settlement GeoJSON: \texttt{docs/results/monsoon\_city/}.
+
+\begin{thebibliography}{99}\small
+\bibitem{SulaimanEmergence} N.~V.~Sulaiman, When is something emergent? One nat beyond the parts, a hierarchy theorem and tests, Zenodo (2026), doi:10.5281/zenodo.24982327.
+\bibitem{SulaimanTime} N.~V.~Sulaiman, How much time is there?, Zenodo (2026), doi:10.5281/zenodo.24982418.
+\bibitem{SulaimanSleep} N.~V.~Sulaiman, Study G5: emergence in sleep and the brain's time count, \url{https://nihalsulaiman.com/n-prime/sleep-time/} (2026).
+\bibitem{Prereg} N.~V.~Sulaiman, Study GE1 pre-registration, \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/MONSOON_CITY_PREREG.md} (2026).
+\bibitem{Webster1998} P.~J.~Webster et al., Monsoons: processes, predictability, and the prospects for prediction, J.~Geophys.~Res. 103, 14451 (1998).
+\bibitem{Gadgil2003} S.~Gadgil, The Indian monsoon and its variability, Annu.~Rev.~Earth Planet.~Sci. 31, 429 (2003).
+\bibitem{Rajeevan2010} M.~Rajeevan, S.~Gadgil, J.~Bhate, Active and break spells of the Indian summer monsoon, J.~Earth Syst.~Sci. 119, 229 (2010).
+\bibitem{Pai2009} D.~S.~Pai, M.~Rajeevan, Summer monsoon onset over Kerala: new definition and prediction, J.~Earth Syst.~Sci. 118, 123 (2009).
+\bibitem{Ashouri2015} H.~Ashouri et al., PERSIANN-CDR: daily precipitation climate data record from multisatellite observations, Bull.~Am.~Meteorol.~Soc. 96, 69 (2015).
+\bibitem{Elvidge2017} C.~D.~Elvidge, K.~Baugh, M.~Zhizhin, F.-C.~Hsu, T.~Ghosh, VIIRS night-time lights, Int.~J.~Remote Sens. 38, 5860 (2017).
+\bibitem{Batty2013} M.~Batty, The New Science of Cities, MIT Press (2013).
+\bibitem{Bettencourt2013} L.~M.~A.~Bettencourt, The origins of scaling in cities, Science 340, 1438 (2013).
+\bibitem{Census2011} Office of the Registrar General, Census of India 2011: provisional population totals, urban agglomerations and cities (2011).
+\bibitem{DataMeet} DataMeet, Community-created maps of India, \url{https://github.com/datameet/maps}.
+\end{thebibliography}
+\end{document}

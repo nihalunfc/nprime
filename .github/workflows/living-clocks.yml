@@ -1,0 +1,20 @@
+name: living-clocks
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  lc1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev] pandas
+      - run: pytest -q tests/test_living_clocks.py
+      - name: Study LC1 full run (downloads ~65 MB from raw.githubusercontent.com)
+        run: |
+          nprime living-clocks --out /tmp/lc1
+          python -c "import json; r=json.load(open('/tmp/lc1/results.json')); print(json.dumps(r['hypotheses'], indent=0, default=str)[:4000])"

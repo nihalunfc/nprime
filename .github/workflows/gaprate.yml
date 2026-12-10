@@ -1,0 +1,31 @@
+name: gaprate (T1c v1.1)
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  rate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_gaprate.py tests/test_gapentropy.py
+      - name: Rate constants and exact-model check (quick)
+        run: nprime gaprate --quick --out /tmp/gr.json --paper ""
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: docs/paper/gap-entropy
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gap-entropy-paper-v1.1
+          path: docs/paper/gap-entropy/main.pdf

@@ -102,7 +102,7 @@ def run(results="docs/results/T1c_gap_entropy.json", out="docs/paper/gap-entropy
     ax = axs[0]
     ax.loglog(L, gap / LN2, "o", color=C1, ms=3, label=r"$D-\Delta_1(L)$")
     ax.loglog(L[m], (a * np.log(L[m]) + b) / L[m] / LN2, "-", color=K, lw=0.9,
-              label=rf"$({a:.3f}\ln L{b:+.2f})/L$ fit, $L\geq10^3$")
+              label=rf"v1.0 fit $({a:.3f}\ln L{b:+.2f})/L$ (see Fig. 4)")
     ax.axvspan(math.log(1e4), math.log(1e30), color=C2, alpha=0.12, lw=0)
     ax.text(12, 3e-5, "range of\nthe data", color=C2, fontsize=7.5)
     ax.set_xlabel(r"scale $L$ (mean gap)"); ax.set_ylabel("distance to the limit (bits)")

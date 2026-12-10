@@ -17,6 +17,9 @@
   nprime emergence-hierarchy --out g2/   study G3: hierarchy theorem, oscillator threshold, level budget, mouse brain
   nprime brain-onset --cache DIR         study G4: does brain-wide order switch on abruptly under anaesthesia?
   nprime sleep-time --cache D --g4cache D  study G5: emergence in sleep, and the brain's time count
+  nprime geo-fetch --cache DIR           study GE1 data: PERSIANN-CDR rainfall + VIIRS nightly night lights (public AWS)
+  nprime monsoon --cache DIR             study GE1 part M: is the Indian monsoon emergent (one nat, onset, entropy, N_T)?
+  nprime citylights --cache DIR          study GE1 part U: when does a town become a city (night-light coherence)?
   nprime emergent-gravity --out g2/      study G2: does gravity pass the emergence test (tensor networks, SYK, causal sets, RG)
   nprime gravity-onset --out g4/         study G2b: where geometry really switches on (quenched and hyperbolic tensor networks)
   nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
@@ -37,6 +40,7 @@
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime gaprate                         T1c v1.1: rate of approach to D (constants + exact-model check, ~20 s)
   nprime rzeros --out rzeros/            study Z2: entropy and fine statistics of Riemann zero spacings, 10^4..10^13
   nprime rzeros-paper                    figures/tables for the Z2 paper (docs/paper/zero-entropy)
   nprime zeroclock --out zeroclock/      study Z3: the Riemann zeros as a clock (time count N_T vs primes and GUE)
@@ -110,6 +114,9 @@ def main(argv=None):
     qc.add_argument("--out", default="clocks")
     qc.add_argument("--quick", action="store_true", help="fewer bootstrap samples")
     qc.add_argument("--skip-kinesin", action="store_true", help="clocks only (no Zenodo download)")
+    pcs = sub.add_parser("pulsars", help="study PSR1: pulsars as natural clocks (NANOGrav 9-yr MSPs, Vela, J0007+7303; needs pip install pint-pulsar)")
+    pcs.add_argument("--out", default="pulsars")
+    pcs.add_argument("--limit", type=int, default=None, help="only the first N MSPs (pipeline check)")
     qq = sub.add_parser("qclock", help="study Q1c: quantity of time for quantum clocks (ceiling, ideal clock, Page-Wootters deficit)")
     qq.add_argument("--out", default="qclock")
     qq.add_argument("--quick", action="store_true", help="small sizes (CI check)")
@@ -188,7 +195,7 @@ def main(argv=None):
     s.add_argument("--upto", type=_num, default=10**9)
 
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--out", required=True)
+    common.add_argument("--out", required=True, help=".png, or .svg for a vector file")
     common.add_argument("--theme", default="night", choices=["night", "paper", "aurora"])
     common.add_argument("--academic", action="store_true", help="no visible watermark (metadata credit kept)")
     common.add_argument("--corner", default="auto", choices=["auto", "br", "bl", "tr", "tl"])
@@ -208,6 +215,9 @@ def main(argv=None):
     a.add_argument("--size", default="1280")
     a.add_argument("--frames", type=int, default=240)
     a.add_argument("--fps", type=int, default=30)
+
+    st = sub.add_parser("studio", help="local web studio: render scenes in a browser page and download PNG or SVG")
+    st.add_argument("--port", type=int, default=8765)
 
     sub.add_parser("list", help="list scenes, animations, wallpaper presets, themes and overlays")
 
@@ -299,6 +309,10 @@ def main(argv=None):
     bs_.add_argument("--cache", default=None, help="directory for the per-x histogram .npz files")
     bs_.add_argument("--upto", type=_num, default=10**10, help="largest x (runs x = 1.25e8 * 2^j up to it, and x itself)")
     bs_.add_argument("--quick", action="store_true")
+    gr_ = sub.add_parser("gaprate", help="T1c v1.1: rate of approach of the HL model to D (constants, exact check, paper figure)")
+    gr_.add_argument("--out", default="docs/results/T1c_gap_rate.json")
+    gr_.add_argument("--paper", default="docs/paper/gap-entropy")
+    gr_.add_argument("--quick", action="store_true")
     gp = sub.add_parser("gapentropy-paper", help="figures, number macros and table for the gap-entropy paper")
     gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
     gp.add_argument("--out", default="docs/paper/gap-entropy")
@@ -443,6 +457,13 @@ def main(argv=None):
     ghp = sub.add_parser("emergence-hierarchy-paper", help="numbers, tables and figures for the G3 sections of the G1 paper")
     ghp.add_argument("--results", default="docs/results/G3_emergence_hierarchy.json")
     ghp.add_argument("--out", default="docs/paper/emergence-theory")
+    lc = sub.add_parser("living-clocks", help="study LC1: quantity of time in living clocks (SCN neurons, flies, people; pre-registered)")
+    lc.add_argument("--out", default="living-clocks")
+    lc.add_argument("--cache", default=None)
+    lc.add_argument("--quick", action="store_true")
+    lcf = sub.add_parser("living-clocks-figs", help="figures of study LC1 from its results.json")
+    lcf.add_argument("--results", default="docs/results/LC1_living_clocks.json")
+    lcf.add_argument("--out", default="docs/research/living-clocks")
     bo = sub.add_parser("brain-onset", help="study G4: pre-registered test of abrupt brain-wide order under anaesthesia (DANDI:000458)")
     bo.add_argument("--cache", required=True, help="folder for the cached units/epochs (.npz, about 1.5 GB; fetched over HTTP range reads)")
     bo.add_argument("--out", default="brain_onset")
@@ -458,6 +479,21 @@ def main(argv=None):
     stf = sub.add_parser("sleep-time-figs", help="figures and summary for study G5")
     stf.add_argument("--results", default="docs/results/G5_sleep_time.json")
     stf.add_argument("--out", default="docs/results/sleep_time")
+    gf = sub.add_parser("geo-fetch", help="study GE1: download rainfall and night-light data to a cache folder")
+    gf.add_argument("--cache", required=True)
+    gf.add_argument("--only", choices=["rain", "lights", "all"], default="all")
+    mo = sub.add_parser("monsoon", help="study GE1 part M: monsoon emergence, onset, entropy production, time count")
+    mo.add_argument("--cache", required=True)
+    mo.add_argument("--out", default="monsoon")
+    cl = sub.add_parser("citylights", help="study GE1 part U: settlement coherence and percolation in night lights")
+    cl.add_argument("--cache", required=True)
+    cl.add_argument("--out", default="citylights")
+    gfg = sub.add_parser("geo-figs", help="figures, GIS maps and GeoJSON for study GE1")
+    gfg.add_argument("--cache", required=True)
+    gfg.add_argument("--monsoon", default="docs/results/GE1_monsoon.json")
+    gfg.add_argument("--city", default="docs/results/GE1_citylights.json")
+    gfg.add_argument("--citydir", default="citylights", help="folder with composite_<year>.npy from `citylights`")
+    gfg.add_argument("--out", default="docs/results/monsoon_city")
     eg = sub.add_parser("emergent-gravity", help="study G2: gravity, spacetime and constants under the one-nat test")
     eg.add_argument("--out", default="emergent_gravity")
     eg.add_argument("--quick", action="store_true", help="small sizes (about a minute), for CI")
@@ -537,6 +573,14 @@ def main(argv=None):
     if args.cmd == "time-second-law":
         from .second_law import run as _slrun
         _slrun(args.out, quick=args.quick, paper=args.paper)
+        return
+    if args.cmd == "pulsars":
+        from .pulsar_clock import run as _pcrun, figures as _pcfig
+        import json as _json
+        import os as _os
+        r = _pcrun(args.out, limit=args.limit)
+        with open(_os.path.join(args.out, "PSR1_series.json")) as f:
+            _pcfig(r, args.out, _json.load(f))
         return
     if args.cmd == "qclock":
         from .quantum_clock import run as _qcrun
@@ -668,6 +712,15 @@ def main(argv=None):
                 sys.exit("--overlay works with the ulam and sacks scenes")
             kw["overlay"] = args.overlay
         img = SCENES[args.scene](**kw)
+        if args.out.lower().endswith(".svg"):
+            from .render import Canvas
+            from .export import save_svg
+            if args.overlay:
+                sys.exit("--overlay is drawn on the raster image; use .png for overlays")
+            r = save_svg(Canvas.last, args.out, academic=args.academic, corner=args.corner,
+                         meta={"Description": f"nprime {args.cmd} {args.scene}"})
+            print(f"{args.out}  ({r['vector_points']:,} vector points, {r['raster_layers']} embedded raster layer(s))")
+            sys.exit(0)
         save_png(img, args.out, academic=args.academic, corner=args.corner,
                  meta={"Description": f"nprime {args.cmd} {args.scene}"})
         print(args.out)
@@ -689,6 +742,9 @@ def main(argv=None):
         else:
             save_video(frames, args.out, fps=args.fps, academic=args.academic, corner=args.corner)
         print(args.out)
+    elif args.cmd == "studio":
+        from .studio import serve
+        serve(args.port)
     elif args.cmd == "list":
         from .scenes import SCENES, ANIMATIONS
         from .export import WALLPAPERS
@@ -832,6 +888,13 @@ def main(argv=None):
         from .harish import run as run_hc
         R = run_hc(args.out, T=args.T, quick=args.quick)
         print(f"T={R['T']} x_max={R['x_max']:.3g} audit_ok={R['audit_ok']} B={R['B_fit']:.3f}; harish.json in {args.out}/")
+    elif args.cmd == "gaprate":
+        from .gaprate import run as run_gr, paper as paper_gr
+        R = run_gr(args.out, quick=args.quick)
+        if args.paper:
+            paper_gr(args.out, args.paper)
+        k = R["constants"]
+        print(f"c1 = {k['c1']:.6f}, c0 = {k['c0']:.6f}, R1 = {k['R1']:.10f}; {len(R['rows'])} exact rows in {args.out}")
     elif args.cmd == "gapentropy-paper":
         from .paper_gapentropy import run as run_gp
         run_gp(args.results, args.out)
@@ -1139,6 +1202,13 @@ def main(argv=None):
     elif args.cmd == "emergence-hierarchy-paper":
         from . import paper_emergence_hierarchy as GHP
         GHP.build(args.results, args.out)
+    elif args.cmd == "living-clocks":
+        from . import living_clocks as LC
+        LC.figures(LC.run(args.out, args.cache, quick=args.quick), args.out)
+        print(args.out + "/results.json")
+    elif args.cmd == "living-clocks-figs":
+        from . import living_clocks as LC
+        print(LC.figures_only(args.results, args.out))
     elif args.cmd == "brain-onset":
         from . import brain_onset as BO
         BO.run(args.cache, args.out, workers=args.workers)
@@ -1153,6 +1223,24 @@ def main(argv=None):
     elif args.cmd == "sleep-time-figs":
         from . import sleep_time_figs as STF
         STF.build(args.results, args.out)
+    elif args.cmd == "geo-fetch":
+        from . import geo_data as GD
+        GD.fetch_boundaries(args.cache)
+        if args.only in ("rain", "all"):
+            GD.fetch_rain(args.cache)
+        if args.only in ("lights", "all"):
+            GD.fetch_lights(args.cache)
+    elif args.cmd == "monsoon":
+        from . import monsoon as MO
+        MO.run(args.cache, args.out)
+        print(args.out + "/GE1_monsoon.json")
+    elif args.cmd == "citylights":
+        from . import citylights as CL
+        CL.run(args.cache, args.out)
+        print(args.out + "/GE1_citylights.json")
+    elif args.cmd == "geo-figs":
+        from . import geo_figs as GFG
+        GFG.build(args.cache, args.monsoon, args.city, args.citydir, args.out)
     elif args.cmd == "emergent-gravity":
         from . import emergent_gravity as EG
         EG.run(args.out, quick=args.quick, cache=args.cache)

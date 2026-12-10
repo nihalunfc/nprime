@@ -38,3 +38,18 @@ Method: odd integers sieved by primes < 2²⁰, survivors tested with strong BPS
 ## Next
 
 Prove the rate and its ln L coefficient (½?); add the second cumulant to the three-point model; joint (Markov) deficit of consecutive gaps.
+
+## v1.1 (10 Dec 2026): the rate of approach, proved
+
+`nprime gaprate` (nprime/gaprate.py; results docs/results/T1c_gap_rate.json). With t = 2/L and ℓ = ln(L/2):
+
+- Z_L = 1 − (ln(2πL) − 2)/(2L) + O(L^{-3/2+ε}) (gap-weighted Montgomery–Soundararajan average).
+- D − Δ₁(L) = [ℓ ln ℓ + c₁ℓ + ln(4π) ln ℓ + c₀ + c₋₁/ℓ + c₋₂/ℓ² + …]/(2L), with
+  c₁ = γ − 2 − ln 2 − D = −2.185532, c₀ = 2 + R₁ + (γ − 1 − ln 2 − D) ln 4π = 0.575396,
+  R₁ = γ + ln 2 + Σ_{p≥3} ln p [u + (1−u) ln(1−u)], u = 1/(p−1), = 1.5760058382; c₋₁ = 2.8636, c₋₂ = −4.1590.
+- Proof: Dirichlet series of s is C₂ζ(z)ζ(1+z)G(z) (residue −1/4 at 0, G'/G(0) = ln 2); that of s ln s is the same times
+  R(z) = ln(1/z) − ln 2 + R₁z + …; Selberg–Delange contour + Hankel integrals.
+- Exact model (sieve of s to g = 8·10⁷) agrees: six-term ratio 1.0002 at L = 10⁶. The v1.0 fit slope 0.537 is reproduced
+  and is an average of a local slope that grows like ½ ln ln L (0.50 at 10³, 0.78 at 10⁶). Leading term: ln L ln ln L/(2L).
+- Primes: under Hypothesis H′ (relative corrections O((1+|ln(g/L)|+g/L)/L), which the three-point model satisfies) the
+  same expansion holds up to the constant c₀.
