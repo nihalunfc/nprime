@@ -59,7 +59,7 @@ the sub-linear growth comes from time order (red noise), not from the rms.
    0.85) is larger than predicted; restricting to records of at least 5 years makes it worse (62%),
    so short records are not the cause.
 2. **Spending energy does not buy instants (P3).** Across MSPs there is no relation between
-   spin-down power and N_T (rho +0.09). Young pulsars spend about 100 to 1,400 times the median MSP's power and hold
+   spin-down power and N_T (rho +0.09). Young pulsars spend about 90 to 1,300 times the median MSP's power and hold
    about 400,000 to 2,000,000 times fewer instants over 3 years. This is the same sign as the brain study G5 (N_T against
    entropy production, rho -0.31): in natural clocks the time count is set by noise, not by the
    energy budget. The counter (TUR) ceiling is far from binding (P4): eta is 1e-44 to 4e-28, so N_T sits 14 to 22
