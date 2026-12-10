@@ -37,6 +37,7 @@
   nprime gapentropy --out gapentropy/    study T1c: entropy deficit of prime gaps (limit D, three-point model, windows to 10^30)
   nprime harish --out harish/            phase 7H: Harish-Chandra/Selberg, exact prime geodesics of PSL(2,Z), explicit formula, bias
   nprime gapentropy-paper                figures/tables for the T1c paper (docs/paper/gap-entropy)
+  nprime gaprate                         T1c v1.1: rate of approach to D (constants + exact-model check, ~20 s)
   nprime rzeros --out rzeros/            study Z2: entropy and fine statistics of Riemann zero spacings, 10^4..10^13
   nprime rzeros-paper                    figures/tables for the Z2 paper (docs/paper/zero-entropy)
   nprime zeroclock --out zeroclock/      study Z3: the Riemann zeros as a clock (time count N_T vs primes and GUE)
@@ -299,6 +300,10 @@ def main(argv=None):
     bs_.add_argument("--cache", default=None, help="directory for the per-x histogram .npz files")
     bs_.add_argument("--upto", type=_num, default=10**10, help="largest x (runs x = 1.25e8 * 2^j up to it, and x itself)")
     bs_.add_argument("--quick", action="store_true")
+    gr_ = sub.add_parser("gaprate", help="T1c v1.1: rate of approach of the HL model to D (constants, exact check, paper figure)")
+    gr_.add_argument("--out", default="docs/results/T1c_gap_rate.json")
+    gr_.add_argument("--paper", default="docs/paper/gap-entropy")
+    gr_.add_argument("--quick", action="store_true")
     gp = sub.add_parser("gapentropy-paper", help="figures, number macros and table for the gap-entropy paper")
     gp.add_argument("--results", default="docs/results/T1c_gap_entropy.json")
     gp.add_argument("--out", default="docs/paper/gap-entropy")
@@ -832,6 +837,13 @@ def main(argv=None):
         from .harish import run as run_hc
         R = run_hc(args.out, T=args.T, quick=args.quick)
         print(f"T={R['T']} x_max={R['x_max']:.3g} audit_ok={R['audit_ok']} B={R['B_fit']:.3f}; harish.json in {args.out}/")
+    elif args.cmd == "gaprate":
+        from .gaprate import run as run_gr, paper as paper_gr
+        R = run_gr(args.out, quick=args.quick)
+        if args.paper:
+            paper_gr(args.out, args.paper)
+        k = R["constants"]
+        print(f"c1 = {k['c1']:.6f}, c0 = {k['c0']:.6f}, R1 = {k['R1']:.10f}; {len(R['rows'])} exact rows in {args.out}")
     elif args.cmd == "gapentropy-paper":
         from .paper_gapentropy import run as run_gp
         run_gp(args.results, args.out)

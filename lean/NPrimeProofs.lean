@@ -10,3 +10,4 @@ import NPrimeProofs.OnsetOneNat
 import NPrimeProofs.QuantityOfTime
 import NPrimeProofs.TimeCount
 import NPrimeProofs.RecordLimit
+import NPrimeProofs.GapRate

@@ -78,3 +78,12 @@ import NPrimeProofs
 #print axioms NPrime.TimeCount.sum_recG
 #print axioms NPrime.TimeCount.tendsto_gK
 #print axioms NPrime.TimeCount.tendsto_NT_recJoint
+#print axioms NPrime.GapRate.div_mass
+#print axioms NPrime.GapRate.div_mass_le
+#print axioms NPrime.GapRate.local_one
+#print axioms NPrime.GapRate.local_ab
+#print axioms NPrime.GapRate.local_mean
+#print axioms NPrime.GapRate.r1_term_nonneg
+#print axioms NPrime.GapRate.log_one_add_sub_le
+#print axioms NPrime.GapRate.second_order
+#print axioms NPrime.GapRate.kerr_side
