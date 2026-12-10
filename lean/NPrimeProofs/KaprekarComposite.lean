@@ -116,13 +116,15 @@ theorem lam_spec (hd : 2 < d) (hodd : Odd d) :
     0 < orderOf (u hodd) ∧ PM (d := d) (orderOf (u hodd)) ∧
     ∀ k, 0 < k → k < orderOf (u hodd) → ¬ PM (d := d) k := by
   haveI : NeZero d := ⟨by omega⟩
-  refine ⟨orderOf_pos _, (two_pow_eq_one_iff hodd _).mp (pow_orderOf_eq_one _), ?_⟩
+  haveI : Finite (Q d) := by unfold Q; infer_instance
+  refine ⟨(isOfFinOrder_of_finite (u hodd)).orderOf_pos,
+    (two_pow_eq_one_iff hodd _).mp (pow_orderOf_eq_one _), ?_⟩
   intro k hk hlt hpm
   exact pow_ne_one_of_lt_orderOf hk.ne' hlt ((two_pow_eq_one_iff hodd k).mpr hpm)
 
 /-- **Every cycle has length λ(d).** Doubling on `Q` returns to a point after exactly
 `orderOf (u)` steps, whatever the point. -/
-theorem minimalPeriod_double (hd : 2 < d) (hodd : Odd d) (q : Q d) :
+theorem minimalPeriod_double (_hd : 2 < d) (hodd : Odd d) (q : Q d) :
     Function.minimalPeriod (fun x => u hodd * x) q = orderOf (u hodd) := by
   rw [orderOf, Function.minimalPeriod_eq_minimalPeriod_iff]
   intro n
