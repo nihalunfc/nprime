@@ -55,15 +55,11 @@ theorem mem_pmOne (g : (ZMod d)ˣ) : g ∈ pmOne d ↔ g = 1 ∨ g = -1 := by
 
 /-- In `ℤ/d` with `d > 2`, `−1 ≠ 1`. -/
 theorem neg_one_ne_one {d : ℕ} (hd : 2 < d) : (-1 : (ZMod d)ˣ) ≠ 1 := by
+  haveI : Fact (2 < d) := ⟨hd⟩
   intro h
-  have h' : ((-1 : (ZMod d)ˣ) : ZMod d) = ((1 : (ZMod d)ˣ) : ZMod d) := by rw [h]
-  simp only [Units.val_neg, Units.val_one] at h'
-  have h2 : ((2 : ℕ) : ZMod d) = 0 := by
-    have : (2 : ZMod d) = 1 - (-1) := by ring
-    rw [Nat.cast_ofNat, this, ← h']; ring
-  rw [ZMod.natCast_zmod_eq_zero_iff_dvd] at h2
-  have := Nat.le_of_dvd (by norm_num) h2
-  omega
+  apply ZMod.neg_one_ne_one (n := d)
+  have h' := congrArg (fun x : (ZMod d)ˣ => (x : ZMod d)) h
+  simpa using h'
 
 theorem card_pmOne {d : ℕ} (hd : 2 < d) : Nat.card (pmOne d) = 2 := by
   unfold pmOne
@@ -87,7 +83,7 @@ variable {d}
 
 /-- `2` as a unit of `ℤ/d` for odd `d`. -/
 def two (hodd : Odd d) : (ZMod d)ˣ :=
-  ZMod.unitOfCoprime 2 (Nat.Coprime.symm ((Nat.coprime_two_right_iff_odd).mpr hodd) |>.symm)
+  ZMod.unitOfCoprime 2 (Nat.coprime_two_left.mpr hodd)
 
 theorem two_val (hodd : Odd d) : ((two hodd : (ZMod d)ˣ) : ZMod d) = 2 := by
   simp [two]
@@ -128,13 +124,15 @@ theorem lam_spec (hd : 2 < d) (hodd : Odd d) :
 `orderOf (u)` steps, whatever the point. -/
 theorem minimalPeriod_double (hd : 2 < d) (hodd : Odd d) (q : Q d) :
     Function.minimalPeriod (fun x => u hodd * x) q = orderOf (u hodd) := by
-  rw [orderOf]
-  apply (Function.minimalPeriod_eq_minimalPeriod_iff).mpr
+  rw [orderOf, Function.minimalPeriod_eq_minimalPeriod_iff]
   intro n
   simp only [Function.IsPeriodicPt, Function.IsFixedPt, mul_left_iterate, mul_one]
   constructor
-  · intro h; simpa using h
-  · intro h; rw [h, one_mul]
+  · intro h
+    have h2 := congrArg (· * q⁻¹) h
+    simpa using h2
+  · intro h
+    rw [h, one_mul]
 
 /-- **The orbit count.** The cycles of doubling on `Q` are the cosets of `⟨2⟩`, each of
 `λ(d)` elements, so `(number of cycles) · λ(d) · 2 = φ(d)`: there are `φ(d)/(2λ(d))`

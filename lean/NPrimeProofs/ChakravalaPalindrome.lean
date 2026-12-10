@@ -58,11 +58,13 @@ theorem S_reverse (f : ℕ → ℕ) : ∀ l : List ℕ, S f 0 l.reverse = S f 0 
   by_cases hall : ∀ x ∈ l, x = 1
   · have : l = List.replicate l.length 1 := List.eq_replicate_iff.mpr ⟨rfl, hall⟩
     rw [this, List.reverse_replicate]
-  · push_neg at hall
+  · push Not at hall
     obtain ⟨c, hcl, hc⟩ := hall
     obtain ⟨s, t, rfl⟩ := List.append_of_mem hcl
-    have hs : s.length < n := by rw [← h]; simp
-    have ht : t.length < n := by rw [← h]; simp
+    have hs : s.length < n := by
+      rw [← h]; simp only [List.length_append, List.length_cons]; omega
+    have ht : t.length < n := by
+      rw [← h]; simp only [List.length_append, List.length_cons]; omega
     rw [List.reverse_append, List.reverse_cons, List.append_assoc, List.singleton_append,
       S_append_cons f hc, S_append_cons f hc, ih _ hs s rfl, ih _ ht t rfl, add_comm]
 
@@ -78,6 +80,8 @@ theorem chakravala_length_even (f : ℕ → ℕ) {c : ℕ} (hc : c ≠ 1) (L : L
     (hR : Even R) : Even (S f 0 (L ++ c :: L.reverse)) ∧
       Even (R - S f 0 (L ++ c :: L.reverse)) := by
   rw [S_palindrome f hc]
-  exact ⟨even_two_mul _, Nat.Even.sub hR (even_two_mul _)⟩
+  refine ⟨even_two_mul _, ?_⟩
+  obtain ⟨a, rfl⟩ := hR
+  exact ⟨a - S f 0 L, by omega⟩
 
 end NPrime.ChakravalaPalindrome
