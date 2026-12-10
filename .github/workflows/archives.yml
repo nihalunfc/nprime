@@ -12,5 +12,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy scipy pytest
+      - run: pip install numpy scipy matplotlib pytest && pip install -e . --no-deps
       - run: pytest -q tests/test_archives.py
+      - name: Study K2 run (downloads public ice-core tables from github.com/qmackay/BICC)
+        run: |
+          pip install matplotlib
+          python -m nprime.cli archives --cache /tmp/k2c --out /tmp/k2o --quick

@@ -11,6 +11,7 @@ Closed forms (continuous limit, sigma >> 1 yr, edge effects neglected), checked 
 * R, indexed record, sigma constant:      N_T = T / (sqrt(2 pi e) sigma)        (linear, law L2)
 * C, counted layers, sigma^2 = q t:       N_T = sqrt(T / (2 pi q))              (square root, law L1)
 * S, systematic rate error, sigma = c t:  N_T = sqrt(e / 2 pi) / c  = 0.658/c   (ceiling)
+* H, general power law sigma = c t^H:     N_T = e^H T^(1-H) / (sqrt(2 pi e) c)  (R: H=0, C: H=1/2, S: H=1)
 
 C is the case of a layer count: a missed or doubled layer shifts every older age by one year,
 so independent miscounts add up as a random walk. S is the case of a rate bias (a fixed fraction
@@ -105,6 +106,9 @@ def closed_form(regime: str, T: float, par: float) -> float:
         return math.sqrt(T / (2 * math.pi * par))
     if regime == "S":
         return CEIL_S / par
+    if regime.startswith("H"):
+        c, H = par
+        return math.exp(H) * T ** (1 - H) / (SQ2PIE * c)
     raise ValueError(regime)
 
 
@@ -128,6 +132,11 @@ def theory_table() -> dict:
         for T in (10000, 60000):
             ex = math.exp(time_count(T, lambda t, c=c: c * t))
             out["S"].append({"c": c, "T": T, "exact": ex, "closed": closed_form("S", T, c)})
+    out["H"] = []
+    for H in (0.25, 0.75):
+        for T in (10000, 60000):
+            ex = math.exp(time_count(T, lambda t, H=H: 0.5 * t ** H))
+            out["H"].append({"c": 0.5, "H": H, "T": T, "exact": ex, "closed": closed_form("H", T, (0.5, H))})
     for sp in (500, 2000, 60000):
         ex = math.exp(counted_with_anchors(60000, 0.05, sp, 1.0))
         out["anchors"].append({"q": 0.05, "spacing": sp, "T": 60000, "exact": ex})

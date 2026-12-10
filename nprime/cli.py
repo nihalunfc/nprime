@@ -17,6 +17,7 @@
   nprime emergence-hierarchy --out g2/   study G3: hierarchy theorem, oscillator threshold, level budget, mouse brain
   nprime brain-onset --cache DIR         study G4: does brain-wide order switch on abruptly under anaesthesia?
   nprime sleep-time --cache D --g4cache D  study G5: emergence in sleep, and the brain's time count
+  nprime archives --cache D --out D        study K2: the records law in ice cores (independent layer counts)
   nprime emergent-gravity --out g2/      study G2: does gravity pass the emergence test (tensor networks, SYK, causal sets, RG)
   nprime gravity-onset --out g4/         study G2b: where geometry really switches on (quenched and hyperbolic tensor networks)
   nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
@@ -455,6 +456,10 @@ def main(argv=None):
     stp.add_argument("--g4cache", required=True, help="folder of study G4 (.npz; DANDI:000458)")
     stp.add_argument("--out", default="sleep_time")
     stp.add_argument("--workers", type=int, default=4)
+    arc = sub.add_parser("archives", help="study K2: the records law in ice cores (GICC05, WD2014, volcanic ties) and figures")
+    arc.add_argument("--cache", default="k2_cache")
+    arc.add_argument("--out", default="k2_archives")
+    arc.add_argument("--quick", action="store_true", help="skip the theory table")
     stf = sub.add_parser("sleep-time-figs", help="figures and summary for study G5")
     stf.add_argument("--results", default="docs/results/G5_sleep_time.json")
     stf.add_argument("--out", default="docs/results/sleep_time")
@@ -1146,6 +1151,14 @@ def main(argv=None):
     elif args.cmd == "brain-onset-figs":
         from . import brain_onset_figs as BOF
         BOF.build(args.results, args.out)
+    elif args.cmd == "archives":
+        from . import archives as ARC
+        from . import archives_figs as ARF
+        res = ARC.run(args.cache, args.out, quick=args.quick)
+        import os as _o
+        ARF.make(_o.path.join(args.out, "K2_archives.json"), args.out)
+        print({k: res[k].get("pass") for k in ("P2", "P3", "P4", "P5")})
+        print("P1 pass", res["P1_pass"], "P1g pass", res["P1g_pass"])
     elif args.cmd == "sleep-time":
         from . import sleep_time as STM
         STM.run(args.cache, args.g4cache, args.out, workers=args.workers)
