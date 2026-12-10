@@ -67,3 +67,12 @@ by the exhaustive record search; status recorded from the published record list 
 ## Decision rule
 
 Every test above is reported in full, pass or fail. Anything not listed is labelled post hoc.
+
+## Amendment 1 (2026-12-10, before any window was counted)
+
+The first run of the F1b/F1c windows stopped on a fault in the end-of-window check of `window_scan` (it raised
+after the next prime had already been found) and wrote no output: no window count, histogram or block maximum was
+seen. To fit the remaining compute, each F1c height is shortened to [H, H + 5 x 10^9) (50 blocks of 10^8, 300 in
+all), counted in parts of 10^9 that join exactly (the gap after a part's last prime belongs to that part). The block
+quantiles in the table above do not change; the "window max" column referred to 10^10 and is not tested. The KS rule
+(p > 0.01, now over 300 blocks) and all F1a/F1b tests are unchanged.
