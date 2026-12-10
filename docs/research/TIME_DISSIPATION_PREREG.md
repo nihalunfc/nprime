@@ -73,3 +73,7 @@ The G5 points were analysed as registered (results in TIME_DISSIPATION.md). Thre
 - **H6 (energy, not irreversibility)**: ln N_T and firing rate (for EEG: broadband 0.5–30 Hz power) change in the same direction in at least 75 % of state pairs.
 - **H7 (sleep: irreversible but poor in instants)**: in sleep sets, NREM (EEG: N2 and N3) is more irreversible than wake by E1cv at τ = 0.25 s (EEG: 0.5 s), and has a lower ln N_T, in at least 75 % of sessions.
 - **H8 (direction of the within-session link)**: within sessions, ln N_T and E1cv at τ = 0.25 s (EEG: 0.5 s) move in **opposite** directions in more than half of the state pairs.
+
+## Amendment A2 (3:30 AM ET, 10 Dec 2026): Allen runtime, before any Allen statistic
+
+Allen sessions have 500–1,000 units after the quality filters. One shrinkage-LDA fit on that many features takes about 5 s, so the registered plan would need about 1.7 hours per session (11 hours in all). So for the Allen set only, the time count and the PCA use the **150 units with the highest spontaneous firing rate** (all of them if fewer). This is the same order as the largest G5 sessions. Nothing else changes. No Allen time count or irreversibility value had been computed when this was written; the runs that had started were stopped and their partial output deleted. Two sessions whose download was cut by the network are retried.

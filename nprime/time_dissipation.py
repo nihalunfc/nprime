@@ -334,7 +334,7 @@ def run_parallel(jobs, out, workers=4):
     import subprocess
     import sys
     os.makedirs(out, exist_ok=True)
-    env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    env = dict(os.environ, PYTHONWARNINGS="ignore", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
     todo = [j for j in jobs if not os.path.exists(os.path.join(out, os.path.basename(j[1])[:-4] + ".json"))]
     running = []
     while todo or running:
@@ -345,16 +345,69 @@ def run_parallel(jobs, out, workers=4):
         running = [pr for pr in running if pr.poll() is None]
 
 
+# ----------------------------------------------------------------------------- exploratory: ensemble time count
+def ensemble_count(mats, K=12, rng=None, nperm=10):
+    """mats: list of (units x 1200) first minutes after an onset. Leave-one-bout-out LDA naming the 5 s
+    instant from one 50 ms bin; pooled MI minus permutation mean (labels permuted by instant blocks per bout)."""
+    from sklearn.discriminant_analysis import LinearDiscriminantAnalysis as LDA
+    from .sleep_time import _mi_confusion
+    F = [np.sqrt(m.T.astype(float)) for m in mats]
+    n = mats[0].shape[1]
+    y0 = (np.arange(n) * K // n).astype(int)
+
+    def run(labs):
+        ys, yh = [], []
+        for i in range(len(F)):
+            tr = np.concatenate([F[j] for j in range(len(F)) if j != i])
+            ytr = np.concatenate([labs[j] for j in range(len(F)) if j != i])
+            yh.append(LDA(solver="lsqr", shrinkage="auto").fit(tr, ytr).predict(F[i]))
+            ys.append(labs[i])
+        return _mi_confusion(np.concatenate(ys), np.concatenate(yh), K)
+
+    I = run([y0] * len(F))
+    null = [run([rng.permutation(K)[y0] for _ in F]) for _ in range(nperm)]
+    return I - float(np.mean(null)), I
+
+
+def ensemble_session(path, out):
+    import zlib
+    from .sleep_time import SleepSession, select_units as sl_select
+    rng = np.random.default_rng(zlib.crc32(("ENS" + os.path.basename(path)).encode()))
+    S = SleepSession(path)
+    good = sl_select(S)[0]
+    r = dict(session=S.name)
+    if len(good) < 20:
+        return r
+    for a_, b_ in (("wake", "nrem"), ("nrem", "wake"), ("nrem", "rem")):
+        on = [s2 for (l1, s1, e1), (l2, s2, e2) in zip(S.bouts[:-1], S.bouts[1:])
+              if l1 == a_ and l2 == b_ and abs(s2 - e1) <= 1.0 and e2 - s2 >= 60 and e1 - s1 >= 30]
+        if len(on) >= 5:
+            mats = [S.counts(good, t, t + 60)[:, :1200] for t in on[:30]]
+            r[f"{a_}->{b_}"] = dict(n=len(mats), lnNT=ensemble_count(mats, rng=rng)[0])
+    # control: minutes from the middle of long NREM bouts (no onset)
+    mid = [(s + e) / 2 - 30 for s, e in S.state_bouts("nrem") if e - s >= 180]
+    if len(mid) >= 5:
+        r["nrem_mid"] = dict(n=min(30, len(mid)), lnNT=ensemble_count([S.counts(good, t, t + 60)[:, :1200] for t in mid[:30]], rng=rng)[0])
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, S.name + ".json"), "w") as f:
+        json.dump(r, f, default=float)
+
+
 def _main(argv):
     if argv[1] == "theory":
         theory(argv[3] if len(argv) > 3 else "td_out")
     elif argv[1] == "one":
         kind, path, out = argv[2], argv[3], argv[4]
-        if kind in ("sleep", "g4"):
+        if kind == "ens":
+            ensemble_session(path, out)
+        elif kind in ("sleep", "g4"):
             g5_session(kind, path, out)
         else:
             from . import time_dissipation_fresh as F
             F.one(kind, path, out)
+    elif argv[1] == "ens":
+        import glob
+        run_parallel([("ens", p) for p in sorted(glob.glob(os.path.join(argv[2], "*.npz")))], argv[3], workers=2)
     elif argv[1] == "g5":
         import glob
         sc, gc, out = argv[2], argv[3], argv[4]
