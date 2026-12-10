@@ -380,7 +380,7 @@ def _cna(A):
     return {k: v / nb_total for k, v in cnt.items()}, ico / N
 
 
-def lj_liquid(N, Ts, eq, prod, log, rho=0.95):
+def lj_liquid(N, Ts, eq, prod, log, rho=0.95, seed0=0):
     sweep, energy = _mc_kernel()
     tab = _w6_table()
     n = int(round(N ** (1 / 3)))
@@ -389,15 +389,15 @@ def lj_liquid(N, Ts, eq, prod, log, rho=0.95):
     g = np.arange(int(np.ceil(N ** (1 / 3))))
     pts = np.array([[a, b, c] for a in g for b in g for c in g], float)[:N]
     X = (pts + 0.5) * L / len(g)
-    sweep(X, L, 3.0, 0.3, 300, 7)
+    sweep(X, L, 3.0, 0.3, 300, 7 + seed0)
     res = []
     for k, T in enumerate(Ts):
         dmax = 0.25 if T > 1 else 0.15 if T > 0.6 else 0.1
-        sweep(X, L, T, dmax, eq, 100 + k)
+        sweep(X, L, T, dmax, eq, 100 + k + seed0)
         Es, f1551, f1421, fico, w6m, w6ico = [], [], [], [], [], []
         nsnap = 5
         for s in range(nsnap):
-            sweep(X, L, T, dmax, prod // nsnap, 1000 + 10 * k + s)
+            sweep(X, L, T, dmax, prod // nsnap, 1000 + 10 * k + s + seed0)
             Es.append(energy(X, L))
             A, d = _neighbours(X, L, 1.5)  # first minimum of g(r) for dense LJ ~1.5 sigma
             fr, ic = _cna(A)

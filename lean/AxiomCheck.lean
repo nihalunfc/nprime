@@ -87,3 +87,13 @@ import NPrimeProofs
 #print axioms NPrime.GapRate.log_one_add_sub_le
 #print axioms NPrime.GapRate.second_order
 #print axioms NPrime.GapRate.kerr_side
+#print axioms NPrime.KaprekarComposite.mem_pmOne
+#print axioms NPrime.KaprekarComposite.card_quotient
+#print axioms NPrime.KaprekarComposite.two_pow_eq_one_iff
+#print axioms NPrime.KaprekarComposite.lam_spec
+#print axioms NPrime.KaprekarComposite.minimalPeriod_double
+#print axioms NPrime.KaprekarComposite.orbit_count
+#print axioms NPrime.ChakravalaPalindrome.S_append_cons
+#print axioms NPrime.ChakravalaPalindrome.S_reverse
+#print axioms NPrime.ChakravalaPalindrome.S_palindrome
+#print axioms NPrime.ChakravalaPalindrome.chakravala_length_even
