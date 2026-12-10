@@ -64,3 +64,11 @@ Clock type per satellite: Galileo active clock (PHM or RAFS) from the European G
 ## Verdict rule
 
 The counter-ceiling claims (H1, H2) are **supported** if both pass and **contradicted** if either is refuted. The arrow claims (H3, H4) and the equilibrium null (H5) and the resonator claims (H6, H7) are reported pass/fail each. All failures, gaps and estimator problems are reported in the results file under "Faults and dead ends".
+
+## Amendment A1 (2026-12-10, 07:45 UTC, before any statistic)
+
+While writing the code, before running it on any data: the ratio in H1 cannot be required to stay below 1 at every T. The exact count of any counter is at least 1 (1.142 for pure diffusion, and the counter law carries an additive excess of about 0.37), while sqrt(Σ/4π) falls below 1 when Σ < 4π ≈ 12.6 nats; the flagship paper's review (v1.1) already states that the TUR bounds the *growth law*, not the small-T count. H1 is therefore tested in the form the theory actually implies:
+
+- **H1 (amended).** (a) the TUR itself for the winding counter, q(T) = J² T / D_θ ≤ Σ(T) = σ T (pass if q/Σ < 1.05 at its 95 % upper limit, for every T); (b) the count never exceeds the count of an ideal Gaussian counter with the TUR-saturating precision, N_T(T) ≤ F(Σ(T)), with F(q) the exact Gaussian-counter count (`clockdata.nt_counter_q`), again with 5 % allowance; (c) the original ratio η = N_T / sqrt(Σ/4π) is reported for Σ ≥ 4π, where it is meaningful, with the same pass rule η ≤ 1.05.
+
+H2–H7 are unchanged. Note on notation: the earlier real-clock study reported the squared ratio η² = 4π N_T² / Σ; this study reports η itself and gives η² where it compares with that study.
