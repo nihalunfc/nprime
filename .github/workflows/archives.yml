@@ -12,9 +12,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch NOAA archive files
-        run: |
-          python tools/k2_fetch.py /tmp/k2raw
-          tar czf /tmp/k2raw.tgz -C /tmp k2raw
-          ls -la /tmp/k2raw.tgz
-          echo "BEGIN-K2-B64"; base64 -w 0 /tmp/k2raw.tgz; echo; echo "END-K2-B64"
+      - run: pip install numpy scipy pytest
+      - run: pytest -q tests/test_archives.py
