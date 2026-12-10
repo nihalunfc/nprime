@@ -4,7 +4,7 @@ Lean code: [lean/](../../lean/) · Page: https://nihalsulaiman.com/n-prime/proof
 
 The standard used is formal verification. Each statement below is written in Lean 4 and
 checked by Lean's kernel against Mathlib. CI fails on `sorry`, new axioms or
-`native_decide`. All 88 headline theorems depend only on Lean's three standard axioms.
+`native_decide`. All 97 headline theorems depend only on Lean's three standard axioms.
 One finite check (`five_sixths` in the Erdős file, `11 ≤ p < 100`) is evaluated by the
 kernel itself (`decide +kernel`). It is not run by compiled code.
 
