@@ -178,7 +178,7 @@ def paper(results="docs/results/T1c_gap_rate.json", out="docs/paper/gap-entropy"
     ax.semilogx(xs, [r["theorem"] for r in loc], "-", color=CO, lw=1.1, label="theorem (6 terms)")
     ax.semilogx(xs, [r["leading"] for r in loc], "--", color=C1, lw=1.0, label=r"$(\ln\ell+1+c_1)/2$")
     ax.axhline(R["empirical_fit"]["a"], color=C4, lw=0.9, ls=":")
-    ax.text(1.3e3, R["empirical_fit"]["a"] + 0.012, f"v1.0 fit slope {R['empirical_fit']['a']:.3f}", color=C4, fontsize=7)
+    ax.text(1.5e4, R["empirical_fit"]["a"] - 0.03, f"v1.0 fit slope {R['empirical_fit']['a']:.3f}", color=C4, fontsize=7)
     ax.set_xlabel(r"scale $L$"); ax.set_ylabel(r"local slope $d[L(D-\Delta_1)]/d\ln L$")
     ax.legend(fontsize=6.8, loc="lower right")
     _panel(ax, "(b)")
@@ -200,7 +200,7 @@ def paper(results="docs/results/T1c_gap_rate.json", out="docs/paper/gap-entropy"
     N = dict(cone=f"{k['c1']:.6f}", czero=f"{k['c0']:.6f}", Rone=f"{k['R1']:.10f}", cmone=f"{k['cm1']:.4f}",
              cmtwo=f"{k['cm2']:.4f}", fitAnew=f"{R['empirical_fit']['a']:.3f}",
              slopelo=f"{R['local_slope'][0]['exact']:.2f}", slopehi=f"{R['local_slope'][-1]['exact']:.2f}",
-             Zerr=f"{abs(rz['Zm1'] - rz['Z_formula']) * rz['L']:.1e}", tiltmax=f"{tilt:.3f}",
+             Zerr=(lambda v: f"{v:.1e}".split("e")[0] + r"\times10^{" + str(int(f"{v:.1e}".split("e")[1])) + "}")(abs(rz['Zm1'] - rz['Z_formula']) * rz['L']), tiltmax=f"{tilt:.3f}",
              ratiosix=f"{abs(rz['gap'] / rz['formula6'] - 1) * 1e4:.0f}")
     with open(os.path.join(out, "rate_numbers.tex"), "w") as fh:
         for key, v in N.items():

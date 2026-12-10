@@ -270,19 +270,7 @@ If $|z|\le\frac12$, then $\bigl|\frac{D+y}{1+z}-\ln(1+z)-\bigl(D+y-(1+D)z\bigr)\
 $\frac{D+y}{1+z}-(D+y)(1-z)=\frac{(D+y)z^2}{1+z}$, $|\ln(1+z)-z|\le\frac{z^2}{1-|z|}$, and the remaining difference is $-yz$.
 \end{proof}
 
-\begin{table}[t]
-\centering\footnotesize
-\input{rate_table.tex}
-\caption{The exact first-order model against Theorem~\ref{thm:rate}. ``4 terms'': the bracket in~\eqref{eq:rate} through $c_0$; ``6 terms'': adding $c_{-1}/\ell+c_{-2}/\ell^2$. $L=69$ corresponds to $x=10^{30}$. The expansion is asymptotic in $1/\ell=1/\ln(L/2)$ and is accurate to 0.02\% at $L=10^6$, but at the heights of the data ($\ell\approx3.5$--$4$) only the exact model is reliable.}
-\label{tab:rate}
-\end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figs/fig4_rate.pdf}
-\caption{(a)~$2L(D-\Delta_1(L))$ for the exact model (dots) and the expansion~\eqref{eq:rate} truncated after 2, 4 and 6 terms. (b)~Local slope $d[L(D-\Delta_1)]/d\ln L$, the quantity a fit $(a\ln L+b)/L$ estimates. It rises from \numslopelo\ at $L=10^3$ to \numslopehi\ at $L=10^6$ and keeps growing like $\frac12\ln\ln L$; the version~1.0 fit value \numfitAnew\ is its average over the fitted range.}
-\label{fig:rate}
-\end{figure}
 
 \paragraph{Numerical check.} We evaluated $Z_L$ and $\Delta_1(L)$ exactly from a sieve of $s(g)$ for all $g\le8\times10^7$ (Table~\ref{tab:rate}, Fig.~\ref{fig:rate}). Formula~\eqref{eq:Zrate} holds with $L\,|Z_L-1-\text{formula}|=\numZerr$ at $L=10^6$, and the six-term form of~\eqref{eq:rate} agrees with the exact deficit to $\numratiosix\times10^{-4}$ (relative) at $L=10^6$. The empirical fit of version~1.0 is reproduced exactly: least squares of $D-\Delta_1$ on $\{\ln L/L,1/L\}$ over the same grid gives $\numfitA$. Its slope is an average of the local slope of the bracket, $\frac12(\ln\ell+1+c_1)+O(\ell^{-1})$, which passes $\frac12$ near $L\approx10^3$ and grows without limit. So there is no exact coefficient of $\ln L$; the exact leading coefficient is $\frac12$ in front of $\ln L\ln\ln L$.
 
@@ -392,6 +380,20 @@ which we evaluate by midpoint quadrature. It has no fitted parameter. Its mean g
 \section{The approach in Kerr's normalisation is not monotone}\label{sec:kerr}
 
 Converted with Lemma~\ref{lem:kl}, our windows at $10^6$ and $10^{16}$ give $\Delta_{\rm all}=0.7888$ and $0.7656$ nats, the values Kerr reports at the ends of his range~\citep{Kerr2026}. That is an independent check of both computations. Kerr's deficit decreases monotonically from $10^6$ to $10^{16}$ toward $\kappa$, which suggests that $\kappa$ is approached from above. The data beyond $10^{16}$ show otherwise (Table~\ref{tab:data}, last column; Fig.~\ref{fig:approach}b). $\Delta_{\rm all}$ is $0.76276$ at $10^{23}$ and $0.76242$ at $10^{24}$, crossing $\kappa=0.762747$. At $10^{30}$ it is $0.76163$, about 12 standard errors below $\kappa$. The reason is~\eqref{eq:norm}: $\Delta_{\rm all}-\kappa=-(D-\Delta)+\frac1{2\mu}+O(\mu^{-2})$. The even-gap shortfall $D-\Delta$ decays like $(\ln L)/L$, more slowly than the $1/(2\mu)$ normalisation term, so it eventually dominates. In the first-order model $\Delta_{\rm all}-\kappa$ reaches a minimum of about $-\numkerrmindepth\times10^{-3}$ nats at $L\approx\numkerrmin$ ($x\approx10^{\numkerrminx}$) and then rises back to $0$ from below. In the even-gap normalisation the measured deficit is non-decreasing over the whole computed range beyond $10^{9}$, and in the first-order model for all $L\ge10$. This is one reason to prefer it. Corollary~\ref{cor:kerr} proves the return to $\kappa$ from below for the model.
+
+\begin{table}[t]
+\centering\footnotesize
+\input{rate_table.tex}
+\caption{The exact first-order model against Theorem~\ref{thm:rate}. ``4 terms'': the bracket in~\eqref{eq:rate} through $c_0$; ``6 terms'': adding $c_{-1}/\ell+c_{-2}/\ell^2$. $L=69$ corresponds to $x=10^{30}$. The expansion is asymptotic in $1/\ell=1/\ln(L/2)$ and is accurate to 0.02\% at $L=10^6$, but at the heights of the data ($\ell\approx3.5$--$4$) only the exact model is reliable.}
+\label{tab:rate}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig4_rate.pdf}
+\caption{(a)~$2L(D-\Delta_1(L))$ for the exact model (dots) and the expansion~\eqref{eq:rate} truncated after 2, 4 and 6 terms. (b)~Local slope $d[L(D-\Delta_1)]/d\ln L$, the quantity a fit $(a\ln L+b)/L$ estimates. It rises from \numslopelo\ at $L=10^3$ to \numslopehi\ at $L=10^6$ and keeps growing like $\frac12\ln\ln L$; the version~1.0 fit value \numfitAnew\ is its average over the fitted range.}
+\label{fig:rate}
+\end{figure}
 
 \section{Discussion}\label{sec:discussion}
 
