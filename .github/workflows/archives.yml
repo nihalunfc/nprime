@@ -9,13 +9,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Discover NOAA files
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch NOAA archive files
         run: |
-          set +e
-          for d in icecore/greenland/ icecore/greenland/summit/ icecore/greenland/summit/ngrip/ icecore/greenland/gicc05/ icecore/antarctica/ icecore/antarctica/wais2014/ paleolimnology/ ; do
-            echo "=== $d"; curl -sL "https://www.ncei.noaa.gov/pub/data/paleo/$d" | grep -o 'href="[^"]*"' | head -150
-          done
-          for q in "GICC05" "WD2014" "varve" "varved" "bipolar%20volcanic"; do
-            echo "=== search $q"
-            curl -sL "https://www.ncei.noaa.gov/access/paleo-search/study/search.json?searchText=$q&limit=60" | python3 -c "import sys,json; d=json.load(sys.stdin); [print(s.get('NOAAStudyId'), '|', s.get('studyName')) for s in d.get('study',[])]"
-          done
+          python tools/k2_fetch.py /tmp/k2raw
+          tar czf /tmp/k2raw.tgz -C /tmp k2raw
+          ls -la /tmp/k2raw.tgz
+          echo "BEGIN-K2-B64"; base64 -w 0 /tmp/k2raw.tgz; echo; echo "END-K2-B64"
