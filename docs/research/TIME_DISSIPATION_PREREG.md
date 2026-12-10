@@ -1,0 +1,61 @@
+# Study TD: does the brain's time count follow its entropy production? — pre-registration
+
+Written and committed **before any new entropy-production estimate was computed on real data** (2026-12-10, about 3:30 AM ET). Results go in [TIME_DISSIPATION.md](TIME_DISSIPATION.md); nothing here is edited after the run except dated amendments.
+
+## Why
+
+Study G5 ([SLEEP_TIME.md](SLEEP_TIME.md)) tested the flagship prediction that the brain's quantity of time N_T = exp I(t; X_t) rises with entropy production. It found the opposite: Spearman ρ(ln N_T, σ) = −0.31 over 139 session × state points, and within sessions the two moved in opposite directions in 73 of 107 state pairs. σ there was a single estimator: the time-irreversibility of one variable (the population total, cut into 8 levels) at one lag (50 ms). This study asks whether that contradiction is real or an artifact of the estimator, and what law links the time count to irreversibility.
+
+## Known before this note (synthetic only, no real data)
+
+`python -m nprime.time_dissipation theory` (results `td_out/theory.json`, reported in full later) was run on simulated data while the estimators were written:
+
+1. **Estimators recover known entropy production.** On a 2D rotating Ornstein–Uhlenbeck process with exact pair KL known, the held-out Donsker–Varadhan estimate (E1, below) is within 3 % of the exact value at all tested lags. The cross-validated quadratic estimate falls up to 30 % short when the KL is above about 0.4 nats.
+2. **One variable can be blind.** When the same rotating latent drives 60 Poisson units, the population total (k = 1) shows zero irreversibility at every timescale. Five or ten principal components recover it.
+3. **The within-history time count is unchanged when time is reversed.** Decoding a reversed stretch gives the same mutual information, to 3·10⁻¹⁶.
+4. **At a fixed stationary law, the time count is not monotone in entropy production.** In the rotating OU with correlation time 10 s, adding circulation first raises ln N_T (0.44 → 0.57 at a 60 s period), then a fast rhythm (5 s or 1 s period) collapses it (0.08, 0.05), while entropy production rises by four orders of magnitude.
+
+These shaped the hypotheses below. They are not tests.
+
+## Outcome (fixed)
+
+ln N_T is the G5 estimator, unchanged: K = 12 instants of 5 s in 60 s state-pure stretches, one 50 ms glimpse of all selected units, shrinkage LDA, two-fold CV by alternating 1 s blocks, minus the mean of 20 permutations; per session × state it is the mean over stretches. **For the G5 data the published values in `docs/results/G5_sleep_time.json` are used as they are** (frozen since 8 Dec). New data sets use the same code (`nprime.sleep_time.decode_mi`).
+
+## Irreversibility estimators (fixed)
+
+Per session × state, pooled over **all scored time of that state** (pairs never cross a bout boundary):
+
+- **E0**: the G5 estimator (KL between the joint law of (S_t, S_t+1) and its reverse; S is the population total in 8 quantile levels of the session; lag 50 ms), pooled over all bouts.
+- **E1 (primary)**: Gaussian time-irreversibility of y = the top k = 5 principal components of square-root spike counts in bins of width τ, lag one bin. The PCA is fitted per session on an equal-time sample of each state (up to 10 minutes each). Estimate = held-out Donsker–Varadhan lower bound: the Gaussian log-ratio is fitted on one half of the pairs (alternating blocks of 20 pairs) and evaluated on the other, averaged over both directions. τ ∈ {0.05, 0.25, 1, 5} s. A point needs ≥ 4k + 10 pairs.
+- **Secondary**: the cross-validated quadratic estimate (E1cv) and k = 1 and k = 10 versions of E1.
+- **Energy proxy**: mean firing rate (spikes dominate the brain's energy budget, Attwell & Laughlin 2001).
+
+## Hypotheses
+
+On the G5 points (39 sleep sessions: DANDI:000061 and 001695; 18 isoflurane sessions: DANDI:000458):
+
+- **H0 (reproduction)**: ρ(ln N_T, E0) < 0 with p < 0.05.
+- **H1 (timescale matching, primary)**: ρ(ln N_T, E1 at τ = 5 s) > 0 with p < 0.05, **and** within sessions, the two change in the same direction in more than half of the state pairs (one-sided binomial, p < 0.05).
+- **H2 (fast irreversibility goes against the count)**: ρ(ln N_T, E1 at τ = 50 ms) < 0 with p < 0.05.
+- **H3 (not a one-variable artifact)**: at τ = 50 ms, ρ is negative for both k = 5 and k = 10.
+- **H4 (crossover)**: ρ(ln N_T, E1 at τ) rises strictly with τ over the four timescales.
+- **H5 (energy)**: ρ(ln N_T, firing rate) > 0 with p < 0.05.
+
+## Fresh data (nothing binned yet)
+
+1. **Neocortex sleep, rats**: DANDI:000041 (Watson et al. 2016, frontal cortex, scored wake / NREM / REM). Session criteria and units as in G5 (rate ≥ 0.1 Hz in wake and NREM, ≥ 20 units).
+2. **Arousal in awake mice**: Allen Brain Observatory Visual Coding Neuropixels, all 26 `functional_connectivity` sessions, the 30-minute spontaneous block (grey screen). Units: Allen quality filters (`quality == good`, ISI violations < 0.5, amplitude cutoff < 0.1, presence ratio > 0.9) and rate ≥ 0.1 Hz. One-minute stretches are split into three arousal groups by mean running speed (session terciles); each tercile is a "state". If a tercile has fewer than 3 stretches, the session is skipped.
+3. **Human sleep EEG**: OpenNeuro ds005555 (Bitbrain open-access sleep data set, PSG, majority vote of three human scorers), subjects 1–40 in numeric order. Stages W, N1, N2, N3, REM (codes 0–4; other codes dropped). Six EEG channels (F3, F4, C3, C4, O1, O2). Features per 0.5 s window: log power in 0.5–4, 4–8, 8–12, 12–16, 16–30 Hz for each channel (30 features). N_T: same decoder with 0.5 s windows as the glimpse (10 per instant, 1 s CV blocks). Irreversibility: E1 on the top 5 PCs of the 30 features at τ = 0.5, 1 and 5 s; the fast scale is the raw six-channel EEG, downsampled to 64 Hz, lag one sample (E1, k = 5 PCs of the 6 channels).
+
+For each fresh set, H1 and H2 are tested on its own points (pooled ρ, same thresholds; the within-session part of H1 uses its own state pairs).
+
+## Verdicts
+
+- **Artifact of the estimator / timescale**: H1 passes on the G5 points and in at least 2 of the 3 fresh sets.
+- **Contradiction robust**: ρ(ln N_T, E1 at 5 s) < 0 with p < 0.05 on the G5 points and in at least 2 of the 3 fresh sets.
+- Otherwise **mixed**.
+- **Law "the time count follows slow irreversibility, not fast"**: supported if H1 and H2 both pass on the G5 points and in at least 2 fresh sets.
+
+## Exploratory (reported, no pass/fail)
+
+The fraction of the top-5-PC variance carried by the 5 s instant means (f_slow), as a descriptive predictor of ln N_T (close to what the decoder uses, so it is near-circular). The **ensemble time count**: how many 5 s instants of the first minute after an NREM onset a decoder trained on other bouts can tell apart. This is the count a system shares across repetitions, and the uncertainty relations bound it by dissipation.
