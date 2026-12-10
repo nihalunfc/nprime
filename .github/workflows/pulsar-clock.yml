@@ -36,5 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # only when the PDF is not tracked yet (delete it to rebuild), so the bot commit cannot loop
+          if git ls-files --error-unmatch docs/paper/pulsar-clock/main.pdf >/dev/null 2>&1; then exit 0; fi
           git add -f docs/paper/pulsar-clock/main.pdf
-          git diff --cached --quiet || (git commit -m "PSR1 paper: built PDF" && git push)
+          git commit -m "PSR1 paper: built PDF" && git push
