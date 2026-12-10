@@ -49,3 +49,8 @@ Exploratory: growth of each 2019 settlement's light 2013–2020; merger events; 
 ## Verdicts
 
 Each prediction is reported as passed, failed or not testable, with the number that decided it. Faults, things that could not be done and why, and data limits are listed in the results file whether or not any prediction passes.
+
+## Amendments
+
+- **A1 (2026-12-10, about 3 AM ET, before M2–M4 were run).** Data gaps: a year is left out of M2–M3 if more than 5 % of its 1 May–31 July days have fewer than half of the Kerala cells valid. Missing cell-days count as a zero anomaly (and as climatology for M4).
+- **A2 (2026-12-10, about 3 AM ET, before part U was run on 2013–2018).** The 2016–2017 reprocessed granules have no lunar-illuminance band; for them "moon-free" is a computed lunar altitude below −1° at 10.5° N, 76.5° E or an illuminated fraction below 0.05. The 2013–2016 files sit under `YYYYMM/` rather than `npp_YYYYMM/`.

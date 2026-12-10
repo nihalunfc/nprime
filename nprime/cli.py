@@ -17,6 +17,9 @@
   nprime emergence-hierarchy --out g2/   study G3: hierarchy theorem, oscillator threshold, level budget, mouse brain
   nprime brain-onset --cache DIR         study G4: does brain-wide order switch on abruptly under anaesthesia?
   nprime sleep-time --cache D --g4cache D  study G5: emergence in sleep, and the brain's time count
+  nprime geo-fetch --cache DIR           study GE1 data: PERSIANN-CDR rainfall + VIIRS nightly night lights (public AWS)
+  nprime monsoon --cache DIR             study GE1 part M: is the Indian monsoon emergent (one nat, onset, entropy, N_T)?
+  nprime citylights --cache DIR          study GE1 part U: when does a town become a city (night-light coherence)?
   nprime emergent-gravity --out g2/      study G2: does gravity pass the emergence test (tensor networks, SYK, causal sets, RG)
   nprime gravity-onset --out g4/         study G2b: where geometry really switches on (quenched and hyperbolic tensor networks)
   nprime onset --out onset/              study S1: learning onset in deep sparse networks (light-cone law)
@@ -458,6 +461,21 @@ def main(argv=None):
     stf = sub.add_parser("sleep-time-figs", help="figures and summary for study G5")
     stf.add_argument("--results", default="docs/results/G5_sleep_time.json")
     stf.add_argument("--out", default="docs/results/sleep_time")
+    gf = sub.add_parser("geo-fetch", help="study GE1: download rainfall and night-light data to a cache folder")
+    gf.add_argument("--cache", required=True)
+    gf.add_argument("--only", choices=["rain", "lights", "all"], default="all")
+    mo = sub.add_parser("monsoon", help="study GE1 part M: monsoon emergence, onset, entropy production, time count")
+    mo.add_argument("--cache", required=True)
+    mo.add_argument("--out", default="monsoon")
+    cl = sub.add_parser("citylights", help="study GE1 part U: settlement coherence and percolation in night lights")
+    cl.add_argument("--cache", required=True)
+    cl.add_argument("--out", default="citylights")
+    gfg = sub.add_parser("geo-figs", help="figures, GIS maps and GeoJSON for study GE1")
+    gfg.add_argument("--cache", required=True)
+    gfg.add_argument("--monsoon", default="docs/results/GE1_monsoon.json")
+    gfg.add_argument("--city", default="docs/results/GE1_citylights.json")
+    gfg.add_argument("--citydir", default="citylights", help="folder with composite_<year>.npy from `citylights`")
+    gfg.add_argument("--out", default="docs/results/monsoon_city")
     eg = sub.add_parser("emergent-gravity", help="study G2: gravity, spacetime and constants under the one-nat test")
     eg.add_argument("--out", default="emergent_gravity")
     eg.add_argument("--quick", action="store_true", help="small sizes (about a minute), for CI")
@@ -1153,6 +1171,24 @@ def main(argv=None):
     elif args.cmd == "sleep-time-figs":
         from . import sleep_time_figs as STF
         STF.build(args.results, args.out)
+    elif args.cmd == "geo-fetch":
+        from . import geo_data as GD
+        GD.fetch_boundaries(args.cache)
+        if args.only in ("rain", "all"):
+            GD.fetch_rain(args.cache)
+        if args.only in ("lights", "all"):
+            GD.fetch_lights(args.cache)
+    elif args.cmd == "monsoon":
+        from . import monsoon as MO
+        MO.run(args.cache, args.out)
+        print(args.out + "/GE1_monsoon.json")
+    elif args.cmd == "citylights":
+        from . import citylights as CL
+        CL.run(args.cache, args.out)
+        print(args.out + "/GE1_citylights.json")
+    elif args.cmd == "geo-figs":
+        from . import geo_figs as GFG
+        GFG.build(args.cache, args.monsoon, args.city, args.citydir, args.out)
     elif args.cmd == "emergent-gravity":
         from . import emergent_gravity as EG
         EG.run(args.out, quick=args.quick, cache=args.cache)
