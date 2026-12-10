@@ -448,6 +448,13 @@ def main(argv=None):
     ghp = sub.add_parser("emergence-hierarchy-paper", help="numbers, tables and figures for the G3 sections of the G1 paper")
     ghp.add_argument("--results", default="docs/results/G3_emergence_hierarchy.json")
     ghp.add_argument("--out", default="docs/paper/emergence-theory")
+    lc = sub.add_parser("living-clocks", help="study LC1: quantity of time in living clocks (SCN neurons, flies, people; pre-registered)")
+    lc.add_argument("--out", default="living-clocks")
+    lc.add_argument("--cache", default=None)
+    lc.add_argument("--quick", action="store_true")
+    lcf = sub.add_parser("living-clocks-figs", help="figures of study LC1 from its results.json")
+    lcf.add_argument("--results", default="docs/results/LC1_living_clocks.json")
+    lcf.add_argument("--out", default="docs/research/living-clocks")
     bo = sub.add_parser("brain-onset", help="study G4: pre-registered test of abrupt brain-wide order under anaesthesia (DANDI:000458)")
     bo.add_argument("--cache", required=True, help="folder for the cached units/epochs (.npz, about 1.5 GB; fetched over HTTP range reads)")
     bo.add_argument("--out", default="brain_onset")
@@ -1151,6 +1158,13 @@ def main(argv=None):
     elif args.cmd == "emergence-hierarchy-paper":
         from . import paper_emergence_hierarchy as GHP
         GHP.build(args.results, args.out)
+    elif args.cmd == "living-clocks":
+        from . import living_clocks as LC
+        LC.figures(LC.run(args.out, args.cache, quick=args.quick), args.out)
+        print(args.out + "/results.json")
+    elif args.cmd == "living-clocks-figs":
+        from . import living_clocks as LC
+        print(LC.figures_only(args.results, args.out))
     elif args.cmd == "brain-onset":
         from . import brain_onset as BO
         BO.run(args.cache, args.out, workers=args.workers)
