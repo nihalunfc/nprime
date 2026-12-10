@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\input{numbers}
+\newcommand{\NT}{N_T}
+
+\title{How much time does an ice sheet keep?\\ The records law tested on independent annual-layer counts}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (Draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The quantity of time held by a system can be counted as $\NT=e^{I(t;X_t)}$, the number of instants its state tells apart. Ordered records give a count linear in their number; a counter gives a square root. Annual layers in ice are the largest natural records, but they are read by counting from the surface, so a missed layer shifts every older age. I show that an archive whose dating error grows as $\sigma=c\,t^H$ holds $\NT=e^H T^{1-H}/(\sqrt{2\pi e}\,c)$ instants over $T$ years: linear for indexed records ($H=0$), the square-root counter law for independent miscounts ($H=\tfrac12$) and a ceiling $0.658/c$ for a rate error ($H=1$). I test this, with predictions registered before analysis, on two layer counts made independently on two ice sheets: the WAIS Divide chronology WD2014 and the Greenland chronology GICC05/GICC21, compared at bipolar volcanic ties. In the Holocene the age difference needs a random-walk term beyond a constant drift ($q=\qHol$\,yr$^2$\,yr$^{-1}$, $p=\pHol$), and 11{,}500 layers hold between $\NTHolExp$ and $\NTHol$ distinguishable instants, not 11{,}500. In the glacial (11.7--30.5\,ka) the error increments scale as $\Delta t^{\aGla}$: errors there are drifting rates, and the count from counting stops growing. Reported counting errors are conservative (observed $\rmsDet$\,yr against $\rmsRep$\,yr), grow faster than linearly with age (slope $\mceSlope$), and rise as annual layers thin (Spearman $\rho=\rhoAll$). One registered test failed, the varve test could not be run, and a check shows the main test cannot by itself separate a random walk from a slowly drifting rate; all three are reported. Anchors, not layers, are what make an archive a linear clock.
+\end{abstract}
+
+\section{Introduction}
+
+Entropy counts distinguishable microstates. A companion paper counts time the same way: the quantity of time of a system is $\NT=e^{I(t;X_t)}$, with $t$ uniform over its history and $X_t$ its state~\citep{SulaimanQ}. A clock that writes an ordered record at each tick gains instants linearly with its records (law L2 of~\citep{SulaimanQ}); a clock that only counts gains them as the square root of the entropy it produces (law L1). Every law there was derived for model clocks, tested on atomic clocks and a molecular motor, and on the primes read as a deterministic record clock.
+
+The Earth keeps its own records. Polar ice sheets lay down one layer of snow per year, and ice-core scientists count those layers to date the ice~\citep{Rasmussen2006,Andersen2006,Svensson2008,Sigl2016}. Lake sediments do the same with varves. These are the longest record clocks we can read, and the question is simple: does the records law hold for them? The answer turns on how a record is read. A record is linear in the law only if each entry carries its own index. A stack of layers does not: its age is the number of layers counted from the top, so every miscount propagates to all older layers. Read by counting, a record clock becomes a counter.
+
+This paper (i) derives the time count of a dated archive for any power-law growth of its error, (ii) tests which regime real ice is in, using two chronologies counted independently on Greenland and Antarctic ice and compared at shared volcanic eruptions, and (iii) tests where the record degrades. All predictions were registered before the analysis~\citep{Prereg}.
+
+\section{The time count of a dated archive}
+
+An archive returns an age $\hat t=t+e(t)$ for the true year $t$, uniform on $\{1,\dots,T\}$, with Gaussian error of standard deviation $\sigma(t)$. Then $\ln\NT(T)=I(t;\hat t)$, which I compute exactly on integer years (the discretised Gaussian channel; years with $\sigma\ge10$ use a sub-grid of stride $0.1\sigma$). When $\sigma\gg1$ and edge effects are small, $I\simeq\ln T-\langle\ln\sqrt{2\pi e}\,\sigma(t)\rangle_t$. For $\sigma=c\,t^H$, $\langle\ln t\rangle=\ln T-1$ gives
+\begin{equation}
+\NT=\frac{e^{H}\,T^{1-H}}{\sqrt{2\pi e}\;c}. \label{eq:law}
+\end{equation}
+Three cases matter. \emph{Indexed records} ($H=0$, fixed $\sigma$): $\NT=T/\sqrt{2\pi e}\,\sigma$, and $\NT\to T$ when $\sigma\ll1$\,yr; this is the records law. \emph{Counted layers} ($H=\tfrac12$): independent miscounts with variance $q$ per layer give $\sigma^2=qt$ and $\NT=\sqrt{T/2\pi q}$, the counter law. \emph{Rate error} ($H=1$): a fixed fraction of layers missed gives $\NT\to\sqrt{e/2\pi}/c=0.658/c$, a ceiling that does not grow with $T$. The exact computation agrees with Eq.~\eqref{eq:law} to better than 1\% for $H=0,\tfrac12$ and 4\% for $H=1$ (Supplement Table~S1); a Monte Carlo estimate by an independent code gives $\NT=\mcNT$ against $\exNT$ exact and $\clNT$ closed form ($q=0.1$, $T=10^4$). Absolute anchors (a dated eruption, a tephra, a radiocarbon tie) reset the accumulated error and restore linear growth: with $q=0.05$ over 60\,kyr, $\NT=\anchNone$ without anchors, $\anchTwo$ with one every 2\,kyr and $\anchHalf$ with one every 500\,yr (Fig.~\ref{fig:regimes}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/k2_regimes.pdf}
+\caption{Time count against record length for four kinds of dating error, Eq.~\eqref{eq:law}. Dotted: every layer distinct.}
+\label{fig:regimes}
+\end{figure}
+
+\section{Data}
+
+\textbf{GICC05}~\citep{Rasmussen2006,Andersen2006,Svensson2008,Vinther2006,GICC05data}: annual-layer markers to 60.2\,ka b2k with depths in NGRIP1, NGRIP2, GRIP and DYE-3 and the maximum counting error (MCE), which by convention is about $2\sigma$. \textbf{GICC21}~\citep{Sinnl2022}: the multi-core recount of 0--3.8\,ka. \textbf{WD2014}~\citep{Sigl2016,WDdata}: WAIS Divide depth--age with the $2\sigma$ layer-count uncertainty; annual layers are counted to 31.2\,ka. \textbf{Ties}: tables of WD2014 and GICC ages at Holocene volcanic ties (31 ties to GICC21 at 0.5--3.7\,ka, 67 to GICC05 at 3.9--11.5\,ka), and NGRIP--WAIS Divide bipolar volcanic ties~\citep{Svensson2020}, of which $\nGla$ lie at 11.7--30.5\,ka where WD2014 is layer counted. All files are the PANGAEA exports mirrored in the public BICC repository~\citep{BICC}; SHA-256 sums are in the results file. Because GICC and WD2014 were counted on different ice sheets with different data and people, their difference at a tie is the difference of two counting errors plus a small tie error.
+
+\section{Results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/k2_ties.pdf}
+\caption{Age difference WD2014 minus GICC at volcanic ties. Left: Holocene (GICC21 to 3.7\,ka, GICC05 beyond). Right: glacial, NGRIP ties where WD2014 is layer counted.}
+\label{fig:ties}
+\end{figure}
+
+\paragraph{Independent counts behave as a counter in the Holocene (P1, P2).} I fit the increments $\Delta D$ between successive ties over intervals $\Delta t$ as $\Delta D\sim N(b\Delta t,\;q\Delta t+2s^2)$, with drift $b$, random walk $q$ and tie error $s$. A random-walk term is needed beyond a constant drift: $q=\qHol$\,yr$^2$\,yr$^{-1}$ (95\% interval $\qHolLo$--$\qHolHi$), likelihood ratio $\LRHol$, $p=\pHol$ for GICC05; $q=\qTwo$, $p=\pTwo$ for GICC21. An exact generalised-least-squares fit of the levels gives the same $q$. Half of $q$ for one chronology (0.053 miscount variance per layer) gives a time count growing with slope $\slopeTwo$ in $\log\NT$ against $\log T$, and $\NT=\NTHol$ at 11.5\,ka (Fig.~\ref{fig:count}). The 11{,}500 Holocene layers of an ice core, read by counting, keep about two hundred distinguishable instants.
+
+\paragraph{Glacial errors are drifting rates.} The same test passes in the glacial ($q=\qGla$\,yr$^2$\,yr$^{-1}$, $p=\pGla$), but the differences are dominated by long swings: WD2014 minus GICC05 goes from $-100$ to $+380$\,yr between 15.6 and 18.5\,ka and back by 25\,ka (Fig.~\ref{fig:ties}). Fitting $\mathrm{Var}(\Delta D)\propto\Delta t^{a}$ gives $a=\aGla$ ($\aGlaLo$--$\aGlaHi$), with the AIC better by $\dAICGla$ than the random walk: in the glacial the counting error is a rate that drifts over centuries, $H\approx1$, and Eq.~\eqref{eq:law} says the count from counting alone stops growing. In the Holocene $a=\aHol$ ($\aHolLo$--$\aHolHi$; GICC21 $\aTwo$) includes the random walk, which AIC slightly prefers; with the fitted exponent the Holocene count is $\NTHolExp$ instead of $\NTHol$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/k2_timecount.pdf}
+\caption{Time count of real chronologies. Blue: from the independent Holocene counts (solid, random walk; dashed, fitted exponent). Aqua: the glacial error rate. Orange and yellow: from the published GICC05 MCE and WD2014 $2\sigma$.}
+\label{fig:count}
+\end{figure}
+
+\paragraph{Reported errors (P3, P4).} The pre-registered expectation that GICC05 MCE grows linearly failed: its log--log slope over 1--60\,ka is $\mceSlope$ (MCE 1\,yr at 1\,ka, 99 at 11.7\,ka, 971 at 30\,ka, 2{,}601 at 60\,ka). A time count from the reported errors therefore peaks at $\NTmcePeak$ near 5\,ka and falls to $\NTmceSixty$ for the whole 60\,kyr: badly dated old ice dilutes a randomly chosen instant (WD2014: $\NTwd$ over 31\,kyr). The reported errors are conservative: once the drift is removed, the rms Holocene difference is $\rmsDet$\,yr against $\rmsRep$\,yr from the combined published $\sigma$ (glacial $\rmsDetG$ against $\rmsRepG$\,yr). With the drift kept it is $\rmsRaw$\,yr, larger than the published $\sigma$ but within $2\sigma$.
+
+\paragraph{Where the record degrades (P5).} Over 1\,kyr sections, the rate at which GICC05 adds counting error rises as the NGRIP annual layer thins: $\rho=\rhoAll$ ($p=1.5\times10^{-8}$; Holocene $\rhoHol$, glacial $\rhoGla$; WD2014 $\rhoWD$). Where layers are thicker than about 10\,cm of ice at most one layer in fifty is uncertain; below about 3\,cm it is roughly one in ten (an uncertain layer adds half a year to the MCE) (Fig.~\ref{fig:thin}). Diffusion of the seasonal signal over a layer of that size and the dust-rich glacial ice are the usual reasons~\citep{Rasmussen2006,Andersen2006}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/k2_thinning.pdf}
+\caption{Counting error added per year against annual layer thickness, 1\,kyr sections.}
+\label{fig:thin}
+\end{figure}
+
+\section{Checks and faults}
+
+\begin{enumerate}
+\item \textbf{The main test cannot separate a random walk from a drifting rate.} On surrogate data with the real tie times and a rate error that changes smoothly every 3\,kyr (no random walk), P1 passes in $\smoothPass$\% of runs. P1 only excludes a single constant rate; its false-positive rate on constant-drift surrogates is at most $\fpr$\%, and leaving out 10\% of ties never changes it. The exponent fit is what separates the cases, and it was exploratory.
+\item \textbf{P3 failed}: the published MCE is not linear in age.
+\item \textbf{P5 is confounded}: GICC05 was counted mainly on DYE-3 to 7.9\,ka, on GRIP and NGRIP1 to 14.7\,ka and on NGRIP2 beyond, so changes of core, method and climate coincide with changes of thickness; within the glacial alone the correlation is weak ($\rhoGla$).
+\item \textbf{Tie list}: the glacial ties include links marked as unpublished (2025) in the source repository, which cannot be separated from the published ones.
+\item \textbf{Not tested}: varved lake sediments, and absolute checks of GICC05 against radiocarbon and U/Th~\citep{Adolphi2016,Adolphi2018}, because the NOAA archive that holds them could not be reached from the analysis environment.
+\end{enumerate}
+
+\section{Discussion}
+
+The records law of~\citep{SulaimanQ} is a law about \emph{indexed} records. Ice stores one layer per year, but the reading recovers only what it can separate, and a count from the surface is a counter: in the Holocene the time count grows as $T^{1/2}$ (or slightly slower), and in the glacial, where layers are thinner than a few centimetres and errors become drifting rates, it stops growing. The same physics appears in the companion paper's statement that time is made by ticking and kept by records: an ice sheet has ticked about 60{,}000 times since the last glacial, but read by counting alone it can return only a few hundred distinguishable instants. Each independent anchor (a volcanic eruption dated elsewhere, a radiocarbon wiggle, a cosmogenic spike) adds an index and turns part of the stack back into a record clock, which is why multi-core, multi-anchor chronologies grow their time count almost linearly. Two predictions follow: archives anchored every $\Delta$ years should hold close to $T/\sqrt{2\pi e}\,\sigma_\Delta$ instants with $\sigma_\Delta\approx\sqrt{q\Delta}$, and a varve chronology checked against independent tephra should show the same random-walk-then-drift pattern, with the crossover set by varve thickness.
+
+\paragraph{Code and data.} \texttt{nprime archives} in \url{https://github.com/nihalunfc/nprime} (MIT) downloads the public tables and reproduces every number (\texttt{docs/results/K2\_archives.json}); checks in \texttt{docs/reviews/k2-checks/}; pre-registration \texttt{docs/research/ARCHIVES\_PREREG.md}.
+
+\begin{thebibliography}{99}
+\bibitem{SulaimanQ} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, preprint (2026), Zenodo, doi:10.5281/zenodo.24982418.
+\bibitem{Prereg} N.~V.~Sulaiman, Study K2 pre-registration, \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/ARCHIVES_PREREG.md} (2026).
+\bibitem{Rasmussen2006} S.~O.~Rasmussen et al., A new Greenland ice core chronology for the last glacial termination, J. Geophys. Res. 111, D06102 (2006).
+\bibitem{Andersen2006} K.~K.~Andersen et al., The Greenland Ice Core Chronology 2005, 15--42 ka. Part 1: constructing the time scale, Quat. Sci. Rev. 25, 3246 (2006).
+\bibitem{Svensson2008} A.~Svensson et al., A 60\,000 year Greenland stratigraphic ice core chronology, Clim. Past 4, 47 (2008).
+\bibitem{Vinther2006} B.~M.~Vinther et al., A synchronized dating of three Greenland ice cores throughout the Holocene, J. Geophys. Res. 111, D13102 (2006).
+\bibitem{GICC05data} S.~O.~Rasmussen, A.~M.~Svensson, B.~M.~Vinther, Greenland Ice-Core Chronology 2005 (GICC05) for various Greenland ice cores, PANGAEA, doi:10.1594/PANGAEA.943193 (2022).
+\bibitem{Sinnl2022} G.~Sinnl et al., A multi-ice-core, annual-layer-counted Greenland ice-core chronology for the last 3800 years: GICC21, Clim. Past 18, 1125 (2022).
+\bibitem{Sigl2016} M.~Sigl et al., The WAIS Divide deep ice core WD2014 chronology -- Part 2: Annual-layer counting (0--31 ka BP), Clim. Past 12, 769 (2016).
+\bibitem{WDdata} M.~Sigl et al., WAIS Divide Deep ice core 0--68 ka WD2014 chronology, PANGAEA, doi:10.1594/PANGAEA.902577 (2019).
+\bibitem{Svensson2020} A.~Svensson et al., Bipolar volcanic synchronization of abrupt climate change in Greenland and Antarctic ice cores during the last glacial period, Clim. Past 16, 1565 (2020).
+\bibitem{BICC} Q.~Mackay, BICC repository, \url{https://github.com/qmackay/BICC} (accessed 10 December 2026).
+\bibitem{Adolphi2016} F.~Adolphi, R.~Muscheler, Synchronizing the Greenland ice core and radiocarbon timescales over the Holocene, Clim. Past 12, 15 (2016).
+\bibitem{Adolphi2018} F.~Adolphi et al., Connecting the Greenland ice-core and U/Th timescales via cosmogenic radionuclides, Clim. Past 14, 1755 (2018).
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section*{Supplement}
+\paragraph{Table S1 and all intermediate numbers} are in \texttt{docs/results/K2\_archives.json} (key \texttt{theory}: exact against closed form for $H=0,\tfrac14,\tfrac12,\tfrac34,1$ and for anchored counts). The pre-registered rules, amendment A1 (data mirrors, glacial ties, disclosure that the Holocene P1 fits were run before the amendment) and every pass/fail are in \texttt{docs/research/ARCHIVES.md}.
+\end{document}
