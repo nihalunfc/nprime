@@ -59,3 +59,17 @@ For each fresh set, H1 and H2 are tested on its own points (pooled ρ, same thre
 ## Exploratory (reported, no pass/fail)
 
 The fraction of the top-5-PC variance carried by the 5 s instant means (f_slow), as a descriptive predictor of ln N_T (close to what the decoder uses, so it is near-circular). The **ensemble time count**: how many 5 s instants of the first minute after an NREM onset a decoder trained on other bouts can tell apart. This is the count a system shares across repetitions, and the uncertainty relations bound it by dissipation.
+
+## Amendment A1 (2:50 AM ET, 10 Dec 2026): after the G5 re-analysis, before any fresh data was fetched or binned
+
+The G5 points were analysed as registered (results in TIME_DISSIPATION.md). Three facts came out that change what the fresh sets should be asked. The registered hypotheses H0–H5 and verdict rules stay in force for the fresh sets, unchanged. These are added:
+
+1. **G5's σ was mostly estimator bias.** Per 60 s stretch, the plug-in KL on 64 cells gives about 0.034 nats even after the stretch is shuffled (which makes it exactly reversible), against 0.037 on the real data (7 sessions, 14 states). Pooled over all scored time, the same estimator is 10–100 times smaller.
+2. **k = 1 cannot see irreversibility under a Gaussian estimator.** A scalar stationary Gaussian pair is always reversible, so the k = 1 version of E1 is identically zero and is dropped.
+3. **The DV estimate at τ = 5 s is unstable when there are few pairs** (values far below zero in REM and isoflurane). For the fresh sets, E1cv is reported next to it at every τ.
+
+**New hypotheses for the fresh sets** (within session, state pairs, one-sided binomial p < 0.05):
+
+- **H6 (energy, not irreversibility)**: ln N_T and firing rate (for EEG: broadband 0.5–30 Hz power) change in the same direction in at least 75 % of state pairs.
+- **H7 (sleep: irreversible but poor in instants)**: in sleep sets, NREM (EEG: N2 and N3) is more irreversible than wake by E1cv at τ = 0.25 s (EEG: 0.5 s), and has a lower ln N_T, in at least 75 % of sessions.
+- **H8 (direction of the within-session link)**: within sessions, ln N_T and E1cv at τ = 0.25 s (EEG: 0.5 s) move in **opposite** directions in more than half of the state pairs.

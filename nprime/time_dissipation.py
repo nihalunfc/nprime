@@ -74,6 +74,8 @@ def gauss_irrev(segs, lag=1, ridge=1e-6):
         plugin = float("nan")
     Si = np.linalg.inv(Sig)
     Ds = []
+    if min((half == 0).sum(), (half == 1).sum()) < 2 * k + 5:
+        return dict(plugin=float(plugin), cv=float("nan"), dv=float("nan"), n=int(X.shape[1]))
     for h in (0, 1):
         m = half == h
         _, Clh = _covs(X[:, m], Y[:, m], mu)
@@ -224,7 +226,143 @@ def theory(out, log=print):
     return res
 
 
+
+
+# ----------------------------------------------------------------------------- data: irreversibility per state
+KS = (1, 5, 10)
+
+
+def bout_segments_sleep(S, units, st, min_len=0.5):
+    out = []
+    for s, e in S.state_bouts(st):
+        if e - s >= min_len:
+            out.append(S.counts(units, s, e - 1e-9)[:, :int((e - s) / B)])
+    return out
+
+
+def segments_g4(S, units, seg):
+    """contiguous runs of pulse-free 50 ms bins (G4 exclusion windows)."""
+    edges, keep = S.bins(seg[0], seg[1], B)
+    X = np.array([np.histogram(S.spikes[i], edges)[0] for i in units], dtype=np.int32)
+    out, i, n = [], 0, len(keep)
+    while i < n:
+        if keep[i]:
+            j = i
+            while j < n and keep[j]:
+                j += 1
+            out.append(X[:, i:j])
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def equal_time_sample(segs_by_state, rng, tmax=600.0):
+    samp = []
+    for st, segs in segs_by_state.items():
+        order = rng.permutation(len(segs))
+        tot = 0.0
+        for i in order:
+            samp.append(segs[i])
+            tot += segs[i].shape[1] * B
+            if tot >= tmax:
+                break
+    return samp
+
+
+def irrev_states(segs_by_state, rng):
+    """segs_by_state: {state: [units x bins arrays at 50 ms]}. Returns {state: {...estimates}}."""
+    samp = equal_time_sample(segs_by_state, rng)
+    tot = np.concatenate([s.sum(0) for s in samp])
+    edges_q = np.unique(np.quantile(tot, np.linspace(0, 1, 9)[1:-1]))
+    res = {st: dict(E0=plugin_irrev_total([s.sum(0) for s in segs], edges_q),
+                    T=float(sum(s.shape[1] for s in segs) * B),
+                    rate=float(sum(s.sum() for s in segs) / max(1, sum(s.size for s in segs)) / B))
+           for st, segs in segs_by_state.items()}
+    for tau in TAUS:
+        for k in KS:
+            try:
+                _, W = project(samp, k, tau)
+            except Exception:
+                continue
+            for st, segs in segs_by_state.items():
+                P, _ = project(segs, k, tau, W)
+                e = gauss_irrev(P, 1)
+                res[st][f"E1_k{k}_t{tau}"] = e["dv"]
+                res[st][f"E1cv_k{k}_t{tau}"] = e["cv"]
+                res[st][f"npairs_t{tau}"] = e["n"]
+    # exploratory f_slow: fraction of top-5 PC variance (tau = 50 ms) carried by 5 s means, 60 s stretches
+    _, W = project(samp, 5, B)
+    for st, segs in segs_by_state.items():
+        fs = []
+        for s in segs:
+            for i in range(0, s.shape[1] - 1199, 1200):
+                P, _ = project([s[:, i:i + 1200]], 5, B, W)
+                y = P[0]
+                v = y.var(1).sum()
+                m = y.reshape(5, 12, 100).mean(2)
+                if v > 0:
+                    fs.append(float(m.var(1).sum() / v))
+        res[st]["f_slow"] = float(np.mean(fs)) if fs else float("nan")
+    return res
+
+
+def g5_session(kind, path, out):
+    import zlib
+    from .sleep_time import SleepSession, select_units as sl_select
+    from .brain_onset import Session as G4Session, select_units as g4_select
+    rng = np.random.default_rng(zlib.crc32(("TD" + os.path.basename(path)).encode()))
+    if kind == "sleep":
+        S = SleepSession(path)
+        good = sl_select(S)[0]
+        if len(good) < 20:
+            return None
+        segs = {st: bout_segments_sleep(S, good, st) for st in ("wake", "nrem", "rem")}
+        segs = {k: v for k, v in segs.items() if v}
+    else:
+        S = G4Session(path)
+        units = g4_select(S)[0]
+        segs = {"wake": segments_g4(S, units, S.awake), "iso": segments_g4(S, units, S.anaes)}
+    r = dict(session=S.name, kind=kind, states=irrev_states(segs, rng))
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, S.name + ".json"), "w") as f:
+        json.dump(r, f, default=float)
+    return r
+
+
+def run_parallel(jobs, out, workers=4):
+    import subprocess
+    import sys
+    os.makedirs(out, exist_ok=True)
+    env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    todo = [j for j in jobs if not os.path.exists(os.path.join(out, os.path.basename(j[1])[:-4] + ".json"))]
+    running = []
+    while todo or running:
+        while todo and len(running) < workers:
+            k, p = todo.pop(0)
+            running.append(subprocess.Popen([sys.executable, "-m", "nprime.time_dissipation", "one", k, p, out], env=env))
+        time.sleep(1)
+        running = [pr for pr in running if pr.poll() is None]
+
+
+def _main(argv):
+    if argv[1] == "theory":
+        theory(argv[3] if len(argv) > 3 else "td_out")
+    elif argv[1] == "one":
+        kind, path, out = argv[2], argv[3], argv[4]
+        if kind in ("sleep", "g4"):
+            g5_session(kind, path, out)
+        else:
+            from . import time_dissipation_fresh as F
+            F.one(kind, path, out)
+    elif argv[1] == "g5":
+        import glob
+        sc, gc, out = argv[2], argv[3], argv[4]
+        jobs = [("sleep", p) for p in sorted(glob.glob(os.path.join(sc, "*.npz")))] + \
+               [("g4", p) for p in sorted(glob.glob(os.path.join(gc, "*.npz")))]
+        run_parallel(jobs, out)
+
+
 if __name__ == "__main__":
     import sys
-    if sys.argv[1] == "theory":
-        theory(sys.argv[3] if len(sys.argv) > 3 else "td_out")
+    _main(sys.argv)
