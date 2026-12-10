@@ -85,3 +85,24 @@ Each prediction is reported as passed or failed. Failures are kept and explained
   b -> 1) and a random walk (b -> 1/2) must be recovered within 5% / 0.05 before real data are used.
 * The 37 MSPs are also run with each pulsar's epoch residuals shuffled in time: shuffling keeps the
   rms and removes red noise, so b of the shuffled series must be >= the real b for most pulsars.
+
+## Amendments (after registration; none changes a prediction or threshold)
+
+* A1 (2026-12-10 ~07:40 UTC, implementation). Only the DE421 kernel is available offline, so the two
+  young pulsars (par files name DE405) are also run with DE421. Their timing errors are 0.03-2 s,
+  far above any DE405/DE421 difference. Young-pulsar residuals are phase-connected with the pulse
+  numbers of the full published model, so removing WAVE/IFUNC cannot add phase wraps. J0007+7303
+  has no F2 in its par file; F2 is added at 0 and fitted, as registered.
+* A2 (2026-12-10 ~07:50 UTC, estimator). The random-walk control failed (b = 0.61, registered
+  0.50 +/- 0.05). The lag of each bin is now the mean lag of its pairs instead of the geometric bin
+  centre. This did not fix the control (b = 0.61): the bias is a property of estimating a red
+  process from one realisation (few independent increments at long lags; Jensen bias of ln S).
+  The control failure is reported, not hidden; all b values carry this caveat.
+* A3 (2026-12-10 ~07:50 UTC, sensitivity only). Unweighted epoch pairs let one badly measured
+  epoch dominate (J1909-3744: one epoch at +9.9 us with a 3.9 us error sets the unweighted rms to
+  0.82 us against a weighted 0.05 us). A weighted structure function (pairs weighted by
+  1/(err_k^2 + err_l^2)) is reported next to the registered unweighted one. Verdicts use the
+  registered estimator.
+* A4 (exploratory, labelled as such): young pulsars with the linear glitch terms refit; caesium
+  with flicker floors 5e-14 ... 1e-15; MSPs with span >= 5 yr only; N_T per year against Q;
+  energy spent per instant.

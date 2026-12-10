@@ -110,6 +110,9 @@ def main(argv=None):
     qc.add_argument("--out", default="clocks")
     qc.add_argument("--quick", action="store_true", help="fewer bootstrap samples")
     qc.add_argument("--skip-kinesin", action="store_true", help="clocks only (no Zenodo download)")
+    pcs = sub.add_parser("pulsars", help="study PC1: pulsars as natural clocks (NANOGrav 9-yr MSPs, Vela, J0007+7303; needs pip install pint-pulsar)")
+    pcs.add_argument("--out", default="pulsars")
+    pcs.add_argument("--limit", type=int, default=None, help="only the first N MSPs (pipeline check)")
     qq = sub.add_parser("qclock", help="study Q1c: quantity of time for quantum clocks (ceiling, ideal clock, Page-Wootters deficit)")
     qq.add_argument("--out", default="qclock")
     qq.add_argument("--quick", action="store_true", help="small sizes (CI check)")
@@ -537,6 +540,14 @@ def main(argv=None):
     if args.cmd == "time-second-law":
         from .second_law import run as _slrun
         _slrun(args.out, quick=args.quick, paper=args.paper)
+        return
+    if args.cmd == "pulsars":
+        from .pulsar_clock import run as _pcrun, figures as _pcfig
+        import json as _json
+        import os as _os
+        r = _pcrun(args.out, limit=args.limit)
+        with open(_os.path.join(args.out, "PC1_series.json")) as f:
+            _pcfig(r, args.out, _json.load(f))
         return
     if args.cmd == "qclock":
         from .quantum_clock import run as _qcrun

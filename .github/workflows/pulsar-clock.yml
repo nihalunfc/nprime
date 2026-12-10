@@ -1,0 +1,29 @@
+name: pulsar-clock
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  pc1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_pulsar_clock.py
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: docs/paper/pulsar-clock
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pulsar-clock-paper
+          path: docs/paper/pulsar-clock/main.pdf
