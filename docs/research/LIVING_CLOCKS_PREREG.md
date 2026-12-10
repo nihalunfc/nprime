@@ -43,3 +43,11 @@ The paper *How much time is there?* defines the quantity of time of a clock as N
 ## Verdicts
 
 Each hypothesis is reported pass / fail. "Phase forgets days" is **supported** if H1 passes in every group, **partly** if it passes in some, else **not supported**. Faults, data that could not be reached, and every place an estimator was stuck are listed in the results file.
+
+## Amendment A1 (2026-12-10, 3:05 AM ET; written after the first full run, which is stated item by item)
+
+0. **Time stamp.** The header says 2:45 AM ET; the pre-registration was committed at 2:33 AM ET (commit d208c17, 07:33 UTC), which is the record.
+1. **Calibration bias (changed before any real record was analysed).** A synthetic check of the pipeline (phase-diffusing oscillators, 8 cycles) showed that fitting S = s₀ + 2Dτ to the residual of a straight-line calibration underestimates D by a factor ~6 (the calibration removes most of the wander at lags near T/2). D is therefore fitted as S = s₀ + D · g(τ), with g the exact expected structure function of a unit diffusion after the same calibration (closed form, `calibrated_brownian_S`). The naive value is kept in the results as `D_naive`. The floor on s₀ is max(fitted s₀, ½ S(0.25 cycle), 1e-5).
+2. **Bugs fixed after the first run.** (a) AWD files carry marker lines such as `71 M`; the reader takes the first number. (b) The people's binned activity was kept as a 2-D array, so the first run reported 0 of 5 people rhythmic; fixed. The SCN and fly outputs of that first run had been seen when the fix was made; no estimator setting was changed for them.
+3. **H1 record length.** "T_end = whole cycles in the record" is applied per individual (its own floor(T)). The example numbers in the text (flies 7, people 12, SCN 3) are also run exactly as written and reported; with 7 for flies, 81 of 86 flies are skipped because the 0.5-cycle edge cut leaves them just under 7 cycles.
+4. **Exploratory, added after seeing the results** (labelled as such in the write-up): a data-quality check of the SCN slice (common-mode share, jumps, rhythm amplitude); the growth exponent α that pure diffusion plus white noise would give with each individual's fitted s₀, D and record length; the estimator validation table at 3, 8 and 20 cycles.
