@@ -350,7 +350,7 @@ def figures(R: dict, out: str, q1e="docs/results/Q1e_primeclock_check.json", t1c
         ax.semilogx(x1, y1, "-", color=BLUE, lw=1.8, label="exact, this run ($10^{13}$ to $10^{14}$)")
         ax.axhline(math.exp(0.5772156649015329 - 1), color=ORANGE, ls=":", lw=1)
         ax.text(1.5e8, 0.6575, r"limit $e^{\gamma-1}=0.6552$", color=ORANGE, fontsize=8)
-        ax.set_xlabel("N"); ax.set_ylabel(r"$N_T/\pi(N)$"); ax.legend(fontsize=7.5, loc="upper right")
+        ax.set_xlabel("N"); ax.set_ylabel(r"$N_T/\pi(N)$"); ax.legend(fontsize=7.5, loc="center right")
         ax.set_title("The prime clock, whole history", fontsize=9)
         ax = axs[1]
         A, B = fa["A_frozen_P9"], fa["B_HL3_offset"]

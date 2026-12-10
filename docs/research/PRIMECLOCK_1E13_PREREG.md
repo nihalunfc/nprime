@@ -34,3 +34,8 @@ Method B recalibrated on the exact values 10^10 .. 10^13 (offset from the order-
 | 10^18 | 0.69422 +- 0.00040 | 0.69382 .. 0.69462 |
 
 All four sit inside the wider P9 bands where P9 named a height (10^15: 0.7000 +- 0.0014; 10^18: 0.6934 +- 0.0019).
+
+## Outcome at 10^14 (study F1, 2026-12-10)
+
+Exact N_T/pi(10^14) = **0.703472** (pi(10^14) = 3,204,941,750,802, as published). Part-2 forecast 0.70347 +- 0.00005: hit,
+off by 0.000002. Frozen P9 code (A) 0.70278 +- 0.00125: hit. Details: FORECASTS_BIG.md. 10^15 .. 10^18 remain open.
