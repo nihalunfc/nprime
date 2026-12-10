@@ -17,8 +17,12 @@ jobs:
   paper:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
       - uses: xu-cheng/latex-action@v3
         with:
           root_file: main.tex
@@ -27,3 +31,10 @@ jobs:
         with:
           name: pulsar-clock-paper
           path: docs/paper/pulsar-clock/main.pdf
+      - name: Commit the built PDF to the PR branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs/paper/pulsar-clock/main.pdf
+          git diff --cached --quiet || (git commit -m "PSR1 paper: built PDF" && git push)
