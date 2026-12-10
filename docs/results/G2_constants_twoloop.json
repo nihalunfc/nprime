@@ -1,0 +1,69 @@
+{
+ "one_loop": {
+  "uv": {
+   "g1": 0.6132349855197727,
+   "g2": 0.5038644412616057,
+   "g3": 0.48945802367687363,
+   "yt": 0.4048167120492373,
+   "lambda": -0.03386791801748068
+  },
+  "rows": [
+   {
+    "name": "g1",
+    "forgotten_nats": 1.0373950388283428
+   },
+   {
+    "name": "g2",
+    "forgotten_nats": -0.5067606641542968
+   },
+   {
+    "name": "g3",
+    "forgotten_nats": -1.7550750875179184
+   },
+   {
+    "name": "yt",
+    "forgotten_nats": 1.929213139759142
+   },
+   {
+    "name": "lambda",
+    "forgotten_nats": 2.7974618582262263
+   }
+  ],
+  "mH_from_lambda_uv_zero": 134.24780574958132,
+  "top_fixed_point_mt": 220.94747818586663
+ },
+ "two_loop": {
+  "uv": {
+   "g1": 0.6153387987680183,
+   "g2": 0.5053944249373417,
+   "g3": 0.48729980203470247,
+   "yt": 0.38306839538737586,
+   "lambda": -0.016187748063157044
+  },
+  "rows": [
+   {
+    "name": "g1",
+    "forgotten_nats": 1.070752205780984
+   },
+   {
+    "name": "g2",
+    "forgotten_nats": -0.4909461133224859
+   },
+   {
+    "name": "g3",
+    "forgotten_nats": -1.7525622021364973
+   },
+   {
+    "name": "yt",
+    "forgotten_nats": 1.8129685225918857
+   },
+   {
+    "name": "lambda",
+    "forgotten_nats": 2.622461570168533
+   }
+  ],
+  "mH_from_lambda_uv_zero": 128.8701010556596,
+  "top_fixed_point_mt": 227.8322015221234
+ },
+ "approximation": "two-loop beta_lambda keeps lambda, y_t and g3 terms only"
+}

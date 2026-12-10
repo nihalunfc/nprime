@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "sigma": 0.1,
+   "n_life": 3,
+   "one_hand": 15.63,
+   "two_hands": 59.7,
+   "best_r": 0.2,
+   "gain": 3.82
+  },
+  {
+   "sigma": 0.1,
+   "n_life": 10,
+   "one_hand": 19.6,
+   "two_hands": 132.91,
+   "best_r": 0.2,
+   "gain": 6.78
+  },
+  {
+   "sigma": 0.1,
+   "n_life": 30,
+   "one_hand": 20.15,
+   "two_hands": 241.62,
+   "best_r": 0.1,
+   "gain": 11.99
+  },
+  {
+   "sigma": 0.03,
+   "n_life": 3,
+   "one_hand": 59.31,
+   "two_hands": 224.53,
+   "best_r": 0.2,
+   "gain": 3.79
+  },
+  {
+   "sigma": 0.03,
+   "n_life": 10,
+   "one_hand": 63.66,
+   "two_hands": 639.56,
+   "best_r": 0.1,
+   "gain": 10.05
+  }
+ ],
+ "note": "sigma=0.03 with lifetime 30 turns not completed (grid too fine for the run time); rows rebuilt from the run log"
+}
