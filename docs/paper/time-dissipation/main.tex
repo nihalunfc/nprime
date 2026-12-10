@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{prop}{Proposition}
+\newcommand{\NT}{N_T}
+\input{numbers}
+
+\title{Irreversible but poor in instants\\[4pt]\large The brain's count of distinguishable moments follows its energy use, not the arrow visible in its activity}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The quantity of time of a system can be counted as the number of instants its state tells apart, $\NT=e^{I(t;X_t)}$~\citep{Q1}. An earlier pre-registered test on sleeping and anaesthetised rodents~\citep{G5} found that the brain's $\NT$ falls as the irreversibility of its activity rises, which contradicts the expectation that time follows entropy production. Here I ask whether that contradiction is real. First, the entropy number used in that test was about $90\%$ finite-sample bias: shuffling the data in time, which makes it exactly reversible, left it at $0.031$ against $0.035$ nats per bin. Second, with a many-variable irreversibility estimator that is cross-validated and checked against processes with known entropy production, the finding survives inside one brain. Across states of the same session, the state with the more irreversible activity tells fewer instants apart, in $40$ of $48$ state pairs of rat neocortex, $\EEGopp$ of $\EEGof$ in human sleep EEG and \ALopp\ of \ALof\ in awake mice. NREM sleep is the clearest case. Third, the brain's main energy cost, its firing rate, moves \emph{with} $\NT$ (in $96/107$ and $43/48$ pairs in sleep and anaesthesia, and more weakly in $49/78$ in awake mice). Two results explain the split. The count built from one history is unchanged when the history is played backwards, so it cannot see the arrow. And in a simulated process with a fixed stationary law, a fast rhythm raises entropy production by four orders of magnitude while it cuts the count five-fold. Whether ``time follows entropy production'' depends on which entropy production is meant. The heat spent rises with the count. The arrow visible in the activity, at timescales up to a few seconds, falls with it. Several pre-registered tests failed; they are reported with the reasons.
+\end{abstract}
+
+\section{The question}
+
+The flagship paper~\citep{Q1} defines the quantity of time of a system as $\NT=\exp I(t;X_t)$, with $t$ uniform over its history. It shows that for counters and records $\NT$ grows with the entropy the clock produces, and that uncertainty relations bound it by dissipation. The prediction that a living brain's $\NT$ rises with its entropy production was tested in study G5~\citep{G5} on 39 sleep and 18 isoflurane sessions. The result went the other way: Spearman $\rho=-0.31$ between $\ln\NT$ and an irreversibility estimate $\sigma$, and opposite movement within sessions in 73 of 107 state pairs. That $\sigma$ was one estimator: the Kullback--Leibler divergence between the joint law of a population total at two successive 50\,ms bins and its time reverse, from 8 quantile levels, computed on single 60\,s stretches. This paper asks three questions, in a pre-registered design~\citep{prereg}:
+(i) Is the contradiction an artifact of that estimator?
+(ii) Does it hold on fresh, independent recordings?
+(iii) If it is real, what law links the count of instants to entropy?
+
+\section{Methods}
+
+\paragraph{Time count.} Unchanged from G5~\citep{G5}. Each state-pure minute is cut into 12 instants of 5\,s. A shrinkage linear discriminant names the instant from one 50\,ms glimpse of all units. It is two-fold cross-validated by alternating 1\,s blocks. $\ln\NT$ is the plug-in mutual information of the confusion matrix minus its permutation mean, averaged over minutes. For the G5 points the published values are used unchanged. For the human EEG the glimpse is a 0.5\,s window of log band powers (5 bands $\times$ 6 channels).
+
+\paragraph{Irreversibility.} For a signal $y_t\in\mathbb R^k$ (the top $k$ principal components of square-root spike counts in bins of width $\tau$), the pair $(y_t,y_{t+\tau})$ has Gaussian moments $\Sigma_\pm=\begin{pmatrix}C_0&S\pm A\\ S\mp A&C_0\end{pmatrix}$, with $S$ and $A$ the symmetric and antisymmetric parts of the lagged covariance. The KL divergence between the forward and reversed pair laws is $\tfrac12[\mathrm{tr}(\Sigma_-^{-1}\Sigma_+)-2k]$. Two estimates are used. \emph{DV} is a held-out Donsker--Varadhan lower bound: the log-ratio is fitted on one half of the pairs and evaluated on the other. \emph{CV} is a cross-validated quadratic form $\mathrm{tr}(\Sigma^{-1}D_1\Sigma^{-1}D_2)$ with $D_{1,2}$ from independent halves. It is unbiased to second order. Both are pooled over all scored time of a state, with pairs never crossing a bout boundary, at $\tau\in\{0.05,0.25,1,5\}$\,s and $k=5$. On a rotating Ornstein--Uhlenbeck process with known pair KL, DV is within $3\%$ at every lag. CV falls short by up to $30\%$ above $0.4$ nats, an order of magnitude above the brain values.
+
+\paragraph{Data.} The 57 G5 sessions~\citep{girardeau,dandi1695,claar}. Fresh: 18 rat neocortex sleep sessions with at least 20 units (DANDI:000041~\citep{watson}). \ALn\ awake-mouse sessions from the Allen Visual Coding Neuropixels set (30-minute spontaneous block; minutes split into terciles of running speed, which serve as states; the 150 most active units~\citep{siegle}). 40 nights of human polysomnography with expert scoring (OpenNeuro ds005555~\citep{boas}).
+
+\paragraph{Pre-registration.} The hypotheses H0--H5 and the verdict rules were committed before any new estimate on real data. After the G5 re-analysis and before any fresh data, amendment A1 added three within-session hypotheses for the fresh sets. H6: $\ln\NT$ moves with firing rate (EEG: broadband power) in $\ge75\%$ of state pairs. H7: NREM is more irreversible (CV, $\tau\approx0.25$\,s) and poorer in instants than wake in $\ge75\%$ of sessions. H8: $\ln\NT$ and irreversibility move opposite in more than half of the pairs.
+
+\section{Theory}
+
+\begin{prop}[The single-history count is blind to the arrow]
+Let $\hat I(x)$ be the cross-validated decoding information of instants within one history $x=(x_1,\dots,x_n)$. Folds are assigned by alternating blocks of equal length that divide $n$, and the classifier is trained only on labels and features. Then $\hat I(\Theta x)=\hat I(x)$, where $\Theta$ reverses time.
+\end{prop}
+\noindent\emph{Proof.} Reversal maps block $b$ to block $B-1-b$, so the two folds swap as sets. Instant $j$ maps to $K-1-j$. The fitted classifiers see the same feature--label pairs up to relabelling, so they predict the same partition, and mutual information is invariant under relabelling. $\square$ (Checked numerically to $3\times10^{-16}$.)
+
+\noindent The entropy production of a stationary process is the divergence between the path laws of $x$ and $\Theta x$. A functional that gives the same value on both cannot be driven by that divergence. Any correlation between the two across brain states must come from something else that changes between states.
+
+\paragraph{Rhythms.} Consider $\dot x=-(\gamma\mathbb 1-\omega J)x+\sqrt2\,\xi$ in two dimensions. Its stationary law $\mathcal N(0,\gamma^{-1}\mathbb 1)$ does not depend on $\omega$, while its entropy production is $2\omega^2/\gamma$. Driving 40 Poisson units with it and decoding as above (Fig.~\ref{fig:theory}): with $\gamma^{-1}=10$\,s, $\ln\NT=0.44$ with no rotation, $0.57$ at period $60$\,s, $0.33$ at $20$\,s, $0.08$ at $5$\,s and $0.05$ at $1$\,s, while entropy production rises from $0$ to $790$ nats/s. Circulation at the scale of the window adds distinguishable moments. Circulation faster than an instant repeats itself within each instant and only adds noise. NREM sleep's up and down states, about $1$\,Hz, are such a rhythm.
+
+\paragraph{One variable is blind.} A scalar stationary Gaussian pair is always reversible ($A=0$). In the simulation the population total shows no irreversibility, while 5 components recover it. The G5 estimator used one variable, with a non-Gaussian plug-in, so it saw only what the total's distribution shape carried.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.48\textwidth]{figs/td1_theory.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{figs/td3_bias.pdf}
+\caption{Left: simulated rotating OU (fixed stationary law). The time count rises a little when the rotation period is near the one-minute window, and collapses when it is shorter than an instant, while entropy production rises by four orders of magnitude. Labels: rotation periods for the 10\,s curve. Right: the G5 estimator per 60\,s stretch, on real and time-shuffled data (103 session $\times$ state cells), and pooled over all scored time.}
+\label{fig:theory}
+\end{figure}
+
+\section{Results}
+
+\paragraph{The G5 entropy number was bias.} Over 103 session $\times$ state cells, the G5 estimator gives $\BiasReal$ nats per bin on real 60\,s stretches and $\BiasShuf$ on the same stretches shuffled in time. The real value exceeds the shuffled one in only $\BiasAbove$ of 103 cells. Pooled over all scored time, its median is $\BiasPooled$. With the bias gone, the pooled correlation with $\ln\NT$ flips to $\rho=+0.50$ (H0 fails).
+
+\paragraph{Pre-registered tests on the G5 points.} H1 (slow irreversibility with the count) fails: DV $\rho=-0.27$, CV $+0.21$, and within sessions 26/104 (DV) and 43/104 (CV) pairs move together. H2, H3 and H4 fail. The pooled correlations at 50\,ms are positive ($+0.24$ and $+0.26$ for $k=5,10$), and the DV sequence over timescales is $+0.24,+0.23,+0.23,-0.27$. H5 passes: firing rate $\rho=+0.64$. Pooled across sessions, every estimator correlates positively with $\ln\NT$. That comes from differences between data sets: the mouse sets have more units, higher rates and larger values of everything. Within sessions the picture reverses (Table~\ref{tab:within}).
+
+\begin{table}[t]\centering\small
+\caption{Within-session state pairs in which $\ln\NT$ and each quantity move the same way. 50\% means no link. Irreversibility is CV with 5 components. Fast is 50\,ms (EEG: raw signal at 64\,Hz); mid is 0.25\,s (EEG: 0.5\,s).}
+\label{tab:within}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Data & G5 $\sigma$ & irrev.\ fast & irrev.\ mid & irrev.\ 5\,s & rate (EEG power)\\\midrule
+Rat amygdala--hippocampus sleep (G5) & 28/72 & 30/72 & 21/72 & 30/72 & 61/72\\
+Mouse hippocampus sleep (G5) & 0/17 & 5/17 & 5/17 & 5/17 & 17/17\\
+Mouse isoflurane (G5) & 6/18 & 9/18 & 12/18 & 8/15 & 18/18\\
+Rat neocortex sleep (fresh) & -- & 13/48 & 8/48 & 22/48 & 43/48\\
+Awake mouse arousal (fresh) & -- & \ALwa & \ALwb & \ALwc & \ALwd\\
+Human sleep EEG (fresh) & -- & \EEGwa & \EEGwb & \EEGwc & \EEGwd\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Fresh data.} Rat neocortex: H6 passes ($43/48$), H7 passes ($16/18$ sessions), H8 passes ($40/48$), and H2 passes ($\rho=-0.30$). Human EEG: H7 passes ($\EEGHseven$), H8 passes ($\EEGopp/\EEGof$). H6 fails ($\EEGHsix$), because EEG power is not energy use: it is dominated by muscle and movement in wake. Awake mice: \ALsummary. Across running terciles (low, mid, high), $\ln\NT$ is 0.39, 0.42 and 0.60, rate 18.9, 20.4 and 23.0\,Hz, and irreversibility at 0.25\,s 0.36, 0.30 and 0.19 nats. At 5\,s, however, it is 0.40, 0.40 and 0.53. Median $\ln\NT$ in neocortex is 0.088 awake, 0.039 in NREM and 0.121 in REM. Irreversibility at 0.25\,s is 0.0062, 0.0315 and 0.0040 nats, and rate is 1.89, 1.46 and 2.26\,Hz. REM is again the richest state in instants and the least irreversible. In human EEG, $\ln\NT$ falls from wake (0.154) through N1 (0.115) and N2 (0.069) to N3 (0.031), while raw-signal irreversibility rises from 0.0010 to 0.025.
+
+\paragraph{A crossover with timescale (seen, not pre-registered in this form).} Within sessions, in awake mice, the 5\,s irreversibility moves \emph{with} $\ln\NT$ in 52 of 78 pairs ($p=0.002$), while at 0.25\,s it moves against it in 61 of 78. Human EEG shows a weaker version (185/337 with at 5\,s, $p=0.04$). Sleeping rodents do not (30/72, 5/17, 22/48). The slow arrow may move with the count in the waking brain. The registered pooled test of that idea (H1) fails, so it needs its own test.
+
+\paragraph{Formal verdicts.} The registered rule ``contradiction robust'' requires DV $\rho<0$ at 5\,s on the G5 points and in two fresh sets. Result: \VerdictRobust. The rule ``artifact'' fails. The law ``slow irreversibility with, fast against'' is not supported. The informative result is within sessions. There, irreversibility at 50\,ms--0.5\,s runs against the count in every sleep set, and firing rate runs with it in every set where it is measured (strongly in sleep and anaesthesia, weakly in awake mice, where H6's 75\% threshold is missed).
+
+\paragraph{A shared clock is almost absent.} A decoder trained on other transitions recovers the time since falling asleep with median $\ln\NT=0.002$ nats (positive in 27 of 34 sessions), 0.004 after waking (18/23) and after REM onset (10/16), against $-0.0002$ (16/36) in the middle of long NREM bouts. Almost all of the brain's count is private to one history. The uncertainty-relation bound of~\citep{Q1} applies to the shared count, so it says nothing about the measured one.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\textwidth]{figs/td2_within.pdf}
+\caption{Within-session agreement between $\ln\NT$ and each quantity (dashed: no link).}
+\label{fig:within}
+\end{figure}
+
+\section{What the result means}
+
+Two quantities are called entropy production here. One is thermodynamic: the heat a brain spends, divided by temperature. For a human brain that is about $20$\,W at $310$\,K, or about $5\times10^{21}$ nats/s, set by ion pumping that follows spiking and synaptic activity~\citep{attwell}. Brain glucose use, measured by PET, is lower in slow-wave sleep than awake and about the same in REM~\citep{maquet}. Anaesthetics lower it too. That order, wake $\approx$ REM $>$ NREM $>$ isoflurane, is the order of $\NT$ in these data, and within sessions firing rate moves with $\NT$ almost everywhere. The other quantity is the irreversibility visible in a coarse signal. It is a lower bound on the first, smaller by more than twenty orders of magnitude. Within sessions it runs against $\NT$ in sleep, because the most visible arrow in sleeping cortex is a fast rhythm.
+
+The flagship's bound $\NT^2\lesssim\Sigma/4\pi k_B$ uses the first meaning, and it is not threatened. The hypothesis ``time is caused by entropy'' survives in the form ``a system that spends more free energy keeps more distinguishable moments''. It fails in the form ``a more irreversible-looking activity keeps more moments''. Proposition~1 shows the second form could not have been right for a single-history count.
+
+\paragraph{Disagreement with prior work.} Studies of fMRI and electrophysiology report \emph{more} irreversibility awake than in deep sleep or anaesthesia~\citep{lynn,perl,gilson,delafuente}. Here NREM is more irreversible at 50\,ms--5\,s, in spikes and in EEG band-power features. The measures differ. Those studies use slow, region-level signals or features chosen to separate wake, while ours uses population principal components and band powers. Both can be true at their own scales. They cannot both be ``the'' entropy production of the brain.
+
+\section{Faults and limits}
+
+\begin{enumerate}\itemsep2pt
+\item The G5 estimator was dominated by bias. The G5 verdict should read ``not testable with that estimator''. The G5 conclusion that NREM is the most irreversible state still holds with better estimators.
+\item Pooled correlations were the main registered test, in G5 and here, and differences between data sets dominate them. Within-session pairs are the informative test.
+\item The registered primary estimator (DV) is unstable where pairs are few (5\,s bins) or the signal has artefacts (raw EEG). It returns impossible negative values, so the verdicts that depend on it disagree with CV.
+\item Firing rate is both the main energy cost and the decoder's signal. The G5 rate-matched control (wake $>$ NREM survives thinning in 36/39) separates them only in part.
+\item EEG has no energy measure. Under isoflurane, irreversibility and $\NT$ fall together (12/18), breaking the sleep pattern. Its 5\,s estimates are thin because stimulus pulses every 4\,s cut the record.
+\item The shared count is too small to test the uncertainty-relation bound in these recordings.
+\item The time count is a decoding lower bound with a ceiling of $\ln12$, and every value here is far below it.
+\end{enumerate}
+
+\section*{Data and code}
+Code: \url{https://github.com/nihalunfc/nprime} (\texttt{nprime/time\_dissipation*.py}); pre-registration \texttt{docs/research/TIME\_DISSIPATION\_PREREG.md}; numbers \texttt{docs/results/TD\_time\_dissipation.json}. All data are open (references).
+
+\section*{Acknowledgements}
+Analysis code and drafting were done with the assistance of Claude (Anthropic). All errors are mine.
+
+\begin{thebibliography}{99}\small
+\bibitem{Q1} N.~V. Sulaiman, ``How much time is there? Counting distinguishable instants,'' Zenodo (2026), doi:10.5281/zenodo.24982418.
+\bibitem{G5} N.~V. Sulaiman, ``How much time does a sleeping brain keep?'' study G5, \url{https://nihalsulaiman.com/n-prime/sleep-time/} (2026).
+\bibitem{prereg} Pre-registration, \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/TIME_DISSIPATION_PREREG.md}, commit c6a43ad (10 Dec 2026).
+\bibitem{girardeau} G.~Girardeau, I.~Inema, G.~Buzs\'aki, Nat.\ Neurosci.\ \textbf{20}, 1634 (2017); DANDI:000061.
+\bibitem{dandi1695} DANDI:001695, hippocampal formation and retrosplenial cortex recordings (open access).
+\bibitem{claar} L.~D. Claar, I.~Rembado \emph{et al.}, eLife \textbf{12}, RP84630 (2023); DANDI:000458.
+\bibitem{watson} B.~O. Watson, D.~Levenstein, J.~P. Greene, J.~N. Gelinas, G.~Buzs\'aki, Neuron \textbf{90}, 839 (2016); DANDI:000041.
+\bibitem{siegle} J.~H. Siegle \emph{et al.}, Nature \textbf{592}, 86 (2021); Allen Brain Observatory Visual Coding Neuropixels.
+\bibitem{boas} E.~L\'opez-Larraz \emph{et al.}, Bitbrain open access sleep dataset, OpenNeuro ds005555.
+\bibitem{attwell} D.~Attwell, S.~B. Laughlin, J.\ Cereb.\ Blood Flow Metab.\ \textbf{21}, 1133 (2001).
+\bibitem{maquet} P.~Maquet \emph{et al.}, Brain Res.\ \textbf{513}, 136 (1990).
+\bibitem{lynn} C.~W. Lynn, E.~J. Cornblath, L.~Papadopoulos, M.~A. Bertolero, D.~S. Bassett, PNAS \textbf{118}, e2109889118 (2021).
+\bibitem{perl} Y.~Sanz Perl \emph{et al.}, Phys.\ Rev.\ E \textbf{104}, 014411 (2021).
+\bibitem{gilson} M.~Gilson, E.~Tagliazucchi, R.~Cofr\'e, Phys.\ Rev.\ E \textbf{108}, 064410 (2023).
+\bibitem{delafuente} L.~A. de la Fuente \emph{et al.}, Cereb.\ Cortex \textbf{33}, 1856 (2023).
+\end{thebibliography}
+\end{document}

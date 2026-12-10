@@ -1,0 +1,55 @@
+{
+ "W_max": {
+  "value": 192.0,
+  "at_u": 1.0,
+  "exact": "192 at u = 1 (p = -1/3, 2/3, 2/3)"
+ },
+ "W_large_u": "W ~ 1296 / u^2 -> 0 (long eras approach the flat Kasner p = (1, 0, 0), whose Weyl tensor vanishes)",
+ "per_epoch": {
+  "median": 0.001330417783227632,
+  "frac_above_100": 0.071208,
+  "frac_below_10": 0.82615275,
+  "epochs": 4000000,
+  "note": "no stable per-epoch mean: era lengths have an infinite mean (Gauss-Kuzmin), so long eras with W near 0 dominate any long chain",
+  "mean_first_quarter_vs_all": [
+   16.355552913866124,
+   15.815733819260117
+  ]
+ },
+ "per_era": {
+  "mean_weyl_sum": 310.8512077393614,
+  "median": 283.4240855817224,
+  "max": 710.1384607037957,
+  "eras": 20000,
+  "first_epoch_mean": 171.6727615534731
+ },
+ "ode_epochs_checked": 10,
+ "ode_max_abs_diff": 1.1368683772161603e-13,
+ "ode_u_sequence": [
+  3.7,
+  2.7,
+  1.7,
+  1.4286,
+  2.3333,
+  1.3333,
+  3.0,
+  2.0,
+  1.0,
+  1335806279.2157
+ ],
+ "ode_W_sequence": [
+  63.02,
+  97.44,
+  156.31,
+  174.73,
+  115.92,
+  180.53,
+  84.94,
+  136.02,
+  192.0,
+  0.0
+ ],
+ "friedmann": "W = 0 exactly (conformally flat)",
+ "reading": "Along the generic (BKL) approach the Hubble-normalised Weyl measure never settles: it jumps between 0 and 192 epoch by epoch; each era adds a Weyl sum of about 310 on average. A Friedmann start has W = 0. So in Penrose's measure the generic singularity is a high-Weyl state and a smooth Big Bang is the special, low-Weyl one; W is bounded, so the measure counts how far the shape is from isotropy, not how close one is to the singularity.",
+ "status": "computation (vacuum GR; formula exact, BKL statistics from the map, checked on the Bianchi IX ODE)"
+}

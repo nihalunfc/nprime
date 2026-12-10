@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+
+\title{Do living clocks forget days?\\[4pt]\large The quantity of time in fruit flies, people and a mouse SCN slice: a pre-registered test, its passes, and its failures}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (Draft v1.0, study LC1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The quantity of time of a clock, $N_T=\exp I(t;X_t)$ with $t$ uniform over a history of length $T$, counts the instants its reading tells apart~\citep{Sulaiman2026q}. A prediction of that framework is that a circadian clock read from its phase alone forgets days: its $N_T$ stays at what one cycle can resolve, while the same clock with a cycle counter keeps gaining instants. I pre-registered four tests of this and related claims and ran them on public recordings of living clocks at three levels: single neurons of a mouse suprachiasmatic nucleus (SCN) slice before, during and after tetrodotoxin; 128 fruit flies (8 days in darkness, and 29 days of shortening photoperiods followed by darkness); and five people wearing wrist actigraphs for 12--21 days. \lab{Data} In three fly populations free-running in darkness (86 rhythmic flies), the number of instants the population's phase tells apart stays at 2.1--3.0 from one day to seven, while the same phases read with a cycle counter climb from 2.2--3.1 to 6.1--7.7 (model-free, permutation-corrected). Individual flies are coherent for a median 15--30 cycles; the thermodynamic uncertainty relation then sets a floor of only 420--1{,}180~$\kB$ of entropy production per cycle, the free energy of a few dozen ATP. The core prediction is therefore \emph{partly supported} under the pre-registered rule: it holds wherever the data could test it model-free with enough individuals, and fails for five people, a power failure. Three tests could not be decided: the SCN slice signal is dominated by camera and baseline artefacts (0.07--0.46\,\% rhythm on the baseline, a 14-SD step shared by all cells), so the coupling tests fail as registered but are not testable on these files; and the entrained-versus-free-running test used a growth-exponent bar that pure diffusion cannot reach in records this short. I report each failure with its cause, the estimator's validation on synthetic clocks, and the data that could not be reached.
+\end{abstract}
+
+\section{Question and prediction}
+
+The flagship paper \emph{How much time is there?}~\citep{Sulaiman2026q} measures time by counting: $N_T$ is the number of instants of a history that a system's state can tell apart. A free-running counter with drift $J$ and diffusion $D$ gains $N_T\simeq\sqrt{J^2T/4\pi D}$, and the thermodynamic uncertainty relation (TUR)~\citep{Barato2015,Gingrich2016} caps it at $\sqrt{\Sigma/4\pi\kB}$, $\Sigma$ the entropy produced. A circadian clock is an oscillator, not a counter. Read from its phase alone, $t$ and $t+1$\,day look the same, so its count should not grow with the record: it should stay at the number of instants one cycle resolves, and slowly fall as phase noise accumulates. A reader that also counts cycles recovers the counter law. This was prediction P3 of the companion note~\citep{Sulaiman2026p}: with a coherence time of 166 days, phase only gives $N_T\approx7$ over 10 days against $\approx72$ with a counter.
+
+Here I test that on living clocks. The analysis was pre-registered before any phase was extracted (repository file \texttt{docs/research/LIVING\_CLOCKS\_PREREG.md}, commit \texttt{d208c17}); a dated amendment lists every later change. Labels: \lab{Data} measured on public data, \lab{Model} inside a stated model, \lab{Fault} a problem found in data or design.
+
+\section{Data}
+
+All files are public and were read at pinned commits; none is stored in the repository.
+\begin{itemize}\itemsep0pt
+\item \textbf{SCN neurons.} The per2py demo recording~\citep{per2py} from the lab of the dual-colour Per2iLuc study~\citep{Shan2020}: one slice, TrackMate tracks of single-cell bioluminescence in two colours, three consecutive segments, Pre (untreated), TTX (1\,$\mu$M tetrodotoxin, which blocks the action potentials that couple SCN cells~\citep{Herzog2004}) and Wash. 101, 95 and 111 tracks cover $\ge90\,\%$ of their segment.
+\item \textbf{Fruit flies.} VANESSA-DAM example data~\citep{Ghosh2022}: Trikinetics locomotor counts at 1\,min. Three files of 32 flies, 8 days in constant darkness (a control and two lines labelled Long); one file of 32 flies with 8 days of LD 12:12, 13 of LD 8:16, 3 of LD 4:20 and 5.5 of darkness (read from the light sensor column).
+\item \textbf{People.} Five wrist actigraphy records (1\,min epochs, 12.8--21.7 days, natural light) from the pyActigraphy test set~\citep{Hammad2021}.
+\item \textbf{Kinesin-1} for comparison: the MINFLUX step tables of Wolff et al.~\citep{Wolff2023} as analysed in~\citep{Sulaiman2026q}.
+\end{itemize}
+
+\section{Method}
+
+\paragraph{Phase.} Each signal (SCN track intensity per frame; fly and human activity in 30\,min bins) is detrended by a moving average one nominal period wide and z-scored. An individual is rhythmic if the Lomb--Scargle peak in 0.6--1.6 periods has false-alarm probability $<0.01$~\citep{Scargle1982}. A zero-phase Butterworth band-pass and the Hilbert transform give the unwrapped phase $\phi(t)$ in cycles; half a cycle is cut at each end.
+
+\paragraph{Noise model.} A calibrated reader knows the individual's own rate: the time error is $x=\phi-(a+bt)$, the residual of a straight line. Its structure function $S(\tau)=\langle(x(t+\tau)-x(t))^2\rangle$ is fitted on $0.25\le\tau\le T/2$ cycles as $S=s_0+D\,g(\tau)$, where $g$ is the \emph{exact} expected structure function of a unit phase diffusion after the same straight-line calibration. Without this correction the calibration removes most of the wander and biases $D$ low by a factor $\sim6$ (found on synthetic clocks before any real record was analysed; amendment A1). The coherence time is $t_c=1/(4\pi^2D)$ cycles.
+
+\paragraph{Time counts.} \lab{Model} With $V(\tau)=s_0+2D\tau$, a counter reading is $X\mid\tau\sim\mathcal N(\tau,V)$ and a phase-only reading is its wrap modulo one cycle; $N_T=\exp I(\tau;X)$ with $\tau$ uniform on $[0,T]$ is computed on a grid. The code reproduces the closed forms of~\citep{Sulaiman2026p} to 1\,\%. \lab{Data} The model-free count uses a population on one common clock: the record is cut into instants of a quarter cycle, each individual's phase at each instant is one sample, and $I$ is the plug-in mutual information between instant and phase bin (8 bins per cycle, wrapped for phase only, absolute for the counter) minus the mean over 50 permutations of the instant labels.
+
+\paragraph{Pre-registered tests.} \textbf{H1} (phase forgets days): for $\ge80\,\%$ of rhythmic individuals $N_T^{\rm phase}(T_{\rm end})\le1.3\,N_T^{\rm phase}(1)$ and $N_T^{\rm counter}/N_T^{\rm phase}\ge0.5\,T_{\rm end}$; model-free, the population's phase-only count at $T_{\rm end}$ is $\le1.3\times$ its one-cycle value and the counter count is $\ge2\times$ the phase-only one. \textbf{H2} (coupling buys coherence): median single-cell $t_c$ Pre/TTX and Wash/TTX $\ge1.5$ with Mann--Whitney $p<0.01$. \textbf{H3} (the tissue beats its cells): slice-signal $t_c\ge2\times$ median cell $t_c$, and the Kuramoto order parameter higher in Pre and Wash than in TTX. \textbf{H4} (entrained error stays bounded): growth exponent of $S$ over $1\le\tau\le T/2$ below 0.5 for people and LD flies, at least 0.7 for flies in darkness.
+
+\section{Results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/lc1_forget.pdf}
+\caption{Phase-only reading forgets days. (a) \lab{Data} Model-free time count of three fly populations free-running in darkness (circles: control; squares, triangles: the two lines labelled Long). Read with a cycle counter (blue) the population tells more instants the longer the record; read from phase only (orange) it does not. (b) \lab{Model} Counter-to-phase ratio for each rhythmic fly and person from its fitted noise; the dashed line is the number of cycles.}
+\label{fig:forget}
+\end{figure}
+
+\paragraph{H1, the prediction: partly supported.} Model-free, the three fly populations (29, 29 and 28 rhythmic flies) behave exactly as predicted (Fig.~\ref{fig:forget}a): phase only gives 3.0, 2.1 and 2.6 instants after one day and 2.8, 2.3 and 2.6 after six or seven, while the counter rises from 3.1, 2.2 and 2.6 to 7.3, 6.1 and 7.6. All three pass. The five people fail the model-free test (phase only 2.4 falling to 1.8, counter 2.2 rising only to 2.5 at 11 days): with five samples per instant and different chronotypes, the population estimator has no power. Per individual, with the fitted noise, every SCN track, all 86 rhythmic flies and 4 of 5 people pass (Fig.~\ref{fig:forget}b); one person over 21 days gives counter 8.7 against phase only 1.0. The per-individual version is close to automatic once the noise within one cycle is small (median fly $s_0=0.0012$ cycle$^2$, a scatter of 0.8\,h), so the model-free result is the one that carries weight. Under the pre-registered rule (pass in every group) the verdict is \emph{partly supported}.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+clock & period (h) & $t_c$ (cycles), median [IQR] & TUR floor per cycle ($\kB$) \\
+\midrule
+flies, control, darkness & 24.3 & 30 [17, 86] & 1{,}180 \\
+flies, long line 1, darkness & 25.8 & 21 [7, 128] & 830 \\
+flies, long line 2, darkness & 25.2 & 15 [10, 30] & 580 \\
+flies, LD 8:16 & 24.0 & 14 [6, 213] & 560 \\
+flies, darkness after photoperiods & 23.7 & 11 [5, --] & 420 \\
+people, natural light & 23.5 & 5 [3.6, 52] & 210 \\
+\bottomrule
+\end{tabular}
+\caption{\lab{Data} Rhythmic individuals: period, coherence time from the calibrated structure function, and the minimum entropy production per cycle the TUR requires for that precision, $\Sigma\ge1/D=4\pi^2t_c\,\kB$ (medians). For people, activity is a noisy readout of the clock (work days, weekends), so the coherence measured is the readout's.}
+\label{tab:tc}
+\end{table}
+
+\paragraph{How precise, and at what cost.} Flies in darkness keep phase for a median 15--30 cycles (Table~\ref{tab:tc}); the two lines labelled Long run at 25.2--25.8\,h. A cycle counter with phase diffusion $D$ must produce at least $1/D$ nats of entropy per cycle (the TUR; the same $2/r$ per cycle that bounds the arrow of a rhythm~\citep{Sulaiman2026g5}). For the flies that is 420--1{,}180~$\kB$ per day, a few dozen ATP at ${\sim}20\,\kB$ each. Any cell turns over vastly more, so these clocks sit far above their thermodynamic floor, as Cao et al.\ found for biochemical oscillators in general~\citep{Cao2015}: their precision is limited by something other than free energy. Kinesin-1, by contrast, tells 1.2--2.2 instants per run against a TUR ceiling of 2.1--5.8 at 20~$\kB$ per ATP (efficiency 0.02--0.14)~\citep{Sulaiman2026q}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/lc1_scn_fault.pdf}
+\caption{\lab{Fault} The SCN slice records the camera more than the clock. Mean raw intensity of all tracks in each segment. Titles: share of each cell's detrended variance shared with all cells, and median rhythm amplitude relative to baseline.}
+\label{fig:scn}
+\end{figure}
+
+\paragraph{H2 and H3, coupling: failed, not testable on these files.} As registered both fail: Pre/TTX coherence ratio 1.36 ($p=0.17$), Wash/TTX 0.60; slice-signal $t_c$ 0.30 against 0.96 cycles for its cells; order parameter 0.35 (Pre), 0.62 (TTX), 0.99 (Wash). Figure~\ref{fig:scn} shows why none of these numbers measures coupling. The circadian swing is 0.07\,\%, 0.10\,\% and 0.46\,\% of the baseline; the Wash segment has a step of 14 standard deviations shared by every cell, and the TTX segment ends in a shared ramp. Of each cell's detrended variance, 35\,\%, 79\,\% and 99\,\% is common to all cells, so ``$R=0.99$ in Wash'' is the step. Every track also passed the rhythm test, because the Lomb--Scargle false-alarm probability assumes white noise and the artefacts are not white. The same coherence estimator works on synthetic clocks (Fig.~\ref{fig:checks}a), so the failure is in the input, not the method. Testing coupling needs background-subtracted traces, which are not in the public repository. Separately, per2py's code labels frames as 15\,min, which would give 47\,h periods; every SCN number is in cycles of the clock itself, so no conclusion depends on the unresolved frame length.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/lc1_checks.pdf}
+\caption{Checks. (a) Synthetic phase-diffusing oscillators with reporter noise, analysed by the same pipeline: estimated over true $D$ (median and IQR, 40 clocks each) for 3-, 8- and 20-cycle records. (b) \lab{Fault} Growth exponent $\alpha$ of the structure function: measured (blue) and what pure diffusion plus white noise gives with each individual's fitted noise and record length (orange). The pre-registered bar for free-running clocks (dotted) was out of reach.}
+\label{fig:checks}
+\end{figure}
+
+\paragraph{H4, entrained against free-running: failed, unpassable by design.} Measured exponents are 0.06 (people), 0.11 (flies in LD 8:16) and 0.02 (flies in darkness). But over 1--3.5 cycles, after the calibration line is removed and with white readout noise on top, pure diffusion gives an exponent near 0.1 for these records, not near 1 (Fig.~\ref{fig:checks}b); a bar of 0.7 needed tens of cycles. In the four flies rhythmic in both regimes, the exponent was larger in darkness than in LD 8:16 in three, the predicted direction, but too few to count.
+
+\section{Faults, limits and what could not be done}
+
+\begin{enumerate}\itemsep0pt
+\item \textbf{Estimator precision.} On synthetic clocks the median $D$ is within a factor 2 of the truth for 8- and 20-cycle records, with an interquartile range of about $\times0.3$--$\times2.3$; for 3-cycle records noisy clocks are underestimated by $\times0.3$--$0.5$. Single $t_c$ values are good to a factor $\sim2$, group medians better.
+\item \textbf{Activity is not the clock.} Fly and human phases come from locomotion, a behavioural output whose noise counts against the clock here; the pacemaker is likely more precise.
+\item \textbf{Unreachable data.} Single-cell cyanobacterial KaiABC traces~\citep{GanOShea2017}, F1-ATPase rotation traces (Kobayashi et al., Dryad \texttt{10.5061/dryad.pg4f4qrjk}) and the kinesin MINFLUX files could not be downloaded from the analysis environment, and the single-cell fibroblast and U2OS circadian data of two 2019--2025 studies are not in their public repositories. The KaiABC clock, whose ATP use is known~\citep{Terauchi2007}, is the one that would turn the thermodynamic floor into a real efficiency; that test remains open, as does the original prediction's coherence time of 166 days for cyanobacteria~\citep{Mihalcescu2004}.
+\item \textbf{Small human sample.} Five people is too few for the population test; the model-free failure there is a power failure, not evidence against the prediction.
+\end{enumerate}
+
+\section{Conclusion}
+
+A living clock's quantity of time depends on how it is read. Read from phase alone, a fly's behavioural clock tells about three instants whether it has run one day or seven; add a cycle counter and the same phases tell seven. That is the prediction, and it held in every population large enough to test it without a model. What the data could not decide, whether coupling buys time in the SCN and whether entrainment changes the growth law, failed for reasons that are now documented: artefacts in the only public single-cell SCN recording found, and a test bar set without the finite-record calibration in mind. Both are re-runnable with the same code once better data or longer records are available.
+
+\paragraph{Reproducibility.} \texttt{nprime living-clocks --out DIR} (about 3 minutes) downloads the files at pinned commits and writes every number, table and figure; \texttt{tests/test\_living\_clocks.py} checks the estimators. Code MIT, figures CC BY 4.0. Data licences: per2py GPL-3.0, VANESSA-DAM MIT, pyActigraphy GPL-3.0.
+
+\begin{thebibliography}{99}
+\bibitem{Sulaiman2026q} N.~V. Sulaiman, \emph{How much time is there? The quantity of time in records, counters and the primes}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24982418}{doi:10.5281/zenodo.24982418}.
+\bibitem{Sulaiman2026p} N.~V. Sulaiman, \emph{Ten ways to break the quantity of time} (prediction note, 2026), \url{https://nihalsulaiman.com/n-prime/time-predictions/}.
+\bibitem{Sulaiman2026g5} N.~V. Sulaiman, \emph{Does the arrow of time emerge in stages?} (2026), \url{https://nihalsulaiman.com/n-prime/arrow-stages/}.
+\bibitem{Barato2015} A.~C. Barato and U.~Seifert, Thermodynamic uncertainty relation for biomolecular processes, Phys.\ Rev.\ Lett.\ \textbf{114}, 158101 (2015).
+\bibitem{Gingrich2016} T.~R. Gingrich, J.~M. Horowitz, N.~Perunov and J.~L. England, Dissipation bounds all steady-state current fluctuations, Phys.\ Rev.\ Lett.\ \textbf{116}, 120601 (2016).
+\bibitem{Cao2015} Y.~Cao, H.~Wang, Q.~Ouyang and Y.~Tu, The free-energy cost of accurate biochemical oscillations, Nat.\ Phys.\ \textbf{11}, 772 (2015).
+\bibitem{per2py} J.~H. Abel et al., per2py: analysis of colour-switching Per2iLuc recordings, \url{https://github.com/johnabel/per2py} (2020).
+\bibitem{Shan2020} Y.~Shan, J.~H. Abel et al., Dual-color single-cell imaging of the suprachiasmatic nucleus reveals a circadian role in network synchrony, Neuron \textbf{108}(1) (2020).
+\bibitem{Herzog2004} E.~D. Herzog, S.~J. Aton, R.~Numano, Y.~Sakaki and H.~Tei, Temporal precision in the mammalian circadian system: a reliable clock from less reliable neurons, J.\ Biol.\ Rhythms \textbf{19}, 35 (2004).
+\bibitem{Ghosh2022} A.~Ghosh and V.~Sheeba, VANESSA: Shiny apps for accelerated time-series analysis and visualization of Drosophila circadian rhythm and sleep data, J.\ Biol.\ Rhythms (2022), \url{https://github.com/orijitghosh/VANESSA-DAM}.
+\bibitem{Hammad2021} G.~Hammad et al., pyActigraphy: open-source python package for actigraphy data visualization and analysis, PLoS Comput.\ Biol.\ \textbf{17}, e1009514 (2021).
+\bibitem{Wolff2023} J.~O. Wolff, L.~Scheiderer, T.~Engelhardt, J.~Engelhardt, J.~Matthias and S.~W. Hell, MINFLUX dissects the unimpeded walking of kinesin-1, Science \textbf{379}, 1004 (2023).
+\bibitem{Scargle1982} J.~D. Scargle, Studies in astronomical time series analysis II, Astrophys.\ J.\ \textbf{263}, 835 (1982).
+\bibitem{GanOShea2017} S.~Gan and E.~K. O'Shea, An unstable singularity underlies stochastic phasing of the circadian clock in individual cyanobacterial cells, Mol.\ Cell \textbf{67}, 659 (2017).
+\bibitem{Terauchi2007} K.~Terauchi et al., ATPase activity of KaiC determines the basic timing for circadian clock of cyanobacteria, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{104}, 16377 (2007).
+\bibitem{Mihalcescu2004} I.~Mihalcescu, W.~Hsing and S.~Leibler, Resilient circadian oscillator revealed in individual cyanobacteria, Nature \textbf{430}, 81 (2004).
+\end{thebibliography}
+\end{document}

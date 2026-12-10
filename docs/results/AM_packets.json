@@ -1,0 +1,204 @@
+{
+ "Q": 300.0,
+ "wbar": 1.0,
+ "D": 0.0016666666666666668,
+ "check_two_hands": [
+  {
+   "Delta": 0.1,
+   "T": 200.0,
+   "exact": 9.404090681108517,
+   "mc": 9.485997470419479,
+   "mc_rel_se": 0.017973068152617535
+  },
+  {
+   "Delta": 0.2,
+   "T": 600.0,
+   "exact": 3.2557535517833682,
+   "mc": 3.2899961926226524,
+   "mc_rel_se": 0.017292815416327097
+  }
+ ],
+ "hands": [
+  {
+   "h": 1,
+   "design": "equal",
+   "r": 0.03,
+   "N_T": 15.735169494277637,
+   "T_best": 5.0
+  },
+  {
+   "h": 2,
+   "design": "equal",
+   "r": 0.25,
+   "N_T": 44.497953284069084,
+   "T_best": 34.073392768417776
+  },
+  {
+   "h": 3,
+   "design": "equal",
+   "r": 0.25,
+   "N_T": 67.11681054044266,
+   "T_best": 34.073392768417776
+  },
+  {
+   "h": 3,
+   "design": "nested",
+   "r": 0.25,
+   "N_T": 75.06458244664655,
+   "T_best": 64.59970049778165
+  },
+  {
+   "h": 4,
+   "design": "equal",
+   "r": 0.25,
+   "N_T": 92.5940124884996,
+   "T_best": 64.59970049778165
+  },
+  {
+   "h": 4,
+   "design": "nested",
+   "r": 0.25,
+   "N_T": 92.07551924208603,
+   "T_best": 64.59970049778165
+  },
+  {
+   "h": 6,
+   "design": "equal",
+   "r": 0.25,
+   "N_T": 137.3491975140209,
+   "T_best": 122.47448713915892
+  },
+  {
+   "h": 6,
+   "design": "nested",
+   "r": 0.25,
+   "N_T": 122.72317177493922,
+   "T_best": 64.59970049778165
+  }
+ ],
+ "afm_vs_alt_packets": [
+  {
+   "wavevectors": 1,
+   "dispersion_spread": 0.0,
+   "afm_hands": 1,
+   "afm_N_T": 15.96992846918185,
+   "alt_hands": 2,
+   "alt_N_T": 25.859211443480874,
+   "gain": 1.6192440369024181
+  },
+  {
+   "wavevectors": 2,
+   "dispersion_spread": 0.05,
+   "afm_hands": 2,
+   "afm_N_T": 24.533177546886275,
+   "alt_hands": 4,
+   "alt_N_T": 50.93830667444376,
+   "gain": 2.0763028587346115
+  },
+  {
+   "wavevectors": 2,
+   "dispersion_spread": 0.15,
+   "afm_hands": 2,
+   "afm_N_T": 43.157074130227336,
+   "alt_hands": 4,
+   "alt_N_T": 84.85214873063417,
+   "gain": 1.9661237570135341
+  },
+  {
+   "wavevectors": 3,
+   "dispersion_spread": 0.05,
+   "afm_hands": 3,
+   "afm_N_T": 30.712933249993455,
+   "alt_hands": 6,
+   "alt_N_T": 70.04017274014586,
+   "gain": 2.2804781350593006
+  },
+  {
+   "wavevectors": 3,
+   "dispersion_spread": 0.15,
+   "afm_hands": 3,
+   "afm_N_T": 55.642965228452304,
+   "alt_hands": 6,
+   "alt_N_T": 113.78428728569143,
+   "gain": 2.0448997787686074
+  }
+ ],
+ "status": "computation (independent phase diffusion per hand; Monte Carlo mutual information, checked against the exact 2-hand grid)",
+ "afm_degenerate_pairs": [
+  {
+   "wavevectors": 1,
+   "dispersion_spread": 0.0,
+   "afm_degenerate_hands": 2,
+   "afm_N_T": 22.7501014175775
+  },
+  {
+   "wavevectors": 2,
+   "dispersion_spread": 0.05,
+   "afm_degenerate_hands": 4,
+   "afm_N_T": 38.61811411250464
+  },
+  {
+   "wavevectors": 2,
+   "dispersion_spread": 0.15,
+   "afm_degenerate_hands": 4,
+   "afm_N_T": 70.7789755440303
+  },
+  {
+   "wavevectors": 3,
+   "dispersion_spread": 0.05,
+   "afm_degenerate_hands": 6,
+   "afm_N_T": 50.35005843224789
+  },
+  {
+   "wavevectors": 3,
+   "dispersion_spread": 0.15,
+   "afm_degenerate_hands": 6,
+   "afm_N_T": 100.03539321098677
+  }
+ ],
+ "wider_spread": [
+  {
+   "h": 2,
+   "design": "equal",
+   "r": 0.4,
+   "N_T": 39.06185532085753,
+   "T_best": 17.972159093690124
+  },
+  {
+   "h": 2,
+   "design": "equal",
+   "r": 0.6,
+   "N_T": 35.88387193615055,
+   "T_best": 17.972159093690124
+  },
+  {
+   "h": 3,
+   "design": "equal",
+   "r": 0.4,
+   "N_T": 69.0165191926965,
+   "T_best": 34.073392768417776
+  },
+  {
+   "h": 3,
+   "design": "equal",
+   "r": 0.6,
+   "N_T": 69.03447535900325,
+   "T_best": 64.59970049778165
+  },
+  {
+   "h": 4,
+   "design": "equal",
+   "r": 0.4,
+   "N_T": 93.29182143451332,
+   "T_best": 64.59970049778165
+  },
+  {
+   "h": 4,
+   "design": "equal",
+   "r": 0.6,
+   "N_T": 104.02063018398462,
+   "T_best": 64.59970049778165
+  }
+ ],
+ "notes": "afm_vs_alt_packets counts one antiferromagnet hand per wavevector; afm_degenerate_pairs counts both degenerate chiral modes (the fair comparison): gain 25.86/22.75 = 1.14 (1 wavevector), 50.94/38.62 = 1.32 and 84.85/70.78 = 1.20 (2 wavevectors). wider_spread: the best spread grows with the number of hands; h = 6 was scanned only to r = 0.25 (lower bound)."
+}

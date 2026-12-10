@@ -548,5 +548,121 @@ const race = {
   },
 };
 
-export const SCENES = { helix, 'ulam-cube': ulamCube, sacks, torus, gaussian: gauss, quaternion: quat, zeta: zetaScene, gaps, race };
-export const ORDER = ['helix', 'ulam-cube', 'sacks', 'torus', 'gaussian', 'quaternion', 'zeta', 'gaps', 'race'];
+
+// ============================================================== CRT torus in k dimensions (roadmap E7)
+// n mod m with m = p1·p2·…·pk is the same as the k residues (n mod p1, …, n mod pk) (CRT), so the
+// classes sit on a k-dimensional torus: one circle per prime. Each circle is placed in its own plane of
+// R^(2k); a fixed rotation family R(φ) mixes the planes and the first three coordinates are drawn.
+export function crtCoords(r, ps, phi) {
+  const k = ps.length, v = new Float64Array(2 * k);
+  for (let i = 0; i < k; i++) { const a = 2 * Math.PI * (r % ps[i]) / ps[i]; v[2 * i] = Math.cos(a); v[2 * i + 1] = Math.sin(a); }
+  // projection rows: orthonormal 3 x 2k, rotated by phi (Givens rotations between consecutive planes)
+  const out = [0, 0, 0];
+  for (let i = 0; i < k; i++) {
+    const w = 1 + i * 0.35, ang = phi * (i + 1) + i * 2.399963; // golden angle spreads the planes
+    const ca = Math.cos(ang), sa = Math.sin(ang), x = v[2 * i], y = v[2 * i + 1];
+    out[0] += w * (ca * x - sa * y);
+    out[1] += w * (sa * x + ca * y) * Math.cos(ang * 0.5);
+    out[2] += w * (sa * x + ca * y) * Math.sin(ang * 0.5) + w * 0.5 * Math.sin(2 * Math.PI * i / k) * x;
+  }
+  return out;
+}
+const crt = {
+  title: 'CRT torus in k dimensions',
+  blurb: 'By the Chinese remainder theorem a residue n mod 2·3·5·7·11 is the same as its five remainders mod 2, 3, 5, 7 and 11, so the residue classes are the points of a five-dimensional torus, one circle per prime. Each class is drawn at its place on that torus, projected to 3D. Turn the projection to see the circles. Classes that share a factor with m can hold at most one prime; the others share the primes almost equally.',
+  params: [
+    { id: 'ps', label: 'Primes of the torus', type: 'select', value: '2,3,5,7,11', camera: true, options: [['2,3,5', '2 · 3 · 5 = 30 (3 circles)'], ['2,3,5,7', '2 · 3 · 5 · 7 = 210 (4 circles)'], ['3,5,7,11', '3 · 5 · 7 · 11 = 1,155 (4 circles)'], ['2,3,5,7,11', '2 · … · 11 = 2,310 (5 circles)'], ['2,3,5,7,11,13', '2 · … · 13 = 30,030 (6 circles)']] },
+    { id: 'phi', label: 'Projection angle', min: 0, max: 6.283, step: 0.01, value: 0.6 },
+    { id: 'X', label: 'Primes up to X', min: 4, max: 8, step: 0.1, log: true, value: 10_000_000, fmt: log10fmt },
+    { id: 'mode', label: 'Colour', type: 'select', value: 'bias', options: [['bias', 'Race: excess over the class average'], ['circle', 'Remainder mod the last prime'], ['sq', 'Square or non-square class']] },
+  ],
+  layers: [
+    { id: 'units', label: 'Classes coprime to m (hold the primes)', color: '#ffd27a' },
+    { id: 'non', label: 'Classes sharing a factor with m', color: '#ff5a5a', on: false },
+    { id: 'walk', label: 'Path of the first primes', color: '#ff6fae', on: false },
+  ],
+  findings: [
+    'The torus is a product of circles, one per prime. A class holds primes only if it avoids 0 on every circle, so exactly φ(m) of the m points do: 480 of 2,310 for five circles. That is the whole "geometry" of where primes can be, and it is exact.',
+    'Seen in 3D the coprime classes form a cloud with the symmetry of the product of circles; turning the projection shows each circle in turn. No class is preferred beyond Chebyshev\'s small lead for non-squares (colour "Race").',
+    'Adding a circle (a new prime p) multiplies the classes by p and the coprime ones by p − 1: the share of classes that can hold primes falls like the product of (1 − 1/p), which is why primes thin out (Mertens).',
+  ],
+  camera: () => ({ pos: [25, 35, 85] }),
+  static: false,
+  build(ctx) {
+    const ps = ctx.params.ps.split(',').map(Number), m = ps.reduce((a, b) => a * b, 1), X = ctx.params.X, phi = ctx.params.phi;
+    ['units', 'non', 'walk'].forEach(ctx.clear);
+    const s = sieveTo(X), cnt = new Float64Array(m), order = [];
+    for (let n = 2; n <= X; n++) if (s.isP(n)) { cnt[n % m]++; if (order.length < 300) order.push(n); }
+    let units = 0, sum = 0; for (let r = 0; r < m; r++) if (M.gcd(r, m) === 1) { units++; sum += cnt[r]; }
+    let ss = 0; for (let r = 0; r < m; r++) if (M.gcd(r, m) === 1) ss += (cnt[r] - sum / units) ** 2;
+    const mean = sum / units, sd = Math.sqrt(ss / units) || 1, sq = new Set(); for (let r = 0; r < m; r++) if (M.gcd(r, m) === 1) sq.add((r * r) % m);
+    const scale = 10 / Math.sqrt(ps.length), U = [], UC = [], UL = [], N = [], NC = [], NL = [];
+    const last = ps[ps.length - 1];
+    for (let r = 0; r < m; r++) {
+      const c = crtCoords(r, ps, phi).map((x) => x * scale);
+      const rem = ps.map((p) => r % p).join(', ');
+      if (M.gcd(r, m) !== 1) { N.push(...c); NC.push(...(cnt[r] ? C.orange : C.red)); NL.push(`class ${r} mod ${m} = (${rem})\nshares a factor with ${m}: ${cnt[r]} prime${cnt[r] === 1 ? '' : 's'}`); continue; }
+      const z = (cnt[r] - mean) / sd;
+      const col = ctx.params.mode === 'bias' ? diverging(z * 1.5) : ctx.params.mode === 'sq' ? (sq.has(r) ? C.blue : C.orange) : hsl((r % last) / last, 0.75, 0.6);
+      U.push(...c); UC.push(...col);
+      UL.push(`class ${r} mod ${m} = (${rem})\n${fmt(cnt[r])} primes ≤ ${fmt(X)} (average ${mean.toFixed(1)})${sq.has(r) ? '\nsquare class' : '\nnon-square class'}`);
+    }
+    const sz = Math.max(0.12, 1.4 / Math.cbrt(m));
+    ctx.points('units', U, UC, { size: sz, minPx: 3, label: (k) => UL[k] });
+    ctx.points('non', N, NC, { size: sz * 0.6, minPx: 2, label: (k) => NL[k] });
+    if (ctx.layers.walk.visible) { const W = []; for (const p of order) W.push(...crtCoords(p % m, ps, phi).map((x) => x * scale)); ctx.lines('walk', W, 0xff6fae, { opacity: 0.6 }); }
+    return `${units} of ${m} classes are coprime to ${m} (${(100 * units / m).toFixed(1)}%)\n${fmt(sum)} primes ≤ ${fmt(X)}; per class spread ${(Math.sqrt(ss / units) / mean * 100).toFixed(3)}% of the mean`;
+  },
+};
+
+// ============================================================== covering-map sheets (roadmap E6)
+// Polar layout: n at angle n (radians) and radius √n. The map w = z^(1/k) needs the unwrapped angle, so
+// it has k sheets: sheet b = floor(n / 2π) mod k, and w sits at angle n / k. Stacking the sheets shows how
+// the spiral arms of the polar plot split between them.
+export function coverPoint(n, k, mode) {
+  if (mode === 'log') { const th = n % (2 * Math.PI); return [Math.log(n) * 6 * Math.cos(th), Math.log(n) * 6 * Math.sin(th), n / (2 * Math.PI) * 0.02]; }
+  const a = k === 1 ? n : n / k, r = Math.pow(n, 0.5 / (mode === 'root' ? k : 1)) ;
+  return [r * Math.cos(a), r * Math.sin(a), Math.floor(n / (2 * Math.PI)) % k];
+}
+const cover = {
+  title: 'Covering-map sheets',
+  blurb: 'Primes in the polar layout (angle n radians, radius √n) have spiral arms. The root map w = z^(1/k) cannot be drawn on one plane: going once round the origin moves you to the next of k sheets. Here the k sheets are stacked. The question is whether primes prefer a sheet, or whether every arm on every sheet is explained by a residue class.',
+  params: [
+    { id: 'k', label: 'Number of sheets k', min: 1, max: 8, step: 1, value: 3, camera: true },
+    { id: 'mode', label: 'Map', type: 'select', value: 'root', options: [['root', 'w = z^(1/k): k sheets'], ['plain', 'polar layout, sheets by turn count'], ['log', 'w = log z (the universal cover, drawn as a helix)']] },
+    { id: 'X', label: 'Primes up to X', min: 4, max: 6.5, step: 0.1, log: true, value: 200_000, fmt: log10fmt, camera: true },
+    { id: 'gap', label: 'Sheet gap', min: 0, max: 200, step: 1, value: 60 },
+  ],
+  layers: [
+    { id: 'p', label: 'Primes, coloured by sheet', color: '#ffd27a' },
+    { id: 'all', label: 'All integers (faint)', color: '#59606f', on: false },
+  ],
+  findings: [
+    'Sheet b holds the n with floor(n/2π) ≡ b (mod k). For k = 2, 4, 5 and 7 the prime counts per sheet agree within the random spread (primes to 10⁷, χ² p from 0.59 to 0.99).',
+    'For k = 3 one sheet is short by 0.57% (χ² p = 0.005 at 10⁷), and k = 6 repeats it. This is a residue effect: 2130/113 is within 1.6·10⁻⁶ of 6π (from 710/113 ≈ 2π), so below about 10⁸ the sheet of n is fixed by n mod 2130 = 2·3·5·71. The integers coprime to 2130 give the same shares (1.0022, 0.9941, 1.0037 against the primes\' 1.0025, 0.9943, 1.0032). The bias fades as n·(1/6π − 113/2130) drifts.',
+    'The arms are residue effects. In the polar plot an arm is a class n ≡ c (mod q) where q/j approximates 2π (44/7, 710/113). On sheet k the angle is n/k, so arms follow classes mod q where q approximates 2πk; the arms that hold primes are exactly the classes with gcd(c, q) = 1.',
+    'The covering map changes how the arms are drawn, not where primes are: the folding seen in 2D layouts is an approximation of 2π by fractions plus Dirichlet\'s theorem for the denominator. That was the expected outcome and it holds.',
+  ],
+  camera: (p) => { const r = p.mode === 'root' ? Math.pow(p.X, 0.5 / p.k) : Math.sqrt(p.X); return { pos: [0, -r * 2.2, r * 1.4], target: [0, 0, 0], up: [0, 0, 1] }; },
+  static: true,
+  build(ctx) {
+    const k = Math.round(ctx.params.k), X = ctx.params.X, mode = ctx.params.mode;
+    ['p', 'all'].forEach(ctx.clear);
+    const s = sieveTo(X), P = [], PC = [], PL = [], A = [], AC = [], per = new Float64Array(k);
+    const rmax = mode === 'root' ? Math.pow(X, 0.5 / k) : mode === 'log' ? Math.log(X) * 6 : Math.sqrt(X);
+    const gap = ctx.params.gap * rmax / 300;
+    const lift = (q) => mode === 'log' ? [q[0], q[1], q[2] * rmax / (X / (2 * Math.PI) * 0.02) * 2] : [q[0], q[1], q[2] * gap];
+    for (let n = 2; n <= X; n++) {
+      const q = coverPoint(n, k, mode);
+      if (s.isP(n)) { const b = Math.floor(n / (2 * Math.PI)) % k; per[b]++; P.push(...lift(q)); PC.push(...hsl(b / k, 0.8, 0.6)); PL.push(`${fmt(n)} is prime\nsheet ${b + 1} of ${k}`); }
+      else if (ctx.layers.all.visible && n < 400000) { A.push(...lift(q)); AC.push(...C.grey); }
+    }
+    ctx.points('p', P, PC, { size: rmax / 250, minPx: 1.5, label: (i) => PL[i] });
+    if (A.length) ctx.points('all', A, AC, { size: rmax / 400, minPx: 1 });
+    const tot = per.reduce((a, b) => a + b, 0), exp = tot / k; let chi = 0; for (const c of per) chi += (c - exp) ** 2 / exp;
+    return `${fmt(tot)} primes on ${k} sheet${k > 1 ? 's' : ''}: ${Array.from(per).map(fmt).join(' / ')}\nχ² over sheets = ${chi.toFixed(1)} on ${k - 1} degrees of freedom`;
+  },
+};
+
+export const SCENES = { helix, 'ulam-cube': ulamCube, sacks, torus, crt, cover, gaussian: gauss, quaternion: quat, zeta: zetaScene, gaps, race };
+export const ORDER = ['helix', 'ulam-cube', 'sacks', 'torus', 'crt', 'cover', 'gaussian', 'quaternion', 'zeta', 'gaps', 'race'];
