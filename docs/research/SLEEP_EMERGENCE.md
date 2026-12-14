@@ -58,7 +58,7 @@ Medians of C (nats): thalamus + cortex awake 0.001, NREM 0.010; neocortex awake 
 ## Double-check
 
 - **Independent recount** (separate script, own binning, own shuffles and seeds; `/mnt/project-files/n-prime/sleep-emergence/check/`): brain-level C awake and in NREM for all 36 sleep sessions agrees with the main run to within 0.003 nats (largest NREM 0.3615 vs 0.3610). For 9 culture recordings (the 4 most ordered and 5 spread over the set), tissue C agrees to within 0.02 nats when the same electrodes are used. When a tile keeps a *different* random 40 of its electrodes, C moves by up to 0.1 nats (0.938 → 0.842). The two tissue crossings (1.01, 1.13) stay at or above one nat (1.002, 1.109). Counts recomputed from the JSON: 110 recordings, tissue ≥ 1 nat in 2, tiles ≥ 1 nat in 24, tissue without tiles 0.
-- **Full rerun** of the whole pipeline from the cached extracts (14 Dec, 16:10 ET): every verdict and count identical, NREM C identical to the last digit (the pipeline is seeded).
+- **Full rerun** of the whole pipeline from the cached extracts (14 Dec, about 3:55 PM ET): every verdict and count identical, NREM C identical to the last digit (the pipeline is seeded).
 
 ## Limits
 
