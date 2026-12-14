@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newcommand{\NT}{N_T}
+\input{numbers.tex}
+\title{Physics in the currency of instants\\[4pt]\large Thermodynamics, Newton, relativity, gravity, light and the forces restated with the time count,\\ and whether entropy can replace $t$}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (v1.0)}
+\begin{document}
+\maketitle
+\begin{abstract}
+The quantity of time of a history is the number of its instants that the system's own state can tell apart, $\NT=e^{I(t;X_t)}$. I restate the main laws of physics in terms of this count and its prices, and for each law I separate three cases: an exact restatement, a new corollary or bound, and a predicted deviation. The result is plain. \emph{No law receives a measurable deviation.} The count is built on standard statistical mechanics and quantum theory, so it cannot contradict them; what it adds is a set of bounds on how much time a physical system can hold and what each instant costs. New corollaries: in the long run the heat counted across a contact holds no more than $F_0=1.142$ instants exactly when the two bodies share a temperature; conserved quantities hold no time; a closed quantum system holds at most $e^{H(p_E)}$ instants, the exponential of the Shannon entropy of its energy populations, so by the third law a clock cooled towards absolute zero holds none; a frictionless body launched with speed known to thermal precision holds $\sqrt{e/2\pi}\,v_0/\sigma_v$ instants however long it flies, which ranks Newtonian clocks at $1.16$, $8.5$ and $12.6\,\NT^2k_BT$ for coasting, forced and dragged bodies; time dilation acts on the count as $\gamma$, $\sqrt\gamma$ or not at all, depending on the kind of clock; a laser holds $\nu\sqrt{T/\Delta\nu}$ instants; and seeing the weak force's arrow at 90\% needs at least $\kaonEvents$ tagged kaon decays. I then ask whether entropy can replace $t$ as the independent variable of physics. In entropy production $\Sigma$ the counting law loses its rate constant: across $\etN$ random clocks the count at fixed $t$ spreads by a factor $\etSpreadT$, at fixed $\Sigma$ by $\etSpreadS$, and one parameter (the affinity per step) orders them all. But entropy fails as a universal parameter. It stalls in equilibrium and in every reversible system, and along one history it runs backwards a fraction $\backOne$ of the time at one nat per tick. The verdict is that physics needs three variables, not one: $t$ orders events, $\Sigma$ gives direction and cost, and $\NT$ gives the amount of time. For reversible dynamics the count is set by energy spread, not by entropy, and an observer's coarse-graining (a border) is what restores an arrow, at the price of instants ($\kacFine\to\kacCoarse$ in a Kac ring). A unifying reading, that equilibrium is the optimum, entropy the distance to it and time the number of distinguishable steps on the way, holds as an inequality for every Markov system and fails for reversible and for driven steady systems. Failures are reported with the results.
+\end{abstract}
+
+\section{The count and its prices}
+Let $X_t$ be what a system physically holds at moment $t$, and read $t$ uniformly over a history of length $T$. The quantity of time is $\NT=e^{I(t;X_t)}$~\cite{Sulaiman2026q}; the same quantity counts the time points a biochemical clock can tell apart~\cite{MontiTenWolde2016,Monti2018}. It is unchanged when the history is reversed, so it measures duration, not direction. The prices used below are~\cite{Sulaiman2026q,Sulaiman2026tc}:
+\begin{itemize}\itemsep0pt
+\item \textbf{Relaxation price} (machine-checked): for a Markov readout with stationary law $\pi$, $\ln\NT\le D(p_0\Vert\pi)$, the non-adiabatic entropy still to be produced~\cite{EspositoVdB2010}; under detailed balance $D(p_0\Vert\pi)=(F_0-F_{\rm eq})/k_BT$.
+\item \textbf{Counting price}: a current of a Markov jump process gives $\NT\simeq\sqrt{J^2T/4\pi D}\le\sqrt{\Sigma/4\pi}$; sharp form $\NT\le F_0+\sqrt{\Sigma/4\pi}$, $F_0=1.14218$ (tested, not proven). Resonators exceed it by $2Q$.
+\item \textbf{Records}: time-stamped records give $\NT-1=S/(k\ln x)$; resetting a clock costs $k_BT\ln\NT$ (Landauer).
+\item \textbf{Arrow floor}~\cite{Roldan2015}: telling a forward film from a reversed one with accuracy $a$ needs $\Sigma\ge(2a-1)\ln\frac{a}{1-a}$, $1.758$ nats at 90\%.
+\end{itemize}
+Entropies are in nats ($k_B=1$) unless units are written. All numbers come from \texttt{nprime/physics\_laws.py} (exact distributions or quadrature, fixed seeds), results file \texttt{docs/results/PL\_physics\_laws.json}.
+
+\section{Can entropy replace $t$?}\label{sec:replace}
+\textbf{The proposal.} Wherever entropy production is positive it grows monotonically on average, so it can serve as a clock: write the dynamics as $dp/d\Sigma=Lp/\sigma(p)$, with $\sigma=d\Sigma/dt>0$. The idea is old in several forms: thermal time, where the state itself defines the flow of time~\cite{ConnesRovelli1994}; thermodynamic time along optimal paths~\cite{Salamon1985,Diosi1996}; and recent ``thermodynamic proper time''~\cite{EntropyTimeGeodesics2025}. Here I test it with the time count.
+
+\textbf{What becomes simpler.} Take a biased random walk (a counter) with rate $k$ and affinity $a$ per step, the simplest dissipative clock. In clock time its count depends on two parameters, $\NT\simeq\sqrt{k\,T\sinh(a/2)\tanh(a/2)/\pi}$. In entropic time the rate drops out:
+\begin{equation}
+\NT\simeq\sqrt{\frac{\Sigma}{4\pi}\,\frac{\tanh(a/2)}{a/2}}\ +\ 0.37 .
+\end{equation}
+Over $\etN$ random clocks ($k\in[0.1,10]$, $a\in[0.05,5]$, exact Skellam laws), the count at fixed $t$ ranges from $\etMinT$ to $\etMaxT$ (factor $\etSpreadT$); at fixed $\Sigma=50$ nats it ranges from $\etMinS$ to $\etMaxS$ (factor $\etSpreadS$). Its rank order is fixed by $a$ alone (rank correlation $\etRank$) and the one-parameter law fits with r.m.s.\ error $\etRms$ (Fig.~\ref{fig:et}). The ceiling $F_0+\sqrt{\Sigma/4\pi}$, the TUR $\epsilon^2\ge2/\Sigma$ and the arrow floor have no system constants at all when written in $\Sigma$. Laws of precision and cost are therefore simplest in entropic time. This is a real gain: it says that the clock rate is a convention, and the affinity per step is the physics.
+
+\textbf{Where it breaks.} Four failures, each decisive for a universal replacement.
+\begin{enumerate}\itemsep0pt
+\item \emph{Equilibrium.} $\sigma=0$: the entropic clock stops. Every stationary readout also has $\NT=1$; in a KMS state no instant can be told apart~\cite{Sulaiman2026rel}. Thermal time still flows there (the modular flow is $t/\beta\hbar$), which shows that thermal time and entropic time are different objects: the first exists exactly where the second vanishes.
+\item \emph{Reversible dynamics.} Hamiltonian orbits, light in vacuum and unitary quantum evolution produce no entropy, yet they hold many instants (Sec.~\ref{sec:rev}). Entropy cannot parametrise them at all.
+\item \emph{One history.} Entropy production increases on average, not along every history. For a counter whose entropy per tick averages one nat, it runs backwards in a fraction $\backOne$ of ticks (affinity $0.1$), $\backTen\%$ at 10 nats per tick and $\backThirty$ at 30 (Fig.~\ref{fig:et}c). An entropic clock for single systems needs tens of nats per tick; for molecular machines, which work at a few $k_BT$ per step, it is not a clock.
+\item \emph{The border.} $\Sigma$ depends on what is counted as the system. Visible-only entropy production violates the time laws (15 of 90 hidden counters, study TT), the full-state value does not. $t$ needs no such choice.
+\end{enumerate}
+
+\textbf{Verdict.} Entropy cannot replace $t$ as the independent variable of physics. It can stand beside it. Three quantities do three different jobs: $t$ orders events and parametrises all dynamics, reversible or not; $\Sigma$ gives the direction and the cost, and is the natural parameter for laws of precision in dissipative systems; $\NT$ gives the amount of time a system actually holds. Merging them loses something each time: $\Sigma$ cannot order reversible events, $\NT$ cannot order anything (it is reversal-invariant and not monotone), and $t$ alone says nothing about cost or amount.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/pl_entropic_time.pdf}
+\caption{Entropy as a clock. (a) Count of $\etN$ random counters at fixed clock time: wide spread, set by rate and affinity. (b) The same clocks at fixed entropy production: the rate drops out, the affinity orders them (line: one-parameter law; dashed: ceiling). (c) Along a single history the entropy runs backwards unless each tick carries tens of nats.}\label{fig:et}
+\end{figure}
+
+\section{When things are reversible}\label{sec:rev}
+\textbf{Fine readout: all duration, no direction.} A reversible deterministic system maps states one to one, so a full readout tells every instant apart until recurrence: $\NT$ equals the number of distinct states visited, the largest value possible. A Kac ring of $\kacN$ sites~\cite{Kac1959} has $\NT=\kacFine$ over its period $2N$. Because the count is reversal-invariant, none of this says which way the film runs, and with $\Sigma=0$ there is no arrow. Motion alone supplies order and duration; the origin-of-time study recovered both from shuffled snapshots and from Jacobi's ephemeris time~\cite{Sulaiman2026origin}.
+
+\textbf{Closed quantum systems: energy spread pays.} Relative entropy is constant under unitary evolution, so the relaxation price gives nothing. A different bound takes its place.
+\begin{proposition}[Energy-entropy ceiling]\label{prop:HE}
+For a closed system with Hamiltonian $H=\sum_E E\,P_E$ in a pure state, read over any interval, $\NT\le e^{\chi}\le e^{H(p_E)}$, where $p_E=\langle P_E\rangle$ and $\chi$ is the Holevo quantity of the ensemble $\{\rho_t\}$.
+\end{proposition}
+\emph{Proof.} Measured information is at most $\chi=S(\bar\rho)$ for pure $\rho_t$. Pinching $\bar\rho$ in the energy eigenspaces gives $\mathrm{diag}(p_E)$, because $\langle P_E\rho_tP_E\rangle$ does not depend on $t$; pinching cannot lower entropy, so $S(\bar\rho)\le H(p_E)$. $\square$\\
+Checked: 0 violations in $\qCases$ random spectra and states. So a reversible quantum system holds time in proportion to the spread of its energy populations, not to any entropy it produces. The time-energy speed limits suggest a dynamical form. With the energy spread $\Delta E$,
+\begin{conjecture}
+$\NT\le1+2\,\Delta E\,T/\pi\hbar$.
+\end{conjecture}
+It held in all $\qCases$ random cases and under adversarial search; the largest share of the bound used was $\qMT$ (Mandelstam--Tamm form~\cite{MandelstamTamm1945}). \emph{The mean-energy form fails}: $\NT\le1+2\langle E-E_0\rangle T/\pi\hbar$ (Margolus--Levitin form~\cite{MargolusLevitin1998}) was broken already in random cases (share $\qMLrand$) and by a factor $\qML$ under search, by states with a small weight on a high level. Counting orthogonal states and counting distinguishable instants are different, and only the spread form survives.
+
+\textbf{Coarse-graining restores the arrow, at the price of instants.} An observer who reads only the share of black balls in the Kac ring sees the coarse (Boltzmann) entropy rise in each of the first $\kacSteps$ steps to 95\% of its maximum, with $\kacFalls$ falls, then fluctuate, then fall back exactly at the recurrence $2N$ (Fig.~\ref{fig:nk}b). Reversing the motion retraces the curve. The coarse readout holds $\kacCoarse$ instants against $\kacFine$ for the full state. The border the observer draws creates the arrow and costs time: data processing guarantees the loss (coarse-graining never raises $\NT$), and the arrow appears only because the coarse variable forgets.
+
+\textbf{Equilibrium.} Stationary readout, $\NT=1$; KMS states have none~\cite{Sulaiman2026rel}. Reversible microscopic dynamics in equilibrium holds a great deal of fine time and none that its own macroscopic state can show.
+
+\textbf{Answer.} In reversible physics, time is held by motion (order and duration) and paid for by energy spread; there is no arrow until something forgets. The arrow and its entropy belong to the border between what is tracked and what is not.
+
+\section{The laws restated}\label{sec:laws}
+Table~\ref{tab:laws} collects the results; this section gives the reasoning. Labels: (a) exact restatement, (b) new corollary or bound, (c) predicted deviation.
+
+\subsection{Thermodynamics}
+\textbf{Zeroth law.} (a) A system in equilibrium holds one instant: any stationary readout has $\NT=1$. (b) \emph{In the long run, the heat counted across a contact holds no more than $F_0=1.142$ instants exactly when the two bodies share a temperature.} With quanta $\varepsilon$ exchanged at rate $k$, the heat counter is a walk with affinity $a=\varepsilon(1/T_c-1/T_h)$. At $a=0$ it is unbiased and its count tends to $F_0$ ($\zeroEqualNT$ at $kT=\zeroT$). With a gap the count grows without bound, and by the sharp ceiling (tested, not proven) any count above $F_0$ certifies at least $\Sigma\ge4\pi(\NT-F_0)^2$ nats of heat-flow entropy ($\zeroViol$ violations from $a=0$ to $4$). This is a thermometer that reads differences through time rather than through energy.
+
+\textbf{First law.} (a) If $f(X_t)$ is constant, $I(t;f(X_t))=0$: \emph{conserved quantities hold no time.} Energy, momentum, charge and baryon number are blind to the moment; time lives only in what changes. (b) Erasing a clock that holds $\NT$ instants costs at least $k_BT\ln\NT$ of work. (c) None.
+
+\textbf{Second law.} (a) The arrow floor: direction at accuracy $a$ needs $(2a-1)\ln\frac{a}{1-a}$ nats~\cite{Roldan2015}. (b) Free energy buys instants, $\ln\NT\le(F_0-F_{\rm eq})/k_BT$; steady housekeeping dissipation buys none for a bounded readout. A sharper numerical form: $\ln\NT\le D(p_0\Vert\pi)-D(p_T\Vert\pi)$, the non-adiabatic entropy actually spent during the history ($\spentViol$ violations in $\relaxCases$ random chains, not proven). The bound is loose: a full-state readout used a median $\effMedian\%$ (largest $\effMax\%$) of it. (c) None for thermodynamics. A naive ``second law for time'', that a window of fixed length always holds fewer instants later, fails for hidden readouts~\cite{Sulaiman2026tc}.
+
+\textbf{Third law.} (b) Classical instants cost energy in proportion to temperature: a steady counter spends at least $\approx4\pi\NT^2k_BT$, so cold clocks are cheap. Proposition~\ref{prop:HE} sets the floor: a clock whose energy populations are thermal at temperature $T$ holds at most $e^{S(T)}$ instants, and the third law ($S\to0$) gives $\NT\to1$. \emph{Near absolute zero a clock must be driven out of its thermal populations to hold time}; the time it can then hold is set by its energy spread, $\NT\lesssim1+2\Delta E\,T/\pi\hbar$. (c) None.
+
+\subsection{Newton's laws}
+\textbf{First law.} (a) Uniform motion is a perfect order parameter; this is ephemeris time. (b) A real body is launched with a speed known only to some precision $\sigma_v$, at best thermal, $\sigma_v=\sqrt{k_BT/m}$. Its position then holds
+\begin{equation}
+\NT\to\sqrt{\frac{e}{2\pi}}\,\frac{v_0}{\sigma_v}=\sqrt{\frac{e\,E_{\rm kin}}{\pi k_BT}}
+\end{equation}
+instants \emph{however long it flies} (exact: $\freeHundred$ at $v_0/\sigma_v=100$, limit $\freeHundredTh$; $\freeThree$ at 300, limit $\freeThreeTh$). The time budget is fixed at launch and is paid in stored, not spent, energy: $E_{\rm kin}=(\pi/e)\NT^2k_BT\approx1.16\,\NT^2k_BT$. The constant $\sqrt{e/2\pi}$ is the one found for the flicker floor of pulsars~\cite{Sulaiman2026psr}: any clock whose rate is known to fractional precision $\sigma_y$ holds $\sqrt{e/2\pi}/\sigma_y$ instants.
+
+\textbf{Second law.} (b) Under a constant force from rest the count grows linearly, $\NT\to aT/(\sigma_v\sqrt{2\pi e})$ ($\forceHundred$ vs $\forceHundredTh$ at ratio 100; $\forceThree$ vs $\forceThreeTh$ at 300), and the final kinetic energy is $\pi e\,\NT^2k_BT\approx8.54\,\NT^2k_BT$. Against friction the counting price applies: the work dissipated is at least $\approx4\pi\NT^2k_BT=12.6\,\NT^2k_BT$. Newtonian mechanics thus ranks three ways of making time, coasting, forcing and dragging, at $1.16$, $8.54$ and $12.6$ (times $\NT^2k_BT$), the first two in recoverable energy (Fig.~\ref{fig:nk}a).
+
+\textbf{Third law.} (a) Total momentum is conserved, so the centre-of-mass velocity holds no time; time is in relative coordinates. \textbf{Newtonian gravity.} An orbit read by its phase holds at most as many instants as phase bins: a sky without a tally forgets the days. A pendulum is a resonator and beats the counting ceiling by $2Q$~\cite{Sulaiman2026pc}. (c) None. Newton's absolute time, with infinitely many instants, is the limit $\sigma_v\to0$; any real body holds a finite count, which is not a deviation from Newton's equations.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/pl_newton_kac.pdf}
+\caption{(a) Newtonian clocks without friction: points exact, lines the limits $\sqrt{e/2\pi}\,r$ (free) and $r/\sqrt{2\pi e}$ (constant force). (b) A reversible Kac ring read coarsely: the entropy rises, fluctuates and returns exactly at $2N$.}\label{fig:nk}
+\end{figure}
+
+\subsection{Special relativity}
+(a) A count of events on a worldline is a Lorentz scalar; entropy is invariant, so the ceilings are too~\cite{Sulaiman2026rel}. (b) \emph{Time dilation acts on the count differently for different clocks.} Over coordinate time $T$ a moving clock lives proper time $T/\gamma$. A record clock ($\NT\propto\tau$) holds $\gamma$ times fewer instants, a counter ($\NT\propto\sqrt\tau$) $\sqrt\gamma$ times fewer, and a coasting body (count independent of duration) the same number. For the twins, the travelling twin's diary holds $\gamma$ times fewer days, a pedometer-like counter $\sqrt\gamma$, and a launched stone just as many. (c) None. All three follow from proper time; the theory predicts no change to any reading of any clock, only to how much time each kind of clock can hold.
+
+\subsection{General relativity and gravity}
+(a) Tolman: in equilibrium $\NT=1$ at every height. Out of equilibrium, counts per proper time are local physics; per far-away second they scale with $\sqrt{g_{00}}$ by the clock-class exponent above. The entropy ceiling of a process is height-independent~\cite{Sulaiman2026rel}. (b) Horizons. The Unruh bath has entropy but no time~\cite{Sulaiman2026rel}. If horizon entropy~\cite{Jacobson1995} paid for instants at the classical frontier (29.1 nats for $\NT=2$~\cite{Sulaiman2026q}), a horizon patch would need $\ge4\times29.1\approx116$ Planck areas per first instant. This is speculative and far from observation. Entropic gravity~\cite{Verlinde2011}: a falling body is Hamiltonian and produces no entropy, so the time count cannot tell Verlinde's picture from Einstein's; it offers no test. In the random-tensor-network model, geometry passes the one-nat emergence test only above a bond dimension $1+\sqrt2$~\cite{Sulaiman2026em}. (c) None measurable. A deviation would need horizon entropy to \emph{be} time count, a hypothesis with effects only at the Planck scale.
+
+\textbf{Cosmology} (Big Bang, expansion, dark energy) is handled in a companion study; the entropy-optimisation result, the Friedmann equation as an ascent of entropy in the Fisher--Rao metric, is in~\cite{Sulaiman2026opt}.
+
+\subsection{Light, optics and electromagnetism}
+(a) Maxwell's equations in vacuum are reversible: light in empty space has duration and no arrow. Charge is conserved and holds no time. Black-body radiation in equilibrium holds one instant. The magnetic force does no work, so a magnetic field alone buys no instants: a cyclotron orbit is a phase clock. (b) \emph{A laser holds $\nu\sqrt{T/\Delta\nu}$ instants.} Its phase is a counter of cycles with drift $\nu$ and diffusion $\Delta\nu/4\pi$ (Lorentzian linewidth $\Delta\nu$ from phase diffusion), so the counter law gives $\NT\simeq\sqrt{\nu^2T/\Delta\nu}$. Over one second: a strontium clock laser ($\Delta\nu=10$ mHz) holds $4.3\times10^{15}$, a free-running HeNe laser (1 MHz) $4.7\times10^{11}$. The formula fails for thermal light, which has no phase to count. A photon counter at rate $R$ holds $\NT\simeq\sqrt{RT/2\pi}$; a photographic plate, whose grains record photons at fixed places, is a record clock and holds time linearly. Optical clocks are resonators, outside the dissipative ceiling. (c) None.
+
+\subsection{The weak and strong forces}
+\textbf{Weak force.} (a) It alone shows microscopic time-reversal violation. (b) The arrow floor applies to any forward/backward test. With CPLEAR's asymmetry $A_T=6.6\times10^{-3}$~\cite{CPLEAR1998}, each tagged decay carries $A\ln\frac{1+A}{1-A}=\kaonKL$ nats, so telling the weak arrow at 90\% needs at least $\kaonEvents$ decays. CPLEAR collected about a million, consistent with the floor. Here the nats measure distinguishability from the time-reversed law, not heat. (c) None.
+
+\textbf{Strong force.} (a) No time-reversal violation is seen ($|\bar\theta|\lesssim10^{-10}$), so strong dynamics holds no microscopic arrow; a quark--gluon plasma in equilibrium holds one instant. (b) A collision fireball gets its instants only from relaxing, $\ln\NT\le D(p_0\Vert\pi)$; hadron masses pass the one-nat emergence test~\cite{Sulaiman2026em}. Open-data tests are in~\cite{Sulaiman2026cern}. (c) None.
+
+\begin{table}[t]\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright}X>{\raggedright}X l@{}}\toprule
+Law & (a) Restatement & (b) New corollary or bound & (c) Deviation\\\midrule
+Zeroth & equilibrium holds $\NT=1$ & equal $T$ $\Leftrightarrow$ heat count $\le F_0=1.142$ & none\\
+First & conserved quantities hold no time & resetting costs $k_BT\ln\NT$ & none\\
+Second & arrow floor 1.758 nats at 90\% & $\ln\NT\le\Delta F/k_BT$; spent form (numerical) & none\footnotemark\\
+Third & thermal populations: $\NT\le e^{S(T)}\to1$ & $\NT\le e^{H(p_E)}$; $1+2\Delta ET/\pi\hbar$ (conj.) & none\\
+Newton I & ephemeris time & coasting body: $\sqrt{e/2\pi}\,v_0/\sigma_v$, $1.16\NT^2k_BT$ & none\\
+Newton II & --- & forced $8.54$, dragged $12.6\,\NT^2k_BT$ & none\\
+Newton III & momentum holds no time & time only in relative motion & none\\
+Special rel. & counts are scalars & dilation $\gamma$, $\sqrt\gamma$, $1$ by clock class & none\\
+General rel. & Tolman: $\NT=1$ & horizon $116\,l_P^2$ per instant (speculative) & Planck scale only\\
+Light/EM & vacuum reversible, charge timeless & laser $\nu\sqrt{T/\Delta\nu}$; photon counter $\sqrt{RT/2\pi}$ & none\\
+Weak & T violation & $\ge\kaonEvents$ decays for the arrow at 90\% & none\\
+Strong & no microscopic arrow & fireball time $\le$ relaxation price & none\\
+Quantum & --- & energy-entropy ceiling (proven) & none\\\bottomrule
+\end{tabularx}
+\caption{Each law in time-count form.}\label{tab:laws}
+\end{table}
+\footnotetext{The fixed-window ``second law for time'' fails for hidden readouts; this is a failure of a proposed law of time, not of thermodynamics.}
+
+\section{Optimisation, equilibrium, time, entropy and borders}\label{sec:unify}
+\textbf{Definitions.} Fix a border, the choice of what is the system $X$ and what is bath, memory or horizon. Then:
+\begin{itemize}\itemsep0pt
+\item \emph{Equilibrium} is the optimum: the stationary law $\pi$ is the unique minimiser of $D(\cdot\Vert\pi)$, a Lyapunov function of every Markov dynamics; under detailed balance it minimises the free energy.
+\item \emph{Entropy} (non-adiabatic) is the distance to the optimum, $D(p\Vert\pi)$, still to go, and $D(p_0\Vert\pi)-D(p_T\Vert\pi)$ already spent.
+\item \emph{Time} is the number of distinguishable steps on the way: $\ln\NT\le D(p_0\Vert\pi)$ (machine-checked), and numerically $\ln\NT\le$ the distance spent.
+\item \emph{Optimisation} is the motion itself: relaxation is a gradient flow of $D$~\cite{JKO1998,Maas2011}; cosmic expansion reads as Fisher--Rao ascent~\cite{Sulaiman2026opt}.
+\item \emph{The border} sets which entropy is meant. Moving it inward (hiding variables) never raises $\NT$ or $D$ (data processing) and creates an arrow from reversible motion (Sec.~\ref{sec:rev}). Moving it outward to include a quantum memory buys up to $-S(A|B)$ extra instants~\cite{Sulaiman2026q}. A horizon is a border with no access: entropy without time.
+\end{itemize}
+\textbf{Where the synthesis fails.} (i) Reversible and unitary dynamics approach no optimum; $D$ is constant and time is paid for by energy spread (Proposition~\ref{prop:HE}). (ii) Driven steady states have an optimum of $D$ but no thermodynamic potential, and their housekeeping entropy is not a distance; it buys no instants. (iii) The bound is loose (median $\effMedian\%$ used): time is bounded by the distance, not equal to it. (iv) In glasses and other slow systems, the global $\pi$ is not reached on any practical time and local optima govern. So the synthesis is a theorem for relaxing Markov systems and nothing more.
+
+\section{Where it can be used}
+\begin{itemize}\itemsep0pt
+\item \textbf{Clocks.} A design rule per instant: $4\pi\NT^2k_BT$ dissipated for counters, $(\pi/e)\NT^2k_BT$ stored for coasting oscillators, $2Q$ above the ceiling for resonators. It tells a designer which class to build for a given energy budget.
+\item \textbf{Metrology.} Temperature differences read from heat-exchange counts ($\NT>F_0$ certifies $\Delta T\neq0$); laser quality as $\nu\sqrt{T/\Delta\nu}$; the minimum data for a T-violation test (kaons, B mesons, EDM searches) from the arrow floor.
+\item \textbf{Biology.} ATP per distinguishable instant for circadian clocks and motors (kinesin works 7--70 times below its ceiling~\cite{Sulaiman2026q}); which entropy pays for neural time~\cite{Sulaiman2026tc}.
+\item \textbf{Computing.} Landauer cost of resetting timers ($k_BT\ln\NT$); budgets for low-power timers and oscillators; energy-spread bounds for quantum clocks and processors.
+\item \textbf{Navigation.} Holdover of GNSS clocks and inertial dead-reckoning: a drifting integrator is a counter, so its usable time grows as $\sqrt T$ while its rate uncertainty fixes a cap of $\sqrt{e/2\pi}/\sigma_y$ instants.
+\item \textbf{Levitated optomechanics.} A silica bead of radius 0.5\,$\mu$m launched at 1\,mm/s in vacuum at room temperature ($\sigma_v\approx2$\,mm/s) holds about one instant from its flight; a 1\,g ball at 1\,m/s about $3\times10^8$. The coasting law is testable with levitated particles.
+\end{itemize}
+
+\section{Summary and prior work}
+\textbf{What is new.} The restatements in Table~\ref{tab:laws}; the energy-entropy ceiling (Proposition~\ref{prop:HE}; close to the entropic energy-time relations of Coles et al.~\cite{Coles2019}); the failure of the mean-energy form and the survival of the spread form (conjecture); the coasting and forced Newtonian clock laws and their energy ranking; dilation by clock class; the zeroth-law count; the laser and kaon numbers; the entropic-time collapse with its failure map.
+\textbf{What is not.} The prices rest on Esposito--Van den Broeck~\cite{EspositoVdB2010}, Roldán et al.~\cite{Roldan2015}, the TUR~\cite{BaratoSeifert2015} and Landauer. Thermal time is Connes and Rovelli's~\cite{ConnesRovelli1994}; thermodynamic time and length are Salamon, Berry and Diósi's~\cite{Salamon1985,Diosi1996}; Einstein's equation from horizon thermodynamics is Jacobson's~\cite{Jacobson1995}; entropic gravity is Verlinde's~\cite{Verlinde2011}. The count itself has the biochemical precedent of Monti and ten Wolde~\cite{MontiTenWolde2016,Monti2018}.
+\textbf{Deviations.} None measurable. The only candidates need a strong hypothesis (horizon entropy as time count) and act at the Planck scale. A theory built from information and standard dynamics adds bounds; it does not change the laws.
+
+\textbf{Code and data.} \texttt{python -m nprime.physics\_laws} (about 3 minutes), \texttt{python -m nprime.paper\_physics\_laws}; results \texttt{docs/results/PL\_physics\_laws.json}; \url{https://github.com/nihalunfc/nprime}.
+
+\begin{thebibliography}{99}\small
+\bibitem{Sulaiman2026q} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25179639}{doi:10.5281/zenodo.25179639}.
+\bibitem{Sulaiman2026tc} N.~V.~Sulaiman, Which entropy pays for time?, draft (2026), \url{https://nihalsulaiman.com/n-prime/time-theory/}.
+\bibitem{Sulaiman2026rel} N.~V.~Sulaiman, Relativity of entropy and the time count, Zenodo (2026), \url{https://nihalsulaiman.com/n-prime/relativity-of-entropy/}.
+\bibitem{Sulaiman2026origin} N.~V.~Sulaiman, Does motion make time?, Zenodo (2026), \url{https://nihalsulaiman.com/n-prime/origin-of-time/}.
+\bibitem{Sulaiman2026psr} N.~V.~Sulaiman, Pulsars as natural clocks, Zenodo (2026), \url{https://nihalsulaiman.com/n-prime/pulsar-clock/}.
+\bibitem{Sulaiman2026pc} N.~V.~Sulaiman, The time count of physical clocks, Zenodo (2026), \url{https://nihalsulaiman.com/n-prime/physical-clocks/}.
+\bibitem{Sulaiman2026em} N.~V.~Sulaiman, When is something emergent?, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24982327}{doi:10.5281/zenodo.24982327}.
+\bibitem{Sulaiman2026opt} N.~V.~Sulaiman, The universe as entropy optimisation, Zenodo (2026), \url{https://nihalsulaiman.com/n-prime/entropy-optimisation/}.
+\bibitem{Sulaiman2026cern} N.~V.~Sulaiman, Emergence, time and entropy in CERN open data, draft (2026), \url{https://nihalsulaiman.com/n-prime/cern-collisions/}.
+\bibitem{MontiTenWolde2016} M.~Monti and P.~R.~ten Wolde, The accuracy of telling time via oscillatory signals, Phys.\ Biol.\ \textbf{13}, 035005 (2016).
+\bibitem{Monti2018} M.~Monti, D.~K.~Lubensky and P.~R.~ten Wolde, Robustness of clocks to input noise, Phys.\ Rev.\ Lett.\ \textbf{121}, 078101 (2018).
+\bibitem{EspositoVdB2010} M.~Esposito and C.~Van den Broeck, Three faces of the second law. I. Master equation formulation, Phys.\ Rev.\ E \textbf{82}, 011143 (2010).
+\bibitem{Roldan2015} \'E.~Rold\'an, I.~Neri, M.~D\"orpinghaus, H.~Meyr and F.~J\"ulicher, Decision making in the arrow of time, Phys.\ Rev.\ Lett.\ \textbf{115}, 250602 (2015).
+\bibitem{BaratoSeifert2015} A.~C.~Barato and U.~Seifert, Thermodynamic uncertainty relation for biomolecular processes, Phys.\ Rev.\ Lett.\ \textbf{114}, 158101 (2015).
+\bibitem{ConnesRovelli1994} A.~Connes and C.~Rovelli, Von Neumann algebra automorphisms and time-thermodynamics relation in generally covariant quantum theories, Class.\ Quantum Grav.\ \textbf{11}, 2899 (1994).
+\bibitem{Salamon1985} P.~Salamon and R.~S.~Berry, Thermodynamic length and dissipated availability, Phys.\ Rev.\ Lett.\ \textbf{51}, 1127 (1983).
+\bibitem{Diosi1996} L.~Di\'osi, K.~Kulacsy, B.~Luk\'acs and A.~R\'acz, Thermodynamic length, time, speed, and optimum path to minimize entropy production, J.\ Chem.\ Phys.\ \textbf{105}, 11220 (1996).
+\bibitem{EntropyTimeGeodesics2025} Entropy-time geodesics as a universal framework for transport and transition phenomena, arXiv:2512.20648 (2025).
+\bibitem{Kac1959} M.~Kac, \emph{Probability and Related Topics in Physical Sciences} (Interscience, 1959).
+\bibitem{MandelstamTamm1945} L.~Mandelstam and I.~Tamm, The uncertainty relation between energy and time in non-relativistic quantum mechanics, J.\ Phys.\ USSR \textbf{9}, 249 (1945).
+\bibitem{MargolusLevitin1998} N.~Margolus and L.~B.~Levitin, The maximum speed of dynamical evolution, Physica D \textbf{120}, 188 (1998).
+\bibitem{Coles2019} P.~J.~Coles, V.~Katariya, S.~Lloyd, I.~Marvian and M.~M.~Wilde, Entropic energy-time uncertainty relation, Phys.\ Rev.\ Lett.\ \textbf{122}, 100401 (2019).
+\bibitem{Jacobson1995} T.~Jacobson, Thermodynamics of spacetime: the Einstein equation of state, Phys.\ Rev.\ Lett.\ \textbf{75}, 1260 (1995).
+\bibitem{Verlinde2011} E.~Verlinde, On the origin of gravity and the laws of Newton, JHEP \textbf{04}, 029 (2011).
+\bibitem{CPLEAR1998} CPLEAR Collaboration (A.~Angelopoulos et al.), First direct observation of time-reversal non-invariance in the neutral-kaon system, Phys.\ Lett.\ B \textbf{444}, 43 (1998).
+\bibitem{JKO1998} R.~Jordan, D.~Kinderlehrer and F.~Otto, The variational formulation of the Fokker--Planck equation, SIAM J.\ Math.\ Anal.\ \textbf{29}, 1 (1998).
+\bibitem{Maas2011} J.~Maas, Gradient flows of the entropy for finite Markov chains, J.\ Funct.\ Anal.\ \textbf{261}, 2250 (2011).
+\end{thebibliography}
+\end{document}

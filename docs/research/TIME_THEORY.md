@@ -91,6 +91,18 @@ large, buys instants only if a counter integrates it (square root) or records ar
 | Q-1 | Quantum ceiling `e^{C_r}`; ideal `d`-level clock `e^{2(H_d−1)}/d` | proven; optimality over all measurements checked `d ≤ 4`, conjectured beyond |
 | E-1 | One-nat onset `N* ∝ ε^{−(2β+γ)}` | proven for Curie–Weiss, twin identity Lean; numerical in five systems; fails for first-order Potts |
 
+## 6b. Physics laws in time-count form (study PL, `PHYSICS_LAWS.md`)
+
+| # | Statement | Status |
+|---|---|---|
+| PL-1 | Conserved quantities hold no time | identity |
+| PL-2 | Closed quantum system: `N_T ≤ e^{H(p_E)}` (energy-population entropy) | proven; 0/1500 |
+| PL-3 | `N_T ≤ 1 + 2ΔE T/πħ` (spread form) | conjectural, share ≤ 0.89; mean-energy form **refuted** (7.9) |
+| PL-4 | Coasting body `N_T → √(e/2π) v0/σ_v`; forced `aT/(σ_v√(2πe))` | proven (asymptotic), exact numerics |
+| PL-5 | `ln N_T ≤ D(p0‖π) − D(pT‖π)` (entropy spent) | numerical, 0/400 |
+| PL-6 | Entropy cannot replace t: stalls at equilibrium/reversible, runs back along one history (23 % of ticks at 1 nat) | numerical + proven |
+| PL-7 | No measurable deviation from any standard law | verdict |
+
 ## 7. The brain result, read with the theory
 
 The time-dissipation study (TD, `docs/research/TIME_DISSIPATION.md`) found that within a
