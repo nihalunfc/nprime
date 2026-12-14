@@ -77,9 +77,16 @@ large, buys instants only if a counter integrates it (square root) or records ar
 |---|---|---|
 | S-A | Accumulated time information `(N+1) ln N_T` never decreases | proven; verified |
 | S-B | A stretch of fixed length loses instants as it moves later (time-homogeneous Markov, full state) | proven; **fails for hidden-Markov readouts**: rises in 58 of 600 random cases, the largest by 0.0044 (S5) |
+| S-B′ | **Hidden ledger** (study PR): for any fixed readout `Y`, read count plus hidden time information `H = I(τ; X ∣ Y)` never rises; a rise of the read count is paid by draining `H`, and the read count never exceeds an earlier value by more than the `H` held then | proven; 0 violations in 1,500 cases (`PARTIAL_READOUT.md`) |
+| S-B″ | **Visible witness** (study PR): the read count of a stretch rises by at most `V = I(τ; Y_{next} ∣ Y)`, computed from the readout alone; `V = 0` for a Markov readout, so any rise witnesses hidden memory | proven (post hoc); largest share of `V` used 0.47; adversarial single-step rises reach 0.2 nats (registered guess < 0.1 failed) |
 | S-C | Each lost instant is paid for in entropy production (mismatch cost) | proven; verified |
 | S-D | Coarse-graining lowers the count; the coarse count can recur (cat map) | proven; exact |
 | S-E | `max_i N_T(X_i) ≤ N_T(X) ≤ Π N_T(X_i)` for parts independent given `t` | proven |
+
+**Timing-error floor** (study NR1, `TIME_ROUTES.md`): for `t` uniform on `M` grid points and any
+estimator of the moment, `N_T ≥ T/sqrt(2πe(MSE + Δ²/12))` (proven). With C1 this gives a proven floor
+on timing error for any relaxing system, `RMSE ≳ T e^{−D(p₀‖π)}/sqrt(2πe)`; with C2′ a conjectural one
+for counters. Any decoder on data certifies a lower bound on `N_T` (counters: 0.855 of the exact count).
 
 ## 6. Primes, quantum clocks, emergence
 
