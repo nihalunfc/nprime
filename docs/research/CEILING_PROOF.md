@@ -63,3 +63,13 @@ e^I = 1.001; the count given the endpoints carries 1.163.
 `cp_sweep.py` (certified sweep → `CP_sweep_uni2.json.gz`), `cp_climb.py` (equilibrium climbs →
 `CP_climbs.json`), `cp_relax_arb.py` (Arb audit → `CP_relax_arb.json`), `cp_figs.py`. Paper:
 `docs/paper/counting-ceiling/`. Lean: `lean/NPrimeProofs/CountingCeiling.lean`.
+
+## Double-check (rerun after publishing)
+
+* The registered study-TT exact Fourier code (`nprime.tt_common.counter_NT`, the TT1 machinery), run on the
+  counterexample network, gives (state, K) T = 1: 1.149674 (M = 800); K at T = 2: 1.146831; K at T = 2.6:
+  1.147056. It agrees with the cell bracket and the dense route to 2e-5. The TT grid simply did not contain this
+  network.
+* `pytest tests/test_counting_ceiling.py`: 4 passed. `python -m nprime.cp_run --quick` reproduces every
+  headline number. The Lean file is rebuilt with `lake build NPrimeProofs.CountingCeiling`, and `#print axioms` lists only
+  propext, Classical.choice and Quot.sound for all 5 theorems.
