@@ -12,8 +12,9 @@ Reproduce: `python -m nprime.better_clock --out DIR --couplings docs/results/BC1
 
 ## Short answer
 
-Yes, the theory designs a clock that holds far more instants per nat than its own classical ceiling allows,
-and the exact computation confirms it. A ring of 16 quantum sites carrying one excitation, with tuned
+Yes, the theory designs a clock that holds far more instants per nat than its classical counting price
+allows, and the exact computation confirms it. (The sharp form of that ceiling, C2′, is known to fail by up to
+0.06 near equilibrium, study CP; the excess here is 24 instants.) A ring of 16 quantum sites carrying one excitation, with tuned
 couplings and a single dissipative "tick" link, tells apart **34.9 instants for 1,161 nats, where the counting
 ceiling allows 10.75** (share of the ceiling 12.3; the best classical ring of the same size uses 0.83). With a
 budget of 2,000 nats and 32 sites it holds about 80 instants against a ceiling of 13.8. The making price of a
@@ -48,10 +49,14 @@ before any time count was computed, with unchanged thresholds.
 
 ## What was learned
 
-1. **The classical counting ceiling is a classical law.** C2′ (`N_T ≤ F0 + sqrt(Σ/4π)`) held for every
-   classical clock again (the 16-state ring reaches 0.83 of it, a new largest share; earlier searches found
-   at most 0.68). A coherent clock with one dissipative link breaks it twelve-fold, as C2″ already said for
-   resonators. The coherent clock is the quantum counterpart of a high-Q pendulum: dissipation only at the
+1. **The classical ring stays below the counting price; a coherent escapement exceeds it.** The sharp form
+   C2′ (`N_T ≤ F0 + sqrt(Σ/4π)`) is already known to fail for classical counters near equilibrium, by up to
+   0.06 at Σ = 0 (study CP, `CEILING_PROOF.md`), so the classical ring's 0.83 is "below the C2′ expression",
+   not support for it. The square-root price is a theorem only in the Gaussian class (TUR); the ring is not claimed to be in it.
+   (Its Σ here is counted from a fresh start and includes the Shannon entropy of (K, state), so the share is
+   not directly comparable with the 0.68 of studies TS/TT, which use steady-start Schnakenberg production.)
+   The coherent clock exceeds the expression by 24 instants (34.9 against 10.75), far beyond the equilibrium
+   excess, as C2″ already said for resonators. The coherent clock is the quantum counterpart of a high-Q pendulum: dissipation only at the
    escapement.
 2. **Design matters more than coherence.** The two couplings registered in advance give precision below 1.
    Perfect-state-transfer (Krawtchouk) chains have eigenstates with binomially small weight on the tick site,
