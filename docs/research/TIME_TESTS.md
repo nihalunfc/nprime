@@ -19,7 +19,7 @@ registered). Anything not registered is marked *post hoc*.
 | TT5 | Atomic and optical clocks | partial | All within the resonator bound; η rises with Q (ρ = 0.93); quartz, OCXO and chip-scale clocks sit *below* the counter ceiling at wall power (H5a failed) |
 | TT6 | Molecular motors | works | Five motors use 10–23 % of the ceiling; 3–10 ATP for two instants (literature values, not raw traces) |
 | TT7 | Chemical oscillators running down | fails | The count falls, but within the first window, by phase diffusion, not with the fuel; Spearman −0.09 and −0.71 (needed < −0.8); price and coherence bound vacuous for irreversible kinetics; no experimental traces reachable |
-| TT8 | Brain, within-session test | elsewhere | Run by study TC (TIME_CURRENCIES_PREREG.md); verdict reported there |
+| TT8 | Brain, within-session test | elsewhere (inconclusive) | Run by study TC (TIME_CURRENCIES.md): in 49 fresh sessions steady irreversibility never moved with the count, slow drift did; registered verdict inconclusive, no contradiction |
 | TT9 | Tree rings, linear records law | partial | Dating reaches 83 % at 50 rings and 100 % at 90–100 rings in all 7 sites (linear law holds for long segments); Fano bound N_T/N = 0.19 at 50 rings (H9a failed); onset 20–90 rings (H9c failed at one site); counter readout gives the square-root law (H9b) |
 | TT10 | Computers and erasure | works | No device below a floor; erasure experiments within 1.05–1.5× kT ln 2; a watch pays 10¹⁴ kT per instant, a CPU 10¹² |
 | TT11 | Black holes and cosmology | partial | P10 is an identity, not a prediction; ringdowns sit 76 orders of magnitude inside the area ceiling (no constraint); the Hawking counter share is 0.67–1.33 (inconclusive) |
@@ -113,7 +113,7 @@ estimator, which cancels periodic structure, to the ensemble count.
 
 ## TT8. Brain
 
-Not run here; the registered within-session test is study TC in the companion theory work.
+Not run here; the registered within-session test is study TC (`TIME_CURRENCIES.md`): 49 fresh sessions (DANDI:000939, DANDI:000166), steady irreversibility never moved with the count, slow drift moved with it in every design, registered verdict inconclusive (one primary bar missed by 0.002), no contradiction of the theory.
 
 ## TT9. Tree rings
 
