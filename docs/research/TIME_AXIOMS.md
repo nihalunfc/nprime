@@ -101,7 +101,7 @@ Several event types are covered too: the total count is sufficient for `t`.
 `R` has `N_T = sqrt(N R T / 2π)(1 + o(1))`, from the counter law with `J = R` and
 `2D = R/N`. The ceiling then gives `N R ≤ Γ`. Ladder clocks (`d` events per tick, `N = d`,
 `R = Γ/d`) reach it: the implied `2π(N_T − c)²/(ΓT)` is 0.9986–0.9932 for `d = 1`–8 at
-`ΓT = 6400`, approaching 1 from below. All 44 ladder cases lie under the ceiling.
+`ΓT = 6400`, approaching 1 from below. All 24 ladder cases lie under the ceiling.
 
 **Corollary (uniformisation).** Every finite Markov jump process is such a clockwork once it is
 uniformised at its largest escape rate `Γ_max`. So for any readout, at every `T`,
