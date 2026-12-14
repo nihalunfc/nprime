@@ -123,7 +123,7 @@ H1 or H3 failing would mean the theory's ceiling and rule 2 do not separate cohe
 clocks as claimed. H6 failing would mean the two laws (linear records, square-root counters) do not
 describe one clock. D1 failing would mean the combination rule cannot be used for design with real noise.
 
-## Amendment A1 (14 December 2026, 20:35 UTC, before any N_T computation)
+## Amendment A1 (14 December 2026, 20:11 UTC (commit time), before any N_T computation)
 
 Design step finding, from exact tick moments only (mean and variance of the first tick time, no N_T):
 both registered coupling families make poor clocks. At σ = 12 and the best γ, Krawtchouk couplings give
