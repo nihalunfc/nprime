@@ -111,6 +111,16 @@ the count: 42 of 43 state pairs, with positive within-state coefficients. The fo
 cortex, and TC's bar was blocked by the wake/NREM confound. Firing rate is the strongest
 correlate of the count (within-state rank correlation +0.60 and +0.31).
 
+**Graded states (study TG, `TIME_GRADED.md`).** Registered before any statistic on 162 fresh
+subjects with many graded states each: OpenNeuro ds003380 (11 pigs: isoflurane, fentanyl,
+propofol at two depths, gradual ischemia, recovery) and PhysioNet HMC sleep (151 people, W to N3
+and REM), 3,313 windows. The guard passed (drift and steady irreversibility nearly uncorrelated,
+r = −0.16 and −0.09), so TC's confound is gone. The primary steady coefficient passed in sleep
+(−0.003 [−0.030, +0.025]) and failed in pigs (too wide, [−0.20, +0.18]): **inconclusive**, no
+contradiction. Drift: +0.57 and +0.50 (positive in 149 of 151 sleepers). A check after scoring
+showed the registered 0.5 s steady estimator is unreliable on EEG (split-half r ≈ 0); the
+reliable fast (64 Hz) estimator moves **against** the count, −0.077 [−0.112, −0.043] in sleep.
+
 ## 8. What would break the theory
 
 | Falsifier | Status |
@@ -123,7 +133,7 @@ correlate of the count (within-state rank correlation +0.60 and +0.31).
 | Free diffusion read from displacement above 1.142 | passed (PC1 H5c: max 1.123) |
 | An overdamped counter above the ceiling in the TT grid | none in 304,964 cases + 1,108 quantum cases (TT) |
 | N_T rising with entropy production in chemical oscillators | **failed** (TT7: Spearman −0.09 and −0.71); bounded oscillators follow C1, not a more-dissipation-more-time law |
-| Within-session brain count rising with housekeeping EP | not seen in 49 fresh sessions; registered verdict inconclusive (TC, TC2) |
+| Within-session brain count rising with housekeeping EP | not seen in 49 + 162 fresh subjects; registered verdicts inconclusive (TC, TC2, TG); reliable fast-scale irreversibility moves against the count (TG) |
 
 ## 9. Status of the ten published predictions (paper Sec. 11)
 
