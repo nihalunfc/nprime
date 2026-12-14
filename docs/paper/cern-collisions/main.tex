@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\input{numbers.tex}
+\input{verdicts.tex}
+\newcommand{\NT}{N_T}
+
+\title{Does collectivity switch on at one nat?\\[4pt]\large Emergence, time and entropy tested in open CERN collision data}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A general theory of emergence in this project calls a collective property emergent when the joint state of the parts carries at least one nat of information beyond the product of the parts' marginals (the shuffle null). Heavy-ion collisions are an ideal test: the shuffle null is event mixing, and collective flow is known to grow with multiplicity. With predictions registered before any statistic was computed, I use open ALICE Pb--Pb data at $\sqrt{s_{NN}}=5.02$\,TeV from CERN Open Data (\nnEvents{} selected events in this version), published flow and strangeness tables (HEPData), the LHCb $B\to hhh$ open data set and the PDG table. (E) For $N$ particles with flow $v_n$ and a random symmetry plane, the collective information depends only on $\chi^2=Nv_n^2$ and reaches one nat at $\chi^2=\nchiOnset$. In ALICE flow data the one-nat line is crossed at $N_{\rm ch}\approx\nPbPbCross$ (Pb--Pb) and $\nXeXeCross$ (Xe--Xe) particles in the barrel; pp and p--Pb never reach it (at most \nppCmax{} and \npPbCmax{} nats), although their two-particle correlations are collective in the usual sense. A Donsker--Varadhan lower bound with event mixing, computed directly on the open events, certifies one nat at $N^*\approx\nNstar$ selected tracks. \Everdict{} (1) A Pb--Pb collision lasts only $\nNplPeriph$--$\nNplCentral$ Planckian instants $\int k_BT\,d\tau/\hbar$ between formation and freeze-out, and the count grows as $S^{\nTbeta}$ with the entropy, neither the record law nor the counter law. (2) The entropy per participant pair grows as $s^{\nalpha\pm\nalphaErr}$. (3) The microscopic arrow of time is small per event: \nkaonNats{} nats per kaon (CPLEAR), \nBperfect{} nats per perfectly tagged $B^0$ pair (BaBar); a matter--antimatter asymmetry measured here in LHCb $B^\pm\to K^\pm K^+K^-$ decays, $A_{CP}=\nlhcbA\pm\nlhcbAerr$, gives \nlhcbNats{} nats per decay. (4) Read as a clock, any exponentially decaying particle tells apart at most $\NT=\nbitNT$ instants, whatever its lifetime; K$^0_{\rm S}$ and $\Lambda$ decays in the open data give $\NT=\nNTK$ and $\nNTL$. (5) Event multiplicities show no number-theoretic pattern. Every verdict, failure and fault is listed.
+\end{abstract}
+
+\section{Introduction}
+The companion paper \emph{When is something emergent?}~\citep{G1} defines the collective information of a system of parts as $C=\mathrm{KL}(P\,\|\,P_\perp)$, with $P_\perp$ the product of the parts' marginals, obtained in data by shuffling parts between samples. A property is called emergent when $C\ge1$ nat; for mean-field models the onset size follows from that rule. The flagship paper \emph{How much time is there?}~\citep{Q1} counts time as the number of instants a system tells apart, $\NT=e^{I(t;X_t)}$, with laws for records (linear in history), counters ($\propto\sqrt{\text{history}}$) and a decision threshold of 3.285 nats for the arrow of time.
+
+High-energy collisions put both ideas on public data. In heavy-ion physics the shuffle null already exists: \emph{event mixing}, building artificial events from particles of different events, is the standard way to remove correlations. Collective flow, the azimuthal anisotropy $v_n$ produced by pressure gradients, is seen in Pb--Pb, Xe--Xe and, weakly, in high-multiplicity pp and p--Pb collisions~\citep{CMSridge,ALICEflow}; strangeness is enhanced with multiplicity~\citep{ALICEstrange}. Whether these ``switch on'' at a threshold is debated. This study asks where the one-nat line lies, and adds five time and entropy questions that the same data can answer.
+
+\section{Data and pre-registration}
+All predictions and pass/fail bars were committed to the code repository before any statistic was computed (\texttt{docs/research/CERN\_COLLISIONS\_PREREG.md}, 14 December 2026, 05:41 UTC). Before that only the K$^0_{\rm S}$ and $\Lambda$ mass peaks of one file were looked at, to check the reader.
+\begin{itemize}\itemsep0pt
+\item \textbf{ALICE Pb--Pb, $\sqrt{s_{NN}}=5.02$\,TeV (LHC15o)}, converted Run~2 AO2D files from CERN Open Data~\citep{ALICEopen}: \nnFiles{} files from \nnRuns{} runs, streamed, summarised per event and deleted. Events: valid V0M centrality 0--90\,\%, $|z_{\rm vtx}|<10$\,cm, a tracks-versus-tracklets pile-up cut; \nnEvents{} events pass. Tracks: TPC+ITS refit, $\ge70$ crossed rows, $\chi^2$/cluster$<4$, an SPD hit, DCA cuts, $|\eta|<0.8$, $0.2<p_T<5$\,GeV/$c$. V$^0$ vertices are re-found by intersecting helices; the cascade candidates ($\Xi$, $\Omega$) did not reconstruct with this simplified vertexer and are not used.
+\item \textbf{HEPData}~\citep{hepdata}: ALICE $v_2\{2\}$, $v_3\{2\}$ vs $N_{\rm ch}$ in pp, p--Pb, Xe--Xe and Pb--Pb~\citep{ALICEflow}; strange-to-pion ratios in pp at 7\,TeV~\citep{ALICEstrange}; pion HBT radii in Pb--Pb at 2.76\,TeV~\citep{ALICEhbt}; $dN_{\rm ch}/d\eta$ in Pb--Pb~\citep{ALICEdndeta276,ALICEdndeta502} and Au--Au~\citep{PHOBOS}.
+\item \textbf{LHCb} $B^\pm\to h^\pm h^+h^-$ open data (2011, record 4900)~\citep{LHCbopen}.
+\item \textbf{PDG} 2024 masses and widths via the \texttt{particle} package~\citep{PDG}.
+\end{itemize}
+
+\section{Test E: does collectivity switch on at one nat?}
+\paragraph{Theory.} Let $N$ azimuths be independent given a symmetry plane $\Psi$, $f(\phi|\Psi)=(1+2v\cos n(\phi-\Psi))/2\pi$, with $\Psi$ uniform. The marginals are uniform, so $C$ is the total correlation $C=E\ln\langle\prod_i 2\pi f(\phi_i|\Psi)\rangle_\Psi$. For large $N$ with $\chi^2=Nv^2$ fixed,
+\begin{equation}
+C(\chi^2)=E\ln I_0\!\big(2v|Q_n|\big)-\chi^2,
+\end{equation}
+with $Q_n=\sum_i e^{in\phi_i}$; it depends on $\chi^2$ alone (checked against direct Monte Carlo at $v=0.03$--$0.15$). $C=\nCatOne$ nats at $\chi^2=1$, one nat at $\chi^2=\nchiOnset$, and the arrow threshold 3.285 nats at $\chi^2=\nchiArrow$. Independent harmonics add. The one-nat line is therefore the point where one event's particles determine their own symmetry plane --- the ``event-plane resolution'' of flow analyses, here with a fixed information value.
+
+\paragraph{Certified bound on open events.} For a critic $T$, $C\ge E_P[T]-\ln E_{\rm mix}[e^T]$ (Donsker--Varadhan), where $P$ is the real events and ``mix'' the mixed events. I use $T=\sum_{n=2,3}\ln\langle\prod_i(1+2\hat v_n\cos n(\phi_i-\Psi))\rangle_\Psi$ with $\hat v_n$ from the other half of the events (two-subevent $v_n\{2,|\Delta\eta|>0.8\}$), and mix tracks within each run and multiplicity class, which keeps the detector acceptance. The bound is valid whatever the true correlation structure; nonflow correlations that resemble flow also count, as they should for $C$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.86\linewidth]{figs/ce_onset.png}
+\caption{Collective information per event against the number of charged particles in the ALICE barrel. Lines: the $\chi^2$ law fed with ALICE $v_2\{2\}$ and $v_3\{2\}$ (HEPData). Points: the Donsker--Varadhan lower bound computed on the open Pb--Pb events (selected tracks), with bootstrap errors. Dashed: one nat.}\label{fig:onset}
+\end{figure}
+
+\paragraph{Results.} Fig.~\ref{fig:onset}. With published flow coefficients, Pb--Pb crosses one nat at $N_{\rm ch}=\nPbPbCross$ and Xe--Xe at $\nXeXeCross$: two nuclei of different size cross at nearly the same multiplicity, as the $\chi^2$ law requires when $v_2$ is similar. The highest pp class reaches \nppCmax{} nats and the highest p--Pb class \npPbCmax{}: in small systems each event's particles share a plane only weakly, although averaged over many events the correlation is clearly collective. On the open events, the certified bound crosses one nat at $N^*\approx\nNstar$ selected tracks, where the measured $v_2$ and $v_3$ give $\chi^2_{\rm eff}=\nchiStar$ (E1 bar: 1.5--2.8). Below $\sim70$ tracks the bound lies above the flow-only line: mixing also removes few-particle (nonflow) correlations from jets, decays and Bose--Einstein pairs, which the critic partly sees. In the most central classes the bound falls again, because $v_2$ falls (the collision becomes round) faster than $N$ grows. $c_2\{4\}$ is negative in every class above $N\approx\ncSign$ \Etwoclause{}
+
+\paragraph{Strangeness.} From the ALICE pp yields ($\pi$, K, p, $\Lambda$, $\Xi$, $\Omega$), the information per event that tells the event's hadron composition from the lowest-multiplicity composition reaches only \nstrDmax{} nats at the highest pp multiplicity; extrapolating its power law ($\mathrm{KL}\propto (dN/d\eta)^{\nstrPow}$) gives one nat near $dN/d\eta\approx\nstrCross$, i.e.\ about $1.4\times\nstrCross$ particles in the barrel, within a factor 3 of the flow onset. This rests on an extrapolation and is reported as such. In the own Pb--Pb data (efficiency-uncorrected, shape only) K$^0_{\rm S}$ per track stays within 6.4--7.7$\times10^{-3}$ across classes, while $\Lambda+\bar\Lambda$ per track rises by a factor 1.6 from 10 to 100 tracks and is flat above, the known saturation of strange-baryon enhancement. The detector-level composition information crosses one nat only in the most central class, carried by the sheer number of particles; because the efficiency is not corrected this is not used for a bar.
+
+\section{Test 1: how many instants does a collision last?}
+With Bjorken cooling at fixed entropy, $T(\tau)\propto\tau^{-1/3}$, the number of Planckian instants between formation ($\tau_0=0.6$\,fm/$c$) and freeze-out is $N_{\rm Pl}=\int k_BT\,d\tau/\hbar=\tfrac32[T\tau]_{\tau_0}^{\tau_f}/\hbar c$. The freeze-out time $\tau_f$ follows from fitting $R_{\rm long}=\tau_f\sqrt{T_{\rm kin}/m_T}$ to the ALICE pion radii per centrality. Central collisions last $\tau_f=\ntauCentral$\,fm/$c$ and $N_{\rm Pl}=\nNplCentral$ instants while carrying $S\approx\nScentral$ units of entropy per unit rapidity; at 50--60\,\% $N_{\rm Pl}=\nNplPeriph$. The fitted law $N_{\rm Pl}\propto S^{\nTbeta}$ (with $\tau_f\propto (dN/d\eta)^{\nTtau}$, in line with the decoupling-time exponent of the companion study~\citep{CM}) is neither the record law (slope 1) nor the counter law (1/2): \Tverdict{} A collision is an extremely wasteful clock: the Margolus--Levitin bound allows $\sim\nNmlCentral$ orthogonal states, the thermal dynamics uses about ten.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.48\linewidth]{figs/ce_timecount.png}\hfill
+\includegraphics[width=0.48\linewidth]{figs/ce_entropy.png}
+\caption{Left: Planckian instants per Pb--Pb collision against entropy per unit rapidity, with the record and counter slopes. Right: charged particles per participant pair in central A--A collisions against energy.}\label{fig:time}
+\end{figure}
+
+\section{Test 2: entropy per collision}
+With $dS/d\eta\approx7.5\,dN_{\rm ch}/d\eta$, the entropy per participant pair in central A--A collisions grows as $s^{\nalpha\pm\nalphaErr}$ from 56\,GeV to 5.02\,TeV (bar 0.13--0.18; \Talphaverdict). The own SPD-tracklet ratio between 0--5\,\% and 70--80\,\% centrality is \ntrOwn, against \ntrPub{} published (\ntrDiff\,\%; \Ttrverdict).
+
+\section{Test 3: the arrow of time in nats}
+The information that tells a process from its time reverse is $\mathrm{KL}(P_{\rm fwd}\|P_{\rm rev})$. For a rate asymmetry $A$ it is $A\ln\frac{1+A}{1-A}\approx2A^2$ per event. CPLEAR's direct T-violation asymmetry $A_T=6.6\times10^{-3}$ gives \nkaonNats{} nats per event, so \nkaonEvents{} events are needed to decide the arrow at 3.285 nats. BaBar's T-violating $\Delta S_T=-1.37$ in entangled $B^0$ pairs gives \nBperfect{} nats per perfectly tagged pair (\nBtag{} with realistic tagging): $\sim\nBpairs$ pairs decide the arrow. In the LHCb open data I select $B^\pm\to K^\pm K^+K^-$ with kaon identification and sideband subtraction (\nlhcbN{} signal decays, MagnetUp\Lhcbsample) and find $A_{CP}=\nlhcbA\pm\nlhcbAerr$ (stat.; no production or detection asymmetry correction), \Lhcbverdict{} The global asymmetry carries \nlhcbNats{} nats per decay (\nlhcbDecays{} decays to decide which is matter). The Dalitz-plot KL between $B^+$ and $B^-$ is \nlhcbDal{} nats against \nlhcbNull{} (95\,\%: \nlhcbNullHi) for charge-shuffled samples: the local asymmetries across the Dalitz plane carry about three times more arrow information per decay than the global one. CP asymmetry is a time asymmetry only through CPT.
+
+\section{Test 4: unstable particles as clocks}
+A particle read as ``decayed or not'' at a time $t$ uniform in $(0,T]$ gives $I(t;X_t)$ maximal at $T=\nbitT$ lifetimes, $I=\nbitI$ nats, $\NT=\nbitNT$. The number is the same for every exponentially decaying particle: a $\rho$ meson and a neutron are the same clock, rescaled. Across the PDG table the internal (Compton) ticks per lifetime $m/\Gamma$ range from 1.3 to $10^{\npdgMax}$ (\npdgN{} particles; \npdgLt\,\% of hadrons have $m/\Gamma<2$): ticks are not instants. In the open data, K$^0_{\rm S}$ proper decay lengths in 2--30\,cm give $c\tau=\nctauK\pm\nctauKerr$\,cm (PDG 2.684; ratio \nratioK) and $\NT=\nNTK$; $\Lambda$ gives $c\tau=\nctauL\pm\nctauLerr$\,cm (PDG 7.89; ratio \nratioL, \Lverdict) and $\NT=\nNTL$. $N$ particles read together through their survivor count form a counter: $\NT\propto N^{\nensBeta}$ (bar 0.45--0.55).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/ce_clocks.png}
+\caption{Left: internal ticks per lifetime across the PDG table. Middle: K$^0_{\rm S}$ and $\Lambda$ signal against proper decay length in the open Pb--Pb data. Right: instants told apart by $N$ decaying particles read together.}\label{fig:clocks}
+\end{figure}
+
+\section{Test 5: number patterns (control)}
+Multiplicities at prime values show no excess over a local interpolation of their neighbours ($z=\nprimeZ$ for selected tracks, $\nprimeZtl$ for tracklets), and residues modulo 2--12 are uniform. Of \npatN{} tests none passes the Bonferroni bar (smallest $p=\npatMinP$). As predicted, collision multiplicities carry no number-theoretic structure.
+
+\section{Verdicts}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lXl}\toprule
+Bar & Prediction & Verdict\\\midrule
+\verdicttable
+\bottomrule\end{tabularx}\end{center}
+
+\section{Faults and limits}
+\begin{itemize}\itemsep0pt
+\item Only part of the open Pb--Pb sample was processed (download rate); the low-multiplicity classes have few events.
+\item The cascade ($\Xi$, $\Omega$) reconstruction failed with the simplified vertexer, so multi-strange onset uses published pp yields only, and the strangeness onset rests on an extrapolation.
+\item No efficiency or acceptance correction is applied to the own data; flow coefficients from two-subevent correlations contain residual nonflow; the DV bound counts any correlation the critic can see.
+\item The time count uses a Bjorken ideal-gas model with an assumed transverse area and $T_{\rm kin}$; the HBT data are at 2.76\,TeV.
+\item The LHCb asymmetry is raw (no production/detection asymmetry correction) and uses one magnet polarity unless stated.
+\item The canonical CERN file host (eospublic) presents a certificate the analysis machine does not trust; the same files were read from the opendata.cern.ch mirror.
+\end{itemize}
+
+\paragraph{Code and data.} \texttt{nprime cern} (\url{https://github.com/nihalunfc/nprime}), results \texttt{docs/results/CE1\_cern\_collisions.json}. No collision data are stored in the repository.
+
+\begin{thebibliography}{99}\small
+\bibitem{G1} N.~V.~Sulaiman, ``When is something emergent?'', Zenodo (2026), doi:10.5281/zenodo.24982327.
+\bibitem{Q1} N.~V.~Sulaiman, ``How much time is there?'', Zenodo (2026), doi:10.5281/zenodo.24982418.
+\bibitem{CM} N.~V.~Sulaiman, ``More studies on CERN open data'' (companion study), \url{https://nihalsulaiman.com/n-prime/cern-more/} (2026).
+\bibitem{CMSridge} V.~Khachatryan \emph{et al.} (CMS), JHEP \textbf{09}, 091 (2010).
+\bibitem{ALICEflow} S.~Acharya \emph{et al.} (ALICE), PRL \textbf{123}, 142301 (2019); HEPData ins1723697.
+\bibitem{ALICEstrange} J.~Adam \emph{et al.} (ALICE), Nature Phys.\ \textbf{13}, 535 (2017); HEPData ins1471838.
+\bibitem{ALICEhbt} J.~Adam \emph{et al.} (ALICE), PRC \textbf{93}, 024905 (2016); HEPData ins1384807.
+\bibitem{ALICEdndeta276} K.~Aamodt \emph{et al.} (ALICE), PRL \textbf{106}, 032301 (2011); HEPData ins880049.
+\bibitem{ALICEdndeta502} J.~Adam \emph{et al.} (ALICE), PRL \textbf{116}, 222302 (2016); HEPData ins1410589.
+\bibitem{PHOBOS} B.~B.~Back \emph{et al.} (PHOBOS), PRL \textbf{85}, 3100 (2000); HEPData ins530501.
+\bibitem{ALICEopen} ALICE Collaboration, Pb--Pb 5.02\,TeV AO2D (LHC15o), CERN Open Data Portal, records 11400--11484 (2024).
+\bibitem{LHCbopen} LHCb Collaboration, ``Matter Antimatter Differences (B meson decays to three hadrons)'', CERN Open Data Portal, record 4900 (2017).
+\bibitem{LHCbKKK} R.~Aaij \emph{et al.} (LHCb), PRL \textbf{111}, 101801 (2013).
+\bibitem{CPLEAR} A.~Angelopoulos \emph{et al.} (CPLEAR), Phys.\ Lett.\ B \textbf{444}, 43 (1998).
+\bibitem{BaBar} J.~P.~Lees \emph{et al.} (BaBar), PRL \textbf{109}, 211801 (2012).
+\bibitem{PDG} S.~Navas \emph{et al.} (Particle Data Group), PRD \textbf{110}, 030001 (2024).
+\bibitem{hepdata} E.~Maguire, L.~Heinrich, G.~Watt, J.\ Phys.\ Conf.\ Ser.\ \textbf{898}, 102006 (2017).
+\end{thebibliography}
+\end{document}

@@ -126,6 +126,11 @@ def main(argv=None):
     pc.add_argument("--out", default="physclocks")
     pc.add_argument("--quick", action="store_true", help="skip GNSS station clocks")
     pc.add_argument("--figs", default=None, help="also write the figures into this folder")
+    ce = sub.add_parser("cern", help="study CE1: one-nat onset of flow/strangeness, time count, entropy, CP arrow, decay clocks, number control in CERN open data (ALICE, LHCb, HEPData, PDG)")
+    ce.add_argument("--out", default="cern")
+    ce.add_argument("--sum", default=None, help="folder of per-file AO2D summaries (nprime.cern_aod); without it only HEPData/PDG/LHCb parts run")
+    ce.add_argument("--lhcb", default=None, help="folder holding B2HHH_MagnetUp/Down.root (CERN Open Data record 4900)")
+    ce.add_argument("--figs", default=None, help="also write the figures into this folder")
     pcs = sub.add_parser("pulsars", help="study PSR1: pulsars as natural clocks (NANOGrav 9-yr MSPs, Vela, J0007+7303; needs pip install pint-pulsar)")
     pcs.add_argument("--out", default="pulsars")
     pcs.add_argument("--limit", type=int, default=None, help="only the first N MSPs (pipeline check)")
@@ -605,6 +610,13 @@ def main(argv=None):
     if args.cmd == "time-second-law":
         from .second_law import run as _slrun
         _slrun(args.out, quick=args.quick, paper=args.paper)
+        return
+    if args.cmd == "cern":
+        from .cern_collisions import run as _cerun
+        r = _cerun(args.out, sumdir=args.sum, lhcb_dir=args.lhcb)
+        if args.figs:
+            from .cern_collisions_figs import figures as _cefig
+            _cefig(r, args.figs)
         return
     if args.cmd == "pulsars":
         from .pulsar_clock import run as _pcrun, figures as _pcfig
