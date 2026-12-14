@@ -1,0 +1,39 @@
+{
+ "kind": "relaxation",
+ "name": "Deterministic 4-cycle: meets the relaxation price with equality",
+ "author": "N Prime",
+ "transition": [
+  [
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   0
+  ]
+ ],
+ "p0": [
+  1,
+  0,
+  0,
+  0
+ ],
+ "steps": 4,
+ "start": 0
+}

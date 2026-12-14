@@ -1,6 +1,7 @@
 """Command line: ``nprime <command>``.
 
   nprime count 1e10                      exact pi(x), segmented sieve
+  nprime ceiling-check sub.json          time-count ceiling challenge: check a submitted Markov process
   nprime verify --upto 1e10              check pi(10^k) against published values
   nprime store build data/primes --upto 1e9    write the gap-byte store
   nprime render ulam --size 4096 --out ulam.png [--overlay euler]
@@ -86,6 +87,11 @@ MOVIES = ["polar-zoom", "sacks-grow", "ulam-grow", "explicit"]
 
 
 def main(argv=None):
+    import sys as _sys
+    _argv = list(_sys.argv[1:] if argv is None else argv)
+    if _argv[:1] == ["ceiling-check"]:  # challenge checker: own argument parser
+        from .ceiling_check import main as _cc
+        raise SystemExit(_cc(_argv[1:]))
     ap = argparse.ArgumentParser(prog="nprime", description="N Prime: a visual atlas of the primes")
     sub = ap.add_subparsers(dest="cmd", required=True)
 

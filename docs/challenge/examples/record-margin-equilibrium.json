@@ -1,0 +1,59 @@
+{
+ "kind": "counter",
+ "name": "Closest approach: an unbiased (equilibrium) 4-state counter, Sigma = 0",
+ "author": "N Prime study TT (TT1)",
+ "rates": [
+  [
+   0,
+   10,
+   0,
+   10
+  ],
+  [
+   10,
+   0,
+   10,
+   0
+  ],
+  [
+   0,
+   10,
+   0,
+   10
+  ],
+  [
+   10,
+   0,
+   10,
+   0
+  ]
+ ],
+ "currents": [
+  [
+   0,
+   1,
+   0,
+   -1
+  ],
+  [
+   -1,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   -1,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   -1,
+   0
+  ]
+ ],
+ "T": 10,
+ "readout": "K"
+}
