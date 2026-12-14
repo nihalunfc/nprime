@@ -191,6 +191,15 @@ def main(argv=None):
     asp = sub.add_parser("arrow-stages-paper", help="figures and numbers.tex for the G5 paper from its results")
     asp.add_argument("--results", default="docs/results/G5_arrow_stages.json")
     asp.add_argument("--out", default="docs/paper/arrow-stages")
+    # study OL, origin of life as a one-nat onset (RAF chemistry + quasispecies)
+    olr = sub.add_parser("life-onset", help="study OL: is the origin of life a one-nat onset? RAF chemistry, error threshold, time count")
+    olr.add_argument("--out", default="life-onset")
+    olr.add_argument("--quick", action="store_true")
+    olr.add_argument("--amend", default=None, help="first-run JSON: run the exploratory amendment E on top of it")
+    olr.add_argument("--split", action="store_true", help="add the post-hoc before/after-ignition split to OUT/OL_life_onset.json")
+    olp = sub.add_parser("life-onset-paper", help="figures and numbers.tex for the OL paper from its results")
+    olp.add_argument("--results", default="docs/results/OL_life_onset.json")
+    olp.add_argument("--out", default="docs/paper/life-onset")
     # study T3, origin of time (motion vs entropy), companion to Q1
     og = sub.add_parser("origin", help="study T3: does motion make time? order, duration, direction, Janus point, local vs global time")
     og.add_argument("--out", default="origin")
@@ -706,6 +715,19 @@ def main(argv=None):
     if args.cmd == "arrow-stages-paper":
         from .paper_arrow_stages import make as _asmake
         print(_asmake(args.results, args.out))
+        return
+    if args.cmd == "life-onset":
+        from . import life_onset as _ol
+        if args.amend:
+            _ol.run_amendment(args.amend, args.out)
+        elif args.split:
+            _ol.run_split(f"{args.out}/OL_life_onset.json")
+        else:
+            _ol.run(args.out, quick=args.quick)
+        return
+    if args.cmd == "life-onset-paper":
+        from .paper_life_onset import run as _olp
+        print(_olp(args.results, args.out))
         return
     if args.cmd == "origin":
         from .origin import run as _orun
