@@ -11,6 +11,7 @@
   nprime atlas2 --out atlas/ --upto 1e12 phase 2a statistics (twins, record gaps, races, Goldbach)
   nprime atlas3 --out atlas/ --upto 1e13 phase 2b: past 10^12 (full pass, exact pi to 10^16, windows to 10^18)
   nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
+  nprime cern-more --figs DIR           study CM: twelve more CERN open-data tests (HEPData + CMS CSV + PDG)
   nprime emergence --out emergence/      at what group size does a collective appear (percolation, sync, cascades, Erdos-Kac)
   nprime physclocks --out pc1/           study PC1: time count in physical systems with known dissipation (colloid, GNSS clocks)
   nprime altermagnet --out am1/           study AM1: altermagnets as emergent clocks (one nat, split bands, chiral magnons)
@@ -88,6 +89,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="nprime", description="N Prime: a visual atlas of the primes")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
+    # study CM: twelve more CERN open-data tests (own block, top of the list, to avoid merge conflicts)
+    cmx = sub.add_parser("cern-more", help="study CM: twelve more CERN open-data tests (entropy of hadronisation, HBT, onset, hadron spectrum, Benford, Higgs)")
+    cmx.add_argument("--cache", default="data/cern_more", help="download cache (git-ignored)")
+    cmx.add_argument("--out", default="docs/results")
+    cmx.add_argument("--figs", default=None, help="also write figures cm01-cm08 here")
     # study Y1 (registered first to keep merges with other studies conflict-free)
     ym = sub.add_parser("yangmills", help="study Y1: SU(2) lattice Yang-Mills, mass gap, string tension, deconfinement onset")
     ym.add_argument("--cache", default="ym_cache", help="where raw Monte Carlo files go (never commit them)")
@@ -568,6 +574,14 @@ def main(argv=None):
 
     args = ap.parse_args(argv)
 
+    if args.cmd == "cern-more":
+        from .cern_more import run as _cmrun, summary as _cmsum
+        _r = _cmrun(args.cache, args.out)
+        print(_cmsum(_r))
+        if args.figs:
+            from .cern_more_figs import figures as _cmfig
+            _cmfig(_r, args.figs)
+        return
     if args.cmd == "yangmills":
         from .yangmills_runs import run_all
         run_all(args.cache, args.out, quick=args.quick, analyse_only=args.analyse_only)
