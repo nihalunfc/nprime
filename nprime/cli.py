@@ -12,6 +12,7 @@
   nprime atlas3 --out atlas/ --upto 1e13 phase 2b: past 10^12 (full pass, exact pi to 10^16, windows to 10^18)
   nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
   nprime cern-more --figs DIR           study CM: twelve more CERN open-data tests (HEPData + CMS CSV + PDG)
+  nprime primes-dead --out pd/           study PD: the primes as a DEAD system (sieve depth, one nat, retrodiction)
   nprime emergence --out emergence/      at what group size does a collective appear (percolation, sync, cascades, Erdos-Kac)
   nprime physclocks --out pc1/           study PC1: time count in physical systems with known dissipation (colloid, GNSS clocks)
   nprime altermagnet --out am1/           study AM1: altermagnets as emergent clocks (one nat, split bands, chiral magnons)
@@ -146,6 +147,9 @@ def main(argv=None):
     zc.add_argument("--quick", action="store_true", help="theory + Odlyzko tables only (~1 min)")
     zc.add_argument("--theory-only", action="store_true")
     zc.add_argument("--cache", default="data/zeros")
+    pdp = sub.add_parser("primes-dead", help="study PD: the primes as a DEAD system (local sieving, global order, one-nat test, retrodiction)")
+    pdp.add_argument("--out", default="primes_dead")
+    pdp.add_argument("--quick", action="store_true")
     oc = sub.add_parser("optclock", help="study Q1 (optimal clock): are the primes the optimal clock? comparison sequences, time-entropy frontier, e^(gamma-1) universality")
     oc.add_argument("--out", default="optclock")
     oc.add_argument("--quick", action="store_true", help="small sizes, about 20 s (CI check)")
@@ -641,6 +645,10 @@ def main(argv=None):
             import json as _json
             R = _zcfig(R, args.out, cache=args.cache)
             _json.dump(R, open(args.out.rstrip("/") + "/results.json", "w"), indent=1)
+        return
+    if args.cmd == "primes-dead":
+        from .primes_dead import run as _pdrun
+        _pdrun(args.out, quick=args.quick)
         return
     if args.cmd == "optclock":
         from .optclock import run as _ocrun
