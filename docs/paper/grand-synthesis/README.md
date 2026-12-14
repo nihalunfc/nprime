@@ -1,4 +1,4 @@
-# Grand synthesis: the time count, emergence and the DEAD model (draft v1.1)
+# Grand synthesis: the time count, emergence and the DEAD model (draft v1.2)
 
 Cross-theme synthesis of the studies completed on 14 December 2026: what is proven, measured, failed and speculative, with five cross-theme lessons and a claim-by-claim scorecard.
 
