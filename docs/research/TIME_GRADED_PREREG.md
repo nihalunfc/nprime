@@ -108,3 +108,11 @@ Reading the pig file lists showed three things the registration did not cover.
 
 One pig run had started before this amendment. It was stopped and its two output files were
 deleted unread.
+
+## Amendment A2 (14 Dec 2026, after the runs, before any statistic)
+
+In three sleep records (SN014, SN064, SN135) the irreversibility estimator stopped on a singular
+covariance matrix, which happens when a channel is flat. A window whose estimator fails now gets
+no value for that quantity and is dropped from the tests that need it, as the registration
+already does for missing values. All three records keep fewer than 4 complete windows, so they
+drop out. No statistic had been computed when this change was made.

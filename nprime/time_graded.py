@@ -158,6 +158,13 @@ def windows_hmc(z, rng):
 
 
 # ----------------------------------------------------------------------------- one subject
+def _safe(f):
+    try:
+        return f()
+    except np.linalg.LinAlgError:
+        return float("nan")
+
+
 def analyse(name, wins, rng):
     from .time_dissipation import gauss_irrev
     from .time_dissipation_fresh import decode_mi_feat, eeg_features
@@ -178,8 +185,8 @@ def analyse(name, wins, rng):
     for (st, _), Fe, bb, rw in zip(wins, feats, bbs, raws):
         lnNT = float(np.mean([decode_mi_feat(Fe[:, i * 120:(i + 1) * 120], 12, rng, 20)[0] for i in range(5)]))
         y = W.T @ (Fe - mu[:, None])                       # 5 x 600 at 0.5 s
-        steady = gauss_irrev([y], 1)["cv"]
-        fast = gauss_irrev([Wr.T @ (rw - rw.mean(1, keepdims=True))], 1)["cv"]
+        steady = _safe(lambda: gauss_irrev([y], 1)["cv"])           # amendment A2
+        fast = _safe(lambda: gauss_irrev([Wr.T @ (rw - rw.mean(1, keepdims=True))], 1)["cv"])
         y1 = y.reshape(5, 300, 2).mean(2)                  # 1 s bins
         v = y1.var(1).sum()
         if v > 0:
