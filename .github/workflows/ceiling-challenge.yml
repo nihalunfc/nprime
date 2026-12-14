@@ -1,0 +1,30 @@
+name: ceiling-challenge
+on:
+  push:
+    branches: [main]
+    paths: ["nprime/ceiling_check.py", "docs/challenge/**", "tests/test_ceiling_check.py", ".github/workflows/ceiling-challenge.yml"]
+  pull_request:
+    paths: ["nprime/ceiling_check.py", "docs/challenge/**", "tests/test_ceiling_check.py", ".github/workflows/ceiling-challenge.yml"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy pytest
+      - run: PYTHONPATH=. pytest -q tests/test_ceiling_check.py
+      - name: Check every example and submission (checker needs only numpy + scipy)
+        run: |
+          status=0
+          for f in docs/challenge/examples/*.json docs/challenge/submissions/*.json; do
+            [ -e "$f" ] || continue
+            echo "::group::$f"
+            python nprime/ceiling_check.py "$f"; rc=$?
+            echo "::endgroup::"
+            if [ $rc -eq 2 ]; then echo "::warning file=$f::checker reports a NEW RECORD"; fi
+            if [ $rc -eq 1 ]; then echo "::error file=$f::invalid submission"; status=1; fi
+          done
+          exit $status

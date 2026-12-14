@@ -1,0 +1,29 @@
+{
+ "kind": "relaxation",
+ "name": "Lazy 3-state chain relaxing from one corner",
+ "author": "N Prime",
+ "transition": [
+  [
+   0.8,
+   0.1,
+   0.1
+  ],
+  [
+   0.1,
+   0.8,
+   0.1
+  ],
+  [
+   0.1,
+   0.1,
+   0.8
+  ]
+ ],
+ "p0": [
+  1,
+  0,
+  0
+ ],
+ "steps": 20,
+ "start": 0
+}

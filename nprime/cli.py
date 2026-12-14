@@ -1,6 +1,7 @@
 """Command line: ``nprime <command>``.
 
   nprime count 1e10                      exact pi(x), segmented sieve
+  nprime ceiling-check sub.json          time-count ceiling challenge: check a submitted Markov process
   nprime verify --upto 1e10              check pi(10^k) against published values
   nprime store build data/primes --upto 1e9    write the gap-byte store
   nprime render ulam --size 4096 --out ulam.png [--overlay euler]
@@ -12,6 +13,7 @@
   nprime atlas3 --out atlas/ --upto 1e13 phase 2b: past 10^12 (full pass, exact pi to 10^16, windows to 10^18)
   nprime candidates --out candidates/  phase 5: N Prime's own candidate equations (N1-N4)
   nprime cern-more --figs DIR           study CM: twelve more CERN open-data tests (HEPData + CMS CSV + PDG)
+  nprime primes-dead --out pd/           study PD: the primes as a DEAD system (sieve depth, one nat, retrodiction)
   nprime emergence --out emergence/      at what group size does a collective appear (percolation, sync, cascades, Erdos-Kac)
   nprime physclocks --out pc1/           study PC1: time count in physical systems with known dissipation (colloid, GNSS clocks)
   nprime altermagnet --out am1/           study AM1: altermagnets as emergent clocks (one nat, split bands, chiral magnons)
@@ -86,6 +88,11 @@ MOVIES = ["polar-zoom", "sacks-grow", "ulam-grow", "explicit"]
 
 
 def main(argv=None):
+    import sys as _sys
+    _argv = list(_sys.argv[1:] if argv is None else argv)
+    if _argv[:1] == ["ceiling-check"]:  # challenge checker: own argument parser
+        from .ceiling_check import main as _cc
+        raise SystemExit(_cc(_argv[1:]))
     ap = argparse.ArgumentParser(prog="nprime", description="N Prime: a visual atlas of the primes")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -146,6 +153,9 @@ def main(argv=None):
     zc.add_argument("--quick", action="store_true", help="theory + Odlyzko tables only (~1 min)")
     zc.add_argument("--theory-only", action="store_true")
     zc.add_argument("--cache", default="data/zeros")
+    pdp = sub.add_parser("primes-dead", help="study PD: the primes as a DEAD system (local sieving, global order, one-nat test, retrodiction)")
+    pdp.add_argument("--out", default="primes_dead")
+    pdp.add_argument("--quick", action="store_true")
     oc = sub.add_parser("optclock", help="study Q1 (optimal clock): are the primes the optimal clock? comparison sequences, time-entropy frontier, e^(gamma-1) universality")
     oc.add_argument("--out", default="optclock")
     oc.add_argument("--quick", action="store_true", help="small sizes, about 20 s (CI check)")
@@ -185,6 +195,15 @@ def main(argv=None):
     asp = sub.add_parser("arrow-stages-paper", help="figures and numbers.tex for the G5 paper from its results")
     asp.add_argument("--results", default="docs/results/G5_arrow_stages.json")
     asp.add_argument("--out", default="docs/paper/arrow-stages")
+    # study OL, origin of life as a one-nat onset (RAF chemistry + quasispecies)
+    olr = sub.add_parser("life-onset", help="study OL: is the origin of life a one-nat onset? RAF chemistry, error threshold, time count")
+    olr.add_argument("--out", default="life-onset")
+    olr.add_argument("--quick", action="store_true")
+    olr.add_argument("--amend", default=None, help="first-run JSON: run the exploratory amendment E on top of it")
+    olr.add_argument("--split", action="store_true", help="add the post-hoc before/after-ignition split to OUT/OL_life_onset.json")
+    olp = sub.add_parser("life-onset-paper", help="figures and numbers.tex for the OL paper from its results")
+    olp.add_argument("--results", default="docs/results/OL_life_onset.json")
+    olp.add_argument("--out", default="docs/paper/life-onset")
     # study T3, origin of time (motion vs entropy), companion to Q1
     og = sub.add_parser("origin", help="study T3: does motion make time? order, duration, direction, Janus point, local vs global time")
     og.add_argument("--out", default="origin")
@@ -642,6 +661,10 @@ def main(argv=None):
             R = _zcfig(R, args.out, cache=args.cache)
             _json.dump(R, open(args.out.rstrip("/") + "/results.json", "w"), indent=1)
         return
+    if args.cmd == "primes-dead":
+        from .primes_dead import run as _pdrun
+        _pdrun(args.out, quick=args.quick)
+        return
     if args.cmd == "optclock":
         from .optclock import run as _ocrun
         _ocrun(args.out, quick=args.quick)
@@ -700,6 +723,19 @@ def main(argv=None):
     if args.cmd == "arrow-stages-paper":
         from .paper_arrow_stages import make as _asmake
         print(_asmake(args.results, args.out))
+        return
+    if args.cmd == "life-onset":
+        from . import life_onset as _ol
+        if args.amend:
+            _ol.run_amendment(args.amend, args.out)
+        elif args.split:
+            _ol.run_split(f"{args.out}/OL_life_onset.json")
+        else:
+            _ol.run(args.out, quick=args.quick)
+        return
+    if args.cmd == "life-onset-paper":
+        from .paper_life_onset import run as _olp
+        print(_olp(args.results, args.out))
         return
     if args.cmd == "origin":
         from .origin import run as _orun
