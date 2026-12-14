@@ -58,8 +58,10 @@ def fetch(ds, cache, log=print):
             si = u["spike_times_index"][:]
             st = u["spike_times"][:]
             starts = np.r_[0, si[:-1]]
-            if area_name is None:
+            if area_name is None and "brain_region" in u:
                 area = np.array([_dec(s) for s in u["brain_region"][:]])
+            elif area_name is None:
+                area = np.array(["VISp"] * len(si))  # amendment A1: 000166 is V1 only
             else:
                 area = np.array([area_name] * len(si))
             np.savez_compressed(p, area=area, n_units=len(si), st_label=lab,

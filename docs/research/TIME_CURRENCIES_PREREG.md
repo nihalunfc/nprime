@@ -71,3 +71,10 @@ direction (same sign of the difference).
 Every failure, dropped session and estimator problem is reported in the results file under
 "Faults and dead ends". Changes after this commit are recorded as dated amendments, made
 before the affected statistic is computed.
+
+## Amendment A1 (14 Dec 2026, after fetching, before any statistic)
+
+One 000166 file (sub-YMV03) has no `brain_region` column in its units table. Every 000166
+recording is from primary visual cortex, so its units are labelled `VISp`. This changes data
+loading only. The 000166 files also contain a micro-arousal state (`ma`); it is not one of the
+three analysed states and is ignored, as the frozen pipeline already does.
