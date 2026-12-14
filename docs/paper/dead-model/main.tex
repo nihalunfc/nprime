@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newcommand{\NT}{N_T}
+\newcommand{\spec}{\textsuperscript{\textcolor{orange!80!black}{[S]}}}
+\title{The DEAD model: decentralised, evolving, adaptive, self-determining dynamics\\[4pt]\large Local rules against central control in agents, cellular automata and\\an inhomogeneous universe, with retrodiction and open versus closed boundaries}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (Draft v1.1)}
+\begin{document}
+\maketitle
+\begin{abstract}
+The DEAD model describes a system that is Decentralised, Evolving, Adaptive and self-Determining. Every part updates from what it can reach through its own causal neighbourhood, and no variable reads the whole system. I ask three questions. Can such a system adapt as fast and as robustly as a centrally controlled one with the same entropy budget? How much of its past can be read from its present? When do its emergent macro variables, rather than its parts, govern what happens next? Eight predictions were registered before any run, and four models answer them. (A)~Agents track a changing world with the same measurement information, $b$ nats per site per tick. Local-rule agents had lower error than a central hub in all 72 settings, by factors of $1.06$ to $57$, because the hub's messages take $\lceil\log_2N\rceil$ hops. The hub wins only when the world changes $\gtrsim300$ times slower than a hop and is mostly global. A polycentric mix (local reflex plus hub) stays within $0.01$ of the better of the two in 68 of 72 settings. The local rules are not more robust in every way. A stuck sensor spreads through neighbour averaging and hurts them about twice as much as the hub. (B)~In all 256 elementary cellular automata on a closed 16-cell ring, retrodiction is computed exactly. Eight rules keep the whole past and 24 keep $>90\%$ after 12 steps. The additive rules 60, 102 and 90 lose exactly one bit per step, and rule 90 forgets everything by step 8. In a reversible rule, recovering a cell's past from the present needs a window of radius exactly $t-1$, the light cone. Opening the boundary to a bath destroys interior retrodiction within half a light-crossing time, whatever the flux; the closed ring keeps all of it but its coarse entropy recurs. (C)~In a universe of patches, each with its own Friedmann law, the volume fractions follow the replicator equation with fitness equal to the local expansion rate. Buchert's commutation rule~\cite{BuchertEhlers1997} is then exactly the Price equation of evolutionary biology~\cite{Price1970}. Gaussian curvature never makes the average accelerate; a void next to a collapsing region does. Collapse erases information about initial conditions, but less than the collapsed fraction, because the fact of collapse is itself a record. (D)~In the 2D Ising model the magnetisation becomes informationally closed at the transition: all spins together add only $0.003$--$0.015$ to its own one-step prediction just below the critical coupling, against $0.15$--$0.19$ deep in the disordered phase. Rosas' $\Psi$ is negative at every coupling, and Hoel's macro effective information is lower than the micro for $N\ge6$. Seven of fifteen registered predictions passed and eight failed, two of them partly. Speculative statements about the real universe are marked~\spec.
+\end{abstract}
+
+\tableofcontents
+
+\section{The question and the model}
+A centrally controlled system gathers information at one place, decides, and sends instructions back. A decentralised system lets every part act on what reaches it locally. Physics has no controller: its laws are local differential equations or local update rules, and outcomes follow from causes and events in each part's past light cone. Living, social and technical systems, however, use both architectures. The aim here is to state precisely what a decentralised description can and cannot do, measure it in models where it can be computed, and ask what follows for a universe described this way.
+
+\begin{definition}[DEAD system]\label{def:dead}
+A dynamical system with parts $i$ and states $x_i(t)$ is \emph{DEAD} if
+\begin{enumerate}
+\item[\textbf{D}] \emph{decentralised:} each update $x_i(t+1)=f_i(x_{\mathcal N_i}(t),\xi_i(t))$ reads only a neighbourhood $\mathcal N_i$ of bounded size, and no variable reads all others;
+\item[\textbf{E}] \emph{evolving:} the composition of the system changes through the same local rules (new structures appear and others disappear);
+\item[\textbf{A}] \emph{adaptive:} parts carry internal states that track their surroundings, measured by a tracking error;
+\item[\textbf{D}] \emph{self-determining:} some macro variable $V=\phi(x)$ is informationally closed, so that the micro state adds nothing to the prediction of $V$'s future (Sec.~\ref{sec:macro}).
+\end{enumerate}
+\end{definition}
+The first D and the A are properties of the rules. The E and the last D are properties of the history, which must be checked.
+
+\paragraph{Controls, variables and boundaries.} Every model in this paper has the same three layers, set out in Table~\ref{tab:cvb}. \emph{Controls} are set from outside and held fixed during a run. \emph{Variables} are what the dynamics produces and what is measured. \emph{Boundaries} say what crosses the edge of the system.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{p{2.3cm}p{4.0cm}p{4.3cm}p{4.0cm}}\toprule
+Model & Controls & Variables (measured) & Boundary\\\midrule
+A agents & $N$, global share $\rho$, world time constant $\tau$, budget $b$, hop time & tracking error, recovery after shocks, damage from faults, $\NT$, retrodiction $R^2$, collective information & ring; world driven by noise (open)\\
+B local rules & rule number, ring size $L$, edge flux $f$ & share of past bits recoverable, smallest window that recovers a cell, coarse entropy & closed ring ($f=0$) or edge cells swapped with a random bath\\
+C patches & curvature spread $\sigma_\kappa$, void/cluster mass ratio & volume fractions, averaged expansion and deceleration $q_D$, collapsed fraction, information kept & each patch closed; the ensemble has no outside\\
+D macros & coupling $\beta$, size $N$ or $L$ & collective information $C$, $\Psi$, effective information, closure gain & closed (heat bath at fixed $\beta$)\\\bottomrule
+\end{tabular}
+\caption{Controls, variables and boundaries of the four models.}\label{tab:cvb}
+\end{table}
+
+\paragraph{Pre-registration.} Predictions A1--A8, B1--B4 and C1--C3 were committed to the public repository before any model was run (\texttt{docs/research/DEAD\_MODEL\_PREREG.md}). The scorecard is in Sec.~\ref{sec:score}. Model D was added during the study at a later request and was not registered.
+
+\input{litreview.tex}
+
+\section{Model A: a hub against local rules under one entropy budget}\label{sec:A}
+\paragraph{World.} $N$ sites on a ring. Site $i$'s value is $\theta_i(t)=g(t)+l_i(t)$, with a global part $g$ (variance $\rho$) and independent local parts $l_i$ (variance $1-\rho$). Both are AR(1) with time constant $\tau$ ticks, so the world is an open system driven by noise.
+
+\paragraph{Equal budget.} Each tick every site is measured once with Gaussian noise of variance $v$. The measurement carries $b=\tfrac12\ln(1+1/v)$ nats about a unit-variance value, so both architectures spend exactly $B=Nb$ nats per tick. This is the information that must eventually be erased, at a Landauer cost of $k_BT$ per nat.
+
+\paragraph{Architectures.}
+\emph{C (hub):} all $N$ measurements go to a hub that runs the exact Kalman filter of the full model. Messages travel one hop per tick up and down a binary tree, so actions apply $\lceil\log_2N\rceil$ ticks late, predicted forward over the delay. Commands are free, which is generous to the hub.
+\emph{D (local rules):} each site runs its own two-state Kalman filter on its own measurement. It then mixes its estimate of the global part with its ring neighbours' estimates from the previous tick (a diffusion Kalman filter~\cite{CattivelliSayed2010}). Its action is immediate. The mixing weight, radius and gain split are tuned on separate calibration runs.
+\emph{H (polycentric):} each site keeps D's fast local filter and blends its global estimate with the hub's delayed one, with the weight tuned in the same way.
+Message load differs: the hub handles $2N$ messages per tick, while a local agent handles $2r\le16$.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{figs/dm1_agents.pdf}
+\caption{Model A. Left, centre: tracking error against $N$ at $\tau=20$, $b=0.5$. The dashed line is a hub whose messages arrive instantly: it would win, so the hub's handicap is latency, not information. Right: error against how slowly the world changes ($\rho=0.9$). The hub catches up only when $\tau\gtrsim300$--$1000$ hop times, and the polycentric mix follows the better of the two.}\label{fig:A}
+\end{figure}
+
+\paragraph{Results.}
+\begin{itemize}
+\item \textbf{Speed beats completeness at ordinary speeds.} Local rules had lower error than the hub in all 72 grid settings ($N=16$--$1024$, $\rho\in\{0.1,0.5,0.9\}$, $\tau\in\{5,20\}$, $b\in\{0.1,0.5,2\}$). At $\tau=20$, $b=0.5$ the hub's error was $0.38$--$0.70$ and local rules' was $0.17$--$0.18$. A hub with instant messages would have scored $0.05$--$0.17$. The hub's disadvantage is therefore its $\lceil\log_2N\rceil$-tick latency. It grows with $N$, while local error does not depend on $N$ (Fig.~\ref{fig:A}).
+\item \textbf{When the hub wins.} With $\rho=0.9$ and $\tau=1280$ hop times, the hub's error was $0.021$--$0.022$ against $0.026$--$0.027$ for local rules, at every $N$ tested. At $\rho=0.5$ the hub never won. Centralisation pays only when the world is mostly global and changes about three orders of magnitude slower than a message hop.
+\item \textbf{Polycentric is the safe choice.} H was within $0.01$ of the better architecture in 68 of 72 settings (worst excess $0.08$) and strictly best in 14: poor measurements ($b=0.1$), and slow, global worlds such as $0.0205$ against hub $0.0211$ and local $0.0258$.
+\item \textbf{Adaptation speed.} After a shock to one eighth of the sites, local rules recovered (excess error down by $1/e$) in about 2 ticks at every $N$. The hub needed 4--8 ticks (integrated recovery), set by its latency.
+\item \textbf{Robustness is not one number.} A hub that is down 5\% of the time (mean outage 20 ticks) raised its error by only $0.007$--$0.043$, because a delayed hub already acts mostly on prediction. Losing 10\% of agents raised local error by $0.07$--$0.09$. A stuck sensor at $N/32$ sites reporting $+5$ raised local error by $0.53$--$1.30$ and hub error by $0.13$--$0.88$. Neighbour averaging spreads a liar's bias, and the hub dilutes it over all $N$. Local rules need local fault filtering, such as median mixing, to be robust to liars. That was not tested.
+\item \textbf{Time count.} After a global shock, the readout (mean and spread of actions) held $\ln\NT=0.23$--$1.08$ nats over 40 ticks for the hub, against $0.16$--$0.92$ for local rules. The hub held more in all 12 settings. Fast adaptation forgets a shock quickly, as the relaxation price predicts~\cite{Sulaiman2026tc}. The registered across-settings test, Spearman($\ge0.5$) between recovery time and $\NT$, failed at $0.03$. The settings differ mostly in $\rho$, which changes the size of the shock seen in the readout.
+\item \textbf{Retrodiction.} From the present states alone, the global part $k$ ticks ago was recovered with $R^2\ge0.5$ out to $k=8$ (hub) and $k=10$ (local rules and H), at $N=64$. The hub's present is the best estimate of the present ($R^2=0.97$--$0.99$ at $k=0$). Local agents, each a little behind its neighbours, keep a spread of past moments. This is the trade-off of~\cite{Still2012}: a state built only to predict keeps no extra past. The registered factor of 2 was not reached (ratio $1.25$).
+\item \textbf{The one-nat test cannot tell who made the order.} The collective information of the agents' actions crossed one nat between $N=4$ and $N=8$ for both architectures ($0.75\to2.05$ hub, $0.71\to1.47$ local). The world itself crossed in the same bracket ($0.57\to1.71$). The one-nat rule detects shared order, not its cause.
+\end{itemize}
+
+\begin{figure}[t]\centering\includegraphics[width=0.78\textwidth]{figs/dm2_retrodiction.pdf}
+\caption{Retrodiction in Model A ($N=64$). Share of the variance of the global part $k$ ticks ago recovered from the present internal states.}\label{fig:retro}
+\end{figure}
+
+\section{Model B: a universe of local rules}\label{sec:B}
+Elementary cellular automata are the simplest DEAD systems: each cell reads itself and two neighbours. On a ring of $L=16$ cells all $2^{16}$ states are enumerated, so retrodiction is exact. For a uniformly random initial state $x_0$, $I(x_0;x_t)=H(x_t)$, and the share of the past recoverable is $R(t)=H(x_t)/(L\ln2)$.
+
+\paragraph{All 256 rules.} Eight rules are bijective on the 16-ring and keep $R=1$ forever: 15, 51, 85, 105, 150, 170, 204, 240. Twenty-four rules keep $R(12)>0.9$, among them the chaotic rules 30 ($0.954$) and 45 ($0.994$). Rule 110, the universal one, keeps $0.725$, and the traffic rule 184 keeps $0.559$. The additive rules 60 and 102 lose exactly one bit per step ($R=1-t/16$). Rule 90 loses half its information in four steps and all of it by step 8. On rings of size $2^k$ it is nilpotent, as known from the algebra of additive automata~\cite{MOW1984}. Eight rules forget everything within 8 steps. Being computationally interesting (rule 110) does not mean keeping the past; chaos (rule 30) keeps almost all of it.
+
+\paragraph{The light cone of retrodiction.} Take the reversible second-order form of rules 150 and 90, $x_{t+1}=f(x_t)\oplus x_{t-1}$ (Fredkin's construction~\cite{FredkinToffoli1982}), on a 64-cell ring. This rule is linear over GF(2), so whether the central cell's initial value can be recovered from a window of the two present layers is decided exactly by linear algebra. The smallest window radius that works is $r=t-1$ for every $t$ from 2 to 24, in both rules. The past of a point can be recovered only from the whole of its light cone. No smaller patch of the present holds it.
+
+\paragraph{Open against closed.} The same reversible rule 150 runs on a 24-cell ring from a low-entropy start, with the left half all zeros. \emph{Closed}: nothing crosses the edge. \emph{Open}: each tick, $f=1,2$ or $4$ edge cells are replaced by bits from a random bath. An inside observer inverts the dynamics using interior data only.
+\begin{itemize}
+\item Closed: every initial bit is recovered at every time up to 200. The coarse entropy of the ordered half rises to its maximum (4 bits per block) and then falls back. It drops to $2.28$ bits at $t=50$ before rising again, a Poincar\'e-type recurrence on a finite ring.
+\item Open: recovery falls to chance ($0.50$) by $t\approx20$, about half the light-crossing time, for $f=1$, $2$ and $4$ alike. At $t=5$ it is $0.855$, $0.834$ and $0.790$. The size of the flux barely matters; any opening is enough, and the loss travels inward at the speed of light. The coarse entropy stays at its maximum: the arrow is permanent.
+\end{itemize}
+Rule 90 behaves the same way. \emph{An isolated local-rule universe keeps its whole past but has no lasting arrow. An open one has a lasting arrow but an inside observer loses the past at light speed from the edge.}
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{figs/dm3_local_rules.pdf}
+\caption{Model B. Left: exact share of the past kept by each of the 256 rules. Centre and right: a reversible rule on a closed ring against the same rule with its edge open to a random bath.}\label{fig:B}
+\end{figure}
+
+\section{Model C: a universe of patches with local laws}\label{sec:C}
+In the separate-universe approximation each region larger than the horizon evolves as its own Friedmann universe~\cite{Wands2000}. That makes cosmology a DEAD system on large scales: no patch reads any other. Let patch $i$ have volume $V_i(t)$, local expansion rate $\theta_i=\dot V_i/V_i=3H_i$, and volume fraction $v_i=V_i/\sum_jV_j$.
+
+\begin{proposition}[Expansion as selection]\label{prop:rep}
+For any set of patches,
+\begin{align}
+\dot v_i&=v_i\,(\theta_i-\langle\theta\rangle),\qquad \langle\theta\rangle=\textstyle\sum_iv_i\theta_i, \label{eq:rep}\\
+\tfrac{d}{dt}\langle\theta\rangle&=\langle\dot\theta\rangle+\mathrm{Var}_v(\theta).\label{eq:price}
+\end{align}
+\end{proposition}
+\begin{proof}
+$\dot v_i=\dot V_i/\sum V-V_i\sum\dot V_j/(\sum V)^2=v_i\theta_i-v_i\langle\theta\rangle$. Then $\frac{d}{dt}\sum_iv_i\theta_i=\sum_i\dot v_i\theta_i+\sum_iv_i\dot\theta_i$, and $\sum_iv_i(\theta_i-\langle\theta\rangle)\theta_i=\mathrm{Var}_v(\theta)$.
+\end{proof}
+Equation~\eqref{eq:rep} is the replicator equation of evolutionary game theory, with fitness equal to the local expansion rate~\cite{SchusterSigmund1983}. Equation~\eqref{eq:price} is the Price equation~\cite{Price1970}: the change in mean fitness is selection ($\mathrm{Var}\,\theta$, Fisher's fundamental theorem) plus transmission ($\langle\dot\theta\rangle$). In general relativity the same identity is Buchert and Ehlers' commutation rule for dust, $\partial_t\langle\theta\rangle_D-\langle\partial_t\theta\rangle_D=\langle\theta^2\rangle_D-\langle\theta\rangle_D^2$~\cite{BuchertEhlers1997}. The variance term is the source of the $\tfrac23\mathrm{Var}(\theta)$ part of Buchert's kinematical backreaction~\cite{Buchert2000}. The mathematics is therefore not new. What is new, as far as two literature searches found, is the reading: the volume-averaged expansion of a universe without a controller is natural selection among regions, with fitness equal to local expansion rate. Faster-expanding regions take over the volume, exactly as fitter types take over a population. This complements the earlier result that the flat Friedmann density fractions are a replicator with fitness $-3w$~\cite{Sulaiman2026c2}. That result concerns components; this one concerns places.
+
+\paragraph{Numbers.} Ensembles of 600 dust patches of equal mass, with exact parametric solutions and curvature $\kappa_i\sim\mathcal N(0,\sigma_\kappa^2)$, check Eq.~\eqref{eq:rep}. It holds to the finite-difference accuracy ($9\times10^{-5}$). Equation~\eqref{eq:price} holds to $10^{-10}$.
+\begin{itemize}
+\item \textbf{No acceleration from Gaussian scatter.} For $\sigma_\kappa=0.05$, $0.3$, $1$ and $2$ the averaged deceleration stays positive ($q_D\ge0.015$), even when 45\% of patches have collapsed. A two-region model with one collapsing region and one void does accelerate ($q_D$ down to $-0.39$), as Räsänen showed~\cite{Rasanen2006}. This validates the code. Average acceleration from local laws needs strongly bimodal structure, not Gaussian scatter.
+\item \textbf{Collapse erases the past, but not all of it.} The information about each patch's initial curvature kept in its present density falls from 100\% to 94\%, 72\% and 67\% as the collapsed fraction rises to 12\%, 39\% and 45\%. The registered prediction, lost share equal to collapsed share, fails. The loss is smaller, because a collapsed patch still records that its curvature was large. Gravitational collapse is where a decentralised universe loses its past.
+\end{itemize}
+
+\begin{figure}[t]\centering\includegraphics[width=0.78\textwidth]{figs/dm4_patches.pdf}
+\caption{Model C. Left: collapse against information lost about initial curvature. Right: lowest averaged deceleration. Gaussian ensembles stay decelerating; a void with a collapsing region accelerates.}\label{fig:C}
+\end{figure}
+
+\section{Model D: when do emergent macros govern the future?}\label{sec:macro}
+The last D of Definition~\ref{def:dead} asks whether an emergent macro variable becomes the effective control for what follows. Three published criteria and the one-nat rule are compared in two systems of local spins: the Curie--Weiss chain (exact, Glauber dynamics lumped on magnetisation) and the 2D Ising model on $8^2$--$24^2$ lattices (Metropolis).
+\begin{itemize}
+\item \textbf{Closure (Bertschinger et al.~\cite{Bertschinger2006}).} Does knowing every spin improve the one-sweep prediction of the magnetisation beyond what the magnetisation itself gives? In the 2D Ising model at $\beta=0.30$, all spins add $0.15$--$0.19$ to $R^2$ (from $0.56$--$0.58$ to $0.72$--$0.77$). At $\beta=0.42$, just below the critical $0.4407$, they add $0.003$--$0.015$. Just past it ($\beta=0.46$) the gap reopens slightly on the larger lattices ($0.03$--$0.04$), where rare flips of the whole magnetisation start to dominate. Near the transition the macro is closed: its own past determines its future, and the parts add almost nothing. In the Curie--Weiss chain the magnetisation is exactly closed at every coupling (the chain is lumpable), so closure alone does not mark the onset there. In the ordered phase the regression is unstable (rare flips) and those points are excluded.
+\item \textbf{One nat.} The Curie--Weiss collective information crosses one nat at $\beta=1.2$, $1.0$, $0.9$, $0.85$ and $0.85$ for $N=8$, 16, 32, 64 and 128, just below the mean-field transition, as earlier work found~\cite{Sulaiman2026e}.
+\item \textbf{Rosas' $\Psi$~\cite{Rosas2020}.} $\Psi=I(V_t;V_{t+1})-\sum_iI(x^i_t;V_{t+1})$ is negative at every coupling and size tested, exactly (Curie--Weiss, $-0.011$ to $-0.013$ at best) and estimated (2D Ising). Summing over parts double-counts redundant information, so $\Psi>0$ is a sufficient criterion that misses this textbook case of emergence.
+\item \textbf{Hoel's causal emergence~\cite{Hoel2013}.} The macro kernel's effective information exceeds the micro kernel's only for $N=4$ at $\beta\ge1$ (up to $+0.072$ nats). For $N\ge6$ the micro has more ($-0.004$ to $-0.35$). Normalised by the log of the number of states (effectiveness), the macro is ahead at every $N$ and $\beta$ ($0.12$--$0.30$ against $0.08$--$0.14$).
+\end{itemize}
+In these models, the measurable sense in which "emergent properties govern the future" is closure. Above the transition the macro's future is set by the macro, and the parts matter only through it. The synergy measures ($\Psi$, raw effective information) do not detect this. This is a negative result for them and a positive one for the closure reading.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{figs/dm5_macros.pdf}
+\caption{Model D. Left: extra predictive power from all micro spins in the 2D Ising model; it vanishes near the transition. Centre: Curie--Weiss collective information. Right: Rosas $\Psi$, negative at every coupling (symmetric log scale).}\label{fig:D}
+\end{figure}
+
+\section{Open or closed universe: what decides, and what changes}\label{sec:open}
+Three bases are used in practice, and they need not agree.
+\begin{itemize}
+\item \textbf{Geometric:} the sign of $\Omega_k$. Planck 2018 with BAO gives $\Omega_k=0.0007\pm0.0019$~\cite{Planck2018}. DESI DR2 BAO with the CMB gives $\Omega_k\approx0.0023\pm0.0011$, a mild preference for open geometry as quoted in~\cite{ChenZaldarriaga2025}. Geometry is consistent with flat at the $2\sigma$ level and does not decide.
+\item \textbf{Thermodynamic:} whether entropy and information can leave a region. With a positive cosmological constant, every observer has an event horizon with the Gibbons--Hawking temperature~\cite{GibbonsHawking1977}, so every observable region is \emph{open} in this sense, whatever $\Omega_k$ is.\spec
+\item \textbf{Informational:} whether a region's dynamics can be inverted from data inside it. Model B shows this is the decisive basis for retrodiction. A region is informationally closed only if nothing crosses its boundary.
+\end{itemize}
+\begin{table}[h]\centering\small
+\begin{tabular}{lll}\toprule
+ & Closed (isolated, fixed total) & Open (exchanges with horizon/bath)\\\midrule
+Arrow & transient; coarse entropy recurs (Model B) & permanent (Model B)\\
+Retrodiction & complete in principle, from the whole state; & lost from the edge inward at light speed\\
+ & any one point needs its full light cone & within half a crossing time\\
+Time count & bounded by the recurrence time & grows only while records are kept\\
+Collapse & still erases the past locally (Model C) & same\\\bottomrule
+\end{tabular}
+\caption{What open and closed boundaries change, from Models B and C.}
+\end{table}
+\spec\ Read as a statement about our universe: if it has a horizon, it is open to each observer. Each observer's past is then recoverable only from records inside the horizon, and the arrow does not recur. A universe that is closed in all three senses would keep its past in principle but have only a temporary arrow. These are model consequences, not observations.
+
+\section{Connections to the programme's results}
+\begin{itemize}
+\item \emph{One-nat rule and hierarchy theorem.} Local parts produce global order once the collective information passes one nat (Model A: $N=4$--8; Model D: just below the transition). The hierarchy theorem says the macro of one level becomes a part of the next level, with renormalised coupling~\cite{Sulaiman2026e}. Model D adds the condition that makes this work: the macro must be informationally closed. Closure arrives at the same transition where the one-nat onset sits.
+\item \emph{Relaxation price.} The architecture that relaxes fastest (local rules) holds fewer instants after a shock. This is the price $\ln\NT\le D(p_0\Vert\pi)$ seen from the other side: adaptation that forgets quickly holds little time~\cite{Sulaiman2026tc}.
+\item \emph{Friedmann as replicator.} Proposition~\ref{prop:rep} extends the component-level replicator (fitness $-3w$) to a place-level one (fitness $3H$)~\cite{Sulaiman2026c2}. In both, the universe's history has the form of a selection process. In neither does anything select: the "fitness" is a local rate.
+\item \emph{Smolin and causal sets.}\spec\ Cosmological natural selection adds reproduction and heredity across universes; Proposition~\ref{prop:rep} has selection without either. Classical sequential growth of causal sets is a DEAD process in the strict sense: each new event's past is chosen by a local rule. Testing retrodiction there is a natural next step.
+\end{itemize}
+
+\section{Scorecard of registered predictions}\label{sec:score}
+\begin{table}[h]\centering\small
+\begin{tabular}{p{1cm}p{9.8cm}l}\toprule
+ & Prediction & Result\\\midrule
+A1 & $N=256$, $\rho=0.5$: local rules beat the hub & \textbf{pass} ($0.176$ vs $0.605$)\\
+A2 & hub beats local rules at $\rho\ge0.9$, $N\le16$ & fail at $\tau\le20$ (wins only at $\tau=1280$)\\
+A3 & local rules recover faster from a local shock, $N\ge64$ & \textbf{pass} (about 2 vs 5--8 ticks)\\
+A4 & hub outage hurts more than twice 10\% agent loss & fail ($\le0.043$ vs $0.07$--$0.09$)\\
+A5 & stuck sensors hurt local rules less & fail (about twice as much)\\
+A6 & local retrodiction horizon $\ge2\times$ the hub's & fail (10 vs 8)\\
+A7 & Spearman(recovery, $\NT$) $\ge0.5$ across settings & fail ($0.03$)\\
+A8 & one-nat crossing within a factor 2 for both & \textbf{pass} (both $N=4$--8)\\
+B1 & bijective rules keep everything, others lose & \textbf{pass} (8 rules)\\
+B2 & rules 30, 45 keep $R(8)\ge0.75$; 110 $<$ 30 & \textbf{pass} ($0.968$, $0.996$; $0.765$)\\
+B3 & a cell's past needs window radius $r\ge t$ & fail by one: exactly $r=t-1$ suffices\\
+B4 & open boundary loses retrodiction at a flux-set rate; closed keeps it & half: loss set by light speed, not flux\\
+C1 & replicator and Price identities to $10^{-10}$ & \textbf{pass} ($10^{-10}$; replicator $9\times10^{-5}$, finite differences)\\
+C2 & Gaussian curvature never gives $q_D<0$ & \textbf{pass}\\
+C3 & lost information equals collapsed fraction & fail (less is lost)\\\bottomrule
+\end{tabular}
+\end{table}
+Seven of 15 registered predictions passed and eight failed. B3 failed by one cell (the exact light cone is $t-1$ because the present includes the previous layer), and B4 half failed. The failures are part of the result. They show that local rules are faster but not more robust to liars, that their retrodiction advantage is modest, and that collapse records more than expected.
+
+\section{Double-check with a second seed}
+All four models were rerun from scratch with a different random seed (777; results in \texttt{docs/results/DM\_seed2\_check.json}). Every headline number reproduced. Local rules beat the hub in 72 of 72 settings (error ratios $1.07$--$57$). The hub won only at $\rho=0.9$, $\tau=1280$ ($0.021$--$0.022$ against $0.026$--$0.028$). The polycentric mix came within $0.01$ of the better architecture in 69 of 72 settings. Stuck sensors hurt local rules more in 12 of 12 settings. The retrodiction horizons were again 8 against 10. One nat was crossed between $N=4$ and 8 for both architectures. The hub held more instants after a shock in 11 of 12 settings, against 12 of 12 with the first seed. The registered A7 correlation was $-0.05$, a failure again. Patches showed no Gaussian acceleration ($q_D\ge0.014$). Collapse lost $0.35$ of the curvature information at $0.46$ collapsed. In the 2D Ising model, the micro gain was $0.16$--$0.19$ at $\beta=0.3$ and $0.005$--$0.013$ at $0.42$. Models B and the Curie--Weiss part of D are exact and do not depend on the seed.
+
+\paragraph{Companion results.} A companion study of autocatalytic chemistry~\cite{Sulaiman2026ol} found that a decentralised reflexively autocatalytic set survives removal of a random molecule in 98.8\% of cases. The same set with all catalysis moved onto one hub survives 90.5\%. With slow outflow the decentralised version carries far more collective information over its shuffled parts (median 52 nats against 2.9). This is consistent with Model A's robustness to random loss, though not to liars. The entropy-time account of the universe's origin~\cite{Sulaiman2026bb} treats the background history; the patch ensemble here adds only the averaging.
+
+\section{What failed and the limits}
+\begin{itemize}
+\item The hub in Model A pays one tick per tree hop; real hubs may be faster, and the crossover (Fig.~\ref{fig:A}, right) gives the answer for any hop time.
+\item Local agents used plain averaging; robust (median) mixing was not tested.
+\item The time count in Model A is a Gaussian estimate on a two-number readout.
+\item Model C has no shear, pressure or cosmological constant; separate patches ignore gradients between them.
+\item The 2D Ising closure test uses linear prediction and excludes the ordered phase.
+\item $\Psi$ was computed with single spins as parts; other partitions could give other values.
+\item Nothing here is evidence about the real universe beyond the cited data on $\Omega_k$; statements marked \spec\ are interpretation.
+\end{itemize}
+
+\paragraph{Code and data.} \texttt{nprime/dead\_model.py} (all models, $\sim$13 min on 4 cores), \texttt{nprime/dead\_model\_figs.py}, results \texttt{docs/results/DM\_dead\_model.json}, pre-registration \texttt{docs/research/DEAD\_MODEL\_PREREG.md}, at \url{https://github.com/nihalunfc/nprime}.
+
+\begin{thebibliography}{99}\small
+\bibitem{NicolisPrigogine1977} G. Nicolis, I. Prigogine, \emph{Self-Organization in Nonequilibrium Systems} (Wiley, 1977).
+\bibitem{Haken1977} H. Haken, \emph{Synergetics} (Springer, 1977).
+\bibitem{Kauffman1993} S. A. Kauffman, \emph{The Origins of Order} (Oxford UP, 1993).
+\bibitem{Ashby1956} W. R. Ashby, \emph{An Introduction to Cybernetics} (Chapman \& Hall, 1956).
+\bibitem{ConantAshby1970} R. C. Conant, W. R. Ashby, Int. J. Syst. Sci. 1, 89 (1970).
+\bibitem{Hayek1945} F. A. Hayek, Am. Econ. Rev. 35, 519 (1945).
+\bibitem{Witsenhausen1968} H. S. Witsenhausen, SIAM J. Control 6, 131 (1968).
+\bibitem{MarschakRadner1972} J. Marschak, R. Radner, \emph{Economic Theory of Teams} (Yale UP, 1972).
+\bibitem{Ostrom2010} E. Ostrom, Am. Econ. Rev. 100, 641 (2010).
+\bibitem{OlfatiSaber2007} R. Olfati-Saber, J. A. Fax, R. M. Murray, Proc. IEEE 95, 215 (2007).
+\bibitem{CattivelliSayed2010} F. S. Cattivelli, A. H. Sayed, IEEE Trans. Signal Process. 58, 2069 (2010).
+\bibitem{AlbertJeongBarabasi2000} R. Albert, H. Jeong, A.-L. Barab\'asi, Nature 406, 378 (2000).
+\bibitem{Friston2010} K. Friston, Nat. Rev. Neurosci. 11, 127 (2010).
+\bibitem{Kirchhoff2018} M. Kirchhoff et al., J. R. Soc. Interface 15, 20170792 (2018).
+\bibitem{England2013} J. L. England, J. Chem. Phys. 139, 121923 (2013).
+\bibitem{England2015} J. L. England, Nat. Nanotechnol. 10, 919 (2015).
+\bibitem{PerunovMarslandEngland2016} N. Perunov, R. A. Marsland, J. L. England, Phys. Rev. X 6, 021036 (2016).
+\bibitem{Still2012} S. Still, D. A. Sivak, A. J. Bell, G. E. Crooks, Phys. Rev. Lett. 109, 120604 (2012).
+\bibitem{BTW1987} P. Bak, C. Tang, K. Wiesenfeld, Phys. Rev. Lett. 59, 381 (1987).
+\bibitem{Reynolds1987} C. W. Reynolds, Comput. Graph. 21, 25 (1987).
+\bibitem{Vicsek1995} T. Vicsek et al., Phys. Rev. Lett. 75, 1226 (1995).
+\bibitem{BonabeauDorigoTheraulaz1999} E. Bonabeau, M. Dorigo, G. Theraulaz, \emph{Swarm Intelligence} (Oxford UP, 1999).
+\bibitem{vonNeumann1966} J. von Neumann, \emph{Theory of Self-Reproducing Automata}, ed. A. W. Burks (U. Illinois Press, 1966).
+\bibitem{Wolfram1983} S. Wolfram, Rev. Mod. Phys. 55, 601 (1983).
+\bibitem{FredkinToffoli1982} E. Fredkin, T. Toffoli, Int. J. Theor. Phys. 21, 219 (1982).
+\bibitem{Margolus1984} N. Margolus, Physica D 10, 81 (1984).
+\bibitem{MOW1984} O. Martin, A. M. Odlyzko, S. Wolfram, Commun. Math. Phys. 93, 219 (1984).
+\bibitem{tHooft2016} G. 't Hooft, \emph{The Cellular Automaton Interpretation of Quantum Mechanics} (Springer, 2016).
+\bibitem{Wolfram2020} S. Wolfram, Complex Systems 29, 107 (2020).
+\bibitem{Smolin1992} L. Smolin, Class. Quantum Grav. 9, 173 (1992).
+\bibitem{Smolin1997} L. Smolin, \emph{The Life of the Cosmos} (Oxford UP, 1997).
+\bibitem{BLMS1987} L. Bombelli, J. Lee, D. Meyer, R. D. Sorkin, Phys. Rev. Lett. 59, 521 (1987).
+\bibitem{RideoutSorkin2000} D. P. Rideout, R. D. Sorkin, Phys. Rev. D 61, 024002 (2000).
+\bibitem{Wands2000} D. Wands, K. A. Malik, D. H. Lyth, A. R. Liddle, Phys. Rev. D 62, 043527 (2000).
+\bibitem{BuchertEhlers1997} T. Buchert, J. Ehlers, Astron. Astrophys. 320, 1 (1997).
+\bibitem{Buchert2000} T. Buchert, Gen. Relativ. Gravit. 32, 105 (2000).
+\bibitem{Rasanen2006} S. R\"as\"anen, JCAP 0611, 003 (2006).
+\bibitem{Hoel2013} E. P. Hoel, L. Albantakis, G. Tononi, Proc. Natl. Acad. Sci. USA 110, 19790 (2013).
+\bibitem{Rosas2020} F. E. Rosas et al., PLoS Comput. Biol. 16, e1008289 (2020).
+\bibitem{Bertschinger2006} N. Bertschinger, E. Olbrich, N. Ay, J. Jost, in \emph{Proc. ECCS 2006} (2006), ``Information and closure in systems theory''.
+\bibitem{Albert2000} D. Z. Albert, \emph{Time and Chance} (Harvard UP, 2000).
+\bibitem{Reichenbach1956} H. Reichenbach, \emph{The Direction of Time} (U. California Press, 1956).
+\bibitem{Price1970} G. R. Price, Nature 227, 520 (1970).
+\bibitem{SchusterSigmund1983} P. Schuster, K. Sigmund, J. Theor. Biol. 100, 533 (1983).
+\bibitem{Planck2018} Planck Collaboration, Astron. Astrophys. 641, A6 (2020).
+\bibitem{ChenZaldarriaga2025} A. Chen, M. Zaldarriaga, arXiv:2505.00659 (2025).
+\bibitem{GibbonsHawking1977} G. W. Gibbons, S. W. Hawking, Phys. Rev. D 15, 2738 (1977).
+\bibitem{EspositoVdB2010} M. Esposito, C. Van den Broeck, Phys. Rev. Lett. 104, 090601 (2010).
+\bibitem{MontiTenWolde2016} M. Monti, P. R. ten Wolde, Phys. Biol. 13, 035005 (2016).
+\bibitem{Sulaiman2026e} N. V. Sulaiman, ``When is something emergent?'', Zenodo, doi:10.5281/zenodo.24982327 (2026).
+\bibitem{Sulaiman2026q} N. V. Sulaiman, ``How much time is there?'', Zenodo, doi:10.5281/zenodo.25179639 (2026).
+\bibitem{Sulaiman2026tc} N. V. Sulaiman, ``Which entropy pays for time?'', draft (2026), \url{https://nihalsulaiman.com/n-prime/time-theory/}.
+\bibitem{Sulaiman2026c2} N. V. Sulaiman, ``Cosmic history as entropy optimisation'', \url{https://nihalsulaiman.com/n-prime/entropy-optimisation/} (2026).
+\bibitem{Sulaiman2026ol} N. V. Sulaiman, Study OL (origin of life), N Prime research page, \url{https://nihalsulaiman.com/n-prime/life-onset/} (2026).
+\bibitem{Sulaiman2026bb} N. V. Sulaiman, Study BB1 (origin of the universe), N Prime research page, \url{https://nihalsulaiman.com/n-prime/big-bang/} (2026).
+\end{thebibliography}
+\end{document}
