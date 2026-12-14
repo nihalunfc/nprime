@@ -1,6 +1,6 @@
 # Study AI1: do abilities in AI models switch on at one nat? — pre-registration
 
-Written and committed **before any model was trained and before any per-item log was read** (2026-12-14, 4:10 PM ET). Only file listings and one aggregate score file (Pythia 12B, BIG-G 8B arithmetic) have been opened, to learn the file formats. Results go in [AI_ONSET.md](AI_ONSET.md); nothing in this file is edited after the run. Later changes are added as dated amendments at the end, marked as before or after which result they were written.
+Written and committed **before any model was trained and before any per-item log was read** (2026-12-14, 4:00 PM ET). Only file listings and one aggregate score file (Pythia 12B, BIG-G 8B arithmetic) have been opened, to learn the file formats. Results go in [AI_ONSET.md](AI_ONSET.md); nothing in this file is edited after the run. Later changes are added as dated amendments at the end, marked as before or after which result they were written.
 
 ## The idea under test
 
