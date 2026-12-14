@@ -1,0 +1,29 @@
+name: cern-more
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  cm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev,cern]
+      - run: pytest -q tests/test_cern_more.py
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: docs/paper/cern-more
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cern-more-paper
+          path: docs/paper/cern-more/main.pdf
