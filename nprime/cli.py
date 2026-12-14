@@ -213,6 +213,13 @@ def main(argv=None):
     ogp.add_argument("--results", default="docs/results/T3_origin_of_time.json")
     ogp.add_argument("--series", default="origin/series.npz")
     ogp.add_argument("--out", default="docs/paper/origin-of-time")
+    # study BH1, instants in black-hole evaporation
+    bh = sub.add_parser("blackhole", help="study BH1: count the instants in exact Page-curve models of black-hole evaporation")
+    bh.add_argument("--out", default="blackhole")
+    bh.add_argument("--quick", action="store_true")
+    bhp = sub.add_parser("blackhole-paper", help="figures and numbers.tex for the BH1 paper from its results")
+    bhp.add_argument("--results", default="docs/results/BH1_blackhole.json")
+    bhp.add_argument("--out", default="docs/paper/blackhole-instants")
     # study R1, relativity of entropy and the time count
     rl = sub.add_parser("relativity", help="study R1: how entropy and the time count N_T transform between observers (boosts, gravity, Unruh, horizons, memory)")
     rl.add_argument("--out", default="relativity")
@@ -750,6 +757,14 @@ def main(argv=None):
     if args.cmd == "origin-paper":
         from .paper_origin import make as _omake
         print(_omake(args.results, args.series, args.out))
+        return
+    if args.cmd == "blackhole":
+        from .blackhole import run as _bhrun
+        _bhrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "blackhole-paper":
+        from .paper_blackhole import run as _bhp
+        _bhp(args.results, args.out)
         return
     if args.cmd == "relativity":
         from .relativity import run as _rlrun
