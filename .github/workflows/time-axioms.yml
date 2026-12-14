@@ -1,0 +1,20 @@
+name: time-axioms
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  ax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev] matplotlib
+      - run: pytest -q tests/test_time_axioms.py
+      - name: Study AX quick rerun
+        run: AX_PROCS=2 python -m nprime.time_axioms --out /tmp/ax --quick
