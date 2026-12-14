@@ -1,0 +1,15 @@
+{
+ "family": "2-state, two parallel channels, rates {0.1,0.3,1,3,10}^4, currents (1,0),(1,-1), T in {0.5,1,2,5,10,20,50}, readout (state,K)",
+ "cases": 8750,
+ "certified": 8663,
+ "uncertified": 87,
+ "violations_lower_bound_above_ceiling": 0,
+ "uncertified_all_equilibrium": true,
+ "max_lower_bound_uncertified": 1.1420635497665659,
+ "M_ladder": [
+  64,
+  256,
+  1024,
+  4096
+ ]
+}
