@@ -1,0 +1,13 @@
+[["TT1","Sharp counting ceiling (search)","works"],
+ ["TT2","Quantum relaxation price","partial"],
+ ["TT3","Hidden and heavy-tailed memory","works"],
+ ["TT4","Relativity of the count","works"],
+ ["TT5","Atomic and optical clocks","partial"],
+ ["TT6","Molecular motors","works"],
+ ["TT7","Chemical oscillators running down","fails"],
+ ["TT8","Brain within-session test","elsewhere"],
+ ["TT9","Tree rings (records law)","partial"],
+ ["TT10","Computers and erasure","works"],
+ ["TT11","Black holes and cosmology","partial"],
+ ["TT12","Equilibrium and stationary nulls","partial"],
+ ["TT13","Prime clock at 4e18 (1e15-1e18: limit)","works"]]

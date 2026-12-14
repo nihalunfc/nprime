@@ -1,0 +1,246 @@
+{
+ "TT5": {
+  "rows": [
+   {
+    "clock": "quartz watch crystal (32 kHz)",
+    "sigma_y_day": 1.2e-06,
+    "power_W": 1e-06,
+    "Q": 50000.0,
+    "NT_day": 201642.27043261947,
+    "Sigma_day": 2.0859755086194967e+19,
+    "eta": 0.00015650633026401166,
+    "eta_over_sqrt2Q": 4.949164718688184e-07,
+    "source": "typical +-0.1 s/day watch; ~1 uW oscillator; tuning-fork Q 5e4 (typical, assumed)"
+   },
+   {
+    "clock": "oven quartz oscillator (OCXO)",
+    "sigma_y_day": 1e-10,
+    "power_W": 2.0,
+    "Q": 1000000.0,
+    "NT_day": 2419707245.1914334,
+    "Sigma_day": 4.171951017238994e+25,
+    "eta": 0.0013280002491396481,
+    "eta_over_sqrt2Q": 9.390379815840697e-07,
+    "source": "typical OCXO day-scale stability and power (assumed)"
+   },
+   {
+    "clock": "chip-scale atomic clock (Microchip SA65)",
+    "sigma_y_day": 1.5e-11,
+    "power_W": 0.12,
+    "Q": 3000000.0,
+    "NT_day": 16131381634.609558,
+    "Sigma_day": 2.503170610343396e+24,
+    "eta": 0.03614358876312304,
+    "eta_over_sqrt2Q": 1.4755558323773872e-05,
+    "source": "datasheet: <120 mW, ADEV 3e-10 at 1 s, 1.5e-11 at 1000 s (day value set to the 1000 s value); CPT line Q ~3e6 (assumed)"
+   },
+   {
+    "clock": "caesium beam (5071A class)",
+    "sigma_y_day": 2e-14,
+    "power_W": 50.0,
+    "Q": 20000000.0,
+    "NT_day": 12098536225957.168,
+    "Sigma_day": 1.0429877543097485e+27,
+    "eta": 1.328000249139648,
+    "eta_over_sqrt2Q": 0.00020997527602761756,
+    "source": "5e-12/sqrt(tau) to the 1e-14 floor; ~50 W; Q of the Ramsey line (assumed)"
+   },
+   {
+    "clock": "hydrogen maser",
+    "sigma_y_day": 1e-15,
+    "power_W": 100.0,
+    "Q": 1400000000.0,
+    "NT_day": 241970724519143.3,
+    "Sigma_day": 2.085975508619497e+27,
+    "eta": 18.78075963168139,
+    "eta_over_sqrt2Q": 0.0003549229958450713,
+    "source": "flicker floor ~1e-15; ~100 W; atomic line Q 1.4e9"
+   },
+   {
+    "clock": "caesium fountain",
+    "sigma_y_day": 7e-16,
+    "power_W": 1000.0,
+    "Q": 10000000000.0,
+    "NT_day": 345672463598776.2,
+    "Sigma_day": 2.085975508619497e+28,
+    "eta": 8.484282374894029,
+    "eta_over_sqrt2Q": 5.999293600789073e-05,
+    "source": "2e-13/sqrt(tau) at one day; power assumed 1 kW; Ramsey line ~0.9 Hz"
+   },
+   {
+    "clock": "Al+ single-ion clock (NIST 2025)",
+    "sigma_y_day": 1.1907241805196004e-18,
+    "power_W": 1000.0,
+    "Q": 300000000000000.0,
+    "NT_day": 2.0321307694747056e+17,
+    "Sigma_day": 2.085975508619497e+28,
+    "eta": 4987.719036522967,
+    "eta_over_sqrt2Q": 0.00020362277699745673,
+    "source": "3.5e-16/sqrt(tau) (Marshall et al., PRL 135, 2025); power assumed 1 kW; Q assumed 3e14"
+   },
+   {
+    "clock": "Yb optical lattice (NIST)",
+    "sigma_y_day": 1.5e-18,
+    "power_W": 1000.0,
+    "Q": 500000000000000.0,
+    "NT_day": 1.6131381634609558e+17,
+    "Sigma_day": 2.085975508619497e+28,
+    "eta": 3959.3317749505472,
+    "eta_over_sqrt2Q": 0.00012520506421120933,
+    "source": "1.5e-18 within hours (NIST); power assumed 1 kW; Q ~5e14"
+   },
+   {
+    "clock": "Sr optical lattice",
+    "sigma_y_day": 1e-18,
+    "power_W": 1000.0,
+    "Q": 400000000000000.0,
+    "NT_day": 2.4197072451914336e+17,
+    "Sigma_day": 2.085975508619497e+28,
+    "eta": 5938.997662425821,
+    "eta_over_sqrt2Q": 0.00020997527602761761,
+    "source": "~1e-18 at a day (JILA class); power assumed 1 kW; Q ~4e14"
+   }
+  ],
+  "spearman_eta_Q": 0.9333333333333332,
+  "H5a_pass": false,
+  "H5a_fails_for": [
+   "quartz watch crystal (32 kHz)",
+   "oven quartz oscillator (OCXO)",
+   "chip-scale atomic clock (Microchip SA65)"
+  ],
+  "H5b_pass": true,
+  "H5c_pass": 1.0,
+  "robust_to_10x_power": {
+   "H5a": true,
+   "H5b": true
+  }
+ },
+ "TT6": {
+  "rows": [
+   {
+    "motor": "kinesin-1",
+    "randomness": 0.45,
+    "dmu_step_kT": 25.0,
+    "share": 0.17777777777777778,
+    "steps_for_NT2": 3.8023324204927977,
+    "ATP_for_NT2": 3.8023324204927977,
+    "source": "8 nm per ATP; r 0.3-0.5 at saturating ATP (Visscher, Schnitzer, Block 1999); dG_ATP ~25 kT"
+   },
+   {
+    "motor": "myosin V",
+    "randomness": 0.35,
+    "dmu_step_kT": 25.0,
+    "share": 0.22857142857142856,
+    "steps_for_NT2": 2.9573696603832866,
+    "ATP_for_NT2": 2.9573696603832866,
+    "source": "36 nm per ATP; r ~0.3-0.4 (optical-trap stepping records); dG_ATP ~25 kT"
+   },
+   {
+    "motor": "cytoplasmic dynein (yeast)",
+    "randomness": 0.8,
+    "dmu_step_kT": 25.0,
+    "share": 0.1,
+    "steps_for_NT2": 6.759702080876085,
+    "ATP_for_NT2": 6.759702080876085,
+    "source": "8 nm steps, variable step size gives larger r (assumed 0.8)"
+   },
+   {
+    "motor": "F1-ATPase (120 deg step)",
+    "randomness": 0.5,
+    "dmu_step_kT": 20.0,
+    "share": 0.2,
+    "steps_for_NT2": 4.224813800547553,
+    "ATP_for_NT2": 4.224813800547553,
+    "source": "one ATP per 120 deg (Yasuda 1998); dG ~20 kT; near-100 % efficiency (Toyabe 2011); r assumed 0.5"
+   },
+   {
+    "motor": "RNA polymerase II",
+    "randomness": 1.2,
+    "dmu_step_kT": 8.0,
+    "share": 0.20833333333333334,
+    "steps_for_NT2": 10.139553121314126,
+    "ATP_for_NT2": 10.139553121314126,
+    "source": "1 nt per NTP; pauses make r > 1 (assumed 1.2); dG per nt ~8 kT (assumed)"
+   }
+  ],
+  "median_share": 0.2,
+  "H6a_pass": true,
+  "H6b_pass": true,
+  "H6c_pass": true,
+  "note": "literature values, not re-fitted from raw traces; arXiv (Hwang and Hyeon 2018 tables) not reachable here"
+ },
+ "TT10": {
+  "rows": [
+   {
+    "device": "quartz watch, per instant",
+    "energy_kT": 103449316660840.9,
+    "floor_kT": 0.000291,
+    "note": "resonator floor 29.1/(2Q) kT"
+   },
+   {
+    "device": "quartz watch, reset of a day's count",
+    "energy_kT": null,
+    "floor_kT": 12.214250467965647,
+    "note": "reset floor ln N_T; a watch is reset by hand, not thermodynamically"
+   },
+   {
+    "device": "CPU time-stamp counter (3 GHz, 15 W package, assumed)",
+    "energy_kT": 1207161752673.32,
+    "floor_kT": 0.6931471805599453,
+    "note": "each cycle stamped in a register: records law, linear; floor = one bit written"
+   },
+   {
+    "device": "Berut et al. 2012 (colloid, slow erasure)",
+    "energy_kT": 0.7624618986159398,
+    "floor_kT": 0.6931471805599453,
+    "note": "Nature 483, 187: approaches kT ln2 at long cycles"
+   },
+   {
+    "device": "Jun, Gavrilov, Bechhoefer 2014 (feedback trap)",
+    "energy_kT": 0.7278045395879426,
+    "floor_kT": 0.6931471805599453,
+    "note": "PRL 113, 190601: within a few % of kT ln2"
+   },
+   {
+    "device": "Hong et al. 2016 (nanomagnet)",
+    "energy_kT": 1.0143617276487005,
+    "floor_kT": 0.6931471805599453,
+    "note": "Sci. Adv. 2, e1501492: 4.2 zJ vs 2.87 zJ at 300 K"
+   }
+  ],
+  "H10a_pass": true,
+  "H10b_pass": true
+ },
+ "TT11": {
+  "events": [
+   {
+    "event": "GW150914",
+    "NT_ringdown": 13.211426309364368,
+    "delta_S_nats": 1.263302963019677e+80,
+    "ceiling": 3.1706538062931076e+39,
+    "orders_in_N": 38.38019911866632,
+    "orders_in_Sigma": 76.76039823733264,
+    "source": "Isi et al. PRL 127, 011103 (2021); ringdown SNR ~8"
+   },
+   {
+    "event": "GW250114",
+    "NT_ringdown": 61.81387604265122,
+    "delta_S_nats": 1.5312763188117295e+80,
+    "ceiling": 3.490774952488686e+39,
+    "orders_in_N": 37.75183587418741,
+    "orders_in_Sigma": 75.50367174837481,
+    "source": "LVK PRL 135, 111403 (2025): areas ~240,000 -> ~400,000 km^2; ringdown SNR ~40 (approx.)"
+   }
+  ],
+  "H11a": "identity: sqrt(S_dS/pi) = 1/(H t_P) = t_H/t_P exactly, so P10 is not a prediction",
+  "H11a_pass_as_registered": true,
+  "H11b_pass": true,
+  "H11c_shares_by_mean_quantum_energy": {
+   "3.0": 1.3333333333333333,
+   "4.0": 1.0,
+   "5.0": 0.8,
+   "6.0": 0.6666666666666666
+  },
+  "H11c_verdict": "inconclusive: share 0.67-1.33 depending on the mean energy per quantum (3-6 T_H); Poisson statistics assumed (thermal bunching would lower N_T)"
+ }
+}

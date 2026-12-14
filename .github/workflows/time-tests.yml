@@ -1,0 +1,26 @@
+name: time-tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  tt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev] matplotlib
+      - run: pytest -q tests/test_time_tests.py
+      - name: Study TT fast reruns (relativity, literature, prime clock at 4e18, nulls, quick quantum and ceiling)
+        run: |
+          python -m nprime.tt4_relativity --out /tmp/tt
+          python -m nprime.tt_literature --out /tmp/tt
+          python -m nprime.tt13_primeclock --out /tmp/tt
+          python -m nprime.tt12_nulls --out /tmp/tt --data /tmp/ttdata
+          python -m nprime.tt2_quantum --out /tmp/tt --quick
+          python -m nprime.tt1_ceiling --out /tmp/tt --quick --procs 2

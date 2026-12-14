@@ -1,0 +1,27 @@
+{
+ "test": "TT13 prime clock at 4e18",
+ "N": 4000000000000000000,
+ "pi": 95676260903887607,
+ "pi_matches_published": true,
+ "max_gap": 1476,
+ "NT": 6.631878130657117e+16,
+ "NT_over_pi": 0.6931581635824196,
+ "limit_e_gamma_minus_1": 0.6552199258161036,
+ "source": "https://raw.githubusercontent.com/mckoss/prime-scanner/HEAD/oeis/sources/oliveira-silva-gaps.txt",
+ "forecasts": {
+  "A_frozen_P9": {
+   "forecast": 0.69237,
+   "half_range": 0.00198,
+   "diff": 0.0007881635824195099,
+   "hit": true
+  },
+  "B_prime_continued": {
+   "forecast": 0.69319,
+   "half_range": 0.0004,
+   "diff": -3.1836417580421994e-05,
+   "hit": true
+  }
+ },
+ "H13_4e18_pass": true,
+ "registered_heights_1e15_1e16_1e18": "limit: histograms not reachable (sweet.ua.pt outside the sandbox network)"
+}
