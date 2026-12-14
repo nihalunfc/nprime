@@ -1,0 +1,22 @@
+name: next-aims
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  w1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev] matplotlib
+      - run: pytest -q tests/test_why_one_nat.py
+      - name: Quick reruns (one nat, inertial clocks)
+        run: |
+          python -m nprime.why_one_nat --out /tmp/w --quick
+          IC_PROCS=2 python -m nprime.inertial_ceiling --out /tmp/w --quick
