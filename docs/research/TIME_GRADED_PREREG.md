@@ -91,3 +91,20 @@ affected statistic is computed.
   and the figshare copy of the pig metabolic data are on hosts this compute environment cannot
   reach.
 * OpenNeuro ds005620 (propofol, Oslo) has wake and one sedation level, not a graded series.
+
+## Amendment A1 (14 Dec 2026, after fetching, before any statistic)
+
+Reading the pig file lists showed three things the registration did not cover.
+
+* Five animals have an extra file `*_state6_full.edf` or `*_state8_full.edf` (15–32 min) next to
+  the 300 s file of the same state. These are longer recordings of a state already present, so
+  they are dropped; each state counts once.
+* State labels also include `2.5`, `5.5`, `7a` and `7b` (intermediate measurements). They are
+  kept as separate states. The sedation-only secondary set is states 1, 2, 2.5, 3, 4, 5, 5.5
+  (everything before the first ischemia).
+* `participants.tsv` names both `sub-07` and `sub-11` as animal P_794. The files in `sub-07` are
+  named P_749 (the animal the dataset paper lists and the table omits), and the signals differ,
+  so the two are treated as separate animals.
+
+One pig run had started before this amendment. It was stopped and its two output files were
+deleted unread.

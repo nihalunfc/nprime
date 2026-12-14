@@ -122,7 +122,7 @@ def fetch(kind, cache, log=print):
 def windows_pig(z):
     out = []
     for k in sorted(z.files):
-        if k.startswith("state_"):
+        if k.startswith("state_") and not k.endswith("_full"):     # amendment A1
             X = z[k]
             n = int(WIN * FS)
             if X.shape[1] >= n:
@@ -282,7 +282,7 @@ def score(outpig, outhmc, result):
     R = {"registration": "docs/research/TIME_GRADED_PREREG.md", "datasets": {}}
     R["datasets"]["pig"] = score_set(subjects(outpig))
     R["datasets"]["hmc"] = score_set(subjects(outhmc))
-    R["secondary"] = {"pig_sedation_only": score_set(subjects(outpig, states={"1", "2", "2a", "2b", "3", "4", "5"})),
+    R["secondary"] = {"pig_sedation_only": score_set(subjects(outpig, states={"1", "2", "2.5", "3", "4", "5", "5.5"})),
                       "hmc_sleep_only": score_set(subjects(outhmc, states={"N1", "N2", "N3", "R"}))}
     # state medians (descriptive)
     for nm, out in (("pig", outpig), ("hmc", outhmc)):
