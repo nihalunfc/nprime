@@ -122,3 +122,23 @@ steered clock is built exactly as a linear filter of the two measured error reco
 H1 or H3 failing would mean the theory's ceiling and rule 2 do not separate coherent from classical
 clocks as claimed. H6 failing would mean the two laws (linear records, square-root counters) do not
 describe one clock. D1 failing would mean the combination rule cannot be used for design with real noise.
+
+## Amendment A1 (14 December 2026, 20:35 UTC, before any N_T computation)
+
+Design step finding, from exact tick moments only (mean and variance of the first tick time, no N_T):
+both registered coupling families make poor clocks. At σ = 12 and the best γ, Krawtchouk couplings give
+single-tick precision R0 = 0.59 (d = 8), 0.057 (d = 16), 5e−6 (d = 32): the perfect-transfer chain has
+eigenstates with exponentially small weight on the sink site (binomial end amplitudes), so part of the
+excitation stays dark for a very long time. Uniform couplings give R0 = 0.49, 0.21, 0.10 (reflection at
+the sink). Both are below even the classical ring. H1, H2, H5, H6 and H7 are therefore expected to fail as
+registered; they will be run and reported as registered.
+
+Added (secondary, post hoc design): family **opt**, couplings optimised for R0 at σ = 12 (Meier et al.
+also optimised their couplings numerically). Parametrisation: the first three and last four links free,
+the bulk interpolated through five knots, plus γ; Nelder–Mead then L-BFGS, each size warm-started from
+the previous one. Optimisation uses tick moments only. A first check gives R0 = 35 (d = 8) and 91
+(d = 16). The opt family is tested on H1, H3, H4, H5 and H6 with the thresholds unchanged. H2 for opt is
+**not** a blind test (R0 is the optimisation target) and is reported as descriptive only. For every σ
+other than 12 the couplings stay fixed and only γ is rescanned.
+Classical R is the exact ring value `d tanh(σ/2d)` (the first-tick R0 used in the code for the classical
+ring counts backward ticks as ticks and is not the counter precision).
