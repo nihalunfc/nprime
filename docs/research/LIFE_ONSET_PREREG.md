@@ -50,3 +50,12 @@ The origin-of-life claim "chemistry becomes biology at one nat" is **supported**
 Labels in the results: Pre-registered (pass/fail), Exploratory, Known (prior literature), Unexpected.
 
 Prior work to credit: Kauffman 1971/1986 (autocatalytic sets); Hordijk & Steel 2004 and later (RAF sets, f ≈ 1–2); Mossel & Steel 2005; Eigen 1971, Eigen & Schuster 1979 (quasispecies, hypercycles, error threshold); Jain & Krishna 1998 (ACS emergence); Adami 2015 (information-theoretic origin of life, entropy deficit); England 2013 (dissipation-driven adaptation); Marshall et al. 2021 and Sharma et al. 2023 (assembly theory).
+
+## Amendment E (2026-12-14, 3:40 PM ET): written after the first full run, before any of the runs below
+
+The first run (all numbers kept in the results) gave: A1 fail (f_RAF 2.1–2.6), A2 fail (no network reached 1 nat at n = 8), A3 no crossing, A4 pass only as a tie at zero, A5 pass (15/16 cells, but every N_T within 2 % of 1), B1 pass, B2 fail (exponents 0.39, 0.63, 0.74), B3 pass. The verdict of the pre-registered rules stands as written: **partly supported**. Three things in that run point to extra runs; they are exploratory and cannot change the verdict above.
+
+1. **E1 catalysis convention (code check).** A1 counted each ligation and each cleavage as its own reaction with its own catalysts. Hordijk & Steel count one reversible reaction per split, catalysed in both directions by the same molecules. Repeat A1 with that convention (|R| = number of splits, f = p|R|). Expected: f_RAF ∈ [1, 2] for n = 8, 9, 10.
+2. **E2 slower outflow.** In the pre-registered chemistry the RAF networks at n = 7 and 8 never ignite (mean < 1 molecule present at f = 4, although their maximal RAF holds hundreds of reactions). Repeat the whole dynamic grid with δ = 0.05 and with δ = 0.02 (all else fixed, same seeds) and evaluate A2–A5 with the same rules.
+3. **E3 asymptotic B2.** At ε ≥ 0.1 the twin onset L* sits at 8–18 sites, where u < 1/3 bounds the search and L is too small for a scaling law. Refit the exponent over ε ∈ {0.003, 0.005, 0.007, 0.01, 0.015, 0.02, 0.03}; same band [0.8, 1.2].
+4. **E4 grade at the threshold.** Report C at ε = 0 against L for each σ (extensive, i.e. growing like L, or bounded).
