@@ -26,7 +26,7 @@
 
 \title{How much time is there? A review of the quantity of time:\\[4pt]\large framework, theorems, tests that held, tests that failed, and open problems}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
-\date{14 December 2026 \quad (review, draft v1.1)}
+\date{14 December 2026 \quad (review, draft v1.2)}
 
 \begin{document}
 \maketitle
@@ -70,7 +70,7 @@ Status labels are used throughout as in the ledger: \emph{Lean} (machine-checked
 \citep{TG} & The time count across graded brain states & 1.0 & draft \\
 \citep{CP} & The sharp counting ceiling: proofs and counterexamples & 1.1 & draft \\
 \citep{QC} & Why quantum coherence buys extra instants & 1.0 & draft \\
-\citep{BC} & A better clock from the time count & 1.0 & draft \\
+\citep{BC} & A better clock from the time count & 1.1 & draft \\
 \citep{FT} & Felt duration and the time count & 1.0 & draft \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Related work in other parts of the study}}\\
@@ -277,7 +277,7 @@ The failures are listed together because each changed a statement of the theory.
 \end{enumerate}
 The full register of negative and null results across the study is published separately~\citep{Neg}.
 
-\paragraph{A better clock.} A registered design study~\citep{BC} tested the rule ``pay entropy only at the escapement'': one excitation hops coherently around a ring of $d$ quantum sites, and the only dissipation is a single tick link with local detailed balance, the clock type of Meier et al.~\citep{Meier2025}. With tuned couplings, $d=16$, 6 nats per tick and 200 ticks, it holds $\NT=34.9$ for $\Sigma=1161$ nats, where the classical counting ceiling allows 10.75 (a share of 12.3) and the classical making price $4\pi\NT^2$ would be about 15{,}300 nats, 13 times more. The best classical ring of the same size reaches a share of 0.83. The best spend is 8--11 nats per tick; at 2{,}000 nats a 32-site ring holds about 80 instants against a ceiling of 13.8. Dephasing at 3\% of the hopping rate drops it below the ceiling: it is the quantum analogue of the resonator exception. Seven of eleven registered predictions failed, mostly because the pre-chosen couplings give precision below 1 (dark states, reflection); the vernier gain was 2 not 3; on real noise data, steering a quartz oscillator with GPS gains 1.75 times the instants, steering with caesium none. \lab{exact computation, checked against an independent Lindblad steady state to $2.5\times10^{-9}$; 4 of 11 registered predictions held}
+\paragraph{A better clock.} A registered design study~\citep{BC} tested the rule ``pay entropy only at the escapement'': one excitation hops coherently around a ring of $d$ quantum sites, and the only dissipation is a single tick link with local detailed balance, the clock type of Meier et al.~\citep{Meier2025}. With tuned couplings, $d=16$, 6 nats per tick and 200 ticks, it holds $\NT=34.9$ for $\Sigma=1161$ nats, where the classical counting ceiling allows 10.75 (a share of 12.3) and the classical making price $4\pi\NT^2$ would be about 15{,}300 nats, 13 times more. The classical ring of the same size sits below the expression $F_0+\sqrt{\Sigma/4\pi}$ (0.83 of it); since that expression fails near equilibrium (Sec.~\ref{sec:counter}) and $\Sigma$ here is counted from a fresh start with the Shannon term, this share is not comparable with the stress-test shares above. The coherent ring exceeds the expression by 24 instants. The best spend is 8--11 nats per tick; at 2{,}000 nats a 32-site ring holds about 80 instants against a ceiling of 13.8. Dephasing at 3\% of the hopping rate drops it below the ceiling: it is the quantum analogue of the resonator exception. Seven of eleven registered predictions failed, mostly because the pre-chosen couplings give precision below 1 (dark states, reflection); the vernier gain was 2 not 3; on real noise data, steering a quartz oscillator with GPS gains 1.75 times the instants, steering with caesium none. \lab{exact computation, checked against an independent Lindblad steady state to $2.5\times10^{-9}$; 4 of 11 registered predictions held}
 
 \section{What is known, and what is claimed as new}\label{sec:new}
 \begin{table}[h]\centering\small
@@ -362,7 +362,7 @@ Time, measured as the number of instants a system can tell apart, has laws, and 
 \bibitem{CP} N.~V.~Sulaiman, The sharp counting ceiling: proofs in the Gaussian class and equilibrium counterexamples, draft v1.1 (2026), \url{https://nihalsulaiman.com/n-prime/counting-ceiling/}.
 \bibitem{QC} N.~V.~Sulaiman, Why quantum coherence buys extra instants, draft v1.0 (2026), \url{https://github.com/nihalunfc/nprime/tree/main/docs/paper/quantum-coherence}.
 \bibitem{Aims2} N.~V.~Sulaiman, Why one nat, a model-free arrow floor, and inertial clocks, study notes (2026), \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/NEXT_AIMS_7_8_10.md}.
-\bibitem{BC} N.~V.~Sulaiman, A better clock from the time count, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/better-clock/}.
+\bibitem{BC} N.~V.~Sulaiman, A better clock from the time count, draft v1.1 (2026), \url{https://nihalsulaiman.com/n-prime/better-clock/}.
 \bibitem{Meier2025} F.~Meier, Y.~Minoguchi, S.~Sundelin, T.~J.~G.~Apollaro, P.~Erker, S.~Gasparinetti and M.~Huber, Precision is not limited by the second law of thermodynamics, Nat.\ Phys.\ \textbf{21}, 1147 (2025).
 \bibitem{Ledger} N.~V.~Sulaiman, The entropy--time theory: axioms, theorems, status and falsifiers, \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/TIME_THEORY.md} (2026).
 \bibitem{PriorArt} N.~V.~Sulaiman, Entropy--time theory: axioms ledger and prior work, study page (2026), \url{https://nihalsulaiman.com/n-prime/time-theory/}.
