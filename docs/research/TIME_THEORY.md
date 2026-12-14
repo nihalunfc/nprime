@@ -14,7 +14,10 @@ simulation, no proof), **measured** (real data), **conjectural**, **refuted** (a
 
 * **A1 Time is distinction.** The quantity of time of a history is the number of its instants
   that the system's own state can tell apart, `N_T = exp I(t; X_t)` with `t` uniform over the
-  history. (Quantum: Page–Wootters history state, count `e^E`, and `N_T ≤ e^E` by Holevo.)
+  history. The same quantity, read as the number of time points a clock can tell apart, is used
+  for biochemical clocks by Monti and ten Wolde (Phys. Biol. 2016) and Monti, Lubensky and ten
+  Wolde (PRL 121, 078101, 2018); related: Nicholson et al., Nat. Phys. 16, 1211 (2020). New here:
+  its use as a general quantity of time and the laws below. (Quantum: Page–Wootters history state, count `e^E`, and `N_T ≤ e^E` by Holevo.)
 * **A2 Only what is held counts.** `X_t` is what the system physically holds at `t`; no outside
   clock is read.
 * **A3 Classical dynamics.** Classical systems are Markov jump processes obeying local detailed
@@ -45,7 +48,7 @@ Time is paid for in two different kinds of entropy production.
 
 | # | Statement | Status |
 |---|---|---|
-| C1 | **Relaxation price.** For a bounded Markov readout, `ln N_T ≤ mean_t D(p_t ‖ π) ≤ D(p_0 ‖ π)`, which is the non-adiabatic (excess) entropy still to be produced. Under detailed balance it is `(F − F_eq)/k_B T`. Housekeeping entropy production (cycles, rhythms, steady currents) does not enter. | **Lean** (`EntropyTime.lnNT_le_initial`, discrete time); 0 violations in 600 random relaxations (S3) |
+| C1 | **Relaxation price** (corollary of known facts: `I = min_q mean D(p_t‖q)`, the H-theorem, and the non-adiabatic entropy of Esposito–Van den Broeck 2010; the reading is new). For a bounded Markov readout, `ln N_T ≤ mean_t D(p_t ‖ π) ≤ D(p_0 ‖ π)`, which is the non-adiabatic (excess) entropy still to be produced. Under detailed balance it is `(F − F_eq)/k_B T`. Housekeeping entropy production (cycles, rhythms, steady currents) does not enter. | **Lean** (`EntropyTime.lnNT_le_initial`, discrete time); 0 violations in 600 random relaxations (S3) |
 | C2 | **Counting price.** For a current `K_t` of a Markov jump process, `N_T = sqrt(J²T/4πD)(1+o(1)) ≤ sqrt(Σ/4π)` | proven (asymptotic; TUR, KUR) |
 | C2′ | **Sharp form at every length**: `N_T ≤ F0 + sqrt(Σ/4π)` with `F0 = 1.14218`, steady start | conjectural, survived S1. No violation in 24 rings, 160 random 3–5-state networks and 12 adversarial climbs, with readout `K` or `(state, K)`. The bound is tight only as `Σ → 0` (an unbiased counter at T = 320: 1.1413 against 1.1422). With `Σ ≥ 1, 5, 20` forced, the smallest margins were 0.29, 0.59 and 0.71. The largest share of the ceiling used, `4π(N_T − F0)²/Σ`, was 0.68 |
 | C2″ | The ceiling covers overdamped jump processes only. A resonator with quality factor `Q` beats it by `2Q` (`2Q/√F` with amplifier noise) | proven (P6, identity Lean); caesium and GNSS clocks above the ceiling, as P6 says (measured) |
@@ -53,7 +56,7 @@ Time is paid for in two different kinds of entropy production.
 | C3′ | The linear law needs *time-stamped* records, not permanent ones: stamped records erased at 10 % per tick keep 211 of 251 instants at N = 1000; identical marks give 13 (square root, a counter); marks that fade give 1.0–1.7 (law L0) | numerical, exact (S4) |
 | C4 | **Making price.** A steady classical clock pays at least `≈ 4π N_T²` nats (29.1 nats for `N_T = 2`); resetting costs only `ln N_T` | proven in the Gaussian regime (TKUR); Landauer |
 
-C1 is the new result of this round. With C2 it says where instants come from: **a system with
+C1 is a short corollary of known results; what is new is its reading. With C2 it says where instants come from: **a system with
 bounded memory gets its instants from relaxing (excess entropy). Steady dissipation, however
 large, buys instants only if a counter integrates it (square root) or records are stamped
 (linear).**
@@ -62,7 +65,7 @@ large, buys instants only if a counter integrates it (square root) or records ar
 
 | # | Statement | Status |
 |---|---|---|
-| R1 | **Arrow floor.** Any test that tells forward from reversed films with accuracy `a` needs `Σ ≥ (2a − 1) ln(a/(1−a))`; for 90 % this is `0.8 ln 9 = 1.758` nats, for every process | **Lean** (`EntropyTime.arrow_floor`); 0 violations on 400 random chains (S2). The bound is reached only by a process whose log-ratio takes two values; the best 3-state chain found needs 1.86 nats |
+| R1 | **Arrow floor** (Roldán, Neri, Dörpinghaus, Meyr and Jülicher, PRL 115, 250602 (2015); here only machine-checked). Any test that tells forward from reversed films with accuracy `a` needs `Σ ≥ (2a − 1) ln(a/(1−a))`; for 90 % this is `0.8 ln 9 = 1.758` nats, for every process | **Lean** (`EntropyTime.arrow_floor`); 0 violations on 400 random chains (S2). The bound is reached only by a process whose log-ratio takes two values; the best 3-state chain found needs 1.86 nats |
 | R2 | 3.285 nats for 90 % is the weak-drive (Gaussian) value, not a universal number | numerical; a fitted colloid model needs 3.96, and the colloid data 8.0 (PC1) |
 | R3 | Direction before duration: half a bit about the direction comes before half a bit about the time | numerical (weak drive, ratio about 4); measured ratio 10.6 (colloid) |
 
@@ -107,7 +110,7 @@ the stationary (housekeeping) part.**
 |---|---|
 | A bounded classical readout with `ln N_T > D(p_0 ‖ π)` | impossible (Lean C1); a violation in data means the readout was not bounded or Markov |
 | An overdamped jump-process counter with `N_T > F0 + sqrt(Σ/4π)` | none in S1 search (random + adversarial); open conjecture |
-| 90 % arrow accuracy with less than 1.758 nats | impossible (Lean R1) |
+| 90 % arrow accuracy with less than 1.758 nats | impossible (Roldán et al. 2015; Lean R1) |
 | A thermally limited linear resonator off `2Q/√F` | passed (PC1 H6, H7) |
 | Prime clock outside registered band at 1e15, 1e16, 1e18 | open (forecasts registered) |
 | Free diffusion read from displacement above 1.142 | passed (PC1 H5c: max 1.123) |

@@ -16,11 +16,13 @@ for finite laws:
   `D(pK ‖ π) ≤ D(p ‖ π)`; with `kl_iter_le`, `D(p_t ‖ π) ≤ D(p_0 ‖ π)` along the chain.
 * `lnNT_le_initial` : for a Markov chain with stationary law `π`, the time information of any
   stretch of its history is at most `D(p_0 ‖ π)`, the non-adiabatic entropy the system
-  still has to produce (for detailed balance, `(F - F_eq)/k_B T`). Housekeeping entropy
-  production does not appear: it buys no instants.
+  still has to produce (Esposito and Van den Broeck 2010; for detailed balance,
+  `(F - F_eq)/k_B T`). A short corollary of known facts; the reading is that housekeeping
+  entropy production does not appear: it buys no instants.
 * `arrow_floor` : a test that calls a film "forward" with probability `a` on forward films and
   `1 - a` on reversed films needs `D(P ‖ P∘reverse) ≥ (2a - 1) log(a/(1 - a))`; at `a = 0.9`
-  this is `0.8 log 9 ≈ 1.758` nats, for every process.
+  this is `0.8 log 9 ≈ 1.758` nats, for every process. This bound is due to Roldán, Neri,
+  Dörpinghaus, Meyr and Jülicher, Phys. Rev. Lett. 115, 250602 (2015); here it is machine-checked.
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
