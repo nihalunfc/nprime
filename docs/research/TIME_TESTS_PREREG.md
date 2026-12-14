@@ -186,3 +186,11 @@ first. If complete histograms are not reachable: **limit**.
 
 Every criterion above is reported, pass or fail. Changes to a test before its data are opened go in a
 dated amendment below; anything decided after is post hoc.
+
+## Amendment 1 (2026-12-14, before any TT1 output was seen)
+
+TT1 grid: 4-state rings use rates {0.1, 1, 10} (the five-value grid is 390,625 rate sets). Because `N_T`
+and Σ depend on the rates only through `W·T`, cases with `max rate × T > 100` are skipped (they repeat a
+slower-rate case at a shorter length). Screening uses 120 time points; cases with margin below 0.005 are
+recomputed at 480 points with a doubled K window, and only the recomputed value decides H1a. A first
+quick run was stopped for speed before it printed any result.
