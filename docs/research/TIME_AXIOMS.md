@@ -113,7 +113,9 @@ uniformised at its largest escape rate `Γ_max`. So for any readout, at every `T
 same 117 networks: 0 violations, largest share 0.983. This is the every-length form of the
 KUR ceiling `sqrt(A T / 2π)` in the paper.
 
-**Two ceilings.** Instants are limited both by entropy, `F0 + sqrt(Σ/4π)` (row C2′), and by
+**Two ceilings.** Instants are limited both by entropy, asymptotically `sqrt(Σ/4π)` (row C2; the
+every-length form `F0 + sqrt(Σ/4π)`, row C2′, was refuted on 14 Dec 2026 by an equilibrium network
+with `N_T = 1.1497` at Σ = 0, so the comparison below uses it only as a reference curve), and by
 events, `N_Poi(A T)`. On a uniform ring with affinity `F` per step, the entropy ceiling binds for
 `F < F_c` and the event ceiling for `F > F_c`, where `F tanh(F/2) = 2` gives `F_c = 2.399` nats.
 In the random networks the event ceiling was the tighter one in 16% of cases.
