@@ -13,7 +13,10 @@ import json
 import os
 
 import numpy as np
-import pandas as pd
+try:  # optional extra: pip install -e .[felt]
+    import pandas as pd
+except ImportError:  # pragma: no cover
+    pd = None
 from scipy import stats
 
 RNG = np.random.default_rng(20261214)

@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e .[dev] matplotlib statsmodels
+      - run: pip install -e .[dev,felt]
       - run: pytest -q tests/test_felt_time.py
       - name: Study FT full rerun from the public data
         run: |
