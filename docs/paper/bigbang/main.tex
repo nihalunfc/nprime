@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{proposition}{Proposition}
+\newcommand{\NT}{N_T}
+\input{numbers}
+\title{The Big Bang as the zero of the count\\[4pt]\large An entropy--time account of the origin, expansion, dark energy, dark matter\\and the microwave background, with six pre-registered tests}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (v1.0)}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the time--entropy theory, time is the number of instants a system can tell apart, $\NT=e^{I(t;X_t)}$, and its direction is entropy production~\cite{Sulaiman2026q}. I apply this reading to the whole universe and state what it says about the origin, the expansion, dark energy, dark matter and the cosmic microwave background (CMB). Then I test it. Six tests were registered before any fit was run. The universe's photon thermometer, read at its counting limit, has told apart about $\NTpast$ instants since the Big Bang (Model). The count converges at the Big Bang, so the origin is a finite number of instants away and is the zero of the count, not a moment inside an earlier time. Only $\NTrecshare$ of these instants came before the CMB was released. The count also converges in the de~Sitter future, so about $\NTpastfrac$ of all the instants this thermometer will ever count are already behind us. The weaker entropy rule for expansion (the horizon entropy never falls, so $H$ never grows) holds in essentially every sample of the evolving-dark-energy fits to DESI DR2 BAO, Planck and supernovae (T1). The stronger rule (no component is ever phantom) is \emph{strained}. The best dark energy that obeys it fits worse than the free $w_0w_a$ form by $\Delta\chi^2=\TtwoBC$ (BAO+CMB), $\TtwoPP$ (+Pantheon+) and $\TtwoDES$ (+DES-Y5 Dovekie). That lies between the registered pass bar of 4 and fail bar of 9 (T2). A new entropic relaxation model of dark energy is not detected: the vacuum may relax by at most a few per cent per e-fold today, $-1\le w_{\rm DE}(0)\le\erdewhi$ at 95\% (T3). On galaxy scales the observed acceleration scale is $a_0=\azerofit$\,m\,s$^{-2}$ (SPARC, 2693 points), a factor $\azeroratioPl$ ($H_0=67.4$) or $\azeroratioSH$ ($H_0=73$) times the horizon value $cH_0/2\pi$ (T4, pass). Verlinde's point-mass form fails (factor $\verlinderatio$). Without cold dark matter the CMB peaks cannot be fitted: $\Delta\chi^2=\Tfive$ over $\Tfivebins$ Planck bins (T5, fail of the entropic alternative). Dark matter must therefore be real matter by recombination. The CMB spectrum is adiabatic: $\mu=\firasmu$ and $y=\firasy$, so at most $\firasdS$ of the photon entropy was added since thermalisation (T6, pass). I label every statement as proven, established, model or speculative, credit prior work (Padmanabhan, Verlinde, Milgrom, Penrose, Barbour--Koslowski--Mercati, Li) and register forecasts for DESI DR3, Euclid and high-redshift rotation curves.
+\end{abstract}
+
+\section{Introduction}
+The standard story of the Big Bang begins with a time coordinate. The time--entropy theory~\cite{Sulaiman2026q,Sulaiman2026origin} begins instead with what a clock provides: an order of states and a duration from motion, and a direction and a count of instants from entropy. Earlier studies in this programme showed that the entropic past is always finite and starts at the entropy minimum (a Janus point with two arrows)~\cite{Sulaiman2026origin,BKM2014}. They showed that flat Friedmann cosmology is a replicator equation, which makes it a Fisher--Rao ascent~\cite{Sulaiman2026opt}. They showed that the smooth early universe is the most ordered state known, 32.5 decades below its horizon bound~\cite{Sulaiman2026origin}, and that Einstein's $\Lambda$ fits DESI DR2 slightly worse than an evolving dark energy~\cite{Sulaiman2026cosmo}. Here I put these pieces together into one account of the cosmos and test it on public data.
+
+Status labels: \textbf{Proven} (a derivation given here or in the cited work), \textbf{Established} (standard physics), \textbf{Model} (follows from a stated model), \textbf{Speculative} (an interpretation with no test yet).
+
+\section{The account}
+\paragraph{O. Origin (Model/Speculative).} The Big Bang is the entropy minimum of the universe and the zero of its count of instants. It is not an event inside an earlier time. A ``before'' can have duration (motion) but no records, so nothing can be remembered across it~\cite{Sulaiman2026origin}. The two directions away from the minimum are two arrows of time (the Janus point~\cite{BKM2014}; Carroll--Chen~\cite{CarrollChen2004}). Prediction: no records from before the Big Bang. This contrasts with conformal cyclic cosmology, which predicts ``Hawking points'' left over from a previous aeon~\cite{Penrose2010,AnMNP2020}. Re-analyses found no significant evidence for them~\cite{JowScott2020}. I do not test the CMB maps here.
+
+\paragraph{E. Expansion (Established + Model).} The apparent-horizon entropy is $S_H=\pi c^2/(H^2\ell_P^2)$. It grows with expansion as
+\begin{equation}
+\frac{d\ln S_H}{d\ln a}=3\,(1+w_{\rm eff}),\qquad w_{\rm eff}=-1-\tfrac23\,\frac{d\ln H}{d\ln a}.
+\end{equation}
+\emph{Rule E-weak}: $S_H$ never falls, so $\dot H\le0$ and $w_{\rm eff}\ge-1$ at every epoch. This is the generalised second law for the apparent horizon (Established, Davies~\cite{Davies1988}). \emph{Rule E-strong}: every component's own entropy current runs forward, so no component is phantom, $w_i\ge-1$ (the null energy condition per fluid). The expansion itself is the replicator flow of the energy fractions~\cite{Sulaiman2026opt}. It runs towards the de~Sitter vertex, where the horizon is in holographic equipartition. The closest prior work is Padmanabhan's law $dV/dt=\ell_P^2(N_{\rm sur}-N_{\rm bulk})$~\cite{Padmanabhan2012}, which reads expansion as the drive towards that equipartition.
+
+\paragraph{D. Dark energy (Model).} $\Lambda$ is the entropy budget of the final state, $S_{\rm dS}=3\pi/(\Lambda\ell_P^2)=\SdS\,k_B$ for the fitted $\Lambda$. Any departure from a constant is a relaxation of the vacuum towards that final state, so the dark-energy density can only fall: $w_{\rm DE}\ge-1$. As a concrete one-step model (``erde'', entropic relaxation dark energy) I take
+\begin{equation}
+\rho_{\rm DE}=\rho_\infty+\rho_x\,(S_H/S_{H,0})^{-\epsilon}\quad\Longleftrightarrow\quad E^2=\Omega_m a^{-3}+\Omega_r a^{-4}+\Omega_\infty+\Omega_x E^{2\epsilon},
+\end{equation}
+with each component conserved separately. It contains $\Lambda$ ($\Omega_x=0$ or $\epsilon=0$) and is never phantom (Proven: $\rho_x E^{2\epsilon}$ falls as $E$ falls). Running-vacuum models~\cite{Sola2013} and Tsallis/Barrow horizon models~\cite{Sulaiman2026cosmo} have the same form. What is new here is only the reading as relaxation and the bound.
+
+\paragraph{M. Dark matter (two readings, tested).} (M1) Horizon (entropic) gravity supplies the missing pull in galaxies with acceleration scale $a_0=cH_0/2\pi$, the Unruh acceleration whose temperature equals the de~Sitter horizon temperature (Milgrom's coincidence~\cite{Milgrom1983}). Alternatively $a_0=cH_0/6$, the point-mass limit of Verlinde's emergent gravity~\cite{Verlinde2016}. (M2) Dark matter is matter, present by recombination.
+
+\paragraph{C. The CMB (Model).} The CMB is the first durable record of the universe and its largest entropy store: $\ScmbH\,k_B$ inside today's Hubble volume, against $\SdS\,k_B$ for the final de~Sitter horizon. A record that is kept must stay adiabatic. No measurable entropy may have been injected into the photons since thermalisation.
+
+\section{The time count of the universe (Model)}
+Take the CMB photons inside the Hubble volume as the universe's thermometer. Its temperature can be read to a relative precision of $1/\sqrt{N_\gamma}$, which is the counter law of the time--entropy theory~\cite{Sulaiman2026q}. The number of distinguishable instants per e-fold of cooling is then $\sqrt{N_\gamma(a)}$, so
+\begin{equation}
+\NT=\int\sqrt{N_\gamma(a)}\;d\ln a,\qquad N_\gamma(a)=n_{\gamma0}a^{-3}\,\tfrac{4\pi}{3}\Big(\frac{c}{H(a)}\Big)^3 .
+\end{equation}
+\begin{proposition}[Finite count in both directions]
+In the radiation era $N_\gamma\propto a^{3}$, so the integrand falls as $a^{3/2}$ and the integral converges at $a\to0$. In the $\Lambda$ era $N_\gamma\propto a^{-3}$ and the integral converges at $a\to\infty$.
+\end{proposition}
+The proof is immediate from $H\propto a^{-2}$ and $H\to$ const. Numerically, for Planck 2018 parameters the past count is $\NTpast$ whether one starts at the Planck temperature, at the end of nucleosynthesis or (to within $\NTrecshare$) at recombination. The future adds $\NTfut$, so $\NTpastfrac$ of all the instants this thermometer will ever count lie in the past. Since the Big Bang the universe has lasted $10^{\Planckticks}$ Planck times but has had only $\sim10^{44}$ distinguishable instants. The record law caps the count at the entropy available: $10^{\recordcap}$ today, $10^{\SdSlog}$ ever. The Big Bang is therefore a finite count away, and what came ``before'' adds nothing to the count. This is the precise sense of ``time began with the Big Bang'' in this account. It is a statement about one thermometer. Other clocks (stars, structure, black-hole horizons) and the de~Sitter horizon's own radiation are left out, so the numbers are a model, not a measurement.
+
+\section{Data and method}
+Expansion fits reuse the pipeline of study C1~\cite{Sulaiman2026cosmo}: DESI DR2 BAO (13 numbers with covariance~\cite{DESI2025}), Planck 2018 distance priors~\cite{Chen2019}, Pantheon+ Hubble-flow supernovae with full covariance~\cite{Brout2022}, and the DES 5-year sample after the Dovekie recalibration (1820 supernovae, STAT+SYS covariance~\cite{Popovic2025}), with the absolute magnitude marginalised. Models: $\Lambda$CDM; CPL $w_0w_a$; ``thaw'' (CPL with $w(a)\ge-1$ for all $a\le1$); erde. I use adaptive Metropolis with 20{,}000 steps per chain. For combined data the CPL fit reproduces the published values (e.g.\ $w_0=\wzeroDES$, $w_a=\waDES$ with DES-Y5 Dovekie, against $-0.803\pm0.054$, $-0.72\pm0.21$ in~\cite{Popovic2025}). Galaxies: the SPARC radial acceleration relation, 2693 points~\cite{Lelli2017RAR}, fitted with intrinsic scatter and with the errors on $g_{\rm bar}$ carried through. CMB peaks: CAMB~\cite{CAMB} against the Planck 2018 binned TT spectrum ($\ell\ge30$), refitting $\omega_b,h,A_s,n_s$ from several starts. Spectrum: COBE/FIRAS residuals~\cite{Fixsen1996} fitted with $\Delta T$, $\mu$, $y$ and the Galactic template. All data come from public GitHub-hosted copies. Code: \texttt{nprime bigbang}; pre-registration: \path{docs/research/BIGBANG_PREREG.md}.
+
+\section{Results}
+\begin{table}[h]\centering\small
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llll@{}}\toprule
+id & test & result & verdict\\\midrule
+T1 & $H$ never rises (E-weak), $w_0w_a$ posteriors, $a\le100$ & $P_{\rm violate}=\TonePBC,\ \TonePPP,\ \TonePDES$ & holds\\
+T2 & E-strong: best NEC model $-$ free $w_0w_a$ & $\Delta\chi^2=\TtwoBC,\ \TtwoPP,\ \TtwoDES$ & \textbf{strained}\\
+T3 & erde vs $\Lambda$ & $\Delta\chi^2=\erdeBC,\ \erdePP,\ \erdeDES$; $\epsilon<\erdeepsDES$ & not detected\\
+T4 & $a_0$ vs $cH_0/2\pi$ ($H_0=67.4$, 73) & ratio $\azeroratioPl$, $\azeroratioSH$ & pass\\
+   & $a_0$ vs $cH_0/6$ (Verlinde) & ratio $\verlinderatio$ & fail\\
+T5 & CMB TT with no cold dark matter & $\Delta\chi^2=\Tfive$ & \textbf{fail}\\
+T6 & FIRAS $\mu$, $y$ & $\mu=\firasmu$, $y=\firasy$ & pass\\\bottomrule
+\end{tabular}}
+\caption{The six registered tests. Columns in T1--T3 are BAO+CMB, +Pantheon+, +DES-Y5.}
+\end{table}
+
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{figs/bb1_time_count.pdf}
+\caption{The universe's count of distinguishable instants (photon thermometer, counter law). Left: instants per e-fold. Right: cumulative share of all instants, past and future.}\end{figure}
+
+\paragraph{T1--T3: expansion and dark energy.} The weak rule holds. In every combination, essentially no posterior sample of $w_0w_a$ has $H$ rising at any $a\le100$ (the CPL future fades rather than rips). The strong rule is under pressure. The free $w_0w_a$ fits pass through a phantom phase at $z\gtrsim0.5$ in $\ge99.7\%$ of samples, and the best never-phantom fit (thawing CPL, or erde for BAO+CMB) is worse by $\Delta\chi^2=\TtwoPP$ to $\TtwoBC$. This is the account's main tension with current data. For two extra parameters this is about $1.9$--$2.3\sigma$; in the same fits $\Lambda$ itself is disfavoured at $2.2$--$2.8\sigma$, the level of the published preference for evolving dark energy. Two cautions apply. A phantom crossing can be an artefact of the CPL form: thawing quintessence in a curved background fits about as well~\cite{DindaMaartens2025}. And the DES recalibration already lowered the significance from $4.2\sigma$ to $3.2\sigma$~\cite{Popovic2025}. The entropic relaxation model is not detected: its excess is degenerate with $\Lambda$, and the vacuum relaxes today by at most $-3(1+w)\le\erderate$ per e-fold.
+
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{figs/bb1_dark_energy.pdf}
+\caption{Left: dark-energy $w(z)$ for the three families (BAO+CMB+DES-Y5). Right: test T2.}\end{figure}
+
+\paragraph{T4--T5: dark matter.} The galaxy acceleration scale agrees with the horizon value $cH_0/2\pi$ to $2$--$11\%$. This is Milgrom's long-known coincidence, reproduced here, not a new prediction. The point-mass form of Verlinde's emergent gravity fails, in line with~\cite{Lelli2017EG}. The decisive test is at recombination. With baryons, neutrinos and $\Lambda$ alone, no choice of $\omega_b,h,A_s,n_s$ reproduces the third acoustic peak and the damping tail: $\chi^2=\TfiveNC$ against $\TfiveLC$ with cold dark matter. In this account dark matter must therefore be real matter by $z\approx1100$. Entropic gravity may still add a horizon-scale term in galaxies today, but it cannot replace dark matter in the early universe.
+
+\begin{figure}[h]\centering\includegraphics[width=0.49\textwidth]{figs/bb1_rar.pdf}\hfill\includegraphics[width=0.49\textwidth]{figs/bb1_cmb_peaks.pdf}
+\caption{Left: SPARC radial acceleration relation with the horizon scale (no fit) and Verlinde's point-mass form. Right: Planck TT with and without cold dark matter.}\end{figure}
+
+\paragraph{T6: the first record is kept.} The FIRAS spectrum is a black body at $T=\firasT$\,K, with $\mu=\firasmu$ and $y=\firasy$ (reproducing~\cite{Fixsen1996}). The fractional energy injected into the photons is below $\firasdE$ (95\%) and the entropy below $\firasdS$. Within these bounds, the CMB is a perfectly kept record.
+
+\section{Forecasts (registered here)}
+\begin{enumerate}
+\item \textbf{Phantom test.} With DESI DR3 or Euclid plus current CMB and supernovae: if every never-phantom family (thawing CPL, erde, curved thawing quintessence) is worse than the best fit by $\Delta\chi^2\ge9$, rule E-strong fails. The account would then need an energy exchange between dark matter and dark energy that makes a phantom phase only apparent.
+\item \textbf{Evolving acceleration scale (Speculative).} If $a_0$ is the horizon scale, then $a_0(z)=cH(z)/2\pi$. That is $1.8\times$ higher at $z=1$ and $3.0\times$ at $z=2$, so the deep-regime rotation speed at fixed baryonic mass rises by $0.06$ and $0.12$ dex in $v$ ($0.13$ and $0.24$ dex in $g$). High-redshift rotation curves from JWST and ALMA can test this. The idea of an evolving $a_0$ itself is older (Milgrom).
+\item \textbf{Spectral distortion.} No entropy is added to the photons beyond the standard $\Lambda$CDM dissipation ($\mu\simeq2\times10^{-8}$). A PIXIE-class $\mu$ above that would mean the first record was not kept.
+\item \textbf{No pre-Big-Bang records.} No Hawking points, no aeon-to-aeon circles. This is decided by CMB-map analyses, not done here.
+\end{enumerate}
+
+\section{Prior work and what is new}
+Thermodynamic readings of cosmology are many. They include Jacobson's thermodynamic Einstein equations~\cite{Jacobson1995} and Padmanabhan's holographic equipartition~\cite{Padmanabhan2012}. They include entropic forces (Verlinde~\cite{Verlinde2011,Verlinde2016}; the entropic accelerating universe~\cite{EFS2011}, which fails on structure growth~\cite{BasilakosSola2014}) and holographic dark energy~\cite{Li2004}, which study C1 found excluded by $\Delta\chi^2=+47$~\cite{Sulaiman2026cosmo}. Penrose's Weyl curvature hypothesis and conformal cyclic cosmology belong here~\cite{Penrose2010}, as do the Janus point~\cite{BKM2014}, Carroll--Chen~\cite{CarrollChen2004} and the CPT-symmetric universe~\cite{BFT2018}. The weak entropy rule is the cosmological generalised second law~\cite{Davies1988}. Null-energy-condition tests against DESI are an active field~\cite{DindaMaartens2025}. What is new here, as far as I found: the time count of the universe and its finiteness in both directions; the reading of the Big Bang as the zero of the count; the registered set of six tests run together on one pipeline; and the bound on vacuum relaxation in the erde form. Everything else is credited above.
+
+\section{What failed, and limits}
+The entropic alternative to dark matter fails at recombination (T5), and Verlinde's point-mass form fails in galaxies (T4). The strong entropy rule for dark energy is strained at $\Delta\chi^2\approx\TtwoBC$ (T2). The CMB is used through distance priors, not the full likelihood. The time count rests on one thermometer and on the counter law. No test of the origin itself (O) is possible with these data.
+
+\section*{Data and code}
+Code, pre-registration and every number: \url{https://github.com/nihalunfc/nprime} (\path{nprime/bigbang.py}, \path{docs/results/BB1_bigbang.json}). Page: \url{https://nihalsulaiman.com/n-prime/big-bang/}.
+
+\bibliographystyle{unsrtnat}
+\begin{thebibliography}{99}
+\bibitem{Sulaiman2026q} N. V. Sulaiman, How much time is there? (2026), doi:10.5281/zenodo.25179639.
+\bibitem{Sulaiman2026origin} N. V. Sulaiman, Does motion make time, or does time make motion? (2026), doi:10.5281/zenodo.24982400.
+\bibitem{Sulaiman2026opt} N. V. Sulaiman, The universe as an entropy optimisation (2026), nihalsulaiman.com/n-prime/entropy-optimisation/.
+\bibitem{Sulaiman2026cosmo} N. V. Sulaiman, Einstein's constant, Boltzmann's entropy and the horizon (2026), nihalsulaiman.com/n-prime/cosmology/.
+\bibitem{BKM2014} J. Barbour, T. Koslowski, F. Mercati, Identification of a gravitational arrow of time, Phys. Rev. Lett. 113, 181101 (2014).
+\bibitem{CarrollChen2004} S. M. Carroll, J. Chen, Spontaneous inflation and the origin of the arrow of time, arXiv:hep-th/0410270 (2004).
+\bibitem{Penrose2010} R. Penrose, Cycles of Time (Bodley Head, 2010).
+\bibitem{AnMNP2020} D. An, K. A. Meissner, P. Nurowski, R. Penrose, Apparent evidence for Hawking points in the CMB sky, MNRAS 495, 3403 (2020).
+\bibitem{JowScott2020} D. L. Jow, D. Scott, Re-evaluating evidence for Hawking points in the CMB, JCAP 03 (2020) 021.
+\bibitem{Davies1988} P. C. W. Davies, Cosmological horizons and the generalised second law of thermodynamics, Class. Quantum Grav. 4, L225 (1987).
+\bibitem{Padmanabhan2012} T. Padmanabhan, Emergence and expansion of cosmic space as due to the quest for holographic equipartition, arXiv:1206.4916 (2012).
+\bibitem{Sola2013} J. Sol\`a, Cosmological constant and vacuum energy: old and new ideas, J. Phys. Conf. Ser. 453, 012015 (2013).
+\bibitem{Milgrom1983} M. Milgrom, A modification of the Newtonian dynamics, Astrophys. J. 270, 365 (1983).
+\bibitem{Verlinde2016} E. Verlinde, Emergent gravity and the dark universe, SciPost Phys. 2, 016 (2017).
+\bibitem{Verlinde2011} E. Verlinde, On the origin of gravity and the laws of Newton, JHEP 04 (2011) 029.
+\bibitem{DESI2025} DESI Collaboration, DESI DR2 results II: BAO and cosmological constraints, arXiv:2503.14738 (2025).
+\bibitem{Chen2019} L. Chen, Q.-G. Huang, K. Wang, Distance priors from Planck final release, JCAP 02 (2019) 028.
+\bibitem{Brout2022} D. Brout et al., The Pantheon+ analysis: cosmological constraints, Astrophys. J. 938, 110 (2022).
+\bibitem{Popovic2025} B. Popovic et al., The Dark Energy Survey supernova program: a reanalysis of cosmology results and evidence for evolving dark energy with an updated type Ia supernova calibration, arXiv:2511.07517, MNRAS (2026).
+\bibitem{Lelli2017RAR} F. Lelli, S. S. McGaugh, J. M. Schombert, M. S. Pawlowski, One law to rule them all: the radial acceleration relation of galaxies, Astrophys. J. 836, 152 (2017).
+\bibitem{Lelli2017EG} F. Lelli, S. S. McGaugh, J. M. Schombert, Testing Verlinde's emergent gravity with the radial acceleration relation, MNRAS 468, L68 (2017).
+\bibitem{CAMB} A. Lewis, A. Challinor, A. Lasenby, Efficient computation of CMB anisotropies, Astrophys. J. 538, 473 (2000).
+\bibitem{Fixsen1996} D. J. Fixsen et al., The cosmic microwave background spectrum from the full COBE FIRAS data set, Astrophys. J. 473, 576 (1996).
+\bibitem{DindaMaartens2025} B. R. Dinda, R. Maartens, Physical vs phantom dark energy after DESI: thawing quintessence in a curved background, arXiv:2504.15190 (2025).
+\bibitem{Jacobson1995} T. Jacobson, Thermodynamics of spacetime: the Einstein equation of state, Phys. Rev. Lett. 75, 1260 (1995).
+\bibitem{EFS2011} D. A. Easson, P. H. Frampton, G. F. Smoot, Entropic accelerating universe, Phys. Lett. B 696, 273 (2011).
+\bibitem{BasilakosSola2014} S. Basilakos, J. Sol\`a, Entropic-force dark energy reconsidered, Phys. Rev. D 90, 023008 (2014).
+\bibitem{Li2004} M. Li, A model of holographic dark energy, Phys. Lett. B 603, 1 (2004).
+\bibitem{BFT2018} L. Boyle, K. Finn, N. Turok, CPT-symmetric universe, Phys. Rev. Lett. 121, 251301 (2018).
+\end{thebibliography}
+\end{document}

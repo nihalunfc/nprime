@@ -66,6 +66,7 @@
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 import json
 import os
 import sys
@@ -276,6 +277,11 @@ def main(argv=None):
     co.add_argument("--quick", action="store_true", help="BAO+CMB only, short chains (no 33 MB download)")
     co.add_argument("--steps", type=int, default=None)
     co.add_argument("--figs-only", action="store_true", help="redo the entropy ledger and figures from saved results")
+    bb = sub.add_parser("bigbang", help="study BB1: entropy-time account of the cosmos; pre-registered tests T1-T6 (horizon second law, NEC dark energy, erde, SPARC RAR, CMB peaks without dark matter, FIRAS)")
+    bb.add_argument("--out", default="bigbang")
+    bb.add_argument("--quick", action="store_true", help="skip the expansion fits; short CMB-peak search (CI)")
+    bb.add_argument("--steps", type=int, default=None)
+    bb.add_argument("--figs-only", action="store_true", help="redo the figures from saved results")
     co2 = sub.add_parser("cosmo-opt", help="study C2: the universe as an entropy optimisation (replicator / Fisher-Rao flow, Price test of q(z), entropy ledger, causal-entropic Lambda) from C1 chains")
     co2.add_argument("--chains", default=None, help="chains.npz written by nprime cosmo (omit with --quick)")
     co2.add_argument("--out", default="cosmo_opt")
@@ -837,6 +843,14 @@ def main(argv=None):
         from .paper_etime import run as run_paper
         run_paper(args.out)
         print(f"paper figures in {args.out}/")
+    elif args.cmd == "bigbang":
+        from . import bigbang as BBM
+        from . import bigbang_figs as BBF
+        if not args.figs_only:
+            BBM.run(args.out, quick=args.quick, nstep=args.steps)
+        ch = Path(args.out) / "chains.npz"
+        for p in BBF.make(Path(args.out) / "BB1_bigbang.json", ch if ch.exists() else None, args.out):
+            print(p)
     elif args.cmd == "cosmo":
         from . import cosmo as CO
         from . import cosmo_figs as CF
