@@ -77,9 +77,16 @@ large, buys instants only if a counter integrates it (square root) or records ar
 |---|---|---|
 | S-A | Accumulated time information `(N+1) ln N_T` never decreases | proven; verified |
 | S-B | A stretch of fixed length loses instants as it moves later (time-homogeneous Markov, full state) | proven; **fails for hidden-Markov readouts**: rises in 58 of 600 random cases, the largest by 0.0044 (S5) |
+| S-B′ | **Hidden ledger** (study PR): for any fixed readout `Y`, read count plus hidden time information `H = I(τ; X ∣ Y)` never rises; a rise of the read count is paid by draining `H`, and the read count never exceeds an earlier value by more than the `H` held then | proven; 0 violations in 1,500 cases (`PARTIAL_READOUT.md`) |
+| S-B″ | **Visible witness** (study PR): the read count of a stretch rises by at most `V = I(τ; Y_{next} ∣ Y)`, computed from the readout alone; `V = 0` for a Markov readout, so any rise witnesses hidden memory | proven (post hoc); largest share of `V` used 0.47; adversarial single-step rises reach 0.2 nats (registered guess < 0.1 failed) |
 | S-C | Each lost instant is paid for in entropy production (mismatch cost) | proven; verified |
 | S-D | Coarse-graining lowers the count; the coarse count can recur (cat map) | proven; exact |
 | S-E | `max_i N_T(X_i) ≤ N_T(X) ≤ Π N_T(X_i)` for parts independent given `t` | proven |
+
+**Timing-error floor** (study NR1, `TIME_ROUTES.md`): for `t` uniform on `M` grid points and any
+estimator of the moment, `N_T ≥ T/sqrt(2πe(MSE + Δ²/12))` (proven). With C1 this gives a proven floor
+on timing error for any relaxing system, `RMSE ≳ T e^{−D(p₀‖π)}/sqrt(2πe)`; with C2′ a conjectural one
+for counters. Any decoder on data certifies a lower bound on `N_T` (counters: 0.855 of the exact count).
 
 ## 6. Primes, quantum clocks, emergence
 
@@ -192,3 +199,15 @@ Full write-up `docs/research/TIME_AXIOMS.md`, results `docs/results/AX_time_axio
 | AX1′ | The record law constant and the square-root exponent do not depend on the pooling; the counter constant and 1.142 do | numerical, exact |
 | AX2 | Event ceiling: a clockwork driven by memoryless events at rate `Γ` has `N_T ≤ N_Poi(ΓT)` at every length; `N_Poi(λ) = sqrt(λ/2π) + 0.361 + o(1)`. Corollary: `N R ≤ Γ` (Meier et al. 2023). Every Markov jump process obeys it with `Γ_max` (uniformisation) | proven (data processing); 0 violations in 117 random networks and 24 ladder clocks |
 | AX3 | Activity form `N_T ≤ N_Poi(A T)` (sharp KUR ceiling) | conjectural; 0 violations in 117 networks, largest share 0.983 |
+
+## 13. Threshold, model-free arrow, inertial clocks (studies W1, AF, IC)
+
+Write-up `docs/research/NEXT_AIMS_7_8_10.md`.
+
+| # | Statement | Status |
+|---|---|---|
+| W1 | Any fixed threshold c gives the same onset exponent; one nat only sets the prefactor (x_c² = 0.109…2.53 for c = 0.1…4) | proven under finite-size scaling; exact on Curie–Weiss (slopes → −2) |
+| W1′ | One nat is not an intrinsic scale of the onset curve; operationally, a single look tells the twins apart 72.7 % of the time | numerical (negative) |
+| W1″ | Rosas' Ψ is negative at every N, K on Curie–Weiss (never switches on); the MMI-corrected form is positive everywhere; only the twin criterion locates K_c | exact, N ≤ 256 |
+| AF | Arrow floor on colloid data with no model: nulls give 0; floor below model Σ everywhere; model-free bounds verify it in 8 of 12 windows; the floor itself is the tightest model-free Σ bound for L ≤ 4 | measured |
+| IC | Inertia (tilted washboard, m ≤ 32) lifts R = J²/(Dσ) to at most 1.18 ± 0.03 (N_T ≈ 9 % above the overdamped ceiling); a unified ceiling needs a resonance factor | numerical |

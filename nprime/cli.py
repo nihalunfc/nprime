@@ -21,6 +21,7 @@
   nprime emergence-hierarchy --out g2/   study G3: hierarchy theorem, oscillator threshold, level budget, mouse brain
   nprime brain-onset --cache DIR         study G4: does brain-wide order switch on abruptly under anaesthesia?
   nprime sleep-time --cache D --g4cache D  study G5: emergence in sleep, and the brain's time count
+  nprime sleep-emergence --cache D [--g5cache D]  study SE1: sleep across thalamus/neocortex, cells to tissue
   nprime archives --cache D --out D        study K2: the records law in ice cores (independent layer counts)
   nprime geo-fetch --cache DIR           study GE1 data: PERSIANN-CDR rainfall + VIIRS nightly night lights (public AWS)
   nprime monsoon --cache DIR             study GE1 part M: is the Indian monsoon emergent (one nat, onset, entropy, N_T)?
@@ -68,6 +69,7 @@
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 import json
 import os
 import sys
@@ -212,6 +214,13 @@ def main(argv=None):
     ogp.add_argument("--results", default="docs/results/T3_origin_of_time.json")
     ogp.add_argument("--series", default="origin/series.npz")
     ogp.add_argument("--out", default="docs/paper/origin-of-time")
+    # study BH1, instants in black-hole evaporation
+    bh = sub.add_parser("blackhole", help="study BH1: count the instants in exact Page-curve models of black-hole evaporation")
+    bh.add_argument("--out", default="blackhole")
+    bh.add_argument("--quick", action="store_true")
+    bhp = sub.add_parser("blackhole-paper", help="figures and numbers.tex for the BH1 paper from its results")
+    bhp.add_argument("--results", default="docs/results/BH1_blackhole.json")
+    bhp.add_argument("--out", default="docs/paper/blackhole-instants")
     # study R1, relativity of entropy and the time count
     rl = sub.add_parser("relativity", help="study R1: how entropy and the time count N_T transform between observers (boosts, gravity, Unruh, horizons, memory)")
     rl.add_argument("--out", default="relativity")
@@ -295,6 +304,11 @@ def main(argv=None):
     co.add_argument("--quick", action="store_true", help="BAO+CMB only, short chains (no 33 MB download)")
     co.add_argument("--steps", type=int, default=None)
     co.add_argument("--figs-only", action="store_true", help="redo the entropy ledger and figures from saved results")
+    bb = sub.add_parser("bigbang", help="study BB1: entropy-time account of the cosmos; pre-registered tests T1-T6 (horizon second law, NEC dark energy, erde, SPARC RAR, CMB peaks without dark matter, FIRAS)")
+    bb.add_argument("--out", default="bigbang")
+    bb.add_argument("--quick", action="store_true", help="skip the expansion fits; short CMB-peak search (CI)")
+    bb.add_argument("--steps", type=int, default=None)
+    bb.add_argument("--figs-only", action="store_true", help="redo the figures from saved results")
     co2 = sub.add_parser("cosmo-opt", help="study C2: the universe as an entropy optimisation (replicator / Fisher-Rao flow, Price test of q(z), entropy ledger, causal-entropic Lambda) from C1 chains")
     co2.add_argument("--chains", default=None, help="chains.npz written by nprime cosmo (omit with --quick)")
     co2.add_argument("--out", default="cosmo_opt")
@@ -516,6 +530,15 @@ def main(argv=None):
     arc.add_argument("--cache", default="k2_cache")
     arc.add_argument("--out", default="k2_archives")
     arc.add_argument("--quick", action="store_true", help="skip the theory table")
+    sep = sub.add_parser("sleep-emergence", help="study SE1: sleep order across thalamus/neocortex; cells to tissue in cultures")
+    sep.add_argument("--cache", required=True, help="folder for .npz extracts (DANDI:000056, 000041, 002020)")
+    sep.add_argument("--g5cache", help="folder of study G5 (.npz; DANDI:000061, 001695) for the S7 re-analysis")
+    sep.add_argument("--out", default="docs/results/SE1_sleep_emergence.json")
+    sep.add_argument("--parts", default="sleep,culture,g5")
+    sep.add_argument("--workers", type=int, default=4)
+    sef = sub.add_parser("sleep-emergence-figs", help="figures for study SE1")
+    sef.add_argument("--results", default="docs/results/SE1_sleep_emergence.json")
+    sef.add_argument("--out", default="docs/results/sleep_emergence")
     stf = sub.add_parser("sleep-time-figs", help="figures and summary for study G5")
     stf.add_argument("--results", default="docs/results/G5_sleep_time.json")
     stf.add_argument("--out", default="docs/results/sleep_time")
@@ -745,6 +768,14 @@ def main(argv=None):
         from .paper_origin import make as _omake
         print(_omake(args.results, args.series, args.out))
         return
+    if args.cmd == "blackhole":
+        from .blackhole import run as _bhrun
+        _bhrun(args.out, quick=args.quick)
+        return
+    if args.cmd == "blackhole-paper":
+        from .paper_blackhole import run as _bhp
+        _bhp(args.results, args.out)
+        return
     if args.cmd == "relativity":
         from .relativity import run as _rlrun
         _rlrun(args.out, quick=args.quick)
@@ -873,6 +904,14 @@ def main(argv=None):
         from .paper_etime import run as run_paper
         run_paper(args.out)
         print(f"paper figures in {args.out}/")
+    elif args.cmd == "bigbang":
+        from . import bigbang as BBM
+        from . import bigbang_figs as BBF
+        if not args.figs_only:
+            BBM.run(args.out, quick=args.quick, nstep=args.steps)
+        ch = Path(args.out) / "chains.npz"
+        for p in BBF.make(Path(args.out) / "BB1_bigbang.json", ch if ch.exists() else None, args.out):
+            print(p)
     elif args.cmd == "cosmo":
         from . import cosmo as CO
         from . import cosmo_figs as CF
@@ -1308,6 +1347,19 @@ def main(argv=None):
         from . import sleep_time as STM
         STM.run(args.cache, args.g4cache, args.out, workers=args.workers)
         print(args.out + "/results.json")
+    elif args.cmd == "sleep-emergence":
+        from . import sleep_emergence_data as SED
+        from . import sleep_emergence as SEM
+        SED.fetch(args.cache)
+        if args.g5cache:
+            from . import sleep_data as SD
+            SD.fetch(args.g5cache)
+        SEM.run(args.cache, args.g5cache, args.out, args.workers, tuple(args.parts.split(",")))
+        print(args.out)
+    elif args.cmd == "sleep-emergence-figs":
+        import json as _j
+        from . import sleep_emergence_figs as SEF
+        SEF.figs(_j.load(open(args.results)), args.out)
     elif args.cmd == "sleep-time-figs":
         from . import sleep_time_figs as STF
         STF.build(args.results, args.out)

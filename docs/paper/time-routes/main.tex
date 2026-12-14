@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,graphicx,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\NT}{N_T}
+\title{Partial readouts, timing errors and a quantum-dot clock:\\[4pt]\large three new tests of the quantity of time}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (v1.0)}
+\begin{document}
+\maketitle
+\begin{abstract}
+The quantity of time of a history is the number of instants its state can tell apart, $\NT=e^{I(t;X_t)}$ with $t$ uniform over the history~\cite{Sulaiman2026q,MontiTenWolde2016,Monti2018}. I report three new routes to test its theory, each pre-registered in a public repository before any computation. (i)~A fixed-length stretch of a Markov history loses instants as it moves later, but the law failed for partial readouts. I prove two replacements. The read count plus the hidden time information $I(\tau;X\mid Y)$ never rises. A rise of the read count is bounded by $I(\tau;Y_{\rm next}\mid Y)$, computed from the readout alone, so any rise witnesses hidden memory. Neither was violated in 1,500 exact cases. A registered guess that rises stay below $0.1$ nats failed: an adversary reached $0.199$. (ii)~For any estimator of the moment, $\NT\ge T/\sqrt{2\pi e(\mathrm{MSE}+\Delta^2/12)}$. With the relaxation price this gives a floor on the timing error of any relaxing system, $\mathrm{RMSE}\gtrsim Te^{-D(p_0\|\pi)}/\sqrt{2\pi e}$, and it lets a decoder certify $\NT$ from data (0.855 of the exact count for counters). (iii)~Using the public traces of a double-quantum-dot clock~\cite{Wadhia2025}, the relaxation price holds in all 36 traces, with data within 1\% of the fitted model. At zero bias the recorded jump sequence holds 4--20 instants where the dot's own dissipation allows at most 1.5; the ceiling is restored only by the recorder's entropy. The registered counter-law and precision--count tests failed their bars, and a Mpemba test of the relaxation price found the predicted inversion in only 4 of 57 cases. All failures are reported.
+\end{abstract}
+
+\section{Background}
+For a readout $X_t$ of a system, read at $m$ equally weighted moments, $\ln\NT=\frac1m\sum_tD(p_t\Vert\bar p)$~\cite{Sulaiman2026q}. The ledger of the theory~\cite{Sulaiman2026tc} lists what is proven. For a bounded Markov readout the \emph{relaxation price} $\ln\NT\le\frac1m\sum_tD(p_t\Vert\pi)\le D(p_0\Vert\pi)$ holds (machine-checked; a corollary of~\cite{EspositoVdB2010}). For a counter, $\NT\simeq\sqrt{J^2T/4\pi D}\le\sqrt{\Sigma/4\pi}$, with the sharp form $\NT\le F_0+\sqrt{\Sigma/4\pi}$, $F_0=1.14218$, conjectured. For the full state of a time-homogeneous chain, a window of fixed length loses instants as it moves later. The last law failed for hidden-Markov readouts in 58 of 600 random cases~\cite{Sulaiman2026tc}. Registrations: \texttt{docs/research/PARTIAL\_READOUT\_PREREG.md}, \texttt{TIME\_ROUTES\_PREREG.md}, \texttt{QDOT\_CLOCK\_PREREG.md} in \url{https://github.com/nihalunfc/nprime}.
+
+\section{A second law for partial readouts}
+Let $X$ be a time-homogeneous Markov chain, $Y$ a fixed (deterministic or noisy) readout, $\tau$ uniform on $\{0,\dots,W\}$, and write $c_Y(s)=I(\tau;Y_{s+\tau})$, $c_X(s)=I(\tau;X_{s+\tau})$.
+\begin{theorem}[Hidden ledger]
+With $H(s)=I(\tau;X_{s+\tau}\mid Y_{s+\tau})$ and $L(s)=I(\tau;X_{s+\tau}\mid X_{s+\tau+1})\ge0$,
+\[c_Y(s)-c_Y(s+1)=L(s)+H(s+1)-H(s).\]
+Hence $c_Y+H$ never rises, and $c_Y(s')\le c_Y(s)+H(s)$ for all $s'>s$.
+\end{theorem}
+The identity is bookkeeping, since $c_X=c_Y+H$; the content is $L\ge0$ (the full-state law) and $H\ge0$.
+\begin{theorem}[Visible witness]
+$c_Y(s+1)-c_Y(s)\le V(s)=I(\tau;Y_{s+\tau+1}\mid Y_{s+\tau})$.
+\end{theorem}
+\emph{Proof.} $I(\tau;Y')\le I(\tau;Y,Y')=I(\tau;Y)+I(\tau;Y'\mid Y)$. $\square$
+
+$V$ needs only two-time statistics of the readout. It vanishes when the readout's transition law is the same across the window, in particular for a Markov (lumpable) readout. A rising count therefore witnesses that the readout is not a closed Markov description. Theorem~2 was found after the registration.
+
+\textbf{Tests} (exact, \texttt{nprime/partial\_readout.py}). 600 replays of the earlier random cases, 600 new cases (half deterministic lumpings) and 300 exactly lumpable chains gave the following. There were 0 violations of either theorem. Rises occurred in 58 and 38 cases, the largest $0.0036$ and $0.0042$ nats, and there were 0 rises for lumpable chains. At most 17\% of $H$ and 47\% of $V$ was used. The registered expectation that one-step rises stay below $0.1$ nats \textbf{failed}: hill-climbing with a binary readout reached $0.137$ (4 hidden states) and $0.199$ nats (5 states), always within both bounds.
+
+\section{Timing error certifies instants}
+\begin{theorem}
+Let $t$ be uniform on $M$ grid points of $[0,T]$ with spacing $\Delta$, and let $\hat t(X_t)$ be any estimator. Then $\NT\ge T/\sqrt{2\pi e(\mathrm{MSE}+\Delta^2/12)}$.
+\end{theorem}
+\emph{Proof.} $\ln\NT=\ln M-H(m\mid X)$ for the grid index $m$. For any $\hat m(X)$, $H(m\mid X)\le H(m-\hat m)\le\frac12\ln[2\pi e(E(m-\hat m)^2+\frac1{12})]$, the maximum entropy of an integer variable with a given second moment~\cite{CoverThomas}. $\square$
+
+With the relaxation price, any bounded Markov system started $D_0$ nats from equilibrium has $\mathrm{RMSE}^2\ge T^2e^{-2D_0}/(2\pi e)-\Delta^2/12$. No observer of its state alone can time an interval of length $T$ better than about $Te^{-D_0}/4.13$. With the conjectured counting ceiling, $\mathrm{RMSE}\ge T/[4.13(F_0+\sqrt{\Sigma/4\pi})]$. The bound complements the clock uncertainty relation of Prech et al.~\cite{Prech2025}, which concerns estimators built from whole trajectories, not from the present state. \textbf{Tests} (exact). There were 0 violations in 16 counters and 700 relaxations. The posterior-mean decoder certifies a median $0.855$ of the exact count for counters with $\NT\ge3$ (registered bar $0.80$: pass), and the naive $K/J$ decoder $0.81$ (bar $0.70$: pass). The registered relaxation test could not be run: no random relaxation reached $\NT\ge2$, because $\ln\NT\le D_0$ and random $D_0$ are small. For $\NT\ge1.5$ the median recovery is $0.87$.
+
+\textbf{Mpemba.} For 1,900 Arrhenius networks started hot and warm and relaxed in a cold bath, $\ln\NT\le$ mean $D$ held in all 3,800 histories, and the hot/warm order of the count followed the mean distance in 100\% of pairs. The registered prediction that a hot start holds fewer instants in $\ge30\%$ of Mpemba pairs \textbf{failed}: 4 of 57, all with $\ln\NT<0.002$. On a grid set by the slowest mode the crossing happens within the first few moments.
+
+\section{A published quantum-dot clock}
+Wadhia et al.~\cite{Wadhia2025} counted charges through a germanium double quantum dot read by a charge sensor. They found that the entropy of reading and recording the ticks dwarfs that of the ticking, and that the recorded jump sequence keeps time even at equilibrium. Their 36 traces (9 biases $\times$ 4 readout settings, 30 min, 17.1 ms samples), state assignments and fitted generators are public. I used them as given. The process is stationary, so I pooled increments over all start samples and took $t$ uniform on 60 lags up to $T$.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{llc}\toprule
+Registered test & Result & Verdict\\\midrule
+H1 net counter within 15\% of model ($\NT^{\rm model}\ge1.5$) & 14/20; all ratios 0.79--1.16 & fail (narrow)\\
+H2 net counter below clockwork ceiling & 60 s: 0/36 above; 300 s: 4/36 above & fail as registered\\
+H3 jump record beats clockwork ceiling; full ceiling holds & 72/72 above; 0/72 above full & pass\\
+H4 $\NT\approx\sqrt{ST/2\pi}+0.37$ within 15\% & 23/45 (net counter 6/8) & fail\\
+H5 relaxation price after the dot empties & 0/36 violations, $\le1.8\%$ of bound & pass\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Reading H2.} A 30-minute trace holds only about six independent 300 s windows. Simulating each fitted model 20 times at the same sampling and length shows the following. Near equilibrium the estimator returns 1.15--1.20 where the exact count is 1.12--1.14, with 97.5\% points of 1.25--1.31. Four of five near-equilibrium data values lie inside that range; one trace (1.264) lies 0.016 above it and 0.028 above its ceiling. The failure is read as estimator bias, with one marginal trace left open. A clean test needs longer traces.
+
+\textbf{What the experiment says.} At zero bias the dot's own entropy production allows at most 1.17--1.48 instants. The recorded jump sequence holds 4.3--9.6 at 60 s and 8.1--20.2 at 300 s. With the paper's lowest recorder cost ($10^9k_B$ per tick) the full ceiling is $1.5\times10^4$--$8.8\times10^4$. Records are paid for by the recorder, which is axiom A2 of the theory measured on independent hardware. The sensor spends about $9\times10^{10}$ nats in five minutes for about 20 instants, against $4\pi(\NT-F_0)^2\approx4{,}500$ at the counting ceiling. The relaxation price holds with the data within 1\% of the model. The precision--count dictionary $S=J^2/2D$ works for the net counter. The jump record's increments are wider than Gaussian over five minutes, consistent with the slow rate drift the authors report.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{figs/routes.pdf}
+\caption{(a) Quantum-dot clock: the jump record (filled) far above the clockwork-only ceiling (dashes); the net counter (open) near it. (b) Largest one-step rise of a partial readout's count found by an adversary; all are within the proven bounds, but above the registered guess. (c) Fraction of the exact count certified by a timing decoder.}
+\end{figure}
+
+\section{Further routes}
+Six routes are registered as next steps; none has been run. (1) Measurement and feedback: does a demon buy instants only up to its information gain? (2) Synchronising counters past the one-nat onset. (3) Ageing glasses as logarithmic clocks. (4) Stochastic resetting. (5) Renewal clocks against the clock uncertainty relation~\cite{Prech2025}. (6) The Mpemba test with log-spaced moments and colloid data~\cite{Kumar2020}.
+
+\paragraph{Data and code.} Repository \url{https://github.com/nihalunfc/nprime}. Code: \texttt{partial\_readout.py}, \texttt{time\_routes.py}, \texttt{qdot\_clock.py} and \texttt{qdot\_null.py} in \texttt{nprime/}. Results in \texttt{docs/results/PR\_*.json}, \texttt{NR\_*.json}, \texttt{QD1\_*.json}. The quantum-dot data belong to their authors~\cite{Wadhia2025}.
+
+\begin{thebibliography}{99}
+\bibitem{Sulaiman2026q} N. V. Sulaiman, How much time is there? Zenodo 10.5281/zenodo.24982418 (2026).
+\bibitem{Sulaiman2026tc} N. V. Sulaiman, Which entropy pays for time? and Thirteen ways to test a theory of time and entropy, drafts at \url{https://nihalsulaiman.com/publications/} (2026).
+\bibitem{MontiTenWolde2016} M. Monti and P. R. ten Wolde, Phys. Biol. 13, 035005 (2016).
+\bibitem{Monti2018} M. Monti, D. K. Lubensky and P. R. ten Wolde, Phys. Rev. Lett. 121, 078101 (2018).
+\bibitem{EspositoVdB2010} M. Esposito and C. Van den Broeck, Phys. Rev. Lett. 104, 090601 (2010).
+\bibitem{Wadhia2025} V. Wadhia, F. Meier, F. Fedele, R. Silva, N. Nurgalieva, D. L. Craig, D. Jirovec, J. Saez-Mollejo, A. Ballabio, D. Chrastina, G. Isella, M. Huber, M. T. Mitchison, P. Erker and N. Ares, Phys. Rev. Lett. 135, 200407 (2025); arXiv:2502.00096; data \url{https://github.com/aspects-quantum/equilibrium-clock-public}.
+\bibitem{Prech2025} K. Prech, G. T. Landi et al., Optimal time estimation and the clock uncertainty relation for stochastic processes, Phys. Rev. X (2025), doi:10.1103/rpls-mp8z.
+\bibitem{CoverThomas} T. M. Cover and J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley (2006).
+\bibitem{Kumar2020} A. Kumar and J. Bechhoefer, Nature 584, 64 (2020).
+\end{thebibliography}
+\end{document}

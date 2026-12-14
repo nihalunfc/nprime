@@ -14,3 +14,4 @@ import NPrimeProofs.GapRate
 import NPrimeProofs.KaprekarComposite
 import NPrimeProofs.ChakravalaPalindrome
 import NPrimeProofs.EntropyTime
+import NPrimeProofs.CountingCeiling
