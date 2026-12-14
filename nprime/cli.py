@@ -19,6 +19,7 @@
   nprime emergence-hierarchy --out g2/   study G3: hierarchy theorem, oscillator threshold, level budget, mouse brain
   nprime brain-onset --cache DIR         study G4: does brain-wide order switch on abruptly under anaesthesia?
   nprime sleep-time --cache D --g4cache D  study G5: emergence in sleep, and the brain's time count
+  nprime sleep-emergence --cache D [--g5cache D]  study SE1: sleep across thalamus/neocortex, cells to tissue
   nprime archives --cache D --out D        study K2: the records law in ice cores (independent layer counts)
   nprime geo-fetch --cache DIR           study GE1 data: PERSIANN-CDR rainfall + VIIRS nightly night lights (public AWS)
   nprime monsoon --cache DIR             study GE1 part M: is the Indian monsoon emergent (one nat, onset, entropy, N_T)?
@@ -497,6 +498,15 @@ def main(argv=None):
     arc.add_argument("--cache", default="k2_cache")
     arc.add_argument("--out", default="k2_archives")
     arc.add_argument("--quick", action="store_true", help="skip the theory table")
+    sep = sub.add_parser("sleep-emergence", help="study SE1: sleep order across thalamus/neocortex; cells to tissue in cultures")
+    sep.add_argument("--cache", required=True, help="folder for .npz extracts (DANDI:000056, 000041, 002020)")
+    sep.add_argument("--g5cache", help="folder of study G5 (.npz; DANDI:000061, 001695) for the S7 re-analysis")
+    sep.add_argument("--out", default="docs/results/SE1_sleep_emergence.json")
+    sep.add_argument("--parts", default="sleep,culture,g5")
+    sep.add_argument("--workers", type=int, default=4)
+    sef = sub.add_parser("sleep-emergence-figs", help="figures for study SE1")
+    sef.add_argument("--results", default="docs/results/SE1_sleep_emergence.json")
+    sef.add_argument("--out", default="docs/results/sleep_emergence")
     stf = sub.add_parser("sleep-time-figs", help="figures and summary for study G5")
     stf.add_argument("--results", default="docs/results/G5_sleep_time.json")
     stf.add_argument("--out", default="docs/results/sleep_time")
@@ -1272,6 +1282,19 @@ def main(argv=None):
         from . import sleep_time as STM
         STM.run(args.cache, args.g4cache, args.out, workers=args.workers)
         print(args.out + "/results.json")
+    elif args.cmd == "sleep-emergence":
+        from . import sleep_emergence_data as SED
+        from . import sleep_emergence as SEM
+        SED.fetch(args.cache)
+        if args.g5cache:
+            from . import sleep_data as SD
+            SD.fetch(args.g5cache)
+        SEM.run(args.cache, args.g5cache, args.out, args.workers, tuple(args.parts.split(",")))
+        print(args.out)
+    elif args.cmd == "sleep-emergence-figs":
+        import json as _j
+        from . import sleep_emergence_figs as SEF
+        SEF.figs(_j.load(open(args.results)), args.out)
     elif args.cmd == "sleep-time-figs":
         from . import sleep_time_figs as STF
         STF.build(args.results, args.out)
