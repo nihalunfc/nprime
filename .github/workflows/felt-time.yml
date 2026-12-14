@@ -1,0 +1,42 @@
+name: felt-time
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  ft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev] matplotlib statsmodels
+      - run: pytest -q tests/test_felt_time.py
+      - name: Study FT full rerun from the public data
+        run: |
+          git clone -q --depth 1 https://github.com/msenselab/self-paced-viewing-compresses-time /tmp/d1
+          git clone -q --depth 1 https://github.com/msenselab/working_memory_reproduction /tmp/d2
+          python -m nprime.felt_time --d1 /tmp/d1 --d2 /tmp/d2 --out /tmp/ft/FT_felt_time.json
+          python - <<'PY'
+          import json
+          a = json.load(open("/tmp/ft/FT_felt_time.json"))["D1"]
+          b = json.load(open("docs/results/FT_felt_time.json"))["D1"]
+          for k in ("H1", "H3", "H5"):
+              assert a[k]["verdict"] == b[k]["verdict"], k
+          assert abs(a["H1"]["ratio"] - b["H1"]["ratio"]) < 1e-9
+          print("rerun matches")
+          PY
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: docs/paper/felt-time
+      - uses: actions/upload-artifact@v4
+        with:
+          name: felt-time-paper
+          path: docs/paper/felt-time/main.pdf

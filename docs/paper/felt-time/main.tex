@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\NT}{N_T}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+
+\title{Does felt time count instants?\\[4pt]\large A pre-registered test of the time count against human duration judgements}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v1.0, study FT)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The quantity of time held by a history, $\NT=\exp I(t;X_t)$ with $t$ uniform over it, counts the instants the history lets one tell apart~\citep{SulaimanQ1,Monti2016}. If felt duration were a reading of this count, a stream with more distinguishable content should feel longer at the same clock time, as storage-size~\citep{Ornstein1969} and salient-change~\citep{Roseboom2019} models of time perception propose. Five hypotheses were registered before the outcomes were opened and tested on open data from 23 people who judged the duration of yoked blocks (identical clock time) of a single picture, a watched picture stream, and a self-scrolled picture stream, with eye tracking and recognition memory~\citep{Qu2026}. The count of the picture stream, $N_{\rm pic}=e^{H}$ of the dwell shares, is exact and parameter-free. The hypothesis failed in the opposite direction: a stream of about twelve distinguishable pictures felt 22\% shorter than one picture over the same clock time ($t=-4.7$, 22 of 23 people), scrolling felt shorter still, recognition was better (not worse) when scrolling, and people whose fixations increased most while scrolling compressed time most ($\rho=-0.53$; registered sign $+$). Across all 799 blocks felt duration follows $E\propto T^{0.96}N_{\rm pic}^{-0.11\pm0.01}$ (post hoc). For prospective judgements, felt duration is not the time count of the experienced stream; it behaves as if instants spent on content are taken from the instants spent on time. A post-diction on a second open data set (working-memory load during encoding or reproduction of an interval~\citep{Zang2025}) has the signs this budget reading expects. Retrospective judgements, where storage models are strongest, were not available and remain untested.
+\end{abstract}
+
+\section{Question and registration}
+For a history of length $T$, $\NT=\exp I(t;X_t)$, $t$ uniform, $X_t$ what the system holds at $t$~\citep{SulaimanQ1}; the same quantity is used for biochemical clocks~\citep{Monti2016,Monti2018}. A natural extension to minds is that the felt length of an interval reads the number of instants the experienced stream lets one tell apart. This is an information-theoretic form of Ornstein's storage-size model~\citep{Ornstein1969} and of the accumulator of salient perceptual changes of Roseboom et al.~\citep{Roseboom2019}, whose network estimates matched human reports on natural videos; the oddball effect~\citep{Tse2004} points the same way. Attentional-gate models~\citep{ZakayBlock1997,Block2010} predict the reverse for prospective timing: content draws attention away from time and shortens estimates. The count hypothesis sides with storage in every paradigm, so the registered tests are risky.
+
+The registration (\texttt{docs/research/FELT\_TIME\_PREREG.md}, repository \url{https://github.com/nihalunfc/nprime}, commit \texttt{265eb7e}, 14 December 2026) was written after reading the data sets' descriptions and column lists and before any outcome was summarised. The title of the main data set already reports that scrolling compresses time, so one hypothesis (H3) was registered as a known-answer record.
+
+\paragraph{Data.} D1: 23 participants (the source's analysed sample), 799 usable blocks~\citep{Qu2026} (CC BY 4.0). Blocks come in yoked triplets of equal clock time (20--335~s) and equal picture schedule: \emph{constant} (one picture), \emph{passive} (watching the stream), \emph{active} (the viewer advances the stream). Streams hold 9, 12 or 18 pictures. Each block has one duration estimate and one old/new recognition probe; eye tracking gives fixations per participant and condition. D2: duration reproduction (0.5--1.7~s) while holding 1, 3 or 5 colours in working memory, five experiments, 16 people each~\citep{Zang2025}; its outcome is in its abstract, so it is a post-diction only.
+
+\paragraph{Count.} For a block with picture dwell shares $p_i$, $N_{\rm pic}=\exp(-\sum p_i\ln p_i)$ is exactly $\NT$ of the picture readout with $t$ uniform over the block; $N_{\rm pic}=1$ for a constant block, 8--18 for streams (mean $\ln N_{\rm pic}=2.47$).
+
+\section{Results}
+\begin{table}[h]\centering\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+& Registered test and outcome & Verdict\\\midrule
+H1 & Stream feels longer than one picture, same clock time. Observed: watching/one picture $=0.78$ ($t=-4.7$, 1 of 23 positive); scrolling/one picture $=0.73$ ($t=-5.7$, 0 of 23). & fails\\
+H2 & $\beta_N>0$ in $\ln E\sim\ln T+\ln N_{\rm pic}$ within stream conditions. Two participants have $\ln T$ and $\ln N_{\rm pic}$ correlated above 0.95, so the registered rule declares it undecidable; estimates $\beta_N=-0.24\pm0.11$ (watching), $-0.01\pm0.12$ (scrolling). & limit\\
+H3 & Equal counts, so no scrolling--watching difference. Observed $0.93$ ($p=0.005$, 18 of 23 compress). Known answer. & fails\\
+H4 & Rescue by retained instants: (a) recognition worse when scrolling: $0.91$ vs $0.88$, the reverse; (b) compression with recognition change: $\rho=0.30$, $p=0.08$; (c) compression with fixation change: $\rho=-0.53$, reverse sign. & fails\\
+H5 & $0<\beta<1$ from the stream/one-picture contrast: $\beta=-0.10$ [$-0.14$, $-0.07$]. & fails\\
+C1 & D2 post-diction: per extra item held, $-0.45\%$ during encoding ($p=0.25$), $+1.07\%$ during reproduction ($p=10^{-4}$). Signs as expected. & consistent\\
+\bottomrule
+\end{tabularx}
+\caption{Registered outcomes. Holm-corrected p values do not change any verdict. With the three excluded participants added ($N=26$) H1 gives 0.79 ($t=-5.1$) and H3 0.94 ($p=0.02$).}\label{tab:v}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.92\linewidth]{figs/ft1_ratios.png}
+\caption{Felt-duration ratios between yoked blocks of identical clock time, per participant. Values below 1: the first condition felt shorter. The single picture felt longest for 22 of 23 people.}\label{fig:ratios}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.49\linewidth]{figs/ft2_count_law.png}\hfill
+\includegraphics[width=0.49\linewidth]{figs/ft4_load.png}
+\caption{Left: felt over clock duration against the time count of the picture stream, all 799 blocks; line: pooled fit $N_{\rm pic}^{-0.11}$ (post hoc). Right: D2, change of reproduced duration per extra colour held in working memory, by where the load falls.}\label{fig:law}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\linewidth]{figs/ft3_retained.png}
+\caption{H4: scrolling-over-watching compression against the change in fixation count (left) and in recognition accuracy (right), one point per participant.}\label{fig:h4}
+\end{figure}
+
+\paragraph{Post hoc (not registered).} (i) Dropping the two collinear participants leaves H2 unchanged ($\beta_N=-0.22\pm0.12$, $+0.01\pm0.12$). (ii) A pooled mixed model over all three conditions gives $\ln E=0.96\ln T-0.114\ln N_{\rm pic}$ ($\pm0.033$, $\pm0.011$): about 11\% less felt time per nat of picture-stream count. (iii) The one-picture excess does not grow with block length (Spearman $-0.02$, 266 triplets), so it is a fixed proportion of clock time. (iv) Felt-over-clock means are 0.58 (one picture), 0.45 (watching), 0.42 (scrolling), while total fixations run 1{,}675, 1{,}877, 2{,}014: across conditions, $\ln(E/T)$ falls by 1.7--2.2 per unit of $\ln$(fixations).
+
+\section{What it means}
+The registered reading, felt duration $=$ time count of the experienced stream, is rejected for prospective judgements in this data set, and not by a small margin: the sign is reversed in every registered test that could be decided. The memory version (count of instants actually retained) fails too: scrolling retained as much or more and felt shorter.
+
+\emph{Speculative reading} \lab{post hoc, untested}. The data fit a budget: the mind tells apart a roughly fixed number of instants per second, and those spent on content (pictures, fixations, held colours) are not spent on time. Felt duration then counts the instants of the time-monitoring stream, $\ln E\approx\ln T-\beta\ln N_{\rm content}$ with $\beta\approx0.1$ per nat here. In this form the physical count $\NT$ is the total budget and felt time is one account in it. The D2 pattern has the same shape: load while the interval runs removes counted instants (shorter), load while reproducing slows the count, so more clock time is needed to reach it (longer). This is the attentional-gate model~\citep{ZakayBlock1997} restated as an instant budget; its new content is only that the budget is measured in nats of the stream, which could be tested by varying $N_{\rm content}$ at fixed attention demand.
+
+\paragraph{Limits.} All judgements were prospective; retrospective estimates, where storage models are strongest~\citep{Block2010}, were not available, so the count hypothesis is untested there. Roseboom et al.'s human reports~\citep{Roseboom2019} and the fMRI follow-up~\citep{Sherman2022} sit on a host this study could not reach. One recognition probe per block is a coarse memory measure, and fixations are per condition, not per block. $N_{\rm pic}$ counts pictures, not what the viewer resolved inside them; a finer content count (image features) could change the size but hardly the sign of the effect.
+
+\paragraph{Reproducibility.} \texttt{python -m nprime.felt\_time --d1 <D1 clone> --d2 <D2 clone>}, about one minute; data are cloned from the authors' public repositories and are not redistributed.
+
+\begin{thebibliography}{99}\small
+\bibitem{SulaimanQ1} N.~V.~Sulaiman, How much time is there? (2026), Zenodo, doi:10.5281/zenodo.25179639.
+\bibitem{Monti2016} M.~Monti and P.~R. ten Wolde, Phys. Biol. 13, 035005 (2016).
+\bibitem{Monti2018} M.~Monti, D.~K. Lubensky and P.~R. ten Wolde, Phys. Rev. Lett. 121, 078101 (2018).
+\bibitem{Ornstein1969} R.~E.~Ornstein, \emph{On the Experience of Time} (Penguin, 1969).
+\bibitem{Roseboom2019} W.~Roseboom, Z.~Fountas, K.~Nikiforou, D.~Bhowmik, M.~Shanahan and A.~K.~Seth, Activity in perceptual classification networks as a basis for human subjective time perception, Nat. Commun. 10, 267 (2019).
+\bibitem{Sherman2022} M.~T.~Sherman, Z.~Fountas, A.~K.~Seth and W.~Roseboom, Trial-by-trial predictions of subjective time from human brain activity, PLoS Comput. Biol. 18, e1010223 (2022).
+\bibitem{Tse2004} P.~U.~Tse, J.~Intriligator, J.~Rivest and P.~Cavanagh, Attention and the subjective expansion of time, Percept. Psychophys. 66, 1171 (2004).
+\bibitem{ZakayBlock1997} D.~Zakay and R.~A.~Block, Temporal cognition, Curr. Dir. Psychol. Sci. 6, 12 (1997).
+\bibitem{Block2010} R.~A.~Block, P.~A.~Hancock and D.~Zakay, How cognitive load affects duration judgments: a meta-analytic review, Acta Psychol. 134, 330 (2010).
+\bibitem{Qu2026} C.~Qu, A.~Zinchenko, S.~Chen and Z.~Shi, The attentional thief: scrolling-like picture streams compress subjective time, open data and code, \url{https://github.com/msenselab/self-paced-viewing-compresses-time} (CC BY 4.0).
+\bibitem{Zang2025} X.~Zang, J.~Wu, X.~Zhu, F.~Allenmark, H.~J.~M\"uller, S.~Glasauer and Z.~Shi, Duration reproduction under memory pressure, data and code, \url{https://github.com/msenselab/working_memory_reproduction}.
+\end{thebibliography}
+\end{document}
