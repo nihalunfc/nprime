@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\NT}{N_T}
+\newcommand{\lab}[1]{\hfill{\small\textsf{[#1]}}}
+\input{numbers.tex}
+\title{Why coherence buys time\\[4pt]\large The quantum ceiling of the time count, the optimal phase reading,\\and a test on {\QChwN} calibrated qubits}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (v1.0)}
+\begin{document}
+\maketitle
+\begin{abstract}
+The quantity of time of a history is the number of instants its state can tell apart, $\NT=e^{I(t;X_t)}$ with $t$ uniform over the history~\cite{Sulaiman2026q,MontiTenWolde2016,Monti2018}. A pre-registered test found that open quantum systems reach up to seven times more instants per nat of excess entropy than any classical chain of the same size~\cite{Sulaiman2026tt}. I explain why. (i) For dynamics covariant under the clock's own time translation, the Holevo count splits exactly: $\chi_T\le C_r(\rho_0)+I_{\rm pop}$, where $C_r$ is the relative entropy of coherence in the energy basis and $I_{\rm pop}$ is the time information carried by the populations, a classical Markov chain. Coherence is the only part of the excess entropy that can be turned into instants without being spent: it rotates, while populations must jump. (ii) Jumps disperse. The best $d$-state classical chain reaches $\ln\NT\approx\frac12\ln d$ (numerically to $d=\QCclDmax$; equal-rate ladders give $\frac12\ln(d/2\pi)$ exactly in the limit), while a $d$-level quantum clock reaches $\ln d-c^*$. Coherence doubles the logarithm: classical clocks are counters, quantum clocks are records. (iii) I prove that the canonical phase reading is a strict local optimum of the accessible information for every $d$, through an exact spectrum: the Laplacian of the energy ladder with weights $1/|k-j|$ has eigenvalues $2H_n$, twice the harmonic numbers, for every $d$. The global statement stays open; searches to $d=\QCflatDmax$ find no counterexample. (iv) The best-state loss is $c^*=\QCcstar$, the minimum spectral entropy of a time-limited pulse; no closed form was found, and nine candidate constants are excluded. (v) Every one of {\QChwN} IBM qubits, read from public calibration data, sits above the classical ceiling per nat, by a median factor {\QChwRatio}.
+\end{abstract}
+
+\section{The question}
+Study TT~\cite{Sulaiman2026tt} tested the relaxation price $\chi_T\le\overline{D(\rho_t\Vert\sigma)}\le D(\rho_0\Vert\sigma)$ on 1,108 open quantum systems. The price held in every case, but the best quantum share $\chi_T/D(\rho_0\Vert\sigma)$ was $0.39$--$0.53$ while classical chains of the same dimension stayed at or below $0.08$. A share is the number of nats of time bought per nat of excess entropy. Why can a qubit convert its excess entropy into instants five to seven times better than a two-state chain? And how high can the quantum share go?
+
+\section{Coherence rotates, populations jump}
+Let $H=\sum_kE_k|k\rangle\langle k|$ have non-degenerate gaps, $\Delta$ the dephasing in this basis, $C_r(\rho)=D(\rho\Vert\Delta\rho)$ the relative entropy of coherence~\cite{Baumgratz2014}, and call a GKSL generator \emph{covariant} if it commutes with $e^{-iHs}\cdot e^{iHs}$ (thermalisation by jumps between levels plus dephasing in the energy basis is covariant).
+
+\begin{theorem}[Split]\label{thm:split}
+For covariant dynamics with fixed point $\sigma$ (necessarily diagonal) and any window,
+\[
+\chi_T\ \le\ \overline{C_r(\rho_t)}+I_{\rm pop}(T)\ \le\ C_r(\rho_0)+I_{\rm pop}(T),\qquad
+D(\rho_0\Vert\sigma)=C_r(\rho_0)+D(\Delta\rho_0\Vert\sigma),
+\]
+where $I_{\rm pop}=I(t;k)$ is the time information of the populations $p_t=\mathrm{diag}\,\rho_t$, which evolve as a classical Markov chain.
+\end{theorem}
+\begin{proof}
+$\chi_T=\min_\omega\overline{D(\rho_t\Vert\omega)}\le\overline{D(\rho_t\Vert\Delta\bar\rho)}$. For diagonal $\omega$, $D(\rho\Vert\omega)=D(\rho\Vert\Delta\rho)+D(\Delta\rho\Vert\omega)$, and $\overline{D(\Delta\rho_t\Vert\Delta\bar\rho)}=I_{\rm pop}$ because $\Delta\bar\rho$ is the mean of the $\Delta\rho_t$. Covariant channels commute with $\Delta$, so $C_r$ cannot grow: $C_r(\Lambda\rho)\le D(\Lambda\rho\Vert\Lambda\Delta\rho)\le D(\rho\Vert\Delta\rho)$. The identity for $D(\rho_0\Vert\sigma)$ is the same decomposition with $\omega=\sigma$. Populations of a covariant generator do not feel coherences, hence the classical chain.
+\end{proof}
+
+The excess entropy therefore comes in two currencies. The coherent nats $C_r(\rho_0)$ can be read out as time without being spent: in the limit of weak damping the state precesses through orthogonal directions at constant purity, and $\chi_T\to C_r(\rho_0)$~\cite{Sulaiman2026q}. The population nats $D(\Delta\rho_0\Vert\sigma)$ can only be read out by relaxing, at the classical rate. For a flat pure state and $\sigma=I/d$ the whole excess entropy is coherent, $D=C_r=\ln d$, and the share tends to one: {\QCshareQten} at quality $Q=\omega/\gamma=10$, {\QCshareQhund} at $Q=100$, {\QCshareQk} at $Q=1000$ ($d=2$; $d=3,4$ are within $0.02$). The best classical shares found are {\QCclShareTwo}, {\QCclShareThree} and {\QCclShareFour} for $d=2,3,4$ (free search over generators, starts and windows). The quantum ceiling per nat is therefore $1$, reached by coherence alone. In {\QCsplitN} random covariant generators ($d=2$--$5$, $Q=0.3$--$30$) the split bound held in every case (smallest margin {\QCsplitMin}); it also held in {\QCncN} non-covariant ones, though it is not proven there. \lab{Theorem proven; ceiling $=1$ reached as $Q\to\infty$}
+
+\section{Jumps disperse: the classical ceiling is half the logarithm}
+Why can populations not do the same? A classical chain moves probability between disjoint states by random jumps, and the time of the $k$-th jump spreads. A phase-type time with $k$ phases has squared coefficient of variation at least $1/k$~\cite{AldousShepp1987}; this is the reason classical clock accuracy is at most $d$~\cite{Woods2022}. For the time count this becomes a square root. An equal-rate ladder of $d$ states read at a uniform time holds
+\[
+\ln\NT=\tfrac12\ln\frac{d}{2\pi}+o(1),
+\]
+the counter law~\cite{Sulaiman2026q} with $n=d$ steps (computed to $d=4096$; the offset from $\frac12\ln d$ reaches $-0.894$ at $4096$, limit $-\frac12\ln2\pi=-0.919$). Optimising every rate does a little better, not faster: a free search over all generators ($d\le5$) finds the unidirectional ladder optimal, and ladders with free rates reach $\ln\NT=\QCclAtMax$ at $d=\QCclDmax$, i.e.\ $\frac12\ln d{\QCclOffset}$, with the offset still drifting slowly downwards.
+\begin{conjecture}[Classical ceiling]
+Every $d$-state continuous-time Markov chain has $I(t;X_t)\le\frac12\ln d+O(1)$ for $t$ uniform on any window.
+\end{conjecture}
+A $d$-level quantum clock holds $\ln d$ (Holevo) and $\ln d-c^*$ with the phase reading of its best state (Section~\ref{sec:cstar}); at $d=\QCclDmax$ that is {\QCqAtMax} against {\QCclAtMax}. Coherence doubles the logarithm: the quantum count of a $d$-dimensional clock grows like $d$, the classical one like $\sqrt d$. In the language of the time count, a classical clock is a \emph{counter} (square-root law) and a coherent clock is a \emph{record} (linear law)~\cite{Sulaiman2026q}. This is the information-theoretic counterpart of the accuracy result of Woods \emph{et al.}~\cite{Woods2022} (classical $\le d$, quantum $\sim d^2$), and the quantum advantage per nat in TT2 is its finite-$d$ shadow. \lab{Ladder asymptote exact; ceiling conjectured, searched to $d=\QCclDmax$}
+
+\section{Is the phase reading optimal? Local proof for every $d$}
+For the flat clock $|\psi\rangle=d^{-1/2}\sum_k|k\rangle$ the phase reading gives $\ln\NT=2(H_d-1)-\ln d$~\cite{Sulaiman2026q}. It is optimal among all measurements if and only if, for all $b\in\mathbb C^d$~\cite{Sulaiman2026q},
+\begin{equation}
+\Phi(b):=\Big\langle|B|^2\ln\frac{|B|^2}{\Vert b\Vert^2}\Big\rangle_\theta\le\sum_k\lambda_k|b_k|^2,\qquad B(\theta)=\sum_kb_ke^{ik\theta},\quad \lambda_k=H_k+H_{d-1-k}-\ln d .\label{eq:ls}
+\end{equation}
+Equivalently $D(|B|^2\Vert F_d)\le\mathcal E_d(b)=\sum_{j<k}|b_k-b_j|^2/(k-j)$, with $F_d$ the Fej\'er density. The Dirichlet form $\mathcal E_d$ turns out to have an exact spectrum.
+
+\begin{theorem}[Harmonic spectrum]\label{thm:spec}
+Let $L_d$ be the Laplacian of the complete graph on $\{0,\dots,d-1\}$ with weights $1/|k-j|$, so that $\mathcal E_d(b)=b^\dagger L_db$. For every $d$ its eigenvalues are $2H_n$, $n=0,\dots,d-1$, where $H_n$ is the $n$-th harmonic number. The eigenvector for $2H_n$ is the discrete orthogonal (Gram) polynomial of degree $n$; for $n=1$ it is $k-\frac{d-1}2$.
+\end{theorem}
+\begin{proof}
+For $v_j=j^n$, $(L_dv)_k=\sum_{j<k}q(k,j)-\sum_{j>k}q(k,j)$ with $q(k,j)=(k^n-j^n)/(k-j)=\sum_{i=0}^{n-1}k^ij^{n-1-i}$. By Faulhaber's formula $\sum_{j<k}j^m=\frac{k^{m+1}}{m+1}+O(k^m)$ and $\sum_{j=k+1}^{d-1}j^m=-\frac{k^{m+1}}{m+1}+O(k^m)+{\rm const}$, so $(L_dv)_k=2\big(\sum_{i<n}\frac1{n-i}\big)k^n+(\text{degree}<n)=2H_nk^n+\dots$. Hence $L_d$ is triangular on the monomial basis (polynomials of degree $<d$ span $\mathbb R^d$) with diagonal $2H_n$, and the eigenvectors are the polynomials orthogonal on the uniform grid. Checked in exact rational arithmetic for $d\le12$ and numerically to $d=2048$.
+\end{proof}
+
+\begin{theorem}[Local optimality for every $d$]\label{thm:local}
+At the flat seed the second variation of $\Phi(b)-\sum\lambda_k|b_k|^2$ on the unit sphere is $Q(v)=\Vert v\Vert^2+\mathrm{Re}\,v^{\rm T}Jv-\mathcal E_d(v)$, with $J$ the reversal $k\mapsto d-1-k$. Its eigenvalues are $0$ (global phase), $1\pm(-1)^n-2H_n$ for $n\ge1$; the only other zero is the time-translation mode ($n=1$, imaginary), and the largest non-zero eigenvalue is $2-2H_2=-1$. So the canonical phase reading is a strict local maximum of the accessible information, modulo the clock's symmetries, for every $d$.
+\end{theorem}
+\begin{proof}
+Expand $u\ln u$ to second order about $|P|^2/d$, $P=\sum_ke^{ik\theta}$, and subtract the second order of $s\ln s$, $s=\Vert b\Vert^2$. With $\langle|V|^2\ln F_d\rangle=v^\dagger Tv$ (Toeplitz, $T_{kk}=-\ln d$, $T_{kj}=1/|k-j|$) and $\sum\lambda_k|v_k|^2-v^\dagger Tv=\mathcal E_d(v)$, the remaining term is $\mathrm{Re}\langle(\bar P/P)V^2\rangle$, and $\bar P/P=e^{-i(d-1)\theta}$ gives $\mathrm{Re}\,v^{\rm T}Jv$. Gram polynomials are palindromic or antipalindromic, $Jt_n=(-1)^nt_n$, so $v=t_n$ and $v=it_n$ diagonalise $Q$ with the stated eigenvalues by Theorem~\ref{thm:spec}. Finite differences agree to $10^{-3}$; the numerical Hessian agrees for $d\le\QClocDmax$.
+\end{proof}
+
+\noindent\textbf{Global status.} Inequality~\eqref{eq:ls} remains a conjecture beyond $d=2$. Gradient ascent from random, near-flat, concentrated and chirped starts finds no point above the flat seed for $d\le\QCflatDmax$ (largest value {\QCgapMax}, always at the flat seed), the analogous inequality with the multipliers of the best non-flat states holds for $d\le\QCbestDmax$, and the Hessian there is negative (largest non-trivial eigenvalue {\QClocBestTop}, $d\le\QClocBestDmax$). Free searches over all measurements for the best states ($d=\QCpovmDs$) never beat the phase reading on a 192-point time grid (largest excess {\QCpovmExcess}, within the optimiser's tolerance); on a coarse 48-point grid they did, by up to $2\times10^{-4}$ nats at $d=5$, because a free measurement can exploit the discreteness of the sampled ensemble, and the excess vanishes as the grid is refined. Two facts show why a global proof is hard. For a single covariant seed and any integer $m\ge2$, aligning the phases maximises $\langle|B|^{2m}\rangle$, since every term of the expansion is bounded by its modulus (the Hardy--Littlewood majorant property for even exponents~\cite{GreenRuzsa2004}); so the phase reading is optimal for all integer R\'enyi orders. But the Shannon case is the limit $p\to2$ of the majorant problem for $L^p$, and the majorant property fails for every $p$ that is not an even integer~\cite{MockenhauptSchlag2009}. Inequality~\eqref{eq:ls} needs the specific structure of the interval $\{0,\dots,d-1\}$ and the column constraint of a measurement, which is what Theorem~\ref{thm:spec} prices. \lab{Local: proven, all $d$. Global: open}
+
+\section{The best clock state}\label{sec:cstar}
+With the phase reading, a clock state with amplitudes $a_k\ge0$ tells $\ln\NT=\langle|A|^2\ln|A|^2\rangle_\theta$, $A=\sum_ka_ke^{ik\theta}$, $\sum a_k^2=1$. Maximising over $a$ (L-BFGS with exact gradients, to $d=\QCdBig$, quadrature checked at two resolutions) gives a smooth window that is low at the edges and high in the middle, not the flat state. For $d=3$ the optimum is exactly binomial, $a=(\frac12,\frac1{\sqrt2},\frac12)$, with $\ln\NT=2(1-\ln2)$. The loss $c(d)=\ln d-\ln\NT$ increases to
+\[
+c^*=\QCcstar\pm\QCcstarErr .
+\]
+\textbf{Continuum form.} With $a_k=d^{-1/2}w(k/d)$ and $y=d\theta$, $c^*=\min\{h(|\hat w|^2):\ \mathrm{supp}\,w\subset[0,1],\ \Vert w\Vert_2=1\}$, the smallest Shannon entropy of the energy spectrum of a pulse of unit duration ($\hat w$ unitary, frequency in cycles). The Hirschman--Beckner inequality $h(|w|^2)+h(|\hat w|^2)\ge\ln(e/2)$~\cite{Beckner1975} with $h(|w|^2)\le0$ gives $c^*\ge1-\ln2=0.3069$; the flat pulse gives $2-2\gamma=0.8456$; a sine pulse {\QCsine}; a Kaiser window ($\beta=2.5$) {\QCkaiser}. This is the entropic counterpart of Slepian's concentration problem~\cite{Slepian1961}, whose optima (prolate spheroidal functions) have no elementary closed form either.
+
+\textbf{No closed form found.} Integer-relation searches with $\{1,\ln2,\gamma\}$, $\{1,\ln2,\pi\}$, $\{1,\gamma,\pi\}$, $\{1,\ln\pi,\gamma\}$, $\{1,\ln2,\ln\pi,\gamma\}$ and $\{1,\zeta(3),\ln2\}$ return only relations with denominators $11$--$93$ at the available precision, which I treat as spurious, and the simple candidates $2(1-\ln2)=0.6137$ (the $d=3$ value), $1-\ln2$, $2-2\gamma$, $\ln(e/2)+\gamma/2$, $1/\varphi$ and $\ln(\pi e/2)-1$ are all excluded. \lab{Numerical; closed form not found}
+
+\section{Spin chains}
+For XXZ chains of $N=3$--$5$ spins with local dephasing and weak boundary damping (energy basis), the quantum count is compared with the same dynamics started from the dephased initial state, i.e.\ with the coherence removed (Table~\ref{tab:chains}). Removing the coherence costs most of the count in every case, and the coherent share falls as the damping grows, as Theorem~\ref{thm:split} predicts; local dephasing is not covariant, so the split is an observation here, not a bound.
+\input{chains_table.tex}
+
+\section{Real qubits}
+\textbf{Data.} Calibration snapshots of {\QChwB} IBM quantum processors shipped as JSON in the public \texttt{qiskit-ibm-runtime} package (fake-backend property files, retrieved from PyPI): $T_1$, $T_2$ and the probability of reading $1$ after preparing $0$ for {\QChwN} qubits. \textbf{Model.} A qubit prepared in $|+\rangle$ precesses at its transition frequency, relaxes with $T_1$ towards a thermal state whose excited population is the measured $P(1|0)$ (an upper bound, since it includes readout error), and dephases with $T_2$ (clipped at $2T_1$ for {\QChwClip} qubits). Every qubit stays coherent for at least {\QChwPer} periods (5 GHz assumed where the file gives no frequency), so the window-averaged state is phase-averaged and the count is computed in that limit. \textbf{Comparison.} The best two-state classical chain with the same fixed point, any start and any window. \textbf{Result.} {\QChwBeat} of {\QChwN} qubits sit above the classical ceiling per nat; median share {\QChwShareQ} against {\QChwShareC}, ratio median {\QChwRatio} (range {\QChwRmin}--{\QChwRmax}). This is a low-risk consistency test: it uses calibrated parameters in a model, not raw time series, and it assumes a phase reference good enough to read the precession. It shows that real devices sit in the regime where the coherent currency dominates.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figs/qc_panels.pdf}
+\caption{(a) Time count of a $d$-dimensional clock: best classical chains grow as $\frac12\ln d$, the quantum clock with its best state and the phase reading as $\ln d-c^*$. (b) Instants per nat of excess entropy for a weakly damped $d$-level clock against its quality factor, with the best classical shares (blue) and the TT2 range (grey). (c) Loss of the flat and the best clock states; $c^*$, $2-2\gamma$ and the Hirschman bound. (d) {\QChwN} IBM qubits from calibration data against the classical ceiling with the same fixed point.}
+\label{fig:qc}
+\end{figure}
+
+\section{What is established, and what failed}
+\textbf{Why coherence buys instants.} Excess entropy comes in two currencies. Coherence rotates: it carries distinguishable instants without dispersion and without being spent, up to one nat of time per nat (Theorem~\ref{thm:split}). Populations jump: every jump adds timing noise, so a classical chain is a counter and reaches only half the logarithm of its size. TT2's advantage is the finite-size form of this doubling.
+
+\textbf{The quantum ceiling.} Per nat of excess entropy: $1$, reached as $Q\to\infty$. Per dimension: $\ln d$ (Holevo), $\ln d-c^*$ with a phase reading of the best state, $\ln d-(2-2\gamma)$ for the flat state.
+
+\textbf{Open or failed.} (1) Global optimality of the phase reading: proven only locally (all $d$) and for $d=2$. (2) No closed form for $c^*$. (3) The classical ceiling $\frac12\ln d+O(1)$ is a conjecture backed by search; it is proven only for equal-rate ladders. (4) The split bound is proven only for covariant dynamics. (5) The hardware test uses calibration parameters, not raw Ramsey data; no raw quantum-hardware time series was reachable from the cloud environment.
+
+\medskip\noindent\textbf{Code and data} (\url{https://github.com/nihalunfc/nprime}): study code \texttt{nprime/qcoherence.py}; figures and numbers \texttt{nprime/qcoherence\_figs.py}; tests \texttt{tests/test\_qcoherence.py}; every number in \texttt{docs/results/QC\_quantum\_coherence.json}. Run \texttt{python -m nprime.qcoherence --out DIR --hw WHEEL}.
+
+\begin{thebibliography}{99}
+\bibitem{Sulaiman2026q} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24982418}{doi:10.5281/zenodo.24982418}.
+\bibitem{Sulaiman2026tt} N.~V.~Sulaiman, Thirteen ways to test a theory of time and entropy, preprint (2026), \url{https://nihalsulaiman.com/n-prime/time-tests/}.
+\bibitem{MontiTenWolde2016} M.~Monti and P.~R.~ten Wolde, The accuracy of telling time via oscillatory signals, Phys.\ Biol.\ \textbf{13}, 035005 (2016).
+\bibitem{Monti2018} M.~Monti, D.~K.~Lubensky and P.~R.~ten Wolde, Optimal entrainment of circadian clocks in changing environments, Phys.\ Rev.\ Lett.\ \textbf{121}, 078101 (2018).
+\bibitem{Baumgratz2014} T.~Baumgratz, M.~Cramer and M.~B.~Plenio, Quantifying coherence, Phys.\ Rev.\ Lett.\ \textbf{113}, 140401 (2014).
+\bibitem{Woods2022} M.~P.~Woods, R.~Silva, G.~P\"utz, S.~Stupar and R.~Renner, Quantum clocks are more accurate than classical ones, PRX Quantum \textbf{3}, 010319 (2022).
+\bibitem{AldousShepp1987} D.~Aldous and L.~Shepp, The least variable phase type distribution is Erlang, Stoch.\ Models \textbf{3}, 467 (1987).
+\bibitem{GreenRuzsa2004} B.~Green and I.~Z.~Ruzsa, On the Hardy--Littlewood majorant problem, Math.\ Proc.\ Camb.\ Phil.\ Soc.\ \textbf{137}, 511 (2004).
+\bibitem{MockenhauptSchlag2009} G.~Mockenhaupt and W.~Schlag, On the Hardy--Littlewood majorant problem for random sets, J.\ Funct.\ Anal.\ \textbf{256}, 1189 (2009).
+\bibitem{Beckner1975} W.~Beckner, Inequalities in Fourier analysis, Ann.\ Math.\ \textbf{102}, 159 (1975).
+\bibitem{Slepian1961} D.~Slepian and H.~O.~Pollak, Prolate spheroidal wave functions, Fourier analysis and uncertainty I, Bell Syst.\ Tech.\ J.\ \textbf{40}, 43 (1961).
+\end{thebibliography}
+\end{document}
