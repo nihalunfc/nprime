@@ -93,3 +93,18 @@ is reported (pure gauge vs full QCD, expected to differ).
 **CM17 Higgs mass vs the two-loop estimate 129 GeV.** Unbinned fit of m4l in
 [110, 150] GeV, Gaussian signal + linear ZZ background, 2011+2012. The 129 GeV
 estimate fails if it lies more than 2 sigma from the fitted mass.
+
+## Amendment 1 (2026-12-14, before any CM12 number was computed)
+
+CM12 as first written used I = S_indep - S_obs. That sign is ill-defined:
+independent parts give a *narrower* sum, so correlated parts raise S_obs and
+I would come out negative whatever the correlations. The ledger is replaced by
+D = KL(P_obs || P_indep), the nats needed to tell the real whole from the
+shuffled (independent) parts, which is >= 0 by construction, plus the signed
+entropy excess S_obs - S_indep reported alongside. Pass bar unchanged in
+spirit: D >= 1 nat at all three energies and D rising with sqrt(s).
+
+CM9 literature numbers (Bailey et al., Nature 268, 301, 1977): gamma = 29.327,
+tau(mu+) = 64.419(58) us, tau(mu-) = 64.368(29) us; tau_0(mu+) from PDG
+2.1969811(22) us. The mu- check needs the mu- proper lifetime, which the
+paper itself derives assuming relativity, so only mu+ is a test.
