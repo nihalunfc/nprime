@@ -38,10 +38,10 @@ def test_equilibrium_counter_approaches_F0_from_below():
     assert 1.13 < r["NT"] < cc.F0
 
 
-def test_violation_is_detected_when_ceiling_lowered(monkeypatch):
-    monkeypatch.setattr(cc, "F0", 1.0)
+def test_new_record_is_detected_when_record_lowered(monkeypatch):
+    monkeypatch.setitem(cc.RECORDS, "K", 1.0)
     r = cc.check(load("record-margin-equilibrium.json"))
-    assert r["violation"] is True
+    assert r["new_record"] is True and r["violation"] is True
     assert cc.main([str(EX / "record-margin-equilibrium.json")]) == 2
 
 
@@ -73,12 +73,13 @@ def test_relaxation_random_chains_never_violate():
         assert not cc.check(sub)["violation"]
 
 
-def test_xK_counterexample_beats_ceiling_but_is_not_a_challenge_violation():
-    r = cc.check(load("counterexample-xK.json"))
-    assert r["valid"] and r["Sigma"] < 1e-12
-    assert r["beats_ceiling"] and not r["violation"]
-    assert r["NT"] == pytest.approx(1.14967, abs=2e-4)
-    k = dict(load("counterexample-xK.json")); k["readout"] = "K"
-    rk = cc.check(k)
-    assert rk["NT"] < cc.F0 and not rk["beats_ceiling"]
+def test_equilibrium_counterexamples_beat_F0_for_both_readouts():
+    for name, lo in (("counterexample-xK.json", 1.1495), ("counterexample-K.json", 1.1466)):
+        r = cc.check(load(name))
+        assert r["valid"] and r["Sigma"] < 1e-12
+        assert r["beats_F0_ceiling"] and r["NT"] > lo
+        assert not r["new_record"]
+    for name in ("record-equilibrium-K.json", "record-equilibrium-xK.json"):
+        r = cc.check(load(name))
+        assert abs(r["excess"] - r["record"]) < 2e-4
     assert cc.main([str(EX / "counterexample-xK.json")]) == 0

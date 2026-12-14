@@ -1,5 +1,5 @@
 name: Time-count ceiling challenge submission
-description: Submit a Markov process that you think beats (or comes close to) the time-count ceiling N_T <= 1.142 + sqrt(Sigma/4pi), or the relaxation price.
+description: Submit a Markov process with a large time count for its entropy cost (excess N_T - sqrt(Sigma/4pi)), an unbounded family or proof idea, or a probe of the relaxation price.
 title: "[ceiling challenge] "
 labels: ["ceiling-challenge"]
 body:
@@ -15,7 +15,8 @@ body:
     attributes:
       label: Which bound
       options:
-        - "counter: the ceiling N_T <= F0 + sqrt(Sigma/4pi) (open conjecture C2')"
+        - "counter: excess N_T - sqrt(Sigma/4pi), readout K"
+        - "counter: excess N_T - sqrt(Sigma/4pi), readout (state, K)"
         - "relaxation: the relaxation price ln N_T <= D(p0||pi) (theorem)"
     validations:
       required: true
@@ -24,10 +25,10 @@ body:
     attributes:
       label: What the checker says
       options:
-        - "VIOLATION (exit code 2)"
-        - "CANDIDATE (some runs below the ceiling)"
-        - "No violation, but a new record share of the ceiling"
-        - "No violation, submitted as a near miss or for discussion"
+        - "NEW RECORD (exit code 2)"
+        - "CANDIDATE (some runs beat the record)"
+        - "No record: near miss, new family, or for discussion"
+        - "An unbounded family or a proof idea (describe below)"
     validations:
       required: true
   - type: textarea

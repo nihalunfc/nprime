@@ -24,7 +24,7 @@ jobs:
             echo "::group::$f"
             python nprime/ceiling_check.py "$f"; rc=$?
             echo "::endgroup::"
-            if [ $rc -eq 2 ]; then echo "::warning file=$f::checker reports a VIOLATION"; fi
+            if [ $rc -eq 2 ]; then echo "::warning file=$f::checker reports a NEW RECORD"; fi
             if [ $rc -eq 1 ]; then echo "::error file=$f::invalid submission"; status=1; fi
           done
           exit $status

@@ -8,24 +8,25 @@ Self-contained: needs only numpy and scipy. Copy this one file and run
 
 Two kinds of submission are accepted.
 
-1. "counter": the open conjecture C2'. A continuous-time Markov jump process on d states with
+1. "counter": the time-count ceiling. A continuous-time Markov jump process on d states with
    rates W[i][j] (i -> j, per unit time), local detailed balance (W[i][j] > 0 exactly when
    W[j][i] > 0), started in its stationary law, read through an integer current K_t that adds
    C[i][j] on every jump i -> j (C antisymmetric, K_0 = 0). The readout is K ("K") or the pair
    (state, K) ("xK"). With t uniform on [0, T],
 
-       N_T = exp I(t; readout),   Sigma = T * sigma_ss   (Schnakenberg, full state, nats),
+       N_T = exp I(t; readout),   Sigma = T * sigma_ss   (Schnakenberg, full state, nats).
 
-   and the conjecture is  N_T <= F0 + sqrt(Sigma / (4 pi)),  F0 = 1.14218, for the readout K.
-   It is false for the readout (state, K): an equilibrium 4-state counterexample was found on
-   14 Dec 2026. The checker still computes "xK" cases but never reports them as a violation of
-   the open challenge (exit code 0; see "beats_ceiling" in the JSON report).
+   The sharp form N_T <= F0 + sqrt(Sigma / 4 pi), F0 = 1.14218 (conjecture C2'), is FALSE for
+   both readouts: equilibrium 4-state counterexamples were found on 14 Dec 2026. The open
+   question is whether some universal constant F* gives N_T <= F* + sqrt(Sigma / 4 pi). The
+   checker reports the excess E = N_T - sqrt(Sigma / 4 pi); the challenge is to push E above the
+   current record for the readout (RECORDS below), or to show that E is unbounded.
 
    The law of (state, K) is computed exactly by two independent routes: (a) Fourier inversion of
    the tilted generator and (b) direct integration of the truncated (state, K) chain with
    scipy's expm_multiply. The uniform moment t is sampled at M midpoints, and the result is
-   recomputed at 2M and 4M and with a doubled K window. A violation is reported only when every
-   route and every resolution agree that the margin is below -1e-4.
+   recomputed at 2M and 4M and with a doubled K window. A new record is reported only when every
+   route and every resolution put E above the record by more than 1e-4.
 
 2. "relaxation": the relaxation price C1 (a theorem, machine-checked in Lean,
    lean/NPrimeProofs/EntropyTime.lean). A discrete-time chain with row-stochastic matrix P,
@@ -36,7 +37,8 @@ Two kinds of submission are accepted.
    This cannot be beaten under its conditions; the checker reports where a submission sits and
    which condition fails if the numbers seem to beat it.
 
-Exit status: 0 = no violation, 1 = invalid submission, 2 = confirmed violation.
+Exit status: 0 = no new record, 1 = invalid submission, 2 = confirmed new record (or a violation
+of the relaxation price).
 """
 from __future__ import annotations
 
@@ -51,14 +53,16 @@ from scipy.sparse import lil_matrix
 from scipy.sparse.linalg import expm_multiply
 
 F0 = 1.14218  # unbiased-counter constant: N_T of a symmetric random walk counter as T -> infinity
-TOL = 1e-4  # a violation must exceed numerical error by this much (in N_T units)
+TOL = 1e-4  # a record must exceed numerical error by this much (in N_T units)
+# Largest excess E = N_T - sqrt(Sigma/4pi) found so far, per readout (update when a record is confirmed).
+RECORDS = {"K": 1.14706, "xK": 1.15375}
 MAX_STATES = 12
 MAX_JUMPS = 3000  # largest total rate x T accepted (keeps the K window manageable)
 
 EXAMPLES = {
     "counter": {
         "kind": "counter",
-        "name": "3-state driven ring (current record for share of the ceiling)",
+        "name": "3-state driven ring, T = 10 (largest share of the ceiling for the counter readout)",
         "author": "N Prime study TT",
         "rates": [[0, 10, 3], [3, 0, 10], [10, 3, 0]],
         "currents": [[0, 1, -1], [-1, 0, 1], [1, -1, 0]],
@@ -254,24 +258,26 @@ def check_counter(sub, M=200, quick=False):
     spread = max(r["NT"] for r in done) - min(r["NT"] for r in done)
     margin = ceil - NT
     share = 4 * math.pi * (NT - F0) ** 2 / Sigma if (NT > F0 and Sigma > 1e-12) else 0.0
-    confirmed = (not quick) and all(r["margin"] < -TOL for r in done)
-    candidate = any(r["margin"] < -TOL for r in done)
-    if ro == "xK":
-        verdict = ("readout (state, K) is outside the open challenge: C2' is false for it (equilibrium "
-                   "counterexample, 14 Dec 2026). " + ("This case beats the ceiling." if confirmed else
-                   "This case stays below the ceiling."))
-    elif confirmed:
-        verdict = "VIOLATION: the ceiling is beaten by every route and resolution. Please submit it."
+    root = math.sqrt(max(Sigma, 0.0) / (4 * math.pi))
+    excess = NT - root
+    rec = RECORDS[ro]
+    beats_F0 = all(r["margin"] < -TOL for r in done)
+    confirmed = (not quick) and all(r["NT"] - root > rec + TOL for r in done)
+    candidate = any(r["NT"] - root > rec + TOL for r in done)
+    tag = "counter readout K" if ro == "K" else "readout (state, K)"
+    if confirmed:
+        verdict = f"NEW RECORD for {tag}: excess {excess:.6f} > record {rec}. Please submit it."
     elif candidate:
-        verdict = ("CANDIDATE: some runs fall below the ceiling but not all. "
+        verdict = (f"CANDIDATE record for {tag}: some runs beat {rec} but not all. "
                    "Run without --quick, or raise M; submit if it persists.")
     else:
-        verdict = "no violation: N_T is below the ceiling"
+        verdict = (f"excess {excess:.6f}, below the record {rec} for {tag}"
+                   + ("; it does beat the refuted F0 ceiling" if beats_F0 else ""))
     return {"valid": True, "kind": "counter", "d": d, "T": T, "readout": ro,
             "stationary": pi.tolist(), "Sigma": Sigma, "NT": NT, "ceiling": ceil, "margin": margin,
-            "share_of_ceiling": share, "route_spread": spread, "runs": runs,
-            "violation": bool(confirmed and ro == "K"), "candidate": bool(candidate and not confirmed and ro == "K"),
-            "beats_ceiling": bool(confirmed), "verdict": verdict}
+            "excess": excess, "record": rec, "share_of_ceiling": share, "route_spread": spread, "runs": runs,
+            "new_record": bool(confirmed), "candidate": bool(candidate and not confirmed),
+            "beats_F0_ceiling": beats_F0, "violation": bool(confirmed), "verdict": verdict}
 
 
 # ------------------------------------------------------------------ relaxation price
@@ -346,7 +352,8 @@ def _print(rep, sub):
     if rep["kind"] == "counter":
         print(f"  states {rep['d']}, T = {rep['T']}, readout {rep['readout']}")
         print(f"  Sigma (full-state entropy production) = {rep['Sigma']:.6g} nats")
-        print(f"  N_T = {rep['NT']:.6f}   ceiling F0 + sqrt(Sigma/4pi) = {rep['ceiling']:.6f}")
+        print(f"  N_T = {rep['NT']:.6f}   excess E = N_T - sqrt(Sigma/4pi) = {rep['excess']:.6f}   record {rep['record']}")
+        print(f"  refuted sharp ceiling F0 + sqrt(Sigma/4pi) = {rep['ceiling']:.6f}")
         print(f"  margin = {rep['margin']:.6f}   share of ceiling 4pi(N_T-F0)^2/Sigma = {rep['share_of_ceiling']:.4f}")
         print(f"  agreement across routes/resolutions: spread {rep['route_spread']:.2e}")
     else:

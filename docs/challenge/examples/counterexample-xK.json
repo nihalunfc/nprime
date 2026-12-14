@@ -1,6 +1,6 @@
 {
  "kind": "counter",
- "name": "Counterexample to the (state, K) ceiling: 4-state complete graph at equilibrium, T = 1",
+ "name": "First counterexample to the F0 ceiling, readout (state, K): 4-state complete graph at equilibrium, T = 1",
  "author": "N Prime proof study (14 Dec 2026)",
  "rates": [
   [

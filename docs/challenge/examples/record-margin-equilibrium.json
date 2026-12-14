@@ -1,6 +1,6 @@
 {
  "kind": "counter",
- "name": "Closest approach: an unbiased (equilibrium) 4-state counter, Sigma = 0",
+ "name": "Reference: unbiased 4-state ring counter at equilibrium (approaches F0 from below)",
  "author": "N Prime study TT (TT1)",
  "rates": [
   [
