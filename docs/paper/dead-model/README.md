@@ -1,4 +1,4 @@
-# The DEAD model (study DM), Draft v1.0
+# The DEAD model (study DM), Draft v1.1
 
 Decentralised, Evolving, Adaptive, self-Determining dynamics: local rules against central control in agents, cellular automata and an inhomogeneous universe, with retrodiction and open versus closed boundaries.
 

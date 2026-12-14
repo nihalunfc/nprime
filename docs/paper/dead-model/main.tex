@@ -14,7 +14,7 @@
 \newcommand{\spec}{\textsuperscript{\textcolor{orange!80!black}{[S]}}}
 \title{The DEAD model: decentralised, evolving, adaptive, self-determining dynamics\\[4pt]\large Local rules against central control in agents, cellular automata and\\an inhomogeneous universe, with retrodiction and open versus closed boundaries}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (Draft v1.0)}
+\date{December 2026 \quad (Draft v1.1)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -193,6 +193,11 @@ C3 & lost information equals collapsed fraction & fail (less is lost)\\\bottomru
 \end{table}
 Seven of 15 registered predictions passed and eight failed. B3 failed by one cell (the exact light cone is $t-1$ because the present includes the previous layer), and B4 half failed. The failures are part of the result. They show that local rules are faster but not more robust to liars, that their retrodiction advantage is modest, and that collapse records more than expected.
 
+\section{Double-check with a second seed}
+All four models were rerun from scratch with a different random seed (777; results in \texttt{docs/results/DM\_seed2\_check.json}). Every headline number reproduced. Local rules beat the hub in 72 of 72 settings (error ratios $1.07$--$57$). The hub won only at $\rho=0.9$, $\tau=1280$ ($0.021$--$0.022$ against $0.026$--$0.028$). The polycentric mix came within $0.01$ of the better architecture in 69 of 72 settings. Stuck sensors hurt local rules more in 12 of 12 settings. The retrodiction horizons were again 8 against 10. One nat was crossed between $N=4$ and 8 for both architectures. The hub held more instants after a shock in 11 of 12 settings, against 12 of 12 with the first seed. The registered A7 correlation was $-0.05$, a failure again. Patches showed no Gaussian acceleration ($q_D\ge0.014$). Collapse lost $0.35$ of the curvature information at $0.46$ collapsed. In the 2D Ising model, the micro gain was $0.16$--$0.19$ at $\beta=0.3$ and $0.005$--$0.013$ at $0.42$. Models B and the Curie--Weiss part of D are exact and do not depend on the seed.
+
+\paragraph{Companion results.} A companion study of autocatalytic chemistry~\cite{Sulaiman2026ol} found that a decentralised reflexively autocatalytic set survives removal of a random molecule in 98.8\% of cases. The same set with all catalysis moved onto one hub survives 90.5\%. With slow outflow the decentralised version carries far more collective information over its shuffled parts (median 52 nats against 2.9). This is consistent with Model A's robustness to random loss, though not to liars. The entropy-time account of the universe's origin~\cite{Sulaiman2026bb} treats the background history; the patch ensemble here adds only the averaging.
+
 \section{What failed and the limits}
 \begin{itemize}
 \item The hub in Model A pays one tick per tree hop; real hubs may be faster, and the crossover (Fig.~\ref{fig:A}, right) gives the answer for any hop time.
@@ -260,5 +265,7 @@ Seven of 15 registered predictions passed and eight failed. B3 failed by one cel
 \bibitem{Sulaiman2026q} N. V. Sulaiman, ``How much time is there?'', Zenodo, doi:10.5281/zenodo.25179639 (2026).
 \bibitem{Sulaiman2026tc} N. V. Sulaiman, ``Which entropy pays for time?'', draft (2026), \url{https://nihalsulaiman.com/n-prime/time-theory/}.
 \bibitem{Sulaiman2026c2} N. V. Sulaiman, ``Cosmic history as entropy optimisation'', \url{https://nihalsulaiman.com/n-prime/entropy-optimisation/} (2026).
+\bibitem{Sulaiman2026ol} N. V. Sulaiman, Study OL (origin of life), N Prime research page, \url{https://nihalsulaiman.com/n-prime/life-onset/} (2026).
+\bibitem{Sulaiman2026bb} N. V. Sulaiman, Study BB1 (origin of the universe), N Prime research page, \url{https://nihalsulaiman.com/n-prime/big-bang/} (2026).
 \end{thebibliography}
 \end{document}
