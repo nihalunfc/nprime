@@ -30,3 +30,12 @@ Limits: ≤ 12 radiation qubits, ≤ 20 Majoranas; no greybody, spin, continuum 
 empty register slots is a choice. Moving-mirror models were not run (registered as prior work only).
 Next: larger n via random circuits / tensor networks to fix the unitary prefactor; moving-mirror continuum count;
 timing information for K > 4 and for infall after the Page time (expected delay ≈ scrambling + log2 K qubits).
+
+## Double-check (14 Dec 2026)
+
+- Full rerun from scratch reproduced `BH1_blackhole.json` exactly (every number identical; seeds fixed).
+- Independent routes (`docs/research/blackhole_check/`): Hawking count by brute-force enumeration of p(t, x) equals the
+  closed form at n = 4, 8, 12; unitary counts rebuilt with full-space unitaries and einsum partial traces match to 1e-15
+  (n = 6, 9); the Haar Page curve at n = 12 matches Page's 1993 average-entropy formula to 0.009 nats; the final timing
+  count via the Gram matrix of the four pure final states equals the density-matrix value (1.38584); SYK ground-state
+  energy per Majorana −0.048 at N = 16–20, the expected finite-N value (−0.041 at large N).
