@@ -1,4 +1,4 @@
-# Why coherence buys time (study QC), draft v1.0
+# Why coherence buys time (study QC), draft v1.1
 
 Build: `pdflatex main.tex` twice. Numbers, chain table and figure:
 `python -m nprime.qcoherence --out DIR --hw qiskit_ibm_runtime-*.whl` then
