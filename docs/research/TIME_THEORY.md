@@ -85,8 +85,8 @@ large, buys instants only if a counter integrates it (square root) or records ar
 
 **Timing-error floor** (study NR1, `TIME_ROUTES.md`): for `t` uniform on `M` grid points and any
 estimator of the moment, `N_T ≥ T/sqrt(2πe(MSE + Δ²/12))` (proven). With C1 this gives a proven floor
-on timing error for any relaxing system, `RMSE ≳ T e^{−D(p₀‖π)}/sqrt(2πe)`; with C2′ a conjectural one
-for counters. Any decoder on data certifies a lower bound on `N_T` (counters: 0.855 of the exact count).
+on timing error for any relaxing system, `RMSE ≳ T e^{−D(p₀‖π)}/sqrt(2πe)`; for counters the long-run form follows from C2 (C2′, the every-length form, is refuted).
+Any decoder on data certifies a lower bound on `N_T` (counters: 0.855 of the exact count).
 
 ## 6. Primes, quantum clocks, emergence
 
