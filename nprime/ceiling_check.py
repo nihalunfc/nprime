@@ -55,9 +55,9 @@ from scipy.sparse.linalg import expm_multiply
 F0 = 1.14218  # unbiased-counter constant: N_T of a symmetric random walk counter as T -> infinity
 TOL = 1e-4  # a record must exceed numerical error by this much (in N_T units)
 # Largest excess E = N_T - sqrt(Sigma/4pi) found so far, per readout (update when a record is confirmed).
-RECORDS = {"K": 1.14706, "xK": 1.15375}
+RECORDS = {"K": 1.18315, "xK": 1.20000}
 MAX_STATES = 12
-MAX_JUMPS = 3000  # largest total rate x T accepted (keeps the K window manageable)
+MAX_JUMPS = 8000  # largest total rate x T accepted (keeps the K window manageable)
 
 EXAMPLES = {
     "counter": {

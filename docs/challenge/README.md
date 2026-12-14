@@ -35,12 +35,16 @@ for every such process and every length `T`? Equivalently: is the **excess** `E 
 
 **How to take part.**
 
-* **Raise the record.** The checker reports `E` for every submission. A submission that beats the current record for its readout by more than `10⁻⁴`, by every route and resolution, is a new record (exit code 2). Records: **1.14706** for the counter readout `K`, **1.15375** for `(state, K)`.
+* **Raise the record.** The checker reports `E` for every submission. A submission that beats the current record for its readout by more than `10⁻⁴`, by every route and resolution, is a new record (exit code 2). Records: **1.18315** for the counter readout `K`, **1.20000** for `(state, K)`.
 * **Settle it.** A family of processes whose excess grows without bound would show that no universal `F*` exists, and that the ceiling needs a term that depends on the network (for example its size or the spread of its rates). A proof of a bound `E ≤ F*` would settle it the other way.
 
 ### Hints
 
 * The excess found so far needs rates on very different scales, a complete graph and a short run (`T` of order the slowest relaxation time). Rings with comparable rates stay below `F0`.
+* **The excess grows with the spread of time scales.** With rates capped at e^5 ≈ 148 the best counts were 1.147 (K) and 1.160 (state, K); with the cap raised to e^8 ≈ 2981 they are 1.183 and 1.200. Whether it keeps growing without bound is exactly the open question. A family whose excess grows like the logarithm of the rate spread, for example, would show that no universal `F*` exists.
+* What is known to limit it: a counter with a random but frozen speed provably never beats `F0`, and fast switching averages to a Gaussian, so the excess needs switching on the scale of `T`. With `t` uniform on a linear scale, very different time scales dilute each other.
+* At a fixed rate cap the excess is rare: 5 of 24 fresh adversarial climbs beat `F0` with `(state, K)`, and none of 24 with `K` alone (best 1.1410, cap e^5).
+* Proof work and the climbs: https://nihalsulaiman.com/n-prime/counting-ceiling/ and `docs/results/CP_climbs.json`.
 * Smooth drift–diffusion stays far inside: at Péclet number 8 it gives `N_T = 1.42` against `F0 + sqrt(Pe/4π) = 1.94`, and at large Péclet number `N_T − sqrt(Pe/4π)` tends to about 0.41.
 * `N_T` depends on the rates only through `rate × T`, so time can be rescaled freely.
 
@@ -69,9 +73,10 @@ All numbers are from `python nprime/ceiling_check.py docs/challenge/examples/<fi
 
 | Record | Process | Readout | `Σ` (nats) | `N_T` | Excess `E` | File |
 |---|---|---|---|---|---|---|
-| Largest excess | 4-state complete graph at equilibrium, rates 0.0016–148, `T = 2.6` | K | 0 | 1.14706 | 1.14706 | `record-equilibrium-K.json` |
-| Largest excess | same network, `T = 1.7` | (state, K) | 0 | 1.15375 | 1.15375 | `record-equilibrium-xK.json` |
-| First counterexamples | same network, `T = 2` and `T = 1` | K, (state, K) | 0 | 1.14683, 1.14967 | same | `counterexample-K.json`, `counterexample-xK.json` |
+| Largest excess | 4-state equilibrium network with rates from 0.05 to 2981 (proof study), `T = 1.3` | K | 0 | 1.18315 | 1.18315 | `record-equilibrium-K.json` |
+| Largest excess | the same network, `T = 1.1` | (state, K) | 0 | 1.20000 | 1.20000 | `record-equilibrium-xK.json` |
+| Earlier records (rates ≤ 148) | first network at `T = 2.6`; second network (climb seed 22) at `T = 1.5` | K; (state, K) | 0 | 1.14706; 1.15981 | the same | – |
+| First counterexamples | first network (rates 0.0016–148), `T = 2` and `T = 1` | K, (state, K) | 0 | 1.14683, 1.14967 | same | `counterexample-K.json`, `counterexample-xK.json` |
 | Reference | unbiased 4-state ring counter, all rates 10, `T = 10` | K | 0 | 1.14159 | 1.14159 | `record-margin-equilibrium.json` |
 | Largest share of `sqrt(Σ/4π)` (driven) | 3-state ring, forward 10, backward 3, `T = 10` | K | 84.28 | 2.8728 | 0.283 | `record-share-grid.json` |
 | Largest share of `sqrt(Σ/4π)` (driven) | 3-state graph from an adversarial climb, `T ≈ 32` | (state, K) | 491.3 | 5.9916 | −0.261 | `record-share-climb.json` |
@@ -84,7 +89,7 @@ Searched before the counterexamples, with no case above `F0`: the full registere
 
 1. Get the checker: copy [`nprime/ceiling_check.py`](../../nprime/ceiling_check.py) (needs Python 3.10+, numpy, scipy), or install the package and run `nprime ceiling-check`.
 2. Start from a template: `python ceiling_check.py --example counter > mine.json` (or `--example relaxation`).
-3. Edit the rates `W[i][j]`, the current increments `C[i][j]`, the length `T` and the readout, then run `python ceiling_check.py mine.json`. Use `--quick` while searching and the full run before submitting. Limits: up to 12 states and (largest exit rate × `T`) ≤ 3000.
+3. Edit the rates `W[i][j]`, the current increments `C[i][j]`, the length `T` and the readout, then run `python ceiling_check.py mine.json`. Use `--quick` while searching and the full run before submitting. Limits: up to 12 states and (largest exit rate × `T`) ≤ 8000.
 4. Submit through a GitHub issue with the **Time-count ceiling challenge submission** form: https://github.com/nihalunfc/nprime/issues/new?template=ceiling-challenge.yml. Paste the JSON and the `--json` output. You can also open a pull request that adds your file to `docs/challenge/submissions/`; the `ceiling-challenge` workflow checks every file there.
 
 Every valid submission is rechecked and listed on the page with credit, including near misses. New records are recorded on the page, in `TIME_THEORY.md` and in the papers that use the ceiling.
