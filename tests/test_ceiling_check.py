@@ -71,3 +71,14 @@ def test_relaxation_random_chains_never_violate():
         sub = {"kind": "relaxation", "transition": P.tolist(), "p0": rng.dirichlet(np.full(d, 0.3)).tolist(),
                "steps": int(rng.integers(1, 30)), "start": int(rng.integers(0, 3))}
         assert not cc.check(sub)["violation"]
+
+
+def test_xK_counterexample_beats_ceiling_but_is_not_a_challenge_violation():
+    r = cc.check(load("counterexample-xK.json"))
+    assert r["valid"] and r["Sigma"] < 1e-12
+    assert r["beats_ceiling"] and not r["violation"]
+    assert r["NT"] == pytest.approx(1.14967, abs=2e-4)
+    k = dict(load("counterexample-xK.json")); k["readout"] = "K"
+    rk = cc.check(k)
+    assert rk["NT"] < cc.F0 and not rk["beats_ceiling"]
+    assert cc.main([str(EX / "counterexample-xK.json")]) == 0

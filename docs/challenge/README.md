@@ -27,7 +27,7 @@ where `F0` is the time count of an unbiased counter (a symmetric random walk) as
 
 **Status.** Open for the readout `K`; proofs in limits and special classes are in progress. For large `T` the bound `N_T ≲ sqrt(Σ/4π)` follows from the thermodynamic and kinetic uncertainty relations (row C2). The sharp form at every length is tested, not proven.
 
-**The (state, K) version is false.** On 14 December 2026 an equilibrium counterexample was found for the readout `(state, K)` (detailed balance, `Σ = 0`, steady start, `T = 1`): a 4-state complete graph with rates between 0.0016 and 148 holds `N_T = 1.14968` moments against the ceiling `F0 = 1.14218`. The same network read through `K` alone gives 1.13968, below `F0`. The state adds information about time that the counter alone does not carry, even at equilibrium. The checker still accepts readout `"xK"` and reports it, but it is no longer part of the open challenge.
+**The (state, K) version is false.** On 14 December 2026 an equilibrium counterexample was found for the readout `(state, K)` (detailed balance, `Σ = 0`, steady start, `T = 1`): a 4-state complete graph with rates between 0.0016 and 148 holds `N_T = 1.14968` moments against the ceiling `F0 = 1.14218`. This checker confirms it by both exact routes at every resolution (1.14957 at 200 time points, 1.14967 at 800; file `examples/counterexample-xK.json`). The same network read through `K` alone gives 1.13968, below `F0`. The state adds information about time that the counter alone does not carry, even at equilibrium. The checker still accepts readout `"xK"` and reports it, but it is no longer part of the open challenge.
 
 **To win:** a valid submission that the checker reports as `VIOLATION` (exit code 2): every numerical route and resolution must agree that `N_T` exceeds the ceiling by more than `10⁻⁴`.
 
@@ -73,7 +73,7 @@ Readout `(state, K)` (refuted):
 
 | Case | Process | `Σ` (nats) | `N_T` | Ceiling | Margin | Share | File |
 |---|---|---|---|---|---|---|---|
-| Counterexample (14 Dec 2026) | 4-state complete graph at equilibrium, rates 0.0016–148, `T = 1` | 0 | 1.14968 | 1.14218 | −0.0075 | – | to be added |
+| Counterexample (14 Dec 2026) | 4-state complete graph at equilibrium, rates 0.0016–148, `T = 1` | 0 | 1.14967 | 1.14218 | −0.0075 | – | `counterexample-xK.json` |
 | Largest share before the refutation | 3-state driven graph from an adversarial climb, `T ≈ 32` | 491.3 | 5.9916 | 7.3950 | 1.403 | 0.60 | `record-share-climb.json` |
 
 Searched so far with no violation for either readout: the full registered grid of 304,964 ring cases (3 and 4 states, 7 lengths, two readouts), 200 adversarial climbs on random 3–5-state graphs, 400 non-steady starts (study TT, `docs/results/TT1_ceiling.json`), plus 24 rings, 160 random networks and 12 climbs in the earlier stress test S1.
