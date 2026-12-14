@@ -100,9 +100,14 @@ relaxations the time count correlates with total entropy production at Spearman 
 the housekeeping part at −0.72, and with the non-adiabatic part at +0.71 (S3). A
 controlled sweep on one chain raises housekeeping 10⁴-fold and drives `N_T` from 1.022 to 1.000.
 
-The testable form, to be registered before new data are opened: **within a session, the count
-rises with the slow non-stationary (excess) part of entropy production and does not rise with
-the stationary (housekeeping) part.**
+**Registered test (study TC, `TIME_CURRENCIES.md`).** It used 49 fresh sessions (DANDI:000939
+postsubiculum, DANDI:000166 visual cortex) and two registered designs: between states (TC) and
+between windows inside one state (TC2). Steady irreversibility never moved with the count; every
+coefficient is negative, from −0.05 to −0.19, and no interval lies above 0. Slow drift moved with
+the count: 42 of 43 state pairs, with positive within-state coefficients. The formal verdict is
+**inconclusive**. TC2's primary bar was passed in postsubiculum and missed by 0.002 in visual
+cortex, and TC's bar was blocked by the wake/NREM confound. Firing rate is the strongest
+correlate of the count (within-state rank correlation +0.60 and +0.31).
 
 ## 8. What would break the theory
 
@@ -114,7 +119,7 @@ the stationary (housekeeping) part.**
 | A thermally limited linear resonator off `2Q/√F` | passed (PC1 H6, H7) |
 | Prime clock outside registered band at 1e15, 1e16, 1e18 | open (forecasts registered) |
 | Free diffusion read from displacement above 1.142 | passed (PC1 H5c: max 1.123) |
-| Within-session brain count rising with housekeeping EP | to be tested (Section 7) |
+| Within-session brain count rising with housekeeping EP | not seen in 49 fresh sessions; registered verdict inconclusive (TC, TC2) |
 
 ## 9. Status of the ten published predictions (paper Sec. 11)
 
