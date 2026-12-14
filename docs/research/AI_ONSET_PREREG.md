@@ -62,3 +62,9 @@ Labels in the results: Pre-registered (pass/fail), Exploratory, Known (prior lit
 ## Amendment A (4:04 PM ET, after reading the log format, before any BIG-bench statistic)
 
 The BIG-bench logs hold, per model, sub-task and number of shots (0–3), the generated answer of every item (51 items per sub-task, 23 for 1-digit division). Implementation details fixed now: L = the longest target string in the sub-task; part j is the j-th character from the right; a position that both the output and the target lack counts as correct (so shorter answers are not penalised twice). Primary setting = 3 shots (the largest), T = 0. With 51 items per cell the shuffle floor is larger than for the own models; it is subtracted as written.
+
+## Amendment B (written after the first ADD and IND runs and the BIG-bench table, so it is exploratory, not a pre-registered test)
+
+What was seen: in own ADD and IND runs the parts are independent at every step (exact match equals the product of part accuracies to within 0.01, C below 0.01 nat). In BIG-bench, C passes one nat from 244m on, and the generated answers are mostly copies of the first listed choice. To check that the measure can detect coupling in a trained network at all, one **positive control** is added, fixed now before it is run:
+
+- **SEL (selection by a hidden bit).** Input: 6 random bits, then two random 5-digit strings A and B. Output: A if the parity of the 6 bits is 0, else B (L = 5, teacher forcing). Same transformer as ADD with d = 64, 3 seeds, 3,000 steps, evaluation every 30 steps on 2,000 fresh items. Expectation: if the network commits to one string per item before it knows the parity, exact match sits near 0.5 with all-or-none parts and C near (L − 1) ln 2 = 2.77 nats; C must fall back towards 0 once the parity is learned.
