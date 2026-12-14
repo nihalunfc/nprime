@@ -194,3 +194,20 @@ and Σ depend on the rates only through `W·T`, cases with `max rate × T > 100`
 slower-rate case at a shorter length). Screening uses 120 time points; cases with margin below 0.005 are
 recomputed at 480 points with a doubled K window, and only the recomputed value decides H1a. A first
 quick run was stopped for speed before it printed any result.
+
+## Amendment 2 (2026-12-14, TT13, before the prime-clock value at 4 × 10¹⁸ was computed)
+
+The published per-gap histograms at 10¹⁵, 10¹⁶ and 10¹⁸ are not reachable from this sandbox (the
+author's site sweet.ua.pt is outside the allowed network). The one complete histogram that is reachable
+is Oliveira e Silva's table of N(g), the number of gaps of each size g among all primes below
+4 × 10¹⁸ (last update 7 April 2012), mirrored on GitHub (`mckoss/prime-scanner`,
+`oeis/sources/oliveira-silva-gaps.txt`). Its counts were downloaded; `N_T` has not been computed.
+The registered heights 10¹⁵, 10¹⁶, 10¹⁸ stay open. Forecasts for N = 4 × 10¹⁸, fixed now:
+
+| forecast | value at 4 × 10¹⁸ | refuted if outside |
+|---|---|---|
+| A. frozen P9 code (`quantity_predictions.prime_forecast`, inputs to 4 × 10⁹) | 0.69237 ± 0.00198 | 0.69039 .. 0.69435 |
+| B′. the registered method-B points 10¹⁴ .. 10¹⁸ continued linearly in 1/ln N (derived, not itself registered) | 0.69319 ± 0.00040 | 0.69279 .. 0.69359 |
+
+Statistic: `ln N_T = ln(N − 2) − (1/(N − 2)) Σ_g N(g) g ln g`, `π(N) = 1 + Σ_g N(g)`; the table's
+gap count must reproduce π(4 × 10¹⁸) = 95,676,260,903,887,607 (published).
