@@ -24,6 +24,7 @@ clocks = ["xlrd>=2.0"]
 pulsars = ["pint-pulsar>=1.1"]
 brain = ["h5py>=3.10", "remfile>=0.1", "diptest>=0.8"]
 cern = ["particle>=0.24", "requests>=2.31"]
+markets = ["pandas>=2.0"]
 geo = ["rasterio>=1.3", "netCDF4>=1.6", "pyshp>=2.3"]
 [project.scripts]
 nprime = "nprime.cli:main"

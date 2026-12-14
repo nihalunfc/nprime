@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e .[dev] scikit-learn pandas scipy
+      - run: pip install -e .[dev,markets]
       - run: pytest -q tests/test_markets.py
       - name: Rerun study MK1 from public data and compare the scorecard
         run: |
