@@ -14,26 +14,28 @@ the number of moments that the readout can tell apart (Monti and ten Wolde 2016 
 
 ## Challenge A (open): the counting ceiling C2′
 
-**Setting.** A continuous-time Markov jump process on finitely many states with rates `W[i][j]` (jump `i → j`). Local detailed balance: `W[i][j] > 0` exactly when `W[j][i] > 0`. The process starts in its stationary law. An integer current `K_t` starts at `K_0 = 0` and adds `C[i][j]` on every jump `i → j`, with `C[j][i] = −C[i][j]`. The readout is `K_t` (readout `"K"`) or the pair `(state, K_t)` (readout `"xK"`). `t` is uniform on `[0, T]`.
+**Setting.** A continuous-time Markov jump process on finitely many states with rates `W[i][j]` (jump `i → j`). Local detailed balance: `W[i][j] > 0` exactly when `W[j][i] > 0`. The process starts in its stationary law. An integer current `K_t` starts at `K_0 = 0` and adds `C[i][j]` on every jump `i → j`, with `C[j][i] = −C[i][j]`. The readout is the counter `K_t` alone (readout `"K"`). `t` is uniform on `[0, T]`.
 
 `Σ` is the full-state (Schnakenberg) entropy production over `[0, T]`, in nats (`k_B = 1`):
 `Σ = T · ½ Σ_ij (π_i W_ij − π_j W_ji) ln(π_i W_ij / π_j W_ji)`.
 
-**Conjecture.** For every such process and every length `T`,
+**Conjecture (counter readout).** For every such process and every length `T`,
 
     N_T ≤ F0 + sqrt(Σ / 4π),     F0 = 1.14218
 
 where `F0` is the time count of an unbiased counter (a symmetric random walk) as `T → ∞`.
 
-**Status.** Open; proofs in limits and special classes are in progress. For large `T` the bound `N_T ≲ sqrt(Σ/4π)` follows from the thermodynamic and kinetic uncertainty relations (row C2). The sharp form at every length is tested, not proven.
+**Status.** Open for the readout `K`; proofs in limits and special classes are in progress. For large `T` the bound `N_T ≲ sqrt(Σ/4π)` follows from the thermodynamic and kinetic uncertainty relations (row C2). The sharp form at every length is tested, not proven.
+
+**The (state, K) version is false.** On 14 December 2026 an equilibrium counterexample was found for the readout `(state, K)` (detailed balance, `Σ = 0`, steady start, `T = 1`): a 4-state complete graph with rates between 0.0016 and 148 holds `N_T = 1.14968` moments against the ceiling `F0 = 1.14218`. The same network read through `K` alone gives 1.13968, below `F0`. The state adds information about time that the counter alone does not carry, even at equilibrium. The checker still accepts readout `"xK"` and reports it, but it is no longer part of the open challenge.
 
 **To win:** a valid submission that the checker reports as `VIOLATION` (exit code 2): every numerical route and resolution must agree that `N_T` exceeds the ceiling by more than `10⁻⁴`.
 
-**Second prize, the record share.** Even without a violation, the largest share of the ceiling, `4π (N_T − F0)² / Σ`, is a record worth holding. The current best is 0.60.
+**Second prize, the record share.** Even without a violation, the largest share of the ceiling, `4π (N_T − F0)² / Σ`, is a record worth holding. The current best for the readout `K` is 0.45.
 
 ### Hints
 
-* The bound is tight only as `Σ → 0`, where an unbiased counter approaches `F0` from below.
+* For the readout `K` the bound is tight only as `Σ → 0`, where an unbiased counter approaches `F0` from below. The (state, K) counterexample shows that at equilibrium and short `T`, networks with very uneven rates can beat `F0`; whether the counter alone can do the same is the open question.
 * The Gaussian drift–diffusion family stays far inside: at Péclet number 8, `N_T = 1.42` against a ceiling of 1.94, and at large Péclet number `N_T − sqrt(Pe/4π)` tends to about 0.41. A counterexample, if one exists, should come from lattice or multi-state effects near equilibrium at intermediate `T`.
 * `N_T` depends on the rates only through `rate × T`, so rescale time freely.
 
@@ -60,13 +62,21 @@ This cannot be beaten under its conditions, and a deterministic cycle meets it w
 
 All numbers below are from `python nprime/ceiling_check.py docs/challenge/examples/<file>` (finest resolution, 800 time points).
 
+Readout `K` (the open challenge):
+
 | Record | Process | `Σ` (nats) | `N_T` | Ceiling | Margin | Share | File |
 |---|---|---|---|---|---|---|---|
-| Closest approach | Unbiased 4-state counter, all rates 10, `T = 10`, readout K | 0 | 1.14159 | 1.14218 | 0.00059 | – | `record-margin-equilibrium.json` |
-| Largest share | 3-state driven graph from an adversarial climb, `T ≈ 32`, readout (state, K) | 491.3 | 5.9916 | 7.3950 | 1.403 | 0.60 | `record-share-climb.json` |
-| Largest share, registered grid | 3-state ring, forward rates 10, backward 3, `T = 10`, readout K | 84.28 | 2.8728 | 3.7319 | 0.859 | 0.45 | `record-share-grid.json` |
+| Closest approach | Unbiased 4-state counter, all rates 10, `T = 10` | 0 | 1.14159 | 1.14218 | 0.00059 | – | `record-margin-equilibrium.json` |
+| Largest share | 3-state ring, forward rates 10, backward 3, `T = 10` | 84.28 | 2.8728 | 3.7319 | 0.859 | 0.45 | `record-share-grid.json` |
 
-Searched so far with no violation: the full registered grid of 304,964 ring cases (3 and 4 states, 7 lengths, two readouts), 200 adversarial climbs on random 3–5-state graphs, 400 non-steady starts (study TT, `docs/results/TT1_ceiling.json`), plus 24 rings, 160 random networks and 12 climbs in the earlier stress test S1.
+Readout `(state, K)` (refuted):
+
+| Case | Process | `Σ` (nats) | `N_T` | Ceiling | Margin | Share | File |
+|---|---|---|---|---|---|---|---|
+| Counterexample (14 Dec 2026) | 4-state complete graph at equilibrium, rates 0.0016–148, `T = 1` | 0 | 1.14968 | 1.14218 | −0.0075 | – | to be added |
+| Largest share before the refutation | 3-state driven graph from an adversarial climb, `T ≈ 32` | 491.3 | 5.9916 | 7.3950 | 1.403 | 0.60 | `record-share-climb.json` |
+
+Searched so far with no violation for either readout: the full registered grid of 304,964 ring cases (3 and 4 states, 7 lengths, two readouts), 200 adversarial climbs on random 3–5-state graphs, 400 non-steady starts (study TT, `docs/results/TT1_ceiling.json`), plus 24 rings, 160 random networks and 12 climbs in the earlier stress test S1.
 
 ## How to take part
 

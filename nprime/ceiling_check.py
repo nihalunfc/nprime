@@ -16,7 +16,10 @@ Two kinds of submission are accepted.
 
        N_T = exp I(t; readout),   Sigma = T * sigma_ss   (Schnakenberg, full state, nats),
 
-   and the conjecture is  N_T <= F0 + sqrt(Sigma / (4 pi)),  F0 = 1.14218.
+   and the conjecture is  N_T <= F0 + sqrt(Sigma / (4 pi)),  F0 = 1.14218, for the readout K.
+   It is false for the readout (state, K): an equilibrium 4-state counterexample was found on
+   14 Dec 2026. The checker still computes "xK" cases but never reports them as a violation of
+   the open challenge (exit code 0; see "beats_ceiling" in the JSON report).
 
    The law of (state, K) is computed exactly by two independent routes: (a) Fourier inversion of
    the tilted generator and (b) direct integration of the truncated (state, K) chain with
@@ -55,7 +58,7 @@ MAX_JUMPS = 3000  # largest total rate x T accepted (keeps the K window manageab
 EXAMPLES = {
     "counter": {
         "kind": "counter",
-        "name": "3-state driven ring (current record for share of the ceiling from the registered grid)",
+        "name": "3-state driven ring (current record for share of the ceiling)",
         "author": "N Prime study TT",
         "rates": [[0, 10, 3], [3, 0, 10], [10, 3, 0]],
         "currents": [[0, 1, -1], [-1, 0, 1], [1, -1, 0]],
@@ -253,7 +256,11 @@ def check_counter(sub, M=200, quick=False):
     share = 4 * math.pi * (NT - F0) ** 2 / Sigma if (NT > F0 and Sigma > 1e-12) else 0.0
     confirmed = (not quick) and all(r["margin"] < -TOL for r in done)
     candidate = any(r["margin"] < -TOL for r in done)
-    if confirmed:
+    if ro == "xK":
+        verdict = ("readout (state, K) is outside the open challenge: C2' is false for it (equilibrium "
+                   "counterexample, 14 Dec 2026). " + ("This case beats the ceiling." if confirmed else
+                   "This case stays below the ceiling."))
+    elif confirmed:
         verdict = "VIOLATION: the ceiling is beaten by every route and resolution. Please submit it."
     elif candidate:
         verdict = ("CANDIDATE: some runs fall below the ceiling but not all. "
@@ -263,7 +270,8 @@ def check_counter(sub, M=200, quick=False):
     return {"valid": True, "kind": "counter", "d": d, "T": T, "readout": ro,
             "stationary": pi.tolist(), "Sigma": Sigma, "NT": NT, "ceiling": ceil, "margin": margin,
             "share_of_ceiling": share, "route_spread": spread, "runs": runs,
-            "violation": bool(confirmed), "candidate": bool(candidate and not confirmed), "verdict": verdict}
+            "violation": bool(confirmed and ro == "K"), "candidate": bool(candidate and not confirmed and ro == "K"),
+            "beats_ceiling": bool(confirmed), "verdict": verdict}
 
 
 # ------------------------------------------------------------------ relaxation price

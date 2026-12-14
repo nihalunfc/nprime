@@ -1,6 +1,6 @@
 {
  "kind": "counter",
- "name": "Largest share of the ceiling found so far (adversarial climb, seed 123)",
+ "name": "Readout (state, K), now refuted: largest share before the counterexample (adversarial climb, seed 123)",
  "author": "N Prime study TT (TT1)",
  "rates": [
   [
