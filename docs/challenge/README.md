@@ -35,12 +35,14 @@ for every such process and every length `T`? Equivalently: is the **excess** `E 
 
 **How to take part.**
 
-* **Raise the record.** The checker reports `E` for every submission. A submission that beats the current record for its readout by more than `10⁻⁴`, by every route and resolution, is a new record (exit code 2). Records: **1.14706** for the counter readout `K`, **1.15375** for `(state, K)`.
+* **Raise the record.** The checker reports `E` for every submission. A submission that beats the current record for its readout by more than `10⁻⁴`, by every route and resolution, is a new record (exit code 2). Records: **1.14706** for the counter readout `K`, **1.15981** for `(state, K)`.
 * **Settle it.** A family of processes whose excess grows without bound would show that no universal `F*` exists, and that the ceiling needs a term that depends on the network (for example its size or the spread of its rates). A proof of a bound `E ≤ F*` would settle it the other way.
 
 ### Hints
 
 * The excess found so far needs rates on very different scales, a complete graph and a short run (`T` of order the slowest relaxation time). Rings with comparable rates stay below `F0`.
+* It is rare and small for the counter alone: 5 of 24 fresh adversarial climbs beat `F0` with `(state, K)`, 0 of 24 with `K` alone (best 1.1410). A counter with a frozen random speed provably never beats `F0`, and fast switching is Gaussian, so the excess needs switching on the scale of `T`. With `t` uniform on a linear scale, stacking many time scales dilutes it, which suggests (unproven) that `F*` is finite.
+* Proof work and the climbs: https://nihalsulaiman.com/n-prime/counting-ceiling/ and `docs/results/CP_climbs.json`.
 * Smooth drift–diffusion stays far inside: at Péclet number 8 it gives `N_T = 1.42` against `F0 + sqrt(Pe/4π) = 1.94`, and at large Péclet number `N_T − sqrt(Pe/4π)` tends to about 0.41.
 * `N_T` depends on the rates only through `rate × T`, so time can be rescaled freely.
 
@@ -70,8 +72,8 @@ All numbers are from `python nprime/ceiling_check.py docs/challenge/examples/<fi
 | Record | Process | Readout | `Σ` (nats) | `N_T` | Excess `E` | File |
 |---|---|---|---|---|---|---|
 | Largest excess | 4-state complete graph at equilibrium, rates 0.0016–148, `T = 2.6` | K | 0 | 1.14706 | 1.14706 | `record-equilibrium-K.json` |
-| Largest excess | same network, `T = 1.7` | (state, K) | 0 | 1.15375 | 1.15375 | `record-equilibrium-xK.json` |
-| First counterexamples | same network, `T = 2` and `T = 1` | K, (state, K) | 0 | 1.14683, 1.14967 | same | `counterexample-K.json`, `counterexample-xK.json` |
+| Largest excess | a second 4-state equilibrium network (proof study, climb seed 22), `T = 1.5` | (state, K) | 0 | 1.15981 | 1.15981 | `record-equilibrium-xK.json` |
+| First counterexamples | the K-record network, `T = 2` and `T = 1` | K, (state, K) | 0 | 1.14683, 1.14967 | same | `counterexample-K.json`, `counterexample-xK.json` |
 | Reference | unbiased 4-state ring counter, all rates 10, `T = 10` | K | 0 | 1.14159 | 1.14159 | `record-margin-equilibrium.json` |
 | Largest share of `sqrt(Σ/4π)` (driven) | 3-state ring, forward 10, backward 3, `T = 10` | K | 84.28 | 2.8728 | 0.283 | `record-share-grid.json` |
 | Largest share of `sqrt(Σ/4π)` (driven) | 3-state graph from an adversarial climb, `T ≈ 32` | (state, K) | 491.3 | 5.9916 | −0.261 | `record-share-climb.json` |
