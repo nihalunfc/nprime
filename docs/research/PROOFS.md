@@ -4,7 +4,7 @@ Lean code: [lean/](../../lean/) · Page: https://nihalsulaiman.com/n-prime/proof
 
 The standard used is formal verification. Each statement below is written in Lean 4 and
 checked by Lean's kernel against Mathlib. CI fails on `sorry`, new axioms or
-`native_decide`. All 97 headline theorems depend only on Lean's three standard axioms.
+`native_decide`. All 106 headline theorems depend only on Lean's three standard axioms.
 One finite check (`five_sixths` in the Erdős file, `11 ≤ p < 100`) is evaluated by the
 kernel itself (`decide +kernel`). It is not run by compiled code.
 
@@ -32,6 +32,7 @@ outside, named. **Not formalised**: why, and what it would need.
 | Quantity of time (Q1), Holevo | `N_T ≤ e^E` for every measurement on a Page–Wootters history state | **Not formalised** | Mathlib has no density matrices, von Neumann entropy or quantum channels, so Holevo's theorem cannot be stated there yet. The classical deterministic case (a readout that is a function of a finer readout never tells more instants apart) is verified as `NT_comp_le`. |
 | Record time | `e^E ≃ 1 + Np` | **Not formalised** | This is an asymptotic law (`E = ln[(N+1)p] + o(1)`) proved through Szegő's limit theorem for Toeplitz matrices, which Mathlib does not have. It is not a finite identity, so it is labelled accordingly. |
 | Prime-gap entropy v1.1, Theorem "rate" | `D − Δ₁(L) = [ℓ ln ℓ + c₁ℓ + ln(4π) ln ℓ + c₀ + O(1/ℓ)]/(2L)`. Elementary steps: geometric mass of the multiples of `d` is `(1−r)r^(d−1)/(1−r^d) ≤ 1/d`; `a_p(1−1/p) = 1`, `b_p(1+1/(p−2)) = a_p`, `a_p/p + (1−1/p)b_p = 1`; each term `u + (1−u)ln(1−u)` of `R₁` is `≥ 0`; `\|ln(1+z) − z\| ≤ 2z²` for `\|z\| ≤ 1/2`; `\|Y/Z − ln Z − (D + y − (1+D)z)\| ≤ 2\|D+y\|z² + 2z² + \|y\|\|z\|`; Kerr-side sign | **Verified (elementary steps)** | No gap. Not formalised: the Mellin/Selberg–Delange contour argument and the Hankel integrals (Mathlib has no Mellin inversion with contour shifts or zero-free region of ζ yet). File `GapRate.lean`. |
+| Entropy–time theory (TIME_THEORY.md, C1 and R1) | Gibbs, log-sum; compensation `Σ_t D(p_t‖π) = Σ_t D(p_t‖p̄) + m D(p̄‖π)`; **relaxation price** `(1/m) Σ_t D(p_t‖p̄) ≤ D(p_0‖π)` for any Markov kernel with full-support stationary `π` (data processing `D(pK‖π) ≤ D(p‖π)`); **arrow floor** `D(P‖Q) ≥ (2a−1) ln(a/(1−a))` for a test accepting with probability `a` under `P` and `1−a` under `Q` | **Verified** (`EntropyTime.lean`, 9 theorems) | No gap. The arrow floor is the bound of Roldán et al., PRL 115, 250602 (2015); the relaxation price is a corollary of known facts (Esposito–Van den Broeck non-adiabatic entropy). The relaxation price needs no detailed balance and holds for every stretch of the history; in continuous time take `K = e^{Lh}`. |
 
 ## Next
 

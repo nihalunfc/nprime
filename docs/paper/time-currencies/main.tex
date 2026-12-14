@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{proposition}{Proposition}
+\newcommand{\NT}{N_T}
+\title{Which entropy pays for time?\\[4pt]\large The relaxation price of distinguishable instants, stress tests,\\and a pre-registered test in 49 brain recordings}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (v1.0)}
+\begin{document}
+\maketitle
+\begin{abstract}
+The quantity of time of a history is the number of instants its state can tell apart, $\NT=e^{I(t;X_t)}$~\cite{Sulaiman2026q,MontiTenWolde2016,Monti2018}. The count is the same when the history is played backwards, so it measures duration, not direction. It therefore cannot simply follow entropy production. I state which entropy does pay for it. For a Markov system with bounded memory, $\ln\NT\le D(p_0\Vert\pi)$, the non-adiabatic entropy still to be produced. This short corollary of known results~\cite{EspositoVdB2010} says that steady (housekeeping) dissipation buys no instants. Steady dissipation buys instants only when a counter integrates it, at the square-root rate $\NT\lesssim F_0+\sqrt{\Sigma/4\pi}$, a sharp form that survived an exact adversarial search. Both the relaxation bound and the arrow-of-time bound of Rold\'an et al.~\cite{Roldan2015} are machine-checked in Lean~4. I then test the prediction in 49 recordings from two public data sets never analysed before (mouse postsubiculum and visual cortex), under two pre-registered designs. Steady irreversibility never moved with the count: every coefficient is negative ($-0.05$ to $-0.19$) and no 95\% interval lies above zero. Slow drift moved with it in 42 of 43 state pairs. The registered verdict is nevertheless \emph{inconclusive}. The primary bar was met in one data set and missed by $0.002$ in the other, and the between-state design could not separate the two currencies. The strongest correlate of the count is firing rate, the brain's energy use.
+\end{abstract}
+
+\section{Two currencies}
+Let $p_t$ be the law of the readout at moments $t=1,\dots,m$, read uniformly, and $\bar p$ their mean. Then $\ln\NT=\frac1m\sum_tD(p_t\Vert\bar p)$.
+
+\begin{proposition}[Relaxation price]
+For a Markov chain with kernel $K$ and full-support stationary law $\pi$,
+\[\ln\NT\ \le\ \tfrac1m\textstyle\sum_tD(p_t\Vert\pi)\ \le\ D(p_0\Vert\pi).\]
+\end{proposition}
+The first step is $\sum_tD(p_t\Vert\pi)=\sum_tD(p_t\Vert\bar p)+mD(\bar p\Vert\pi)$; the second is the H-theorem. The right side is the total non-adiabatic entropy production~\cite{EspositoVdB2010}. Under detailed balance it equals $(F_0-F_{\rm eq})/k_BT$. In continuous time take $K=e^{Lh}$. The statement is machine-checked (Lean~4 + Mathlib, \texttt{lean/NPrimeProofs/EntropyTime.lean}, theorem \texttt{lnNT\_le\_initial}; 9 theorems, standard axioms only). Housekeeping entropy, which maintains cycles, rhythms and currents, does not enter. For a system with bounded memory it buys no instants and speeds up forgetting.
+
+\textbf{Counting.} For a current of a Markov jump process, $\NT\simeq\sqrt{J^2T/4\pi D}\le\sqrt{\Sigma/4\pi}$~\cite{Sulaiman2026q}. I conjecture the sharp form $\NT\le F_0+\sqrt{\Sigma/4\pi}$ at every length, with $F_0=1.14218$. An exact search found no violation: uniformised joint law, 24 rings, 160 random 3--5-state networks, 12 adversarial climbs. The bound is tight only as $\Sigma\to0$, and the largest share of the ceiling used was $0.68$. Resonators are outside this class and exceed it by $2Q$.
+
+\textbf{Arrow.} Data processing gives $\Sigma\ge(2a-1)\ln[a/(1-a)]$ for a forward/backward test of accuracy $a$~\cite{Roldan2015}. That is $1.758$ nats at 90\% for every process; the familiar $3.29$ nats holds only for weak drive. I machine-checked this bound.
+
+\textbf{Stress tests.} In 600 random relaxing networks, $\ln\NT$ correlates with total entropy production at Spearman $-0.70$, with its housekeeping part at $-0.72$, and with its non-adiabatic part at $+0.71$. Raising a cycle force $10^4$-fold on one network lowers $\NT$ from $1.022$ to $1.000$. Records keep the linear law under erasure only if they are time-stamped: 211 of 251 instants survive at 10\% erasure per tick, while identical marks give 13. The fixed-window second law fails for hidden-Markov readouts, with the largest rise $0.0044$ in 600 cases. Independent code reproduced every headline number of~\cite{Sulaiman2026q}.
+
+\section{A pre-registered test in the brain}
+An earlier study found that, inside one brain, the more irreversible state holds fewer instants~\cite{Sulaiman2026td}. The proposition predicts this, and the test here asks it directly.
+
+\textbf{Data.} DANDI:000939 (mouse postsubiculum, 31 sessions, 61--185 units) and DANDI:000166 (mouse V1, 18 sessions, 38--119 units). Neither was analysed before. Wake, NREM and REM are scored. The registration was committed before any spike data were fetched.
+
+\textbf{Measures.} The count is the permutation-corrected decoder information about which 5 s block of a 60 s stretch a 50 ms bin belongs to, so it measures fast drift. Steady irreversibility is a cross-validated Gaussian estimate on 5 principal components at 0.25 s. Slow drift $D_{30}$ is the share of component variance carried by 30 s block means in 300 s windows, above a shuffled null.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcc}\toprule
+Test & 000939 postsubiculum & 000166 visual cortex\\\midrule
+TC H1: count vs steady irrev., opposite & \textbf{pass} 48/59 & fail 27/46\\
+TC H2: count vs drift, same ($\ge65\%$) & \textbf{pass} 26/27 & \textbf{pass} 16/16\\
+TC H3: steady coefficient, upper end $<0.10$ & fail $-0.19\,[-0.61,0.26]$ & fail $-0.05\,[-0.68,0.48]$\\
+TC H4: rate vs count, same & \textbf{pass} 54/59 & \textbf{pass} 42/46\\
+TC2 H5: steady coefficient within state & \textbf{pass} $-0.078\,[-0.230,0.023]$ & fail $-0.074\,[-0.212,0.102]$\\
+TC2 H6: drift coefficient within state $>0$ & fail $0.173\,[-0.093,0.394]$ & \textbf{pass} $0.183\,[0.042,0.327]$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Verdict.} Under the registered rules, both designs are inconclusive. There is no contradiction: no steady-irreversibility interval lies above zero. In the between-state design (TC), every pair in the primary test was a wake--NREM pair, and drift and steady irreversibility both differ between those states. The two currencies cannot be separated there. The within-state design (TC2) removes this confound. Its primary bar passed in postsubiculum and missed by $0.002$ in visual cortex, which had fewer cells (13 against 36). Not registered: within a state, the count's rank correlation with firing rate is $+0.60$ and $+0.31$, larger than with drift ($+0.14$, $+0.21$) or with steady irreversibility ($-0.09$, $-0.03$).
+
+\textbf{Faults.} REM bouts are too short for $D_{30}$. Drift and the count both measure non-stationarity, at different scales, so H2 alone is weak evidence. Units are not matched across states. Visual cortex is under-powered for H5. Its upper bootstrap end sits on the bar: with three other seeds it is $0.094$, $0.088$ and $0.115$, against $0.102$ with the registered seed, which decides the verdict.
+
+\section{What is established}
+For systems with bounded memory, the theory now says which entropy pays for time. Relaxation does; steady dissipation does not, unless a counter or time-stamped records collect it. This is a theorem with a machine-checked proof. In real brains, steady irreversibility has never been seen to buy instants, but the registered evidence falls just short of the bar set in advance.
+
+\paragraph{Data and code.} \url{https://github.com/nihalunfc/nprime}: \texttt{nprime/time\_stress.py}, \texttt{time\_rerun.py}, \texttt{time\_currencies.py}; registration \texttt{docs/research/TIME\_CURRENCIES\_PREREG.md}; results \texttt{docs/results/TC*\_time\_currencies.json}, \texttt{TS\_time\_stress.json}; ledger \texttt{docs/research/TIME\_THEORY.md}.
+
+\paragraph{Acknowledgements.} Computations, code and drafting were done with the help of Claude (Anthropic), an AI model; every number was produced by code in the repository and checked by the author.
+
+\begin{thebibliography}{9}\small
+\bibitem{Sulaiman2026q} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24982418}{doi:10.5281/zenodo.24982418}.
+\bibitem{Sulaiman2026td} N.~V.~Sulaiman, Irreversible but poor in instants: what the brain's count of moments follows, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25178133}{doi:10.5281/zenodo.25178133}.
+\bibitem{MontiTenWolde2016} M.~Monti and P.~R.~ten Wolde, The accuracy of telling time via oscillatory signals, Phys.\ Biol.\ (2016), arXiv:1601.03559.
+\bibitem{Monti2018} M.~Monti, D.~K.~Lubensky and P.~R.~ten Wolde, Robustness of clocks to input noise, Phys.\ Rev.\ Lett.\ \textbf{121}, 078101 (2018).
+\bibitem{EspositoVdB2010} M.~Esposito and C.~Van den Broeck, Three faces of the second law. I. Master equation formulation, Phys.\ Rev.\ E \textbf{82}, 011143 (2010).
+\bibitem{Roldan2015} \'E.~Rold\'an, I.~Neri, M.~D\"orpinghaus, H.~Meyr and F.~J\"ulicher, Decision making in the arrow of time, Phys.\ Rev.\ Lett.\ \textbf{115}, 250602 (2015).
+\end{thebibliography}
+\end{document}

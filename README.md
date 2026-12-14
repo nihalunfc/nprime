@@ -130,7 +130,7 @@ All papers are open-access preprints on Zenodo (CC BY 4.0), author Nihal Vellara
 
 - [How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes](docs/paper/quantity-of-time/) (v1.5). DOI: [10.5281/zenodo.24982418](https://doi.org/10.5281/zenodo.24982418)
 - [Does motion make time, or does time make motion? Order, duration and direction without a clock, the relativity of entropy, density versus order, and what survives at the Big Bang](docs/paper/origin-of-time/) (v2.1). DOI: [10.5281/zenodo.24982400](https://doi.org/10.5281/zenodo.24982400)
-- [When is something emergent? One nat beyond the parts](docs/paper/emergence-theory/) (v2.1; v2.0 on Zenodo). DOI: [10.5281/zenodo.24982327](https://doi.org/10.5281/zenodo.24982327)
+- [When is something emergent? One nat beyond the parts](docs/paper/emergence-theory/) (v2.3). DOI: [10.5281/zenodo.25178189](https://doi.org/10.5281/zenodo.25178189)
 - [Entropy-based time in a minimal cavity universe](docs/paper/entropic-time/) (v1.2). DOI: [10.5281/zenodo.24951172](https://doi.org/10.5281/zenodo.24951172)
 - [Where formulas for the primes fail](docs/paper/synthesis/) (v1.2). DOI: [10.5281/zenodo.24951174](https://doi.org/10.5281/zenodo.24951174)
 - [The entropy deficit of prime gaps](docs/paper/gap-entropy/) (v1.0). DOI: [10.5281/zenodo.24951176](https://doi.org/10.5281/zenodo.24951176)
@@ -165,6 +165,15 @@ All papers are open-access preprints on Zenodo (CC BY 4.0), author Nihal Vellara
 - [Phase transitions in random constraint satisfaction](docs/paper/p-vs-np/) (v1.2). DOI: [10.5281/zenodo.24982406](https://doi.org/10.5281/zenodo.24982406)
 - [Ranking intermittency models with a dissipation-range bridge test](docs/paper/turbulence/) (v1.2). DOI: [10.5281/zenodo.24982426](https://doi.org/10.5281/zenodo.24982426)
 - [When does viscosity stop a model blow-up? A scale-exponent test on the Constantin–Lax–Majda family, the Hou–Luo wall model and the Taylor–Green vortex](docs/paper/navier-stokes/) (v1.3). DOI: [10.5281/zenodo.24982390](https://doi.org/10.5281/zenodo.24982390)
+- [Does the arrow of time emerge in stages? One entropy budget from molecules to organisms](docs/paper/arrow-stages/) (v1.0). DOI: [10.5281/zenodo.25178119](https://doi.org/10.5281/zenodo.25178119)
+- [Irreversible but poor in instants: the brain's count of distinguishable moments](docs/paper/time-dissipation/) (v1.0). DOI: [10.5281/zenodo.25178133](https://doi.org/10.5281/zenodo.25178133)
+- [How much time do physical clocks hold, and what does it cost?](docs/paper/physical-clocks/) (v0.1). DOI: [10.5281/zenodo.25178139](https://doi.org/10.5281/zenodo.25178139)
+- [How many instants does a pulsar tell apart?](docs/paper/pulsar-clock/) (v1.0). DOI: [10.5281/zenodo.25178148](https://doi.org/10.5281/zenodo.25178148)
+- [Do living clocks forget days?](docs/paper/living-clocks/) (v1.0). DOI: [10.5281/zenodo.25178154](https://doi.org/10.5281/zenodo.25178154)
+- [How much time does an ice sheet keep?](docs/paper/ice-time/) (v1.0). DOI: [10.5281/zenodo.25178162](https://doi.org/10.5281/zenodo.25178162)
+- [Is the monsoon emergent, and when does a town become a city?](docs/paper/monsoon-city/) (v1.0). DOI: [10.5281/zenodo.25178166](https://doi.org/10.5281/zenodo.25178166)
+- [Altermagnets as emergent clocks](docs/paper/altermagnet-clocks/) (v0.1). DOI: [10.5281/zenodo.25178177](https://doi.org/10.5281/zenodo.25178177)
+- [Negative and null results from the N Prime study: a register of failed predictions, empty searches and unsupported hypotheses](https://nihalsulaiman.com/n-prime/negative-results/) (v1.1). DOI: [10.5281/zenodo.25178186](https://doi.org/10.5281/zenodo.25178186)
 
 ## Phase 1 results
 

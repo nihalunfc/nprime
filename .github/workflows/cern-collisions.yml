@@ -1,0 +1,18 @@
+name: cern-collisions
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  ce1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev] matplotlib particle uproot sympy
+      - run: pytest -q tests/test_cern_collisions.py
+      - name: Study CE1, open-table parts (HEPData + PDG; the ALICE/LHCb event parts need the CERN Open Data downloads)
+        run: nprime cern --out /tmp/ce1 --figs /tmp/ce1/figs
