@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\title{Central control and local rules in real markets\\[4pt]\large Currency pegs, stablecoins and proof-of-work difficulty as natural experiments,\\with a pre-registered scorecard}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (Draft v1.0)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Markets offer natural experiments in which the same kind of price is steered either by a central controller or by many local actors. I compare the two on public daily data: 55 years of US Federal Reserve exchange rates (11 currency pegs that ended, 9 free floats, 7 managed currencies), three dollar stablecoins (two backed by an issuer, one by an on-chain protocol), and the block rates of four proof-of-work chains whose difficulty is set by a local rule. Sixteen predictions were registered before the analysis; six passed. Central control stores adjustment and releases it at once: when a peg ended under pressure, the move over the next 20 trading days was 1.1 to 6.5 times the 99th percentile of free-float moves in 8 of 11 cases, and over a peg's life the top 1\% of days carried 58\% of the variance against 16\% for floats. The controller pays off when the shock is common to everyone: after the 2008 and 2020 shocks, managed currencies had smaller volatility peaks and recovered faster (10 against 43 and 16 against 19 trading days), the opposite of the registered prediction. The protocol-backed stablecoin is 4 to 11 times looser on an average day and took the whole of its issuer-backed collateral's 2023 depeg, but its episodes did not last longer. Bitcoin's difficulty rule restored the block rate 12 days after the 2021 mining relocation cut it by 41\%. A registered test of the rule's memory failed because Poisson counting noise is half the daily variance; with that noise removed (post hoc) the memory is 14.6 days for Bitcoin and 3.2 days for Litecoin, against rule windows of 14 and 3.5 days. Under both estimators, managed currencies share less collective information than free floats. The one-nat threshold and the time-count prediction were not supported.
+\end{abstract}
+
+\section{Question}
+A central controller collects information, decides and acts for everyone. A decentralised system lets each part act on what it sees. Hayek argued that prices let a market use knowledge that no centre holds~\cite{Hayek1945}; the speculative-attack literature showed how a controlled price can hold and then fail at once~\cite{Krugman1979,Obstfeld1986}; and many countries that say they float in fact manage their rates~\cite{CalvoReinhart2002,IRR2019}. A companion model study (the DEAD model, Draft v1.0 on the author's site) found that in simulated agents a hub loses to local rules because its messages are slow, and wins only when the change is mostly global. Here the same comparison is made on real price data, with four measured quantities: the size of the adjustment when control ends, recovery after shocks, collective information above shuffled parts (the one-nat test of the emergence studies), and the time count of the recovery path.
+
+\section{Data and pre-registration}
+\begin{itemize}
+\item \textbf{Exchange rates}: US Federal Reserve H.10 daily rates, 1971--2026, 22 currencies, from the \texttt{datasets/exchange-rates} mirror on GitHub. Every series is expressed as the log USD price of the currency.
+\item \textbf{Crypto}: Coin Metrics community daily data (\texttt{coinmetrics/data} on GitHub): \texttt{PriceUSD} for BTC, ETH, LTC, XRP, DOGE, BCH, XMR, USDT, USDC, DAI, and \texttt{BlkCnt} for BTC, LTC, DOGE, BCH.
+\end{itemize}
+The predictions, thresholds, episode dates and estimators were committed to the public repository before any analysis code ran (\texttt{docs/research/MARKETS\_PREREG.md}). Two implementation details were settled after the commit and are disclosed: the mirror quotes the euro as euros per dollar, so it is inverted before the registered orientation rule is applied; and an off-by-one in the episode length was fixed after a unit test caught it (it shortens every stablecoin episode by one day and changes no verdict).
+
+\section{Pegs against floats}
+Table~\ref{tab:pegs} lists the eleven declared pegs. $J$ is the largest absolute cumulative log move within 20 trading days after the last controlled close. The pooled 99th percentile of 20-day absolute moves of the free-float panel (AUD, CAD, JPY, NZD, EUR, and GBP, SEK, NOK, CHF while floating, 1993--2026) is $8.4\%$.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+peg & $J$ (\%) & $J/q_{99}$ & SD in control (\%) & float SD (\%) & top-1\% share\\\midrule
+MXN 1994 & 51.5 & 6.11 & 0.456 & 0.475 & 0.56\\
+THB 1997 & 27.4 & 3.25 & 0.376 & 0.577 & 0.58\\
+KRW 1997 & 54.5 & 6.46 & 0.210 & 0.587 & 0.77\\
+BRL 1999 & 53.6 & 6.36 & 0.233 & 0.610 & 0.67\\
+MYR 2005 & 1.4 & 0.17 & 0.017 & 0.675 & 0.63\\
+CNY 2005 & 2.2 & 0.26 & 0.034 & 0.641 & 0.87\\
+CNY 2015 & 3.2 & 0.38 & 0.112 & 0.709 & 0.34\\
+EUR/CHF 2015 & 20.6 & 2.44 & 0.211 & 0.617 & 0.79\\
+GBP 1992 & 10.2 & 1.21 & 0.741 & 0.461 & 0.13\\
+SEK 1992 & 12.2 & 1.45 & 0.843 & 0.429 & 0.19\\
+NOK 1992 & 9.2 & 1.10 & 0.822 & 0.521 & 0.18\\\bottomrule
+\end{tabular}
+\caption{Pegs that ended. Float SD is the median daily SD of currencies floating over the same dates. Top-1\% share: share of the sum of squared daily returns carried by the largest 1\% of days, over the controlled period plus 250 trading days.}\label{tab:pegs}
+\end{table}
+
+\paragraph{F1 passed (8 of 11).} Every exit forced by the market exceeded the float threshold; the three exits chosen by the controller (MYR and CNY 2005, CNY 2015) did not.
+\paragraph{F2 passed.} The median top-1\% share is $0.58$ for peg lifecycles against $0.16$ for float windows of matched lengths (707 windows), a ratio of $3.7$.
+\paragraph{F3 failed (3 of 11).} Control held the dollar rate below a third of float volatility only for MYR and CNY. KRW, CHF and BRL came close (0.34--0.38). The 1990--92 European pegs were pegs to the ECU, so against the dollar they moved like floats; the registered test measured them on the wrong axis.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figs/mk1_pegs.pdf}
+\caption{Left: the move from the last controlled close around five forced exits. Right: share of variance in the top 1\% of days for each peg lifecycle; the blue line is the median for free floats.}\label{fig:pegs}
+\end{figure}
+
+\paragraph{F4 failed: the controller wins a common shock.} For each currency, 20-day realised volatility was compared with its median over the 250 days before the shock; the half-life is the number of trading days from the peak until log volatility has fallen half-way back. After Lehman (15 September 2008) the managed group's median half-life was 10 days against 43 for the floats, with a smaller peak (2.9 against 3.5 times the pre-shock level). After 9 March 2020 it was 16 against 19 days (peaks 2.2 against 3.8). The registered prediction (floats no slower) failed at both shocks (Fig.~\ref{fig:shocks}). This matches the simulated result that a hub beats local rules when the change is mostly global: in a global shock, one actor with reserves can absorb what each local actor would have to find on its own.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figs/mk1_shocks.pdf}
+\caption{Volatility peak against half-life after the 2008 and 2020 shocks. Blue: free floats; orange: managed currencies.}\label{fig:shocks}
+\end{figure}
+
+\section{Issuer-backed and protocol-backed stablecoins}
+USDT and USDC are redeemed by a company; DAI is minted against collateral by an on-chain protocol with no issuer, though from 2020 much of its collateral was USDC. Let $d_t=\ln(\text{price})$ over 20 November 2019 to May 2026 (2,377 days).
+\begin{itemize}
+\item \textbf{S1 passed.} Mean $|d|$: DAI $0.200\%$, USDT $0.054\%$, USDC $0.018\%$.
+\item \textbf{S2 passed.} In the SVB weekend (10--14 March 2023) USDC reached $2.98\%$ below par and DAI $3.36\%$: the protocol took the whole depeg of its collateral. Decentralised rules do not decentralise a shared input.
+\item \textbf{S3 failed.} Episodes ($|d|>1\%$ until three days below $0.25\%$): DAI 2, 2, 1 and 278 days (the long 2020 premium); USDT 7; USDC 2. DAI's median is 2 days against 4.5.
+\item \textbf{S4 failed narrowly.} On Black Thursday (12--14 March 2020) DAI went to $+6.4\%$ and USDC stayed within $0.68\%$, but USDT reached $1.02\%$.
+\end{itemize}
+The 2025 DAI episodes come after most DAI had migrated to a successor token, so thinner trading may account for part of them.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figs/mk1_stable.pdf}
+\caption{Daily deviation from \$1 of the three stablecoins.}\label{fig:stable}
+\end{figure}
+
+\section{A local rule: proof-of-work difficulty}
+In proof-of-work chains, no one sets the block rate. Each node applies the same rule to the chain it sees: Bitcoin and Litecoin retarget every 2016 blocks (14 and 3.5 days), Bitcoin Cash since November 2020 adjusts every block with a two-day half-life, and Dogecoin retargets every block~\cite{Nakamoto2008,Kraft2016}. Let $b_t=\ln(\text{blocks}/\text{target})$.
+\paragraph{B3 passed.} When mining left China in 2021, Bitcoin's 7-day mean block count fell to 85.6 per day on 2 July 2021, 41\% below target; it was back within 5\% of 144 twelve days later, after the next retarget (Fig.~\ref{fig:blocks}).
+\paragraph{B1 and B2 failed.} The registered AR(1) e-folding times of daily $b_t$ are BTC 1.40, LTC 1.51, DOGE 2.24 and BCH 0.43 days: neither the order nor the ranges came out. The cause is counting noise. A day with $n$ expected blocks has Poisson variance $\approx1/n$ in $\ln n$, which is $0.0067$ of Bitcoin's total $0.0141$.
+\paragraph{Post hoc: memory equals the rule window.} Removing the Poisson variance from the lag-0 term gives a corrected lag-1 coefficient and memories of $14.6$ days for Bitcoin and $3.2$ days for Litecoin, against windows of 14 and 3.5 days; weekly means give $15.4$ and $3.7$ days. Bitcoin Cash's corrected memory is $0.6$ days. Dogecoin's daily counts are sub-Poissonian (variance $0.00013$ against $0.00073$), as expected when every block corrects the last one; its weekly means drift slowly (memory 88 days). These numbers were not registered.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figs/mk1_blocks.pdf}
+\caption{Left: Bitcoin's daily block count through the 2021 relocation. Right (post hoc): noise-corrected memory of the block-rate deviation against the rule's adjustment window.}\label{fig:blocks}
+\end{figure}
+
+\section{Collective information}
+For a basket of standardised daily returns in a 250-day window, the collective information $C$ is the KL divergence between the distribution of the basket sum and that of the same sum after independent circular shifts of each member, minus the shift-only floor; the Gaussian grade is $\tfrac12(R-1-\ln R)$ with $R$ the variance ratio. One nat is the threshold used in the emergence studies.
+\begin{itemize}
+\item \textbf{C1 failed.} Float basket: $C\ge1$ in 17\% of 24 windows (Gaussian grade: 71\%).
+\item \textbf{C2 failed.} Crypto basket from 2018: 0 of 12 windows with the plug-in estimator, 67\% with the Gaussian grade; 2015--16 below one nat under both.
+\item \textbf{C3 passed.} Managed currencies carry less collective information than seven floats in 85\% of 2010--2026 windows (Gaussian 92\%).
+\item \textbf{C4 failed.} The windows holding the 2008 and 2020 shocks (0.44, 0.25) sit below the median (0.72).
+\end{itemize}
+Daily returns are heavy-tailed~\cite{Cont2001}, and a 12-bin histogram over the full range puts most of the mass in a few central bins, so the plug-in estimator reads low. The failures of C1 and C2 are partly estimator failures; C3 holds under both. Crisis correlation, often reported for equities~\cite{LonginSolnik2001}, did not raise the window-level value here.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figs/mk1_collective.pdf}
+\caption{Left: collective information of the float and crypto baskets (solid: registered plug-in; dashed: Gaussian grade); red line one nat. Right: seven floats against seven managed currencies.}\label{fig:coll}
+\end{figure}
+
+\section{Time count of a recovery}
+For 36 shock episodes (11 peg exits, 18 float responses to the two common shocks, 6 stablecoin episodes, Bitcoin 2021), the 120 days after the shock were cut into six 20-day blocks and the block was decoded from four daily features by cross-validated linear discriminant analysis; $\ln N_T$ is the decoded mutual information minus its permutation mean. \textbf{T1 failed}: Spearman's $\rho$ between recovery length and $\ln N_T$ is $-0.13$ ($p=0.45$). Within floats it is $+0.29$ ($n=18$), within pegs $-0.34$ ($n=11$), neither significant.
+
+\section{Scorecard and reading}
+\begin{table}[h]\centering\small
+\begin{tabular}{llc}\toprule
+test & short form & verdict\\\midrule
+F1 & forced exits jump beyond float tails & pass\\
+F2 & control concentrates variance ($\ge2\times$) & pass\\
+F3 & control buys calm against USD & fail\\
+F4 & floats recover no slower after common shocks & fail\\
+S1 & protocol coin looser & pass\\
+S2 & contagion through collateral & pass\\
+S3 & protocol episodes longer & fail\\
+S4 & Black Thursday pattern & fail\\
+B1, B2 & raw AR(1) memory order and ranges & fail, fail\\
+B3 & 2021 recovery within 45 days & pass\\
+C1, C2 & one nat in float and crypto baskets & fail, fail\\
+C3 & control lowers collective information & pass\\
+C4 & crisis windows above median & fail\\
+T1 & longer recovery, more instants & fail\\\bottomrule
+\end{tabular}
+\caption{Six of sixteen registered predictions passed.}
+\end{table}
+Three findings hold up. A controller turns many small adjustments into a few large ones (F1, F2). A controller with reserves beats local actors when the shock hits everyone (F4, reversed). A controller removes shared movement, so less collective information is left above the shuffled parts (C3). On the decentralised side, a local rule's memory is set by its own window, not by the size of the shock (B3 and the post-hoc correction), and a decentralised system that depends on one shared input inherits that input's failures (S2). The one-nat threshold did not mark market baskets with the registered estimator, and the time count of a recovery did not track its length.
+
+\paragraph{Limits.} Daily data hide intraday events such as exchange outages; minute-level exchange data, routing tables and grid-frequency records were not reachable from the analysis machine. The managed group is a declared list, not a measured regime. All post-hoc results are labelled as such.
+
+\paragraph{Reproducibility.} \texttt{python -m nprime.markets --cache DIR --out DIR} downloads the data from GitHub and rebuilds every number in about five seconds; \texttt{python -m nprime.markets\_figs} rebuilds the figures. Code (MIT) and results JSON are in \url{https://github.com/nihalunfc/nprime}.
+
+\begin{thebibliography}{10}
+\bibitem{Hayek1945} F.~A. Hayek, The use of knowledge in society, \emph{American Economic Review} 35(4), 519--530 (1945).
+\bibitem{Krugman1979} P.~Krugman, A model of balance-of-payments crises, \emph{Journal of Money, Credit and Banking} 11(3), 311--325 (1979).
+\bibitem{Obstfeld1986} M.~Obstfeld, Rational and self-fulfilling balance-of-payments crises, \emph{American Economic Review} 76(1), 72--81 (1986).
+\bibitem{CalvoReinhart2002} G.~A. Calvo and C.~M. Reinhart, Fear of floating, \emph{Quarterly Journal of Economics} 117(2), 379--408 (2002).
+\bibitem{IRR2019} E.~Ilzetzki, C.~M. Reinhart and K.~S. Rogoff, Exchange arrangements entering the twenty-first century: which anchor will hold?, \emph{Quarterly Journal of Economics} 134(2), 599--646 (2019).
+\bibitem{Nakamoto2008} S.~Nakamoto, Bitcoin: a peer-to-peer electronic cash system (2008).
+\bibitem{Kraft2016} D.~Kraft, Difficulty control for blockchain-based consensus systems, \emph{Peer-to-Peer Networking and Applications} 9(2), 397--413 (2016).
+\bibitem{Cont2001} R.~Cont, Empirical properties of asset returns: stylized facts and statistical issues, \emph{Quantitative Finance} 1, 223--236 (2001).
+\bibitem{LonginSolnik2001} F.~Longin and B.~Solnik, Extreme correlation of international equity markets, \emph{Journal of Finance} 56(2), 649--676 (2001).
+\end{thebibliography}
+\end{document}

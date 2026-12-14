@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\input{numbers.tex}
+\title{The primes as a decentralised system\\[4pt]\large Local sieving, global order, the one-nat test and what the gaps remember}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (Draft v1.0)}
+\begin{document}
+\maketitle
+\begin{abstract}
+The sieve of Eratosthenes is a society of local agents: each prime $p$ holds one fixed phase, the class $0\bmod p$, and strikes its own multiples without reading any other agent. I ask whether this decentralised rule makes global order, whether that order is emergent in the one-nat sense (collective information of at least one nat beyond the shuffled parts), where in sieve depth it appears, and how much of the sieve's history an observer can read back from the present gaps. Fifteen predictions were registered before any computation. I follow a window of $\PDW$ integers above $\PDxzero$ through every sieve depth $z$ from $2$ to $\sqrt{x}$. Four findings stand out. (i)~The order is made early and dissolved late. The pair correlations equal the product of independent local factors (the truncated singular series) to within $\PDpairdevz\%$ at every depth and are settled by $z\approx100$; the entropy deficit of the gap law peaks at $z=3$ ($\PDdefmax$ nats) and falls to $\PDdeffinal$ nats for the primes; the clock ratio $e^{-E[S\ln S]}$ falls monotonically from $1$ to $\PDrfinal$, towards the maximum-entropy value $e^{\gamma-1}$. (ii)~The one global effect that no agent makes is the density correction: survivors fall below Mertens' product by exactly Buchstab's $e^{\gamma}\omega(u)$ (worst deviation $\PDmaxdevplain\%$), reaching $\PDfinalratio\approx e^{\gamma}/2$ at depth $\sqrt x$. It comes from the finite range of the integers, a boundary condition. (iii)~In gap coding the primes pass the one-nat test at block length $\PDkstar$ ($C_8=\PDCeightmodsix$ nats), against the registered expectation. The pass is not collective: a single agent ($p=3$) with independent phases, read through differences, already gives $C_8=\PDiideight$ nats (proved), and shuffling that agent's phases leaves $\PDagentshufeight$ nats. The genuine sequential excess is $\PDgenuineeight$ nats, and the residues of the primes themselves carry only $\PDresthirtyfour$ nats over four steps mod 30. (iv)~The present encodes its makers. Every real window is a legal output of the sieve, while $\PDshufillsixteen\%$ of shuffled 16-gap windows are not; each agent's phase is read about 12\% faster than a coupon collector would; a window of 8 gaps already names the striking prime of $\PDFeight$ of the composites, and 512 gaps reach $\PDFfive$, the ceiling set by the 25 agents $q\le97$ that the observer tracks; the share struck by larger agents can return only logarithmically in the window. Coin models (Cramér) and random local agents (Hawkins) make none of this order; Granville's model, which keeps fixed phases for $p\le13$ only, makes all of it. $\PDpassed$ of $\PDtotal$ registered predictions passed. The verdict: the primes are decentralised and self-determining in a strict sense (the present is a legal, readable record of local rules), but their global order is an aggregate of independent agents, not an emergent collective.
+\end{abstract}
+
+\section{Question and model}
+The DEAD model~\cite{dead} describes systems that are Decentralised, Evolving, Adaptive and self-Determining: every part updates from what it can reach locally, no variable reads the whole, and outcomes are fixed by causes and events. The primes are the cleanest case one could ask for. The sieve has no centre: the agent $p$ removes $n$ when $p\mid n$ and $n>p$, and never consults any other agent. Yet the result has famous global regularities: the prime number theorem, the Hardy--Littlewood pair correlations~\cite{HL}, the gap-entropy limit $D$ found by Kerr~\cite{kerr}, the consecutive-prime biases of Lemke Oliver and Soundararajan~\cite{LOS}, and the clock ratio $e^{\gamma-1}$ of the N Prime time count~\cite{flagship}.
+
+\begin{definition}[Sieve depth]
+The state at depth $z$ is the set of $z$-rough integers (no prime factor $\le z$) in a window $[x,x+W)$. At $z=\lfloor\sqrt{x+W}\rfloor$ the survivors are exactly the primes of the window.
+\end{definition}
+The DEAD letters map as follows. \textbf{D}: each agent reads only $n \bmod p$. \textbf{E}: the state evolves in depth $z$, one agent at a time. \textbf{A}: the agents do not adapt (their rule is fixed), so the A of DEAD is absent. \textbf{D} (self-determining): tested below as legality and retrodiction.
+
+\paragraph{Measures.} At each depth: survivor density $\rho_z$ against Mertens' product; the clock ratio $r=\exp(-E[S\ln S])$ with $S=g/\bar g$; pair ratios $R_z(h)=\#\{n,n+h\text{ both survive}\}/(W\rho_z^2)$; the entropy deficit $\Delta$ of the gap law against a geometric law on even gaps with the same mean; and the collective information $C_k=kH_1-H_k$ of $k$ consecutive coded gaps, minus the same quantity for the shuffled sequence (the shuffle null of study G1~\cite{g1}). An observer who sees $k$ consecutive gaps, with no absolute address, reads the phases $p_0\bmod q$ for agents $q\le97$. All code is in \texttt{nprime/primes\_dead.py}; the pre-registration was committed before it ran~\cite{prereg}.
+
+\section{Order across sieve depth}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/pd1_depth.pdf}
+\caption{(a) Survivor density over Mertens' product against $u=\ln x/\ln z$, with Buchstab's $e^{\gamma}\omega(u)$. (b) The clock ratio falls monotonically with depth towards $e^{\gamma-1}$. (c) The gap-law deficit is made by the first agents and dissolved by the rest; the dotted line is Kerr's limit $D$.}\label{fig:depth}\end{figure}
+
+\paragraph{Pair order is a product of local agents.}
+\begin{proposition}\label{prop:crt}
+Over a full period $P=\prod_{p\le z}p$, the number of $n$ with $n$ and $n+h$ both $z$-rough is $P\prod_{p\le z}(1-\nu_h(p)/p)$, $\nu_h(p)=1$ if $p\mid h$ and $2$ otherwise. Hence $R_z(h)=S_z(h)=\prod_{p\le z}(1-\nu_h(p)/p)(1-1/p)^{-2}$.
+\end{proposition}
+\emph{Proof.} By the Chinese remainder theorem the residues of $n$ modulo distinct primes are independent and uniform over a period, and agent $p$ forbids $\nu_h(p)$ residues. $\square$
+
+The measured pair ratios follow $S_z(h)$ within $\PDpairdevz\%$ for every $h\in\{2,4,6,12,30,210\}$ and every depth, also where the window is shorter than a period, and the primes match Hardy--Littlewood within $\PDpairdevHL\%$ (Fig.~\ref{fig:pairs}). Since $S_z(h)/S(h)=\prod_{p>z,\,p\nmid h}(1-(p-1)^{-2})=1-O(1/(z\ln z))$, the pair order is settled by $z\approx100$. Each further agent changes the pair order by $O(p^{-2})$ but the density by $O(p^{-1})$: late agents thin the primes without ordering them.
+
+\paragraph{The gap law and the clock.} The deficit of the gap law is largest at $z=3$ ($\PDdefmax$ nats, gaps $2,4$ alternating) and decreases at every later depth to $\PDdeffinal$ nats for the primes near $\PDxzero$, on its way to Kerr's $D=0.0696$~\cite{kerr,gapentropy}. The clock ratio decreases monotonically from $1$ (all gaps equal) to $\PDrfinal$, never below $e^{\gamma-1}=0.6558$, the value of a maximum-entropy clock~\cite{optclock}. In the language of the DEAD model, local agents drive the state towards maximum entropy under the constraints they impose; order is what the first few constraints leave.
+
+\paragraph{The one global correction is a boundary effect.} The survivor density agrees with Mertens' product exactly while the window is long against the period, then falls below it, following $e^{\gamma}\omega(u)$ with $\omega$ Buchstab's function~\cite{buchstab} (worst deviation $\PDmaxdevplain\%$, first deviation above 1\% at $u=\PDfirstu$). At depth $\sqrt x$ the ratio is $\PDfinalratio$, the classic $e^{\gamma}/2=0.8905$~\cite{granville95}. No agent makes this: every agent removes exactly the fraction $1/p$ of its residues. It arises because integers below $x$ cannot carry many large prime factors, a constraint from the finite range of the integers (the origin at $0$ and the height $x$), not from any rule. The registered formula included a derivative term $\omega'(u)/\ln z$ that is an artefact of differentiating $x\omega(u)/\ln z$; with it the worst deviation is $\PDmaxdevreg\%$ and S1 is scored a miss.
+
+\section{The one-nat test}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/pd2_onenat.pdf}
+\caption{Collective information $C_k$ beyond the shuffle null. (a) Gaps coded mod 6; (b) gaps coded by size tercile (colour runs from $z=3$ to $\sqrt x$). (c) For the primes: real gap classes, the same with agent 3's phases shuffled, the exact formula of Proposition~\ref{prop:diff}, and the residues of the primes themselves.}\label{fig:onenat}\end{figure}
+
+Coded by size, the gaps of the primes are close to independent: $C_8=\PDCeightter$ nats. Coded mod 6, they pass one nat at block length $\PDkstar$ and reach $C_8=\PDCeightmodsix$ nats. The registered prediction (S5b) said they would fail; it missed. But the source of the pass is simple.
+\begin{proposition}\label{prop:diff}
+Let $r_1,r_2,\dots$ be independent and uniform on $\{1,2\}$ (the phase of agent 3 at consecutive survivors) and $d_i=r_{i+1}-r_i\bmod 3$. Then $C_k=kH(d_1)-H(d_1,\dots,d_k)=(k/2-1+2^{-k})\ln 2$, which first exceeds one nat at $k=5$.
+\end{proposition}
+\emph{Proof.} $d_i=0$ with probability $1/2$ and $1,2$ with $1/4$ each, so $H(d_1)=\tfrac32\ln2$. The block $(d_1,\dots,d_k)$ determines $(r_1,\dots,r_{k+1})$ unless every $d_i=0$, which has probability $2^{-k}$ and leaves one bit, so $H_k=(k+1-2^{-k})\ln2$. $\square$
+
+Differencing manufactures collective information: the parts (gaps) are functions of shared neighbours (phases), and the shuffle null destroys a dependence that no collective made. With agent 3's phases shuffled before differencing, the primes' $C_8$ falls to $\PDagentshufeight$ nats, matching the formula's $\PDiideight$. The genuine sequential excess is $C_8^{\rm real}-C_8^{\rm agent\ shuffled}=\PDgenuineeight$ nats, the consecutive-prime bias~\cite{LOS}; it was $0.292$ nats near $10^9$, so it shrinks with height, as that bias does. In the agents' own coordinates, the residues of consecutive primes carry $\PDresmodsixeight$ nats over eight steps mod 6 and $\PDresthirtyfour$ nats over four steps mod 30. Against the right null the primes fail the one-nat test at these block lengths. This is a lesson for the test itself: the null must shuffle the independent units, not quantities derived from shared neighbours.
+
+\section{Retrodiction: reading the sieve from its present}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/pd4_retro.pdf}
+\caption{(a) Share of 16-gap to 512-gap windows that pin each agent's phase. (b) Median window needed, against a coupon collector. (c) Share of composites whose least prime factor (the agent that struck them) is fixed by the prime positions alone.}\label{fig:retro}\end{figure}
+
+\begin{proposition}[legality]
+For a window of consecutive primes above $Q$ and any prime $q\le Q$, the true phase $p_0\bmod q$ is never excluded by the offsets $s_i$, since $p_0+s_i$ is prime. A window in which some $q$ admits no phase cannot come from the sieve.
+\end{proposition}
+All real windows were legal; shuffled gap sequences were illegal in $\PDshufillfour\%$ of 4-gap windows and $\PDshufillsixteen\%$ of 16-gap windows. Each prime $p_0+s_i$ removes the candidate phase $-s_i\bmod q$, so pinning agent $q$ is a coupon-collector problem over $q-2$ wrong phases. The primes pin every phase faster than independent offsets would (ratios $\PDpinmin$--$\PDpinmax$, Fig.~\ref{fig:retro}b), because consecutive primes avoid repeating residues. The horizon $q^*(k)$, the largest agent up to which every phase is pinned in half the windows, is $\PDqstarsixtyfour$ at $k=64$ and $\PDqstarfive$ at $k=512$, within a factor 1.5 of $k/\ln k$.
+
+The history of the sieve is the record of which agent struck each composite. A window of only 8 gaps fixes it for $\PDFeight$ of the composites, because agents 2, 3 and 5 strike most numbers and are read first; 512 gaps fix it for $\PDFfive$, which is the ceiling $(1-\prod_{p\le97}(1-1/p))/(1-1/\ln x)=0.913$ for an observer who tracks the agents $q\le97$: within that set, essentially the whole history is read back. Beyond it the history returns only logarithmically: the share of numbers whose least prime factor exceeds $q$ is $\prod_{p\le q}(1-1/p)\sim e^{-\gamma}/\ln q$, and $q^*$ grows like $k/\ln k$. The registered closed form underestimated $F$ by up to $\PDFgap$ (it ignored composites fixed by partly pinned agents), and R4 is scored a miss. Compared with the reversible cellular automata of the DEAD model, where the past is read inside a light cone that grows linearly with the window~\cite{dead}, the sieve's memory of its large agents is long but faint.
+
+\section{Which models make the order}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figs/pd5_models.pdf}
+\caption{Models near $10^7$ (three seeds): consecutive-gap information mod 6, illegal windows, clock ratio.}\label{fig:models}\end{figure}
+Near $10^7$, the consecutive-gap information mod 6 is $\PDMIprimes$ nats for the primes and $\PDMIgran$ for Granville's model~\cite{granville95}, which keeps fixed phases only for $p\le13$ and then flips coins. Cramér's coins give $\PDMIcramer$ and Hawkins' random sieve~\cite{hawkins}, whose agents strike at random places, gives $\PDMIhawk$, both null. Only the fixed-phase models produce legal windows. The order of the primes is therefore made by a handful of small agents with fixed phases; agents that are local but strike at random make none of it.
+
+\begin{figure}[t]\centering\includegraphics[width=.8\linewidth]{figs/pd3_pairs.pdf}
+\caption{(a) Pair ratios across depth (dots) and the truncated singular series (dotted). (b) Convergence of $S_z(h)$ to the Hardy--Littlewood $S(h)$.}\label{fig:pairs}\end{figure}
+
+\section{Registered predictions}
+\begin{table}[h]\centering\small
+\input{predictions.tex}
+\caption{The fifteen registered predictions. Misses are kept as registered.}\end{table}
+
+\section{Verdict and limits}
+In DEAD terms the primes are \textbf{decentralised} by construction and \textbf{self-determining} in a strict sense: every present is a legal output of the local rules and names its makers, small agents first. They \textbf{evolve} in sieve depth, but not towards order: the first agents make the order and later ones dissolve it towards maximum entropy, and the one global correction ($e^{\gamma}/2$) is set by a boundary, not by an agent. They do not \textbf{adapt}. The global order of the primes is an aggregate of independent agents (Proposition~\ref{prop:crt}), and against a null that shuffles the agents it does not pass one nat at short block lengths. Limits: one window height ($10^{12}$, with a $10^9$ check); block lengths up to 8; the observer uses only prime positions, not the fact that every composite must be struck; the retrodiction horizon is capped at $q\le97$.
+
+\paragraph{Prior work.} Mertens' theorem, Buchstab's function~\cite{buchstab}, the Hardy--Littlewood conjectures~\cite{HL}, Granville's model and the $e^{\gamma}/2$ discrepancy~\cite{granville95}, Hawkins' random sieve~\cite{hawkins}, Lemke Oliver and Soundararajan's consecutive-prime biases~\cite{LOS}, and the gap-entropy constant $D$ first found by J.~C.~Kerr~\cite{kerr}. New here: the depth-resolved account, the differencing result for the one-nat test, and the retrodiction measures.
+
+\paragraph{Acknowledgement.} Code, computations and drafting were done with the assistance of Claude (Anthropic); the author is responsible for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{dead} N.~V.~Sulaiman, \emph{The DEAD model: decentralised, evolving, adaptive, self-determining dynamics}, N~Prime draft (2026), \url{https://nihalsulaiman.com/n-prime/dead-model/}.
+\bibitem{g1} N.~V.~Sulaiman, \emph{When is something emergent?}, Zenodo (2026), doi:10.5281/zenodo.24982327.
+\bibitem{flagship} N.~V.~Sulaiman, \emph{How much time is there?}, Zenodo (2026), doi:10.5281/zenodo.25179639.
+\bibitem{optclock} N.~V.~Sulaiman, \emph{Are the primes the optimal clock?}, section of~\cite{flagship}.
+\bibitem{gapentropy} N.~V.~Sulaiman, \emph{The prime-gap entropy deficit}, Zenodo (2026), doi:10.5281/zenodo.24951176.
+\bibitem{kerr} J.~C.~Kerr, \emph{The entropy deficit of prime gaps}, Zenodo (2026), doi:10.5281/zenodo.24866487.
+\bibitem{HL} G.~H.~Hardy and J.~E.~Littlewood, Acta Math.\ \textbf{44}, 1--70 (1923).
+\bibitem{LOS} R.~J.~Lemke Oliver and K.~Soundararajan, PNAS \textbf{113}, E4446 (2016).
+\bibitem{buchstab} A.~A.~Buchstab, Rec.\ Math.\ (Mat.\ Sbornik) \textbf{2}, 1239--1246 (1937).
+\bibitem{granville95} A.~Granville, Scand.\ Actuarial J.\ \textbf{1995}, 12--28 (1995).
+\bibitem{hawkins} D.~Hawkins, Math.\ Mag.\ \textbf{31}, 1--3 (1958).
+\bibitem{prereg} Pre-registration, \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/PRIMES_DEAD_PREREG.md}.
+\end{thebibliography}
+\end{document}

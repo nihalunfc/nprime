@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,graphicx,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\NT}{N_T}
+\title{Does steady dissipation buy time?\\[4pt]\large A pre-registered test of the relaxation price on graded brain states\\in 151 sleeping people and 11 sedated pigs}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (v1.0)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a Markov system with bounded memory, the number of instants its state can tell apart obeys $\ln\NT\le D(p_0\Vert\pi)$: instants are paid for by relaxation (non-adiabatic entropy), not by steady (housekeeping) dissipation~\cite{Sulaiman2026tc,EspositoVdB2010}. An earlier pre-registered brain test could not separate the two, because between wake and sleep they changed together. Here the test is repeated on data with many graded states per subject: OpenNeuro ds003380 (11 pigs, ECoG and thalamus under isoflurane, fentanyl, propofol at two depths, gradual ischemia and recovery) and the PhysioNet HMC sleep database (151 people, stages W, N1, N2, N3, R), 3,313 windows of 300\,s in all. A registered guard confirmed that slow drift and steady irreversibility are no longer collinear ($|r|\le0.16$). Slow drift moved with the count in 149 of 151 sleepers and 9 of 11 pigs (coefficients $+0.57$ and $+0.50$). No irreversibility measure, at any time scale, ever had an interval above zero. The registered primary coefficient passed in sleep ($-0.003\,[-0.030,+0.025]$) and failed in pigs ($[-0.20,+0.18]$, too wide), so the registered verdict is \emph{inconclusive}. A check after scoring found that the registered primary estimator is unreliable on EEG (split-half $r\approx0$). The reliable fast-scale estimator, registered as a secondary, moved \emph{against} the count, significantly in sleep ($-0.077\,[-0.112,-0.043]$), as the theory predicts.
+\end{abstract}
+
+\section{The question}
+The quantity of time of a history is $\NT=e^{I(t;X_t)}$, the number of instants its state can tell apart~\cite{Sulaiman2026q,MontiTenWolde2016}. For a Markov chain with stationary law $\pi$, $\ln\NT\le\frac1m\sum_tD(p_t\Vert\pi)\le D(p_0\Vert\pi)$~\cite{Sulaiman2026tc}. The right side is the non-adiabatic entropy still to be produced~\cite{EspositoVdB2010}. Housekeeping entropy, which keeps cycles and rhythms running, does not enter: a system with bounded memory gains no instants from it. Inside a brain this predicts that the count follows slow, non-stationary change (drift) and not steady irreversibility.
+
+Study TC~\cite{Sulaiman2026tc} tested this in 49 mouse recordings. Steady irreversibility never moved with the count, but the registered verdict was inconclusive: with only wake and NREM, drift and steady irreversibility changed together. Graded states (sleep depth, depth of sedation) let the two vary independently.
+
+\section{Design}
+The registration, with two amendments for file layout and estimator failures, was committed before any statistic was computed (\texttt{docs/research/TIME\_GRADED\_PREREG.md}).
+
+\textbf{Data.} OpenNeuro ds003380~\cite{Frasch2021}: 11 juvenile pigs, nine ECoG and two thalamic channels (reticular, laterodorsal), about 300\,s per state at 2000\,Hz, up to 12 states (95 windows). PhysioNet HMC sleep staging~\cite{Alvarez2021,Goldberger2000}: 154 human polysomnograms, four EEG derivations at 256\,Hz, AASM stages; 151 usable (three had a flat channel), at most six 300\,s windows per stage per night (3,218 windows). Neither set was analysed before in this project.
+
+\textbf{Measures} (per 300\,s window, signals at 128\,Hz). Features are log band powers per channel in 0.5\,s windows. The count $\ln\NT$ is the permutation-corrected decoder information about which 5\,s block of a 60\,s stretch a feature vector belongs to, averaged over five stretches. Slow drift $D_{30}$ is the share of the variance of the top five components carried by 30\,s block means, above a shuffled null. Steady irreversibility $S$ is a cross-validated Gaussian time-asymmetry estimate on those components at 0.5\,s. Fast irreversibility $F$ is the same estimate on the raw signal at 64\,Hz. Power is log broadband power.
+
+\textbf{Tests.} Inside each subject every measure is rank-standardised; regressions are pooled, with 10{,}000 bootstrap resamples of subjects. G0 (guard): $|r(D_{30},S)|\le0.7$. G1 (primary): upper 95\% end of the $S$ coefficient (model $D_{30}+S$) below $+0.10$. G2: $D_{30}$ coefficient above 0. G3: upper end of the $F$ coefficient (model $D_{30}+F$) below $+0.10$. Supported if G0 and G1 pass in both sets; contradicted if any $S$ interval lies wholly above 0.
+
+\section{Results}
+\begin{table}[h]\centering\small
+\begin{tabular}{lcc}\toprule
+Test & Pigs (11; 95 windows) & Sleep (151; 3,218 windows)\\\midrule
+G0 guard $r(D_{30},S)$ & \textbf{pass} $-0.16$ & \textbf{pass} $-0.09$\\
+G1 steady, upper end $<0.10$ & fail $-0.009\,[-0.196,+0.184]$ & \textbf{pass} $-0.003\,[-0.030,+0.025]$\\
+G2 drift $>0$ & \textbf{pass} $+0.50\,[+0.27,+0.67]$ & \textbf{pass} $+0.57\,[+0.54,+0.60]$\\
+G3 fast, upper end $<0.10$ & \textbf{pass} $-0.094\,[-0.282,+0.078]$ & \textbf{pass} $-0.077\,[-0.112,-0.043]$\\
+G4 power (with $D_{30}$, $S$) & $-0.24\,[-0.42,-0.07]$ & $+0.08\,[+0.06,+0.11]$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{figs/tg_main.pdf}
+\caption{(a) Medians per sleep stage over 151 nights: the count falls with depth, and drift falls with it in the same order; steady irreversibility peaks in N2. (b) Coefficients on $\ln\NT$ with 95\% intervals; dashed line, the registered bar.}
+\end{figure}
+
+\textbf{Verdict.} Under the registered rule, \emph{inconclusive}: G1 passed in sleep and failed in pigs, where eleven animals give an interval $\pm0.19$ wide. There is no contradiction. With graded states the guard passed in both sets, so the problem that stopped TC is gone.
+
+\textbf{Graded depth.} Median $\ln\NT$ falls W $0.132$, N1 $0.070$, N2 $0.052$, N3 $0.017$ (REM $0.052$), and $D_{30}$ falls W $0.155$, N1 $0.077$, N2 $0.032$, N3 $0.014$. In pigs the deepest steady states hold almost nothing (fentanyl $0.001$, moderate propofol $-0.008$ to $0.006$), while gradual ischemia, a state that is changing by construction, holds the most ($0.094$--$0.107$) and has the most drift.
+
+\textbf{Checks after scoring.} Separate code reproduced every coefficient. The G1 call does not depend on the seed (five other seeds: sleep upper ends $0.024$--$0.025$, pigs $0.181$--$0.190$). Leaving out any one subject moves the steady coefficient within $[-0.006,0.000]$ (sleep). The drift slope is positive in 149 of 151 sleepers and 9 of 11 pigs; the steady slope is negative in 75 of 151, a coin toss. Split-half reliability (first against second half of each window) exposed a fault: the registered steady estimator is unreliable on EEG features (median within-subject $r=-0.05$ in sleep, $0.24$ in pigs), while the fast estimator is reliable ($0.59$ and $0.64$). A noisy predictor gets a coefficient near zero whatever the truth, so the sleep G1 pass is weak evidence. The informative result is G3: reliably measured fast-scale irreversibility goes with \emph{fewer} instants, significantly in 151 people.
+
+\textbf{Faults.} The primary estimator was carried over from spike data and suits EEG band power poorly; this was found after scoring and the verdict stands as registered. Drift and the count both measure non-stationarity at different scales, so G2 is expected and weak on its own. Ischemia is a driven change, not a depth of anaesthesia; the sedation-only subset (6 pigs) is too small to decide. EEG power is not metabolic energy, and it moves in opposite directions in the two sets. Graded propofol EEG in humans~\cite{Purdon2013,Chennu2016} and the pig metabolic measurements were not reachable from the compute environment.
+
+\section{What is established}
+Graded states separate the two currencies, and across 162 subjects of two species the pattern is the same as in TC: the count follows slow drift, and steady irreversibility never buys instants. Where it was measured reliably, it took them away. The registered bar was met in human sleep and missed in a small pig set, so the formal result stays inconclusive. The next registration should make the fast-scale estimator primary and use a larger graded anaesthesia set with measured drug concentration.
+
+\sloppy
+\paragraph{Data and code.} \url{https://github.com/nihalunfc/nprime}: \texttt{nprime/time\_graded*.py}; registration \texttt{docs/research/TIME\_GRADED\_PREREG.md}; results \texttt{docs/research/TIME\_GRADED.md}, \texttt{docs/results/TG\_*.json}, per-subject values in \texttt{docs/results/time\_graded/}.
+
+\paragraph{Acknowledgements.} Computations, code and drafting were done with the help of Claude (Anthropic), an AI model; every number was produced by code in the repository and checked by the author. The pig data are by M.~G.~Frasch, B.~Walter, C.~L.~Herry and R.~Bauer; the sleep data are by the Haaglanden Medisch Centrum.
+
+\begin{thebibliography}{9}\small
+\bibitem{Sulaiman2026tc} N.~V.~Sulaiman, Which entropy pays for time? The relaxation price of distinguishable instants, stress tests, and a pre-registered test in 49 brain recordings, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/time-theory/}.
+\bibitem{Sulaiman2026q} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24982418}{doi:10.5281/zenodo.24982418}.
+\bibitem{MontiTenWolde2016} M.~Monti and P.~R.~ten Wolde, The accuracy of telling time via oscillatory signals, Phys.\ Biol.\ (2016), arXiv:1601.03559.
+\bibitem{EspositoVdB2010} M.~Esposito and C.~Van den Broeck, Three faces of the second law. I. Master equation formulation, Phys.\ Rev.\ E \textbf{82}, 011143 (2010).
+\bibitem{Frasch2021} M.~G.~Frasch, B.~Walter, C.~L.~Herry and R.~Bauer, Multimodal pathophysiological dataset of gradual cerebral ischemia in a cohort of juvenile pigs, Sci.\ Data \textbf{8}, 4 (2021); OpenNeuro ds003380.
+\bibitem{Alvarez2021} D.~Alvarez-Estevez and R.~Rijsman, Haaglanden Medisch Centrum sleep staging database (v1.0.0), PhysioNet (2021).
+\bibitem{Goldberger2000} A.~L.~Goldberger et al., PhysioBank, PhysioToolkit, and PhysioNet, Circulation \textbf{101}, e215 (2000).
+\bibitem{Purdon2013} P.~L.~Purdon et al., Electroencephalogram signatures of loss and recovery of consciousness from propofol, PNAS \textbf{110}, E1142 (2013).
+\bibitem{Chennu2016} S.~Chennu et al., Brain connectivity dissociates responsiveness from drug exposure during propofol-induced transitions of consciousness, PLoS Comput.\ Biol.\ \textbf{12}, e1004669 (2016).
+\end{thebibliography}
+\end{document}

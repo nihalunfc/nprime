@@ -1,0 +1,20 @@
+name: blackhole-instants
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  bh1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev]
+      - run: pytest -q tests/test_blackhole.py
+      - name: Study BH1 quick run and paper inputs
+        run: |
+          nprime blackhole --quick --out /tmp/bh1
+          nprime blackhole-paper --results /tmp/bh1/results.json --out /tmp/bh1p

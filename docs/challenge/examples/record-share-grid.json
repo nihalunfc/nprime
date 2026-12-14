@@ -1,0 +1,41 @@
+{
+ "kind": "counter",
+ "name": "Largest share in the registered grid: 3-state ring, forward 10, backward 3",
+ "author": "N Prime study TT (TT1)",
+ "rates": [
+  [
+   0,
+   10,
+   3
+  ],
+  [
+   3,
+   0,
+   10
+  ],
+  [
+   10,
+   3,
+   0
+  ]
+ ],
+ "currents": [
+  [
+   0,
+   1,
+   -1
+  ],
+  [
+   -1,
+   0,
+   1
+  ],
+  [
+   1,
+   -1,
+   0
+  ]
+ ],
+ "T": 10,
+ "readout": "K"
+}

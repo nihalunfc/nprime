@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newcommand{\NT}{N_T}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+\DeclareMathOperator{\Tr}{Tr}
+
+\input{numbers.tex}
+
+\title{How many instants does an evaporating black hole record?\\[4pt]\large Exact Page-curve models of the time count, and when the radiation learns \emph{when} something fell in}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v1.0, pre-registered study BH1; companion to ``How much time is there?'', Zenodo 10.5281/zenodo.24982418)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The time count $\NT=e^{\chi}$, with $\chi$ the Holevo information between a uniformly random moment and the state an observer holds, counts the instants that observer can tell apart. I apply it to black-hole evaporation in exact Page-curve models, with eight hypotheses registered before any run. An outside observer keeps the radiation in an ordered register. If the hole radiates as Hawking computed, each emitted qubit is maximally mixed and the register is a record whose marks are blank half the time: the count has a closed form and $\NT^{H}/(n+1)\to 1/4$ (proven; $\FracH$ at $n=\Nmax$). If evaporation is unitary (Haar scrambling, Page's model run step by step), the same register counts more: $\NT^{U}=\NTU$ against $\NTH$ at $n=\Nmax$ qubits, larger in all 45 runs. The extra instants appear after the Page time: on the first half of the history the two counts agree to $\DchiOne$ nats (registered bound 0.05, missed in some single runs, verdict \emph{partial}), on the second half unitarity adds $\DchiTwo$ nats. A slot-by-slot observer sees exactly the Hawking count; only a global observer sees the extra instants. The whole hole plus radiation tells apart $\FracG$ of its $n+1$ steps on average, but the registered floor 0.95 fails in single runs because the last steps scramble only a few qubits. The sharpest result concerns timing. A bit thrown into the hole at one of $K=4$ moments leaves its timing in the radiation: below $0.1$ nats until the Page time, crossing one nat one emission after it, and reaching $\TimFull$ of the possible $\ln 4=\LnFour$ nats once the hole is gone; Hawking radiation holds none. ``When'' escapes as ``what'' escapes (Hayden--Preskill, reproduced). A physical scrambler (SYK, $J=1$) reproduces all of this once each step lasts longer than $\tau^*\approx 2.5$, where the timing information crosses one nat. Seven of eight hypotheses work or partly work; one fails. In physical units (model): a solar-mass hole radiates about $\SunNq$ quanta; a counter of them tells $\SunCtr$ instants apart, an ordered Hawking record about $\SunRec$.
+\end{abstract}
+
+\section{The question}
+A black hole forms, radiates and disappears. Hawking's calculation says the radiation is thermal and carries no record of what fell in; unitarity says the radiation is, in the end, a pure state that holds everything, and Page showed that the entropy of the radiation must then rise and fall again, turning over at the Page time \cite{Hawking1975,Page1993}. Hayden and Preskill showed that after the Page time a diary thrown into the hole comes out within a few emitted qubits \cite{HaydenPreskill2007}; island and replica-wormhole calculations derive the Page curve from gravity \cite{Penington2019,AEMM2019,AHMST2020}.
+
+Here the question is a different one, asked of the same models: \emph{how many distinguishable instants does the radiation record?} The measure is the time count of the flagship paper \cite{Sulaiman2026q}:
+\begin{equation}
+\NT=e^{\chi},\qquad \chi=S\Big(\frac{1}{|T|}\sum_{t\in T}\rho_t\Big)-\frac{1}{|T|}\sum_{t\in T}S(\rho_t),
+\end{equation}
+the Holevo information between a moment $t$ drawn uniformly from the history $T$ and the state $\rho_t$ the observer holds then. It is at most $\ln|T|$, and every measured readout of the state gives at most $\chi$. Three sub-questions follow. Does unitarity change the count? Do the extra instants, if any, appear after the Page time? And does the radiation record \emph{when} something fell in, not only \emph{what}?
+
+Labels: \lab{Proven} a theorem inside its assumptions; \lab{Exact} computed without sampling error for the stated model; \lab{Model} simplified physics; \lab{Speculative} no data. Pre-registration: \texttt{docs/research/BLACKHOLE\_PREREG.md}, committed before any model was run. All code: \texttt{nprime blackhole} (about 11 minutes on 4 cores).
+
+\section{Models}
+\textbf{Unitary evaporation (U).} A hole of $n$ qubits starts in $|0\cdots0\rangle$. At step $k=1,\dots,n$ the qubits still inside are scrambled by a Haar-random unitary, then qubit $k$ leaves. The outside observer keeps an ordered register of $n$ slots; at time $k$ it holds $\rho_R(k)=\rho_{1\cdots k}\otimes|0\rangle\langle0|^{\otimes(n-k)}$, the empty slots reading vacuum. Times $k=0,\dots,n$ are uniform. This is Page's model \cite{Page1993} run step by step.
+\textbf{Hawking control (H).} Each emitted qubit is maximally entangled with an interior partner that is never released: $\rho_R(k)=(I/2)^{\otimes k}\otimes|0\rangle\langle0|^{\otimes(n-k)}$.
+\textbf{Local observer (L).} As U, with $\rho_R(k)$ replaced by the product of its single-slot marginals.
+\textbf{Global (G).} The pure state $|\psi_k\rangle$ of hole plus radiation.
+\textbf{Interior.} The hole's own register (slots of emitted qubits read vacuum).
+\textbf{SYK (S).} As U, with the scramble $e^{-iH\tau}$ and $H$ a fresh $q=4$ Sachdev--Ye--Kitaev Hamiltonian on the $2m$ Majoranas of the $m$ interior qubits ($J=1$) \cite{SachdevYe1993,Kitaev2015,MaldacenaStanford2016}; initial state a random product state.
+\textbf{Infall timing (B).} A Pauli $X$ (one thrown-in bit) acts on the last interior qubit just before the scramble of step $t_d$, with $t_d$ uniform on $\{1,\dots,K\}$, $K=4$, and the same scramblers in every branch. The timing count is $\chi_B(k)=\chi(t_d;R_k)$.
+\textbf{Diary (HP).} The last interior qubit is half of a Bell pair with an outside reference and joins the scrambled interior at step $t_d$; $I(\mathrm{Ref};R_k)$ is tracked.
+
+Sizes: $n=4$--$12$, five Haar seeds each (U, H, L, G); $n=10$ for B and HP (three seeds); $n=8$ and $10$ for SYK with $\tau\in\{0.05,\dots,10\}$ (three seeds).
+
+\section{Results}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figs/bh_counts.pdf}
+\caption{Left: the Page curve of model U at $n=\Nmax$ against the Hawking line. Right: time counts against hole size. The radiation of a unitary hole (blue) counts more instants than Hawking radiation (red); a slot-by-slot observer (orange, dashed) sees only the Hawking count; the whole system (grey) approaches $n+1$.}
+\label{fig:counts}
+\end{figure}
+
+\paragraph{H1. Hawking radiation is a half-blank record (\VHa).}
+\begin{proposition}[\lab{Proven}]
+For the Hawking register, the state is diagonal and the readout $X$ is a bit string whose last 1 sits at position $j\le k$. With $t$ uniform on $\{0,\dots,n\}$,
+\begin{equation}
+P(x)=\frac{2^{1-j}-2^{-n}}{n+1}\ \ (j\ge1),\qquad P(0\cdots0)=\frac{2-2^{-n}}{n+1},\qquad \chi_H=H(X)-\tfrac{n}{2}\ln2,
+\end{equation}
+and $\NT^H/(n+1)\to e^{-h(1/2)/(1/2)}=1/4$, the records law with mark probability $p=1/2$ \cite{Sulaiman2026q}.
+\end{proposition}
+The formula matches the density-matrix value to $10^{-15}$ for every $n$. The ratio is $\FracH$ at $n=\Nmax$, 0.2555 at $n=100$ and 0.2514 at $n=400$. An empty slot and a slot holding a maximally mixed qubit are told apart only half the time, so a Hawking hole is a clock that loses three quarters of its ticks.
+
+\paragraph{H2. Unitarity buys instants (\VHb).} In all 45 runs $\NT^U>\NT^H$. At $n=\Nmax$: $\NT^U=\NTU\pm\NTUsd$ against $\NTH$, a factor $\RatioUH$ ($\DchiUH$ nats).
+
+\paragraph{H3. The extra instants come after the Page time (\VHc).} Restricted to the first half of the history the counts agree on average to $\DchiOne$ nats at $n=\Nmax$, but single runs reach 0.099 nats and the registered bound was 0.05: \emph{fails as registered}. Restricted to the second half, unitarity adds $\DchiTwo$ nats at $n=\Nmax$ (at least 0.57 in every run with $n\ge8$; registered $>0.3$): \emph{works}. Verdict: partial. Before the Page time the radiation of a unitary hole is, to the precision of these sizes, as thermal as Hawking's; after it, each new emitted qubit lands in a radiation state of small support, and steps become nearly perfectly distinguishable.
+
+\emph{Post hoc}: if every post-Page state were perfectly distinguishable and every pre-Page state Hawking-like, $\NT/(n+1)$ would tend to $1/2$, the geometric mean of $1/4$ and $1$ (0.560 at $n=12$, 0.502 at $n=400$). The data lie below that envelope ($\FracU$ at $n=\Nmax$, falling slowly with $n$), so the limit lies between $1/4$ and $1/2$ and is not settled by these sizes.
+
+\paragraph{H4. Only a global observer sees them (\VHd).} The slot-by-slot count equals the Hawking count to 0.027 nats for $n\ge8$ (registered 0.05). An observer who measures each Hawking quantum on its own cannot tell a unitary hole from Hawking's by counting instants; the extra instants live in correlations between quanta, which is where Page's information lives too. This links the time count to the complexity of decoding radiation \cite{HarlowHayden2013}.
+
+\paragraph{H5. The whole system is a record (\VHe).} The pure states of hole plus radiation tell apart $\FracG$ of the $n+1$ steps on average at $n=\Nmax$, but the minimum over runs with $n\ge6$ is 0.789, below the registered 0.95: \emph{fails}. The cause is visible in the model: the last steps scramble only one or two qubits, and two pure states that differ by a random unitary on one qubit overlap strongly. The interior's own count, $\NTBH$ at $n=\Nmax$, is close to the radiation's.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figs/bh_timing.pdf}
+\caption{Left: how much the radiation $R_k$ knows about \emph{when} a bit fell in ($K=4$ possible times, $n=\TimN$). Nothing until the Page time (dotted), one nat one emission later, all $\ln 4$ at the end. Hawking radiation holds none. Right: Hayden--Preskill diaries thrown in at steps 2--8; early diaries come out after the Page time, late ones within one or two emissions.}
+\label{fig:timing}
+\end{figure}
+
+\paragraph{H6. The radiation learns \emph{when} only after the Page time (\VHf).} With $n=\TimN$ and $K=4$ infall moments, the timing information stays below 0.1 nats until $k=n/2-1$ (largest $\TimPre$), is $\TimHalf$ at the Page time, crosses one nat at $k=n/2+1$ in every seed (1.000--1.024), and reaches $\TimFull$ nats at the end, against $\ln4=\LnFour$. In the Hawking control the radiation does not depend on the interior at all, so $\chi_B\equiv0$ \lab{Proven}. This is the timing version of Page's turnover: the radiation's record of when something happened inside is hidden until the Page time and released afterwards, at the same rate as the record of what it was.
+
+\paragraph{H7. Hayden--Preskill reproduced (\VHg).} A diary thrown in at step 2 or 4 is recovered ($I\ge2\ln2-0.1$) only after the Page time and by $k=n/2+3$; one thrown in at step 6 is recovered within three emissions (at the first emission $I\approx0.88$ already). For the diary at step 8, the registered window $k\ge t_d+3$ lies beyond the end of the hole, so that case is vacuous; it reaches the full $2\ln2$ at $k=n$. This check confirms the code against the known result \cite{HaydenPreskill2007,YoshidaKitaev2017}.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figs/bh_syk.pdf}
+\caption{SYK scrambler. Left: timing information in the full radiation against the scramble time per step; it crosses one nat at $\tau^*\approx2.5$ (in units of $1/J$). Right: SYK Page curves approach the Haar curve as $\tau$ grows.}
+\label{fig:syk}
+\end{figure}
+
+\paragraph{H8. A physical scrambler is enough, with a threshold (\VHh).} \SykDetail. For $\tau\ge5$ the SYK Page curve lies within 0.061 nats of the Haar curve and the timing count reaches 97\% of $\ln4$. Below $\tau^*\approx2.5$ the radiation holds less than one nat of infall timing; at $\tau=0.05$ it holds 0.003 nats. Timing is recorded only by a hole that scrambles; a hole that does not scramble keeps its interior's local order and does not mix the moment of a kick into the radiation.
+
+\emph{Post hoc}: at small $\tau$ the radiation register counts \emph{more} instants than the scrambled one (mean 6.0 at $n=8$, $\tau=0.05$, against 4.3 at $\tau=10$; 6.6 against 5.1 at $n=10$), because an unscrambled product state emits pure, distinct qubits, a record with no blank marks. A burning lump of coal keeps a better clock than a black hole; a black hole keeps a better one than Hawking's calculation allows. Scrambling hides instants until the Page time and then returns about half of them.
+
+\section{Physical scale \lab{Model}\ \lab{Speculative}}
+A Schwarzschild hole of mass $M$ has $S_{BH}=4\pi GM^2/\hbar c$ nats and emits about $N_q\approx S_{BH}/c_E$ quanta, with $c_E=\langle E\rangle/T_H\approx2.7$ for black-body quanta (greybody factors and species change $c_E$ by order one). Counted two ways:
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+hole & $S_{BH}$ [nats] & quanta $N_q$ & counter $\sqrt{N_q/2\pi}$ & ordered Hawking record $(N_q+1)/4$\\
+\midrule
+solar mass & $\SunS$ & $\SunNq$ & $\SunCtr$ & $\SunRec$\\
+$10^{12}$ kg & $\PrimS$ & $\PrimNq$ & $\PrimCtr$ & $\PrimRec$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A counter that keeps only the number of quanta (counter law $\NT\approx\sqrt{N_q/2\pi}$ for Poisson arrivals \cite{Sulaiman2026q}) spends about $S_{BH}/\NT$ nats, that is $4S_{BH}/\NT\approx\SunArea\,\ell_P^2$ of horizon area for a solar-mass hole, per instant. This is far above the floor of study R1, where a counter's first instant needs at least 29.1 nats and so at least $116\,\ell_P^2$ of horizon area \cite{Sulaiman2026r}: an evaporating hole is a very wasteful clock. An ordered record of the quanta counts linearly instead; the models above say its prefactor is $1/4$ for Hawking radiation and between $1/4$ and $1/2$ for unitary radiation read globally.
+
+\paragraph{Relation to the singularity study.} Study S2 found that a horizon sets the order depth of matter to zero: a black hole is the most disordered object of its mass \cite{Sulaiman2026s}. The present models refine this for the radiation: coarse-grained (slot by slot) the radiation is maximally disordered and counts the Hawking quarter, and fine-grained it holds the extra instants and the infall times. What is lost at coarse grain is order between quanta, not order inside them.
+
+\section{What failed, and the limits}
+H3 missed its first-half bound in single runs (0.099 against 0.05), although the mean (0.045) is inside it; H5 failed because the last scrambles act on very few qubits. H7's late diary had an empty test window. All models are qubit toys of at most 12 qubits (radiation) and 20 Majoranas (SYK); greybody factors, angular momentum, the continuum, and gravitational backreaction are absent. The time count of the radiation is a property of an observer's register, and the vacuum convention for empty slots is a choice: an observer who does not order the quanta counts with the counter law instead. The asymptotic unitary prefactor is open. The physical-scale table is a model.
+
+\section{Prior work}
+Page curve and average subsystem entropy \cite{Page1993}; Hayden--Preskill and decoding \cite{HaydenPreskill2007,YoshidaKitaev2017}; islands and replica wormholes \cite{Penington2019,AEMM2019,AHMST2020}; the computational cost of decoding radiation \cite{HarlowHayden2013}; the Holevo capacity of black holes as channels \cite{AdamiVerSteeg2014}; black holes as clocks limited by Wigner's inequalities \cite{NgVanDam2001}; moving-mirror models of the Page curve \cite{BianchiSmerlak2014}. I found no earlier count of the distinguishable instants in the radiation, and no earlier study of how much the radiation records about \emph{when} something fell in, though both follow directly from the same models; claims of novelty are limited to these two counts.
+
+\section{Data and code}
+Code \texttt{nprime/blackhole.py}, figures and numbers \texttt{nprime/paper\_blackhole.py} (\url{https://github.com/nihalunfc/nprime}); results \texttt{docs/results/BH1\_blackhole.json}; tests \texttt{tests/test\_blackhole.py}. All random seeds are fixed. Code MIT, text and figures CC BY 4.0.
+
+\begin{thebibliography}{99}\small
+\bibitem{Sulaiman2026q} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, preprint (2026), Zenodo 10.5281/zenodo.24982418.
+\bibitem{Sulaiman2026r} N.~V.~Sulaiman, Is there a relativity of entropy?, preprint (2026), \url{https://nihalsulaiman.com/n-prime/relativity-of-entropy/}.
+\bibitem{Sulaiman2026s} N.~V.~Sulaiman, Density is not order, preprint (2026), \url{https://nihalsulaiman.com/n-prime/singularity/}.
+\bibitem{Hawking1975} S.~W.~Hawking, Particle creation by black holes, Commun.\ Math.\ Phys.\ \textbf{43}, 199 (1975).
+\bibitem{Page1993} D.~N.~Page, Average entropy of a subsystem, Phys.\ Rev.\ Lett.\ \textbf{71}, 1291 (1993); Information in black hole radiation, Phys.\ Rev.\ Lett.\ \textbf{71}, 3743 (1993).
+\bibitem{HaydenPreskill2007} P.~Hayden and J.~Preskill, Black holes as mirrors: quantum information in random subsystems, JHEP \textbf{09}, 120 (2007).
+\bibitem{YoshidaKitaev2017} B.~Yoshida and A.~Kitaev, Efficient decoding for the Hayden--Preskill protocol, arXiv:1710.03363 (2017).
+\bibitem{Penington2019} G.~Penington, Entanglement wedge reconstruction and the information paradox, JHEP \textbf{09}, 002 (2020).
+\bibitem{AEMM2019} A.~Almheiri, N.~Engelhardt, D.~Marolf and H.~Maxfield, The entropy of bulk quantum fields and the entanglement wedge of an evaporating black hole, JHEP \textbf{12}, 063 (2019).
+\bibitem{AHMST2020} A.~Almheiri, T.~Hartman, J.~Maldacena, E.~Shaghoulian and A.~Tajdini, Replica wormholes and the entropy of Hawking radiation, JHEP \textbf{05}, 013 (2020).
+\bibitem{HarlowHayden2013} D.~Harlow and P.~Hayden, Quantum computation vs.\ firewalls, JHEP \textbf{06}, 085 (2013).
+\bibitem{AdamiVerSteeg2014} C.~Adami and G.~Ver~Steeg, Classical information transmission capacity of quantum black holes, Class.\ Quantum Grav.\ \textbf{31}, 075015 (2014).
+\bibitem{NgVanDam2001} Y.~J.~Ng and H.~van~Dam, Clocks, computers, black holes, spacetime foam, and holographic principle, arXiv:hep-th/0010234 (2000); Y.~J.~Ng, Phys.\ Rev.\ Lett.\ \textbf{86}, 2946 (2001).
+\bibitem{BianchiSmerlak2014} E.~Bianchi and M.~Smerlak, Entanglement entropy and negative energy in two dimensions, Phys.\ Rev.\ D \textbf{90}, 041904 (2014).
+\bibitem{SachdevYe1993} S.~Sachdev and J.~Ye, Gapless spin-fluid ground state in a random quantum Heisenberg magnet, Phys.\ Rev.\ Lett.\ \textbf{70}, 3339 (1993).
+\bibitem{Kitaev2015} A.~Kitaev, A simple model of quantum holography, talks at KITP (2015).
+\bibitem{MaldacenaStanford2016} J.~Maldacena and D.~Stanford, Remarks on the Sachdev--Ye--Kitaev model, Phys.\ Rev.\ D \textbf{94}, 106002 (2016).
+\end{thebibliography}
+\end{document}

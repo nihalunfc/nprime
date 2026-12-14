@@ -106,3 +106,8 @@ import NPrimeProofs
 #print axioms NPrime.EntropyTime.lnNT_le_initial
 #print axioms NPrime.EntropyTime.kl_ge_bkl
 #print axioms NPrime.EntropyTime.arrow_floor
+#print axioms NPrime.CountingCeiling.two_mul_div_le_log
+#print axioms NPrime.CountingCeiling.two_sq_div_le_mul_log
+#print axioms NPrime.CountingCeiling.ceiling_of_tur
+#print axioms NPrime.CountingCeiling.ceiling_near_equilibrium
+#print axioms NPrime.CountingCeiling.ceiling_eventually
