@@ -57,3 +57,10 @@ longer traces or a bias-corrected estimator, which the authors' public data cann
    9×10¹⁰ nats in five minutes, for about 20 instants; the counting ceiling would need only
    `4π(N_T − F0)² ≈ 4,500` nats. The factor of about 2×10⁷ measures how far charge sensing is
    from the thermodynamic limit of recording.
+
+## Double-check (independent code, `nprime/time_routes_check.py`, `docs/results/RC_routes_check.json`)
+
+- The net counter was recomputed from the authors' own tick lists instead of the link flux. At 60 s it agrees within 3 % in 34 of 36 traces. The tick-list count reads 2–3 % higher because it counts completed cycles. The two exceptions are low-SNR traces (5190, 5537, SNR ≈ 3), whose tick lists give no time at all (N_T = 1.00). No verdict changes.
+- The relaxation-price check was recomputed: the largest ln N_T is 0.027, against the smallest bound of 0.44.
+- The partial-readout laws were rechecked with brute-force joint tables in 300 new random cases (60 rising steps). No rise exceeded V or H.
+- The timing-error bound was checked on 2,000 random channels with deliberately poor decoders. There were 0 violations.
