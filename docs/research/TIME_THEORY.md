@@ -171,3 +171,14 @@ of the ceiling at 3–10 ATP. Landauer devices consistent; relativity a consiste
 black-hole ringdowns sit 76 orders of magnitude inside the ceiling. The brain test (TT8) is study TC
 above (inconclusive).
 
+
+## 12. Why this count, and the clock accuracy–resolution law (study AX)
+
+Full write-up `docs/research/TIME_AXIOMS.md`, results `docs/results/AX_time_axioms.json`.
+
+| # | Statement | Status |
+|---|---|---|
+| AX1 | Uniqueness. Five axioms leave exactly `N_T = exp I(t; X_t)`: exact blocks, grouping, independent clocks multiply, data processing, stage rule. Without the stage rule the power-pooled family `r ≤ 0` survives; data processing fails for every `r > 0`. | proven (uses Faddeev; Hardy–Littlewood–Pólya Thm 84); exact checks |
+| AX1′ | The record law constant and the square-root exponent do not depend on the pooling; the counter constant and 1.142 do | numerical, exact |
+| AX2 | Event ceiling: a clockwork driven by memoryless events at rate `Γ` has `N_T ≤ N_Poi(ΓT)` at every length; `N_Poi(λ) = sqrt(λ/2π) + 0.361 + o(1)`. Corollary: `N R ≤ Γ` (Meier et al. 2023). Every Markov jump process obeys it with `Γ_max` (uniformisation) | proven (data processing); 0 violations in 117 random networks and 24 ladder clocks |
+| AX3 | Activity form `N_T ≤ N_Poi(A T)` (sharp KUR ceiling) | conjectural; 0 violations in 117 networks, largest share 0.983 |
