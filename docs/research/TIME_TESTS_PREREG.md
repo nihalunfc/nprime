@@ -221,3 +221,11 @@ the theory defines: 200 runs from the same start (Ω = 300), windows of 5 mean p
 window, readout = 12 quantile bins of X, I(moment; bin) minus a label-permutation surrogate. A second
 quick run with this estimator (Ω = 100, 40 runs) was seen: the count drops to about 1 after the first
 window in both models. H7a is unchanged. The Oregonator is not run.
+
+## Amendment 4 (2026-12-14, TT1, before any TT1 result was seen)
+
+The registered TT1 grid has 304,964 cases; a timing sample showed more than 2 s per case on this machine,
+over 50 hours in all. The run was stopped before it wrote any result (it reports only at the end). The
+grid is replaced by a seeded uniform random sample of 20,000 of its cases (numpy seed 2026), and the
+adversarial part by 60 Nelder–Mead climbs of at most 150 evaluations each (two objectives alternating);
+300 non-steady starts for H1c. H1a–H1c are unchanged.

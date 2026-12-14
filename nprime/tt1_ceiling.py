@@ -124,7 +124,7 @@ def climb(args):
 
     x0 = np.log(W0[mask])
     res = minimize(f, x0, method="Nelder-Mead",
-                   options=dict(maxfev=60 if quick else 400, xatol=1e-3, fatol=1e-6))
+                   options=dict(maxfev=40 if quick else 150, xatol=1e-3, fatol=1e-6))
     W = unpack(res.x)
     Tm = min(T, 500 / W.sum(1).max())
     NT, S = counter_NT(W, C, Tm, M=400, readout=ro, Kpad=2.0)
@@ -152,19 +152,23 @@ def run(out, quick=False, procs=3, log=print):
     t0 = time.time()
     R = {"test": "TT1 sharp counting ceiling", "F0": F0}
     cases = grid_cases(quick)
-    log(f"TT1 grid: {len(cases)} cases")
+    full = len(cases)
+    rs = np.random.default_rng(2026)
+    pick = rs.choice(full, size=min(full, 400 if quick else 20000), replace=False)  # amendment 4
+    cases = [cases[i] for i in sorted(pick)]
+    log(f"TT1 grid: {len(cases)} of {full} cases (seeded sample)")
     with Pool(procs) as pool:
         res = pool.map(eval_case, cases, chunksize=64)
         log(f"  screened in {time.time()-t0:.0f}s")
         close = [c for c, r in zip(cases, res) if r["margin"] < 0.005]
         rech = pool.map(eval_case, [c[:5] + (480, 2.0) for c in close], chunksize=4)
         log(f"  rechecked {len(rech)} close cases")
-        seeds = range(40 if quick else 200)
+        seeds = range(8 if quick else 60)
         climbs = pool.map(climb, [(s, "margin" if s % 2 == 0 else "share", quick) for s in seeds])
         log(f"  climbs done {time.time()-t0:.0f}s")
-        ns = pool.map(nonsteady, [(1000 + s, quick) for s in range(60 if quick else 400)])
+        ns = pool.map(nonsteady, [(1000 + s, quick) for s in range(30 if quick else 300)])
     grid_min = min(res, key=lambda r: r["margin"])
-    R["grid"] = dict(n=len(res), min_margin=grid_min["margin"], worst=grid_min,
+    R["grid"] = dict(n=len(res), n_registered_grid=full, min_margin=grid_min["margin"], worst=grid_min,
                      max_share=max(r["share"] for r in res),
                      max_share_case=max(res, key=lambda r: r["share"]),
                      violations_screen=int(sum(r["margin"] < 0 for r in res)),
