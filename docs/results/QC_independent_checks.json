@@ -1,0 +1,29 @@
+{
+ "gram_residual": 2.9497028343014297e-14,
+ "cstar_continuum": 0.6055530384652559,
+ "continuum_mass_captured": 0.9999864346712187,
+ "split_ode_min_margin": 0.39619490149491904,
+ "hw_fast_chi": 0.6902111177763411,
+ "hw_explicit_chi": 0.36763661128358577,
+ "ladder_poisson": 1.3481932956095082,
+ "ladder_expm": 1.3481932956095024,
+ "hw_Tbest_over_T1": 0.001,
+ "hw_explicit_by_periods": [
+  [
+   30,
+   0.6902111191834576
+  ],
+  [
+   300,
+   0.6902111192165835
+  ],
+  [
+   3000,
+   0.6902111192169322
+  ]
+ ],
+ "tail_A": 0.0031844986238985422,
+ "tail_entropy": 0.0003141888362756764,
+ "tail_mass": 1.592249311949271e-05,
+ "cstar_continuum_corrected": 0.6058672273015315
+}

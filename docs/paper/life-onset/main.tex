@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+
+\input{numbers.tex}
+
+\title{When does chemistry become biology?\\[4pt]\large A pre-registered one-nat emergence test on autocatalytic sets and replicators with an error threshold}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (Draft v1.0, study OL)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+My emergence paper calls a level emergent when its macro carries at least one nat of collective information over its shuffled parts, $C=\KL(P^\phi\,\|\,P^\phi_\perp)\ge 1$, and places a phase onset where twin states at $\pm\varepsilon$ differ by one nat. I apply both tests, unchanged and with pass/fail rules fixed before any model was run, to the two standard routes from chemistry to life: collectively autocatalytic (RAF) sets in Kauffman's binary polymer model, and template replication with Eigen's error threshold. The pre-registered verdict is \emph{partly supported}. Replicators pass cleanly: past the error threshold $C<10^{-10}$, just inside it $C$ reaches $\boneMaxtwo$, $\boneMaxten$ and $\boneMaxhundred$ nats ($\sigma=2,10,100$, $L=1024$). The pre-registered autocatalytic chemistry fails: with fast outflow its networks hold RAF sets of hundreds of reactions on paper but never ignite, and none reaches one nat. In exploratory runs fixed in a dated amendment before they were run, slower outflow lets the same networks ignite; then $\atwoRaf$\,\% of RAF networks reach one nat and $\atwoNoraf$\,\% of the others stay below, and the onset grade grows with chemistry size (a first-order switch). The twin onset of replication follows the first-order law $L^*\propto\varepsilon^{-1}$ only asymptotically and only under strong selection (exponents $\ethreeExpten$ and $\ethreeExphundred$; the pre-registered range gave $\btwoExpten$ and $\btwoExphundred$ and failed). A post-hoc split locates the nat: the living state alone is not emergent (median $C=\splitAfterMed$ after ignition); the nat lives in the switch and in the catalytic flickers that precede it (median $\splitBeforeMed$ before ignition). Living chemistries and kept sequences tell almost no instants apart ($N_T\approx1$), while melting sequences count 2--4. A decentralised autocatalytic set is more robust and far more collective than the same set run through one hub catalyst.
+\end{abstract}
+
+\section{Question and prior work}
+
+When does chemistry become biology? Two families of models frame the question. In the \emph{metabolism-first} family, a set of molecules becomes collectively autocatalytic: every reaction in the set is catalysed by a member, and every member can be made from a food set by reactions of the set. Kauffman~\citep{Kauffman1971,Kauffman1986} argued that such sets appear with high probability once a random chemistry is rich enough; Hordijk and Steel formalised them as reflexively autocatalytic food-generated (RAF) sets and gave a polynomial algorithm and the threshold catalysis level $f\approx1$--$2$ reactions per molecule~\citep{Hordijk2004,Mossel2005,Hordijk2012}. Vasas et al.~\citep{Vasas2012} showed that a RAF on paper need not be dynamically viable. In the \emph{replicator-first} family, Eigen's quasispecies theory~\citep{Eigen1971,Eigen1979} shows that a template can keep its sequence only if the copy error per site $u$ stays below $\ln\sigma/L$ (the error threshold). Jain and Krishna~\citep{Jain1998} showed autocatalytic sets taking over a graph abruptly. Information-theoretic accounts include Adami's entropy-deficit view~\citep{Adami2015}; England's dissipation-driven adaptation~\citep{England2013} and assembly theory~\citep{Marshall2021,Sharma2023} give other criteria.
+
+None of these asks whether the living state carries information beyond its shuffled parts, which is the definition of emergence in my emergence paper~\citep{Sulaiman2026em}: a macro $\phi$ of parts $x_1,\dots,x_N$ is emergent when $C=\KL(P^\phi\,\|\,P^\phi_\perp)\ge1$ nat, $P_\perp$ the product of the part marginals (the shuffle null). A phase onset is where twin states at $\pm\varepsilon$ from a threshold are told apart by one nat; the onset theorem gives $N^*\varepsilon^2\to0.8417$ for continuous mean-field transitions and $N^*\varepsilon\to$ const for first-order ones. The \emph{time count} $N_T=e^{I(t;\phi_t)}$ is the number of instants the macro tells apart~\citep{Sulaiman2026q,Monti2018}. All rules below were committed before the code existed~\citep{prereg}. Labels: \lab{Pre-registered}, \lab{Exploratory}, \lab{Known}, \lab{Unexpected}.
+
+\section{Models}
+
+\paragraph{Model A: binary polymer chemistry.} Molecules are binary strings of length $1..n$; the food set is all strings of length $\le2$. Each split $z=xy$ gives a ligation $x+y\to z$ and a cleavage $z\to x+y$. Each molecule catalyses each reaction with probability $p=f/|R|$. The maximal RAF comes from the Hordijk--Steel reduction. Dynamics: molecule presence $x_i\in\{0,1\}$; a reaction with all reactants present fires with probability $a=0.5$ if a catalyst is present and $s=0.002$ otherwise; products of fired reactions are present at the next step; a present molecule not produced is lost with probability $\delta$ (pre-registered $\delta=0.2$). The macro is $\phi=$ number of non-food molecules present; $C$ is the plug-in KL of $\phi$ against the exact Poisson-binomial law of independent parts with the recorded marginals, minus a circular-shift null floor. Grid: $n=6,7,8$, ten values of $f$ from 0.25 to 4, 12 networks each.
+
+\paragraph{Model B: quasispecies.} Sequences of length $L$, master fitness $\sigma$, all others 1, per-site error $u$, infinite population. The stationary law of the distance $d$ to the master is exact on the $L+1$ error classes. Every site has the same marginal $\bar p=\langle d\rangle/L$, so the shuffle law is $\mathrm{Bin}(L,\bar p)$ and $C=\KL(P(d)\,\|\,\mathrm{Bin}(L,\bar p))$ is exact. Control: $\varepsilon=1-uL/\ln\sigma$ ($\varepsilon>0$: the master is kept).
+
+\section{Pre-registered results}
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{@{}lXl@{}}\toprule
+Test & Result & Verdict\\\midrule
+A1 & $f_{\rm RAF}=\frafeight,\frafnine,\fraften$ ($n=8,9,10$), rule $[1,2]$ & fail (convention)\\
+A2 & 0 of 33 RAF networks at $n=8$ reach 1 nat & fail\\
+A3 & no one-nat crossing at any $n$ & fail\\
+A4 & $0\ge0$ & pass (tie at zero)\\
+A5 & RAF networks count more instants in 15 of 16 cells, every cell median $N_T<1.02$ & pass (tiny)\\
+B1 & $C<10^{-10}$ past threshold; inside: $\boneMaxtwo$, $\boneMaxten$, $\boneMaxhundred$ nats & pass\\
+B2 & exponents $\btwoExptwo$, $\btwoExpten$, $\btwoExphundred$; rule 0.8--1.2 & fail\\
+B3 & $N_T$ kept vs melted: $\bthreeKeepten$ vs $\bthreeMeltten$ ($\sigma=10$), same order for all $\sigma$ & pass\\\bottomrule
+\end{tabularx}
+\caption{Pre-registered tests. Overall rule: A2, A3, B1 all pass = supported; one or two = partly supported. Verdict: \textbf{partly supported}.}
+\end{table}
+
+\textbf{A1} failed on a counting convention. Counting one reversible reaction per split, catalysed both ways by the same molecules (Hordijk and Steel's convention), the same code gives $f_{\rm RAF}=\fpaireight,\fpairnine,\fpairten$ for $n=8,9,10$, matching their $f\approx1.2$ at $n=10$ (Fig.~\ref{fig:chem}, left) \lab{Known}. \textbf{A2 and A3} failed because the pre-registered chemistry never ignites at $n=7,8$: its RAF sets hold hundreds of reactions, yet fewer than one molecule is present on average (Fig.~\ref{fig:chem}, middle). A RAF is a structural possibility; to live, its catalysts must be present together with its reactants, and fast outflow forbids it, in line with Vasas et al.~\citep{Vasas2012}.
+
+\textbf{Replicators (B1)} are the clean case (Fig.~\ref{fig:rep}). Past the error threshold the population is the uniform cloud and $C$ is zero to machine precision. Just inside, the kept master and its mutant cloud form a law of $d$ that no product of independent sites can mimic, and $C$ rises above one nat; deep inside, the cloud is small and $C$ falls again. Template replication is emergent in a band just inside the threshold.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{ol_replicators.pdf}
+\caption{Replicators. Left: $C$ against $\varepsilon$ ($\sigma=10$). Middle: twin one-nat length $L^*$ (pre-registered range $\varepsilon\ge0.02$ and amendment E3 below it). Right: largest $C$ against $L$; under weak selection the grade grows like $L$ (coexistence at threshold), under strong selection it is bounded.}
+\label{fig:rep}
+\end{figure}
+
+\section{Exploratory results (amendment written before the runs)}
+
+\textbf{E2, slower outflow.} With $\delta=0.05$, the same networks (same seeds) ignite. $\atwoRaf$\,\% of RAF networks reach one nat and $\atwoNoraf$\,\% of networks with no RAF stay below, so the A2 rule passes. The one-nat crossing comes at $f_C=\fCsix,\fCseven,\fCeight$ against $f_{\rm RAF}=\frafsix,\frafseven,\frafeight$ for $n=6,7,8$: within the factor 1.5 only for $n=8$ (ratios 1.51 and 1.56 at $n=6,7$). The peak median grade grows with size (about 5, 21 and 92 nats): an extensive grade, the signature of a first-order switch. With $\delta=0.02$ every chemistry is alive from the start even with no RAF, there is no switch, and $C$ stays below one nat almost everywhere (Fig.~\ref{fig:chem}).
+
+\textbf{E3, asymptotic onset.} Over $\varepsilon=0.003$--$0.03$, the twin onset exponents are $\ethreeExptwo$, $\ethreeExpten$, $\ethreeExphundred$ for $\sigma=2,10,100$. The first-order clause of the onset theorem holds asymptotically for strong selection; the pre-registered range ($\varepsilon\ge0.02$) was too close to the lattice floor ($L^*\approx10$). \textbf{E4.} At $\varepsilon=0$, weak selection ($\sigma=2$) gives $C$ growing like $L$, from 0.22 to 64 nats as $L$ goes from 16 to 2048, because kept and melted populations coexist; for $\sigma=10,100$ the grade is bounded near 6 nats.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{ol_chemistry.pdf}
+\caption{Autocatalytic chemistry. Left: probability that a random network holds a RAF, per directed reaction (solid) and per reversible pair (dashed). Middle: median $C$ in the pre-registered chemistry. Right: the same networks with slower outflow; dotted lines mark $f_{\rm RAF}$.}
+\label{fig:chem}
+\end{figure}
+
+\section{Where the nat lives \lab{Exploratory, post hoc}}
+
+Of the $\splitN$ networks with $C\ge1$ at $\delta=0.05$, $\splitIgn$ ignite inside the recorded window: the number of molecules jumps from about 5 to hundreds within about 50 steps (Fig.~\ref{fig:traces}). Split at that jump, the living state after it has median $C=\splitAfterMed$ nats ($\splitAfterOne$ of $\splitAfterN$ still $\ge1$), while the dead chemistry before it has median $C=\splitBeforeMed$ ($\splitBeforeOne$ of $\splitBeforeN$ $\ge1$). Once alive, the molecules are present almost independently of each other; the collective information lives in the switch itself and in the short catalytic flickers that precede it. \lab{Unexpected}: one nat is reached \emph{before} ignition, so the one-nat test is an early-warning signal of the origin of a self-sustaining chemistry, not a property of the living state.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{ol_traces.pdf}
+\caption{Left, middle: number of molecules present in two networks at $\delta=0.05$: a dead chemistry with flickers, then ignition. Right: time count of a single sequence over 200 generations, kept (green) and melting (orange).}
+\label{fig:traces}
+\end{figure}
+
+\section{Time count}
+
+Living chemistries and kept sequences tell almost no instants apart: the median $N_T$ of every chemistry cell lies between 1.00 and 1.43 (single networks up to 1.83), and is $\bthreeKeeptwo$, $\bthreeKeepten$, $\bthreeKeephundred$ for kept sequences against $\bthreeMelttwo$, $\bthreeMeltten$, $\bthreeMelthundred$ for melting ones. A system that keeps itself the same is, through its own macro, a poor clock; the instants belong to the transition. This matches the flagship result that order lowers the time count~\citep{Sulaiman2026q}.
+
+\section{Link to the DEAD model \lab{Exploratory}}
+
+A RAF set is decentralised: no molecule controls it. For the $\deadN$ RAF networks at $n=8$, removing a random molecule leaves a RAF $\deadDec$\,\% of the time; the same RAF with all its catalysis moved onto one hub survives $\deadCen$\,\%. With slower outflow the decentralised chemistry has median $C=\deadCdec$ nats, the hub version $\deadCcen$. Concentrating control makes a chemistry less robust and far less collective, as the DEAD model (decentralised, evolving, adaptive, self-determining) expects.
+
+\section{Conclusion}
+
+Template replication becomes emergent by the one-nat test exactly where Eigen's error threshold says it can keep its sequence, and its onset follows the first-order law under strong selection. Autocatalytic chemistry becomes emergent only if it can ignite: a RAF on paper is not enough, and the pre-registered chemistry did not ignite. Where it does, the nat marks the switch from chemistry to a self-sustaining set, and it appears before the switch. The living state itself carries little beyond its parts and tells few instants apart. What failed: the pre-registered chemistry (A2, A3), the pre-registered onset range (B2), and the code check as written (A1, a convention). Next: a continuous-concentration chemistry with dilution (a chemostat), finite populations for the quasispecies, and real prebiotic reaction networks.
+
+\paragraph{Data and code.} \texttt{nprime/life\_onset.py}, \texttt{nprime/paper\_life\_onset.py}; every number in \texttt{docs/results/OL\_life\_onset.json}; pre-registration \texttt{docs/research/LIFE\_ONSET\_PREREG.md} at \url{https://github.com/nihalunfc/nprime}. Models only; no external data. A full rerun from scratch reproduced every stochastic number exactly, and the exact quasispecies numbers to about $10^{-9}$ (independent power-iteration check to $10^{-13}$).
+
+\begin{thebibliography}{99}\small
+\bibitem{Kauffman1971} S.~A. Kauffman, Cellular homeostasis, epigenesis and replication in randomly aggregated macromolecular systems, J. Cybernetics 1, 71 (1971).
+\bibitem{Kauffman1986} S.~A. Kauffman, Autocatalytic sets of proteins, J. Theor. Biol. 119, 1 (1986).
+\bibitem{Hordijk2004} W.~Hordijk and M.~Steel, Detecting autocatalytic, self-sustaining sets in chemical reaction systems, J. Theor. Biol. 227, 451 (2004).
+\bibitem{Mossel2005} E.~Mossel and M.~Steel, Random biochemical networks: the probability of self-sustaining autocatalysis, J. Theor. Biol. 233, 327 (2005).
+\bibitem{Hordijk2012} W.~Hordijk, M.~Steel and S.~Kauffman, The structure of autocatalytic sets: evolvability, enablement, and emergence, Acta Biotheoretica 60, 379 (2012).
+\bibitem{Vasas2012} V.~Vasas, C.~Fernando, M.~Santos, S.~Kauffman and E.~Szathm\'ary, Evolution before genes, Biology Direct 7, 1 (2012).
+\bibitem{Eigen1971} M.~Eigen, Selforganization of matter and the evolution of biological macromolecules, Naturwissenschaften 58, 465 (1971).
+\bibitem{Eigen1979} M.~Eigen and P.~Schuster, \emph{The Hypercycle} (Springer, 1979).
+\bibitem{Jain1998} S.~Jain and S.~Krishna, Autocatalytic sets and the growth of complexity in an evolutionary model, Phys. Rev. Lett. 81, 5684 (1998).
+\bibitem{Adami2015} C.~Adami, Information-theoretic considerations concerning the origin of life, Orig. Life Evol. Biosph. 45, 309 (2015).
+\bibitem{England2013} J.~L. England, Statistical physics of self-replication, J. Chem. Phys. 139, 121923 (2013).
+\bibitem{Marshall2021} S.~M. Marshall et al., Identifying molecules as biosignatures with assembly theory and mass spectrometry, Nat. Commun. 12, 3033 (2021).
+\bibitem{Sharma2023} A.~Sharma et al., Assembly theory explains and quantifies selection and evolution, Nature 622, 321 (2023).
+\bibitem{Monti2018} M.~Monti, D.~K. Lubensky and P.~R. ten Wolde, Optimal entrainment of circadian clocks in the presence of noise, Phys. Rev. Lett. 121, 078101 (2018).
+\bibitem{Sulaiman2026em} N.~V. Sulaiman, When is something emergent?, Zenodo (2026), doi:10.5281/zenodo.24982327.
+\bibitem{Sulaiman2026q} N.~V. Sulaiman, How much time is there?, Zenodo (2026), doi:10.5281/zenodo.25179639.
+\bibitem{prereg} N.~V. Sulaiman, Study OL pre-registration, \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/LIFE_ONSET_PREREG.md} (14 Dec 2026).
+\end{thebibliography}
+\end{document}

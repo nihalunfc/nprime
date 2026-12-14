@@ -1,0 +1,43 @@
+{
+ "what": "second full run of `nprime bigbang --out` vs run 1 (published numbers)",
+ "identical": [
+  "all best fits and chi2",
+  "T2 verdict and dchi2",
+  "T4 RAR",
+  "T6 FIRAS",
+  "time count",
+  "T5 peaks dchi2 (42379.61 both)"
+ ],
+ "posterior_shift_max_sigma": 0.38,
+ "T1_P_any": {
+  "BAO+CMB": [
+   0.0,
+   0.0
+  ],
+  "BAO+CMB+Pantheon+": [
+   0.0,
+   0.0033333333333333335
+  ],
+  "BAO+CMB+DESY5": [
+   0.0033333333333333335,
+   0.0016666666666666668
+  ]
+ },
+ "w0wa_DESY5_run2": {
+  "w0": {
+   "median": -0.8148322333753683,
+   "lo": 0.0557312097055499,
+   "hi": 0.062053097457723916,
+   "mean": -0.8132917769928021,
+   "sd": 0.05749540053301031
+  },
+  "wa": {
+   "median": -0.66647266438655,
+   "lo": 0.25156818964610006,
+   "hi": 0.21793550740949058,
+   "mean": -0.6828810605567139,
+   "sd": 0.22995388144265705
+  }
+ },
+ "note": "eps 95% bound is prior/degeneracy dominated (0.17-0.38 across runs); w_DE(0) upper bound -0.972 (run 1) / -0.973 (run 2)"
+}

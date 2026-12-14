@@ -1,0 +1,27 @@
+name: markets
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  mk1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev,markets]
+      - run: pytest -q tests/test_markets.py
+      - name: Rerun study MK1 from public data and compare the scorecard
+        run: |
+          python -m nprime.markets --cache /tmp/mk --out /tmp/mkout
+          python - <<'PY'
+          import json
+          a = json.load(open("/tmp/mkout/MK1_markets.json"))
+          b = json.load(open("docs/results/MK1_markets.json"))
+          print("rerun", a["passed"], a["verdict"])
+          if a["verdict"] != b["verdict"]:
+              print("::warning::verdicts differ from the committed run (the data mirrors update daily)")
+          PY

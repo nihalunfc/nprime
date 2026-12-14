@@ -77,9 +77,16 @@ large, buys instants only if a counter integrates it (square root) or records ar
 |---|---|---|
 | S-A | Accumulated time information `(N+1) ln N_T` never decreases | proven; verified |
 | S-B | A stretch of fixed length loses instants as it moves later (time-homogeneous Markov, full state) | proven; **fails for hidden-Markov readouts**: rises in 58 of 600 random cases, the largest by 0.0044 (S5) |
+| S-B′ | **Hidden ledger** (study PR): for any fixed readout `Y`, read count plus hidden time information `H = I(τ; X ∣ Y)` never rises; a rise of the read count is paid by draining `H`, and the read count never exceeds an earlier value by more than the `H` held then | proven; 0 violations in 1,500 cases (`PARTIAL_READOUT.md`) |
+| S-B″ | **Visible witness** (study PR): the read count of a stretch rises by at most `V = I(τ; Y_{next} ∣ Y)`, computed from the readout alone; `V = 0` for a Markov readout, so any rise witnesses hidden memory | proven (post hoc); largest share of `V` used 0.47; adversarial single-step rises reach 0.2 nats (registered guess < 0.1 failed) |
 | S-C | Each lost instant is paid for in entropy production (mismatch cost) | proven; verified |
 | S-D | Coarse-graining lowers the count; the coarse count can recur (cat map) | proven; exact |
 | S-E | `max_i N_T(X_i) ≤ N_T(X) ≤ Π N_T(X_i)` for parts independent given `t` | proven |
+
+**Timing-error floor** (study NR1, `TIME_ROUTES.md`): for `t` uniform on `M` grid points and any
+estimator of the moment, `N_T ≥ T/sqrt(2πe(MSE + Δ²/12))` (proven). With C1 this gives a proven floor
+on timing error for any relaxing system, `RMSE ≳ T e^{−D(p₀‖π)}/sqrt(2πe)`; with C2′ a conjectural one
+for counters. Any decoder on data certifies a lower bound on `N_T` (counters: 0.855 of the exact count).
 
 ## 6. Primes, quantum clocks, emergence
 
@@ -90,6 +97,18 @@ large, buys instants only if a counter integrates it (square root) or records ar
 | P-3 | Every maximum-entropy clock has `e^{γ−1}`; the primes' order buys no time | proven (model); conditional (primes) |
 | Q-1 | Quantum ceiling `e^{C_r}`; ideal `d`-level clock `e^{2(H_d−1)}/d` | proven; optimality over all measurements checked `d ≤ 4`, conjectured beyond |
 | E-1 | One-nat onset `N* ∝ ε^{−(2β+γ)}` | proven for Curie–Weiss, twin identity Lean; numerical in five systems; fails for first-order Potts |
+
+## 6b. Physics laws in time-count form (study PL, `PHYSICS_LAWS.md`)
+
+| # | Statement | Status |
+|---|---|---|
+| PL-1 | Conserved quantities hold no time | identity |
+| PL-2 | Closed quantum system: `N_T ≤ e^{H(p_E)}` (energy-population entropy) | proven; 0/1500 |
+| PL-3 | `N_T ≤ 1 + 2ΔE T/πħ` (spread form) | conjectural, share ≤ 0.89; mean-energy form **refuted** (7.9) |
+| PL-4 | Coasting body `N_T → √(e/2π) v0/σ_v`; forced `aT/(σ_v√(2πe))` | proven (asymptotic), exact numerics |
+| PL-5 | `ln N_T ≤ D(p0‖π) − D(pT‖π)` (entropy spent) | numerical, 0/400 |
+| PL-6 | Entropy cannot replace t: stalls at equilibrium/reversible, runs back along one history (23 % of ticks at 1 nat) | numerical + proven |
+| PL-7 | No measurable deviation from any standard law | verdict |
 
 ## 7. The brain result, read with the theory
 
@@ -111,6 +130,16 @@ the count: 42 of 43 state pairs, with positive within-state coefficients. The fo
 cortex, and TC's bar was blocked by the wake/NREM confound. Firing rate is the strongest
 correlate of the count (within-state rank correlation +0.60 and +0.31).
 
+**Graded states (study TG, `TIME_GRADED.md`).** Registered before any statistic on 162 fresh
+subjects with many graded states each: OpenNeuro ds003380 (11 pigs: isoflurane, fentanyl,
+propofol at two depths, gradual ischemia, recovery) and PhysioNet HMC sleep (151 people, W to N3
+and REM), 3,313 windows. The guard passed (drift and steady irreversibility nearly uncorrelated,
+r = −0.16 and −0.09), so TC's confound is gone. The primary steady coefficient passed in sleep
+(−0.003 [−0.030, +0.025]) and failed in pigs (too wide, [−0.20, +0.18]): **inconclusive**, no
+contradiction. Drift: +0.57 and +0.50 (positive in 149 of 151 sleepers). A check after scoring
+showed the registered 0.5 s steady estimator is unreliable on EEG (split-half r ≈ 0); the
+reliable fast (64 Hz) estimator moves **against** the count, −0.077 [−0.112, −0.043] in sleep.
+
 ## 8. What would break the theory
 
 | Falsifier | Status |
@@ -123,7 +152,7 @@ correlate of the count (within-state rank correlation +0.60 and +0.31).
 | Free diffusion read from displacement above 1.142 | passed (PC1 H5c: max 1.123) |
 | An overdamped counter above the ceiling in the TT grid | none in 304,964 cases + 1,108 quantum cases (TT) |
 | N_T rising with entropy production in chemical oscillators | **failed** (TT7: Spearman −0.09 and −0.71); bounded oscillators follow C1, not a more-dissipation-more-time law |
-| Within-session brain count rising with housekeeping EP | not seen in 49 fresh sessions; registered verdict inconclusive (TC, TC2) |
+| Within-session brain count rising with housekeeping EP | not seen in 49 + 162 fresh subjects; registered verdicts inconclusive (TC, TC2, TG); reliable fast-scale irreversibility moves against the count (TG) |
 
 ## 9. Status of the ten published predictions (paper Sec. 11)
 
@@ -159,3 +188,14 @@ of the ceiling at 3–10 ATP. Landauer devices consistent; relativity a consiste
 black-hole ringdowns sit 76 orders of magnitude inside the ceiling. The brain test (TT8) is study TC
 above (inconclusive).
 
+
+## 12. Why this count, and the clock accuracy–resolution law (study AX)
+
+Full write-up `docs/research/TIME_AXIOMS.md`, results `docs/results/AX_time_axioms.json`.
+
+| # | Statement | Status |
+|---|---|---|
+| AX1 | Uniqueness. Five axioms leave exactly `N_T = exp I(t; X_t)`: exact blocks, grouping, independent clocks multiply, data processing, stage rule. Without the stage rule the power-pooled family `r ≤ 0` survives; data processing fails for every `r > 0`. | proven (uses Faddeev; Hardy–Littlewood–Pólya Thm 84); exact checks |
+| AX1′ | The record law constant and the square-root exponent do not depend on the pooling; the counter constant and 1.142 do | numerical, exact |
+| AX2 | Event ceiling: a clockwork driven by memoryless events at rate `Γ` has `N_T ≤ N_Poi(ΓT)` at every length; `N_Poi(λ) = sqrt(λ/2π) + 0.361 + o(1)`. Corollary: `N R ≤ Γ` (Meier et al. 2023). Every Markov jump process obeys it with `Γ_max` (uniformisation) | proven (data processing); 0 violations in 117 random networks and 24 ladder clocks |
+| AX3 | Activity form `N_T ≤ N_Poi(A T)` (sharp KUR ceiling) | conjectural; 0 violations in 117 networks, largest share 0.983 |

@@ -1,0 +1,66 @@
+name: Time-count ceiling challenge submission
+description: Submit a Markov process with a large time count for its entropy cost (excess N_T - sqrt(Sigma/4pi)), an unbounded family or proof idea, or a probe of the relaxation price.
+title: "[ceiling challenge] "
+labels: ["ceiling-challenge"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking part. The statement, conditions and current records are at
+        https://nihalsulaiman.com/n-prime/ceiling-challenge/ and in `docs/challenge/README.md`.
+        Please run `python nprime/ceiling_check.py your_submission.json` first and paste its output below.
+        Every submission is rechecked with the same script and listed on the page, whether or not it breaks the ceiling.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Which bound
+      options:
+        - "counter: excess N_T - sqrt(Sigma/4pi), readout K"
+        - "counter: excess N_T - sqrt(Sigma/4pi), readout (state, K)"
+        - "relaxation: the relaxation price ln N_T <= D(p0||pi) (theorem)"
+    validations:
+      required: true
+  - type: dropdown
+    id: claim
+    attributes:
+      label: What the checker says
+      options:
+        - "NEW RECORD (exit code 2)"
+        - "CANDIDATE (some runs beat the record)"
+        - "No record: near miss, new family, or for discussion"
+        - "An unbounded family or a proof idea (describe below)"
+    validations:
+      required: true
+  - type: textarea
+    id: submission
+    attributes:
+      label: Submission JSON
+      description: The exact file you gave the checker (kind, rates, currents, T, readout; or transition, p0, steps, start).
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Checker output
+      description: Output of `python nprime/ceiling_check.py submission.json --json`
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How you found it
+      description: The idea behind the construction, if you want to share it (optional).
+  - type: input
+    id: credit
+    attributes:
+      label: Name to credit on the page
+      description: Leave blank to be credited by your GitHub username.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Licence
+      options:
+        - label: I agree that the submitted matrices may be published on the challenge page and in the nprime repository (MIT licence), with credit.
+          required: true

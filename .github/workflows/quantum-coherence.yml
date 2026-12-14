@@ -1,0 +1,23 @@
+name: quantum-coherence
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .[dev] matplotlib
+      - run: pytest -q tests/test_qcoherence.py
+      - name: Study QC quick rerun with public IBM calibration snapshots
+        run: |
+          pip download qiskit-ibm-runtime --no-deps -d /tmp/hw
+          python -m nprime.qcoherence --out /tmp/qc --quick --hw /tmp/hw/*.whl
+          python -m nprime.qcoherence_figs --res /tmp/qc --out /tmp/qc/figs --numbers /tmp/qc/numbers.tex
