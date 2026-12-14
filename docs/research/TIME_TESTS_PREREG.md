@@ -211,3 +211,13 @@ The registered heights 10¹⁵, 10¹⁶, 10¹⁸ stay open. Forecasts for N = 4 
 
 Statistic: `ln N_T = ln(N − 2) − (1/(N − 2)) Σ_g N(g) g ln g`, `π(N) = 1 + Σ_g N(g)`; the table's
 gap count must reproduce π(4 × 10¹⁸) = 95,676,260,903,887,607 (published).
+
+## Amendment 3 (2026-12-14, TT7, after a quick run with a small volume, before the full run)
+
+The registration did not fix the estimator for the window count. A quick run (Ω = 100, 3 runs) used a
+single-history estimator with circular-shift surrogates; it cancels any periodic structure and returned
+counts near 1 for every window, so it cannot measure an oscillator. The full run uses the ensemble count
+the theory defines: 200 runs from the same start (Ω = 300), windows of 5 mean periods, 40 moments per
+window, readout = 12 quantile bins of X, I(moment; bin) minus a label-permutation surrogate. A second
+quick run with this estimator (Ω = 100, 40 runs) was seen: the count drops to about 1 after the first
+window in both models. H7a is unchanged. The Oregonator is not run.
