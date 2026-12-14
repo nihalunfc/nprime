@@ -20,7 +20,7 @@ equilibrium.** The results that survive are listed below.
 | Certified sweep, 2-state two-channel family | 0 violations | 8,750 cases; 8,663 certified below the ceiling; 87 long equilibrium cases too tight to certify, lower bounds ≤ 1.14206 |
 | Relaxation price, Arb ball arithmetic | 0 failures | 35,046 cases (every 2- and 3-state network, rates {0.1, 1, 10}), largest share 0.074 |
 | Lean (CountingCeiling.lean) | machine-checked | TUR edge inequality 2(a−b)²/(a+b) ≤ (a−b) ln(a/b); TUR glue; near-equilibrium lemma; long-history lemma |
-| Open | — | is there a universal F* with N_T ≤ F* + sqrt(Σ/4π)? largest equilibrium counts found: (state, K) 1.1572, K 1.1470 (`CP_climbs.json`, `CP_ceiling.json`) |
+| Open | — | is there a universal F* with N_T ≤ F* + sqrt(Σ/4π)? Rates ≤ e^5: (state, K) 1.1572, K 1.1470. Rates ≤ e^8: (state, K) ≥ 1.1996 (cell bound), K 1.1815 (Fourier route), `CP_record_cap8.json`. The excess grows with rate spread |
 
 ## Rigorous bracket (Proposition 1)
 
@@ -73,3 +73,11 @@ e^I = 1.001; the count given the endpoints carries 1.163.
 * `pytest tests/test_counting_ceiling.py`: 4 passed. `python -m nprime.cp_run --quick` reproduces every
   headline number. The Lean file is rebuilt with `lake build NPrimeProofs.CountingCeiling`, and `#print axioms` lists only
   propext, Classical.choice and Quot.sound for all 5 theorems.
+
+## Rate-spread record (v1.1)
+
+The rate cap was raised from e^5 to e^8 (rates up to 2981), and the climb restarted from the best
+(state, K) seed. The new network is 4 states with detailed balance (Σ = 0) and rates 0.051 to 2981. It gives
+(state, K) N_T ≥ 1.19962 (cell lower bound, M = 1024), 1.19957 by the TT Fourier route (M = 400), and K alone
+1.18152 (Fourier, M = 400). The excess over F0 grows with the spread of time scales (1.157 → 1.200), which
+is evidence against a small universal F*. File: `docs/results/CP_record_cap8.json`.
