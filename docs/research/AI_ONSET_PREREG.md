@@ -58,3 +58,7 @@ All own models are small decoder-only transformers trained from scratch on CPU (
 Onset step against width (ADD); peak C against L compared with (L − 1) ln 2; C on the training set for GROK (memorisation phase); per-digit order of learning; mechanism-level view if time allows.
 
 Labels in the results: Pre-registered (pass/fail), Exploratory, Known (prior literature), Unexpected.
+
+## Amendment A (4:22 PM ET, after reading the log format, before any BIG-bench statistic)
+
+The BIG-bench logs hold, per model, sub-task and number of shots (0–3), the generated answer of every item (51 items per sub-task, 23 for 1-digit division). Implementation details fixed now: L = the longest target string in the sub-task; part j is the j-th character from the right; a position that both the output and the target lack counts as correct (so shorter answers are not penalised twice). Primary setting = 3 shots (the largest), T = 0. With 51 items per cell the shuffle floor is larger than for the own models; it is subtracted as written.
