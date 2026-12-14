@@ -50,8 +50,10 @@ Time is paid for in two different kinds of entropy production.
 |---|---|---|
 | C1 | **Relaxation price** (corollary of known facts: `I = min_q mean D(p_t‖q)`, the H-theorem, and the non-adiabatic entropy of Esposito–Van den Broeck 2010; the reading is new). For a bounded Markov readout, `ln N_T ≤ mean_t D(p_t ‖ π) ≤ D(p_0 ‖ π)`, which is the non-adiabatic (excess) entropy still to be produced. Under detailed balance it is `(F − F_eq)/k_B T`. Housekeeping entropy production (cycles, rhythms, steady currents) does not enter. | **Lean** (`EntropyTime.lnNT_le_initial`, discrete time); 0 violations in 600 random relaxations (S3) |
 | C2 | **Counting price.** For a current `K_t` of a Markov jump process, `N_T = sqrt(J²T/4πD)(1+o(1)) ≤ sqrt(Σ/4π)` | proven (asymptotic; TUR, KUR) |
-| C2′ | **Sharp form at every length**: `N_T ≤ F0 + sqrt(Σ/4π)` with `F0 = 1.14218`, steady start | conjectural, survived S1. No violation in 24 rings, 160 random 3–5-state networks and 12 adversarial climbs, with readout `K` or `(state, K)`. The bound is tight only as `Σ → 0` (an unbiased counter at T = 320: 1.1413 against 1.1422). With `Σ ≥ 1, 5, 20` forced, the smallest margins were 0.29, 0.59 and 0.71. The largest share of the ceiling used, `4π(N_T − F0)²/Σ`, was 0.68 |
+| C2′ | **Sharp form at every length**: `N_T ≤ F0 + sqrt(Σ/4π)` with `F0 = 1.14218`, steady start | conjectural, survived S1. No violation in 24 rings, 160 random 3–5-state networks and 12 adversarial climbs, with readout `K` or `(state, K)`. The bound is tight only as `Σ → 0` (an unbiased counter at T = 320: 1.1413 against 1.1422). With `Σ ≥ 1, 5, 20` forced, the smallest margins were 0.29, 0.59 and 0.71. The largest share of the ceiling used, `4π(N_T − F0)²/Σ`, was 0.68. **Study TT (registered grid):** 0 violations in 304,964 Markov cases (smallest margin 0.0007, an equilibrium counter; largest share 0.45), 200 adversarial climbs (share up to 0.60) and 400 non-steady starts; 0 violations in 1,108 Lindblad/XXZ quantum cases. Tested, not proven |
 | C2″ | The ceiling covers overdamped jump processes only. A resonator with quality factor `Q` beats it by `2Q` (`2Q/√F` with amplifier noise) | proven (P6, identity Lean); caesium and GNSS clocks above the ceiling, as P6 says (measured) |
+| C2‴ | The laws need **full-state** entropy production. Visible-only readouts gave 9 violations in 600; for a hidden counter, visible `Σ` gave 15/90 violations (share up to 2.6) and true `Σ` gave 0/90. Memory exponents 0.211/0.334/0.493 against predicted 0.231/0.375/0.5 | numerical (TT) |
+| C2q | **Coherence buys more instants per nat.** Quantum coherence reaches a ceiling share of 0.39–0.53 per nat, against at most 0.08 classically (registered H2b failed) | numerical, new (TT) |
 | C3 | **Records.** `N_T − 1 = S/(k ln x)` in the cavity; `N_T/(N+1) → e^{−h(p)/p}` for records written with probability `p` | Lean (`TimeCount`, `RecordLimit`); rerun R2 |
 | C3′ | The linear law needs *time-stamped* records, not permanent ones: stamped records erased at 10 % per tick keep 211 of 251 instants at N = 1000; identical marks give 13 (square root, a counter); marks that fade give 1.0–1.7 (law L0) | numerical, exact (S4) |
 | C4 | **Making price.** A steady classical clock pays at least `≈ 4π N_T²` nats (29.1 nats for `N_T = 2`); resetting costs only `ln N_T` | proven in the Gaussian regime (TKUR); Landauer |
@@ -117,8 +119,10 @@ correlate of the count (within-state rank correlation +0.60 and +0.31).
 | An overdamped jump-process counter with `N_T > F0 + sqrt(Σ/4π)` | none in S1 search (random + adversarial); open conjecture |
 | 90 % arrow accuracy with less than 1.758 nats | impossible (Roldán et al. 2015; Lean R1) |
 | A thermally limited linear resonator off `2Q/√F` | passed (PC1 H6, H7) |
-| Prime clock outside registered band at 1e15, 1e16, 1e18 | open (forecasts registered) |
+| Prime clock outside registered band at 1e15, 1e16, 1e18 | both forecasts hit at 4e18 (0.693158, Oliveira e Silva table); 1e15–1e18 gap histograms a limit (source host blocked) |
 | Free diffusion read from displacement above 1.142 | passed (PC1 H5c: max 1.123) |
+| An overdamped counter above the ceiling in the TT grid | none in 304,964 cases + 1,108 quantum cases (TT) |
+| N_T rising with entropy production in chemical oscillators | **failed** (TT7: Spearman −0.09 and −0.71); bounded oscillators follow C1, not a more-dissipation-more-time law |
 | Within-session brain count rising with housekeeping EP | not seen in 49 fresh sessions; registered verdict inconclusive (TC, TC2) |
 
 ## 9. Status of the ten published predictions (paper Sec. 11)
@@ -130,11 +134,11 @@ correlate of the count (within-state rank correlation +0.60 and +0.31).
 | P3 | Direction/time ratio ≈ 4 | colloid 10.6 | order holds, ratio fails |
 | P4 | Kinesin 7.5, ceiling 14 | MINFLUX data 7–70× below ceiling | consistent |
 | P5 | Phase-only clock forgets days | flies: partly supported (LC1); people: no power | partial |
-| P6 | Resonator beats ceiling by 2Q | colloid/GNSS H6, H7 | pass |
+| P6 | Resonator beats ceiling by 2Q | colloid/GNSS H6, H7; TT: cheap clocks (quartz watch, OCXO, CSAC) fall below the counter ceiling (H5a fail), H5b pass, H5c Spearman 0.93 | pass for good resonators; cheap clocks below ceiling |
 | P7 | Page–Wootters `1 + Np` | proven | — |
 | P8 | One-nat exponent `2β+γ` | Curie–Weiss proof; brain partly supported (G4) | partial |
-| P9 | Prime clock forecasts | hits at 1e10, 1e11, 1e12, 1e13, 1e14 | pass (5/5) |
-| P10 | Planck times per Hubble time | untestable now | speculative |
+| P9 | Prime clock forecasts | hits at 1e10, 1e11, 1e12, 1e13, 1e14, and at 4e18 (0.693158) | pass |
+| P10 | Planck times per Hubble time | an identity, checked to 2e−16 (TT) | withdrawn as a prediction |
 
 ## 10. Independent reruns (R)
 
@@ -144,3 +148,14 @@ All with code that shares nothing with the original modules (`nprime/time_rerun.
 prime clock `N_T/π` = 0.741876, 0.732927, 0.725441 at 1e7, 1e8, 1e9 with an independent sieve
 (paper 0.74188, 0.73293, 0.72544); counter excess `N_T − sqrt(J²T/4πD)` falls to 0.374 at T = 800
 (paper ≈ 0.36 in the limit).
+
+## 11. Study TT: thirteen further tests
+
+Full write-up `docs/research/TIME_TESTS.md`, verdicts `docs/results/TT_verdicts.json`. Beyond the rows
+above: one equilibrium double-well trace gave 1.024 (p = 0.035) under the block-shuffle check, while
+the exact null holds and simulated nulls sit at about 1.000 (a fault of the block-shuffle estimator,
+not of L0). Tree rings: `N_T/N = 0.19`, partly supported (H9b passes). Molecular motors use 0.10–0.23
+of the ceiling at 3–10 ATP. Landauer devices consistent; relativity a consistency check only;
+black-hole ringdowns sit 76 orders of magnitude inside the ceiling. The brain test (TT8) is study TC
+above (inconclusive).
+
