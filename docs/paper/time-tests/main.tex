@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\NT}{N_T}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+
+\title{Thirteen ways to test a theory of time and entropy:\\[4pt]\large pre-registered checks of the quantity of time, with what worked and what did not}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v1.0, study TT)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The quantity of time held by a system, $\NT=\exp I(t;X_t)$ with $t$ uniform over its history, counts the instants its state can tell apart; the same quantity was used for biochemical clocks by Monti, Lubensky and ten Wolde~\citep{Monti2016,Monti2018}. Its theory~\citep{SulaimanQ1} says what these instants cost in entropy: a bounded readout gets its instants only from relaxing (relaxation price), a counter is capped by $F_0+\sqrt{\Sigma/4\pi}$, records give a count linear in their number, stationary systems hold no time, and the prime numbers read as a clock approach $e^{\gamma-1}\pi(N)$. Thirteen tests were committed to a public repository before any computation: exhaustive and adversarial search, open quantum systems, hidden and heavy-tailed memory, relativistic clocks, atomic and optical clocks, molecular motors, chemical oscillators, tree rings, computers and erasure, black holes, equilibrium nulls and the prime clock. Six tests worked as registered, five worked in part, one failed, and one was run in a companion study. What failed is as informative as what held. Coherence buys up to seven times more instants per nat of excess entropy than any classical chain of the same size, although the quantum relaxation price itself holds in all 1{,}108 cases. Laws stated with the entropy seen in visible transitions fail; with the entropy of the full state they hold. Chemical oscillators lose their shared time by phase diffusion within a few periods, not as their fuel runs out. Quartz and chip-scale clocks sit below the counter ceiling at wall power. One cosmological remark turned out to be an identity. The prime clock computed from the complete gap histogram below $4\times10^{18}$ is $0.693158\,\pi(N)$, inside both forecasts fixed before it was computed.
+\end{abstract}
+
+\section{The theory and how it was tested}
+For a history of length $T$, $\NT=\exp I(t;X_t)$, with $t$ uniform and $X_t$ what the system holds at $t$~\citep{SulaimanQ1}. The statements tested here are listed with their status in the theory ledger~\citep{SulaimanLedger}: the relaxation price $\ln\NT\le\overline{D(p_t\|\pi)}\le D(p_0\|\pi)$ for a bounded Markov readout, which is a short corollary of the capacity--redundancy identity and the H-theorem and equals the non-adiabatic entropy of Esposito and Van den Broeck~\citep{Esposito2010}; the counting ceiling $\NT\le F_0+\sqrt{\Sigma/4\pi}$ with $F_0=1.14218$ (conjectured at every length, proven asymptotically from the thermodynamic uncertainty relation~\citep{Barato2015,Gingrich2016}); the resonator bound $2Q$~\citep{Pietzonka2022}; the arrow floor of Rold\'an et al.~\citep{Roldan2015}; the records law; the equilibrium null; and the prime clock forecasts.
+
+All thirteen tests, their criteria and four later amendments are in the file \texttt{docs/research/TIME\_TESTS\_PREREG.md} of the repository \url{https://github.com/nihalunfc/nprime} (first commit 06:13~UTC, 14 December 2026, before any computation). Each test ends as \emph{works} (every registered criterion met), \emph{partial}, \emph{fails}, or \emph{limit} (could not be run as registered). Table~\ref{tab:verdicts} gives the verdicts; Fig.~\ref{fig:panels} shows six of the tests.
+
+\input{verdicts.tex}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/tt_panels.png}
+\caption{Six of the tests. (a) TT2: best share of the relaxation price used, quantum against classical chains of the same dimension, by excess-entropy bin. (b) TT3: time count of heavy-tailed renewal counters; fitted exponents against predictions. (c) TT4: a clock falling from $10r_s$, counted by a distant observer over growing coordinate time. (d) TT5: clocks against the counter ceiling ($\eta=1$) and the resonator bound $\sqrt{2Q}$. (e) TT9: dating accuracy of tree-ring segments against segment length, seven sites. (f) TT13: the prime clock at $4\times10^{18}$ against two forecasts fixed before computing it.}\label{fig:panels}
+\end{figure}
+
+\section{Theory checks}
+\input{tt1.tex}
+
+\paragraph{TT2: quantum relaxation price.} For GKSL dynamics with a unique fixed state $\sigma$, the history ensemble $\{\rho_t\}$ has Holevo quantity $\chi=\min_\omega\overline{D(\rho_t\|\omega)}\le\overline{D(\rho_t\|\sigma)}\le D(\rho_0\|\sigma)$, by the Ohya--Petz radius and monotonicity of relative entropy; every measured count is at most $e^\chi$. In 1{,}000 random qubit and qutrit generators and 108 XXZ chain histories ($N=3,4,5$, dephasing and boundary damping) there was no violation (largest share $\chi/D(\rho_0\|\sigma)=0.53$). The registered claim that coherence helps no more than a classical probability current failed: binned by $D(\rho_0\|\sigma)$, quantum dynamics reach shares of 0.39--0.53, classical chains of the same dimension at most 0.08, even when strongly driven. A 2-state classical chain cannot rotate its probability at all, and a 3-state one only weakly (the Barato--Seifert bound~\citep{BaratoSeifert2017}), while a weakly damped quantum state precesses through many distinguishable directions. \lab{H2a works; H2b fails}
+
+\paragraph{TT3: hidden and long memory.} For readouts $Y=f(X)$ of random Markov chains, the price with the full state held in 600 of 600 cases, and the visible-only form $\ln\NT(Y)\le D(q_0\|f\pi)$ failed in 9, as registered. A visible counter driven through $k$ hidden states obeyed the ceiling with the true $\Sigma$ in 90 of 90 cases and broke it in 15 (all $k\ge3$, up to 2.6 times the ceiling) when $\Sigma$ was estimated from visible steps. For Pareto renewal counters with tail $\alpha$ (steps $\pm1$, $2\times10^5$ paths, KSG estimator on ranks~\citep{Kraskov2004}), the fitted exponents of $\NT$ in $T$ over $10^3$--$10^5$ were $0.006$, $0.034$, $0.211$, $0.334$, $0.493$ for $\alpha=0.5,0.8,1.3,1.6,3$, against $0,0,0.231,0.375,0.5$; all within $0.07$. With infinite mean waiting time the count saturates. \lab{works}
+
+\paragraph{TT4: relativity.} A clock counted in another observer's time keeps its count under linear time maps exactly. For periodic rate modulation the relative change is linear in the modulation and extrapolates to $6\times10^{-13}$ (Galileo eccentric orbits), $4\times10^{-14}$ (GPS) and $3.5\times10^{-8}$ (Hulse--Taylor), inside the sandwich bound of the relativity study~\citep{SulaimanRel}. A clock falling from $10r_s$ into a Schwarzschild hole holds $\NT=2.76$ in its own time; a distant observer sampling uniform coordinate time sees at most 2.55, and 1.002 over $10^5 r_s/c$: the frozen image holds no time. \lab{works; low-risk consistency checks}
+
+\section{Clocks, motors, oscillators, records}
+\paragraph{TT5: atomic and optical clocks.} From published stability, power and line $Q$ of nine clock types, the one-day count ranges from $2\times10^5$ (quartz watch) to $2.4\times10^{17}$ (strontium lattice). Every clock is $10^{-4}$--$10^{-7}$ of the resonator bound, and $\eta=\NT/\sqrt{\Sigma/4\pi}$ rises with $Q$ (Spearman 0.93). Three clocks with $Q>10^4$---a watch crystal, an oven quartz and a chip-scale atomic clock---sit \emph{below} the counter ceiling at wall power ($\eta=1.6\times10^{-4}$, $1.3\times10^{-3}$, $0.036$): the resonator law allows a clock to beat the ceiling but does not make it. Several powers are assumptions; no conclusion changes under a factor of 10. \lab{partial}
+
+\paragraph{TT6: molecular motors.} With literature randomness parameters and free energy per step, kinesin-1, myosin V, dynein, F1-ATPase and RNA polymerase II use 10--23\% of the counting ceiling and need 3--10 ATP for two instants, consistent with TUR analyses of motors~\citep{HwangHyeon2018}. Inputs are typical values, not refits of raw traces. \lab{works}
+
+\paragraph{TT7: chemical oscillators running down.} Stochastic Brusselator and Sel'kov models in a closed vessel ($\Omega=300$, 200 runs each, fuel consumed) give ensemble window counts of 1.14 and 1.46 in the first five periods and about 1.00 afterwards: noise dephases the runs long before the fuel runs out. The registered monotone decline with the fuel (Spearman $<-0.8$) failed ($-0.09$, $-0.71$). The relaxation price and the coherence bound are vacuous for irreversible kinetics, and no experimental traces were reachable. \lab{fails}
+
+\paragraph{TT9: tree rings.} Segments of $w$ rings from seven dplR sites~\citep{Bunn2008} were dated against the other trees' chronology. Median accuracy at $w=50$ is 0.83 and every site reaches 1.0 by $w=100$; the Fano lower bound gives $\NT/N=0.19$ at $w=50$ (registered 0.5, failed) and crosses 0.5 at 20--90 rings (registered 20--80, failed at one site). A ring tally with 1\% missed or doubled rings gives $\NT/\sqrt N=3.9$--$4.0$ for $N=100$--$1000$: stamped records grow with their number, an unstamped tally as its square root. \lab{partial}
+
+\paragraph{TT10: computers and erasure.} No device or experiment sits below its floor. Erasure experiments reach 1.05--1.46 times $k_BT\ln2$~\citep{Berut2012,Jun2014,Hong2016}; a quartz watch spends about $10^{14}k_BT$ per instant and a CPU cycle counter about $10^{12}k_BT$ per stamped cycle. \lab{works}
+
+\section{Extremes}
+\paragraph{TT11: black holes and cosmology.} The remark that the number of Planck times in a Hubble time is $\sqrt{S_{\rm dS}/\pi}$ is an identity, since $S_{\rm dS}=\pi(t_H/t_P)^2$; it is withdrawn as a prediction. Ringdowns of GW150914 and GW250114~\citep{Isi2021,LVK2025} hold $\NT\approx13$ and $62$, 76 orders of magnitude (in $\Sigma$) inside the ceiling set by the horizon-area gain: the bound holds and constrains nothing. A Hawking-quantum counter uses 0.67--1.33 of the ceiling depending on the mean energy per quantum: inconclusive. \lab{partial}
+
+\paragraph{TT12: nulls.} A stationary chain read at the present has $\NT=1$ exactly (500 chains). Finite histories with a circular-shift bias correction give 0.9997 (Ising) and 1.00002 (Langevin). Five of six optical-trap records~\citep{Argun2020} give at most 1.0084, including a trap known to be irreversible (1.0005): stationarity, not reversibility, sets $\NT=1$. One double-well record gives 1.016 against the registered 1.01, not significant against its surrogates ($p=0.13$). Free diffusion read by displacement gives $F_0$. \lab{partial}
+
+\paragraph{TT13: the prime clock.} From the complete histogram of prime gaps below $4\times10^{18}$~\citep{OliveiraSilva2014}, which reproduces $\pi(4\times10^{18})$ exactly, $\ln\NT=\ln(N-2)-(N-2)^{-1}\sum_g N(g)\,g\ln g$ gives $\NT/\pi(N)=0.693158$. Forecasts fixed before the computation: frozen P9 code $0.69237\pm0.00198$ (hit) and the registered method-B values continued in $1/\ln N$, $0.69319\pm0.00040$ (hit, off by $3\times10^{-5}$). The limit $e^{\gamma-1}=0.65522$ is still $0.038$ away. The registered heights $10^{15}$--$10^{18}$ stay open. \lab{works at $4\times10^{18}$; limit for the registered heights}
+
+\section{What the failures teach}
+Four lessons came from the tests that did not work. (i) Every entropy law of the theory must be stated with the entropy of the full state; estimates from visible transitions undercount it (TT3). (ii) Coherence is a resource for time beyond a classical current at fixed dimension (TT2); the classical statement should be restricted to classical systems. (iii) The fastest way a system loses shared time is dephasing, not running out of fuel (TT7): the count of an ensemble measures common time, which noise destroys in a few periods. (iv) A bound that allows something does not make real devices do it (TT5), and a bound that holds by 76 orders of magnitude says nothing (TT11). The prime clock, the memory laws, the motors, the erasure floors and the nulls held as registered.
+
+\paragraph{Data and code.} Code \texttt{nprime/tt*.py}, results \texttt{docs/results/TT*.json} and the write-up \texttt{docs/research/TIME\_TESTS.md} in \url{https://github.com/nihalunfc/nprime}. Open data: DeepCalib trap records (GitHub), dplR ring-width data (GitHub mirror of CRAN), Oliveira e Silva's gap table (GitHub mirror).
+
+\bibliographystyle{unsrtnat}
+\begin{thebibliography}{99}
+\bibitem{Monti2016} M.~Monti and P.~R. ten Wolde, Phys. Biol. 13, 035005 (2016).
+\bibitem{Monti2018} M.~Monti, D.~K. Lubensky and P.~R. ten Wolde, Phys. Rev. Lett. 121, 078101 (2018).
+\bibitem{SulaimanQ1} N.~V. Sulaiman, How much time is there?, Zenodo, doi:10.5281/zenodo.24982418 (2026).
+\bibitem{SulaimanLedger} N.~V. Sulaiman, The entropy--time theory: axioms, theorems, status and falsifiers, \url{https://github.com/nihalunfc/nprime} (2026).
+\bibitem{SulaimanRel} N.~V. Sulaiman, Relativity of entropy and the time count, \url{https://nihalsulaiman.com/n-prime/relativity-of-entropy/} (2026).
+\bibitem{Esposito2010} M.~Esposito and C.~Van den Broeck, Phys. Rev. Lett. 104, 090601 (2010).
+\bibitem{Barato2015} A.~C. Barato and U.~Seifert, Phys. Rev. Lett. 114, 158101 (2015).
+\bibitem{Gingrich2016} T.~R. Gingrich, J.~M. Horowitz, N.~Perunov and J.~L. England, Phys. Rev. Lett. 116, 120601 (2016).
+\bibitem{Pietzonka2022} P.~Pietzonka, Phys. Rev. Lett. 128, 130606 (2022).
+\bibitem{BaratoSeifert2017} A.~C. Barato and U.~Seifert, Phys. Rev. E 95, 062409 (2017).
+\bibitem{Kraskov2004} A.~Kraskov, H.~St\"ogbauer and P.~Grassberger, Phys. Rev. E 69, 066138 (2004).
+\bibitem{HwangHyeon2018} W.~Hwang and C.~Hyeon, J. Phys. Chem. Lett. 9, 513 (2018).
+\bibitem{Bunn2008} A.~G. Bunn, Dendrochronologia 26, 115 (2008).
+\bibitem{Berut2012} A.~B\'erut et al., Nature 483, 187 (2012).
+\bibitem{Jun2014} Y.~Jun, M.~Gavrilov and J.~Bechhoefer, Phys. Rev. Lett. 113, 190601 (2014).
+\bibitem{Hong2016} J.~Hong, B.~Lambson, S.~Dhuey and J.~Bokor, Sci. Adv. 2, e1501492 (2016).
+\bibitem{Isi2021} M.~Isi et al., Phys. Rev. Lett. 127, 011103 (2021).
+\bibitem{LVK2025} LIGO--Virgo--KAGRA Collaboration, Phys. Rev. Lett. 135, 111403 (2025).
+\bibitem{Argun2020} A.~Argun et al., Appl. Phys. Rev. 7, 041404 (2020).
+\bibitem{OliveiraSilva2014} T.~Oliveira e Silva, S.~Herzog and S.~Pardi, Math. Comp. 83, 2033 (2014).
+\bibitem{Roldan2015} \'E.~Rold\'an et al., Phys. Rev. Lett. 115, 250602 (2015).
+\end{thebibliography}
+\end{document}

@@ -27,6 +27,7 @@ from scipy.optimize import minimize
 from .tt_common import F0, ceiling, counter_NT, stationary
 
 TS = [0.5, 1, 2, 5, 10, 20, 50]
+FULL = [False]
 
 
 def ring_W(d, fw, bw):
@@ -124,7 +125,7 @@ def climb(args):
 
     x0 = np.log(W0[mask])
     res = minimize(f, x0, method="Nelder-Mead",
-                   options=dict(maxfev=40 if quick else 150, xatol=1e-3, fatol=1e-6))
+                   options=dict(maxfev=40 if quick else (400 if FULL[0] else 150), xatol=1e-3, fatol=1e-6))
     W = unpack(res.x)
     Tm = min(T, 500 / W.sum(1).max())
     NT, S = counter_NT(W, C, Tm, M=400, readout=ro, Kpad=2.0)
@@ -147,26 +148,32 @@ def nonsteady(args):
     return dict(seed=seed, d=d, T=T, readout=ro, NT=NT, Sigma=S, margin=ceiling(S) - NT)
 
 
-def run(out, quick=False, procs=3, log=print):
+def run(out, quick=False, procs=3, log=print, full=False):
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
     R = {"test": "TT1 sharp counting ceiling", "F0": F0}
     cases = grid_cases(quick)
+    full_grid = full
     full = len(cases)
     rs = np.random.default_rng(2026)
-    pick = rs.choice(full, size=min(full, 400 if quick else 20000), replace=False)  # amendment 4
+    pick = rs.choice(full, size=min(full, 400 if quick else 20000), replace=False) if not full_grid else np.arange(full)  # amendments 4, 5
     cases = [cases[i] for i in sorted(pick)]
     log(f"TT1 grid: {len(cases)} of {full} cases (seeded sample)")
     with Pool(procs) as pool:
-        res = pool.map(eval_case, cases, chunksize=64)
+        res = []
+        for i, r in enumerate(pool.imap(eval_case, cases, chunksize=16)):
+            res.append(r)
+            if (i + 1) % 2000 == 0:
+                log(f"  {i + 1} screened ({time.time()-t0:.0f}s)")
         log(f"  screened in {time.time()-t0:.0f}s")
         close = [c for c, r in zip(cases, res) if r["margin"] < 0.005]
+        log(f"  {len(close)} cases with margin < 0.005 to recheck")
         rech = pool.map(eval_case, [c[:5] + (480, 2.0) for c in close], chunksize=4)
         log(f"  rechecked {len(rech)} close cases")
-        seeds = range(8 if quick else 60)
+        seeds = range(8 if quick else (200 if full_grid else 60))
         climbs = pool.map(climb, [(s, "margin" if s % 2 == 0 else "share", quick) for s in seeds])
         log(f"  climbs done {time.time()-t0:.0f}s")
-        ns = pool.map(nonsteady, [(1000 + s, quick) for s in range(30 if quick else 300)])
+        ns = pool.map(nonsteady, [(1000 + s, quick) for s in range(30 if quick else (400 if full_grid else 300))])
     grid_min = min(res, key=lambda r: r["margin"])
     R["grid"] = dict(n=len(res), n_registered_grid=full, min_margin=grid_min["margin"], worst=grid_min,
                      max_share=max(r["share"] for r in res),
@@ -206,5 +213,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="tt_out")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--procs", type=int, default=3)
+    ap.add_argument("--full", action="store_true", help="whole registered grid, 200 climbs (amendment 5)")
     a = ap.parse_args()
-    run(a.out, a.quick, a.procs)
+    FULL[0] = a.full
+    run(a.out, a.quick, a.procs, full=a.full)

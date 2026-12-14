@@ -229,3 +229,11 @@ over 50 hours in all. The run was stopped before it wrote any result (it reports
 grid is replaced by a seeded uniform random sample of 20,000 of its cases (numpy seed 2026), and the
 adversarial part by 60 Nelder–Mead climbs of at most 150 evaluations each (two objectives alternating);
 300 non-steady starts for H1c. H1a–H1c are unchanged.
+
+## Amendment 5 (2026-12-14, TT1)
+
+The slowness behind amendment 4 was thread oversubscription (each worker's linear algebra spawned threads on
+four cores), not the cases: single-threaded, the 20,000-case sample ran in 56 s. The sampled run finished
+(no violation; `TT1_ceiling_sample.json`). The originally registered specification is now run as well:
+the whole grid of 304,964 cases, 200 climbs of up to 400 evaluations, 400 non-steady starts. Its result,
+pass or fail, decides H1a–H1c.
