@@ -1,0 +1,138 @@
+# The entropy–time theory: axioms, theorems, status and falsifiers
+
+Author: Nihal Vellaramkallingal Sulaiman. Companion to the paper *How much time is there?*
+(docs/paper/quantity-of-time, Zenodo 10.5281/zenodo.24982418). This file is the single
+place where every claim of the theory is stated once, with its status. Numbers come from
+`docs/results/TS_time_stress.json` (stress tests), `docs/results/TR_time_rerun.json`
+(independent reruns) and the results files named in each row.
+
+Status labels: **Lean** (machine-checked, `lean/NPrimeProofs/`), **proven** (written proof),
+**conditional** (proof assumes a named conjecture), **numerical** (exact computation or
+simulation, no proof), **measured** (real data), **conjectural**, **refuted** (and kept).
+
+## 1. Axioms
+
+* **A1 Time is distinction.** The quantity of time of a history is the number of its instants
+  that the system's own state can tell apart, `N_T = exp I(t; X_t)` with `t` uniform over the
+  history. (Quantum: Page–Wootters history state, count `e^E`, and `N_T ≤ e^E` by Holevo.)
+* **A2 Only what is held counts.** `X_t` is what the system physically holds at `t`; no outside
+  clock is read.
+* **A3 Classical dynamics.** Classical systems are Markov jump processes obeying local detailed
+  balance, with entropy production defined by Schnakenberg/Seifert (`k_B = 1`, nats).
+* **A4 Records.** A record is a degree of freedom that, once written, later dynamics does not
+  change.
+
+Everything below is derived from A1–A4 plus standard mathematics, except where a row says
+otherwise.
+
+## 2. Structure of the count
+
+| # | Statement | Status |
+|---|---|---|
+| T1 | `1 ≤ N_T ≤ min(#instants, #states)` | Lean (`TimeCount`) |
+| T2 | Coarse-graining the readout never raises `N_T` (data processing) | Lean, deterministic case (`TimeCount.NT_comp_le`); proven in general |
+| T3 | `ln N_T = mean_t D(p_t ‖ p̄)`, the mean novelty of an instant | proven |
+| T4 | **Reversal invariance**: a history and its time-reverse have the same `N_T` (the map `t ↦ T − t` preserves the uniform moment) | proven (new statement) |
+
+T4 is why `N_T` measures duration and not direction: the count cannot tell which way the film
+runs. Direction is measured by entropy production, and the two are linked only through the
+inequalities of Section 3. A "more entropy production, more instants" law cannot hold in
+general, and none is claimed.
+
+## 3. Two currencies: what entropy buys
+
+Time is paid for in two different kinds of entropy production.
+
+| # | Statement | Status |
+|---|---|---|
+| C1 | **Relaxation price.** For a bounded Markov readout, `ln N_T ≤ mean_t D(p_t ‖ π) ≤ D(p_0 ‖ π)`, which is the non-adiabatic (excess) entropy still to be produced. Under detailed balance it is `(F − F_eq)/k_B T`. Housekeeping entropy production (cycles, rhythms, steady currents) does not enter. | **Lean** (`EntropyTime.lnNT_le_initial`, discrete time); 0 violations in 600 random relaxations (S3) |
+| C2 | **Counting price.** For a current `K_t` of a Markov jump process, `N_T = sqrt(J²T/4πD)(1+o(1)) ≤ sqrt(Σ/4π)` | proven (asymptotic; TUR, KUR) |
+| C2′ | **Sharp form at every length**: `N_T ≤ F0 + sqrt(Σ/4π)` with `F0 = 1.14218`, steady start | conjectural, survived S1. No violation in 24 rings, 160 random 3–5-state networks and 12 adversarial climbs, with readout `K` or `(state, K)`. The bound is tight only as `Σ → 0` (an unbiased counter at T = 320: 1.1413 against 1.1422). With `Σ ≥ 1, 5, 20` forced, the smallest margins were 0.29, 0.59 and 0.71. The largest share of the ceiling used, `4π(N_T − F0)²/Σ`, was 0.68 |
+| C2″ | The ceiling covers overdamped jump processes only. A resonator with quality factor `Q` beats it by `2Q` (`2Q/√F` with amplifier noise) | proven (P6, identity Lean); caesium and GNSS clocks above the ceiling, as P6 says (measured) |
+| C3 | **Records.** `N_T − 1 = S/(k ln x)` in the cavity; `N_T/(N+1) → e^{−h(p)/p}` for records written with probability `p` | Lean (`TimeCount`, `RecordLimit`); rerun R2 |
+| C3′ | The linear law needs *time-stamped* records, not permanent ones: stamped records erased at 10 % per tick keep 211 of 251 instants at N = 1000; identical marks give 13 (square root, a counter); marks that fade give 1.0–1.7 (law L0) | numerical, exact (S4) |
+| C4 | **Making price.** A steady classical clock pays at least `≈ 4π N_T²` nats (29.1 nats for `N_T = 2`); resetting costs only `ln N_T` | proven in the Gaussian regime (TKUR); Landauer |
+
+C1 is the new result of this round. With C2 it says where instants come from: **a system with
+bounded memory gets its instants from relaxing (excess entropy). Steady dissipation, however
+large, buys instants only if a counter integrates it (square root) or records are stamped
+(linear).**
+
+## 4. The arrow of time
+
+| # | Statement | Status |
+|---|---|---|
+| R1 | **Arrow floor.** Any test that tells forward from reversed films with accuracy `a` needs `Σ ≥ (2a − 1) ln(a/(1−a))`; for 90 % this is `0.8 ln 9 = 1.758` nats, for every process | **Lean** (`EntropyTime.arrow_floor`); 0 violations on 400 random chains (S2). The bound is reached only by a process whose log-ratio takes two values; the best 3-state chain found needs 1.86 nats |
+| R2 | 3.285 nats for 90 % is the weak-drive (Gaussian) value, not a universal number | numerical; a fitted colloid model needs 3.96, and the colloid data 8.0 (PC1) |
+| R3 | Direction before duration: half a bit about the direction comes before half a bit about the time | numerical (weak drive, ratio about 4); measured ratio 10.6 (colloid) |
+
+## 5. A second law for time
+
+| # | Statement | Status |
+|---|---|---|
+| S-A | Accumulated time information `(N+1) ln N_T` never decreases | proven; verified |
+| S-B | A stretch of fixed length loses instants as it moves later (time-homogeneous Markov, full state) | proven; **fails for hidden-Markov readouts**: rises in 58 of 600 random cases, the largest by 0.0044 (S5) |
+| S-C | Each lost instant is paid for in entropy production (mismatch cost) | proven; verified |
+| S-D | Coarse-graining lowers the count; the coarse count can recur (cat map) | proven; exact |
+| S-E | `max_i N_T(X_i) ≤ N_T(X) ≤ Π N_T(X_i)` for parts independent given `t` | proven |
+
+## 6. Primes, quantum clocks, emergence
+
+| # | Statement | Status |
+|---|---|---|
+| P-1 | Primes read as a clock: `N_T ≤ π(N)` exactly | proven |
+| P-2 | `N_T/π(N) → e^{γ−1}` | conditional (Hardy–Littlewood); exact to 1e14, registered forecasts hit at 1e10–1e14 |
+| P-3 | Every maximum-entropy clock has `e^{γ−1}`; the primes' order buys no time | proven (model); conditional (primes) |
+| Q-1 | Quantum ceiling `e^{C_r}`; ideal `d`-level clock `e^{2(H_d−1)}/d` | proven; optimality over all measurements checked `d ≤ 4`, conjectured beyond |
+| E-1 | One-nat onset `N* ∝ ε^{−(2β+γ)}` | proven for Curie–Weiss, twin identity Lean; numerical in five systems; fails for first-order Potts |
+
+## 7. The brain result, read with the theory
+
+The time-dissipation study (TD, `docs/research/TIME_DISSIPATION.md`) found that within a
+recording session, states with more irreversibility hold *fewer* instants, while slower firing
+changes move with the count. T4 and C1 predict this pattern. Irreversibility measured from
+short windows is mostly housekeeping (fast cycles and rhythms). Housekeeping buys no instants
+for a bounded readout, and it speeds up mixing, which shrinks `D(p_t ‖ π)`. In 600 random
+relaxations the time count correlates with total entropy production at Spearman −0.70, with
+the housekeeping part at −0.72, and with the non-adiabatic part at +0.71 (S3). A
+controlled sweep on one chain raises housekeeping 10⁴-fold and drives `N_T` from 1.022 to 1.000.
+
+The testable form, to be registered before new data are opened: **within a session, the count
+rises with the slow non-stationary (excess) part of entropy production and does not rise with
+the stationary (housekeeping) part.**
+
+## 8. What would break the theory
+
+| Falsifier | Status |
+|---|---|
+| A bounded classical readout with `ln N_T > D(p_0 ‖ π)` | impossible (Lean C1); a violation in data means the readout was not bounded or Markov |
+| An overdamped jump-process counter with `N_T > F0 + sqrt(Σ/4π)` | none in S1 search (random + adversarial); open conjecture |
+| 90 % arrow accuracy with less than 1.758 nats | impossible (Lean R1) |
+| A thermally limited linear resonator off `2Q/√F` | passed (PC1 H6, H7) |
+| Prime clock outside registered band at 1e15, 1e16, 1e18 | open (forecasts registered) |
+| Free diffusion read from displacement above 1.142 | passed (PC1 H5c: max 1.123) |
+| Within-session brain count rising with housekeeping EP | to be tested (Section 7) |
+
+## 9. Status of the ten published predictions (paper Sec. 11)
+
+| | Prediction | Test so far | Verdict |
+|---|---|---|---|
+| P1 | Free diffusion holds 1.142 | colloid equilibrium records 1.10–1.12 (PC1) | pass |
+| P2 | 90 % arrow: 3.285 (fixed sample), 1.758 (sequential) | colloid 8.0 nats | 1.758 floor holds (now Lean); 3.285 is a weak-drive value and failed on data |
+| P3 | Direction/time ratio ≈ 4 | colloid 10.6 | order holds, ratio fails |
+| P4 | Kinesin 7.5, ceiling 14 | MINFLUX data 7–70× below ceiling | consistent |
+| P5 | Phase-only clock forgets days | flies: partly supported (LC1); people: no power | partial |
+| P6 | Resonator beats ceiling by 2Q | colloid/GNSS H6, H7 | pass |
+| P7 | Page–Wootters `1 + Np` | proven | — |
+| P8 | One-nat exponent `2β+γ` | Curie–Weiss proof; brain partly supported (G4) | partial |
+| P9 | Prime clock forecasts | hits at 1e10, 1e11, 1e12, 1e13, 1e14 | pass (5/5) |
+| P10 | Planck times per Hubble time | untestable now | speculative |
+
+## 10. Independent reruns (R)
+
+All with code that shares nothing with the original modules (`nprime/time_rerun.py`):
+`F0 = 1.142178` by quadrature (paper 1.14218); record law ratios at N = 3000 approach
+`e^{−h(p)/p}` (0.25018 vs 0.25 at p = ½); `E[S ln S] = 1 − γ` to 1e−15, so `e^{γ−1} = 0.655220`;
+prime clock `N_T/π` = 0.741876, 0.732927, 0.725441 at 1e7, 1e8, 1e9 with an independent sieve
+(paper 0.74188, 0.73293, 0.72544); counter excess `N_T − sqrt(J²T/4πD)` falls to 0.374 at T = 800
+(paper ≈ 0.36 in the limit).

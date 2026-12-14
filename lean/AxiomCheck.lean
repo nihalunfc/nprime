@@ -97,3 +97,12 @@ import NPrimeProofs
 #print axioms NPrime.ChakravalaPalindrome.S_reverse
 #print axioms NPrime.ChakravalaPalindrome.S_palindrome
 #print axioms NPrime.ChakravalaPalindrome.chakravala_length_even
+#print axioms NPrime.EntropyTime.gibbs
+#print axioms NPrime.EntropyTime.log_sum
+#print axioms NPrime.EntropyTime.compensation
+#print axioms NPrime.EntropyTime.mean_novelty_le
+#print axioms NPrime.EntropyTime.kl_step_le
+#print axioms NPrime.EntropyTime.kl_iter_le
+#print axioms NPrime.EntropyTime.lnNT_le_initial
+#print axioms NPrime.EntropyTime.kl_ge_bkl
+#print axioms NPrime.EntropyTime.arrow_floor
