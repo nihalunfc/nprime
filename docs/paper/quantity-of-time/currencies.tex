@@ -1,0 +1,37 @@
+% v1.6: two currencies of time (study TS; docs/research/TIME_THEORY.md, nprime/time_stress.py,
+% lean/NPrimeProofs/EntropyTime.lean)
+\section{Two currencies: what entropy buys}\label{sec:currencies}
+
+A history and its time-reverse have the same count: the map $t\mapsto T-t$ preserves the uniform moment, so $I(t;X_t)$ is unchanged. The quantity of time measures duration and is blind to direction; entropy production measures direction. A law of the form ``more entropy production, more instants'' therefore cannot hold in general, and the theory does not claim one. The two are linked by inequalities, and these come in two currencies.
+
+\begin{theorem}[Relaxation price]\label{thm:relax}
+Let $X$ be a Markov chain with kernel $K$ and full-support stationary law $\pi$, started from $p_0$, and read at $m$ consecutive moments with laws $p_t$. Then
+\begin{equation}
+\ln\NT=\frac1m\sum_t D(p_t\Vert\bar p)\ \le\ \frac1m\sum_t D(p_t\Vert\pi)\ \le\ D(p_0\Vert\pi),\label{eq:relax}
+\end{equation}
+and the first gap is exactly $D(\bar p\Vert\pi)$.
+\end{theorem}
+
+The first inequality is the compensation identity $\sum_tD(p_t\Vert\pi)=\sum_tD(p_t\Vert\bar p)+m\,D(\bar p\Vert\pi)$; the second is data processing, $D(p_0K\Vert\pi)\le D(p_0\Vert\pi)$. In continuous time take $K=e^{Lh}$. The right-hand side is the total non-adiabatic entropy the system still has to produce~\citep{Schnakenberg1976}; under detailed balance it is $(F_0-F_{\rm eq})/\kB T$, the free-energy price of Sec.~\ref{sec:relativity}. Housekeeping entropy production, the steady dissipation that maintains cycles, rhythms and currents, does not appear: \emph{for a system with bounded memory it buys no instants at all}. \lab{Proven; machine-checked (\texttt{EntropyTime.lean}, theorem \texttt{lnNT\_le\_initial})}
+
+In 600 random networks of 3--6 states with cycle forces from 0 to 30, started far from steady state, Eq.~\eqref{eq:relax} was never violated. Across them $\ln\NT$ correlates with the total entropy produced at Spearman $-0.70$, with its housekeeping part at $-0.72$ and with its non-adiabatic part at $+0.71$. On one network, raising the cycle force from 0 to 80 multiplies the housekeeping entropy by $10^4$ and lowers $\NT$ from $1.022$ to $1.000$: circulation speeds up forgetting. This is the pattern found inside single brains, where the more irreversible state holds fewer instants~\citep{Sulaiman2026td}.
+
+Steady dissipation buys time only when something integrates it. A counter turns it into instants at the square-root rate of law L1. I conjecture the sharp form
+\begin{equation}
+\NT\ \le\ F_0+\sqrt{\Sigma/4\pi\kB},\qquad F_0=1.14218,\label{eq:sharp}
+\end{equation}
+at every length $T$, for every current of a Markov jump process started in its steady state and read alone or with the state. An exact search (uniformised joint law of state and current) over 24 driven rings, 160 random 3--5-state networks and 12 adversarial climbs found no violation. The bound is approached only as $\Sigma\to0$ (an unbiased counter at $T=320$ holds $1.1413$), the margins with $\Sigma\ge1$, 5 and 20 imposed were at least 0.29, 0.59 and 0.71, and the largest share of the ceiling used, $4\pi(\NT-F_0)^2/\Sigma$, was 0.68. Resonators are outside the class and beat it by $2Q$ (P6). \lab{Conjecture; exact numerical search}
+
+Records lay down time linearly (L2), but what the law needs is a time stamp, not permanence. If each record is erased with probability $\mu$ per tick, stamped records still hold 211 of 251 instants after 1000 ticks at $\mu=0.1$; identical marks hold 13 even with $\mu=0$ (a counter, L1), and fading marks 1.7 at $\mu=0.01$ and 1.0 at $\mu=0.1$ (L0). \lab{Exact}
+
+\begin{theorem}[Arrow floor]\label{thm:arrowfloor}
+Let $P$ be the law of a film and $Q$ the law of the same film reversed. A test that says ``forward'' with probability $a$ on forward films and $1-a$ on reversed films needs
+\begin{equation}
+\Sigma=D(P\Vert Q)\ \ge\ (2a-1)\ln\frac{a}{1-a},
+\end{equation}
+which is $0.8\ln9=1.758$ nats for $a=0.9$, for every process.
+\end{theorem}
+
+The proof is data processing onto the yes/no decision. \lab{Proven; machine-checked (\texttt{EntropyTime.lean}, theorem \texttt{arrow\_floor})} The bound is reached only when the log-likelihood ratio takes two values; the best three-state chain found by search needs 1.80 nats, and a weakly driven ring needs 3.3, the Gaussian value of Sec.~\ref{sec:emergence}. So $3.285$ nats is a property of weak driving, not a universal threshold, which is why a driven colloid needed 8.0 nats without contradicting the theory. In 400 random chains with exact path enumeration the floor was never crossed.
+
+\emph{Where the second law stops.} Theorem~\ref{thm:window} needs the full Markov state. For a readout of a hidden Markov chain the count of a fixed-length stretch rose in 58 of 600 random cases, by at most 0.0044. \lab{Exact counterexamples}
