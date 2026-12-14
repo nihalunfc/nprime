@@ -1,0 +1,59 @@
+{
+ "kind": "counter",
+ "name": "Reference: unbiased 4-state ring counter at equilibrium (approaches F0 from below)",
+ "author": "N Prime study TT (TT1)",
+ "rates": [
+  [
+   0,
+   10,
+   0,
+   10
+  ],
+  [
+   10,
+   0,
+   10,
+   0
+  ],
+  [
+   0,
+   10,
+   0,
+   10
+  ],
+  [
+   10,
+   0,
+   10,
+   0
+  ]
+ ],
+ "currents": [
+  [
+   0,
+   1,
+   0,
+   -1
+  ],
+  [
+   -1,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   -1,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   -1,
+   0
+  ]
+ ],
+ "T": 10,
+ "readout": "K"
+}
