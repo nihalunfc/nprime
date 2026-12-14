@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\NT}{N_T}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\st}[1]{\textsf{\footnotesize[#1]}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\pending}[2]{\par\smallskip\noindent\fcolorbox{gray!60}{gray!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textsf{\textbf{Still running: #1.}} #2}}\par\smallskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{lesson}{Lesson}
+
+\title{Counting instants, crossing one nat, deciding locally:\\[4pt]\large a synthesis of the time count, emergence and the DEAD model,\\ with what is proven, what is measured, what failed and what is speculation}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{14 December 2026 \quad (synthesis, draft v1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Three lines of work in this study ask three questions. How much time does a system hold? When does a collection of parts become a whole? Can a system with no central controller adapt, keep its past and let its own large-scale variables steer it? The answers proposed are three quantities measured in the same unit. The \emph{time count} $\NT=\exp I(t;X_t)$ is the number of instants a state can tell apart. A level is \emph{emergent} when its macro carries at least one nat of information beyond the same parts shuffled. A \emph{DEAD} system (decentralised, evolving, adaptive, self-determining) is one in which every part updates only from what reaches it through its own causal neighbourhood. This paper puts the three together and checks the joint picture against sixteen pieces of work (twenty studies), most of them pre-registered, that were completed on a single day. It separates four kinds of statement. \emph{Proven:} five axioms force the exponential of mutual information as the count; an event ceiling $\NT\le N_{\rm Poi}(\Gamma T)$ that contains the accuracy--resolution law of Meier et al.\ as a corollary; a split of the quantum count into coherence plus a classical part; a second law for partial readouts; a closed form for the count of Hawking radiation, which tends to one quarter of the steps; and an exact reading of the sieve of Eratosthenes as independent local agents. \emph{Measured or computed:} a central hub loses to local rules in all 72 tracking settings because of message latency but recovers faster after global shocks, in toy models and in 55 years of exchange rates; information about the moment something fell into a model black hole escapes one emission after the Page time; the photon thermometer of the universe has counted about $1.7\times10^{44}$ instants, about 76\% of all it will count; and in origin-of-life chemistry the nat sits in the ignition switch, not in the living state. \emph{Failed:} the sharp counting ceiling, emergence in natural sleep and in developing tissue, felt duration as a reading of the count, a never-phantom dark energy (strained), a CMB without cold dark matter, and ten of sixteen market predictions; of 83 registered predictions in eight of the studies, 38 passed. \emph{Speculative:} that the universe is a DEAD system whose time is the sum of local counts. Five lessons recur across the themes, and the strongest is negative: one nat is a convention with no intrinsic scale, and passing it does not by itself show that anything collective is going on.
+\end{abstract}
+
+\tableofcontents
+
+\section{Three questions and one unit}\label{sec:intro}
+This paper is a cross-theme synthesis. The time theme has its own review~\citep{Review}, which covers the definition, theorems and tests of the time count in depth; here I keep only what is needed to connect it to the other two themes, emergence~\citep{Em} and decentralised adaptation~\citep{DM}. The occasion is practical. Sixteen pieces of work, twenty studies in all, were completed on 14 December 2026 (Table~\ref{tab:studies}), most with predictions registered in a public repository before any run, and together they test the three themes in settings as far apart as quantum dots, black holes, markets, sleeping brains, prebiotic chemistry and the integers. It is worth asking what they say jointly.
+
+The three quantities are:
+\begin{itemize}
+\item \textbf{The time count} $\NT=\exp I(t;X_t)$, with $t$ uniform over a history of length $T$ and $X_t$ the state (or readout) at $t$. It counts the instants the state can tell apart~\citep{Q1}. The same quantity was used before to rate biochemical clocks~\citep{MontiTenWolde2016,Monti2018}; what is developed in this study is its use as a general measure of time, with laws and prices.
+\item \textbf{Collective information} $C=\KL(P^\phi\,\|\,P^\phi_\perp)$, the divergence of the law of a macro $\phi$ from the law it would have if the parts were shuffled independently. A level is emergent when $C\ge1$ nat; a new phase begins where twin states at $\pm\varepsilon$ differ by one nat~\citep{Em}. The ingredients are known (multi-information, Ay et al., Hoel, Rosas $\Psi$); the fixed threshold, the two nulls, the ledger $\sum_vC_v\le\mathrm{TC}(X)$ and the level rule are this study's~\citep{PriorArt}.
+\item \textbf{A DEAD system}: decentralised, evolving, adaptive, self-determining. No variable reads the whole system, every part updates from its own causal neighbourhood, and outcomes are fixed by causes and events rather than by a central controller~\citep{DM}.
+\end{itemize}
+All three are information, in nats. That is the formal link: the time count is the information the present holds about \emph{when}; retrodiction in a DEAD system is the information the present holds about \emph{what was}; collective information is what the whole holds beyond its parts. Whether the link is more than formal is what the rest of the paper asks.
+
+\paragraph{Status labels.} Every claim carries one: \st{Lean} machine-checked; \st{proven} written proof; \st{exact} exact computation in a model; \st{measured} on public data; \st{numerical} simulation; \st{model} a number that depends on a stated physical model; \st{failed} a registered prediction that did not hold, or a claim withdrawn; \st{open}; \st{speculative} a reading with no test yet. Nothing here is new mathematics or new data unless a cited study says so; this paper's contribution is the joint reading and the five lessons of Section~\ref{sec:lessons}.
+
+\begin{table}[t]\centering\small
+\caption{The studies of 14 December 2026 drawn on here. ``Registered'' gives passed/total for the studies whose predictions were all scored pass or fail; the rest give the registered verdict. Every study has a page under \url{https://nihalsulaiman.com/n-prime/} and code in \url{https://github.com/nihalunfc/nprime}.}\label{tab:studies}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}\toprule
+Code & Study & Registered / verdict \\\midrule
+AX & Uniqueness of the count; event ceiling~\citep{AX} & proofs \\
+CP & Sharp counting ceiling and its open challenge~\citep{Challenge} & ceiling refuted \\
+REF & Hostile referee pass: flagship v1.7, DEAD model v1.2~\citep{Referee} & fixes applied \\
+PL & Laws of physics in time-count form~\citep{PL} & no deviation \\
+QC & Why coherence buys instants~\citep{QC} & split theorem \\
+PR/NR/QD & Partial readouts, timing floor, quantum-dot clock~\citep{Routes} & mixed \\
+W1/AF/IC & Why one nat; model-free arrow; inertial clocks~\citep{Aims} & W1 negative \\
+TG & Which entropy pays for time, graded brain states~\citep{TG} & inconclusive \\
+FT & Felt duration vs the time count~\citep{FT} & 0/5 (negative) \\
+DM & The DEAD model~\citep{DM} & 7/15 \\
+MK1 & Central control and local rules in markets~\citep{MK} & 6/16 \\
+PD & The primes as a sieve society~\citep{PD} & 10/15 \\
+OL & Origin of life as a one-nat onset~\citep{OL} & 2/6 (partly) \\
+SE1 & Sleep with thalamus and neocortex; cells to tissue~\citep{SE} & 4/12 (not supported) \\
+BB1 & The Big Bang as the zero of the count~\citep{BB} & 3/6 \\
+BH1 & Instants in black-hole evaporation~\citep{BH} & 6/8 (+1 partly) \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\section{Time: what is now proven, and what fell}\label{sec:time}
+\subsection{The count is forced}
+Study AX~\citep{AX} shows that the count is not one choice among many. \st{proven} Five axioms (the count of disjoint blocks adds, grouping \`a la Faddeev, multiplicativity for independent clocks, data processing, and a chain rule for stages) force a power mean of $e^{H(t\mid x)}$, data processing forces the exponent $r\le0$, and the chain rule forces $r=0$, which is $\exp I(t;X_t)$. The record law and the square-root exponent of the counting law hold for every $r$; only the constants of the counter need $r=0$. Earlier precedents for the definition itself (Monti and ten Wolde~\citep{MontiTenWolde2016,Monti2018}; Sumaya-Martinez~\citep{Sumaya2026}) are credited in the flagship paper~\citep{Q1}.
+
+\subsection{Ceilings that hold and one that fell}
+\st{proven} The \emph{event ceiling}: a clock that makes at most $\Gamma$ jumps per unit time holds no more instants than a Poisson counter of rate $\Gamma$, $\NT\le N_{\rm Poi}(\Gamma T)\approx\sqrt{\Gamma T/2\pi}+0.361$. Meier et al.'s accuracy--resolution trade-off~\citep{Meier2023}, $N\!R\le\Gamma$, follows as a corollary, and by uniformisation the bound covers every Markov clock with maximal exit rate $\Gamma$~\citep{AX}. An activity version $\NT\le N_{\rm Poi}(AT)$ is \st{open}: no violation in 117 cases.
+
+\st{failed} The \emph{sharp counting ceiling} $\NT\le F_0+\sqrt{\Sigma/4\pi}$ with $F_0=1.14218$, which had survived 304{,}964 registered grid cases, is false. An equilibrium four-state chain on the complete graph with rates spread from $0.0016$ to $148$ holds $\NT=1.1537$ at $\Sigma=0$ when the state and the jump count are both read, and $1.1471$ from the jump count alone~\citep{Challenge}. The square-root growth law and the relaxation price are untouched; what fell is the claim that the unbiased counter's constant is a universal intercept. The flagship paper withdrew it in v1.7~\citep{Referee}, and a public challenge now asks whether \emph{any} universal intercept exists.
+
+\st{Lean} The \emph{relaxation price} $\ln\NT\le\overline{D(p_t\|\pi)}\le D(p_0\|\pi)$ for any Markov kernel with stationary law $\pi$~\citep{Review}: instants are paid by relaxation (the non-adiabatic entropy of Esposito and Van den Broeck~\citep{EspositoVdB2010}), not by steady housekeeping dissipation. The reading is new; the inequality is a short corollary of known results. \st{Lean} The \emph{arrow floor} $\Sigma\ge(2a-1)\ln[a/(1-a)]$ to see the direction with accuracy $a$ is Rold\'an et al.'s~\citep{Roldan2015}; study AF read it backwards on colloid data as a model-free entropy bound and found it tighter than the two standard model-free bounds (the TUR and a sector bound) for windows of up to four steps, with no false arrow on equilibrium traces~\citep{Aims}.
+
+\subsection{Quantum clocks, partial readouts and real clocks}
+\st{proven} For dynamics covariant under the clock's own time translation, the Holevo count splits: $\chi_T\le C_r(\rho_0)+I_{\rm pop}$, coherence plus a classical population part~\citep{QC}. Coherence is the only excess entropy that can become instants without being spent. The best $d$-state classical chain reaches $\ln\NT\approx\tfrac12\ln d$ \st{numerical}, a $d$-level quantum clock $\ln d-c^*$ with $c^*=0.605819$ \st{numerical; no closed form found}; coherence doubles the logarithm. \st{proven} The ladder Laplacian with weights $1/|k-j|$ has eigenvalues $2H_n$ for every $d$, so the canonical phase reading is a strict local optimum; global optimality is \st{open}. \st{measured} Every one of 3{,}675 IBM qubits, from public calibration data, sits above the classical ceiling per nat (median factor 4.9). \st{proven} A closed quantum system holds at most $e^{H(p_E)}$ instants, so a clock cooled to its ground state holds none~\citep{PL}.
+
+\st{proven} For partial readouts the window second law fails, but the read count plus the hidden time information $I(\tau;X\mid Y)$ never rises, and any rise of the read count is bounded by a quantity computed from the readout alone~\citep{Routes}. \st{proven} For any estimator of the moment, $\NT\ge T/\sqrt{2\pi e(\mathrm{MSE}+\Delta^2/12)}$, which turns the relaxation price into a timing-error floor. \st{measured} On the public traces of a double-quantum-dot clock~\citep{Wadhia2025} the relaxation price held in 36 of 36 traces; at zero bias the recorded jump sequence holds 4--20 instants where the dot's own dissipation allows at most 1.5, and the ceiling is restored only when the recorder's entropy is counted. \st{failed} The registered counter-law test (14 of 20) and a Mpemba inversion (4 of 57) failed.
+
+\subsection{Physics, brains and experience}
+\st{proven/numerical} No law of physics receives a measurable deviation when written with the count~\citep{PL}. Entropy cannot replace $t$ as the independent variable: it stalls at equilibrium and in reversible systems, and along one history at one nat per tick it runs backwards 23\% of the time. It does remove rate constants: across 80 random clocks the count spreads 13.1-fold at fixed $t$ and 1.38-fold at fixed $\Sigma$. The verdict is that physics needs three variables: $t$ orders events, $\Sigma$ gives direction and cost, $\NT$ gives the amount of time.
+
+\st{inconclusive} On graded brain states (11 pigs under anaesthesia and ischemia, 151 sleepers), the registered primary test passed in sleep and was too wide in pigs; the registered estimator turned out unreliable on EEG, and the reliable fast-scale irreversibility moved \emph{against} the count in sleep, $-0.077\,[-0.112,-0.043]$, as the relaxation price expects~\citep{TG}. \st{failed} Felt duration is not the count of the experienced stream: a stream of about twelve distinguishable pictures felt 22\% \emph{shorter} than one picture over the same clock time (22 of 23 people), and all five registered hypotheses failed or were undecidable~\citep{FT}. \st{speculative} The data fit an ``instant budget'' in which instants spent on content are taken from instants spent on time.
+
+\pending{a better clock}{A separate study is designing a clock that comes closer to the proven ceilings. Its result will be added in the next version.}
+
+\section{Emergence: the one-nat criterion under load}\label{sec:emergence}
+\subsection{Why one nat? It is a convention}
+\st{exact; negative} Study W1~\citep{Aims} asked whether one nat is special and found it is not. Under finite-size scaling the twin divergence of Curie--Weiss is $D_N(\varepsilon)\to F(N\varepsilon^{2\beta+\gamma})$, so every fixed threshold $c$ gives the same onset law $N^*\propto\varepsilon^{-(2\beta+\gamma)}$; only the prefactor depends on $c$ (at $c=1$, $N^*\varepsilon^2\to0.84$). The limit curve has no crossover at one nat; its sharpest bend is at 11.8 nats. Operationally one nat means that the best single look tells the twins apart 72.7\% of the time. The laws of the emergence theory survive this; the special status of the number does not. \st{exact} Rosas' $\Psi$~\citep{Rosas2020} is negative at every coupling and every $N\le256$ on Curie--Weiss Glauber dynamics, its redundancy-corrected form is positive everywhere, and neither locates the transition; the twin criterion does.
+
+\subsection{Tests on data and models}
+\begin{itemize}
+\item \textbf{Origin of life}~\citep{OL}, \st{partly supported, 2/6}. Replicators pass cleanly: past Eigen's error threshold $C<10^{-10}$, just inside it $C\approx6$ nats. The registered autocatalytic chemistry never ignites and fails. In amended runs, fixed before they were made, slower outflow lets the same networks ignite; 64\% of RAF networks reach one nat and 92\% of non-RAF networks stay below. A post-hoc split places the nat in the switch: median $C=1.08$ nats before ignition, $0.13$ after. The living state alone is not emergent; becoming alive is.
+\item \textbf{Sleep and tissues}~\citep{SE}, \st{not supported, 4/12}. NREM sleep is more collective than waking in 36 of 36 sessions but never reaches one nat (largest 0.36), and onsets are rarely abrupt (12 of 55). Collective information grows linearly with the number of neurons used, and in neocortex one nat is projected at a median of 590 neurons, a forecast for larger recordings. In developing cultures the whole tissue is emergent on the last day in none of 7; but no recording has an emergent tissue without emergent patches, as the hierarchy theorem requires.
+\item \textbf{Primes}~\citep{PD}. The primes pass the one-nat test in gap coding at block length 5, against the registered expectation, but the pass is not collective: a single sieve agent ($p=3$) read through differences already gives $2.082$ nats, a value proved in closed form, and the genuine excess is $0.23$ nats.
+\item \textbf{Markets}~\citep{MK}, \st{failed}. The one-nat threshold and the time-count prediction were not supported; plug-in estimators read low on daily returns.
+\item \textbf{Black holes}~\citep{BH}, \st{exact in models}. The timing of a bit thrown into a model hole stays below $0.1$ nats in the radiation until the Page time and crosses one nat one emission after it, reaching $1.385$ of the possible $\ln4=1.386$ nats by the end. In SYK the same happens once each step lasts longer than $\tau^*\approx2.5$.
+\end{itemize}
+The emergence paper~\citep{Em} reported earlier tests (isoflurane brain recordings, percolation, gravity models); the new results here add one clear pass (replicators), one clear fail (sleep) and one methodological correction (primes).
+
+\section{The DEAD model: order without a centre}\label{sec:dead}
+\subsection{Toy universes}
+Study DM~\citep{DM} built four models (v1.2 after the referee pass~\citep{Referee}). \st{numerical} (A) With equal measurement information, local-rule agents tracked a changing world better than a central hub in 72 of 72 settings, by factors $1.06$--$57$, because the hub's messages take $\lceil\log_2N\rceil$ hops of one tick each. The hub wins only when the world changes $\gtrsim300$ times slower than a hop and the change is mostly global; a polycentric mix stays within $0.01$ of the better one in 68 of 72; a stuck sensor hurts local rules about twice as much as the hub. \st{exact} (B) In all 256 elementary cellular automata on a closed ring, retrodiction was computed exactly; in a reversible rule the past of a cell is recovered from a window of radius exactly $t-1$, the light cone, and opening the boundary to a bath erases interior retrodiction within about one light-crossing time. \st{proven, reading new} (C) For a universe of patches with their own Friedmann laws, volume fractions follow the replicator equation with fitness equal to the local expansion rate, and Buchert's commutation rule~\citep{BuchertEhlers1997} is exactly the Price equation~\citep{Price1970}. Gaussian curvature never makes the average accelerate. \st{numerical} (D) In the 2D Ising model the magnetisation becomes nearly closed in a linear-prediction proxy as the transition is approached from the disordered side; Rosas' $\Psi$ is negative everywhere and Hoel's macro effective information~\citep{Hoel2013} is lower than the micro for $N\ge6$. Seven of fifteen registered predictions passed.
+
+\subsection{Real systems}
+\st{measured} Markets~\citep{MK}: central control stores adjustment and releases it at once. When a currency peg ended under pressure, the next 20 trading days moved 1.1--6.5 times the 99th percentile of free-float moves in 8 of 11 cases, and over a peg's life the top 1\% of days carried 58\% of the variance against 16\% for floats. After the 2008 and 2020 shocks, managed currencies recovered faster (10 against 43 and 16 against 19 trading days), the opposite of the registered prediction and the same as toy model A: the centre wins common shocks. Bitcoin's local difficulty rule restored the block rate 12 days after the 2021 relocation cut it by 41\%; once Poisson noise is removed (post hoc) the memory of block-rate deviations equals the rule window (14.6 against 14 days for Bitcoin, 3.2 against 3.5 for Litecoin).
+
+\st{proven/exact} Primes~\citep{PD}: the sieve of Eratosthenes is a society of local agents, each prime striking its own multiples without reading any other. The pair correlations equal the product of independent local factors to within 0.08\% at every sieve depth and are settled by depth $z\approx100$; the entropy deficit of the gap law peaks at $z=3$ ($0.2616$ nats) and falls to $0.0576$; the clock ratio falls from 1 to $0.7090$ towards $e^{\gamma-1}$. The one global effect no agent makes is the density correction, which falls below Mertens' product by Buchstab's $e^\gamma\omega(u)$ and reaches $0.8905\approx e^\gamma/2$ at depth $\sqrt x$: it comes from the boundary, the finite range of the integers. The present is a readable record of its makers: every real window is a legal sieve output while 99.9\% of shuffled 16-gap windows are not, and 512 gaps name the striking prime of 91.2\% of composites, the ceiling for the agents tracked. Ten of fifteen predictions passed. The verdict: decentralised and self-determining, but an aggregate of independent agents, not an emergent collective.
+
+\st{numerical} Origin of life~\citep{OL}: an autocatalytic set run through one hub catalyst is less robust (90.5\% against 98.8\%) and far less collective (2.9 against 52 nats) than the same set run locally.
+
+\section{Cosmos and horizons}\label{sec:cosmos}
+\st{model} Read at its counting limit, the universe's photon thermometer has told apart about $1.74\times10^{44}$ instants since the Big Bang~\citep{BB}. The count converges at the Big Bang, so the origin is a finite number of instants away, the zero of the count rather than a moment inside an earlier time; only 0.37\% of the instants came before recombination; and since the count also converges in the de Sitter future, about 76\% of all the instants this thermometer will count are already behind us. \st{measured} The six registered tests on DESI DR2, Planck, Pantheon+, DES-Y5, SPARC and FIRAS gave: horizon entropy never falls (pass); no component ever phantom (\emph{strained}, $\Delta\chi^2=5.7$--$7.8$ against free $w_0w_a$); entropic relaxation of the vacuum (not detected, $w_{\rm DE}(0)\le-0.972$); the galactic acceleration scale $a_0=(1.152\pm0.019)\times10^{-10}$\,m\,s$^{-2}$ within a factor 1.02--1.11 of $cH_0/2\pi$ (pass; Verlinde's point-mass form fails at 0.70); a CMB without cold dark matter (\emph{fails} by $\Delta\chi^2=42{,}380$); an adiabatic CMB spectrum (pass, at most $8.3\times10^{-5}$ of the photon entropy added). Dark matter must be real matter by recombination; the entropy-time reading does not replace it.
+
+\st{exact in models} Black holes~\citep{BH}: an observer who keeps Hawking radiation as an ordered record holds a count with closed form, $\NT^{H}/(n+1)\to1/4$ \st{proven}. Unitary (Page-model) evaporation gives more, $5.86$ against $3.85$ at $n=12$ qubits in 45 of 45 runs, and the extra instants appear after the Page time; a slot-by-slot observer sees only the Hawking count. \st{failed} The registered floor of $0.95$ for the share of steps the whole hole plus radiation tells apart failed in single runs (mean $0.970$, minimum $0.789$). In model units a solar-mass hole radiates about $3.9\times10^{76}$ quanta, of which a counter tells $7.9\times10^{37}$ instants apart.
+
+\section{What the themes say together: five lessons}\label{sec:lessons}
+The lessons below are drawn from at least two themes each. Each lists the evidence for it and against it.
+
+\begin{lesson}[Order is made at switches, not held in states]
+In origin-of-life chemistry the nat lives in the ignition switch and the flickers before it, not in the living state (1.08 against 0.13 nats)~\citep{OL}. In the sieve the gap-law deficit is made at depth 3 and then dissolved~\citep{PD}. In the Ising model the macro becomes closed only near the transition~\citep{DM}. Timing information leaves a black hole only after the Page time, within one emission~\citep{BH}. \emph{Against:} natural sleep is more collective without any switch~\citep{SE}, and tissues grow order gradually. \emph{Status:} \st{measured/numerical} pattern in four systems; not a theorem.
+\end{lesson}
+
+\begin{lesson}[A centre buys coordination against common shocks with latency and stored adjustment]
+The hub loses on latency in 72 of 72 toy settings but wins slow, global change~\citep{DM}; managed currencies recover faster after global shocks and release stored adjustment at once when a peg breaks~\citep{MK}; a hub catalyst makes a chemistry less robust and less collective~\citep{OL}; a stuck sensor hurts local rules more~\citep{DM}. These point the same way across models, markets and chemistry. \emph{Status:} \st{numerical + measured}; markets passed only 6 of 16 registered predictions, so the direction is supported more firmly than any quantitative form.
+\end{lesson}
+
+\begin{lesson}[Passing one nat is not evidence of a collective]
+One nat has no intrinsic scale~\citep{Aims}. The primes pass it through a single agent read by differences~\citep{PD}; differencing independent units manufactures collective information, so the null must shuffle independent units, not derived ones. $\Psi$ fails in the opposite direction, negative where order is obvious~\citep{Aims,DM}. \emph{Status:} \st{proven/exact}. This is a correction to how the emergence criterion is used, not a refutation of its laws, which hold for any threshold.
+\end{lesson}
+
+\begin{lesson}[Time lives in records, and records need a border and a recorder]
+A closed reversible ring keeps all its past; opening it to a bath erases retrodiction within about one light-crossing time~\citep{DM}. Hawking radiation read slot by slot holds a quarter of the steps; only a global reader sees the unitary excess~\citep{BH}. A quantum-dot clock exceeds its own dissipation ceiling until the recorder's entropy is counted~\citep{Routes}. Coherence doubles the logarithm because it is a record that rotates instead of jumping~\citep{QC}. The primes are a readable record of their local makers~\citep{PD}. \emph{Against:} felt duration does not track the count of what was seen~\citep{FT}. \emph{Status:} several proven parts; the joint reading is \st{speculative}.
+\end{lesson}
+
+\begin{lesson}[Direction, cost and amount are different things]
+The relaxation price, not housekeeping dissipation, pays for instants \st{Lean}; on graded brain states fast irreversibility moved against the count~\citep{TG}; entropy cannot replace $t$ but strips rate constants~\citep{PL}; on matched information, seeing the direction took 2.1 nats and telling two instants apart 8.0 in the flagship's model~\citep{Q1,Review}. \emph{Status:} the separation is \st{proven} for Markov systems; the brain evidence is \st{inconclusive}.
+\end{lesson}
+
+\section{A DEAD reading of the universe, and how far it goes}\label{sec:universe}
+\st{speculative} Put together, the three themes suggest a picture. There is no global clock: each region holds its own time count, bounded by the events it can register and paid for by relaxation. There is no central decider: each region updates from its causal neighbourhood, and the past is recoverable only inside the light cone and only while the boundary is closed. Large-scale variables steer the future only where they become closed, which happens near transitions; and the onset of a new level is the moment its macro first carries a nat beyond its parts. The universe's own count began at a finite distance in the past and is three-quarters spent.
+
+Here is how far the evidence carries it. (i) The local pieces are proven or exact: the event ceiling, the relaxation price, light-cone retrodiction, and the Price form of Buchert's rule. (ii) That cosmic expansion is a selection process among patches is an identity, not a prediction; it explains no acceleration from Gaussian scatter~\citep{DM}. (iii) The entropy-time reading does not remove dark matter, and its strongest dark-energy rule is strained by current data~\citep{BB}. (iv) Emergent macros governing their own future was found only in a linear closure proxy near a transition, while $\Psi$ and macro effective information point the other way~\citep{DM}. (v) Nothing here shows that the real universe is decentralised in a sense that could be falsified; the registered cosmological forecasts (DESI DR3, Euclid, high-redshift rotation curves~\citep{BB}) test the entropy-time reading, not the DEAD one. A test that could separate the two would need a measured case where a centrally coordinated and a local account of the same cosmological process predict different data. None is known to me.
+
+\pending{onset of abilities in AI models}{A registered test of whether abilities in trained models switch on at one nat is still running; it bears on Lesson 3.}
+
+\section{Scorecard}\label{sec:score}
+\begin{figure}[t]\centering
+\includegraphics[width=0.92\linewidth]{figs/fig1_scorecard.pdf}
+\caption{Registered predictions in the eight studies of 14 December 2026 whose predictions were each scored. Of 83 predictions, 38 passed, 6 partly held, were strained or were undecidable, and 39 failed. The theory-building studies (AX, QC, PR/NR, PL) and the inconclusive brain test (TG) are not counted. Partly/strained: DM two partly-failed predictions, BB1 T2 (strained) and T3 (null), BH1 H3, FT H2 (undecidable). Source: \texttt{docs/paper/grand-synthesis/make\_fig.py}.}\label{fig:score}
+\end{figure}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.50\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\caption{The joint picture, claim by claim.}\label{tab:score}\\\toprule
+Claim & Status & Source \\\midrule\endfirsthead
+\toprule Claim & Status & Source \\\midrule\endhead
+Time count $=\exp I$ is forced by five axioms & proven & AX~\citep{AX} \\
+Event ceiling $\NT\le N_{\rm Poi}(\Gamma T)$; Meier $N\!R\le\Gamma$ follows & proven & AX \\
+Activity ceiling $\NT\le N_{\rm Poi}(AT)$ & open (0/117) & AX \\
+Sharp ceiling $F_0+\sqrt{\Sigma/4\pi}$ & refuted & CP~\citep{Challenge} \\
+Relaxation price $\ln\NT\le D(p_0\|\pi)$ & Lean & ledger~\citep{Review} \\
+Arrow floor (Rold\'an et al.) as model-free bound & measured & AF~\citep{Aims} \\
+Quantum split $\chi_T\le C_r+I_{\rm pop}$; $2H_n$ spectrum & proven & QC~\citep{QC} \\
+Phase reading globally optimal & open & QC \\
+Partial-readout second law; timing-error floor & proven & PR/NR~\citep{Routes} \\
+No measurable deviation from any physical law & proven, numerical & PL~\citep{PL} \\
+Entropy can replace $t$ & failed & PL \\
+Felt duration tracks the count & failed & FT~\citep{FT} \\
+Steady vs relaxation entropy on graded brains & inconclusive & TG~\citep{TG} \\
+One nat is an intrinsic scale & failed (convention) & W1~\citep{Aims} \\
+Replicators emergent inside error threshold & numerical & OL~\citep{OL} \\
+Nat lives in the switch, not the living state & numerical, post hoc & OL \\
+Sleep switches on brain-wide emergence & failed & SE1~\citep{SE} \\
+Order builds inside out (patches first) & measured & SE1 \\
+Hub loses to local rules on latency (72/72) & numerical & DM~\citep{DM} \\
+Centre wins common shocks & numerical + measured & DM, MK1~\citep{MK} \\
+Buchert's rule = Price equation & proven (reading new) & DM \\
+Emergent macros close near transitions & numerical (proxy) & DM \\
+Primes: order = independent local agents & proven/exact & PD~\citep{PD} \\
+Primes emergent in one-nat sense & failed (pass is an artefact) & PD \\
+Universe count $1.74\times10^{44}$, 76\% spent & model & BB1~\citep{BB} \\
+Never-phantom dark energy & strained & BB1 \\
+CMB without cold dark matter & failed & BB1 \\
+Hawking record count $\to1/4$ of steps & proven & BH1~\citep{BH} \\
+Infall timing escapes one emission after Page time & exact (models) & BH1 \\
+The universe is a DEAD system & speculative & this paper \\
+\bottomrule
+\end{longtable}
+
+\section{Open problems, in order}\label{sec:open}
+\begin{enumerate}
+\item Is there any universal intercept for the counting ceiling? The challenge page and checker are public~\citep{Challenge}.
+\item Prove the activity ceiling $\NT\le N_{\rm Poi}(AT)$ and the global optimality of the phase reading (a log-Sobolev-type inequality)~\citep{AX,QC}.
+\item Replace the one-nat threshold by a scale-free statement, or justify a threshold by a decision task; fix the null to shuffle independent units~\citep{Aims,PD}.
+\item Record neocortical sleep with more than about 600 neurons and test the projected one-nat crossing~\citep{SE}.
+\item Register ``one nat before ignition'' as an early-warning test in a real prebiotic network such as formose~\citep{OL}.
+\item Find a measurable case where centralised and local accounts of the same physical process predict different data; without one, the DEAD reading of the universe stays untestable.
+\item Retrospective time judgements, where storage models are strongest, were not tested~\citep{FT}.
+\item Larger black-hole models (random circuits, tensor networks) for the unitary excess, and a continuum moving-mirror count~\citep{BH}.
+\end{enumerate}
+
+\section*{Credits and prior work}
+The definition of the count has precedent in Monti and ten Wolde~\citep{MontiTenWolde2016,Monti2018}; clock time as accumulated distinguishability in Sumaya-Martinez~\citep{Sumaya2026}; the arrow floor is Rold\'an et al.'s~\citep{Roldan2015}; the relaxation price is a corollary of Esposito and Van den Broeck~\citep{EspositoVdB2010}; the accuracy--resolution law is Meier et al.'s~\citep{Meier2023}; coherence advantages of quantum clocks are Woods et al.'s~\citep{Woods2022}; the quantum-dot data are Wadhia et al.'s~\citep{Wadhia2025}. Emergence measures build on Ay et al., Hoel et al.~\citep{Hoel2013} and Rosas et al.~\citep{Rosas2020}. The cosmological backreaction rule is Buchert and Ehlers'~\citep{BuchertEhlers1997}, the selection identity Price's~\citep{Price1970}. Autocatalytic sets follow Kauffman~\citep{Kauffman1986} and Hordijk and Steel~\citep{Hordijk2004}; the error threshold is Eigen's~\citep{Eigen1971}. Black-hole models follow Page~\citep{Page1993} and Hayden and Preskill~\citep{HaydenPreskill2007}. The prime-gap entropy deficit was first found by Kerr~\citep{Kerr2026}. Cosmological data: DESI DR2~\citep{DESIDR2}, Planck, Pantheon+, DES-Y5, SPARC, FIRAS. Neural data: DANDI, OpenNeuro, PhysioNet. Time-perception data: msenselab open repositories.
+
+\section*{Data and code}
+All code, registrations, results and paper sources are in \url{https://github.com/nihalunfc/nprime}; every study has a page under \url{https://nihalsulaiman.com/n-prime/}. This paper's figure is made by \texttt{docs/paper/grand-synthesis/make\_fig.py}, and the counts in it are taken from each study's registered-verdict table.
+
+\begin{thebibliography}{99}\small
+\bibitem{Q1} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, v1.7 draft (2026); v1.6: Zenodo, \doi{10.5281/zenodo.25179639}.
+\bibitem{Review} N.~V.~Sulaiman, How much time is there? A review of the quantity of time, draft (2026), \url{https://nihalsulaiman.com/n-prime/time-review/}.
+\bibitem{Em} N.~V.~Sulaiman, When is something emergent?, v2.3, Zenodo (2026), \doi{10.5281/zenodo.25178189}.
+\bibitem{DM} N.~V.~Sulaiman, The DEAD model: decentralised, evolving, adaptive, self-determining systems, draft v1.2 (2026), \url{https://nihalsulaiman.com/n-prime/dead-model/}.
+\bibitem{Referee} N.~V.~Sulaiman, Referee pass on the flagship and DEAD model papers (2026), \url{https://nihalsulaiman.com/n-prime/verification-referee/}.
+\bibitem{AX} N.~V.~Sulaiman, Uniqueness of the time count and the event ceiling (study AX), \url{https://nihalsulaiman.com/n-prime/next-aims/} and \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/TIME_AXIOMS.md} (2026).
+\bibitem{Challenge} N.~V.~Sulaiman, The time-count ceiling challenge (2026), \url{https://nihalsulaiman.com/n-prime/ceiling-challenge/}.
+\bibitem{PL} N.~V.~Sulaiman, The laws of physics in time-count form, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/physics-laws/}.
+\bibitem{QC} N.~V.~Sulaiman, Why quantum coherence buys more instants per nat, draft v1.1 (2026), \url{https://nihalsulaiman.com/n-prime/quantum-coherence/}.
+\bibitem{Routes} N.~V.~Sulaiman, Partial readouts, timing errors and a quantum-dot clock, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/time-routes/}.
+\bibitem{Aims} N.~V.~Sulaiman, Why one nat, the arrow floor without a model, and inertial clocks (studies W1, AF, IC), \url{https://nihalsulaiman.com/n-prime/next-aims/} (2026).
+\bibitem{TG} N.~V.~Sulaiman, Which entropy pays for time, on graded brain states, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/time-graded/}.
+\bibitem{FT} N.~V.~Sulaiman, Does felt duration track the time count?, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/felt-time/}.
+\bibitem{MK} N.~V.~Sulaiman, Central control and local rules in real markets, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/markets/}.
+\bibitem{PD} N.~V.~Sulaiman, The primes as a sieve society, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/primes-dead/}.
+\bibitem{OL} N.~V.~Sulaiman, Is the origin of life a one-nat onset?, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/life-onset/}.
+\bibitem{SE} N.~V.~Sulaiman, Sleep order across thalamus and neocortex, and from cells to tissue, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/sleep-emergence/}.
+\bibitem{BB} N.~V.~Sulaiman, The Big Bang as the zero of the count, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/big-bang/}.
+\bibitem{BH} N.~V.~Sulaiman, Counting the instants in black-hole evaporation, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/blackhole-instants/}.
+\bibitem{PriorArt} N.~V.~Sulaiman, Entropy--time theory: axioms ledger and prior work (2026), \url{https://nihalsulaiman.com/n-prime/time-theory/}.
+\bibitem{Kerr2026} J.~C.~Kerr, The entropy deficit of prime gaps, Zenodo (2026), \doi{10.5281/zenodo.24866488}.
+\bibitem{MontiTenWolde2016} M.~Monti and P.~R.~ten Wolde, The accuracy of telling time via oscillatory signals, Phys.\ Biol.\ \textbf{13}, 035005 (2016).
+\bibitem{Monti2018} M.~Monti, D.~K.~Lubensky and P.~R.~ten Wolde, Robustness of clocks to input noise, Phys.\ Rev.\ Lett.\ \textbf{121}, 078101 (2018).
+\bibitem{Sumaya2026} Sumaya-Martinez, clock time as accumulated Fisher distinguishability, arXiv:2605.03958 (2026).
+\bibitem{Meier2023} F.~Meier, E.~Schwarzhans, P.~Erker and M.~Huber, Fundamental accuracy--resolution trade-off for timekeeping devices, Phys.\ Rev.\ Lett.\ \textbf{131}, 220201 (2023).
+\bibitem{Woods2022} M.~P.~Woods, R.~Silva, G.~P\"utz, S.~Stupar and R.~Renner, Quantum clocks are more accurate than classical ones, PRX Quantum \textbf{3}, 010319 (2022).
+\bibitem{Wadhia2025} V.~Wadhia et al., Phys.\ Rev.\ Lett.\ \textbf{135}, 200407 (2025).
+\bibitem{Roldan2015} \'E.~Rold\'an, I.~Neri, M.~D\"orpinghaus, H.~Meyr and F.~J\"ulicher, Decision making in the arrow of time, Phys.\ Rev.\ Lett.\ \textbf{115}, 250602 (2015).
+\bibitem{EspositoVdB2010} M.~Esposito and C.~Van den Broeck, Three faces of the second law. I. Master equation formulation, Phys.\ Rev.\ E \textbf{82}, 011143 (2010).
+\bibitem{Rosas2020} F.~E.~Rosas et al., Reconciling emergences: an information-theoretic approach to identify causal emergence in multivariate data, PLoS Comput.\ Biol.\ \textbf{16}, e1008289 (2020).
+\bibitem{Hoel2013} E.~P.~Hoel, L.~Albantakis and G.~Tononi, Quantifying causal emergence shows that macro can beat micro, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{110}, 19790 (2013).
+\bibitem{BuchertEhlers1997} T.~Buchert and J.~Ehlers, Averaging inhomogeneous Newtonian cosmologies, Astron.\ Astrophys.\ \textbf{320}, 1 (1997).
+\bibitem{Price1970} G.~R.~Price, Selection and covariance, Nature \textbf{227}, 520 (1970).
+\bibitem{Kauffman1986} S.~A.~Kauffman, Autocatalytic sets of proteins, J.\ Theor.\ Biol.\ \textbf{119}, 1 (1986).
+\bibitem{Hordijk2004} W.~Hordijk and M.~Steel, Detecting autocatalytic, self-sustaining sets in chemical reaction systems, J.\ Theor.\ Biol.\ \textbf{227}, 451 (2004).
+\bibitem{Eigen1971} M.~Eigen, Selforganization of matter and the evolution of biological macromolecules, Naturwissenschaften \textbf{58}, 465 (1971).
+\bibitem{Page1993} D.~N.~Page, Information in black hole radiation, Phys.\ Rev.\ Lett.\ \textbf{71}, 3743 (1993).
+\bibitem{HaydenPreskill2007} P.~Hayden and J.~Preskill, Black holes as mirrors: quantum information in random subsystems, JHEP \textbf{09}, 120 (2007).
+\bibitem{DESIDR2} DESI Collaboration, DESI DR2 results II: measurements of baryon acoustic oscillations and cosmological constraints, arXiv:2503.14738 (2025).
+\end{thebibliography}
+\end{document}
