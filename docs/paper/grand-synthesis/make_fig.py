@@ -17,6 +17,7 @@ ROWS = [
     ("Markets, central vs local (MK1)", 6, 0, 10),
     ("Sleep and tissues (SE1)", 4, 0, 8),
     ("Origin of life (OL)", 2, 0, 4),
+    ("Better clock (BC1)", 4, 0, 7),
     ("Felt duration (FT)", 0, 1, 4),
 ]
 GOOD, WARN, CRIT = "#0aac23", "#fbb315", "#dc3c3d"
@@ -25,7 +26,7 @@ INK, MUTED, BASE = "#0b0b0b", "#5c5c5c", "#c2c2c2"
 def main(out):
     os.makedirs(out, exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9})
-    fig, ax = plt.subplots(figsize=(7.0, 3.5))
+    fig, ax = plt.subplots(figsize=(7.0, 3.8))
     y = list(range(len(ROWS)))[::-1]
     for yi, (lab, p, q, f) in zip(y, ROWS):
         left = 0
