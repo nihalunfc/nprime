@@ -29,7 +29,7 @@ Parts = sub-decisions of one answer (digits, bits, copied tokens); macro K = num
 
 ## Double-check
 
-An independent re-implementation (law of K by enumerating part patterns, separate parser, separate shuffle floor) reproduces all 240 BIG-bench 3-shot cells within 0.022 nat (median 0.004) and every exact match exactly, and the copy shares exactly. Own-model reruns from scratch: see `docs/results/AI1_check.json`.
+An independent re-implementation (law of K by enumerating part patterns, separate parser, separate shuffle floor) reproduces all 240 BIG-bench 3-shot cells within 0.022 nat (median 0.004) and every exact match exactly, and the copy shares exactly. Three own-model runs rerun from scratch (IND seed 1, ADD width 32 seed 0, SEL seed 2) reproduce every exact match and every C at all 353 evaluations exactly (`docs/results/AI1_check.json`).
 
 ## Labels
 
