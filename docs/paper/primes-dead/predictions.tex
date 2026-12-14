@@ -1,0 +1,18 @@
+\begin{tabular}{lp{11.4cm}l}\toprule
+& Prediction (registered before the run) & Result\\\midrule
+S1 & Density = Mertens $\times e^{\gamma}(\omega+\omega'/\ln z)$ within 1\%; first 1\% deviation at $2\le u\le4$; $e^{\gamma}/2$ at $u=2$ & \textbf{miss}\\
+S2 & Clock ratio 1 at $z=2$, non-increasing, never below $e^{\gamma-1}$, ends in $[0.69,0.73]$ & pass\\
+S3 & Pair ratio = truncated singular series within 2\% ($z\le10^4$); primes = HL within 3\% & pass\\
+S3b & $S_z(h)/S(h)>0.99$ for $z\ge100$ & pass\\
+S4 & Gap-law deficit maximal at $z\le13$, ends in $[0.050,0.065]$ nats & pass\\
+S5a & One-nat block length $k^*(5)\le3$ and $k^*(z)$ non-decreasing & \textbf{miss}\\
+S5b & Primes fail one nat at $k=8$ in both codings & \textbf{miss}\\
+S5c & $C_8(z)$ non-increasing for $z\ge7$ (mod-6 coding) & pass\\
+S5d & Primes' extrapolated one-nat block length $>50$ gaps & \textbf{miss}\\
+R1 & Real windows always legal; shuffled windows illegal $\ge99\%$ at $k=16$ & pass\\
+R2 & Median pin time within 20\% of the coupon collector ($q=5..97$) & pass\\
+R3 & Horizon $q^*(k)$ within a factor 1.5 of $k/\ln k$ & pass\\
+R4 & History share rises, $F(512)\in[0.80,0.91]$, log law within 0.05 & \textbf{miss}\\
+M1 & Only fixed-phase agents give legal windows & pass\\
+M2 & Granville within $\times2$ of primes in mod-6 MI; coin models and Hawkins null & pass\\
+\bottomrule\end{tabular}
