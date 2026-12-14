@@ -1,0 +1,60 @@
+{
+ "test": "TT7 chemical oscillators running down",
+ "models": {
+  "Brusselator": {
+   "runs": 200,
+   "period": 7.45,
+   "window_counts": [
+    1.141211698660505,
+    1.0015423930758491,
+    1.002630643755858,
+    1.0004036360379653,
+    1.0000227612981516,
+    1.0,
+    1.0008981196220565,
+    1.0,
+    1.0002659599970636,
+    1.006060016374402,
+    1.0009344552739667,
+    1.0046683394409825,
+    1.0,
+    1.000401526584914,
+    1.0064360972593984,
+    1.0017770292779318,
+    1.000667020788015,
+    1.000192804283624
+   ],
+   "spearman": -0.09410568214529906,
+   "median_spearman": -0.09410568214529906
+  },
+  "Selkov glycolysis": {
+   "runs": 200,
+   "period": 10.600000000000001,
+   "window_counts": [
+    1.4604560313245152,
+    1.0974049754562516,
+    1.0237037094002326,
+    1.016756295174693,
+    1.0099236731866161,
+    1.0130629621370428,
+    1.0020210657207416,
+    1.0007345634297773,
+    1.0085315538736148,
+    1.0042459918466242,
+    1.0008603818504216,
+    1.0041930280214473,
+    1.0017623189085407,
+    1.0017696067151194,
+    1.0027690500451387,
+    1.0073617090072648
+   ],
+   "spearman": -0.7088235294117646,
+   "median_spearman": -0.7088235294117646
+  }
+ },
+ "H7a_pass": false,
+ "H7b": "vacuous: with irreversible mass-action steps the final state is absorbing, so D(p0||pi) is infinite and the relaxation price holds trivially; not informative",
+ "H7c": "vacuous: irreversible steps give infinite cycle affinity, so the Barato-Seifert bound is cot(pi/M), with M of order the molecule numbers; not informative",
+ "H7d": "limit: no public experimental BZ or glycolytic time series reachable (GitHub search found simulations only)",
+ "oregonator": "not run (time); registered model list only partly covered"
+}

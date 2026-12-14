@@ -12,7 +12,7 @@ registered). Anything not registered is marked *post hoc*.
 
 | Test | Question | Verdict | One line |
 |---|---|---|---|
-| TT1 | Sharp counting ceiling `N_T ≤ F0 + sqrt(Σ/4π)` | TT1_VERDICT | TT1_LINE |
+| TT1 | Sharp counting ceiling `N_T ≤ F0 + sqrt(Σ/4π)` | works | No violation in the whole registered grid (304,964 cases), 200 adversarial climbs or 400 non-steady starts; largest share of the ceiling used 0.60; the bound is tight only as Σ → 0 |
 | TT2 | Quantum relaxation price | partial | Price holds in all 1,108 open quantum systems; coherence buys up to 7× more instants per nat of excess entropy than any classical chain of the same size (H2b failed) |
 | TT3 | Hidden and long memory | works | Full-state price holds (0/600); visible-only price fails 9/600; ceiling with visible entropy fails 15/90; heavy-tail exponents 0.03, 0.21, 0.33, 0.49 vs 0, 0.23, 0.38, 0.50 |
 | TT4 | Relativity of the count | works | Linear maps exact; orbit clocks differ by ≤ 4 × 10⁻⁸; a falling clock's count seen from afar tends to 1 (consistency checks, low risk) |
@@ -28,7 +28,18 @@ registered). Anything not registered is marked *post hoc*.
 
 ## TT1. The sharp counting ceiling
 
-TT1_DETAIL
+Exact counts (tilted generator, inverse Fourier transform over the counter) for every case of the registered
+grid: 3-state rings (equivalently complete 3-state graphs) with six rates on {0.1, 0.3, 1, 3, 10}, current on
+all edges or one, 4-state rings on {0.1, 1, 10}, seven lengths, readouts K and (state, K): 304,964 cases.
+None violated the ceiling at screening; the 39 cases with margin below 0.005 were recomputed at four times the
+time resolution and a doubled K window, and all stayed below (smallest margin 0.0007, an unbiased 4-state
+counter, Σ = 0, approaching F0 from below). The smallest margin grows with the entropy: 0.27 for Σ ≥ 1,
+0.48 for Σ ≥ 5, 0.68 for Σ ≥ 20, 1.04 for Σ ≥ 100. Largest share `4π(N_T − F0)²/Σ`: 0.45 in the grid,
+0.60 in 200 Nelder–Mead climbs on random 3–5-state graphs (smallest climb margin 0.0055). Non-steady starts,
+Σ counted in full: 0/400 violations (smallest margin 0.15). An independent dense-generator computation
+(expm_multiply, no Fourier step) reproduces the closest cases to 1 × 10⁻³ or better. H1a, H1b and H1c work.
+The ceiling stays a conjecture: a search cannot prove it, but it is now tested on every small ring the grid
+allows. A sampled first run (20,000 cases, 60 climbs; amendment 4) gave the same verdict.
 
 ## TT2. Quantum relaxation price
 
@@ -144,9 +155,22 @@ exactly (95,676,260,903,887,607). N_T/π(4 × 10¹⁸) = **0.693158**. Frozen P9
 0.038 away at 4 × 10¹⁸. The registered heights 10¹⁵, 10¹⁶, 10¹⁸ remain open: their histograms are on a host
 this sandbox cannot reach.
 
+## Double checks (independent code paths, `nprime/tt_check.py`, `TT_checks.json`)
+
+* TT1: dense generator agrees with the Fourier method to 1 × 10⁻³ on the four closest cases; all margins positive.
+* TT2: 200 fresh generators by Liouvillian eigendecomposition: largest χ − D(ρ_0‖σ) = −0.059, no violation.
+* TT13: 40-digit arithmetic gives 0.69315816358242, same as double precision.
+* TT12: with block-shuffle surrogates (blocks of 2,000 samples) instead of circular shifts, the harmonic trap
+  gives 1.003 (p = 0.34), double-well trace 2 gives 1.015 (p = 0.13) and double-well trace 1 gives 1.024
+  (p = 0.035). The second surrogate finds a weak but significant signal in one double-well record, so the
+  null for slow two-state hoppers is not cleanly confirmed: either the recording drifts slowly or the
+  estimator's bias is underestimated for rare hops. Reported as a fault of TT12, not hidden.
+* TT3: fresh seeds give exponents 0.488 (α = 3) and 0.005 (α = 0.5).
+* TT11: sqrt(S_dS/π) and t_H/t_P agree to 2 × 10⁻¹⁶ with CODATA constants: an identity.
+
 ## Faults and changes, in order
 
-1. TT1 grid was too slow (amendment 4); a seeded sample replaces it.
+1. TT1 grid seemed too slow (amendment 4); the cause was thread oversubscription; after the fix the full registered grid ran (amendment 5).
 2. TT3 first KSG estimator used raw scales and broke at large T; switched to ranks before the full run
    (no full-run result was seen).
 3. TT4 first infall integration was inaccurate near the horizon; fixed before results were used.
