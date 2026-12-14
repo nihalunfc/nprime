@@ -1,0 +1,364 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\NT}{N_T}
+\newcommand{\lab}[1]{\textsf{\footnotesize[#1]}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+% A study still running when this version was written. Its result replaces the box.
+\newcommand{\pending}[2]{\par\smallskip\noindent\fcolorbox{gray!60}{gray!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textsf{\textbf{In progress: #1.}} #2}}\par\smallskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\title{How much time is there? A review of the quantity of time:\\[4pt]\large framework, theorems, tests that held, tests that failed, and open problems}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{14 December 2026 \quad (review, draft v0.1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This review brings together one line of work, set out across fifteen papers and notes and a public ledger of claims, on a single question: how much time does a physical system hold? The answer studied throughout is a count. The quantity of time of a history is $\NT=\exp I(t;X_t)$, the number of its instants that the system's own state can tell apart, with $t$ uniform over the history. The same quantity was used earlier to rate biochemical clocks~\citep{MontiTenWolde2016,Monti2018}; what is developed here is its use as a general measure of time and the laws that follow from it. The review states the four axioms; the structure of the count (bounds, mean novelty, reversal invariance, a second law for accumulated time); what instants cost in entropy (a relaxation price for bounded memory, proved and machine-checked; a square-root counting law with a ceiling $F_0+\sqrt{\Sigma/4\pi}$ that has survived 304{,}964 registered cases but is not proven; a linear law for time-stamped records; a resonator exception of $2Q$; quantum ceilings and an exact ideal clock); the separation of duration from direction (the arrow floor of Rold\'an et al., machine-checked here); and the primes read as a clock, whose count approaches $e^{\gamma-1}\pi(N)$ and hit every forecast registered before computing it, from $10^{10}$ to $4\times10^{18}$. It then lists every registered test on data (laboratory colloids, satellite atomic clocks, 38 pulsars, ice cores, flies and people, 49 brain recordings, molecular motors, tree rings, Riemann zeros) with its verdict, and gathers the failures in one place: the weak-drive arrow value 3.285 nats failed on colloid data, quantum coherence buys more instants per nat than the classical theory allowed, laws written with visible entropy production fail, chemical oscillators lose time by dephasing, pulsars failed four of six criteria, and a cosmological remark turned out to be an identity. The review ends with the open problems in order of importance and marks the studies still running when this version was written.
+\end{abstract}
+
+\tableofcontents
+
+\section{The question and the body of work}\label{sec:intro}
+Physics measures time with clocks and describes its direction with entropy, but it has no settled answer to a simpler question: how much time is there in a given system? A pendulum and a library both last an hour; the library remembers the hour and the pendulum does not. This review follows one answer through its definition, its theorems, its tests and its failures. The answer is that the time a system holds is the number of instants of its history that its own state can tell apart.
+
+The work reviewed here is listed in Table~\ref{tab:papers}. The flagship paper~\citep{Q1} sets out the definition and the laws; the earlier cavity model~\citep{ET} gives the entropy-time identity from which it grew; companion papers extend it to the origin of time~\citep{Origin}, to moving and gravitating observers~\citep{Rel}, to records and Loschmidt's paradox~\citep{RecordTime}, to dense objects~\citep{Density}, and to ten falsifiable predictions~\citep{Pred}. Pre-registered studies test it on laboratory and astronomical clocks~\citep{PC1,PSR1}, ice cores~\citep{Ice}, living clocks~\citep{LC1}, the brain~\citep{TD,TC} and thirteen further settings~\citep{TT}. A single public ledger~\citep{Ledger} records every claim once, with its status. The prime-number part rests on the entropy deficit of prime gaps, first found by Kerr~\citep{Kerr2026,Gap}.
+
+Status labels are used throughout as in the ledger: \emph{Lean} (machine-checked in Lean~4 with Mathlib), \emph{proven} (written proof), \emph{conditional} (proof assumes a named conjecture), \emph{numerical}, \emph{measured}, \emph{conjectural}, \emph{refuted} (and kept). Nothing in the review is new mathematics or new data unless it says so; its contribution is to put every result in one frame, with its status and with the places where it breaks.
+
+\begin{table}[t]\centering\small
+\caption{The papers and notes reviewed. Version DOIs are given where a Zenodo record exists; drafts are on \url{https://nihalsulaiman.com/publications/}. Code and data for all of them: \url{https://github.com/nihalunfc/nprime}.}\label{tab:papers}
+\begin{tabularx}{\linewidth}{@{}p{0.5cm}Xp{1.0cm}p{3.6cm}@{}}
+\toprule
+& Paper & Ver. & Record \\
+\midrule
+\citep{ET} & Entropy-based time in a minimal cavity universe & 1.2 & \doi{10.5281/zenodo.24951172} \\
+\citep{Q1} & How much time is there? Counting distinguishable instants & 1.6 & \doi{10.5281/zenodo.25179639} \\
+\citep{Origin} & Does motion make time, or does time make motion? & 2.1 & \doi{10.5281/zenodo.24982400} \\
+\citep{Rel} & Is there a relativity of entropy? & 1.0 & draft \\
+\citep{RecordTime} & Record time and Loschmidt's paradox & 0.2 & draft \\
+\citep{Pred} & Ten ways to break the quantity of time & 1.0 & draft \\
+\citep{Density} & Density is not order & 0.1 & draft \\
+\citep{PC1} & How much time do physical clocks hold? & 0.1 & \doi{10.5281/zenodo.25178139} \\
+\citep{PSR1} & How many instants does a pulsar tell apart? & 1.0 & \doi{10.5281/zenodo.25178148} \\
+\citep{Ice} & How much time does an ice sheet keep? & 1.0 & \doi{10.5281/zenodo.25178162} \\
+\citep{LC1} & Do living clocks forget days? & 1.0 & \doi{10.5281/zenodo.25178154} \\
+\citep{TD} & Irreversible but poor in instants (brain) & 1.0 & \doi{10.5281/zenodo.25178133} \\
+\citep{TC} & Which entropy pays for time? & 1.0 & draft (record pending) \\
+\citep{TT} & Thirteen ways to test a theory of time and entropy & 1.0 & draft (record pending) \\
+\citep{Gap} & The entropy deficit of prime gaps (companion to Kerr) & 1.1 & \doi{10.5281/zenodo.25178432} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Related work in other parts of the study}}\\
+\citep{Em} & When is something emergent? & 2.3 & \doi{10.5281/zenodo.25178189} \\
+\citep{Arrow} & The arrow of time, level by level & 1.0 & \doi{10.5281/zenodo.25178119} \\
+\citep{Cosmo} & Einstein's constant, Boltzmann's entropy and the cosmic horizon & 2.1 & \doi{10.5281/zenodo.24982319} \\
+\citep{Neg} & Negative and null results from the N Prime study & 1.1 & \doi{10.5281/zenodo.25178186} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Framework}\label{sec:framework}
+\subsection{Axioms}
+\begin{definition}[Quantity of time]
+Let $X_t$, $t=0,\dots,T-1$, be what a system physically holds at time $t$, and let $t$ be drawn uniformly from the history. The quantity of time of the history is
+\[ \NT=\exp I(t;X_t), \]
+the exponential of the mutual information between the moment and the state. For a quantum history state of Page--Wootters type~\citep{PageWootters1983} the count is $e^{E}$, with $E$ the clock--system entanglement, and any measured count satisfies $\NT\le e^E$ by the Holevo bound.
+\end{definition}
+The theory rests on four axioms~\citep{Ledger}. \textbf{A1}~Time is distinction: the definition above. \textbf{A2}~Only what is held counts: $X_t$ is the physical state, and no outside clock is read. \textbf{A3}~Classical systems are Markov jump processes with local detailed balance, with entropy production $\Sigma$ in the sense of Schnakenberg and Seifert~\citep{Schnakenberg1976} ($k_B=1$, nats). \textbf{A4}~A record is a degree of freedom that later dynamics does not change. Everything below follows from A1--A4 and standard mathematics unless the text says otherwise.
+
+\subsection{Where the definition comes from}
+The cavity model~\citep{ET} gives the identity that started the programme. A particle in a closed cavity with $x+1$ places, jumping at random, has $x^n$ equally likely histories after $n$ jumps, so its history entropy is $S=k_Bn\ln x$: elapsed time is proportional to accumulated history entropy. If every jump leaves a record, the count of distinguishable instants obeys exactly
+\[ \NT-1=\frac{S}{k_B\ln x}. \]
+Entropy, in this model, is a count of instants written in a particular unit. The flagship paper~\citep{Q1} replaces the cavity by any system and the records by whatever the system holds.
+
+\subsection{Prior art}\label{sec:prior}
+The number $2^{I}$ of distinguishable time points was introduced for biochemical clocks by Monti and ten Wolde~\citep{MontiTenWolde2016} and Monti, Lubensky and ten Wolde~\citep{Monti2018}; time--information uncertainty relations are due to Nicholson et al.~\citep{Nicholson2020}. Close to axiom A1 are the entropic energy--time relation of Coles et al.~\citep{Coles2019} and the reading of clock time as accumulated Fisher distinguishability by Sumaya-Martinez~\citep{Sumaya2026}. Entropy-based or thermal notions of time go back to Connes and Rovelli~\citep{ConnesRovelli1994}. The clock literature closest to the laws below includes the accuracy--resolution trade-off of Meier et al.~\citep{Meier2023}, autonomous quantum clocks~\citep{Erker2017,Woods2022}, the measured cost of timekeeping~\citep{Pearson2021}, the finding that readout entropy dominates a clock's cost~\citep{Wadhia2025}, and coherent clocks beating the classical thermodynamic uncertainty relation~\citep{Su2025}. The arrow floor of Sec.~\ref{sec:arrow} is due to Rold\'an et al.~\citep{Roldan2015}, and the relaxation price of Sec.~\ref{sec:relax} is a short corollary of the non-adiabatic entropy of Esposito and Van den Broeck~\citep{EspositoVdB2010}. A search for prior statements of the laws of Sec.~\ref{sec:cost}, the constants $F_0$ and $e^{\gamma-1}$ as time counts, the second law for accumulated time and the prime clock found none~\citep{PriorArt}; that search is not exhaustive, and Table~\ref{tab:new} separates what is known from what is claimed as new.
+
+\section{The structure of the count}\label{sec:structure}
+\begin{proposition}[Bounds and coarse-graining]\label{prop:bounds}
+$1\le\NT\le\min(T,\#\text{states})$, and any coarse-graining of the readout lowers $\NT$ or leaves it unchanged. \lab{Lean: \texttt{TimeCount}, deterministic case; proven in general}
+\end{proposition}
+\begin{proposition}[Mean novelty]
+With $p_t$ the law of $X_t$ and $\bar p=T^{-1}\sum_tp_t$, $\ln\NT=T^{-1}\sum_tD(p_t\|\bar p)$: each instant contributes its divergence from the average state. \lab{proven}
+\end{proposition}
+\begin{proposition}[Reversal invariance]\label{prop:rev}
+A history and its time reverse hold the same count. \lab{proven}
+\end{proposition}
+Proposition~\ref{prop:rev} is why $\NT$ measures duration and not direction: the count cannot tell which way a film runs. Direction is measured by entropy production, and the two meet only through the inequalities of Sec.~\ref{sec:cost}. A law of the form ``more entropy production, more instants'' cannot hold in general, and the brain data of Sec.~\ref{sec:brain} show it does not.
+
+\paragraph{A second law for time.} The count itself is not monotone (the prime clock of Sec.~\ref{sec:primes} rises and falls between gaps), but four statements hold~\citep{Q1}. (A)~The accumulated time information $(N+1)\ln\NT$ never decreases. (B)~For a time-homogeneous Markov process read in full, a window of fixed length loses instants as it moves later. (C)~Each lost instant is paid for in entropy production, at the mismatch cost of Kolchinsky and Wolpert~\citep{KolchinskyWolpert2017}. (D)~Coarse-graining lowers the count, and a coarse count can recur (the cat map shows it). (E)~For parts independent given $t$, $\max_i\NT(X_i)\le\NT(X)\le\prod_i\NT(X_i)$, and time can sit in correlations only (parity synergy). \lab{A, C, D, E proven; B proven for full-state Markov readouts, \textbf{fails} for hidden-Markov readouts: rises in 58 of 600 random cases, the largest by 0.0044}
+
+\section{What instants cost}\label{sec:cost}
+The central result of the programme is that time is paid for in two different currencies of entropy, and that the payment depends on how the system stores what it has seen: in a bounded memory, in a counter, or in records.
+
+\subsection{Bounded memory: the relaxation price}\label{sec:relax}
+\begin{theorem}[Relaxation price]\label{thm:relax}
+For a Markov readout with stationary law $\pi$,
+\[ \ln\NT\;\le\;\frac1T\sum_tD(p_t\|\pi)\;\le\;D(p_0\|\pi), \]
+the non-adiabatic (excess) entropy still to be produced; under detailed balance it equals $(F-F_{\rm eq})/k_BT$. Housekeeping entropy production (cycles, rhythms, steady currents) does not enter. \lab{Lean: \texttt{EntropyTime.lnNT\_le\_initial}; 0 violations in 600 random relaxations}
+\end{theorem}
+The proof is two lines: the capacity--redundancy identity gives $I=\min_q\overline{D(p_t\|q)}$, and the H-theorem makes $D(p_t\|\pi)$ non-increasing. What is new is the reading: \emph{a system with bounded memory gets its instants from relaxing, not from dissipating}. A stationary system holds no time ($\NT=1$ exactly, also for irreversible steady states), and a fast rhythm that raises entropy production $10^4$-fold drives the count of a relaxing chain from 1.022 to 1.000. The same bound in thermodynamic language is the free-energy price $\ln\NT\le\beta\langle F-F_{\rm eq}\rangle$~\citep{Rel}, which reduces to Donald's identity~\citep{Donald1987} at equilibrium. For quantum (GKSL) dynamics with a unique fixed state the analogue $\chi\le D(\rho_0\|\sigma)$ held in all 1{,}108 cases tested~\citep{TT}.
+
+\subsection{Counters: the square-root law and its ceiling}\label{sec:counter}
+A counter integrates a current $K_t$ of a steady process. Its count grows as a square root~\citep{Q1}:
+\[ \NT=\sqrt{\frac{J^2T}{4\pi D}}\,(1+o(1))\;\le\;\sqrt{\Sigma/4\pi}, \]
+where the inequality is the thermodynamic uncertainty relation~\citep{BaratoSeifert2015,Gingrich2016} (and $\le\sqrt{A/2\pi}$ with activity $A$, the kinetic version~\citep{DiTerlizzi2019}). An unbiased counter holds $F_0=1.14218$ instants in the limit (exact discrete value 1.14208), and the count of a biased counter exceeds the asymptotic square root by an additive $\approx0.37$. \lab{proven, asymptotic}
+\begin{conjecture}[Sharp counting ceiling]\label{conj:ceiling}
+For a current of an overdamped Markov jump process started in its steady state, at every length, $\NT\le F_0+\sqrt{\Sigma/4\pi}$.
+\end{conjecture}
+\noindent\lab{conjectural; no violation in 24 rings, 160 random 3--5 state networks, 12 adversarial climbs, a registered grid of 304{,}964 cases (smallest margin 0.0007, largest share of the ceiling used 0.45), 200 further adversarial climbs (share up to 0.60), 400 non-steady starts and 1{,}108 open quantum systems~\citep{TT}} The bound is tight only as $\Sigma\to0$.
+\pending{sharp ceiling proof}{A study started on 14 December 2026 is attempting a proof of Conjecture~\ref{conj:ceiling}. Its outcome (a proof, a proof in a restricted class, or a counterexample) will be stated here.}
+
+\paragraph{The resonator exception.} The ceiling covers overdamped processes only. A resonator of quality factor $Q$ beats it by exactly $2Q$, or $2Q/\sqrt F$ with an amplifier of noise figure $F$ (Langevin check 99.3 against 100)~\citep{Pred}. Caesium beam clocks and satellite rubidium and hydrogen-maser clocks lie above the counter ceiling, as this predicts~\citep{Q1,PC1}. \lab{proven; identity in Lean; measured}
+
+\paragraph{The making price.} A steady classical clock pays at least $\Sigma\gtrsim4\pi\NT^2$ nats (29.1 nats for $\NT=2$, 83.4 for 3, 1{,}164 for 10; marginal cost about $8\pi\NT$), from the unified thermodynamic--kinetic uncertainty relation~\citep{Vo2022}, while resetting the clock costs only $\ln\NT$ (Landauer~\citep{Landauer1961}). 42 random ring clocks sat 1.005--2.06 times above the frontier~\citep{Q1}. \lab{proven in the Gaussian regime}
+
+\subsection{Records: the linear law}\label{sec:records}
+Records written with probability $p$ per step give a count linear in their number: $1+Np$ for quantum records of the Page--Wootters type, and $\NT/(N+1)\to e^{-h(p)/p}$ classically, with $h$ the binary entropy~\citep{Q1,RecordTime}. \lab{Lean: \texttt{TimeCount}, \texttt{RecordLimit}; independent rerun 0.25018 against 0.25 at $p=\tfrac12$} The linear law needs \emph{time-stamped} records. Stamped records erased at 10\% per tick keep 211 of 251 instants at $N=1000$; identical marks give 13 (a square root, a counter); marks that fade give 1.0--1.7 (the bounded-memory case)~\citep{Ledger}. This three-way split, bounded memory, counter, stamped records, is the organising result of the theory: \emph{constant, square root, linear}.
+
+Records also answer Loschmidt's objection in this setting: reversing every velocity returns the system but not the records, whose count keeps growing; the echo fidelity falls as $(1-p)^n$, and a back-action of $2\times10^{-7}$ of a diameter already prevents the return~\citep{RecordTime}.
+
+\subsection{Quantum clocks}\label{sec:quantum}
+\begin{theorem}[Quantum ceiling]
+$\ln\NT\le\chi_T\le C_r(\rho)\le S_{\rm th}(E)/k_B$, with $C_r$ the relative entropy of coherence~\citep{Baumgratz2014}, and $\chi_T\to C_r$ for long histories. \lab{proven}
+\end{theorem}
+An ideal $d$-level clock read by its canonical phase holds exactly $\ln\NT=2(H_d-1)-\ln d$, so $\NT/d\to e^{2(\gamma-1)}=0.4293$, the square of the prime constant of Sec.~\ref{sec:primes}~\citep{Q1}. The square is not a coincidence: $H_d-1$ is the subentropy of the maximally mixed state; $d$ uniformly random ticks lose exactly $H_d-1$, a Haar-random quantum clock loses $\ln d-(H_d-1)\to1-\gamma$, and the ideal clock loses exactly twice the random-tick loss, once for the ket and once for the bra. \lab{proven} Whether the phase reading is optimal for every $d$ is equivalent to a log-Sobolev inequality on $\mathbb Z_d$; it is proven for $d=2$, checked numerically to $d=48$ and over covariant measurements to $d=8$, and open beyond. With a quantum memory $B$ the count is $H(E|B)-S(A|B)$, so entanglement buys instants below the entropic uncertainty border~\citep{Berta2010}, and $N$ qubits hold at most $N+1$ instants: a product state follows the counter law ($\sqrt{\pi eN/2}$), an entangled record state the linear law~\citep{Q1}.
+
+\paragraph{Coherence beats the classical expectation.} A registered test~\citep{TT} expected quantum dynamics to buy no more instants per nat of excess entropy than a classical current. It failed: coherent histories reach a share 0.39--0.53 of the relaxation price, classical chains of the same dimension at most 0.08, even when strongly driven. A two-state classical chain cannot rotate its probability at all; a weakly damped quantum state precesses through many distinguishable directions. \lab{numerical; registered claim refuted}
+\pending{why coherence buys extra instants}{A study started on 14 December 2026 is deriving the quantum share from the geometry of the GKSL generator. Its result will be stated here.}
+
+\subsection{Moving, accelerated and gravitating observers}\label{sec:rel}
+Event counts are invariant; continuous counts transform inside a sandwich $\ln N^{(p)}\le\sup(p/q)\ln N^{(q)}$ between observers with time densities $p$ and $q$, and the capacity is invariant~\citep{Rel}. In a static gravitational field the Tolman ledger makes the entropy ceiling per instant independent of height: the same per proper time, fewer per far-away second. An Unruh bath has entropy but holds no time; a counter that reaches $\NT=2$ against a horizon needs at least 29.1 nats, an area of at least $116\,\ell_P^2$ in Jacobson's reading~\citep{Jacobson1995}. A clock falling into a Schwarzschild hole holds 2.76 instants in its own time; a distant observer sees at most 2.55, and 1.002 over $10^5r_s/c$~\citep{TT}. \lab{proven / model; consistency checks only}
+
+\subsection{Physics laws in count form}
+\pending{physics laws restated as time-count laws}{A study started on 14 December 2026 is restating standard laws (thermodynamic, quantum and relativistic) in terms of $\NT$ and its prices. Its results will be summarised here.}
+
+\section{Duration and direction}\label{sec:arrow}
+Time in this programme has three parts: order, duration and direction~\citep{Origin}. Motion gives order (shuffled snapshots of a moving system can be put back in sequence with Kendall $|\tau|=1$) and duration (ephemeris time from motion alone, error $3\times10^{-5}$ in an 8-body system of zero energy). Entropy and records give direction and the count. Duration is what $\NT$ measures; direction is measured by entropy production.
+\begin{theorem}[Arrow floor; Rold\'an et al.~\citep{Roldan2015}]
+Any test that tells a forward film from a reversed one with accuracy $a$ needs $\Sigma\ge(2a-1)\ln\frac{a}{1-a}$; for $a=0.9$ this is $0.8\ln9=1.758$ nats, for every process. \lab{known; machine-checked here: \texttt{EntropyTime.arrow\_floor}; 0 violations on 400 random chains}
+\end{theorem}
+The value 3.285 nats for 90\% accuracy, stated in the first versions of the flagship paper as universal, is the weak-drive (Gaussian) value only. On the rotating-colloid data~\citep{PC1} 90\% accuracy needed 8.0 nats; a fitted model of the same colloid needs 3.96, and the fitted model fails a fluctuation-theorem check, so the discrepancy sits in the model, not in the floor. \lab{3.285 refuted as universal; floor holds}
+
+\paragraph{Direction before duration.} Half a bit about the direction comes before half a bit about the time: in the weak-drive model with matched information the ratio of costs is about 4 (2.1 against 8.0 nats); on the colloid it is 10.6 (6.7 against 71 nats). The order holds; the ratio does not. \lab{numerical; measured; registered ratio fails}
+
+\paragraph{The arrow, level by level.} A ledger theorem (chain rule of relative entropy under nested coarse-grainings) shows the arrow is never created going up a hierarchy~\citep{Arrow}: an exact six-state motor has 3.73 nats per step in its reactions, 2.32 in its states, 1.13 in its position and about 0 in a binary readout. A single linear readout of a linear network is reversible; the arrow of such a network is only collective. In 86{,}654 \emph{E.~coli} cell cycles the arrow over eight generations is up to 2.35 times the shuffled value in 7 of 8 lineages. \lab{proven; measured}
+
+\section{The primes and the Riemann zeros as clocks}\label{sec:primes}
+Read as a clock that ticks at each prime, the integers up to $N$ hold
+\[ \ln\NT=\ln(N-2)-\frac1{N-2}\sum_g N(g)\,g\ln g, \]
+where $N(g)$ counts gaps of size $g$. Always $\NT\le\pi(N)$ \lab{proven}, and the deficit $\ln\pi-\ln\NT$ is a relative entropy, the mean of $S\ln S$ for normalised gaps $S$. Under the Hardy--Littlewood conjectures
+\[ \NT/\pi(N)\to e^{\gamma-1}=0.655220 \quad\text{\lab{conditional}}, \]
+because every maximum-entropy clock with a Ces\`aro-regular gap law has this limit~\citep{Q1}. The approach is slow: the rate is $1-\gamma-(\ln2\pi L-1)/2L$ with $L=\ln N$ (the constant is that of Friedlander and Goldston~\citep{FriedlanderGoldston1995}), so the ratio comes within 1\% of the limit only near $10^{145}$. Unconditionally $\NT\gg N^{0.77}$ (from Stadlmann~\citep{Stadlmann2022}); under RH $\NT/\pi\gg1/\ln^2N$; and a sieve bound gives $\limsup\NT/\pi\le0.9974$.
+
+Forecasts were registered in the public repository before each height was computed (Fig.~\ref{fig:fig1}a). Every one hit: $10^{10}$ (0.71941), $10^{11}$ (0.71442), $10^{12}$ (0.710205), $10^{13}$ (0.706598), $10^{14}$ (0.703472, off by $2\times10^{-6}$ from forecast B)~\citep{Pred,F1}, and $4\times10^{18}$ (0.693158, from the complete gap histogram of Oliveira e Silva et al.~\citep{OliveiraSilva2014})~\citep{TT}. \lab{measured; registered forecasts hit} The registered heights $10^{15}$, $10^{16}$ and $10^{18}$ remain open, because the histograms are not reachable from the computing environment used.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/review_fig1.pdf}
+\caption{(a) The primes read as a clock: $\NT/\pi(N)$ from $10^7$ to $4\times10^{18}$. Diamonds are heights whose forecast was registered in the public repository before the computation; all hit. The limit $e^{\gamma-1}$ (dashed) holds under the Hardy--Littlewood conjectures. (b) Registered criteria of the theory and their verdicts, by study (sources in Sec.~\ref{sec:data}).}\label{fig:fig1}
+\end{figure}
+
+\paragraph{Are the primes the best clock?} No. The ratio $r=\NT/\#\text{ticks}=\exp(-E[S\ln S])$ depends only on the gap law, and equal gaps give $r=1$. Beurling primes with the same counting function reach 0.998 at $10^8$; at $10^7$ the primes (0.7419) beat Granville's model, ludic, lucky, Cram\'er and Hawkins sequences~\citep{Q1}. At fixed mean and entropy the best clock is a Gibbs law $\exp(-ag-bg\ln g)$, with $\ln r^*=\gamma-1+c\sqrt{\Delta h}$ and $c=\sqrt{2(\pi^2/3-3)}=0.7614$. The order the primes carry, the gap-entropy deficit $D=0.0696$ nats first identified by Kerr~\citep{Kerr2026} and proved as a limit in~\citep{Gap}, buys no time in the limit: it lives at fixed small moduli, while the clock sees the scale $\ln x$. At the level of gap entropy, gap memory and residue memory the primes are the maximum-entropy sieve sequence to $\pm0.0003$ nats from $10^7$ to $10^{12}$. \lab{proven for the model class; numerical for primes}
+
+\paragraph{The Riemann zeros as a clock.} The zeros tick far more regularly. The clock rate per tick is 0.912589 for the Gaussian unitary ensemble that their spacings follow (Fredholm determinant), against $e^{\gamma-1}=0.6552$ for primes; at equal numbers of ticks (2{,}001{,}052) the zeros give 0.91463 and the primes 0.7372. The Wigner surmise gives the closed form $(2/\sqrt\pi)e^{(\gamma-1)/2}=0.91337$, a square root of the prime constant through $\psi(2)=1-\gamma$. A registered finite-height correction passed 7 of 7 out-of-sample windows from $10^{10}$ to $10^{22}$~\citep{ZeroClock}. \lab{numerical; registered test passed}
+
+\section{Emergence and the onset of time}\label{sec:emergence}
+The companion theory of emergence~\citep{Em} uses the same information measure: a whole is emergent when it holds at least one nat of information that its shuffled parts do not. The onset size obeys $N^*\propto\varepsilon^{-(2\beta+\gamma)}$, proven for the Curie--Weiss model (exact onsets 1.992 and 1.991 against 2, local slope 1.998) with the twin identity machine-checked, numerical in five other systems, and failing for the first-order Potts transition~\citep{Q1,Em}. For time, the parallel statement is that a clock needs about 29 nats of entropy production before it holds two instants, while 1.758 nats already fix the direction: \emph{direction comes before duration}. The prime residues carry about one nat of memory over the moduli $q\le13$ (1.002 nats at $10^{18}$), against 0.059 for single gaps. \lab{proven / numerical}
+
+\section{The origin of time, dense objects and the universe}\label{sec:cosmo}
+These parts are labelled \emph{model} or \emph{speculative} in the papers, and are reviewed as such.
+
+\paragraph{A finite entropic past.} If time is counted by records, the entropic past is finite and begins at an entropy minimum~\citep{Origin}. In Newtonian $N$-body models with zero energy, complexity grows in both directions from a Janus point (Lagrange--Jacobi) in 23 of 24 runs, in line with the Janus point of Barbour, Koslowski and Mercati~\citep{Barbour2014} and the two-arrow picture of Carroll and Chen~\citep{CarrollChen2004}. The hypothesis that entropy rising \emph{into} the Big Bang caused it fails unless entropy is reset (which is conformal cyclic cosmology); the hypothesis that the Big Bang is the entropy minimum with two arrows survives and is not testable now. \lab{model; speculative}
+
+\paragraph{Local and global time.} The count is submultiplicative: 64 independent clocks give 848 joint instants, not $3.7\times10^{82}$; and there are states with global time and no local time (time held only in a Bell phase)~\citep{Origin}.
+
+\paragraph{Density is not order.} Squeezing matter orders it (a cold neutron star has $6\times10^{-6}k_B$ per baryon), but a horizon resets the order depth to zero; the boundary is the horizon, with Buchdahl's bound $4/9$ in between. All 167 binary black-hole mergers of GWTC-4 show horizon area growth (median ratio 1.51), a consistency check only~\citep{Density}.
+
+\paragraph{Cosmic history as optimisation.} Flat Friedmann density fractions obey replicator dynamics with fitness $-3w$, and constant-$w$ evolution is a Fisher--Rao gradient ascent; the log ratio of de Sitter to Hubble-horizon entropy is exactly a relative entropy. The data test of whether the deceleration parameter is still rising today splits by data set (probability 0.97 with BAO and CMB, 0.35 with supernovae added)~\citep{EntOpt,Cosmo}. \lab{proven (identities); measured (inconclusive)}
+
+\paragraph{Withdrawn.} The remark that the number of Planck times in a Hubble time is $\sqrt{S_{\rm dS}/\pi}$ is an identity, since $S_{\rm dS}=\pi(t_H/t_P)^2$; it is withdrawn as a prediction~\citep{TT}.
+
+\pending{an entropy-time account of the universe's origin}{A study started on 14 December 2026 tests entropy-time accounts of the Big Bang, expansion, dark energy, dark matter and the cosmic microwave background against public data. Its verdicts will be listed here.}
+
+\section{Tests on real data}\label{sec:data}
+Every data study below registered its hypotheses and pass criteria in the public repository before computing them; amendments are dated. Table~\ref{tab:tests} lists the outcomes; Fig.~\ref{fig:fig1}b tallies them.
+
+\begin{table}[p]\centering\small
+\caption{Tests of the theory on data and in registered simulation. ``Held'': every registered criterion met. Numbers are from the papers cited.}\label{tab:tests}
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}Xp{2.4cm}@{}}
+\toprule
+Setting & Result & Verdict \\
+\midrule
+Free diffusion, trapped colloid~\citep{PC1} & equilibrium counts 1.10--1.12, never above $F_0$ & held (P1) \\
+Rotating colloid~\citep{PC1} & TUR holds ($q/\Sigma$ 0.11--0.13); $\NT=2$ at 252 nats, above the 29.1 frontier & held \\
+Rotating colloid, arrow~\citep{PC1} & 90\% at 8.0 nats against 3.285 registered; floor 1.758 holds & failed (value) \\
+Rotating colloid, order~\citep{PC1} & direction/duration cost ratio 10.6 against $\approx4$ & in part \\
+Satellite atomic clocks~\citep{PC1} & $1.5$--$1.9\times10^{14}$ instants per day (Galileo); above the counter ceiling, as the $2Q$ law allows & held (P6) \\
+Caesium, OCXO, kinesin~\citep{Q1} & Cs $1.2\times10^{13}$ per day, $\eta=1.61$ above ceiling; kinesin 7--70 times below & consistent \\
+Nine clock types~\citep{TT} & cheap high-$Q$ clocks (watch crystal, oven quartz, chip-scale atomic) \emph{below} the counter ceiling at wall power & in part \\
+38 pulsars~\citep{PSR1} & millisecond pulsars hold $8\times10^{11}$--$2.3\times10^{14}$ instants; energy does not buy instants (P3, P4 pass); growth exponent, Vela, rate and caesium comparison fail & 2 of 6 \\
+Ice cores~\citep{Ice} & layer counting is a counter ($\NT\sim\sqrt T$); 187 instants in 11.5\,ka; MCE slope 2.22 not linear & 5 of 6 (+1 not run) \\
+Tree rings~\citep{TT} & stamped records grow with number, a tally as square root; Fano bound 0.19 against 0.5 registered & in part \\
+Flies, people, SCN~\citep{LC1} & phase-only clock forgets days in flies (2.1--3.0 against 6.1--7.7); people underpowered; SCN slice signal dominated by camera artefacts & 1 in part, 3 failed \\
+Molecular motors~\citep{TT} & 10--23\% of the ceiling; 3--10 ATP for two instants & held \\
+Chemical oscillators~\citep{TT} & shared time lost by dephasing in a few periods, not as fuel runs out & failed \\
+Erasure, computers~\citep{TT} & 1.05--1.46 $k_BT\ln2$; none below its floor & held \\
+Stationary nulls~\citep{TT} & $\NT=1$ exactly for stationary chains; one double-well record $p=0.035$ under block shuffle & in part \\
+Brain, 3 data sets~\citep{TD} & within sessions, more irreversible states hold fewer instants (40/48, 217/337, 61/78); firing rate moves with the count; pooled tests confounded & mixed \\
+Brain, 49 sessions~\citep{TC} & steady irreversibility never moved with the count (all coefficients $-0.05$ to $-0.19$); slow drift did (42/43) & inconclusive \\
+Prime clock~\citep{Pred,F1,TT} & six registered heights $10^{10}$--$4\times10^{18}$ & held (6/6) \\
+Riemann zeros~\citep{ZeroClock} & registered finite-height law, 7/7 windows to $10^{22}$ & held \\
+Ten predictions~\citep{Pred,Ledger} & 5 pass, 4 in part, 1 withdrawn (P10, an identity) & see Sec.~\ref{sec:pred} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The brain}\label{sec:brain}
+The brain studies are where the theory met its hardest data and where it changed most. An early analysis suggested that brain states with more entropy production hold more instants; a re-analysis showed that about 90\% of that entropy production was finite-sample bias~\citep{TD}. Within recording sessions the pattern is the reverse: more irreversible states hold \emph{fewer} instants, while slow changes in firing rate move with the count. Theorem~\ref{thm:relax} and Proposition~\ref{prop:rev} predict exactly this: short-window irreversibility is mostly housekeeping (fast cycles and rhythms), which buys no instants for a bounded readout and speeds up mixing. In 600 random relaxations the count correlates with total entropy production at Spearman $-0.70$, with its housekeeping part at $-0.72$, and with its non-adiabatic part at $+0.71$~\citep{Ledger}. A registered test on 49 fresh sessions~\citep{TC} found no contradiction but ended inconclusive (one primary criterion missed by 0.002, the other blocked by a wake/sleep confound).
+\pending{brain test with anaesthesia depth}{A registered test on anaesthesia-depth series, which give the non-collinear brain states the earlier tests lacked, started on 14 December 2026. Its verdict will be stated here.}
+\pending{abrupt brain-wide order in sleep and tissues}{A related study of the emergence criterion on sleep transitions and tissue recordings started on 14 December 2026; its bearing on the time count will be noted here.}
+
+\subsection{The ten predictions}\label{sec:pred}
+The flagship paper published ten falsifiable predictions~\citep{Pred}. P1 (free diffusion holds 1.142): pass. P2 (90\% arrow at 3.285 nats): the floor holds, the value failed. P3 (direction/duration ratio about 4): order holds, ratio failed. P4 (kinesin 7.5, ceiling 14): consistent. P5 (a phase-only clock forgets days): partly supported in flies, underpowered in people. P6 (a resonator beats the ceiling by $2Q$): pass for good resonators, cheap clocks below the ceiling. P7 (Page--Wootters $1+Np$): proven. P8 (one-nat exponent $2\beta+\gamma$): Curie--Weiss proof, brain partly supported. P9 (prime clock forecasts): six hits. P10 (Planck times per Hubble time): an identity, withdrawn.
+
+\section{What failed, and what it taught}\label{sec:failed}
+The failures are listed together because each changed a statement of the theory.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{A universal arrow cost.} 3.285 nats is the weak-drive value; only the floor 1.758 is universal. \emph{Lesson:} quote bounds, not model values, as laws.
+\item \textbf{Visible entropy production.} Laws written with the entropy of visible transitions fail (9 of 600 relaxations; 15 of 90 hidden counters, up to 2.6 times the ceiling); with full-state entropy they hold~\citep{TT}. \emph{Lesson:} every law needs the entropy of the full state.
+\item \textbf{Window second law for hidden readouts.} A fixed window can gain instants (by up to 0.0044) when the readout is hidden-Markov. \emph{Lesson:} the second law for time is a full-state law.
+\item \textbf{Quantum coherence.} Coherence buys up to seven times more instants per nat than classical chains. \emph{Lesson:} the classical ceiling statements must be restricted to classical systems, and coherence is a resource for time.
+\item \textbf{More dissipation, more time.} Chemical oscillators (Spearman $-0.09$ and $-0.71$ against a registered $<-0.8$), brain states, and a rotating Ornstein--Uhlenbeck model (entropy production up $10^4$-fold, count down 5-fold) all refute it. \emph{Lesson:} the two currencies of Sec.~\ref{sec:cost}.
+\item \textbf{Pulsars.} Four of six registered criteria failed, including a random-walk control (a single-realisation bias). The positive finding is new: a clock limited by a flicker floor $\sigma_y$ holds $\sqrt{e/2\pi}/\sigma_y$ instants at every length~\citep{PSR1}.
+\item \textbf{Living clocks and the SCN.} Three of four criteria failed; the SCN slice signal was 99\% shared camera artefact. \emph{Lesson:} data quality limits, not theory, decided these tests.
+\item \textbf{Ice cores.} The registered linear growth of the dating error failed (slope 2.22); glacial ice shows a drifting rate, not a random walk~\citep{Ice}.
+\item \textbf{A cosmological remark} was an identity (P10) and is withdrawn.
+\end{enumerate}
+The full register of negative and null results across the study is published separately~\citep{Neg}.
+
+\pending{a better clock from the count theory}{A study started on 14 December 2026 designs and simulates clocks aimed at the making-price frontier and at the resonator bound. Its result will be stated here.}
+
+\section{What is known, and what is claimed as new}\label{sec:new}
+\begin{table}[h]\centering\small
+\caption{Origin of each main statement.}\label{tab:new}
+\begin{tabularx}{\linewidth}{@{}Xp{6.2cm}@{}}
+\toprule
+Statement & Origin \\
+\midrule
+$\NT=\exp I(t;X_t)$ as a count of distinguishable time points & Monti and ten Wolde~\citep{MontiTenWolde2016,Monti2018}; used here as a general quantity of time \\
+Arrow floor $(2a-1)\ln\frac{a}{1-a}$ & Rold\'an et al.~\citep{Roldan2015}; machine-checked here \\
+Relaxation price & corollary of~\citep{EspositoVdB2010}; reading new \\
+Square-root counter law, $F_0=1.14218$, sharp ceiling conjecture & new as far as found; asymptotic bound from the TUR~\citep{BaratoSeifert2015,Gingrich2016} \\
+Linear record law, $e^{-h(p)/p}$, stamped versus unstamped records & new as far as found \\
+Second law for accumulated time; mismatch cost per lost instant & new; mismatch cost from~\citep{KolchinskyWolpert2017} \\
+Ideal quantum clock $2(H_d-1)-\ln d$; the factor 2 & new as a time count; phase entropy studied by Hall~\citep{Hall1993} \\
+Prime clock $\NT/\pi\to e^{\gamma-1}$; registered forecasts & new; deficit constant $D$ first found by Kerr~\citep{Kerr2026} \\
+Resonator $2Q$; making price $4\pi\NT^2$ & new as time-count statements; built on~\citep{Pietzonka2022,Vo2022} \\
+Entropy-based time $S=k_Bn\ln x$ & idea has precedents (thermal time~\citep{ConnesRovelli1994}); the identity $\NT-1=S/(k_B\ln x)$ new \\
+\bottomrule
+\end{tabularx}
+\end{table}
+A remaining referee question for the emergence half of the programme is why the threshold is one nat and not another number; the answer offered in~\citep{Em} (the twin test and the onset law) is the subject of current work.
+
+\pending{a uniqueness theorem for the count, and new proof routes}{Studies started on 14 December 2026 seek axioms under which $\exp I(t;X_t)$ is the unique measure of the quantity of time, derive the accuracy--resolution trade-off of Meier et al.~\citep{Meier2023} as a corollary, and try other routes to the open conjectures. Their results will be stated here.}
+
+\section{Open problems}\label{sec:open}
+In order of importance for the theory:
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Prove the sharp counting ceiling} (Conjecture~\ref{conj:ceiling}) at every length, or find the counterexample.
+\item \textbf{Uniqueness.} Show that, under natural axioms, $\exp I(t;X_t)$ is the only measure of the quantity of time.
+\item \textbf{The quantum ceiling.} Prove the log-Sobolev inequality that makes the phase reading optimal for every $d$, and find the quantum making price (conjectured of order $\NT\ln\NT$).
+\item \textbf{A second law for hidden readouts.} State the correct law for what an observer actually sees.
+\item \textbf{An inertial ceiling} between the overdamped counter law and the resonator $2Q$.
+\item \textbf{The brain.} A registered test in which brain states are not collinear in rate and irreversibility.
+\item \textbf{A model-free arrow test} on the colloid, to separate the floor from model error.
+\item \textbf{The prime clock} at $10^{15}$--$10^{18}$, and the next-order constant of its rate.
+\item \textbf{A tabletop clock} built to sit on the making-price frontier.
+\end{enumerate}
+
+\section{Summary}
+Time, measured as the number of instants a system can tell apart, has laws. Bounded memories hold time only while they relax; counters hold it as a square root of their entropy production; time-stamped records hold it linearly; resonators can beat the counter ceiling; coherence buys more time than classical currents; the primes, read as a clock, hold a fixed fraction $e^{\gamma-1}$ of their ticks, and the zeros of the zeta function a larger one. The count measures duration, not direction, and direction is cheaper. Of the tests registered in advance, the mathematics and the prime forecasts held without exception; the tests on living, astronomical and neural data held in part, and their failures were mostly failures of a model value or of data quality, not of a bound.
+
+\paragraph{Data, code and ledger.} Every number in this review comes from a results file in \url{https://github.com/nihalunfc/nprime} (\texttt{docs/results/}); the ledger of claims is \texttt{docs/research/TIME\_THEORY.md}; the Lean proofs are in \texttt{lean/NPrimeProofs/}; registered hypotheses are in \texttt{docs/research/*\_PREREG.md}. The figure is made by \texttt{python -m nprime.paper\_time\_review}.
+
+\paragraph{Acknowledgements.} The computations, drafting and checking were carried out with the assistance of Claude (Anthropic). The author thanks J.~C.~Kerr for the prior publication of the prime-gap entropy deficit.
+
+\begin{thebibliography}{99}\small
+\bibitem{ET} N.~V.~Sulaiman, Entropy-based time in a minimal cavity universe: history entropy, direction, records and the cost of ticking, v1.2, Zenodo (2026), \doi{10.5281/zenodo.24951172}.
+\bibitem{Q1} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, v1.6, Zenodo (2026), \doi{10.5281/zenodo.25179639} (v1.5: \doi{10.5281/zenodo.24982418}).
+\bibitem{Origin} N.~V.~Sulaiman, Does motion make time, or does time make motion?, v2.1, Zenodo (2026), \doi{10.5281/zenodo.24982400}.
+\bibitem{Rel} N.~V.~Sulaiman, Is there a relativity of entropy? How the count of distinguishable instants transforms between moving, accelerated and gravitating observers, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/relativity-of-entropy/}.
+\bibitem{RecordTime} N.~V.~Sulaiman, Record time: elapsed time as the expected number of records, and what it says about Loschmidt's paradox, draft v0.2 (2026), \url{https://nihalsulaiman.com/n-prime/record-time/}.
+\bibitem{Pred} N.~V.~Sulaiman, Ten ways to break the quantity of time, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/time-predictions/}.
+\bibitem{Density} N.~V.~Sulaiman, Density is not order: the entropy ladder from water to black holes, draft v0.1 (2026), \url{https://nihalsulaiman.com/n-prime/singularity/}.
+\bibitem{PC1} N.~V.~Sulaiman, How much time do physical clocks hold, and what does it cost?, v0.1, Zenodo (2026), \doi{10.5281/zenodo.25178139}.
+\bibitem{PSR1} N.~V.~Sulaiman, How many instants does a pulsar tell apart?, v1.0, Zenodo (2026), \doi{10.5281/zenodo.25178148}.
+\bibitem{Ice} N.~V.~Sulaiman, How much time does an ice sheet keep?, v1.0, Zenodo (2026), \doi{10.5281/zenodo.25178162}.
+\bibitem{LC1} N.~V.~Sulaiman, Do living clocks forget days?, v1.0, Zenodo (2026), \doi{10.5281/zenodo.25178154}.
+\bibitem{TD} N.~V.~Sulaiman, Irreversible but poor in instants: the brain's count of distinguishable moments follows its energy use, not the arrow visible in its activity, v1.0, Zenodo (2026), \doi{10.5281/zenodo.25178133}.
+\bibitem{TC} N.~V.~Sulaiman, Which entropy pays for time? The relaxation price of distinguishable instants, stress tests, and a pre-registered test in 49 brain recordings, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/time-theory/}.
+\bibitem{TT} N.~V.~Sulaiman, Thirteen ways to test a theory of time and entropy, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/time-tests/}.
+\bibitem{Gap} N.~V.~Sulaiman, The entropy deficit of prime gaps: the even-gap limit, a three-point correction, and exact counts to $10^{30}$, v1.1, Zenodo (2026), \doi{10.5281/zenodo.25178432}.
+\bibitem{Em} N.~V.~Sulaiman, When is something emergent?, v2.3, Zenodo (2026), \doi{10.5281/zenodo.25178189}.
+\bibitem{Arrow} N.~V.~Sulaiman, The arrow of time, level by level, v1.0, Zenodo (2026), \doi{10.5281/zenodo.25178119}.
+\bibitem{Cosmo} N.~V.~Sulaiman, Einstein's constant, Boltzmann's entropy and the cosmic horizon, v2.1, Zenodo (2026), \doi{10.5281/zenodo.24982319}.
+\bibitem{EntOpt} N.~V.~Sulaiman, The universe as entropy optimisation, draft v0.1 (2026), \url{https://nihalsulaiman.com/n-prime/entropy-optimisation/}.
+\bibitem{Neg} N.~V.~Sulaiman, Negative and null results from the N Prime study, v1.1, Zenodo (2026), \doi{10.5281/zenodo.25178186}.
+\bibitem{ZeroClock} N.~V.~Sulaiman, The Riemann zeros as a clock, study page (2026), \url{https://nihalsulaiman.com/n-prime/zero-clock/}.
+\bibitem{F1} N.~V.~Sulaiman, Registered forecasts tested at larger heights, study page (2026), \url{https://nihalsulaiman.com/n-prime/forecasts/}.
+\bibitem{Ledger} N.~V.~Sulaiman, The entropy--time theory: axioms, theorems, status and falsifiers, \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/TIME_THEORY.md} (2026).
+\bibitem{PriorArt} N.~V.~Sulaiman, Entropy--time theory: axioms ledger and prior work, study page (2026), \url{https://nihalsulaiman.com/n-prime/time-theory/}.
+\bibitem{Kerr2026} J.~C.~Kerr, The entropy deficit of prime gaps, Zenodo (2026), \doi{10.5281/zenodo.24866488}.
+\bibitem{MontiTenWolde2016} M.~Monti and P.~R.~ten Wolde, The accuracy of telling time via oscillatory signals, Phys.\ Biol.\ \textbf{13}, 035005 (2016).
+\bibitem{Monti2018} M.~Monti, D.~K.~Lubensky and P.~R.~ten Wolde, Robustness of clocks to input noise, Phys.\ Rev.\ Lett.\ \textbf{121}, 078101 (2018).
+\bibitem{Nicholson2020} S.~B.~Nicholson, L.~P.~Garc\'ia-Pintos, A.~del Campo and J.~R.~Green, Time--information uncertainty relations in thermodynamics, Nat.\ Phys.\ \textbf{16}, 1211 (2020).
+\bibitem{Coles2019} P.~J.~Coles, V.~Katariya, S.~Lloyd, I.~Marvian and M.~M.~Wilde, Entropic energy-time uncertainty relation, Phys.\ Rev.\ Lett.\ \textbf{122}, 100401 (2019).
+\bibitem{Sumaya2026} Sumaya-Martinez, clock time as accumulated Fisher distinguishability, arXiv:2605.03958 (2026).
+\bibitem{ConnesRovelli1994} A.~Connes and C.~Rovelli, Von Neumann algebra automorphisms and time-thermodynamics relation in generally covariant quantum theories, Class.\ Quantum Grav.\ \textbf{11}, 2899 (1994).
+\bibitem{Meier2023} F.~Meier, E.~Schwarzhans, P.~Erker and M.~Huber, Fundamental accuracy--resolution trade-off for timekeeping devices, Phys.\ Rev.\ Lett.\ \textbf{131}, 220201 (2023).
+\bibitem{Erker2017} P.~Erker, M.~T.~Mitchison, R.~Silva, M.~P.~Woods, N.~Brunner and M.~Huber, Autonomous quantum clocks: does thermodynamics limit our ability to measure time?, Phys.\ Rev.\ X \textbf{7}, 031022 (2017).
+\bibitem{Woods2022} M.~P.~Woods, R.~Silva, G.~P\"utz, S.~Stupar and R.~Renner, Quantum clocks are more accurate than classical ones, PRX Quantum \textbf{3}, 010319 (2022).
+\bibitem{Pearson2021} A.~N.~Pearson, Y.~Guryanova, P.~Erker, E.~A.~Laird, G.~A.~D.~Briggs, M.~Huber and N.~Ares, Measuring the thermodynamic cost of timekeeping, Phys.\ Rev.\ X \textbf{11}, 021029 (2021).
+\bibitem{Wadhia2025} V.~Wadhia et al., Phys.\ Rev.\ Lett.\ \textbf{135}, 200407 (2025).
+\bibitem{Su2025} Su et al., coherence and the classical thermodynamic uncertainty relation for clocks, arXiv:2510.20873 (2025).
+\bibitem{Roldan2015} \'E.~Rold\'an, I.~Neri, M.~D\"orpinghaus, H.~Meyr and F.~J\"ulicher, Decision making in the arrow of time, Phys.\ Rev.\ Lett.\ \textbf{115}, 250602 (2015).
+\bibitem{EspositoVdB2010} M.~Esposito and C.~Van den Broeck, Three faces of the second law. I. Master equation formulation, Phys.\ Rev.\ E \textbf{82}, 011143 (2010).
+\bibitem{PageWootters1983} D.~N.~Page and W.~K.~Wootters, Evolution without evolution: dynamics described by stationary observables, Phys.\ Rev.\ D \textbf{27}, 2885 (1983).
+\bibitem{Schnakenberg1976} J.~Schnakenberg, Network theory of microscopic and macroscopic behavior of master equation systems, Rev.\ Mod.\ Phys.\ \textbf{48}, 571 (1976).
+\bibitem{KolchinskyWolpert2017} A.~Kolchinsky and D.~H.~Wolpert, Dependence of dissipation on the initial distribution over states, J.\ Stat.\ Mech.\ (2017) 083202.
+\bibitem{Donald1987} M.~J.~Donald, Free energy and the relative entropy, J.\ Stat.\ Phys.\ \textbf{49}, 81 (1987).
+\bibitem{BaratoSeifert2015} A.~C.~Barato and U.~Seifert, Thermodynamic uncertainty relation for biomolecular processes, Phys.\ Rev.\ Lett.\ \textbf{114}, 158101 (2015).
+\bibitem{Gingrich2016} T.~R.~Gingrich, J.~M.~Horowitz, N.~Perunov and J.~L.~England, Dissipation bounds all steady-state current fluctuations, Phys.\ Rev.\ Lett.\ \textbf{116}, 120601 (2016).
+\bibitem{DiTerlizzi2019} I.~Di Terlizzi and M.~Baiesi, Kinetic uncertainty relation, J.\ Phys.\ A \textbf{52}, 02LT03 (2019).
+\bibitem{Pietzonka2022} P.~Pietzonka, Classical pendulum clocks break the thermodynamic uncertainty relation, Phys.\ Rev.\ Lett.\ \textbf{128}, 130606 (2022).
+\bibitem{Vo2022} V.~T.~Vo, T.~Van Vu and Y.~Hasegawa, Unified thermodynamic--kinetic uncertainty relation, J.\ Phys.\ A \textbf{55}, 405004 (2022).
+\bibitem{Landauer1961} R.~Landauer, Irreversibility and heat generation in the computing process, IBM J.\ Res.\ Dev.\ \textbf{5}, 183 (1961).
+\bibitem{Baumgratz2014} T.~Baumgratz, M.~Cramer and M.~B.~Plenio, Quantifying coherence, Phys.\ Rev.\ Lett.\ \textbf{113}, 140401 (2014).
+\bibitem{Berta2010} M.~Berta, M.~Christandl, R.~Colbeck, J.~M.~Renes and R.~Renner, The uncertainty principle in the presence of quantum memory, Nature Phys.\ \textbf{6}, 659 (2010).
+\bibitem{Hall1993} M.~J.~W.~Hall, Phase resolution and coherent phase states, J.\ Mod.\ Opt.\ \textbf{40}, 809 (1993).
+\bibitem{Jacobson1995} T.~Jacobson, Thermodynamics of spacetime: the Einstein equation of state, Phys.\ Rev.\ Lett.\ \textbf{75}, 1260 (1995).
+\bibitem{FriedlanderGoldston1995} J.~B.~Friedlander and D.~A.~Goldston, Some singular series averages and the distribution of Goldbach numbers in short intervals, Illinois J.\ Math.\ \textbf{39}, 158 (1995).
+\bibitem{Stadlmann2022} J.~Stadlmann, On the mean square gap between primes, arXiv:2212.10867 (2022).
+\bibitem{OliveiraSilva2014} T.~Oliveira e Silva, S.~Herzog and S.~Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$, Math.\ Comp.\ \textbf{83}, 2033 (2014).
+\bibitem{Barbour2014} J.~Barbour, T.~Koslowski and F.~Mercati, Identification of a gravitational arrow of time, Phys.\ Rev.\ Lett.\ \textbf{113}, 181101 (2014).
+\bibitem{CarrollChen2004} S.~M.~Carroll and J.~Chen, Spontaneous inflation and the origin of the arrow of time, arXiv:hep-th/0410270 (2004).
+\end{thebibliography}
+\end{document}
