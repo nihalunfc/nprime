@@ -67,6 +67,15 @@ rate is +0.60 (postsubiculum) and +0.31 (visual cortex). It is larger than its c
 drift (+0.14, +0.21) or with steady irreversibility (−0.09, −0.03). Energy use moves with the
 count most strongly, as the earlier study found between states.
 
+## Double-check (after scoring)
+
+* The TC pair counts (H1, H2, H4) were recomputed from the per-session files by separate code,
+  and they match exactly.
+* **The visual-cortex H5 result sits on the bar.** Rerunning the TC2 bootstrap with three other
+  seeds gives upper ends of 0.094, 0.088 and 0.115, against 0.102 with the registered seed.
+  Under the rule as registered, H5 fails in visual cortex. The pass/fail call there comes down
+  to Monte Carlo noise, not to the data. In postsubiculum, every seed passes (0.023–0.027).
+
 ## Overall
 
 In 49 fresh sessions and two registered designs, steady (housekeeping) irreversibility never
