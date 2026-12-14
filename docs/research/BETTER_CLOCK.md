@@ -103,7 +103,7 @@ before any time count was computed, with unchanged thresholds.
 * Independent code (`nprime/better_clock_check.py`, `docs/results/BC1_independent_check.json`): the steady tick
   current from the null space of the full Lindblad generator agrees with the counter law to 2.5 × 10⁻⁹
   (J = 0.0410433); 3,000 Monte Carlo quantum-jump ticks give R = 41 ± 3.4 against 36.05 (1.5 standard errors).
-* Rerun of the data part from a fresh cache reproduces every count exactly; tests pass.
+* A second run of the data part (same downloaded records) reproduces every count exactly; tests pass.
 
 ## Prior work
 
