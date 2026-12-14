@@ -128,12 +128,12 @@ Every export carries a small, low-opacity `N Prime · nihalsulaiman.com` mark in
 
 All papers are open-access preprints on Zenodo (CC BY 4.0), author Nihal Vellaramkallingal Sulaiman ([ORCID 0009-0006-6065-5369](https://orcid.org/0009-0006-6065-5369)). The list with abstracts is at [nihalsulaiman.com/publications](https://nihalsulaiman.com/publications/).
 
-- [How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes](docs/paper/quantity-of-time/) (v1.5). DOI: [10.5281/zenodo.24982418](https://doi.org/10.5281/zenodo.24982418)
+- [How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes](docs/paper/quantity-of-time/) (v1.6). DOI: [10.5281/zenodo.25179639](https://doi.org/10.5281/zenodo.25179639)
 - [Does motion make time, or does time make motion? Order, duration and direction without a clock, the relativity of entropy, density versus order, and what survives at the Big Bang](docs/paper/origin-of-time/) (v2.1). DOI: [10.5281/zenodo.24982400](https://doi.org/10.5281/zenodo.24982400)
 - [When is something emergent? One nat beyond the parts](docs/paper/emergence-theory/) (v2.3). DOI: [10.5281/zenodo.25178189](https://doi.org/10.5281/zenodo.25178189)
 - [Entropy-based time in a minimal cavity universe](docs/paper/entropic-time/) (v1.2). DOI: [10.5281/zenodo.24951172](https://doi.org/10.5281/zenodo.24951172)
 - [Where formulas for the primes fail](docs/paper/synthesis/) (v1.2). DOI: [10.5281/zenodo.24951174](https://doi.org/10.5281/zenodo.24951174)
-- [The entropy deficit of prime gaps](docs/paper/gap-entropy/) (v1.0). DOI: [10.5281/zenodo.24951176](https://doi.org/10.5281/zenodo.24951176)
+- [The entropy deficit of prime gaps](docs/paper/gap-entropy/) (v1.1). DOI: [10.5281/zenodo.25178432](https://doi.org/10.5281/zenodo.25178432)
 - [A one-parameter family of Collatz maps](docs/paper/collatz/) (v1.3). DOI: [10.5281/zenodo.24982315](https://doi.org/10.5281/zenodo.24982315)
 - [How large must a crowd be? A twin test for the onset of emergence, a floor correction, and the role of how differences are laid out](docs/paper/emergence/) (v1.2). DOI: [10.5281/zenodo.24982325](https://doi.org/10.5281/zenodo.24982325)
 - [Prime sizes in real signal-processing systems](docs/paper/practical/) (v1.2). DOI: [10.5281/zenodo.24982387](https://doi.org/10.5281/zenodo.24982387)
