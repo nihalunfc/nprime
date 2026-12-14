@@ -142,3 +142,12 @@ the previous one. Optimisation uses tick moments only. A first check gives R0 = 
 other than 12 the couplings stay fixed and only γ is rescanned.
 Classical R is the exact ring value `d tanh(σ/2d)` (the first-tick R0 used in the code for the classical
 ring counts backward ticks as ticks and is not the counter precision).
+
+## Amendment A2 (14 December 2026, before any clock data were loaded in this study)
+
+The OCXO record is 19,985 s long, so its second half is 9,992 s (2.8 h), shorter than the registered
+5 h horizon. Study Q1's rule (horizons at most a quarter of the record, because detrending biases long
+lags) allows at most 2,500 s. D1, D2 and D4 therefore use horizon **T = 2,400 s** on the second halves.
+Nothing else changes. The forecast in D1 uses power-law noise models (white PM, flicker PM, white FM,
+flicker FM, random-walk FM; non-negative least squares on the first-half Allan variances, bandwidth
+0.5 Hz), propagated through the same first-order steering filter.
