@@ -247,6 +247,134 @@ def score(out, result):
     return R
 
 
+
+# ----------------------------------------------------------------------------- TC2: within-state windows
+def tc2_session(path, out):
+    from .sleep_time import B, SleepSession, decode_mi, select_units
+    from .time_dissipation import gauss_irrev, project
+    rng = np.random.default_rng(zlib.crc32(("tc2" + os.path.basename(path)).encode()))
+    S = SleepSession(path)
+    good = select_units(S)[0]
+    r = dict(session=S.name, n_units=len(good), cells={})
+    if len(good) < 20:
+        return r
+    wins = {st: [] for st in ("wake", "nrem")}
+    for st in wins:
+        for s, e in S.state_bouts(st):
+            t = s
+            while t + 300.0 <= e:
+                wins[st].append((t, t + 300.0))
+                t += 300.0
+    allw = [w for st in wins for w in wins[st]]
+    if not allw:
+        return r
+    X50 = {w: S.counts(good, w[0], w[1])[:, :6000] for w in allw}
+    _, W25 = project([X50[w] for w in allw], 5, 0.25)
+    Wd = pooled_basis(S, good, list(wins))
+    for st, ws in wins.items():
+        rows = []
+        for w in ws:
+            x = X50[w]
+            lnNT = float(np.mean([decode_mi(x[:, i * 1200:(i + 1) * 1200], 12, rng, 20)[0] for i in range(5)]))
+            P, _ = project([x], 5, 0.25, W25)
+            irr = gauss_irrev(P, 1)["cv"]
+            # D30 of this window
+            f = int(round(1.0 / B))
+            y1 = np.sqrt(x[:, :6000].reshape(x.shape[0], -1, f).sum(2).astype(float))[:, :300]
+            Wk, mu = Wd
+            y = Wk.T @ (y1 - mu[:, None])
+            v = y.var(1).sum()
+            if v > 0:
+                real = y.reshape(5, 10, 30).mean(2).var(1).sum() / v
+                null = np.mean([y[:, rng.permutation(300)].reshape(5, 10, 30).mean(2).var(1).sum() / v for _ in range(20)])
+                d30 = float(real - null)
+            else:
+                d30 = float("nan")
+            rows.append(dict(t0=w[0], lnNT=lnNT, D30=d30, irr=float(irr), rate=float(x.sum() / (x.size * B))))
+        r["cells"][st] = rows
+    with open(os.path.join(out, S.name + ".json"), "w") as fh:
+        json.dump(r, fh)
+    return r
+
+
+def tc2_run(cache, out, workers=4):
+    os.makedirs(out, exist_ok=True)
+    env = dict(os.environ, PYTHONWARNINGS="ignore", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
+    paths = sorted(os.path.join(cache, p) for p in os.listdir(cache) if p.endswith(".npz"))
+    todo = [p for p in paths if not os.path.exists(os.path.join(out, os.path.basename(p)[:-4] + ".json"))]
+    running = []
+    while todo or running:
+        while todo and len(running) < workers:
+            p = todo.pop(0)
+            running.append(subprocess.Popen([sys.executable, "-m", "nprime.time_currencies", "tc2one", p, out], env=env))
+        time.sleep(1)
+        running = [pr for pr in running if pr.poll() is None]
+
+
+def tc2_score(out, result, min_windows=8):
+    from scipy.stats import rankdata
+    rows = [json.load(open(os.path.join(out, p))) for p in sorted(os.listdir(out)) if p.endswith(".json")]
+    R = {"registration": "TC2 in docs/research/TIME_CURRENCIES_PREREG.md", "datasets": {}}
+
+    def z(a):
+        a = rankdata(a)
+        return (a - a.mean()) / (a.std() or 1)
+    for ds in ("000939", "000166"):
+        cells = []
+        for r in rows:
+            if not r["session"].startswith(ds):
+                continue
+            for st, ws in r.get("cells", {}).items():
+                ws = [w for w in ws if all(np.isfinite(w[k]) for k in ("lnNT", "D30", "irr"))]
+                if len(ws) >= min_windows:
+                    cells.append(dict(session=r["session"], state=st, n=len(ws),
+                                      y=z([w["lnNT"] for w in ws]), d=z([w["D30"] for w in ws]),
+                                      i=z([w["irr"] for w in ws]), rt=z([w["rate"] for w in ws])))
+
+        def fit(cs):
+            y = np.concatenate([c["y"] for c in cs]); d = np.concatenate([c["d"] for c in cs]); i = np.concatenate([c["i"] for c in cs])
+            Z = np.c_[d, i]
+            return np.linalg.lstsq(Z, y, rcond=None)[0]
+        D = dict(cells=len(cells), windows=int(sum(c["n"] for c in cells)),
+                 cells_by_state={st: sum(c["state"] == st for c in cells) for st in ("wake", "nrem")})
+        if len(cells) >= 3:
+            b = fit(cells)
+            sess = sorted(set(c["session"] for c in cells))
+            rng = np.random.default_rng(2)
+            bt = []
+            for _ in range(2000):
+                pick = rng.choice(sess, len(sess), replace=True)
+                cs = [c for s in pick for c in cells if c["session"] == s]
+                bt.append(fit(cs))
+            bt = np.array(bt)
+            ci_d = np.percentile(bt[:, 0], [2.5, 97.5]).tolist(); ci_i = np.percentile(bt[:, 1], [2.5, 97.5]).tolist()
+            D.update(b_D30=float(b[0]), ci_D30=ci_d, b_irr=float(b[1]), ci_irr=ci_i,
+                     H5_pass=bool(ci_i[1] < 0.10), H6_pass=bool(ci_d[0] > 0), contradict=bool(ci_i[0] > 0))
+            # descriptive (not registered): simple within-cell correlations
+            D["mean_r_lnNT_irr"] = float(np.mean([np.mean(c["y"] * c["i"]) for c in cells]))
+            D["mean_r_lnNT_D30"] = float(np.mean([np.mean(c["y"] * c["d"]) for c in cells]))
+            D["mean_r_lnNT_rate"] = float(np.mean([np.mean(c["y"] * c["rt"]) for c in cells]))
+            D["mean_r_D30_irr"] = float(np.mean([np.mean(c["d"] * c["i"]) for c in cells]))
+            for st in ("wake", "nrem"):
+                cs = [c for c in cells if c["state"] == st]
+                if len(cs) >= 3:
+                    bb = fit(cs)
+                    D[f"by_state_{st}"] = dict(cells=len(cs), b_D30=float(bb[0]), b_irr=float(bb[1]))
+        else:
+            D.update(H5_pass=False, H6_pass=False, contradict=False, note="too few cells")
+        R["datasets"][ds] = D
+    d = R["datasets"]
+    if any(d[x].get("contradict") for x in d):
+        R["verdict"] = "contradicted"
+    elif all(d[x].get("H5_pass") for x in d):
+        R["verdict"] = "supported"
+    else:
+        R["verdict"] = "inconclusive"
+    with open(result, "w") as fh:
+        json.dump(R, fh, indent=1)
+    return R
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "fetch":
@@ -259,3 +387,10 @@ if __name__ == "__main__":
         R = score(a[1], a[2])
         print(json.dumps({k: {h: {kk: vv for kk, vv in v[h].items()} for h in ("H1", "H2", "H3", "H4")}
                           for k, v in R["datasets"].items()}, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)), R["verdict"])
+    elif a[0] == "tc2one":
+        tc2_session(a[1], a[2])
+    elif a[0] == "tc2run":
+        tc2_run(a[1], a[2], int(a[3]) if len(a) > 3 else 4)
+    elif a[0] == "tc2score":
+        R = tc2_score(a[1], a[2])
+        print(json.dumps(R, indent=1))
