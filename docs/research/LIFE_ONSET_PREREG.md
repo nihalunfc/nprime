@@ -51,7 +51,7 @@ Labels in the results: Pre-registered (pass/fail), Exploratory, Known (prior lit
 
 Prior work to credit: Kauffman 1971/1986 (autocatalytic sets); Hordijk & Steel 2004 and later (RAF sets, f ≈ 1–2); Mossel & Steel 2005; Eigen 1971, Eigen & Schuster 1979 (quasispecies, hypercycles, error threshold); Jain & Krishna 1998 (ACS emergence); Adami 2015 (information-theoretic origin of life, entropy deficit); England 2013 (dissipation-driven adaptation); Marshall et al. 2021 and Sharma et al. 2023 (assembly theory).
 
-## Amendment E (2026-12-14, 3:40 PM ET): written after the first full run, before any of the runs below
+## Amendment E (2026-12-14, 3:36 PM ET): written after the first full run, before any of the runs below
 
 The first run (all numbers kept in the results) gave: A1 fail (f_RAF 2.1–2.6), A2 fail (no network reached 1 nat at n = 8), A3 no crossing, A4 pass only as a tie at zero, A5 pass (15/16 cells, but every N_T within 2 % of 1), B1 pass, B2 fail (exponents 0.39, 0.63, 0.74), B3 pass. The verdict of the pre-registered rules stands as written: **partly supported**. Three things in that run point to extra runs; they are exploratory and cannot change the verdict above.
 
