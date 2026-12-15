@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newcommand{\NT}{N_T}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{Counting instants and collective order in brain recordings\\[4pt]\large Methods, estimator faults and an inconclusive verdict from six studies on open data}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{15 December 2026 \quad (draft v0.1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Between 8 and 14 December 2026 I ran six studies on open brain recordings (rodent spikes, pig electrocorticogram, human sleep EEG; 12 data sets). They asked two questions. Does the number of instants a recording can tell apart, $\NT=e^{I(t;X_t)}$, follow the entropy the brain produces? And does sleep or anaesthesia switch on brain-wide order of at least one nat? This paper puts the six studies in one place, with the methods described once and the faults of every estimator listed. The answer to both questions is \emph{inconclusive}. The first registered prediction on entropy was contradicted, and the estimator behind that result was later found to be about 90\% finite-sample bias. Two later registered tests of a narrower claim, that only relaxation and not steady dissipation pays for instants, both ended inconclusive by their own rules, and the primary estimator of the second proved unreliable on EEG. The one-nat prediction for natural sleep was not supported in 65 sessions. What does replicate is descriptive: the decoded count is lower in NREM sleep than awake and falls with sleep depth in two independent human data sets; it moves with firing rate; and fast-scale irreversibility moves against it during sleep. None of these descriptive results tests the theory, because firing rate is also the decoder's signal. The last section states what a decisive test would need. This paper replaces the three separate brain drafts as the one to read and cite.
+\end{abstract}
+
+\section{Scope}
+
+The six studies are listed in Table~\ref{tab:studies}. Each has its own results note and code in the repository, and three had their own draft papers~\cite{TD,TG,SE1}. Those drafts stay available as study records. Their conclusions are restated here with the weight the evidence carries, and nothing here is a new analysis: every number is taken from the result files of the six studies.
+
+Two ideas were under test. The first comes from the time count~\cite{TimeCount,MontiTenWolde2016}: for clocks, the count of distinguishable instants is bounded by entropy production, and for a relaxing Markov system $\ln\NT\le D(p_0\Vert\pi)$, so that relaxation pays for instants and steady (housekeeping) dissipation does not~\cite{EspositoVdB2010}. The second is the one-nat rule of~\cite{Emergence}: a level is called collective when the law of its summed activity carries at least one nat beyond the same parts shuffled. That rule is a convention for a finite-size scaling window and not a law, which matters for how its failures below should be read.
+
+\begin{table}[t]\centering\small
+\caption{The six studies. ``Gap'' is the time between the commit of the registration file and the commit of the results file in the repository.}
+\label{tab:studies}
+\begin{tabular}{@{}lL{4.0cm}L{4.6cm}L{3.9cm}r@{}}\toprule
+Study & Data & Question & Outcome by its own rule & Gap\\\midrule
+G4 & 17 mouse sessions under isoflurane (DANDI:000458) & Does anaesthesia switch on one nat of brain-wide order? & Partly supported: more order in 17/17, one nat in 3/17 & 38 min\\
+G5 & 24 rat and 15 mouse sleep sessions (DANDI:000061, 001695), plus G4 & One nat in sleep? Does $\NT$ rise with entropy production? & Sleep order not supported (0/29); entropy prediction contradicted ($\rho=-0.31$) & 57 min\\
+TD & G5 sessions; fresh: 18 rat, 26 mouse, 40 human nights & Was the G5 contradiction an artefact? & Mixed: the estimator was biased, the sign survives within sessions in sleep & 94 min\\
+TC & 49 mouse sessions (DANDI:000939, 000166) & Does steady irreversibility buy instants? & Inconclusive & 33 min\\
+TG & 151 human nights (HMC), 11 pigs (ds003380) & Same, on graded states & Inconclusive & 44 min\\
+SE1 & 36 sleep sessions (DANDI:000056, 000041), 7 cultures (002020) & One nat in sleep with thalamus and neocortex? Order from the inside out? & Not supported (0/36; cultures 0/7 on the last day) & 23 min\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{What ``registered'' means here}
+
+Every study wrote its hypotheses and pass rules to a file and committed it before the results were computed. Table~\ref{tab:studies} shows how long before: between 23 and 94 minutes. The same automated workflow wrote the registration, the code and the results, and it had access to the data throughout. The registrations therefore fix the analysis choices and make failures visible, which they did: most predictions below failed and are reported. They are not pre-registration in the sense of a time-stamped plan lodged with an independent registry before data access, and they should not be read as such. Several studies also amended their registration during the work (file layouts, estimator failures, three added hypotheses in TD); the amendments are in the repository history.
+
+\section{Methods, described once}
+
+\paragraph{Time count.} A state-pure minute of recording is cut into 12 instants of 5\,s. A shrinkage linear discriminant names the instant from one short glimpse of the population (a 50\,ms bin of all units, or a 0.5\,s window of log band powers for EEG), two-fold cross-validated on alternating 1\,s blocks. $\ln\NT$ is the plug-in mutual information of the confusion matrix minus its permutation mean, averaged over minutes.
+
+\paragraph{Collective information.} Units are binary in 50\,ms bins and grouped into parts (areas, probe shanks, array tiles). $C$ is the plug-in Kullback--Leibler divergence between the law of the summed activity and its law under independent circular shifts of the parts, minus a shift-against-shift floor.
+
+\paragraph{Irreversibility.} Four estimators were used in turn, each replacing one that failed. (a)~G5: the divergence between the two-bin law of one population total and its time reverse, from 8 quantile levels, on single 60\,s stretches. (b)~DV: a held-out Donsker--Varadhan bound on the divergence between forward and reversed pair laws of the top five principal components. (c)~CV: a cross-validated quadratic form for the same Gaussian divergence. (d)~Fast: estimator (c) on the raw signal at 64\,Hz. \emph{Slow drift} $D_{30}$ is the share of variance of the top five components carried by 30\,s block means, above a shuffled null.
+
+\section{Faults of the estimators}
+
+Table~\ref{tab:est} is the centre of this paper. Only the DV and CV estimators were checked against a known answer before use, and only on a simple simulated process. The two checks made after results were in, a time-shuffle control and a split-half reliability test, each found a fault.
+
+\begin{table}[t]\centering\small
+\caption{What is known about each estimator.}
+\label{tab:est}
+\begin{tabular}{@{}L{2.6cm}L{5.6cm}L{7.2cm}@{}}\toprule
+Estimator & Checked against a known answer? & Faults found\\\midrule
+Time count (decoder) & Only on a simulated rotating process, after G5 & A lower bound with ceiling $\ln 12=2.48$; the medians per state lie between 0.02 and 0.75. Firing rate is the decoder's signal, so ``rate moves with the count'' is partly built in. Provably unchanged when the history is played backwards~\cite{TD}, so it cannot respond to the arrow of time as such.\\
+G5 irreversibility & No & About 90\% bias: 0.0346 nats per bin on real data against 0.0313 on time-shuffled data; above the shuffle in only 58 of 103 cells. One variable only, which for a Gaussian signal is always reversible.\\
+DV & Yes, within 3\% on a rotating Ornstein--Uhlenbeck process & Unstable with few pairs (5\,s bins) and on raw EEG; returns impossible negative values. It was the registered primary estimator in TD.\\
+CV & Yes; short by up to 30\% above 0.4 nats & On EEG band-power features the split-half reliability is $r=-0.05$ (human sleep) and $0.24$ (pigs). It was the registered primary estimator in TG.\\
+Fast (raw signal) & No & Split-half $r=0.59$ and $0.64$, the only reliable one on EEG. Registered only as secondary.\\
+Slow drift $D_{30}$ & No & Measures non-stationarity, as the count does, at a longer scale. Its agreement with the count is expected whatever the theory.\\
+Collective information $C$ & Shift null and rate thinning (lowers $C$ by at most 11\%) & Few and small parts (5 to 76 units). The projection to one nat extrapolates a straight line beyond 170 units.\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{What replicates}
+
+These results appear in more than one data set and survive the faults above as descriptions.
+
+\begin{enumerate}\itemsep2pt
+\item \textbf{The decoded count is lower in NREM sleep than awake.} 36 of 39 rodent sessions in G5, also after matching rates. In human EEG it falls with depth in two independent data sets analysed by different studies: wake 0.154, N1 0.115, N2 0.069, N3 0.031 (40 nights, TD) and wake 0.132, N1 0.070, N2 0.052, N3 0.017 (151 nights, TG).
+\item \textbf{The count moves with firing rate within a session}: 61/72, 17/17 and 18/18 state pairs in the G5 sets, 43/48 in rat neocortex, 54/59 and 42/46 in TC, and weakly in awake mice (49/78).
+\item \textbf{During sleep, irreversibility at 50\,ms to 0.5\,s moves against the count}: 40 of 48 state pairs in rat neocortex and 217 of 337 in human EEG (TD), and a coefficient of $-0.077$ $[-0.112,-0.043]$ for the reliable fast estimator in 151 sleepers (TG). The pattern is not general: under isoflurane the two fall together (12/18), and in awake mice the 5\,s estimate moves with the count (52/78).
+\item \textbf{NREM sleep is more collective than waking}, in all 36 sessions of SE1, but weakly: the largest value is 0.36 nats there and 0.14 in the 29 sessions of G5.
+\item \textbf{Order inside small patches of a cortical culture comes before order of the whole tissue}, and the coupling between patches grows with the order inside them ($\rho=0.50$, 110 recordings).
+\end{enumerate}
+
+\section{What is not established}
+
+\paragraph{That the count follows entropy production.} This was the registered prediction of G5 and it was contradicted. The estimator behind the contradiction was mostly bias (Table~\ref{tab:est}), so the fair summary of G5 is ``not testable with that estimator''. With better estimators the sign survived within sessions in sleep. The later reading, that visible irreversibility is mostly fast rhythm which buys no instants, fits these data, but it was written after the data were seen. It is a hypothesis for a future test and not a passed one.
+
+\paragraph{That relaxation and not steady dissipation pays for instants in the brain.} Two registered tests addressed this. TC ended inconclusive because wake and NREM differ in drift and in steady irreversibility at once, so their coefficients could not be separated. TG removed that problem with graded states and still ended inconclusive: the registered bar was met in 151 sleepers and missed in 11 pigs, and the sleep pass rests on an estimator with no measurable reliability, which would give a coefficient near zero whatever the truth. No irreversibility coefficient in either study had an interval above zero, so there is no evidence against the claim either.
+
+\paragraph{That sleep switches on brain-wide order at one nat.} Not supported in any of 65 sessions, including those with thalamus and frontal neocortex. Only 12 of 55 eligible sleep onsets were abrupt. Under isoflurane (G4) order rose in all 17 sessions, but one nat was reached in 3 of 17 in the main analysis and 2 of 17 in an independent recheck. The projected crossing at a median of 590 neocortical neurons is an extrapolation and counts as a forecast.
+
+\paragraph{That the energy the brain spends sets the count.} Firing rate tracks the count, and firing rate tracks energy use. But firing rate is also what the decoder reads, and no study here had a measured metabolic variable. EEG power is not a substitute: it moved in opposite directions in the two TG data sets.
+
+\paragraph{Agreement with the literature.} Studies of fMRI and electrophysiology report more irreversibility awake than in deep sleep or anaesthesia~\cite{lynn,perl,gilson,delafuente}. The spike and EEG estimates here give the opposite order at 50\,ms to 5\,s. The measures and scales differ, and I have not shown which difference accounts for the disagreement.
+
+\paragraph{Pooled correlations.} Several registered primary tests pooled sessions across data sets. Those correlations are dominated by differences between sets (unit counts, rates), and one flipped from $-0.31$ to $+0.50$ when the bias was removed. Only within-session comparisons are informative, and they were not always the registered test.
+
+\section{Verdict}
+
+Taken together the six studies neither support nor refute the two ideas in the brain. They do show that the first versions of the tools were not fit for the question: one entropy estimator measured its own bias, one was unstable, one was unreliable on EEG, and the count shares its signal with the main candidate cause. The descriptive findings of the previous section are worth keeping. The theoretical claims are open.
+
+\section{What a decisive test would need}
+
+\begin{enumerate}\itemsep2pt
+\item Every estimator checked on simulated recordings with a known answer and realistic size, and its split-half reliability measured on the target data type, \emph{before} any hypothesis is scored.
+\item One primary outcome, tested within subjects, with the reliable fast-scale estimator as primary.
+\item A count that does not read firing rate directly (for example rate-matched by construction), or a design in which rate is held fixed.
+\item A measured metabolic variable, or graded anaesthesia with measured drug concentration.
+\item A plan lodged with an independent registry before the data are opened, or data that do not yet exist.
+\end{enumerate}
+\noindent The repository's note on registration sets these as rules for new data studies~\cite{Registration}.
+
+\sloppy
+\paragraph{Data and code.} \url{https://github.com/nihalunfc/nprime}. Result notes: \path{docs/research/BRAIN_ONSET.md}, \path{SLEEP_TIME.md}, \path{TIME_DISSIPATION.md}, \path{TIME_CURRENCIES.md}, \path{TIME_GRADED.md}, \path{SLEEP_EMERGENCE.md}, each with its \path{_PREREG.md} file. All recordings are open data from DANDI, OpenNeuro, PhysioNet and the Allen Institute; I thank the authors.
+
+\paragraph{Acknowledgements.} Computations, code and drafting were done with the help of Claude (Anthropic), an AI model. All errors are mine.
+
+\begin{thebibliography}{99}\small
+\bibitem{TimeCount} N.~V.~Sulaiman, How many instants can a system tell apart? Information about time in counters, records and relaxing systems, draft v0.1 (2026), \url{https://github.com/nihalunfc/nprime/tree/main/docs/paper/time-count}.
+\bibitem{MontiTenWolde2016} M.~Monti and P.~R.~ten Wolde, The accuracy of telling time via oscillatory signals, Phys.\ Biol.\ \textbf{13}, 035005 (2016).
+\bibitem{EspositoVdB2010} M.~Esposito and C.~Van den Broeck, Three faces of the second law. I. Master equation formulation, Phys.\ Rev.\ E \textbf{82}, 011143 (2010).
+\bibitem{Emergence} N.~V.~Sulaiman, When is something emergent? An information reading of finite-size scaling, draft v3.0 (2026); earlier version Zenodo, \href{https://doi.org/10.5281/zenodo.24982327}{doi:10.5281/zenodo.24982327}.
+\bibitem{TD} N.~V.~Sulaiman, Irreversible but poor in instants, draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/time-dissipation/}.
+\bibitem{TG} N.~V.~Sulaiman, Does steady dissipation buy time? draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/time-graded/}.
+\bibitem{SE1} N.~V.~Sulaiman, Does sleep switch on emergent brain-wide order, and do tissues build order from the inside out? draft v1.0 (2026), \url{https://nihalsulaiman.com/n-prime/sleep-emergence/}.
+\bibitem{Registration} What ``pre-registered'' means in this repository, \url{https://github.com/nihalunfc/nprime/blob/main/docs/research/REGISTRATION.md}.
+\bibitem{lynn} C.~W.~Lynn, E.~J.~Cornblath, L.~Papadopoulos, M.~A.~Bertolero and D.~S.~Bassett, PNAS \textbf{118}, e2109889118 (2021).
+\bibitem{perl} Y.~Sanz Perl et al., Phys.\ Rev.\ E \textbf{104}, 014411 (2021).
+\bibitem{gilson} M.~Gilson, E.~Tagliazucchi and R.~Cofr\'e, Phys.\ Rev.\ E \textbf{108}, 064410 (2023).
+\bibitem{delafuente} L.~A.~de la Fuente et al., Cereb.\ Cortex \textbf{33}, 1856 (2023).
+\end{thebibliography}
+\end{document}
