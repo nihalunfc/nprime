@@ -30,7 +30,7 @@
 
 \title{The entropy deficit of prime gaps: the even-gap limit,\\ a three-point correction, and exact counts to $10^{30}$}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 \quad(version 1.1, 10 December 2026)}
+\date{December 2026 \quad(version 1.2, 15 December 2026)}
 
 \begin{document}
 \maketitle
@@ -395,6 +395,18 @@ Converted with Lemma~\ref{lem:kl}, our windows at $10^6$ and $10^{16}$ give $\De
 \label{fig:rate}
 \end{figure}
 
+\section{A corollary: the size-biased entropy of the gaps}\label{sec:sizebiased}
+
+A second entropy of the gaps has the same structure as $D$ and a simpler limit. Choose an integer $t$ uniformly in $[2,N]$ and ask how much the value $\pi(t)$ says about $t$. Since $\pi(t)$ fixes the gap $[p_k,p_{k+1})$ that contains $t$ and nothing more, the mutual information is exactly
+\begin{equation}
+I(t;\pi(t))=\ln(N-2)-\frac1{N-2}\sum_{k}g_k\ln g_k ,\label{eq:sizebiased}
+\end{equation}
+the sum running over the gaps (cells) up to $N$. With $S=g/\bar g$ the gap in units of the mean, $e^{I}/\pi(N)\approx e^{-\E[S\ln S]}$, and $e^{I}\le\pi(N)$ for every $N$ because $\ln\pi(N)-I$ is a relative entropy. Under the Hardy--Littlewood conjecture the normalised gaps are asymptotically exponential~\citep{Gallagher1976}, and for an exponential variable $\E[S\ln S]=1-\gamma$. Hence, conditionally,
+\begin{equation}
+\frac{e^{I(t;\pi(t))}}{\pi(N)}\ \longrightarrow\ e^{\gamma-1}=0.6552\ldots
+\end{equation}
+This is the value for any Poisson process; it is a statement that the primes are locally Poisson, and it carries no arithmetic information beyond that. The arithmetic lives in the approach to the limit, which is slow for the same reason as in Sec.~\ref{sec:rate}: exact values of the ratio are $0.74188$, $0.73293$ and $0.72544$ at $N=10^7,10^8,10^9$ (two independent sieves) and $0.69316$ at $4\times10^{18}$ (from the gap table of Oliveira e Silva). The limit needs Hardy--Littlewood for the shape of the gap law and a second-moment bound for its tail. The quantity in Eq.~\eqref{eq:sizebiased} is the time information, in the sense of Ref.~\citep{SulaimanTimeCount}, of a clock whose only record is the count of primes so far; that reading adds nothing to the mathematics.
+
 \section{Discussion}\label{sec:discussion}
 
 \paragraph{What is proved and what is not.} Theorem~\ref{thm:D} (the value and structure of $D$) and Theorem~\ref{thm:model} (the limit for the Hardy--Littlewood model) are unconditional. That the primes attain $D$ is Conjecture~\ref{conj}; Theorem~\ref{thm:conditional} reduces it to an explicit hypothesis on the gap law. The rate of the model (Theorem~\ref{thm:rate}) is unconditional; its transfer to the primes (Proposition~\ref{prop:primes}) assumes Hypothesis~H$'$. The form $A(g)=g-\ln g+O(1)$ and the three-point model are numerical findings.
@@ -417,6 +429,7 @@ The author thanks J.~C.~Kerr for making his preprint and code openly available. 
 \bibitem{HardyLittlewood1923} G.~H.~Hardy and J.~E.~Littlewood, Some problems of `Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math.\ \textbf{44}, 1--70 (1923).
 \bibitem{Cramer1936} H.~Cram\'er, On the order of magnitude of the difference between consecutive prime numbers, Acta Arith.\ \textbf{2}, 23--46 (1936).
 \bibitem{Granville1995} A.~Granville, Harald Cram\'er and the distribution of prime numbers, Scand.\ Actuar.\ J.\ \textbf{1995}, 12--28 (1995).
+\bibitem{SulaimanTimeCount} N.~V.~Sulaiman, How many instants can a system tell apart? Information about time in counters, records and relaxing systems, draft v0.1 (2026), \url{https://nihalsulaiman.com/publications/}.
 \bibitem{Gallagher1976} P.~X.~Gallagher, On the distribution of primes in short intervals, Mathematika \textbf{23}, 4--9 (1976).
 \bibitem{OdlyzkoRubinsteinWolf1999} A.~Odlyzko, M.~Rubinstein and M.~Wolf, Jumping champions, Experiment.\ Math.\ \textbf{8}, 107--118 (1999).
 \bibitem{MontgomerySoundararajan2004} H.~L.~Montgomery and K.~Soundararajan, Primes in short intervals, Commun.\ Math.\ Phys.\ \textbf{252}, 589--617 (2004).
