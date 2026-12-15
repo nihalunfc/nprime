@@ -12,14 +12,17 @@ simulation, no proof), **measured** (real data), **conjectural**, **refuted** (a
 
 ## 1. Axioms
 
-* **A1 Time is distinction.** The quantity of time of a history is the number of its instants
-  that the system's own state can tell apart, `N_T = exp I(t; X_t)` with `t` uniform over the
-  history. The same quantity, read as the number of time points a clock can tell apart, is used
+* **A1 Count of instants.** For a reference time `t`, uniform over a history, `N_T = exp I(t; X_t)`
+  is the number of instants the system's state can tell apart. It is information about a reference
+  time, not a definition of time, and the uniform weight is a convention: every data-processing bound
+  below holds for any weight, and the counter constant rises by `sqrt(4/e)` for the capacity form
+  (`docs/paper/time-count`, Sec. 8). With `t` uniform, `I(t; X_t)` is the generalised Jensen–Shannon
+  divergence of the family `p_t` (Lin 1991). The same quantity, read as the number of time points a clock can tell apart, is used
   for biochemical clocks by Monti and ten Wolde (Phys. Biol. 2016) and Monti, Lubensky and ten
   Wolde (PRL 121, 078101, 2018); related: Nicholson et al., Nat. Phys. 16, 1211 (2020). New here:
   its use as a general quantity of time and the laws below. (Quantum: Page–Wootters history state, count `e^E`, and `N_T ≤ e^E` by Holevo.)
-* **A2 Only what is held counts.** `X_t` is what the system physically holds at `t`; no outside
-  clock is read.
+* **A2 Only what is held counts.** `X_t` is what the system physically holds at `t`; the readout
+  contains no copy of the reference time.
 * **A3 Classical dynamics.** Classical systems are Markov jump processes obeying local detailed
   balance, with entropy production defined by Schnakenberg/Seifert (`k_B = 1`, nats).
 * **A4 Records.** A record is a degree of freedom that, once written, later dynamics does not
@@ -34,8 +37,8 @@ otherwise.
 |---|---|---|
 | T1 | `1 ≤ N_T ≤ min(#instants, #states)` | Lean (`TimeCount`) |
 | T2 | Coarse-graining the readout never raises `N_T` (data processing) | Lean, deterministic case (`TimeCount.NT_comp_le`); proven in general |
-| T3 | `ln N_T = mean_t D(p_t ‖ p̄)`, the mean novelty of an instant | proven |
-| T4 | **Reversal invariance**: a history and its time-reverse have the same `N_T` (the map `t ↦ T − t` preserves the uniform moment) | proven (new statement) |
+| T3 | `ln N_T = mean_t D(p_t ‖ p̄)`, the mean novelty of an instant | identity (mutual information written out) |
+| T4 | **Reversal invariance**: a history and its time-reverse have the same `N_T` (the map `t ↦ T − t` preserves the uniform moment) | immediate (mutual information does not change when `t` is relabelled) |
 
 T4 is why `N_T` measures duration and not direction: the count cannot tell which way the film
 runs. Direction is measured by entropy production, and the two are linked only through the
@@ -56,7 +59,7 @@ Time is paid for in two different kinds of entropy production.
 | C2q | **Coherence buys more instants per nat.** Quantum coherence reaches a ceiling share of 0.39–0.53 per nat, against at most 0.08 classically (registered H2b failed) | numerical, new (TT) |
 | C3 | **Records.** `N_T − 1 = S/(k ln x)` in the cavity; `N_T/(N+1) → e^{−h(p)/p}` for records written with probability `p` | Lean (`TimeCount`, `RecordLimit`); rerun R2 |
 | C3′ | The linear law needs *time-stamped* records, not permanent ones: stamped records erased at 10 % per tick keep 211 of 251 instants at N = 1000; identical marks give 13 (square root, a counter); marks that fade give 1.0–1.7 (law L0) | numerical, exact (S4) |
-| C4 | **Making price.** A steady classical clock pays at least `≈ 4π N_T²` nats (29.1 nats for `N_T = 2`); resetting costs only `ln N_T` | proven in the Gaussian regime (TKUR); Landauer |
+| C4 | **Making price.** A steady classical clock pays at least `≈ 4π N_T²` nats (29.1 nats for `N_T = 2`); resetting costs only `ln N_T` | asymptotic only (large `N_T`, Gaussian regime, TKUR); Landauer. The small-count values (29.1 nats for `N_T = 2`) are **withdrawn**: study CP shows non-Gaussian counters do better at small counts |
 
 C1 is a short corollary of known results; what is new is its reading. With C2 it says where instants come from: **a system with
 bounded memory gets its instants from relaxing (excess entropy). Steady dissipation, however
@@ -96,7 +99,7 @@ Any decoder on data certifies a lower bound on `N_T` (counters: 0.855 of the exa
 | P-2 | `N_T/π(N) → e^{γ−1}` | conditional (Hardy–Littlewood); exact to 1e14, registered forecasts hit at 1e10–1e14 |
 | P-3 | Every maximum-entropy clock has `e^{γ−1}`; the primes' order buys no time | proven (model); conditional (primes) |
 | Q-1 | Quantum ceiling `e^{C_r}`; ideal `d`-level clock `e^{2(H_d−1)}/d` | proven; optimality over all measurements checked `d ≤ 4`, conjectured beyond |
-| E-1 | One-nat onset `N* ∝ ε^{−(2β+γ)}` | proven for Curie–Weiss, twin identity Lean; numerical in five systems; fails for first-order Potts |
+| E-1 | One-nat onset `N* ∝ ε^{−(2β+γ)}` | the standard finite-size-scaling window (`2β+γ = dν` by hyperscaling; Curie–Weiss window `N^(−1/2)`, Ellis–Newman 1978); proven for Curie–Weiss with explicit constants, twin identity Lean; numerical in five systems; fails for first-order Potts |
 
 ## 6b. Physics laws in time-count form (study PL, `PHYSICS_LAWS.md`)
 
@@ -114,7 +117,7 @@ Any decoder on data certifies a lower bound on `N_T` (counters: 0.855 of the exa
 
 The time-dissipation study (TD, `docs/research/TIME_DISSIPATION.md`) found that within a
 recording session, states with more irreversibility hold *fewer* instants, while slower firing
-changes move with the count. T4 and C1 predict this pattern. Irreversibility measured from
+changes move with the count. This pattern is compatible with T4 and C1, but the registered prediction (G5) had the opposite sign, so this is a reading after the fact and not a passed test. Irreversibility measured from
 short windows is mostly housekeeping (fast cycles and rhythms). Housekeeping buys no instants
 for a bounded readout, and it speeds up mixing, which shrinks `D(p_t ‖ π)`. In 600 random
 relaxations the time count correlates with total entropy production at Spearman −0.70, with
@@ -195,9 +198,9 @@ Full write-up `docs/research/TIME_AXIOMS.md`, results `docs/results/AX_time_axio
 
 | # | Statement | Status |
 |---|---|---|
-| AX1 | Uniqueness. Five axioms leave exactly `N_T = exp I(t; X_t)`: exact blocks, grouping, independent clocks multiply, data processing, stage rule. Without the stage rule the power-pooled family `r ≤ 0` survives; data processing fails for every `r > 0`. | proven (uses Faddeev; Hardy–Littlewood–Pólya Thm 84); exact checks |
+| AX1 | Uniqueness. Five axioms leave exactly `N_T = exp I(t; X_t)`: exact blocks, grouping, independent clocks multiply, data processing, stage rule. Without the stage rule the power-pooled family `r ≤ 0` survives; data processing fails for every `r > 0`. | proposition **within the family of power-pooled counts**; it restates the classical chain-rule characterisation of Shannon information (Faddeev, Rényi, Aczél–Daróczy) and does not exclude counts outside the family (capacity, Fisher information, minimum-error counts); exact checks |
 | AX1′ | The record law constant and the square-root exponent do not depend on the pooling; the counter constant and 1.142 do | numerical, exact |
-| AX2 | Event ceiling: a clockwork driven by memoryless events at rate `Γ` has `N_T ≤ N_Poi(ΓT)` at every length; `N_Poi(λ) = sqrt(λ/2π) + 0.361 + o(1)`. Corollary: `N R ≤ Γ` (Meier et al. 2023). Every Markov jump process obeys it with `Γ_max` (uniformisation) | proven (data processing); 0 violations in 117 random networks and 24 ladder clocks |
+| AX2 | Event ceiling: a clockwork driven by memoryless events at rate `Γ` has `N_T ≤ N_Poi(ΓT)` at every length; `N_Poi(λ) = sqrt(λ/2π) + 0.361 + o(1)`. At leading order this agrees with `N R ≤ Γ` (Meier et al. 2023); a consistency check through the asymptotic counter law, not a new proof of their theorem. Every Markov jump process obeys it with `Γ_max` (uniformisation) | proven (data processing); 0 violations in 117 random networks and 24 ladder clocks |
 | AX3 | Activity form `N_T ≤ N_Poi(A T)` (sharp KUR ceiling) | conjectural; 0 violations in 117 networks, largest share 0.983 |
 
 ## 13. Threshold, model-free arrow, inertial clocks (studies W1, AF, IC)

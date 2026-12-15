@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\NT}{N_T}
+\newcommand{\Ncap}{N_T^{\rm cap}}
+\newcommand{\E}{\mathbb{E}}
+\input{weights_numbers.tex}
+
+\title{How many instants can a system tell apart?\\[4pt]\large Information about time in counters, records and relaxing systems}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (draft v0.1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How well a physical system tracks a reference time can be measured by the mutual information $I(t;X_t)$ between the time and the system's state, a quantity introduced for biochemical clocks by Monti and ten Wolde. I study $\NT=e^{I(t;X_t)}$, the effective number of instants the state tells apart, for three kinds of memory. A system that relaxes to a stationary law holds $O(1)$ instants, and at most $e^{D(p_0\Vert\pi)}$. A system that counts a current holds $\sqrt{J^2T/4\pi D}\,(1+o(1))$ instants, which the thermodynamic uncertainty relation bounds by $\sqrt{\Sigma/4\pi}$ for entropy production $\Sigma$. A system that writes time-stamped records holds a number of instants proportional to the number of records. Two results are new as far as I know. First, at every history length the count of any Markov jump process is at most that of a Poisson counter running at its largest escape rate. Second, the natural every-length form of the entropy bound, $\NT\le1.142+\sqrt{\Sigma/4\pi}$, is false: a four-state network in detailed balance exceeds it. The count depends on the weight given to the reference time; I show that the bounds above hold for every weight, and that the counter law keeps its square-root form with a constant that changes by at most a factor $\sqrt{4/e}$. The paper states which steps are machine-checked and which are not.
+\end{abstract}
+
+\section{Introduction}
+
+A clock is a physical system whose state carries information about time. The thermodynamic cost of that information has been studied closely in the last decade: the precision of a stochastic clock is limited by the entropy it produces~\citep{BaratoSeifert2016}, autonomous quantum clocks obey related limits~\citep{Erker2017}, the cost has been measured~\citep{Pearson2021}, and accuracy and resolution trade off against the rate of elementary events~\citep{Meier2023}. These results are stated for precision per tick. This paper asks a slightly different question of the same systems: over a whole history of length $T$, how many instants can the state of the system tell apart?
+
+The quantity used is the mutual information between the time and the state. Monti and ten Wolde introduced it for biochemical clocks and read $2^{I}$ as the number of time points a cell can distinguish~\citep{MontiTenWolde2016,Monti2018}. I use the same quantity for general Markov systems and work out how it scales for three kinds of memory.
+
+What is claimed here is limited. Sections~\ref{sec:relax}--\ref{sec:records} are short derivations from known results: data processing, the H-theorem, the asymptotics of Clarke and Barron~\citep{ClarkeBarron1990} and the uncertainty relations~\citep{BaratoSeifert2015,Gingrich2016,DiTerlizzi2019}. They organise known material into one statement: relaxation gives a bounded count, counting gives a square root, stamped records give a linear count. The event ceiling of Sec.~\ref{sec:event} and the counterexample of Sec.~\ref{sec:counter} are, to my knowledge, new. Section~\ref{sec:weight} deals with the main weakness of the definition, its dependence on a weight on the reference time.
+
+This paper replaces the core of an earlier and much longer draft~\citep{SulaimanLong}. Material from that draft on quantum clocks, the primes, emergence, cosmology and measured clocks is not part of this paper and is not relied on here (Sec.~\ref{sec:limits}).
+
+\section{Definition}\label{sec:def}
+
+\begin{definition}
+Let $t$ be a reference time with law $w$ on a window $[0,T]$ (or on ticks $0,\dots,N$), and let $X_t$ be the state of a system at time $t$, with law $p_t$. The \emph{time information} of the system is $I_w(t;X_t)$, in nats, and the \emph{count of instants} is $N_w=e^{I_w(t;X_t)}$. With $w$ uniform I write $\NT$. The \emph{capacity count} is $\Ncap=\sup_w N_w$.
+\end{definition}
+
+Three points about this definition should be stated plainly.
+
+\emph{It is relative to a reference time.} $\NT$ measures how much the state $X_t$ knows about a parameter $t$ that is supplied from outside. It is a property of a system used as a clock for that parameter. It does not define time, and it is not a quantity of time in any absolute sense.
+
+\emph{It is a known divergence.} $I_w(t;X_t)=\sum_t w_t D(p_t\Vert\bar p)$ with $\bar p=\sum_tw_tp_t$ is the generalised Jensen--Shannon divergence of the family $\{p_t\}$ with weights $w$~\citep{Lin1991}. Several of its properties used below are therefore standard: it is at most $H(w)$ and at most the logarithm of the number of values of $X_t$; it does not increase under coarse-graining of $X_t$; it is unchanged by any relabelling of $t$ that preserves $w$, in particular by time reversal $t\mapsto T-t$ for uniform $w$. The last property means that the count cannot distinguish a history from its reverse. It measures how many instants are resolved and carries no information about the direction of time.
+
+\emph{It depends on the weight.} The uniform weight is a convention: it treats equal intervals of the reference time alike. A different parametrisation of the same history changes $\NT$. The capacity count $\Ncap$ removes the convention. It depends only on the set of laws $\{p_t:t\in[0,T]\}$ and not on how they are labelled, and $\NT\le\Ncap$. Section~\ref{sec:weight} shows which results hold for every weight.
+
+\begin{remark}[Why the exponential of the mutual information]\label{rem:unique}
+Other functionals could count instants. Within one natural family the choice is forced by a chain rule. Write a count as $T/M(c)$, where a reading $x$ leaves $c(x)$ instants confused and $M$ is a quasi-arithmetic mean over readings. If the confusion of a reading obeys Faddeev's grouping axioms, then $c(x)=e^{H(t\mid X=x)}$~\citep{Faddeev1956}. If independent clocks multiply, $M$ is a power mean $M_r$~\citep{HardyLittlewoodPolya1934}. Data processing holds exactly for $r\le0$. The chain rule $\ln N(Y,Z)=\ln N(Y)+\E_y\ln N(Z\mid y)$ holds only for $r=0$, which is $e^{I}$. This is the classical characterisation of Shannon's measures~\citep{Faddeev1956,AczelDaroczy1975,Csiszar2008} restated for a count; it is not an independent derivation, since the chain rule is the property that singles out Shannon information among R\'enyi-type measures. It also does not exclude measures outside this family, such as Fisher information or a minimum-error count. In exact computations with $r$ between $-2$ and $2$ the scaling exponents of Secs.~\ref{sec:counters} and~\ref{sec:records} do not depend on $r$, while the constants do.
+\end{remark}
+
+\section{Relaxing systems hold a bounded count}\label{sec:relax}
+
+\begin{proposition}[Relaxation bound]\label{prop:relax}
+Let $X$ be a Markov chain with kernel $K$ and a stationary law $\pi$ of full support, started from $p_0$ and read at moments with any weight $w$. Then
+\begin{equation}
+I_w(t;X_t)=\sum_tw_tD(p_t\Vert\bar p)\ \le\ \sum_tw_tD(p_t\Vert\pi)\ \le\ D(p_0\Vert\pi).\label{eq:relax}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\sum_tw_tD(p_t\Vert q)=\sum_tw_tD(p_t\Vert\bar p)+D(\bar p\Vert q)$ for every $q$, which gives the first inequality with $q=\pi$. The second is the monotonicity of relative entropy under a Markov kernel with $\pi K=\pi$, applied $t$ times. In continuous time take $K=e^{Lh}$.
+\end{proof}
+
+Both steps are textbook. The right-hand side is the non-adiabatic entropy production still to come in the sense of Esposito and Van den Broeck~\citep{EspositoVdB2010}; under detailed balance it is the excess free energy in units of $k_BT$. Two consequences follow. A system started in its stationary law has $p_t=\pi$ for all $t$ and holds exactly one instant, whatever currents flow in that stationary state. And a system read only through its instantaneous state can hold many instants only while it is far from its stationary law. Steady dissipation does not enter Eq.~\eqref{eq:relax}. This is immediate from stationarity and should not be read as a deep statement; it does mean that a steady state can act as a clock only through a variable that accumulates, which is the subject of the next section.
+
+The discrete-time statement with uniform weights is machine-checked (Sec.~\ref{sec:lean}). In \RelaxCases{} random networks of three to six states the bound was never violated in exact computation~\citep{SulaimanLong}.
+
+\section{Counters hold a square root}\label{sec:counters}
+
+Let the system keep an integer $K_t$, a time-integrated current of a Markov jump process in its steady state, with mean $Jt$ and variance $2Dt$ at long times.
+
+\begin{proposition}[Counter law]\label{prop:counter}
+As $T\to\infty$, with uniform weight,
+\begin{equation}
+\NT=\sqrt{\frac{J^2T}{4\pi D}}\,\bigl(1+o(1)\bigr).\label{eq:counter}
+\end{equation}
+Moreover $J^2T/D\le\Sigma$ and $J^2T/D\le2A$, where $\Sigma$ is the entropy produced over the history (in units of $k_B$) and $A$ the mean number of jumps, so the leading term is at most $\sqrt{\Sigma/4\pi}$ and at most $\sqrt{A/2\pi}$.
+\end{proposition}
+\begin{proof}[Derivation]
+$K_t$ is asymptotically normal with mean $Jt$ and variance $2Dt$, so the Fisher information about $t$ is $\mathcal I(t)=J^2/2Dt+O(t^{-2})$. For a smooth family the mutual information with a prior $w$ is $I_w=H(w)+\E_w\ln\sqrt{\mathcal I(t)}-\tfrac12\ln2\pi e+o(1)$~\citep{ClarkeBarron1990}. With $w$ uniform, $H(w)=\ln T$ and $\E\ln t=\ln T-1$, which gives $\tfrac12\ln(J^2T/4\pi D)$. The two inequalities are the thermodynamic~\citep{BaratoSeifert2015,Gingrich2016} and kinetic~\citep{DiTerlizzi2019} uncertainty relations.
+\end{proof}
+
+I call this a derivation and not a proof because the Clarke--Barron expansion is applied to a family that is only asymptotically normal, and the Fisher information diverges at $t\to0$; the result is supported by the exact computations below, and a local limit theorem with uniform error control would be needed to make it a theorem. The square-root dependence of clock precision on entropy production is the content of Ref.~\citep{BaratoSeifert2016}; Eq.~\eqref{eq:counter} expresses it as a count over a whole history and fixes the constant $1/\sqrt{4\pi}$ for the uniform weight.
+
+\emph{Exact values.} For a ring with forward rate $a$ and backward rate $b$, the law of $K_t$ is a Skellam law, computed exactly. Table~\ref{tab:counters} compares the exact count with Eq.~\eqref{eq:counter}. The correction is additive: the exact count exceeds the leading term by $0.68$ at the shortest history shown and by $0.36$ to $0.42$ in the other rows. The bounds in Proposition~\ref{prop:counter} are therefore bounds on the growth law: the exact count exceeds $\sqrt{\Sigma/4\pi}$ in every row of the table.
+
+\begin{table}[t]\centering\small
+\caption{Ring counters with bias $u=(a-b)/(a+b)$ and $A$ expected jumps: exact count, leading term and the entropy bound. Values from Ref.~\citep{SulaimanLong}, Table~S1.}\label{tab:counters}
+\begin{tabular}{rrrrrr}\toprule
+$u$ & $A$ & $\Sigma$ & $\NT$ exact & $u\sqrt{A/2\pi}$ & $\sqrt{\Sigma/4\pi}$\\\midrule
+0.05 & $10^3$ & 5.0 & 1.315 & 0.631 & 0.631\\
+0.05 & $10^5$ & 500.4 & 6.692 & 6.308 & 6.310\\
+0.2 & $10^3$ & 81.1 & 2.947 & 2.523 & 2.540\\
+0.2 & $10^5$ & 8109.3 & 25.595 & 25.231 & 25.403\\\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{The unbiased counter.} With $J=0$ the law of $K_t$ is scale-free and the count tends to a constant, $F_0=1.14218$ (numerical integration; the exact lattice value at $A=10^5$ is $1.14208$). A diffusing variable with no drift tells barely more than one instant apart however long it runs.
+
+\emph{The cost of instants.} Inverting the bound gives $\Sigma\ge4\pi\NT^2(1+o(1))$ for a counter at long times. This holds only asymptotically. An earlier draft quoted a cost for the second instant ($29.1$ nats); that number assumed Gaussian fluctuations at a count where they do not hold, and Sec.~\ref{sec:counter} shows that non-Gaussian counters do better at small counts. I withdraw it.
+
+\emph{Scope.} The uncertainty relations used here hold for Markov jump processes and overdamped dynamics. They do not hold for underdamped or coherent clocks~\citep{Pietzonka2022}, which include every precise real clock. The entropy bound in Proposition~\ref{prop:counter} is therefore a statement about stochastic counters, such as molecular motors and biochemical cycles.
+
+\section{Stamped records hold a linear count}\label{sec:records}
+
+Let each tick $k=1,\dots,N$ have its own register. At time $t$ the registers $k\le t$ have each been written with probability $p$, independently, and the registers $k>t$ are blank.
+
+\begin{proposition}[Record law]\label{prop:records}
+For $0<p<1$ and uniform weight, $\NT/(N+1)\to e^{-h(p)/p}$ as $N\to\infty$, with $h$ the binary entropy. For $p=1$, $\NT=N+1$.
+\end{proposition}
+\begin{proof}
+The last written register $L$ is sufficient for $t$. Given $L=l\ge1$, $t$ lies in $\{l,\dots,N\}$ with weight proportional to $(1-p)^{t-l}$, a truncated geometric law whose entropy tends to $h(p)/p$. Hence $I=\ln(N+1)-\E H(t\mid L)\to\ln(N+1)-h(p)/p$.
+\end{proof}
+
+The statement is elementary: a memory with one fresh register per tick resolves a fixed fraction of the ticks. What matters is the contrast with Sec.~\ref{sec:counters}, and what produces it. In exact computations with $N=1000$~\citep{SulaimanLong}: registers that carry a time stamp and are each erased with probability $0.1$ per tick still hold 211 of 251 instants; identical marks that are never erased hold 13, because only their number can be read and the system is a counter; marks that fade hold between 1.0 and 1.7. The linear law needs ordered registers. Permanence is neither necessary nor sufficient.
+
+If $n$ records each take one of $x$ values, the stored entropy is $S=n\ln x$ and Proposition~\ref{prop:records} with $p=1$ reads $\NT-1=S/\ln x$. This is the same statement in other units. It holds by construction and is not an independent law.
+
+The limit in Proposition~\ref{prop:records} is machine-checked (Sec.~\ref{sec:lean}).
+
+\section{The event ceiling}\label{sec:event}
+
+The entropy bound of Sec.~\ref{sec:counters} is asymptotic. The following bound holds at every length.
+
+\begin{theorem}[Event ceiling]\label{thm:event}
+Let a continuous-time Markov jump process on a finite state space have escape rates at most $\Gamma$, and let $X_t$ be any function of its path up to time $t$ and of noise independent of $t$. Then for every weight $w$ on $[0,T]$,
+\begin{equation}
+I_w(t;X_t)\ \le\ I_w(t;n_t),
+\end{equation}
+where $n_t$ is a Poisson process of rate $\Gamma$. In particular $\NT\le N_{\rm Poi}(\Gamma T)$, the count of a Poisson counter with $\Gamma T$ expected events.
+\end{theorem}
+\begin{proof}
+By uniformisation the process can be written as $Y_{n_t}$, where $n_t$ is a Poisson process of rate $\Gamma$ and $Y$ is a discrete-time Markov chain independent of it. The path up to time $t$ is then a function of $n_t$ and of $(Y_0,Y_1,\dots)$, which does not depend on $t$. So $t\to n_t\to X_t$ is a Markov chain and the claim is the data-processing inequality.
+\end{proof}
+
+The proof is one line, and I have not found the statement in the clock literature; I would be glad to be corrected. Exact values of the ceiling are $N_{\rm Poi}(\lambda)=1.0947$, $1.7456$, $4.3928$, $12.9915$, $40.2602$ at $\lambda=1,10,10^2,10^3,10^4$, consistent with $\sqrt{\lambda/2\pi}+0.36$. In 117 random networks of two to four states read through state and current together, the largest ratio of the exact count to the ceiling was $0.92$.
+
+\emph{Relation to the accuracy--resolution trade-off.} Meier \emph{et al.}~\citep{Meier2023} proved that a clock built from memoryless events of total rate $\Gamma$ has accuracy $\mathcal N$ (ticks until it is off by one) and resolution $R$ (ticks per unit time) with $\mathcal NR\le\Gamma$. A tick counter with these parameters has $J=R$ and $2D=R/\mathcal N$, so Eq.~\eqref{eq:counter} gives $\NT\simeq\sqrt{\mathcal NRT/2\pi}$, and comparing with $N_{\rm Poi}(\Gamma T)\simeq\sqrt{\Gamma T/2\pi}$ gives $\mathcal NR\le\Gamma$. The event ceiling therefore agrees with their trade-off at leading order. This is a consistency check between two results and not a new proof of theirs: it passes through the asymptotic counter law, and I have not verified that the two definitions of accuracy coincide beyond renewal counters.
+
+\begin{conjecture}[Activity form]
+For a Markov jump process in its steady state with mean jump rate $a$, $\NT\le N_{\rm Poi}(aT)$ for every readout of state and currents.
+\end{conjecture}
+This would be an every-length form of the kinetic bound. It held in the same 117 networks, with largest ratio $0.983$. I have no proof.
+
+\section{The sharp entropy ceiling is false}\label{sec:counter}
+
+Since the exact count of a ring counter exceeds $\sqrt{\Sigma/4\pi}$ by a nearly constant amount, and the unbiased counter tends to $F_0$, it is natural to conjecture that $\NT\le F_0+\sqrt{\Sigma/4\pi}$ at every length for every current of a Markov jump process started in its steady state. An earlier draft of this work made that conjecture and reported no violation in a search of $304{,}964$ small networks.
+
+\begin{proposition}[Counterexample]\label{prop:ce}
+There is a four-state Markov jump process in detailed balance ($\Sigma=0$), started in its stationary law, with $\NT\ge1.14968$ at $T=1$ for the readout (state, current) and $\NT\ge1.14685$ at $T=2$ for the current alone. Both exceed $F_0=1.14218$.
+\end{proposition}
+
+The network, with rates between $0.0016$ and $148$, is given in the repository (file \path{docs/results/CP_counterexample_net.json}) and described in Ref.~\citep{SulaimanCP}. The lower bounds are rigorous: cutting $[0,T]$ into cells and replacing $t$ by its cell index can only lower the mutual information, and the cell-averaged laws are computed by uniformisation with all terms non-negative and an explicit floating-point allowance. Two independent computations, a dense matrix exponential of the joint generator and a Fourier method, agree with the bounds to $10^{-5}$.
+
+The mechanism is intermittency. The network waits for long periods and then moves in bursts, so the law of the current at short times is far from Gaussian (kurtosis 43). A Gaussian current with the same variance at every time gives $1.1398$, below $F_0$. The earlier search missed the example because it did not include rates spread over five decades.
+
+With rates spread up to $e^8$ the best values found are $1.1996$ (state and current, a rigorous lower bound) and $1.1815$ (current alone). The excess grows with the spread of time scales.
+
+What remains true: the asymptotic law of Proposition~\ref{prop:counter}; the sharp form for Gaussian drift--diffusion counters, where it holds in a one-parameter numerical check with margin at least $0.0028$; and the event ceiling. Whether any universal constant $F^*$ gives $\NT\le F^*+\sqrt{\Sigma/4\pi}$ at every length is open. Since the excess grows with the spread of rates in the cases examined, such a constant may not exist.
+
+\section{Dependence on the weight}\label{sec:weight}
+
+The results above divide into two groups.
+
+\emph{Results that hold for every weight, and hence for the capacity count.} The elementary bounds of Sec.~\ref{sec:def}; the relaxation bound, Eq.~\eqref{eq:relax}; and the event ceiling, Theorem~\ref{thm:event}, in the form $\Ncap(X)\le\Ncap(n)$. These are data-processing statements and do not see the weight.
+
+\emph{Results whose constants depend on the weight.} For a counter, the Clarke--Barron expansion with a general smooth weight gives $N_w\simeq e^{H(w)+\E_w\ln\sqrt{\mathcal I}}/\sqrt{2\pi e}$, which is largest for Jeffreys' weight $w\propto\sqrt{\mathcal I(t)}\propto t^{-1/2}$~\citep{ClarkeBarron1994}:
+\begin{equation}
+\Ncap\simeq\int_0^T\sqrt{\frac{\mathcal I(t)}{2\pi e}}\,dt=\sqrt{\frac{J^2T}{\pi eD}}=\sqrt{\frac4e}\,\sqrt{\frac{J^2T}{4\pi D}}.
+\end{equation}
+The square-root law and its entropy and activity bounds keep their form; the constant rises by $\sqrt{4/e}=1.2131$. A numerical check with a Gaussian counter gives ratios of \WeightRatioA{} at $J^2T/2D=\WeightTA$ and \WeightRatioB{} at $\WeightTB$, within $0.1\%$ of this value at the longer history (script \texttt{check\_weights.py}; the quadrature is accurate to about three digits). For stamped records with $p=1$ the uniform weight is already optimal, $\Ncap=\NT=N+1$. For the counterexample of Sec.~\ref{sec:counter}, $\Ncap\ge\NT$, so the sharp ceiling fails for the capacity count as well.
+
+The scaling statements of this paper (bounded, square root, linear) are therefore independent of the weight, and of the choice of functional within the family of Remark~\ref{rem:unique}. The constants $1/\sqrt{4\pi}$ and $F_0$ belong to the uniform weight. A reader who prefers a parametrisation-free statement should read every bound here for $\Ncap$ and multiply the counter constant by $\sqrt{4/e}$.
+
+One dependence cannot be removed. The window $[0,T]$ of the reference time has to be given. The count is information about a reference time, and without a reference there is nothing to count.
+
+\section{What is machine-checked}\label{sec:lean}
+
+Some finite statements are checked in Lean~4 with Mathlib (directory \texttt{lean/NPrimeProofs/} of the repository; no \texttt{sorry}, standard axioms only). Table~\ref{tab:lean} states what each check covers and what it leaves out.
+
+\begin{table}[h]\centering\small
+\caption{Lean statements used in this paper.}\label{tab:lean}
+\footnotesize\begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{5.2cm}}\toprule
+Lean theorem & What it states & What it does not cover\\\midrule
+\texttt{TimeCount}: \texttt{one\_le\_NT\_det}, \texttt{NT\_det\_le\_card}, \texttt{NT\_det\_le\_\allowbreak card\_values} & $1\le\NT\le$ number of instants and $\le$ number of values, for a deterministic readout on a finite set & Stochastic readouts (the general case follows from $I\le\min(H(t),H(X))$, not formalised)\\
+\texttt{TimeCount.NT\_comp\_le} & A coarser deterministic readout does not raise $\NT$ & Noisy coarse-graining (general data processing)\\
+\texttt{EntropyTime.\allowbreak lnNT\_le\_initial} & Proposition~\ref{prop:relax}, discrete time, finite state space, uniform weight over $m$ consecutive moments & Continuous time; general weights (same proof)\\
+\texttt{RecordLimit.\allowbreak tendsto\_NT\_recJoint} & The limit in Proposition~\ref{prop:records} for $0<p<1$ & Erasure and fading variants (numerical)\\
+\texttt{QuantityOfTime.\allowbreak counter\_le\_ceiling} & Algebra only: if $J^2/D\le\sigma$ then $\sqrt{J^2T/4\pi D}\le\sqrt{\sigma T/4\pi}$ & The uncertainty relation (a hypothesis here) and the asymptotic law (not formalised)\\\bottomrule
+\end{tabular}
+\end{table}
+
+Not machine-checked: the counter law (Proposition~\ref{prop:counter}), the event ceiling (Theorem~\ref{thm:event}), the counterexample (Proposition~\ref{prop:ce}, a certified numerical bound), and everything in Sec.~\ref{sec:weight}.
+
+\section{Limits of this work}\label{sec:limits}
+
+\emph{The bounds are not approached by real clocks.} Where the entropy bound applies (molecular motors, biochemical cycles), measured systems sit well below it; where real clocks are precise (resonators, atomic clocks), the bound does not apply because they are not overdamped. I do not know a measured system that saturates any bound in this paper. Until one is found, the bounds organise theory and do not constrain experiment.
+
+\emph{The counter law is a derivation.} A proof needs a local limit theorem uniform in $t$.
+
+\emph{The checks are internal.} The numerical results were recomputed with separate code within this project. No one outside it has reviewed this paper.
+
+\emph{What is not claimed.} The earlier draft~\citep{SulaimanLong} contains further material: a quantum version, a reading of the primes as a clock, a link to the onset of collective order, comparisons with measured clocks, and remarks on cosmology and on the direction of time. None of that is used or endorsed here. In particular I do not claim that $\NT$ is the quantity of time, that it is the time analogue of Boltzmann's count of states, or that it resolves any paradox.
+
+\section*{Data and code}
+Code: \url{https://github.com/nihalunfc/nprime} (MIT licence). Counters and records: \texttt{nprime quantity}; event ceiling: \texttt{python -m nprime.time\_axioms}; counterexample: \path{nprime/cp_cert.py} and \path{nprime/ceiling_check.py}; weight dependence: \path{docs/paper/time-count/check_weights.py}. Results are in \texttt{docs/results/}.
+
+\section*{Acknowledgements}
+Computations, analysis and the preparation of this manuscript were assisted by Claude (Anthropic), an AI system. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{BaratoSeifert2016} A.~C.~Barato and U.~Seifert, Cost and precision of Brownian clocks, Phys.\ Rev.\ X \textbf{6}, 041053 (2016).
+\bibitem{Erker2017} P.~Erker, M.~T.~Mitchison, R.~Silva, M.~P.~Woods, N.~Brunner and M.~Huber, Autonomous quantum clocks: does thermodynamics limit our ability to measure time?, Phys.\ Rev.\ X \textbf{7}, 031022 (2017).
+\bibitem{Pearson2021} A.~N.~Pearson, Y.~Guryanova, P.~Erker, E.~A.~Laird, G.~A.~D.~Briggs, M.~Huber and N.~Ares, Measuring the thermodynamic cost of timekeeping, Phys.\ Rev.\ X \textbf{11}, 021029 (2021).
+\bibitem{Meier2023} F.~Meier, E.~Schwarzhans, P.~Erker and M.~Huber, Fundamental accuracy--resolution trade-off for timekeeping devices, Phys.\ Rev.\ Lett.\ \textbf{131}, 220201 (2023).
+\bibitem{MontiTenWolde2016} M.~Monti and P.~R.~ten Wolde, The accuracy of telling time via oscillatory signals, Phys.\ Biol.\ (2016), arXiv:1601.03559.
+\bibitem{Monti2018} M.~Monti, D.~K.~Lubensky and P.~R.~ten Wolde, Robustness of clocks to input noise, Phys.\ Rev.\ Lett.\ \textbf{121}, 078101 (2018).
+\bibitem{ClarkeBarron1990} B.~S.~Clarke and A.~R.~Barron, Information-theoretic asymptotics of Bayes methods, IEEE Trans.\ Inf.\ Theory \textbf{36}, 453 (1990).
+\bibitem{ClarkeBarron1994} B.~S.~Clarke and A.~R.~Barron, Jeffreys' prior is asymptotically least favorable under entropy risk, J.\ Stat.\ Plan.\ Inference \textbf{41}, 37 (1994).
+\bibitem{BaratoSeifert2015} A.~C.~Barato and U.~Seifert, Thermodynamic uncertainty relation for biomolecular processes, Phys.\ Rev.\ Lett.\ \textbf{114}, 158101 (2015).
+\bibitem{Gingrich2016} T.~R.~Gingrich, J.~M.~Horowitz, N.~Perunov and J.~L.~England, Dissipation bounds all steady-state current fluctuations, Phys.\ Rev.\ Lett.\ \textbf{116}, 120601 (2016).
+\bibitem{DiTerlizzi2019} I.~Di Terlizzi and M.~Baiesi, Kinetic uncertainty relation, J.\ Phys.\ A \textbf{52}, 02LT03 (2019).
+\bibitem{Lin1991} J.~Lin, Divergence measures based on the Shannon entropy, IEEE Trans.\ Inf.\ Theory \textbf{37}, 145 (1991).
+\bibitem{Faddeev1956} D.~K.~Faddeev, On the concept of entropy of a finite probabilistic scheme, Usp.\ Mat.\ Nauk \textbf{11}(1), 227 (1956).
+\bibitem{HardyLittlewoodPolya1934} G.~H.~Hardy, J.~E.~Littlewood and G.~P\'olya, \emph{Inequalities} (Cambridge University Press, 1934), Theorem~84.
+\bibitem{AczelDaroczy1975} J.~Acz\'el and Z.~Dar\'oczy, \emph{On Measures of Information and Their Characterizations} (Academic Press, 1975).
+\bibitem{Csiszar2008} I.~Csisz\'ar, Axiomatic characterizations of information measures, Entropy \textbf{10}, 261 (2008).
+\bibitem{EspositoVdB2010} M.~Esposito and C.~Van den Broeck, Three faces of the second law. I. Master equation formulation, Phys.\ Rev.\ E \textbf{82}, 011143 (2010).
+\bibitem{Pietzonka2022} P.~Pietzonka, Classical pendulum clocks break the thermodynamic uncertainty relation, Phys.\ Rev.\ Lett.\ \textbf{128}, 130606 (2022).
+\bibitem{SulaimanLong} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, preprint v1.7 (2026), \href{https://doi.org/10.5281/zenodo.24982417}{doi:10.5281/zenodo.24982417}.
+\bibitem{SulaimanCP} N.~V.~Sulaiman, The sharp counting ceiling fails at equilibrium, draft v1.1 (2026), \url{https://nihalsulaiman.com/n-prime/counting-ceiling/}.
+\end{thebibliography}
+\end{document}

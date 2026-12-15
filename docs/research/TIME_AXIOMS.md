@@ -54,7 +54,7 @@ Littlewood and Pólya, *Inequalities*, Thm 84). This gives the family `N_r = T /
   Over 2,000 random two-stage readouts, `r = 0` deviates by at most 1e−15 nats and every other
   `r` by up to 0.03–0.21 nats.
 
-**Hence B, G, M, D, S leave exactly one count, `N_T = exp I(t; X_t)`.** Without S, the
+**Hence, within the family of power-pooled counts, B, G, M, D, S leave one count, `N_T = exp I(t; X_t)`.** The setting already assumes that a count is `T` divided by a quasi-arithmetic mean of posterior confusions, and S is the chain rule, the classical property that selects Shannon information among Rényi-type measures. Counts outside the family (capacity, Fisher information, minimum-error counts) are not excluded. Without S, the
 family `r ∈ [−∞, 0]` survives (`r = −∞`: `T / min_x c(x)`, the count of the best reading). The stage rule
 is what selects the mutual information, as grouping selects Shannon's entropy among Rényi's.
 
@@ -97,9 +97,9 @@ by data processing, for every `T`:
 The excess `c_∞ ≈ 0.361` is extrapolated, close to the counter excess of the quantity-of-time paper.
 Several event types are covered too: the total count is sufficient for `t`.
 
-**Corollary (Meier et al. recovered).** A renewal tick counter with accuracy `N` and resolution
+**Agreement with Meier et al. at leading order.** A renewal tick counter with accuracy `N` and resolution
 `R` has `N_T = sqrt(N R T / 2π)(1 + o(1))`, from the counter law with `J = R` and
-`2D = R/N`. The ceiling then gives `N R ≤ Γ`. Ladder clocks (`d` events per tick, `N = d`,
+`2D = R/N`. The ceiling then gives `N R ≤ Γ`. This passes through the asymptotic counter law and is a consistency check, not a new proof of their theorem. Ladder clocks (`d` events per tick, `N = d`,
 `R = Γ/d`) reach it: the implied `2π(N_T − c)²/(ΓT)` is 0.9986–0.9932 for `d = 1`–8 at
 `ΓT = 6400`, approaching 1 from below. All 24 ladder cases lie under the ceiling.
 
