@@ -132,7 +132,12 @@ def hepdata_table(ins, table, cache):
     fn = os.path.join(cache, f"ins{ins}_{table.replace(' ', '_')}.csv")
     if not os.path.exists(fn) or os.path.getsize(fn) == 0:
         url = f"https://www.hepdata.net/download/table/ins{ins}/{table.replace(' ', '%20')}/1/csv"
-        subprocess.run(["curl", "-sS", "-m", "90", "-o", fn, url], check=True)
+        # -f: an HTTP error (HEPData answers 503 when it is down) fails here with a clear message
+        # and is never stored in the cache as if it were a table; brief outages are retried.
+        tmp = fn + ".part"
+        subprocess.run(["curl", "-fsS", "-m", "90", "--retry", "6", "--retry-delay", "10",
+                        "--retry-all-errors", "-o", tmp, url], check=True)
+        os.replace(tmp, fn)
     blocks, cur = [], None
     for line in open(fn, encoding="utf-8"):
         line = line.rstrip("\n")
