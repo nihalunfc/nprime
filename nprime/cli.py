@@ -21,6 +21,7 @@
   nprime emergence-hierarchy --out g2/   study G3: hierarchy theorem, oscillator threshold, level budget, mouse brain
   nprime brain-onset --cache DIR         study G4: does brain-wide order switch on abruptly under anaesthesia?
   nprime sleep-time --cache D --g4cache D  study G5: emergence in sleep, and the brain's time count
+  nprime ai-onset train|bigbench|pythia  study AI1: do AI abilities switch on at one nat? (needs torch for train)
   nprime sleep-emergence --cache D [--g5cache D]  study SE1: sleep across thalamus/neocortex, cells to tissue
   nprime archives --cache D --out D        study K2: the records law in ice cores (independent layer counts)
   nprime geo-fetch --cache DIR           study GE1 data: PERSIANN-CDR rainfall + VIIRS nightly night lights (public AWS)
@@ -530,6 +531,12 @@ def main(argv=None):
     arc.add_argument("--cache", default="k2_cache")
     arc.add_argument("--out", default="k2_archives")
     arc.add_argument("--quick", action="store_true", help="skip the theory table")
+    aio = sub.add_parser("ai-onset", help="study AI1: do AI abilities switch on at one nat? (train needs torch)")
+    aio.add_argument("what", choices=["train", "bigbench", "pythia"])
+    aio.add_argument("--family", nargs="+", default=["add", "grok", "ind", "sel"])
+    aio.add_argument("--data", help="bigbench: folder of BIG-G full logs; pythia: evals/pythia-v1 folder")
+    aio.add_argument("--out", default="ai_onset")
+    aio.add_argument("--procs", type=int, default=4)
     sep = sub.add_parser("sleep-emergence", help="study SE1: sleep order across thalamus/neocortex; cells to tissue in cultures")
     sep.add_argument("--cache", required=True, help="folder for .npz extracts (DANDI:000056, 000041, 002020)")
     sep.add_argument("--g5cache", help="folder of study G5 (.npz; DANDI:000061, 001695) for the S7 re-analysis")
@@ -1347,6 +1354,14 @@ def main(argv=None):
         from . import sleep_time as STM
         STM.run(args.cache, args.g4cache, args.out, workers=args.workers)
         print(args.out + "/results.json")
+    elif args.cmd == "ai-onset":
+        from . import ai_onset as AIO
+        if args.what == "train":
+            AIO.run_train(args.family, args.out, args.procs)
+        elif args.what == "bigbench":
+            AIO.bigbench(args.data, args.out)
+        else:
+            AIO.pythia(args.data, args.out)
     elif args.cmd == "sleep-emergence":
         from . import sleep_emergence_data as SED
         from . import sleep_emergence as SEM

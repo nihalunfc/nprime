@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{proposition}{Proposition}
+\input{numbers.tex}
+\title{Do abilities in AI models switch on at one nat?\\[4pt]\large A pre-registered test of emergent abilities against shuffled answer parts,\\ on small transformers, BIG-bench logs and Pythia training curves}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (Draft v1.0)}
+\begin{document}
+\maketitle
+\begin{abstract}
+A macro is called emergent when its law carries at least one nat of information beyond the same macro built from independently shuffled parts. I apply this test, with pass/fail rules committed before any model was trained, to abilities of neural networks. The parts are the sub-decisions of one answer (digits of a sum, bits of a residue, copied tokens), the macro is the number of correct parts, and the shuffle null makes each part right independently with its own accuracy. This null is exactly the reading of Schaeffer et al.\ that ``emergent abilities'' are an artefact of exact-match metrics. A short proposition bounds the measure: with $L$ binary parts, $C\le (L-1)\ln 2$, with equality only for all-or-none answers at 50\% accuracy, so one nat needs $L\ge3$ and can only appear during a switch, never after it. \textbf{Pre-registered verdict: \verdict.} In small transformers trained from scratch, multi-digit addition, modular addition with one output head per bit, and induction-head copying all rise sharply in exact match, yet their parts stay (nearly) independent at every step: largest $C=\addMaxC$, \grokMaxC\ and \indMaxC\ nats, and in addition and copying exact match equals the product of part accuracies to within \addGap\ and \indGap. The metric-artefact reading holds for every own run that learned its task. In the open BIG-bench logs of the BIG-G models (2m to 128b), $C$ jumps above one nat at 244m parameters together with exact match, up to \bbMaxC\ nats, but only \bbK\ of \bbN\ sub-tasks meet the pre-registered rule at their 50\% crossing, and the generated answers turn out to be copies of a listed choice (more than 90\% from 2b on); among items whose right answer is not listed first, exact match never exceeds \bbNotFirstMax\%. A positive control confirms that the measure detects such commitment: a network that must copy one of two strings carries \selFedMin--\selFedMax\ nats when its own answers are fed back, and none ($\le\selTeacher$) under teacher forcing. In Pythia, LAMBADA accuracy is one smooth function of per-token loss across 16 models and all checkpoints ($R^2=\lambRtwo$), while a single smooth curve in training compute fits only \pySmooth\ of \pyTasks\ tasks; the largest jumps sit between steps 1{,}000 and 3{,}000 in every model size. The conclusion is that one nat in an answer measures a shared choice behind its parts, not the arrival of a skill: abilities that grow part by part are not emergent by this test, however sharp their exact-match curve.
+\end{abstract}
+
+\section{The question}
+Large language models were reported to show \emph{emergent abilities}: performance near chance up to some scale, then a sharp rise~\cite{Wei2022,Ganguli2022,Srivastava2022}. Schaeffer, Miranda and Koyejo argued that much of this sharpness is made by the metric: if each token of an answer improves smoothly and independently, exact match (all tokens right) is a product of smooth curves and looks like a switch~\cite{Schaeffer2023}. The debate has lacked a measure that says, for a given model and task, whether the parts of an answer act together or not.
+
+The general theory of emergence used in this project gives one~\cite{SulaimanEmergence}. A macro $\varphi$ of a system with parts $X_1,\dots,X_L$ is emergent when
+\begin{equation}
+C=D_{\rm KL}\!\left(P^{\varphi}\,\Vert\,P_\perp^{\varphi}\right)\ \ge\ 1\ \text{nat},
+\end{equation}
+where $P_\perp$ is the law of the same macro when every part is drawn independently from its own marginal (the shuffle null). The same rule has been tested on brain recordings, collisions, chemistry and the origin of life in companion studies. Here it is applied to AI abilities. Its shuffle null is precisely the artefact hypothesis, so the test separates the two readings without choosing a metric.
+
+\section{The measure and its ceiling}
+For a test set of $n$ items, let $z_{ij}\in\{0,1\}$ say whether part $j$ of the answer to item $i$ is right, $q_j$ the accuracy of part $j$, and $K_i=\sum_j z_{ij}$ the number of right parts. Exact match is $P(K=L)$. Under the shuffle null $K$ is Poisson--binomial with parameters $q_1,\dots,q_L$, and exact match is $\prod_j q_j$. The collective information of the ability is $C=D_{\rm KL}(P(K)\Vert{\rm PB}(q))$, estimated by plug-in and debiased by subtracting its mean over 20 column-shuffled copies of $z$.
+
+\begin{proposition}[Ceiling]\label{prop:ceil}
+For binary parts, $C\le {\rm TC}(z)\le (L-1)\ln 2$, where ${\rm TC}=\sum_j H(z_j)-H(z)$ is the total correlation. The bound $(L-1)\ln2$ is reached only when all parts are equal (all-or-none) and right half of the time. For all-or-none answers with exact match $a$, $C=(L-1)H(a)$.
+\end{proposition}
+\begin{proof}
+$K$ is a function of $z$, so by data processing $D(P(K)\Vert P_\perp(K))\le D(P(z)\Vert\prod_jP(z_j))={\rm TC}(z)$. Since $H(z)\ge\max_jH(z_j)$, ${\rm TC}\le\sum_jH(z_j)-\max_jH(z_j)\le(L-1)\ln2$, with equality only if every $H(z_j)=\ln2$ and $H(z)=H(z_j)$, i.e.\ all parts are one fair bit. For all-or-none answers $P(K)$ puts mass $a$ on $L$ and $1-a$ on 0, the null puts $a^L$ and $(1-a)^L$ there, and the KL sum gives $(L-1)H(a)$.
+\end{proof}
+
+Two consequences were written into the pre-registration. First, an answer of one or two binary parts can never be emergent by this test ($\ln2<1$), so one nat needs $L\ge3$. Second, a perfectly coupled ability carries its nat \emph{only during the switch}: $C$ vanishes at exact match 0 and 1 and peaks at $a=1/2$. One nat is a property of the transition, not of the learned ability.
+
+\section{Data, models and rules}
+Rules, thresholds and model settings were committed at 4:00 PM ET on 14 December 2026, before any model was trained or any per-item log read (\texttt{docs/research/AI\_ONSET\_PREREG.md}); later changes are dated amendments.
+
+\textbf{Own models.} Small decoder-only transformers trained from scratch on CPU (PyTorch, AdamW). ADD: $a+b$ with $a,b<1000$, four answer digits written least-significant first, widths 32, 64, 128, three seeds each. GROK~\cite{Power2022}: $(a+b)\bmod 97$ with 30\% of pairs for training and seven separate sigmoid heads, one per bit of the residue, so the bits are separate decisions (weight decay 1.0, three seeds). IND: eight random tokens then the same eight, parts are the seven predictable repeated tokens (attention-only, two layers, three seeds). Parts are read with teacher forcing (each part from the true earlier tokens); ADD is also read autoregressively. SEL (amendment B, exploratory positive control): six random bits and two random five-digit strings $A$, $B$; the answer is $A$ if the parity of the bits is even, else $B$.
+
+\textbf{BIG-bench.} The full query logs of the \texttt{arithmetic} task for the dense BIG-G models from 2m to 128b parameters (temperature 0) are public in the BIG-bench repository~\cite{Srivastava2022}. Each of 20 sub-tasks (addition, subtraction, multiplication, division with 1--5 digits) has 51 items (23 for 1-digit division) at 0--3 shots. Parts are answer characters aligned from the right. Primary setting: 3 shots.
+
+\textbf{Pythia.} The zero-shot evaluation files of the Pythia suite~\cite{Biderman2023} (8 sizes, standard and deduplicated, 27 checkpoints) hold only aggregate scores, so $C$ cannot be computed; they test the smoothness half of the critique.
+
+\textbf{Pass/fail rules.} H1: in a task family, $C\ge1$ nat at some evaluation inside the onset window (exact match between 0.1 and 0.9) in $\ge2/3$ of the runs that reach exact match 0.5. H2: the critique holds for a run when its largest $C$ stays below one nat while exact match crosses 0.5. H3--H5: where the peak lies, whether coupling survives stratifying by item difficulty (number of carries), whether $C$ reaches one nat before exact match reaches 0.5. H6: in BIG-bench, $C\ge1$ at the size just below or above each sub-task's first 50\% crossing, in at least half of such sub-tasks. H7: LAMBADA accuracy against $\ln$ perplexity fits one logistic with $R^2\ge0.95$, and a logistic in training compute fits $\ge80\%$ of tasks with no residual beyond 4 standard errors. Overall: \emph{supported} if H1 passes in $\ge2$ of 3 own families and H6 passes; \emph{partly supported} if one of the two; \emph{not supported} otherwise.
+
+\section{Results}
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/ai1_own_models.pdf}
+\caption{Own models. Top: exact match during training (dashed: the independent-parts prediction $\prod_jq_j$ for the first run, which lies on top of the measured curve). Bottom: debiased collective information $C$; dotted line one nat. In ADD, GROK and IND $C$ stays near zero through sharp switches. In the SEL control $C$ is zero under teacher forcing (solid) and about 1.5 nats when the network's own answers are fed back (dashed).}\label{fig:own}
+\end{figure}
+
+\textbf{Own models: sharp switches, independent parts (Fig.~\ref{fig:own}).} \addCrossed\ of \addRuns\ ADD runs, \grokCrossed\ of \grokRuns\ GROK runs and \indCrossed\ of \indRuns\ IND runs reached exact match 0.5. Exact match rose steeply in all of them; in IND from 0 to 0.99 within about 40 steps. Yet the parts never acted together. The largest debiased collective information over all steps was \addMaxC\ nats (ADD), \grokMaxC\ (GROK) and \indMaxC\ (IND), and exact match equalled the product of part accuracies to within \addGap\ (ADD) and \indGap\ (IND). In GROK it exceeded the product by up to \grokGap, a weak positive coupling that stayed far below one nat. With bit heads and this weight decay the test accuracy rose together with the training accuracy (exact match 0.5 by step 500--1{,}250) and levelled at \grokMaxEM, without the long delay of classic grokking. Autoregressive read-out of ADD gave at most \addArMaxC\ nats; stratifying by carries gave at most \addStratMax. On the GROK training set, during memorisation, the largest value was \grokTrainMaxC. H1 holds in \addHone, \grokHone\ and \indHone\ runs: it fails in every family. The critique (H2) holds in \addCrit\ of \addCrossed\ ADD, \grokCrit\ of \grokCrossed\ GROK and \indCrit\ of \indCrossed\ IND runs. H3--H5 have no runs to apply to. In these networks each digit, bit or copied token is learned as a separate competence, and the sharpness of exact match is the sharpness of a product.
+
+\textbf{Positive control: the measure sees commitment.} In SEL the network must choose between two strings it can see. Under teacher forcing its parts are again independent ($C\le\selTeacher$): the true first digit tells it which string is meant. Fed its own answers, it commits to one string per item and the parts move together: $C=\selFedMin$--$\selFedMax$ nats at exact match $\approx\selEM$, below the all-or-none value $4H(0.45)\approx2.75$ because $A$ and $B$ share a digit in a tenth of the places and about one answer in eight mixes the two strings. The parity itself was not learned in 3{,}000 steps, so exact match stays near one half and the coupling is commitment without competence. The measure therefore detects coupling in a trained network when there is coupling to detect; it also shows that teacher forcing, the usual way of scoring token accuracy, can hide it.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/ai1_bigbench.pdf}
+\caption{BIG-bench arithmetic, BIG-G models, 3 shots. Left: $C$ against size; colour is answer length $L$. Middle: exact match. Right: share of generated answers that are the first listed choice, any listed choice, and exact match on items whose right answer is not listed first.}\label{fig:bb}
+\end{figure}
+
+\textbf{BIG-bench: one nat appears, but it is copying (Fig.~\ref{fig:bb}).} Between 125m and 244m parameters exact match of nearly every sub-task jumps from about 0.02 to 0.2--0.5, and in the same step $C$ jumps from near zero to above one nat in 6 of the 8 sub-tasks with $L\ge5$ (all 8 by 1b), up to \bbMaxC\ nats. Exact match is far above the independent-parts prediction (for 5-digit multiplication 0.29 against $3\times10^{-5}$ at 1b). By the measure alone this is the clearest emergent switch in the study. The logs show what it is. The prompts of this task list candidate answers (``choice: \dots''), and from 244m on the models copy them: the answer is the first listed choice in \bbFirstTwoFourFour\% of items at 244m (\bbFirstOneTwoFive\% at 125m) and \bbFirstOneB\% at 1b, and some listed choice in more than 90\% of items from 2b on. When the right answer is not listed first, exact match is at most \bbNotFirstMax\% at any size. The collective information is the all-or-none signature of copying a whole string, as in SEL. Applied as written, H6 passes in \bbK\ of \bbN\ sub-tasks with a 50\% crossing and fails; all failures are sub-tasks with $L\le3$, where Proposition~\ref{prop:ceil} caps $C$ at $0$, $\ln 2$ or $2\ln2$ and one nat is out of reach or nearly so.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.48\linewidth]{figs/ai1_ceiling.pdf}\hfill
+\includegraphics[width=0.5\linewidth]{figs/ai1_pythia.pdf}
+\caption{Left: largest $C$ against the number of parts, with the ceiling $(L-1)\ln2$. Right: Pythia, LAMBADA accuracy against per-token loss for all models and checkpoints (left panel) and nine tasks against training compute.}\label{fig:ceil}
+\end{figure}
+
+\textbf{The ceiling (Fig.~\ref{fig:ceil}, left).} BIG-G reaches roughly half of the ceiling at every $L$ (peak $C/((L-1)\ln2)$ between 0.39 and 0.64 for $L\ge4$), consistent with whole-answer copying at accuracies away from one half. The own models sit at zero for every $L$.
+
+\textbf{Pythia (Fig.~\ref{fig:ceil}, right).} LAMBADA accuracy (whole final word right) is one logistic function of $\ln$ perplexity across \lambN\ model-checkpoint pairs, $R^2=\lambRtwo$: the discontinuous metric is a smooth function of the continuous one, as the critique says. H7a passes. A logistic in training compute fits only \pySmooth\ of \pyTasks\ tasks within 4 standard errors, so H7b fails; the residuals come from models of different size reaching the same compute at different accuracy (compute is not a sufficient axis), not from jumps in size. Across checkpoints, \pyJumps\ of \pyCurves\ model-task curves have a step larger than 4 standard errors, and \pyJumpsEarly\ of these lie between steps 1{,}000 and 3{,}000 (2 to 6 billion tokens), in every model size: a jump in training time, not in scale. That window is where induction heads are known to form in transformer language models~\cite{Olsson2022}; this link is noted, not tested.
+
+\section{Verdict table}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lXl}
+\toprule
+Test & Result & Status\\
+\midrule
+H1 ADD / GROK / IND & $C\ge1$ in \addHone/\addCrossed, \grokHone/\grokCrossed, \indHone/\indCrossed\ runs & failed (all three)\\
+H2 critique & holds in \addCrit/\addCrossed, \grokCrit/\grokCrossed, \indCrit/\indCrossed\ runs & critique holds\\
+H3, H4, H5 & no run with $C\ge1$ & not applicable\\
+H6 BIG-bench & \bbK/\bbN\ crossings with $C\ge1$ & failed\\
+H7a LAMBADA collapse & $R^2=\lambRtwo$ & passed\\
+H7b compute smoothness & \pySmooth/\pyTasks\ tasks & failed\\
+SEL control (exploratory) & \selFedMin--\selFedMax\ nats fed back, $\le\selTeacher$ teacher-forced & measure works\\
+Overall & & \verdict\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What it means}
+\textbf{One nat in an answer is a shared choice, not a skill.} In every network that learned a task part by part, the parts stayed independent and $C$ stayed at zero, however abrupt the exact-match curve. Collective information appeared only where one decision set many parts at once: a network committing to one of two strings, and BIG-G models copying a listed answer. Under this test the emergent abilities of these models are not emergent; the one thing that is, is the switch to copying, which arrives at 244m parameters with a jump in $C$ of more than a nat in one step of scale.
+
+\textbf{The nat lives in the switch.} Proposition~\ref{prop:ceil} shows that even a perfectly coupled ability carries its nat only while it is half-learned. The same pattern was found in the origin-of-life study, where a living chemistry is not emergent on its own and the nat sits in the ignition~\cite{SulaimanLife}. Emergence by this measure is a property of transitions.
+
+\textbf{For the critique.} The measure supports Schaeffer et al.\ for the cases they discussed (multi-digit arithmetic scored by exact match), and gives a way to check any other case: compute $C$ on per-part correctness. A sharp exact-match curve with $C\approx0$ is a metric effect; $C\ge1$ means the parts are decided together, and then the cause of the coupling (a shared plan, a copied candidate, a common failure) must be found.
+
+\textbf{Limits.} The own models are small and trained for minutes on CPU; larger models and natural-language tasks may behave differently. BIG-bench cells have 51 items, so single-cell $C$ values carry noise of a few tenths of a nat (shuffle floors are reported). The BIG-G prompt format, with candidate answers in the prompt, means these logs cannot test arithmetic competence itself. Per-item Pythia outputs are not on GitHub and the evaluation servers that host them could not be reached from the machine used, so Pythia enters only through aggregate curves.
+
+\textbf{Failures, reported as such.} H1 failed in all three own families; H6 failed; H7b failed. The pre-registered SEL design scored with teacher forcing could not show coupling; the read-out was changed in a dated note before results were seen. One ADD run (width 32, seed 2) did not learn its task within 4{,}000 steps.
+
+\textbf{Reproducibility.} Code \texttt{nprime/ai\_onset.py} (\texttt{nprime ai-onset train|bigbench|pythia}), figures \texttt{nprime/ai\_onset\_figs.py}, results \texttt{docs/results/AI1\_ai\_onset.json}, at \url{https://github.com/nihalunfc/nprime}. Own runs use fixed seeds; BIG-bench logs from the BIG-bench repository (git-LFS), Pythia evaluations from the Pythia repository.
+
+\begin{thebibliography}{99}
+\bibitem{Wei2022} J.~Wei et al., Emergent abilities of large language models, \emph{TMLR} (2022).
+\bibitem{Ganguli2022} D.~Ganguli et al., Predictability and surprise in large generative models, \emph{FAccT} (2022).
+\bibitem{Srivastava2022} A.~Srivastava et al., Beyond the imitation game: quantifying and extrapolating the capabilities of language models, \emph{TMLR} (2023); BIG-bench repository, \url{https://github.com/google/BIG-bench}.
+\bibitem{Schaeffer2023} R.~Schaeffer, B.~Miranda, S.~Koyejo, Are emergent abilities of large language models a mirage?, \emph{NeurIPS} (2023).
+\bibitem{Biderman2023} S.~Biderman et al., Pythia: a suite for analyzing large language models across training and scaling, \emph{ICML} (2023); \url{https://github.com/EleutherAI/pythia}.
+\bibitem{Olsson2022} C.~Olsson et al., In-context learning and induction heads, \emph{Transformer Circuits Thread} (2022).
+\bibitem{Power2022} A.~Power et al., Grokking: generalization beyond overfitting on small algorithmic datasets, arXiv:2201.02177 (2022).
+\bibitem{SulaimanEmergence} N.~V.~Sulaiman, When is something emergent?, Zenodo, doi:10.5281/zenodo.24982327 (2026).
+\bibitem{SulaimanLife} N.~V.~Sulaiman, When does chemistry become biology? The origin of life as a one-nat onset, draft (2026), \url{https://nihalsulaiman.com/n-prime/life-onset/}.
+\end{thebibliography}
+\end{document}
