@@ -1,4 +1,6 @@
-# The DEAD model (study DM), Draft v1.2
+# Local rules against central control: the DEAD model (study DM), Draft v1.3
+
+v1.3 (15 Dec 2026) changes the title only: it now names what the four toy models are. The text is v1.2.
 
 Decentralised, Evolving, Adaptive, self-Determining dynamics: local rules against central control in agents, cellular automata and an inhomogeneous universe, with retrodiction and open versus closed boundaries.
 
