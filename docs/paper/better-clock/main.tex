@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newcommand{\NT}{N_T}
+\title{Designing a better clock with the quantity of time\\[4pt]\large A pre-registered test of coherent escapement clocks\\against the classical counting ceiling, and of steering on real clock noise}
+\author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
+\date{December 2026 \quad (v1.1)}
+\begin{document}
+\maketitle
+\begin{abstract}
+The quantity of time of a history, $\NT=e^{I(t;X_t)}$ with $t$ uniform, counts the instants a system's own state can tell apart~\cite{Sulaiman2026q,MontiTenWolde2016,Monti2018}. For overdamped (classical jump) counters the thermodynamic uncertainty relation gives the counting price $\NT\lesssim F_0+\sqrt{\Sigma/4\pi}$, with $\Sigma$ the entropy produced and $F_0=1.14218$; its sharp form fails only by small amounts near equilibrium (at most $0.06$ at $\Sigma=0$)~\cite{Sulaiman2026cp}. I ask whether the theory can design a clock that holds more instants per nat, and test the answer with exact computation and public clock data. Eleven predictions were committed to a public repository before any computation. The design rule is to pay entropy only at the tick and keep the motion between ticks lossless. It leads to a ring of quantum sites with coherent hopping and one dissipative tick link, the clock type of Meier et al.~\cite{Meier2025}. With couplings tuned for tick precision, a 16-site ring holds $\NT=34.9$ for $\Sigma=1161$ nats, where the ceiling allows $10.75$. That is 12.3 times the ceiling's share; the best classical ring of the same size uses 0.83. At a fixed budget the best spend is 8--11 nats per tick; at 2000 nats a 32-site ring holds about 80 instants against a ceiling of 13.8. Dephasing at 3\% of the hopping rate removes the advantage. Seven of the eleven predictions failed as registered: the two coupling families fixed in advance (perfect-state-transfer and uniform) make clocks with precision below one, because of dark states and reflection. Reading the full state doubled the early count (3$\times$ was registered). On real noise, steering a quartz oscillator with GPS holds 1.75 times more instants than either part. Steering it with a caesium record gave no gain, and the noise-model forecast missed by 41\%.
+\end{abstract}
+
+\section{Question and design rules}
+A clock is scored here by its count $\NT$ and by the share of the counting ceiling it uses, $s=4\pi(\NT-F_0)^2/\Sigma$. Earlier searches over 304{,}964 small Markov networks found $s\le0.60$, and adversarial climbs $s\le0.68$~\cite{Sulaiman2026tt}. The sharp form is known to fail at equilibrium, where a four-state detailed-balance network reaches $1.20$ against $F_0$~\cite{Sulaiman2026cp}. The square-root price itself holds in the Gaussian class. For a renewal clock with precision $R=\mu^2/\mathrm{var}$ per tick, the count after $n$ ticks is $\NT\simeq F_0+\sqrt{nR/2\pi}$, and the classical bound $R\le\sigma/2$ per tick of cost $\sigma$~\cite{BaratoSeifert2016} gives the ceiling. The theory's laws suggest four design rules:
+(1)~\emph{pay only at the escapement}, so that the noise per tick is not set by the entropy per tick;
+(2)~\emph{spend the right amount per tick}: with $n=\Sigma/\sigma$, maximise $R(\sigma)/\sigma$;
+(3)~\emph{read the whole state} (a vernier inside the tick);
+(4)~\emph{combine currencies}, one part good at short and one at long times.
+Rule~1 is the principle behind pendulum clocks~\cite{Pietzonka2022} and quantum ring clocks~\cite{Meier2025,Woods2022,Erker2017}. The optimal estimator that sums expected waiting times of observed states~\cite{Prech2025} is rule~3. The new part here is the scoring by $\NT$, the budget rule~2, and the registered tests.
+
+\section{Models and exact method}
+\textbf{Coherent escapement.} One excitation on a chain of $d$ sites, $H=\sum_kJ_k(|k\rangle\langle k{+}1|+\mathrm{h.c.})$. The ring is closed only by a dissipative link: a forward tick $\sqrt\gamma\,|1\rangle\langle d|$ adds one to the counter $K$, and a backward tick $\sqrt{\gamma e^{-\sigma}}\,|d\rangle\langle1|$ subtracts one (local detailed balance, $\sigma$ nats per net tick). Optional dephasing $\kappa$ acts on every site. \textbf{Classical ring}: $d$ states, forward rate 1 and backward $e^{-\sigma/d}$ on every link, so that $R=d\tanh(\sigma/2d)$.
+
+After every tick the clock is in a known pure state, so the process is semi-Markov with two reset types. The joint law of $(K,\text{site})$ at every time is computed exactly by a damped FFT in time and a DFT over the counting field. Probability is conserved to $2\times10^{-9}$, halving the time step moves $\NT$ by $2\times10^{-5}$, and the classical results agree with the exact ring formula. Asymptotic precision comes from Markov-renewal large deviations (the root of $\rho(F(s)\,\mathrm{diag}(e^{\chi},e^{-\chi}))=1$). Entropy is $\Sigma=\sigma E[K]$ plus the Shannon entropy of $(K,\text{site})$, which overstates the system entropy and so makes the test harder. Dephasing is charged zero, which favours the quantum clock.
+
+\textbf{Couplings.} Registered: Krawtchouk $J_k=\tfrac12\sqrt{k(d-k)}$ (perfect state transfer) and uniform $J_k=\tfrac12$. Amendment A1 was made from tick moments only, before any count was computed. It added a tuned family: the first three and last four links free, the bulk through five knots, optimised for $R$ at $\sigma=12$.
+
+\section{Results}
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/bc1_ceiling.png}
+\caption{Left: count against ticks for the tuned ring (blue), its full-state reading (green), the law $F_0+\sqrt{nR/2\pi}$ and the classical ceiling for the entropy actually produced (dashed); the perfect-transfer ring in orange. Right: share of the ceiling after 200 ticks.}\label{fig:ceiling}
+\end{figure}
+\begin{table}[t]\centering\small
+\begin{tabular}{llll}\toprule
+ & Prediction & Registered couplings & Tuned (A1)\\\midrule
+H1 & share $\ge2$; classical $\le1$ & fails (0.10) & \textbf{works} (12.3; classical 0.83)\\
+H2 & $R\propto d^a$, $0.7\le a\le1.6$ & fails ($R$ falls with $d$) & descriptive, $a=1.33$\\
+H3 & interior best $\sigma^*$, not falling with $d$ & fails & \textbf{works} ($\sigma^*=8,8,11$)\\
+H4 & share falls with dephasing, $<1$ at $\kappa=3$ & fails (rises) & \textbf{works}\\
+H5 & full reading $\ge3\times$ early, $<1.3\times$ late & fails (1.57) & fails (1.96; late 1.05)\\
+H6 & exponents $\ge0.8$ early, 0.4--0.6 late & fails & fails narrowly (0.79; late 0.52)\\
+H7 & uniform worse than Krawtchouk & fails (0.10 vs $4.5\times10^{-6}$) & --\\
+D1 & steered OCXO+Cs beats both, forecast $\pm25\%$ & fails (0.86$\times$; 41\%) & \\
+D2 & steered OCXO+GPS beats both & \textbf{works} (1.75$\times$) & \\
+D3 & exponents 0.8--1.1 (WPM), 0.35--0.65 (WFM) & partial (WPM only) & \\
+D4 & steering raises instants per nat & fails (0.45 vs 0.64) & \\\bottomrule
+\end{tabular}
+\caption{Registered verdicts.}\label{tab:v}
+\end{table}
+
+\textbf{Breaking the ceiling.} With $d=16$ and $\sigma=6$, the tuned ring holds $\NT=34.90$ after 200 ticks for $\Sigma=1161$ nats, where the ceiling allows $10.75$ (Fig.~\ref{fig:ceiling}). A classical clock would need about $4\pi\NT^2\approx15{,}300$ nats for this count~\cite{Sulaiman2026q}, 13 times more. The classical ring uses 0.83 of the ceiling expression, below it, which is not evidence for the sharp form (its $\Sigma$, from a fresh start and with the Shannon term, is not directly comparable with the steady-start shares of~\cite{Sulaiman2026tt}). The coherent clock's excess, 24 instants, is far beyond the equilibrium failures of the sharp form. The registered Krawtchouk ring uses 0.10. Its eigenstates have binomially small weight on the tick site, so part of the excitation stays dark for a long time, and the dark tail worsens with size: $R=0.57,\,0.042,\,4.5\times10^{-6},\,3\times10^{-13}$ at $d=8,16,32,64$. Uniform couplings reflect the excitation at the tick link ($R=0.49$ to $0.048$). Tuned couplings rise slowly from the start and sharply towards the tick link, which impedance-matches the arrival. They give $R=35,\,91,\,154,\,222$ for $d=8,16,24,32$, close to $d^{4/3}$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/bc1_budget.png}
+\caption{Left: count for a budget of 2000 nats against entropy per tick (law with exact $R$); classical rings (squares) sit on the ceiling at best. Right: share of the ceiling against dephasing rate ($d=16$, $\sigma=6$).}\label{fig:budget}
+\end{figure}
+
+\textbf{How much to spend per tick.} At a fixed budget, the classical count is largest for the cheapest ticks, since $R/\sigma\le\tfrac12$ is approached as $\sigma/d\to0$. The coherent count peaks at $\sigma^*=8,8,11$ nats for $d=8,16,32$ (Fig.~\ref{fig:budget}). Below $\sigma^*$, backward ticks spoil precision; above it, precision has saturated at its size limit and extra entropy only buys fewer ticks. Below about 3 nats per tick the coherent clock is no better than a classical one.
+
+\textbf{Coherence is the resource.} Dephasing at $\kappa=0.01$ cuts the share from 12.3 to 1.4, at $0.03$ to 0.69, and it levels off at 0.43. The badly designed Krawtchouk ring \emph{improves} with dephasing, from 0.10 to 0.35, because dephasing frees its dark states.
+
+\textbf{Vernier and the two laws.} Reading the excitation's position doubles the count over the first five ticks (7.85 against 4.00; 3$\times$ was registered) and adds only 5\% after 300 ticks. The counter grows with exponent 0.79--0.82 at first (record-like, 0.8 registered) and 0.52--0.54 after $n>3R$; at 800 ticks it is within 1\% of $F_0+\sqrt{nR/2\pi}$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/bc1_data.png}
+\caption{Left: count against horizon for three clocks measured against a hydrogen maser (AllanTools records). Right: counts over 2400\,s on second halves, alone and steered.}\label{fig:data}
+\end{figure}
+
+\textbf{Real clock noise.} The data are the AllanTools test records~\cite{AllanTools}: an HP 5071A caesium beam 1\,PPS, a GPS receiver 1\,PPS and a 10\,MHz OCXO, all measured against an H-maser. A steered clock is a complementary first-order filter of two independent error records. Its time constant was fixed in advance at the Allan-deviation crossing on the first halves, and the test ran on the second halves (Fig.~\ref{fig:data}). GPS-steered quartz holds 1.75 times the better part. Caesium-steered quartz holds 0.86 of the caesium alone: this caesium record is limited by white phase noise of the 1\,PPS measurement up to $\sim$500\,s, so mixing in the quartz only adds its flicker. Under white phase noise the count grows almost linearly with horizon (exponent 0.86--1.00 caesium, 0.89--0.94 GPS), as the record law says. No record had a clean white-frequency window, so the square-root half of D3 is untested. Under flicker the OCXO's count saturates (exponent about 0.1).
+
+\section{Conclusion}
+The theory's square-root counting price is a law of classical counters, and its design rule (dissipation only at the escapement, entropy per tick set by the budget rule) gives a clock that beats it twelve-fold in exact computation. The rule says where to look; it does not give the couplings. The two registered choices failed badly, and only numerically tuned couplings, as in~\cite{Meier2025}, work. Everything here is simulation and existing noise records. An experimental test would need a coherent ring with dephasing below about 1\% of its hopping rate, as in the superconducting proposal of~\cite{Meier2025}.
+
+\textbf{Data and code.} \url{https://github.com/nihalunfc/nprime}: \texttt{docs/research/BETTER\_CLOCK\_PREREG.md}, \texttt{BETTER\_CLOCK.md}, \texttt{nprime/better\_clock*.py}, \texttt{docs/results/BC1\_*.json}.
+
+\begin{thebibliography}{99}\small
+\bibitem{Sulaiman2026q} N.~V.~Sulaiman, \emph{How much time is there?}, Zenodo, doi:10.5281/zenodo.24982418 (2026).
+\bibitem{Sulaiman2026tt} N.~V.~Sulaiman, \emph{Thirteen ways to test a theory of time and entropy}, draft (2026), \url{https://nihalsulaiman.com/n-prime/time-tests/}.
+\bibitem{Sulaiman2026cp} N.~V.~Sulaiman, \emph{The sharp counting ceiling}, draft v1.1 (2026), \url{https://nihalsulaiman.com/n-prime/counting-ceiling/}.
+\bibitem{MontiTenWolde2016} M.~Monti and P.~R.~ten Wolde, Phys.\ Biol.\ \textbf{13}, 035005 (2016).
+\bibitem{Monti2018} M.~Monti, D.~K.~Lubensky and P.~R.~ten Wolde, Phys.\ Rev.\ Lett.\ \textbf{121}, 078101 (2018).
+\bibitem{BaratoSeifert2016} A.~C.~Barato and U.~Seifert, Phys.\ Rev.\ X \textbf{6}, 041053 (2016).
+\bibitem{Erker2017} P.~Erker \emph{et al.}, Phys.\ Rev.\ X \textbf{7}, 031022 (2017).
+\bibitem{Pearson2021} A.~N.~Pearson \emph{et al.}, Phys.\ Rev.\ X \textbf{11}, 021029 (2021).
+\bibitem{Pietzonka2022} P.~Pietzonka, Phys.\ Rev.\ Lett.\ \textbf{128}, 130606 (2022).
+\bibitem{Woods2022} M.~P.~Woods, R.~Silva, G.~P\"utz, S.~Stupar and R.~Renner, PRX Quantum \textbf{3}, 010319 (2022).
+\bibitem{Meier2025} F.~Meier, Y.~Minoguchi, S.~Sundelin, T.~J.~G.~Apollaro, P.~Erker, S.~Gasparinetti and M.~Huber, Nat.\ Phys.\ (2025), doi:10.1038/s41567-025-02929-2.
+\bibitem{Prech2025} K.~Prech \emph{et al.}, Phys.\ Rev.\ X (2025), doi:10.1103/rpls-mp8z.
+\bibitem{AllanTools} A.~Wallin \emph{et al.}, AllanTools, \url{https://github.com/aewallin/allantools} (test data, commit cb1db07).
+\end{thebibliography}
+\end{document}
