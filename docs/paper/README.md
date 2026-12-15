@@ -17,3 +17,6 @@ These carry the results put forward. Each states what is proved, what is compute
 Every other folder here is a working paper: the record of a computation or a test, kept with its code and
 data. They have had internal checks only (`docs/reviews`), not peer review. Failed and inconclusive tests
 are collected in the negative-results register. New small results go into existing notes, not new papers.
+
+The six brain studies are summarised in one methods paper, `brain-methods` (estimator faults and an
+inconclusive verdict); `time-dissipation`, `time-graded` and `sleep-emergence` are its study records.
