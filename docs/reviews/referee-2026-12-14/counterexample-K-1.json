@@ -1,0 +1,60 @@
+{
+ "kind": "counter",
+ "rates": [
+  [
+   0.0,
+   20.315214040355514,
+   148.4131591025766,
+   59.748457419765636
+  ],
+  [
+   41.96905143357785,
+   0.0,
+   148.4131591025766,
+   40.88877705148712
+  ],
+  [
+   18.23470017515454,
+   8.826547762373206,
+   0.0,
+   0.0015891521333046776
+  ],
+  [
+   148.4131591025766,
+   49.16341954932805,
+   0.03212809462841929,
+   0.0
+  ]
+ ],
+ "currents": [
+  [
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   1,
+   -1
+  ],
+  [
+   0,
+   -1,
+   0,
+   -1
+  ],
+  [
+   -1,
+   1,
+   1,
+   0
+  ]
+ ],
+ "T": 2,
+ "readout": "K",
+ "start": "steady",
+ "note": "Same network as counterexample-xK-1 at T = 2, readout K ALONE: N_T >= 1.146852 (cell-index MI lower bound, M=4096; certified upper bound 1.15943); dense expm midpoint M=3200: 1.1468514. Sigma = 0. F0 = 1.14218. Refutes C2' for readout K. (state,K) at T=2: 1.15357.",
+ "found_by": "study CP (Prove the sharp counting ceiling), 2026-12-14"
+}

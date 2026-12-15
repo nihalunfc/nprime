@@ -1,6 +1,6 @@
 # How much time is there? (study Q1, flagship paper)
 
-Nihal Vellaramkallingal Sulaiman. LaTeX source: `main.tex` (long version with supplement) and `short.tex` (4-page letter, revtex4-2), pdflatex, inline bibliographies. Current version: draft v1.5 (v1.0 first draft; v1.1 after the two-pass review in `docs/reviews/2026-12-08-quantity-of-time.md`; v1.2 added the second law; v1.3 added the onset supplement; v1.4 combined all the sections below; v1.5 is the final combined draft in one narrative, with the quantum-square, quantum-records, relativity and predictions sections, checked twice in `docs/reviews/2026-12-08-quantity-of-time-v15.md`).
+Nihal Vellaramkallingal Sulaiman. LaTeX source: `main.tex` (long version with supplement) and `short.tex` (4-page letter, revtex4-2), pdflatex, inline bibliographies. Current version: draft v1.7 (v1.0 first draft; v1.1 after the two-pass review in `docs/reviews/2026-12-08-quantity-of-time.md`; v1.2 added the second law; v1.3 added the onset supplement; v1.4 combined all the sections below; v1.5 is the final combined draft in one narrative, with the quantum-square, quantum-records, relativity and predictions sections, checked twice in `docs/reviews/2026-12-08-quantity-of-time-v15.md`; v1.6 added the two currencies section and prior-work citations; v1.7 follows the hostile referee pass in `docs/reviews/2026-12-14-referee-flagship-dead.md`: the sharp every-length ceiling is withdrawn as refuted, and the uniqueness theorem and event ceiling are added).
 
 Core study: `numbers.tex`, `table.tex` and `figs/fig1-4` come from
 

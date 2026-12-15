@@ -1,0 +1,60 @@
+{
+ "kind": "counter",
+ "rates": [
+  [
+   0.0,
+   20.315214040355514,
+   148.4131591025766,
+   59.748457419765636
+  ],
+  [
+   41.96905143357785,
+   0.0,
+   148.4131591025766,
+   40.88877705148712
+  ],
+  [
+   18.23470017515454,
+   8.826547762373206,
+   0.0,
+   0.0015891521333046776
+  ],
+  [
+   148.4131591025766,
+   49.16341954932805,
+   0.03212809462841929,
+   0.0
+  ]
+ ],
+ "currents": [
+  [
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   1,
+   -1
+  ],
+  [
+   0,
+   -1,
+   0,
+   -1
+  ],
+  [
+   -1,
+   1,
+   1,
+   0
+  ]
+ ],
+ "T": 1,
+ "readout": "xK",
+ "start": "steady",
+ "note": "Equilibrium (detailed balance) counterexample to C2' with readout (state,K). N_T >= 1.149683 (cell-index MI lower bound, M=2048); dense expm midpoint M=3200: 1.1496836; readout K alone: 1.1396847; Sigma = 0 (6e-29 numerical). F0 = 1.14218.",
+ "found_by": "study CP (Prove the sharp counting ceiling), 2026-12-14"
+}

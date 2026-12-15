@@ -50,7 +50,7 @@ Time is paid for in two different kinds of entropy production.
 |---|---|---|
 | C1 | **Relaxation price** (corollary of known facts: `I = min_q mean D(p_t‖q)`, the H-theorem, and the non-adiabatic entropy of Esposito–Van den Broeck 2010; the reading is new). For a bounded Markov readout, `ln N_T ≤ mean_t D(p_t ‖ π) ≤ D(p_0 ‖ π)`, which is the non-adiabatic (excess) entropy still to be produced. Under detailed balance it is `(F − F_eq)/k_B T`. Housekeeping entropy production (cycles, rhythms, steady currents) does not enter. | **Lean** (`EntropyTime.lnNT_le_initial`, discrete time); 0 violations in 600 random relaxations (S3) |
 | C2 | **Counting price.** For a current `K_t` of a Markov jump process, `N_T = sqrt(J²T/4πD)(1+o(1)) ≤ sqrt(Σ/4π)` | proven (asymptotic; TUR, KUR) |
-| C2′ | **Sharp form at every length**: `N_T ≤ F0 + sqrt(Σ/4π)` with `F0 = 1.14218`, steady start | conjectural, survived S1. No violation in 24 rings, 160 random 3–5-state networks and 12 adversarial climbs, with readout `K` or `(state, K)`. The bound is tight only as `Σ → 0` (an unbiased counter at T = 320: 1.1413 against 1.1422). With `Σ ≥ 1, 5, 20` forced, the smallest margins were 0.29, 0.59 and 0.71. The largest share of the ceiling used, `4π(N_T − F0)²/Σ`, was 0.68. **Study TT (registered grid):** 0 violations in 304,964 Markov cases (smallest margin 0.0007, an equilibrium counter; largest share 0.45), 200 adversarial climbs (share up to 0.60) and 400 non-steady starts; 0 violations in 1,108 Lindblad/XXZ quantum cases. Tested, not proven |
+| C2′ | **Sharp form at every length**: `N_T ≤ F0 + sqrt(Σ/4π)` with `F0 = 1.14218`, steady start | **REFUTED for both readouts** (study CP, 14 Dec 2026). One equilibrium network (4 states, detailed balance, Σ = 0, rates 0.0016–148) gives `N_T ≥ 1.14968` with readout (state, K) at T = 1 and `N_T ≥ 1.14685` with K alone at T = 2 (rigorous cell-index lower bounds; dense expm; challenge checker; reproduced independently in the referee pass). Best known excess (rates up to e^8): (state, K) ≥ 1.1996, K ≥ 1.1815; the excess grows with the spread of time scales. Cause: intermittency (non-Gaussian law); a Gaussian with the same variance profile gives 1.1398 < F0. The earlier searches (S1, TT grid of 304,964 cases) did not reach such heterogeneous rates at short times. **Survives:** C2 (asymptotic, TUR); the sharp form for Gaussian drift–diffusion counters, `F0 + sqrt(Pe/4π)` with `Pe ≤ Σ`; a frozen-speed (scale-mixture) counter never beats F0; no violation in a certified sweep of 8,750 two-state two-channel networks. **Proven at every length instead:** the event ceiling `N_T ≤ N_Poi(Γ_max T)` (study AX). **Open:** a universal `F*` with `N_T ≤ F* + sqrt(Σ/4π)`; whether any universal `F*` exists is open (C2*), `F* ≥ 1.1996` |
 | C2″ | The ceiling covers overdamped jump processes only. A resonator with quality factor `Q` beats it by `2Q` (`2Q/√F` with amplifier noise) | proven (P6, identity Lean); caesium and GNSS clocks above the ceiling, as P6 says (measured) |
 | C2‴ | The laws need **full-state** entropy production. Visible-only readouts gave 9 violations in 600; for a hidden counter, visible `Σ` gave 15/90 violations (share up to 2.6) and true `Σ` gave 0/90. Memory exponents 0.211/0.334/0.493 against predicted 0.231/0.375/0.5 | numerical (TT) |
 | C2q | **Coherence buys more instants per nat.** Quantum coherence reaches a ceiling share of 0.39–0.53 per nat, against at most 0.08 classically (registered H2b failed) | numerical, new (TT) |
@@ -85,8 +85,8 @@ large, buys instants only if a counter integrates it (square root) or records ar
 
 **Timing-error floor** (study NR1, `TIME_ROUTES.md`): for `t` uniform on `M` grid points and any
 estimator of the moment, `N_T ≥ T/sqrt(2πe(MSE + Δ²/12))` (proven). With C1 this gives a proven floor
-on timing error for any relaxing system, `RMSE ≳ T e^{−D(p₀‖π)}/sqrt(2πe)`; with C2′ a conjectural one
-for counters. Any decoder on data certifies a lower bound on `N_T` (counters: 0.855 of the exact count).
+on timing error for any relaxing system, `RMSE ≳ T e^{−D(p₀‖π)}/sqrt(2πe)`; for counters the long-run form follows from C2 (C2′, the every-length form, is refuted).
+Any decoder on data certifies a lower bound on `N_T` (counters: 0.855 of the exact count).
 
 ## 6. Primes, quantum clocks, emergence
 
@@ -145,7 +145,7 @@ reliable fast (64 Hz) estimator moves **against** the count, −0.077 [−0.112,
 | Falsifier | Status |
 |---|---|
 | A bounded classical readout with `ln N_T > D(p_0 ‖ π)` | impossible (Lean C1); a violation in data means the readout was not bounded or Markov |
-| An overdamped jump-process counter with `N_T > F0 + sqrt(Σ/4π)` | none in S1 search (random + adversarial); open conjecture |
+| An overdamped jump-process counter with `N_T > F0 + sqrt(Σ/4π)` | **found** (study CP, 14 Dec 2026): equilibrium 4-state network, `N_T = 1.1497` at Σ = 0; C2′ refuted, universal `F*` open |
 | 90 % arrow accuracy with less than 1.758 nats | impossible (Roldán et al. 2015; Lean R1) |
 | A thermally limited linear resonator off `2Q/√F` | passed (PC1 H6, H7) |
 | Prime clock outside registered band at 1e15, 1e16, 1e18 | both forecasts hit at 4e18 (0.693158, Oliveira e Silva table); 1e15–1e18 gap histograms a limit (source host blocked) |
