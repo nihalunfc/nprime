@@ -56,3 +56,13 @@ def test_blockrad_matches_brute_force():
     brute = sorted((a, b) for ns in sig.values() for i, a in enumerate(ns) for b in ns[i + 1:] if b >= a + k)
     got = sorted((a, b) for a, b, _ in blockrad.search(N, k)["hits"])
     assert got == brute
+
+
+def test_grimm_finds_smooth_members_high_up_and_refuses_overflow():
+    # gaps with two competing members, near 1e15 and 1e16 (from Goymer's census, doi 10.5281/zenodo.24638529)
+    import pytest
+    for p in (1000000244318407, 9999961026739969):
+        r = grimm.verify(p, p + 1)
+        assert r["runs"] == 1 and r["runs_needing_matching"] == 1 and r["failures"] == 0
+    with pytest.raises(ValueError):
+        grimm.verify(10**19, 10**19 + 1)

@@ -155,7 +155,7 @@ All papers are open-access preprints on Zenodo (CC BY 4.0), author Nihal Vellara
 - [Testing the Mersenne and Fermat prime heuristics](docs/paper/mersenne-fermat/) (v1.3). DOI: [10.5281/zenodo.24982385](https://doi.org/10.5281/zenodo.24982385)
 - [The Yang–Mills mass gap on small lattices](docs/paper/yang-mills/) (v1.2). DOI: [10.5281/zenodo.24982432](https://doi.org/10.5281/zenodo.24982432)
 - [Einstein's constant, Boltzmann's entropy and the cosmic horizon](docs/paper/cosmology/) (v2.1). DOI: [10.5281/zenodo.24982319](https://doi.org/10.5281/zenodo.24982319)
-- [Four Erdős problems by exhaustive computation](docs/paper/erdos/) (v1.3). DOI: [10.5281/zenodo.24982333](https://doi.org/10.5281/zenodo.24982333)
+- [Four Erdős problems by exhaustive computation](docs/paper/erdos/) (v1.4; the DOI holds v1.3). DOI: [10.5281/zenodo.24982333](https://doi.org/10.5281/zenodo.24982333)
 - [Lehmer's totient problem](docs/paper/lehmer/) (v1.2). DOI: [10.5281/zenodo.24982370](https://doi.org/10.5281/zenodo.24982370)
 - [Differences of perfect powers in data](docs/paper/pillai/) (v1.3). DOI: [10.5281/zenodo.24982412](https://doi.org/10.5281/zenodo.24982412)
 - [How far is Legendre's conjecture from failing? Three independent routes](docs/paper/legendre/) (v1.2). DOI: [10.5281/zenodo.24982368](https://doi.org/10.5281/zenodo.24982368)

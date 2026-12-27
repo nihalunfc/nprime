@@ -20,13 +20,13 @@
 
 \title{Four Erd\H{o}s problems by exhaustive computation:\\ Grimm's conjecture past $10^{12}$, prime powers inside prime gaps,\\ and coincidences of block least common multiples}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\\\small \url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (v1.3)}
+\date{December 2026 \quad (v1.4)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We report exhaustive computations on four open problems from the Erd\H{o}s problems database that a finite search can falsify, together with the elementary arguments that make the searches complete. \emph{Problem~375 (Grimm's conjecture).} Every run of consecutive composites has distinct prime divisors for all $n<2.5\times10^{10}$ (an independent replication of the published bound) and for all $n\in[10^{12},\GrimmHi)$, a range not previously checked; we report how rarely a run needs any choice at all ($\GrimmMatchHi$ runs out of $\GrimmRunsHi$ above $10^{12}$). \emph{Problem~458} asks whether $\mathrm{lcm}(1,\dots,p_{k+1}-1)<p_k\,\mathrm{lcm}(1,\dots,p_k)$. We show it is equivalent to $J_k<p_k$, where $J_k$ is the product of the bases of the prime powers inside the gap $(p_k,p_{k+1})$, prove an exponent-budget lemma (when $p_{k+1}-p_k<2\sqrt{p_k}$ a failure needs at least three prime powers with pairwise coprime exponents in one gap), and verify the inequality for every $p_{k+1}\le4\times10^{18}$ unconditionally and up to $10^{24}$ assuming no prime gap contains two prime squares (a consequence of Legendre's conjecture). Along the way we find that \emph{no prime gap with $32771<p_k$ and $p_{k+1}\le4\times10^{18}$ contains more than one prime power}, so in that range the lcm grows across a gap by at most $\sqrt{p_{k+1}}$. The five gaps that do hold two prime powers are solutions of classical exponential equations; the last, $(32749,32771)\ni181^2,2^{15}$, is the largest solution of the Ramanujan--Nagell equation $2^n-7=x^2$. \emph{Problem~677.} We list every coincidence $M(n,k)=M(m,l)$ of least common multiples of disjoint blocks with $k,l\ge2$ and value at most $10^{21}$: besides Erd\H{o}s's $210$ and $420$ there are exactly two more, $\mathrm{lcm}(9,\dots,12)=44\cdot45=1980$ and $\mathrm{lcm}(154,155,156)=1364\cdot1365=1861860$, and no coincidence with $k=l$. For Erd\H{o}s's stronger form (blocks whose products have the same prime factors) we give the complete lists up to $10^8$ for $k=3,\dots,6$: 16, 5, 2 and 0 pairs. \emph{Problem~850 (Erd\H{o}s--Woods).} A complete pair search reproduces exactly the known two-term solutions with $y\le\WoodsPairsN$ and finds no three-term solution with $y\le\WoodsTripN$. No problem is solved here; every claim is either a proof of a stated lemma or a statement about a finite range, and we say which of our ranges extend earlier work and which only replicate it.
+We report exhaustive computations on four open problems from the Erd\H{o}s problems database that a finite search can falsify, together with the elementary arguments that make the searches complete. \emph{Problem~375 (Grimm's conjecture).} Every run of consecutive composites has distinct prime divisors for all $n<2.5\times10^{10}$ (an independent replication of the published bound) and for all $n\in[10^{12},\GrimmHi)$, an independent replication inside the range of Goymer's 2026 census of every prime gap through $10^{16}$; we report how rarely a run needs any choice at all ($\GrimmMatchHi$ runs out of $\GrimmRunsHi$ above $10^{12}$). \emph{Problem~458} asks whether $\mathrm{lcm}(1,\dots,p_{k+1}-1)<p_k\,\mathrm{lcm}(1,\dots,p_k)$. We show it is equivalent to $J_k<p_k$, where $J_k$ is the product of the bases of the prime powers inside the gap $(p_k,p_{k+1})$, prove an exponent-budget lemma (when $p_{k+1}-p_k<2\sqrt{p_k}$ a failure needs at least three prime powers with pairwise coprime exponents in one gap), and verify the inequality for every $p_{k+1}\le4\times10^{18}$ unconditionally and up to $10^{24}$ assuming no prime gap contains two prime squares (a consequence of Legendre's conjecture). Along the way we find that \emph{no prime gap with $32771<p_k$ and $p_{k+1}\le4\times10^{18}$ contains more than one prime power}, so in that range the lcm grows across a gap by at most $\sqrt{p_{k+1}}$. The five gaps that do hold two prime powers are solutions of classical exponential equations; the last, $(32749,32771)\ni181^2,2^{15}$, is the largest solution of the Ramanujan--Nagell equation $2^n-7=x^2$. \emph{Problem~677.} We list every coincidence $M(n,k)=M(m,l)$ of least common multiples of disjoint blocks with $k,l\ge2$ and value at most $10^{21}$: besides Erd\H{o}s's $210$ and $420$ there are exactly two more, $\mathrm{lcm}(9,\dots,12)=44\cdot45=1980$ and $\mathrm{lcm}(154,155,156)=1364\cdot1365=1861860$, and no coincidence with $k=l$. For Erd\H{o}s's stronger form (blocks whose products have the same prime factors) we give the complete lists up to $10^8$ for $k=3,\dots,6$: 16, 5, 2 and 0 pairs. \emph{Problem~850 (Erd\H{o}s--Woods).} A complete pair search reproduces exactly the known two-term solutions with $y\le\WoodsPairsN$ and finds no three-term solution with $y\le\WoodsTripN$. No problem is solved here; every claim is either a proof of a stated lemma or a statement about a finite range, and we say which of our ranges extend earlier work and which only replicate it.
 \end{abstract}
 
 \section{Introduction}
@@ -36,7 +36,7 @@ The database at \url{https://www.erdosproblems.com} and its community mirror~\ci
 \begin{table}[h]\centering\small
 \resizebox{\linewidth}{!}{\begin{tabular}{@{}llll@{}}\toprule
 Problem & Status (database) & Prior computation found & This paper\\\midrule
-375 Grimm & falsifiable & $n<1.9\times10^{10}$~\citep{LaishramShorey2006}; $n<10^{12}$ (2026, unrefereed)~\citep{Brock2026} & $[1,2.5\cdot10^{10}]$, $[10^{12},\GrimmHiShort)$\\
+375 Grimm & falsifiable & $n<1.9\times10^{10}$~\citep{LaishramShorey2006}; $n<10^{12}$, $10^{13}$, $10^{16}$ (2026, unrefereed)~\citep{Brock2026,Shimizu2026,Goymer2026} & $[1,2.5\cdot10^{10}]$, $[10^{12},\GrimmHiShort)$ (replication)\\
 458 lcm jumps & falsifiable & conditional claim to $10^{20}$ (2026 write-up)~\citep{EPaDay458} & $\le4\cdot10^{18}$; cond.\ $\le10^{24}$\\
 677 block lcms & falsifiable & small $k$ closed (2026 forum)~\citep{EPaDay677} & all values $\le10^{21}$\\
 850 Erd\H{o}s--Woods & verifiable & triples to $4.6\times10^{11}$ (2026)~\citep{Wilder2026} & pairs $\le\WoodsPairsShort$, triples $\le\WoodsTripN$ (replication)\\\bottomrule
@@ -55,8 +55,10 @@ All code is in the open repository \texttt{nihalunfc/nprime} (module \texttt{npr
 \paragraph{Implementation.} A segmented sieve marks primes; a logarithmic sieve over primes $\le2048$ (above every gap below $4\times10^{18}$) flags candidates for smoothness with a threshold that can only over-flag, and flagged numbers are factored exactly. The float sieve therefore never decides the answer. On $[1,3\times10^5)$ the counts of runs and of $k$-smooth members agree with a brute-force check using \texttt{sympy}; on $[1,10^9)$ the number of runs equals $\pi(10^9)=50{,}847{,}534$.
 
 \begin{theorem}[computation]
-Grimm's conjecture holds for every $n<2.5\times10^{10}$ and every $n\in[10^{12},\GrimmHi)$. Together with the 2026 run to $10^{12}$~\citep{Brock2026}, which is unrefereed and which we replicate only on $[1,2.5\times10^{10}]$, it would hold for all $n<\GrimmHi$; the gap $[2.5\times10^{10},10^{12})$ rests on that run alone.
+Grimm's conjecture holds for every $n<2.5\times10^{10}$ and every $n\in[10^{12},\GrimmHi)$. Both ranges lie inside the census of all prime gaps through $10^{16}$ by Goymer~\citep{Goymer2026} (29 November 2026, unrefereed, with public certificates), so they are independent replications of part of it by a separately written program, not an extension of the known range; a run to $10^{13}$ by Shimizu~\citep{Shimizu2026} (1 October 2026, unrefereed) covers them as well. The stretch $[2.5\times10^{10},10^{12})$, which we did not run, is covered by the census and by an earlier 2026 run~\citep{Brock2026}.
 \end{theorem}
+
+\paragraph{Comparison with the census.} The census archives every prime gap in which at least two members compete, which is our count of runs needing a real matching. The two agree exactly in each of the 74 blocks of $2.5\times10^{10}$ integers that make up $[10^{12},\GrimmHi)$ (\GrimmMatchHi{} in total), and on $[1,2.5\times10^{10})$ our $62{,}237$ is the census's $62{,}236$ plus the run $\{8,9,10\}$, which the census leaves out by convention. We also rechecked all $1{,}162{,}195$ archived certificates with our own code (both primes, every member of the gap, every factor, and distinctness of the assigned primes) and found no error. This confirms the certificates; that no gap above our ranges was missed rests on the census's own computation.
 
 \begin{table}[h]\centering\small
 \begin{tabular}{@{}lrr@{}}\toprule
@@ -174,7 +176,7 @@ The three-term range replicates, and stays below, the 2026 search of Wilder~\cit
 
 We record the approaches that produced no new result, since they bound what this kind of search can do.
 \begin{itemize}
-\item \emph{Grimm below $10^{12}$} and \emph{Erd\H{o}s--Woods triples} were already covered by 2026 computations~\citep{Brock2026,Wilder2026}; our runs there are replications only.
+\item \emph{Grimm} (through $10^{16}$) and \emph{Erd\H{o}s--Woods triples} were already covered by 2026 computations~\citep{Brock2026,Goymer2026,Wilder2026}; our runs there are replications only.
 \item \emph{Problem 647} ($\max_{m<n}(m+\tau(m))\le n+2$ for some $n>24$) has a 2026 kernel-checked exclusion certificate and an extensive forum record; we did not find a range we could extend in the time available.
 \item \emph{Problem 779} (a prime $p_n<p<P$ with $P+p$ prime, $P$ the primorial) was verified by Deaconescu for $n\le1000$; each further $n$ needs hundreds of probable-prime tests on numbers of several thousand digits, too slow to extend meaningfully here.
 \item For Problem~458 the squares part of the scan (part A) cannot be pushed far past $10^{12}$ by brute force, and nothing short of Legendre-type gap bounds removes the two-squares case; the unconditional range is set by the prime-gap verification to $4\times10^{18}$, not by our computation.
@@ -182,7 +184,7 @@ We record the approaches that produced no new result, since they bound what this
 
 \section{Reproducibility}
 
-\texttt{nprime.erdos.grimm}, \texttt{lcmgap}, \texttt{lcmblocks}, \texttt{woods} and \texttt{figs}; tests in \texttt{tests/test\_erdos.py}; all numbers in \texttt{docs/results/erdos.json}. Hardware: one 4-core cloud container. Grimm runs at about $2\times10^8$ integers per second near $10^{12}$.
+\texttt{nprime.erdos.grimm}, \texttt{census\_check}, \texttt{lcmgap}, \texttt{lcmblocks}, \texttt{woods} and \texttt{figs}; tests in \texttt{tests/test\_erdos.py}; all numbers in \texttt{docs/results/erdos.json}. Hardware: one 4-core cloud container. Grimm runs at about $2\times10^8$ integers per second near $10^{12}$.
 
 \bibliographystyle{plainnat}
 \paragraph{Verification.} This paper was checked in two independent verification passes, which reran the computations and reproduced its numbers; the record is \url{https://github.com/nihalunfc/nprime/blob/main/docs/reviews/2026-12-07-group-b.md} (summary at \url{https://nihalsulaiman.com/n-prime/verification-b/}).
@@ -200,6 +202,7 @@ Computations, analysis and the preparation of this manuscript were assisted by C
 \bibitem[EPaDay(2026a)]{EPaDay458} Erd\H{o}s Problem a Day, Problem 458, \url{https://erdosproblemaday.com/problem/458} (accessed 7 December 2026).
 \bibitem[EPaDay(2026b)]{EPaDay677} Erd\H{o}s Problem a Day, Problem 677, \url{https://erdosproblemaday.com/problem/677} (accessed 7 December 2026).
 \bibitem[Firesh(2026)]{Firesh2026} firesh, \emph{jsp-000703-three-shift-radical-obstruction}, GitHub repository, 2026.
+\bibitem[Goymer(2026)]{Goymer2026} L.~Goymer, \emph{Hall structure in composite runs: a census through $10^{16}$}, preprint with certificates and code, Zenodo, 29 November 2026, \url{https://doi.org/10.5281/zenodo.24638528}.
 \bibitem[Grimm(1969)]{Grimm1969} C.~A.~Grimm, A conjecture on consecutive composite numbers, \emph{Amer.\ Math.\ Monthly} 76 (1969), 1126--1128.
 \bibitem[Guy(2004)]{Guy2004} R.~K.~Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004, Problem B35.
 \bibitem[Laishram and Murty(2013)]{LaishramMurty2013} S.~Laishram and M.~R.~Murty, Grimm's conjecture and smooth numbers, \emph{Michigan Math.\ J.} 61 (2012), 151--160; arXiv:1306.0765.
@@ -207,6 +210,7 @@ Computations, analysis and the preparation of this manuscript were assisted by C
 \bibitem[M\k{a}kowski(1968)]{Makowski1968} A.~M\k{a}kowski, On a problem of Erd\H{o}s, \emph{Enseign.\ Math.} 14 (1968), 193.
 \bibitem[Nagell(1961)]{Nagell1961} T.~Nagell, The diophantine equation $x^2+7=2^n$, \emph{Ark.\ Mat.} 4 (1961), 185--187 (first published in Norwegian, 1948).
 \bibitem[Oliveira e Silva et al.(2014)]{OliveiraESilva2014} T.~Oliveira e Silva, S.~Herzog and S.~Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$, \emph{Math.\ Comp.} 83 (2014), 2033--2060.
+\bibitem[Shimizu(2026)]{Shimizu2026} H.~Shimizu, \emph{Grimm's conjecture (Erd\H{o}s problem \#375): computational verification for all runs with closing prime below $10^{13}$}, version 1.1.0, Zenodo, 1 October 2026, \url{https://doi.org/10.5281/zenodo.23073168}.
 \bibitem[Wilder(2026)]{Wilder2026} J.~Wilder, \emph{erdos850-radical-coincidences}, GitHub repository \url{https://github.com/jaredwilder/erdos850-radical-coincidences}, 2026.
 \end{thebibliography}
 \end{document}

@@ -9,7 +9,7 @@ Nothing here solves a problem. Ranges are labelled *new* or *replication*.
 
 | # | Module | What it does | Result |
 |---|---|---|---|
-| 375 Grimm | `nprime/erdos/grimm.py` | every maximal composite run; only k-smooth members need a choice; exact bipartite matching | replication [1, 2.5e10]; new range from 1e12 (see erdos.json), 0 failures |
+| 375 Grimm | `nprime/erdos/grimm.py` | every maximal composite run; only k-smooth members need a choice; exact bipartite matching | replication on [1, 2.5e10] and [1e12, 2.85e12), 0 failures; both lie inside Shimizu's run to 1e13 (1 Oct 2026, unrefereed, doi 10.5281/zenodo.23073168) and Goymer's census through 1e16 (29 Nov 2026, unrefereed, doi 10.5281/zenodo.24638528) |
 | 458 lcm jumps | `nprime/erdos/lcmgap.py` | J_k = product of prime-power bases inside (p_k, p_{k+1}); exact gaps via gmpy2 | proof: failure needs >= 3 prime powers with pairwise coprime exponents in one gap; verified to 4e18, to 1e24 under Legendre; only 5 gaps (all below 32771) hold two prime powers |
 | 677 block lcms | `nprime/erdos/lcmblocks.py` | every M(n,k) <= V, grouped | up to 1e15: 210, 420 (Erdős) plus 1980 = M(8,4) = M(43,2) and 1861860 = M(153,3) = M(1363,2); none with k = l |
 | 850 Erdős–Woods | `nprime/erdos/woods.py` | complete pair search over y using non-squarefree y+i | pairs to 1e10 = known families only; triples none (replication of a larger 2026 search) |
