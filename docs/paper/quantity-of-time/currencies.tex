@@ -25,7 +25,7 @@ Let a clockwork be driven by a Poisson stream of events of total rate $\Gamma$, 
 \begin{equation}
 \NT\ \le\ N_{\rm Poi}(\Gamma T),\qquad N_{\rm Poi}(\lambda)=\sqrt{\lambda/2\pi}+c_\infty+o(1),\label{eq:eventceiling}
 \end{equation}
-where $N_{\rm Poi}(\lambda)$ is the count of a Poisson counter read at a uniform time in $[0,\lambda]$ and $c_\infty\approx0.361$. Every finite Markov jump process, uniformised at its largest escape rate $\Gamma_{\max}$, is such a clockwork, so $\NT\le N_{\rm Poi}(\Gamma_{\max}T)$ for every readout.
+where $N_{\rm Poi}(\lambda)$ is the count of a Poisson counter read at a uniform time in $[0,\lambda]$ and $c_\infty\approx0.361$. Every finite Markov jump process, uniformised at its largest escape rate $\Gamma_{\max}$, is such a clockwork, so $\NT\le N_{\rm Poi}(\Gamma_{\max}T)$ for every readout built from the sequence of states and jumps after uniformisation (state, currents, jump counts). A readout that also sees the jump times, such as the time since the last jump, is not covered: it can carry information about $t$ beyond $n_t$. (Draft v1.7 stated the bound for every readout; that was too strong.)
 \end{theorem}
 \begin{proof}
 $t\to n_t\to X_t$ is a Markov chain, so $I(t;X_t)\le I(t;n_t)$ by data processing. Uniformisation writes a jump process with escape rates at most $\Gamma_{\max}$ as a Poisson stream of rate $\Gamma_{\max}$ followed by a $t$-independent random walk on states.
