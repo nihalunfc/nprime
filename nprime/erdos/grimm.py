@@ -30,7 +30,7 @@ from numba import njit, prange
 B = 2048            # log-sieve bound; must exceed the largest run length
 OV = 4096           # overlap so runs that cross a segment edge are seen whole
 SEG = 1 << 20
-SCALE = 2000.0      # fixed-point log scale for the uint16 accumulator
+SCALE = 1500.0      # fixed-point log scale; the uint16 accumulator holds SCALE*log(x) up to x = 9e18
 
 
 @njit(cache=True)
@@ -186,6 +186,8 @@ def _run(A, Z, base, smallp, logp, nthreads):
 
 def verify(A: int, Z: int):
     """Check Grimm for every maximal composite run whose left prime is in [A, Z)."""
+    if SCALE * (math.log(Z + OV) + 0.1) >= 65535:
+        raise ValueError("range too high: the uint16 log accumulator would overflow and miss smooth members")
     base = _small_primes(int(math.isqrt(Z + OV)) + 1)
     smallp = _small_primes(B)
     logp = np.round(np.log(smallp.astype(np.float64)) * SCALE).astype(np.uint16)
