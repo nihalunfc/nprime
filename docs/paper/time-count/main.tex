@@ -27,13 +27,13 @@
 
 \title{How many instants can a system tell apart?\\[4pt]\large Information about time in counters, records and relaxing systems}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (draft v0.1)}
+\date{December 2026 \quad (draft v0.2, 27 December 2026)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-How well a physical system tracks a reference time can be measured by the mutual information $I(t;X_t)$ between the time and the system's state, a quantity introduced for biochemical clocks by Monti and ten Wolde. I study $\NT=e^{I(t;X_t)}$, the effective number of instants the state tells apart, for three kinds of memory. A system that relaxes to a stationary law holds $O(1)$ instants, and at most $e^{D(p_0\Vert\pi)}$. A system that counts a current holds $\sqrt{J^2T/4\pi D}\,(1+o(1))$ instants, which the thermodynamic uncertainty relation bounds by $\sqrt{\Sigma/4\pi}$ for entropy production $\Sigma$. A system that writes time-stamped records holds a number of instants proportional to the number of records. Two results are new as far as I know. First, at every history length the count of any Markov jump process is at most that of a Poisson counter running at its largest escape rate. Second, the natural every-length form of the entropy bound, $\NT\le1.142+\sqrt{\Sigma/4\pi}$, is false: a four-state network in detailed balance exceeds it. The count depends on the weight given to the reference time; I show that the bounds above hold for every weight, and that the counter law keeps its square-root form with a constant that changes by at most a factor $\sqrt{4/e}$. The paper states which steps are machine-checked and which are not.
+How well a physical system tracks a reference time can be measured by the mutual information $I(t;X_t)$ between the time and the system's state, a quantity introduced for biochemical clocks by Monti and ten Wolde. I study $\NT=e^{I(t;X_t)}$, the effective number of instants the state tells apart, for three kinds of memory. A system that relaxes to a stationary law holds $O(1)$ instants, and at most $e^{D(p_0\Vert\pi)}$. A system that counts a current holds $\sqrt{J^2T/4\pi D}\,(1+o(1))$ instants, which the thermodynamic uncertainty relation bounds by $\sqrt{\Sigma/4\pi}$ for entropy production $\Sigma$. A system that writes time-stamped records holds a number of instants proportional to the number of records. Two results are new as far as I know. First, at every history length the count of any readout built from the states and jumps of a Markov jump process (state, currents, jump counts) is at most that of a Poisson counter running at its largest escape rate. Second, the natural every-length form of the entropy bound, $\NT\le1.142+\sqrt{\Sigma/4\pi}$, is false: a four-state network in detailed balance exceeds it. The count depends on the weight given to the reference time; I show that the bounds above hold for every weight, and that the counter law keeps its square-root form with a constant that changes by at most a factor $\sqrt{4/e}$. The paper states which steps are machine-checked and which are not.
 \end{abstract}
 
 \section{Introduction}
@@ -138,17 +138,17 @@ The limit in Proposition~\ref{prop:records} is machine-checked (Sec.~\ref{sec:le
 The entropy bound of Sec.~\ref{sec:counters} is asymptotic. The following bound holds at every length.
 
 \begin{theorem}[Event ceiling]\label{thm:event}
-Let a continuous-time Markov jump process on a finite state space have escape rates at most $\Gamma$, and let $X_t$ be any function of its path up to time $t$ and of noise independent of $t$. Then for every weight $w$ on $[0,T]$,
+Let a continuous-time Markov jump process on a finite state space have escape rates at most $\Gamma$. Uniformise it at rate $\Gamma$, so that it is $Y_{n_t}$ with $n_t$ a Poisson process of rate $\Gamma$ and $Y$ an independent discrete-time chain. Let $X_t=f(Y_0,\dots,Y_{n_t},\eta)$ for a function $f$ and noise $\eta$ independent of $t$ and of the process; this covers the state, any integer current or jump count, and any combination of them. Then for every weight $w$ on $[0,T]$,
 \begin{equation}
 I_w(t;X_t)\ \le\ I_w(t;n_t),
 \end{equation}
 where $n_t$ is a Poisson process of rate $\Gamma$. In particular $\NT\le N_{\rm Poi}(\Gamma T)$, the count of a Poisson counter with $\Gamma T$ expected events.
 \end{theorem}
 \begin{proof}
-By uniformisation the process can be written as $Y_{n_t}$, where $n_t$ is a Poisson process of rate $\Gamma$ and $Y$ is a discrete-time Markov chain independent of it. The path up to time $t$ is then a function of $n_t$ and of $(Y_0,Y_1,\dots)$, which does not depend on $t$. So $t\to n_t\to X_t$ is a Markov chain and the claim is the data-processing inequality.
+By uniformisation the process can be written as $Y_{n_t}$, where $n_t$ is a Poisson process of rate $\Gamma$ and $Y$ is a discrete-time Markov chain independent of it. The readout $X_t$ is then a function of $n_t$ and of $(Y_0,Y_1,\dots,\eta)$, whose law does not depend on $t$. So $t\to n_t\to X_t$ is a Markov chain and the claim is the data-processing inequality.
 \end{proof}
 
-The proof is one line, and I have not found the statement in the clock literature; I would be glad to be corrected. Exact values of the ceiling are $N_{\rm Poi}(\lambda)=1.0947$, $1.7456$, $4.3928$, $12.9915$, $40.2602$ at $\lambda=1,10,10^2,10^3,10^4$, consistent with $\sqrt{\lambda/2\pi}+0.36$. In 117 random networks of two to four states read through state and current together, the largest ratio of the exact count to the ceiling was $0.92$.
+The hypothesis matters. A readout that sees the jump times, such as the time since the last jump or the whole path (whose length is $t$), is not covered, and for the whole path the bound fails, since that readout tells $t$ exactly. Version~0.1 of this paper allowed any function of the path; that statement was false and is corrected here. The proof is one line. The nearest result I know is the clock uncertainty relation of Prech \emph{et al.}~\citep{Prech2025}, which bounds the precision of any time estimate from a Markov jump process by its mean residual time, a quantity at most the inverse activity; it is a statement about precision, not about a count of instants, and I have not found the statement above in the clock literature. I would be glad to be corrected. Exact values of the ceiling are $N_{\rm Poi}(\lambda)=1.0947$, $1.7456$, $4.3928$, $12.9915$, $40.2602$ at $\lambda=1,10,10^2,10^3,10^4$, consistent with $\sqrt{\lambda/2\pi}+0.36$. In 117 random networks of two to four states read through state and current together, the largest ratio of the exact count to the ceiling was $0.92$.
 
 \emph{Relation to the accuracy--resolution trade-off.} Meier \emph{et al.}~\citep{Meier2023} proved that a clock built from memoryless events of total rate $\Gamma$ has accuracy $\mathcal N$ (ticks until it is off by one) and resolution $R$ (ticks per unit time) with $\mathcal NR\le\Gamma$. A tick counter with these parameters has $J=R$ and $2D=R/\mathcal N$, so Eq.~\eqref{eq:counter} gives $\NT\simeq\sqrt{\mathcal NRT/2\pi}$, and comparing with $N_{\rm Poi}(\Gamma T)\simeq\sqrt{\Gamma T/2\pi}$ gives $\mathcal NR\le\Gamma$. The event ceiling therefore agrees with their trade-off at leading order. This is a consistency check between two results and not a new proof of theirs: it passes through the asymptotic counter law, and I have not verified that the two definitions of accuracy coincide beyond renewal counters.
 
@@ -242,7 +242,8 @@ Computations, analysis and the preparation of this manuscript were assisted by C
 \bibitem{Csiszar2008} I.~Csisz\'ar, Axiomatic characterizations of information measures, Entropy \textbf{10}, 261 (2008).
 \bibitem{EspositoVdB2010} M.~Esposito and C.~Van den Broeck, Three faces of the second law. I. Master equation formulation, Phys.\ Rev.\ E \textbf{82}, 011143 (2010).
 \bibitem{Pietzonka2022} P.~Pietzonka, Classical pendulum clocks break the thermodynamic uncertainty relation, Phys.\ Rev.\ Lett.\ \textbf{128}, 130606 (2022).
-\bibitem{SulaimanLong} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, preprint v1.7 (2026), \href{https://doi.org/10.5281/zenodo.24982417}{doi:10.5281/zenodo.24982417}.
+\bibitem{SulaimanLong} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, preprint v1.6 (2026), \href{https://doi.org/10.5281/zenodo.25179639}{doi:10.5281/zenodo.25179639}; v1.7 on \url{https://nihalsulaiman.com/publications/}.
+\bibitem{Prech2025} K.~Prech, G.~T.~Landi, F.~Meier, N.~Nurgalieva, P.~P.~Potts, R.~Silva and M.~T.~Mitchison, Optimal time estimation and the clock uncertainty relation for stochastic processes, Phys.\ Rev.\ X (2025), arXiv:2406.19450.
 \bibitem{SulaimanCP} N.~V.~Sulaiman, The sharp counting ceiling fails at equilibrium, draft v1.1 (2026), \url{https://nihalsulaiman.com/n-prime/counting-ceiling/}.
 \end{thebibliography}
 \end{document}

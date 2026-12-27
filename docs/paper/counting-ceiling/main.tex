@@ -14,7 +14,7 @@
 \newcommand{\NT}{N_T}
 \title{The sharp counting ceiling fails at equilibrium\\[4pt]\large Intermittent counters beat $F_0$, rigorous two-sided bounds,\\and what survives of $\NT\le F_0+\sqrt{\Sigma/4\pi}$}
 \author{Nihal Vellaramkallingal Sulaiman\\[2pt]\small Independent Researcher\\\small ORCID \href{https://orcid.org/0009-0006-6065-5369}{0009-0006-6065-5369}\quad\url{https://nihalsulaiman.com}}
-\date{December 2026 \quad (v1.1)}
+\date{December 2026 \quad (v1.2, 27 December 2026)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -48,7 +48,7 @@ Dense $e^{Gt}$, midpoints, $M=1600$ & 1.14968 & 1.14685 & independent\\
 Fourier route (challenge checker), $M=800$ & 1.149674 & 1.146831 & independent\\
 $F_0$ & 1.14218 & 1.14218 & \\\bottomrule
 \end{tabular}
-\caption{The equilibrium counterexample. Rates out of state $i$ (row $i$): $(0,\,20.3,\,148.4,\,59.7)$, $(42.0,\,0,\,148.4,\,40.9)$, $(18.2,\,8.83,\,0,\,0.00159)$, $(148.4,\,49.2,\,0.0321,\,0)$. $\pi=(0.100,0.048,0.812,0.040)$, $\Sigma=0$ (largest detailed-balance residual $10^{-14}$).}\label{tab:net}
+\caption{The equilibrium counterexample. Rates out of state $i$ (row $i$): $(0,\,20.3,\,148.4,\,59.7)$, $(42.0,\,0,\,148.4,\,40.9)$, $(18.2,\,8.83,\,0,\,0.00159)$, $(148.4,\,49.2,\,0.0321,\,0)$. $\pi=(0.100,0.048,0.812,0.040)$. The rates shown are rounded. To full precision the rows are (0,\ 20.3152140403555,\ 148.413159102577,\ 59.7484574197656),\ (41.9690514335779,\ 0,\ 148.413159102577,\ 40.8887770514871),\ (18.2347001751545,\ 8.82654776237321,\ 0,\ 0.00158915213330468),\ (148.413159102577,\ 49.163419549328,\ 0.0321280946284193,\ 0); these satisfy Kolmogorov's cycle condition to $10^{-15}$, so $\Sigma=0$ (file \texttt{docs/results/CP\_counterexample\_net.json}). With the three-figure rates $\Sigma\approx2\times10^{-5}$ per unit time, which raises the ceiling by about $0.002$ and leaves the counterexample intact.}\label{tab:net}
 \end{table}
 
 \textbf{Mechanism.} State 2 holds 81\% of the time, and the counted edges at state 2 are slow, so the counter is intermittent. It waits, then moves in bursts. At short times the law of $K_t$ is a spike at $0$ with heavy wings (kurtosis 43 at $t=10^{-3}$). As waiting and moving mix, the law relaxes towards a Gaussian (kurtosis 3.15 at $t=2$). This change of shape is information about $t$ in addition to the change of scale. The variance alone cannot carry it. $\mathrm{Var}K_t/t$ falls monotonically (from 29 to 20.7, sub-diffusive, as reversibility requires), and a Gaussian with exactly that variance profile gives $\NT=1.1398<F_0$. Conditioning on the endpoints $(x_0,x_t)$ shows the same thing. The pair alone carries almost nothing ($e^{I}=1.001$). The count given the pair carries $1.163$.
@@ -94,7 +94,7 @@ With rates capped at $e^5\approx148$, 24 fresh climbs give $1.1572$ for (state, 
 \textbf{Faults and limits.} The upper bound is loose by $\Lambda h/10$, so long equilibrium histories cannot be certified at affordable $M$. The floating-point error is bounded a priori, not by interval arithmetic, except in the relaxation audit. The Gaussian-class proposition is numerical in one parameter. Theorem~\ref{thm:asym} rests on a cited local limit theorem. The record search is a local search, so larger excesses may exist.
 
 \begin{thebibliography}{99}\small
-\bibitem{Sulaiman2026q} N.~V.~Sulaiman, How much time is there? The quantity of time and its laws, Zenodo 10.5281/zenodo.24982418 (2026).
+\bibitem{Sulaiman2026q} N.~V.~Sulaiman, How much time is there? Counting distinguishable instants in clocks, emergent systems and the primes, preprint v1.5 (2026), doi:10.5281/zenodo.24982418.
 \bibitem{Sulaiman2026tt} N.~V.~Sulaiman, Thirteen pre-registered tests of the entropy--time theory (study TT), nihalsulaiman.com/n-prime/time-tests/ (2026).
 \bibitem{MontiTenWolde2016} M.~Monti, P.~R.~ten Wolde, Phys.\ Biol.\ 13, 035005 (2016).
 \bibitem{Monti2018} M.~Monti, D.~K.~Lubensky, P.~R.~ten Wolde, Phys.\ Rev.\ Lett.\ 121, 078101 (2018).
